@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "hitstop_ticks": {
+    "light": 3,
+    "heavy": 5,
+    "aerial": 4,
+    "special": 6,
+    "counter": 6,
+    "blocked": 2
+  },
+  "knockdown": {
+    "stagger_threshold": 36.0,
+    "stagger_decay_per_second": 2.0,
+    "duration": 0.72,
+    "recovery_invulnerability": 0.24
+  }
+}

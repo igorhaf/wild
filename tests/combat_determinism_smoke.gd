@@ -12,7 +12,12 @@ func _run() -> void:
 	assert(first_run.final_hash == second_run.final_hash, "final combat state should be reproducible")
 	assert(first_run.log.size() == 90, "combat log should contain one entry per simulation tick")
 	assert(first_run.log[0].commands.size() == 1 and first_run.log[0].commands[0].action == "light", "combat log should preserve the tick and action for replay")
-	assert(first_run.log[8].commands.size() == 1 and first_run.log[8].commands[0].action == "jump", "replay log should preserve the jump command tick")
+	var jump_was_logged := false
+	for entry in first_run.log:
+		for command in entry.commands:
+			if command.action == "jump" and int(entry.tick) >= 8:
+				jump_was_logged = true
+	assert(jump_was_logged, "replay log should preserve the buffered jump command after any hitstop")
 	assert(str(first_run.final_hash).length() == 64, "simulation state hash should be SHA-256")
 	print("combat_determinism_smoke: PASS (fixed 60 Hz, 90-tick replay equality, per-tick SHA-256)")
 	quit(0)

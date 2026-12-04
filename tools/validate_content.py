@@ -33,6 +33,7 @@ def main() -> None:
     element_data = read("content/elements.json")
     roster_data = read("content/arena_roster.json")
     fusion_data = read("content/fusions.generated.json")
+    combat_tuning = read("content/combat_tuning.json")
     classes, elements = class_data["classes"], element_data["elements"]
     class_fusions, element_fusions = fusion_data["class_fusions"], fusion_data["element_fusions"]
     validate_unique_ids(classes, "class")
@@ -115,6 +116,13 @@ def main() -> None:
     assert len({fighter["run_multiplier"] for fighter in roster_data["fighters"]}) == 4, "each arena species requires a distinct run speed"
     jump_profiles = [json.dumps(fighter["jump_profile"], sort_keys=True) for fighter in roster_data["fighters"]]
     assert len(jump_profiles) == len(set(jump_profiles)) == 4, "each arena species requires a distinct jump profile"
+    assert set(combat_tuning["hitstop_ticks"]) == {"light", "heavy", "aerial", "special", "counter", "blocked"}
+    assert all(1 <= ticks <= 12 for ticks in combat_tuning["hitstop_ticks"].values())
+    knockdown = combat_tuning["knockdown"]
+    assert 20.0 <= knockdown["stagger_threshold"] <= 60.0
+    assert 0.5 <= knockdown["stagger_decay_per_second"] <= 5.0
+    assert 0.4 <= knockdown["duration"] <= 1.2
+    assert 0.1 <= knockdown["recovery_invulnerability"] <= 0.5
 
     assert fusion_data["generator_sha256"] == sha256(ROOT / "tools/generate_fusions.py")
     assert fusion_data["sources"]["classes.json"] == sha256(ROOT / "content/classes.json")

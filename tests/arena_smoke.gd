@@ -13,6 +13,11 @@ func _run() -> void:
 	arena.profile_path = test_profile_path
 	root.add_child(arena)
 	await process_frame
+	# This broad mechanics suite tests attacks independently; stagger thresholds
+	# are verified with production values in impact_state_smoke.gd.
+	arena.combat_tuning.knockdown.stagger_threshold = 1000.0
+	for hit_kind in arena.combat_tuning.hitstop_ticks:
+		arena.combat_tuning.hitstop_ticks[hit_kind] = 0
 	assert(arena.player != null and arena.rival != null, "fighters should initialize")
 	assert(arena.player_hp == 100.0 and arena.rival_hp == 100.0, "fighters should start at full health")
 	assert(arena.player_sprite.hframes == 4, "fox should load its four-frame idle breathing strip")

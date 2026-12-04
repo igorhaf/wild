@@ -1,6 +1,6 @@
 extends Node2D
 
-enum FighterAnim { IDLE, MOVE, ATTACK, DASH, HIT, KNOCKOUT, GUARD, CHANNELING, RUN, JUMP, FALL, LAND, COUNTER }
+enum FighterAnim { IDLE, MOVE, ATTACK, DASH, HIT, KNOCKOUT, GUARD, CHANNELING, RUN, JUMP, FALL, LAND, COUNTER, KNOCKED_DOWN, RECOVER }
 
 const AMBIENCE_AUDIO: AudioStreamWAV = preload("res://assets/audio/arena_ambience.wav")
 const IMPACT_AUDIO: AudioStreamWAV = preload("res://assets/audio/creature_impact.wav")
@@ -28,6 +28,7 @@ var class_catalog: Dictionary = {}
 var element_catalog: Dictionary = {}
 var class_fusion_catalog: Dictionary = {}
 var element_fusion_catalog: Dictionary = {}
+var combat_tuning: Dictionary = {}
 var class_fused := false
 var element_fused := false
 var player_is_evolved := false
@@ -43,6 +44,13 @@ var player_jump_gravity := 920.0
 var player_landing_timer := 0.0
 var counter_window_timer := 0.0
 var counter_attack_flash := 0.0
+var hitstop_ticks_remaining := 0
+var player_stagger_meter := 0.0
+var rival_stagger_meter := 0.0
+var player_knockdown_timer := 0.0
+var rival_knockdown_timer := 0.0
+var player_recovery_invulnerability_timer := 0.0
+var rival_recovery_invulnerability_timer := 0.0
 var guard_input_held := false
 var simulation_tick := 0
 var combat_commands: Array[Dictionary] = []
@@ -140,6 +148,7 @@ func _load_combat_content() -> void:
 	var class_data := _read_content_json("res://content/classes.json")
 	var element_data := _read_content_json("res://content/elements.json")
 	var fusion_data := _read_content_json("res://content/fusions.generated.json")
+	combat_tuning = _read_content_json("res://content/combat_tuning.json")
 	arena_roster = roster_data.get("fighters", [])
 	evolution_catalog = _index_content(roster_data.get("evolutions", []))
 	class_catalog = _index_content(class_data.get("classes", []))
@@ -374,10 +383,11 @@ func _physics_process(_delta: float) -> void:
 
 
 func _process(delta: float) -> void:
-	elapsed += delta
-	_update_particles(delta)
-	_update_fighter_animation(player, player_sprite, delta, 0.0)
-	_update_fighter_animation(rival, rival_sprite, delta, 1.7)
+	if hitstop_ticks_remaining <= 0:
+		elapsed += delta
+		_update_particles(delta)
+		_update_fighter_animation(player, player_sprite, delta, 0.0)
+		_update_fighter_animation(rival, rival_sprite, delta, 1.7)
 	_update_hud()
 	queue_redraw()
 
@@ -391,6 +401,11 @@ func _simulate_tick(delta: float, input_snapshot: Dictionary) -> void:
 	var guard_just_pressed := guard_requested and not guard_input_held
 	guard_input_held = guard_requested
 	player_run_requested = bool(input_snapshot.get("run", false))
+	if hitstop_ticks_remaining > 0:
+		hitstop_ticks_remaining -= 1
+		_record_combat_tick(player_input_direction, player_run_requested, guard_requested, [])
+		return
+	_tick_impact_states(delta)
 	player_attack_cd = maxf(0.0, player_attack_cd - delta)
 	rival_attack_cd = maxf(0.0, rival_attack_cd - delta)
 	dash_cd = maxf(0.0, dash_cd - delta)
@@ -421,12 +436,16 @@ func _simulate_tick(delta: float, input_snapshot: Dictionary) -> void:
 	if not ended:
 		_update_player(delta)
 		_update_rival(delta)
+	_record_combat_tick(player_input_direction, player_run_requested, guard_requested, consumed_commands)
+
+
+func _record_combat_tick(move: Vector2, running: bool, guarding: bool, commands: Array) -> void:
 	command_log.append({
 		"tick": simulation_tick,
-		"move": [player_input_direction.x, player_input_direction.y],
-		"run": player_run_requested,
-		"guard": player_guarding,
-		"commands": consumed_commands,
+		"move": [move.x, move.y],
+		"run": running,
+		"guard": guarding,
+		"commands": commands,
 		"state_hash": _simulation_state_hash()
 	})
 
@@ -447,7 +466,10 @@ func _consume_combat_commands() -> Array[Dictionary]:
 		consumed.append(command.duplicate(true))
 		match str(command.action):
 			"light":
-				_player_attack(false, int(command.vertical))
+				if player_knockdown_timer > 0.0:
+					_player_recovery_input()
+				else:
+					_player_attack(false, int(command.vertical))
 			"heavy":
 				_player_attack(true, int(command.vertical))
 			"special":
@@ -465,7 +487,10 @@ func _consume_combat_commands() -> Array[Dictionary]:
 			"toggle_evolution":
 				_toggle_evolution_form()
 			"jump":
-				_player_jump()
+				if player_knockdown_timer > 0.0:
+					_player_recovery_input()
+				else:
+					_player_jump()
 			"rematch":
 				if ended:
 					_reset_match()
@@ -486,6 +511,7 @@ func _simulation_state_hash() -> String:
 		"combo": [player_combo_step, player_attack_connected, _quantize_sim_value(player_attack_damage_scale)],
 		"statuses": [_status_signature(player_status_timers), _status_signature(rival_status_timers)],
 		"movement": [_quantize_sim_value(player_air_height), _quantize_sim_value(player_jump_velocity), _quantize_sim_value(player_jump_gravity), player_is_running, _quantize_sim_value(player_landing_timer), _quantize_sim_value(counter_window_timer), _quantize_sim_value(counter_attack_flash)],
+		"impact": [hitstop_ticks_remaining, _quantize_sim_value(player_stagger_meter), _quantize_sim_value(rival_stagger_meter), _quantize_sim_value(player_knockdown_timer), _quantize_sim_value(rival_knockdown_timer), _quantize_sim_value(player_recovery_invulnerability_timer), _quantize_sim_value(rival_recovery_invulnerability_timer)],
 		"ended": ended
 	}
 	var hashing := HashingContext.new()
@@ -505,6 +531,64 @@ func _status_signature(statuses: Dictionary) -> Array:
 	for key in keys:
 		result.append([str(key), _quantize_sim_value(float(statuses[key]))])
 	return result
+
+
+func _tick_impact_states(delta: float) -> void:
+	var knockdown_rules: Dictionary = combat_tuning.knockdown
+	var decay := float(knockdown_rules.stagger_decay_per_second) * delta
+	player_stagger_meter = maxf(0.0, player_stagger_meter - decay)
+	rival_stagger_meter = maxf(0.0, rival_stagger_meter - decay)
+	if player_knockdown_timer > 0.0:
+		player_knockdown_timer = maxf(0.0, player_knockdown_timer - delta)
+		if player_knockdown_timer == 0.0:
+			player_recovery_invulnerability_timer = float(knockdown_rules.recovery_invulnerability)
+	elif player_recovery_invulnerability_timer > 0.0:
+		player_recovery_invulnerability_timer = maxf(0.0, player_recovery_invulnerability_timer - delta)
+	if rival_knockdown_timer > 0.0:
+		rival_knockdown_timer = maxf(0.0, rival_knockdown_timer - delta)
+		if rival_knockdown_timer == 0.0:
+			rival_recovery_invulnerability_timer = float(knockdown_rules.recovery_invulnerability)
+	elif rival_recovery_invulnerability_timer > 0.0:
+		rival_recovery_invulnerability_timer = maxf(0.0, rival_recovery_invulnerability_timer - delta)
+
+
+func _apply_hitstop(kind: String) -> void:
+	var hitstop_profile: Dictionary = combat_tuning.hitstop_ticks
+	hitstop_ticks_remaining = maxi(hitstop_ticks_remaining, int(hitstop_profile.get(kind, hitstop_profile.light)))
+
+
+func _add_stagger(target: String, amount: float) -> void:
+	var knockdown_rules: Dictionary = combat_tuning.knockdown
+	var threshold := float(knockdown_rules.stagger_threshold)
+	if target == "rival":
+		rival_stagger_meter += amount
+		if rival_stagger_meter >= threshold:
+			rival_stagger_meter = 0.0
+			rival_knockdown_timer = float(knockdown_rules.duration)
+			rival_hitstun_timer = 0.0
+			rival_hit_flash = 0.0
+			rival_attack_pending = false
+			rival_attack_flash = 0.0
+			_spawn_burst(rival.position + Vector2(0.0, -28.0), Color("#e5d1a8"), 14)
+	else:
+		player_stagger_meter += amount
+		if player_stagger_meter >= threshold:
+			player_stagger_meter = 0.0
+			player_knockdown_timer = float(knockdown_rules.duration)
+			player_air_height = 0.0
+			player_jump_velocity = 0.0
+			player_landing_timer = 0.0
+			player_hitstun_timer = 0.0
+			player_hit_flash = 0.0
+			player_attack_pending = false
+			player_attack_flash = 0.0
+			player_special_pending = false
+			special_flash = 0.0
+			player_dash_move_pending = false
+			player_dash_animation_timer = 0.0
+			player_guarding = false
+			player_combo_step = 0
+			_spawn_burst(player.position + Vector2(0.0, -24.0), Color("#e5d1a8"), 14)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -804,7 +888,7 @@ func _make_health_stack(title: String, accent: Color, is_player: bool) -> VBoxCo
 
 func _update_player(delta: float) -> void:
 	var direction := player_input_direction
-	if player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding or player_hitstun_timer > 0.0 or counter_attack_flash > 0.0:
+	if player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding or player_hitstun_timer > 0.0 or counter_attack_flash > 0.0 or player_knockdown_timer > 0.0:
 		direction = Vector2.ZERO
 	if direction.length_squared() > 0.0:
 		player_has_engaged = true
@@ -823,13 +907,22 @@ func _update_player(delta: float) -> void:
 
 
 func _player_jump() -> void:
-	if ended or player_air_height > 0.0 or player_landing_timer > 0.0 or player_hitstun_timer > 0.0 or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding or counter_attack_flash > 0.0:
+	if ended or player_air_height > 0.0 or player_landing_timer > 0.0 or player_hitstun_timer > 0.0 or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding or counter_attack_flash > 0.0 or player_knockdown_timer > 0.0:
 		return
 	var jump_profile: Dictionary = _current_fighter().jump_profile
 	player_jump_velocity = float(jump_profile.velocity)
 	player_jump_gravity = float(jump_profile.gravity)
 	player_landing_timer = 0.0
 	player_has_engaged = true
+
+
+func _player_recovery_input() -> void:
+	if player_knockdown_timer <= 0.0:
+		return
+	player_knockdown_timer = maxf(0.0, player_knockdown_timer - 0.08)
+	if player_knockdown_timer == 0.0:
+		player_recovery_invulnerability_timer = float(combat_tuning.knockdown.recovery_invulnerability)
+	_spawn_burst(player.position + Vector2(0.0, -24.0), Color("#bde9ff"), 3)
 
 
 func _tick_player_jump(delta: float) -> void:
@@ -851,7 +944,7 @@ func _update_rival(delta: float) -> void:
 	var attack_box := _make_melee_hitbox(rival.position, rival_facing, RIVAL_REACH, 58.0)
 	var target_box := _make_hurtbox(player.position)
 	var can_strike := attack_box.intersects(target_box)
-	if rival_hitstun_timer > 0.0:
+	if rival_knockdown_timer > 0.0 or rival_hitstun_timer > 0.0:
 		pass
 	elif (rival_status_timers.has("stagger") or rival_status_timers.has("interrupt") or rival_status_timers.has("root") or rival_status_timers.has("blind")):
 		pass
@@ -909,6 +1002,10 @@ func _update_fighter_animation(fighter: Node2D, sprite: Sprite2D, delta: float, 
 		next_state = FighterAnim.CHANNELING
 	elif is_player and player_air_height > 0.0:
 		next_state = FighterAnim.JUMP if player_jump_velocity > 0.0 else FighterAnim.FALL
+	elif (is_player and player_knockdown_timer > 0.0) or (not is_player and rival_knockdown_timer > 0.0):
+		next_state = FighterAnim.KNOCKED_DOWN
+	elif (is_player and player_recovery_invulnerability_timer > 0.0) or (not is_player and rival_recovery_invulnerability_timer > 0.0):
+		next_state = FighterAnim.RECOVER
 	elif is_player and player_landing_timer > 0.0:
 		next_state = FighterAnim.LAND
 	elif moving:
@@ -1020,6 +1117,18 @@ func _update_fighter_animation(fighter: Node2D, sprite: Sprite2D, delta: float, 
 			sprite.position = Vector2(facing * 15.0 * (1.0 - counter_progress), base_y - 3.0)
 			sprite.scale += Vector2(0.045, -0.025)
 			sprite.modulate = Color("#d5f2ff")
+		FighterAnim.KNOCKED_DOWN:
+			sprite.position = Vector2(-facing * 8.0, base_y + 28.0)
+			sprite.scale = Vector2(base_scale * 1.12, base_scale * 0.58)
+			sprite.rotation = facing * 0.16
+			sprite.modulate = Color("#c4c6c8")
+		FighterAnim.RECOVER:
+			var recovery_timer := player_recovery_invulnerability_timer if is_player else rival_recovery_invulnerability_timer
+			var recovery_strength := clampf(recovery_timer / float(combat_tuning.knockdown.recovery_invulnerability), 0.0, 1.0)
+			sprite.position = Vector2(-facing * 4.0 * recovery_strength, base_y + 5.0 * recovery_strength)
+			sprite.scale += Vector2(-0.01, 0.02) * recovery_strength
+			var recovery_glint := 0.5 + 0.5 * sin(state_time * 28.0)
+			sprite.modulate = Color.WHITE.lerp(Color("#9eeaff"), recovery_glint * recovery_strength)
 		FighterAnim.CHANNELING:
 			var channel_windup_progress := clampf(player_special_elapsed / maxf(player_special_windup, 0.001), 0.0, 1.0)
 			var channel_recovery_progress := clampf((player_special_elapsed - player_special_windup - player_special_impact) / maxf(player_special_duration - player_special_windup - player_special_impact, 0.001), 0.0, 1.0)
@@ -1043,7 +1152,7 @@ func _update_fighter_animation(fighter: Node2D, sprite: Sprite2D, delta: float, 
 
 
 func _player_attack(heavy: bool = false, vertical_direction: int = 0) -> void:
-	if ended or player_hitstun_timer > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding or counter_attack_flash > 0.0:
+	if ended or player_hitstun_timer > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding or counter_attack_flash > 0.0 or player_knockdown_timer > 0.0:
 		return
 	var combo_profile: Dictionary = _current_fighter().combo_profile
 	if player_attack_flash > 0.0:
@@ -1091,6 +1200,8 @@ func _tick_player_attack_animation(delta: float) -> void:
 
 
 func _resolve_player_melee_impact() -> void:
+	if rival_knockdown_timer > 0.0 or rival_recovery_invulnerability_timer > 0.0:
+		return
 	var is_aerial := player_air_height > 0.0
 	var attack_box := _make_melee_hitbox(player.position, player_facing, float(_current_fighter().reach) + (18.0 if player_attack_heavy else 0.0), 56.0, player_attack_vertical_direction, player_air_height, is_aerial)
 	if attack_box.intersects(_make_hurtbox(rival.position)):
@@ -1098,7 +1209,8 @@ func _resolve_player_melee_impact() -> void:
 		var combo_profile: Dictionary = _current_fighter().combo_profile
 		var hitstun := float(combo_profile.hitstun) * player_attack_damage_scale * (1.2 if player_attack_heavy else 1.0)
 		var aerial_multiplier := 1.15 if is_aerial else 1.0
-		_damage_rival(float(_current_fighter().base_damage) * _class_attack_multiplier() * player_attack_damage_scale * (1.7 if player_attack_heavy else 1.0) * aerial_multiplier, 1.35 if player_attack_heavy else (1.12 if is_aerial else 1.0), hitstun)
+		var impact_kind := "aerial" if is_aerial else ("heavy" if player_attack_heavy else "light")
+		_damage_rival(float(_current_fighter().base_damage) * _class_attack_multiplier() * player_attack_damage_scale * (1.7 if player_attack_heavy else 1.0) * aerial_multiplier, 1.35 if player_attack_heavy else (1.12 if is_aerial else 1.0), hitstun, impact_kind)
 		if _has_class_mechanic("momentum_rush"):
 			for mechanic in _active_class_mechanics():
 				if str(mechanic.id) == "momentum_rush":
@@ -1149,7 +1261,7 @@ func _perform_counterattack() -> void:
 	player_guarding = false
 	rival_attack_pending = false
 	rival_attack_flash = 0.0
-	_damage_rival(13.0, 1.15, 0.32)
+	_damage_rival(13.0, 1.15, 0.32, "counter")
 	_spawn_burst(rival.position + Vector2(-player_facing * 24.0, -57.0), Color("#a9e8ff"), 12)
 
 
@@ -1171,7 +1283,7 @@ func _make_hurtbox(position: Vector2) -> Rect2:
 
 
 func _player_special() -> void:
-	if ended or player_hitstun_timer > 0.0 or special_cd > 0.0 or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding or counter_attack_flash > 0.0:
+	if ended or player_hitstun_timer > 0.0 or special_cd > 0.0 or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding or counter_attack_flash > 0.0 or player_knockdown_timer > 0.0:
 		return
 	player_has_engaged = true
 	special_cd = 4.0 * (float(_current_class_fusion().recovery_multiplier) if class_fused else 1.0)
@@ -1202,11 +1314,11 @@ func _resolve_player_special_impact() -> void:
 		return
 	var special_color := _active_element_color()
 	_spawn_burst(player.position + Vector2(player_facing * 55.0, -58.0), special_color, 22)
-	var target_hit := player.position.distance_to(rival.position) < _special_range()
+	var target_hit := rival_knockdown_timer <= 0.0 and rival_recovery_invulnerability_timer <= 0.0 and player.position.distance_to(rival.position) < _special_range()
 	if target_hit:
 		var class_data: Dictionary = _current_class_fusion() if class_fused else class_catalog[_current_fighter().class_id]
 		var cost_multiplier := float(class_data.resource_cost_multiplier) if class_fused else 1.0
-		_damage_rival(float(_current_fighter().special_damage) * _class_attack_multiplier() * _active_element_power_multiplier() * _special_damage_multiplier() / cost_multiplier, 1)
+		_damage_rival(float(_current_fighter().special_damage) * _class_attack_multiplier() * _active_element_power_multiplier() * _special_damage_multiplier() / cost_multiplier, 1, 0.16, "special")
 		for status in _active_element_statuses():
 			_apply_element_status("rival", str(status))
 		_spawn_burst(rival.position + Vector2(0.0, -60.0), special_color.lightened(0.16), 17)
@@ -1222,7 +1334,7 @@ func _special_damage_multiplier() -> float:
 
 
 func _player_dash() -> void:
-	if ended or player_hitstun_timer > 0.0 or dash_cd > 0.0 or player_attack_flash > 0.0 or special_flash > 0.0 or player_guarding:
+	if ended or player_hitstun_timer > 0.0 or dash_cd > 0.0 or player_attack_flash > 0.0 or special_flash > 0.0 or player_guarding or player_knockdown_timer > 0.0:
 		return
 	player_has_engaged = true
 	dash_cd = 1.0
@@ -1305,13 +1417,17 @@ func _update_player_appearance() -> void:
 	player_title_label.add_theme_color_override("font_color", _active_element_color())
 
 
-func _damage_rival(amount: float, knockback: float, hitstun: float = 0.16) -> void:
+func _damage_rival(amount: float, knockback: float, hitstun: float = 0.16, impact_kind: String = "light") -> void:
+	if rival_knockdown_timer > 0.0 or rival_recovery_invulnerability_timer > 0.0:
+		return
 	if rival_status_timers.has("reveal"):
 		amount *= 1.25
 	rival_hp = maxf(0.0, rival_hp - amount)
 	rival_hit_flash = 0.18
 	rival_hit_elapsed = 0.0
 	rival_hitstun_timer = maxf(rival_hitstun_timer, hitstun)
+	_apply_hitstop(impact_kind)
+	_add_stagger("rival", amount)
 	if rival_attack_pending:
 		rival_attack_pending = false
 		rival_attack_flash = 0.0
@@ -1322,7 +1438,7 @@ func _damage_rival(amount: float, knockback: float, hitstun: float = 0.16) -> vo
 
 
 func _damage_player(amount: float) -> void:
-	if dash_invulnerability_timer > 0.0:
+	if dash_invulnerability_timer > 0.0 or player_knockdown_timer > 0.0 or player_recovery_invulnerability_timer > 0.0:
 		return
 	if player_special_pending:
 		player_special_pending = false
@@ -1330,6 +1446,7 @@ func _damage_player(amount: float) -> void:
 	var rival_on_guarded_side := _is_rival_on_guarded_side()
 	if player_guarding and rival_on_guarded_side:
 		amount *= 0.25
+	var impact_kind := "blocked" if player_guarding and rival_on_guarded_side else "light"
 	if player_status_timers.has("armor"):
 		amount *= 0.55
 	if player_status_timers.has("adaptive"):
@@ -1344,6 +1461,8 @@ func _damage_player(amount: float) -> void:
 	player_hit_flash = 0.18
 	player_hit_elapsed = 0.0
 	player_hitstun_timer = maxf(player_hitstun_timer, 0.04 if player_guarding and rival_on_guarded_side else 0.18)
+	_apply_hitstop(impact_kind)
+	_add_stagger("player", amount)
 	if player_guarding and rival_on_guarded_side:
 		player_hit_flash = 0.0
 		player_animation_state = FighterAnim.GUARD
@@ -1400,6 +1519,13 @@ func _reset_match() -> void:
 	player_attack_damage_scale = 1.0
 	player_combo_step = 0
 	player_guarding = false
+	hitstop_ticks_remaining = 0
+	player_stagger_meter = 0.0
+	rival_stagger_meter = 0.0
+	player_knockdown_timer = 0.0
+	rival_knockdown_timer = 0.0
+	player_recovery_invulnerability_timer = 0.0
+	rival_recovery_invulnerability_timer = 0.0
 	player_hitstun_timer = 0.0
 	rival_hitstun_timer = 0.0
 	player_special_elapsed = 0.0
@@ -1504,6 +1630,12 @@ func _draw() -> void:
 			draw_arc(player.position + Vector2(direction * 39.0, -60.0 - player_air_height + player_attack_vertical_direction * 24.0), 42.0 if not player_attack_heavy else 50.0, arc_start, arc_end, 16, Color("#ffe0a6") if not player_attack_heavy else Color("#fff0be"), 4.0 if not player_attack_heavy else 6.0, true)
 		if counter_attack_flash > 0.0:
 			draw_arc(player.position + Vector2(player_facing * 25.0, -57.0), 48.0, -1.0 if player_facing > 0.0 else 2.15, 1.0 if player_facing > 0.0 else 4.15, 20, Color("#a9e8ff"), 5.0, true)
+		if player_recovery_invulnerability_timer > 0.0:
+			var recover_progress := 1.0 - player_recovery_invulnerability_timer / float(combat_tuning.knockdown.recovery_invulnerability)
+			draw_arc(player.position + Vector2(0.0, -58.0), 38.0 + 5.0 * recover_progress, 0.0, TAU, 32, Color("#9eeaff", 0.78), 3.0, true)
+		if rival_recovery_invulnerability_timer > 0.0:
+			var recover_progress := 1.0 - rival_recovery_invulnerability_timer / float(combat_tuning.knockdown.recovery_invulnerability)
+			draw_arc(rival.position + Vector2(0.0, -52.0), 38.0 + 5.0 * recover_progress, 0.0, TAU, 32, Color("#9eeaff", 0.78), 3.0, true)
 		if player_guarding:
 			draw_arc(player.position + Vector2(player_facing * 22.0, -58.0), 46.0, -0.95 if player_facing > 0.0 else 2.2, 0.95 if player_facing > 0.0 else 4.1, 16, Color("#bde9a5"), 4.0, true)
 		var rival_attack_profile: Dictionary = arena_roster[1].attack_profile
