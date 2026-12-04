@@ -63,6 +63,10 @@ def main() -> None:
     assert len(roster_data["fighters"]) == 4
     evolution_ids = {evolution["id"] for evolution in roster_data["evolutions"]}
     assert len(evolution_ids) == len(roster_data["evolutions"]), "evolution ids must be unique"
+    evolutions = {evolution["id"]: evolution for evolution in roster_data["evolutions"]}
+    for evolution in evolutions.values():
+        if "texture" in evolution:
+            assert (ROOT / evolution["texture"].removeprefix("res://")).is_file()
     for fighter in roster_data["fighters"]:
         assert fighter["class_id"] in class_ids and fighter["class_partner_id"] in class_ids
         assert fighter["element_id"] in element_ids and fighter["element_partner_id"] in element_ids
@@ -70,6 +74,7 @@ def main() -> None:
         assert fighter["element_id"] != fighter["element_partner_id"]
         assert (ROOT / fighter["texture"].removeprefix("res://")).is_file()
         assert fighter["evolution_id"] in evolution_ids, "fighter evolution must reference a defined evolution"
+        assert evolutions[fighter["evolution_id"]]["species_id"] == fighter["id"]
     assert len(roster_data["evolutions"]) >= 2
 
     assert fusion_data["generator_sha256"] == sha256(ROOT / "tools/generate_fusions.py")

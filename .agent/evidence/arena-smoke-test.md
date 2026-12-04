@@ -49,3 +49,11 @@ As imagens confirmam legibilidade do HUD e silhuetas distintas nos três tamanho
 - `tools/validate_content.py` confirmou 12 classes, 12 elementos, 66 fusões de classes, 66 fusões elementais e quatro perfis de arena.
 - Captura de jogo executada no Godot/OpenGL a 1280×720 e inspecionada: `.agent/evidence/arena-content-1280x720.png` (SHA-256 `fd6c2c7cd39a334dac9f7b7012853a50055dd6c7e029760ec9afe4d2948791a3`). A composição do HUD está legível; a imagem confirma a estética de protótipo, não o padrão final requerido.
 - Catálogo completo não equivale a mecânicas completas: apenas efeitos ligados às combinações do elenco e dois conjuntos representativos estão demonstrados. Evoluções jogáveis, exploração e balanceamento seguem pendentes.
+
+## Complemento — formas de evolução visuais (2026-12-03)
+
+- Cindercrest e Bramblefort foram gerados a partir das artes-base da raposa e do texugo. As imagens-fonte, prompts e referências são preservados em `assets/art/evolution_sources/` e `assets/art/evolution-provenance.json`.
+- `make regenerate-evolution-art` processa alpha, recorta a área visível e normaliza os PNGs RGBA para 512×512. Duas execuções produziram hashes idênticos (`cindercrest.png`: `1848a73d581e32d38840fd10acb7ae48943b02becb829bee6eacc54b9776dfc5`; `bramblefort.png`: `654ebebeabe9e9702f32762a3287fe44c6e615d211160552640f87678dd01eda`).
+- A tecla V pré-visualiza as duas formas na arena e retorna à forma-base. `make test` confirma os sprites e nomes e `validate_assets.py` verifica proveniência, alpha e pipeline.
+- Capturas reais OpenGL em 1280×720 foram inspecionadas: Cindercrest é legível ao lado da raposa-base; Bramblefort preserva a silhueta larga do texugo e mostra a nova manta de raiz/pedra e coroa de galhos. Os ajustes de escala aproximam ambas as evoluções da escala do elenco-base.
+- A prévia não implementa XP, desbloqueio no nível 15, efeitos de atributos ou evolução ramificada; esses itens continuam pendentes.

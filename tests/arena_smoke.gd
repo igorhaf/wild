@@ -24,9 +24,20 @@ func _run() -> void:
 	select_key.pressed = true
 	arena._unhandled_input(select_key)
 	assert(arena.player_species_index == 1 and arena.player_title_label.text == arena.arena_roster[1].title, "Q should select the next creature and update HUD")
+	var evolution_key := InputEventKey.new()
+	evolution_key.keycode = KEY_V
+	evolution_key.pressed = true
+	arena._unhandled_input(evolution_key)
+	assert(arena.player_is_evolved and arena.player_sprite.texture.resource_path.ends_with("bramblefort.png"), "V should preview the badger's evolved sprite")
+	assert("BRAMBLEFORT" in arena.player_title_label.text, "evolved name should appear in the fighter HUD")
+	arena._unhandled_input(evolution_key)
+	assert(not arena.player_is_evolved and arena.player_sprite.texture.resource_path.ends_with("moss_badger.png"), "V should return to the base form")
 	for _index in range(3):
 		arena._cycle_player_creature()
 	assert(arena.player_species_index == 0, "roster should cycle through all four creatures")
+	arena._unhandled_input(evolution_key)
+	assert(arena.player_is_evolved and arena.player_sprite.texture.resource_path.ends_with("cindercrest.png"), "V should preview the fox's evolved sprite")
+	arena._unhandled_input(evolution_key)
 	arena._player_attack()
 	assert(arena.rival_hp == 100.0, "melee strike should not hit outside its range")
 	arena._update_fighter_animation(arena.player, arena.player_sprite, 0.016, 0.0)

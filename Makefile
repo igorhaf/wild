@@ -1,7 +1,7 @@
 GODOT ?= godot
 PYTHON ?= python3
 
-.PHONY: run import test regenerate-art regenerate-audio regenerate-content verify-assets
+.PHONY: run import test regenerate-art regenerate-audio regenerate-evolution-art regenerate-content verify-assets
 
 run:
 	$(GODOT) --path .
@@ -19,6 +19,9 @@ regenerate-art:
 
 regenerate-audio:
 	$(PYTHON) tools/generate_audio.py
+
+regenerate-evolution-art:
+	$(PYTHON) tools/process_evolution_art.py
 
 regenerate-content:
 	$(PYTHON) tools/generate_fusions.py

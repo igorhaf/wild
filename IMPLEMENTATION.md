@@ -10,6 +10,7 @@
 - Cobertura automatizada inicial em `tests/arena_smoke.gd`.
 - Catálogos JSON versionados cobrem as quatro criaturas jogáveis, 12 classes, 12 elementos e matrizes completas de 66 pares para cada tipo de fusão. `tools/generate_fusions.py` gera os pares deterministicamente e `tools/validate_content.py` verifica cardinalidade, referências, nomes e hashes.
 - F/G ativam as fusões de classe e elemento no combate. A arena aplica modificadores de classe e elemento, custo/recuperação maiores na fusão, e estados elementais; o smoke test cobre Magma (queimadura/desequilíbrio) e Névoa (lentidão/empurrão).
-- A fatia vertical ainda não está completa: faltam cena de exploração, duas formas evoluídas visíveis, mecânicas distintas e balanceadas para todas as classes/fusões, animações desenhadas por espécie, colisores de física, iluminação de produção e inspeção audiovisual ampla.
+- Cindercrest e Bramblefort têm sprites evolucionados próprios e podem ser pré-visualizados com V. O pipeline preserva as fontes, prompts e hashes; progressão e desbloqueio por nível ainda faltam.
+- A fatia vertical ainda não está completa: faltam cena de exploração, mecânicas distintas e balanceadas para todas as classes/fusões, animações desenhadas por espécie, colisores de física, iluminação de produção e inspeção audiovisual ampla.
 
 Detalhes, comandos e hashes aprovados serão adicionados conforme cada unidade termina.

@@ -18,12 +18,14 @@ var player_hp := 100.0
 var rival_hp := 100.0
 var player_species_index := 0
 var arena_roster: Array = []
+var evolution_catalog: Dictionary = {}
 var class_catalog: Dictionary = {}
 var element_catalog: Dictionary = {}
 var class_fusion_catalog: Dictionary = {}
 var element_fusion_catalog: Dictionary = {}
 var class_fused := false
 var element_fused := false
+var player_is_evolved := false
 var player_facing := 1.0
 var player_is_moving := false
 var rival_status_timers: Dictionary = {}
@@ -83,6 +85,7 @@ func _load_combat_content() -> void:
 	var element_data := _read_content_json("res://content/elements.json")
 	var fusion_data := _read_content_json("res://content/fusions.generated.json")
 	arena_roster = roster_data.get("fighters", [])
+	evolution_catalog = _index_content(roster_data.get("evolutions", []))
 	class_catalog = _index_content(class_data.get("classes", []))
 	element_catalog = _index_content(element_data.get("elements", []))
 	class_fusion_catalog = _index_content(fusion_data.get("class_fusions", []))
@@ -259,6 +262,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_G:
 				if not ended:
 					element_fused = not element_fused
+			KEY_V:
+				_toggle_evolution_form()
 			KEY_ENTER, KEY_KP_ENTER:
 				if ended:
 					_reset_match()
@@ -337,7 +342,7 @@ func _create_hud() -> void:
 	row.add_child(rival_stack)
 
 	var controls := Label.new()
-	controls.text = "MOVE WASD / ARROWS   STRIKE SPACE   DASH SHIFT   ELEMENT BURST E\nCREATURE Q   CLASS FUSION F   ELEMENT FUSION G"
+	controls.text = "MOVE WASD / ARROWS   STRIKE SPACE   DASH SHIFT   ELEMENT BURST E\nCREATURE Q   CLASS FUSION F   ELEMENT FUSION G   EVOLUTION FORM V"
 	controls.position = Vector2(25.0, 325.0)
 	controls.size = Vector2(590.0, 30.0)
 	controls.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -574,10 +579,34 @@ func _cycle_player_creature() -> void:
 	player_species_index = (player_species_index + 1) % arena_roster.size()
 	class_fused = false
 	element_fused = false
+	player_is_evolved = false
 	var fighter := _current_fighter()
-	player_sprite.texture = load(str(fighter.texture))
 	player.name = str(fighter.id)
-	player_title_label.text = str(fighter.title)
+	_update_player_appearance()
+
+
+func _toggle_evolution_form() -> void:
+	if ended:
+		return
+	var fighter := _current_fighter()
+	var evolution: Dictionary = evolution_catalog.get(str(fighter.evolution_id), {})
+	if evolution.is_empty() or not ResourceLoader.exists(str(evolution.get("texture", ""))):
+		return
+	player_is_evolved = not player_is_evolved
+	_update_player_appearance()
+
+
+func _update_player_appearance() -> void:
+	var fighter := _current_fighter()
+	if player_is_evolved:
+		var evolution: Dictionary = evolution_catalog[str(fighter.evolution_id)]
+		player_sprite.texture = load(str(evolution.texture))
+		player_sprite.scale = Vector2.ONE * 0.24 * float(evolution.get("sprite_scale", 1.0))
+		player_title_label.text = "%s  ·  EVOLVED" % str(evolution.name).to_upper()
+	else:
+		player_sprite.texture = load(str(fighter.texture))
+		player_sprite.scale = Vector2(0.24, 0.24)
+		player_title_label.text = str(fighter.title)
 	player_title_label.add_theme_color_override("font_color", _active_element_color())
 
 
@@ -630,6 +659,8 @@ func _reset_match() -> void:
 	special_cd = 0.0
 	class_fused = false
 	element_fused = false
+	player_is_evolved = false
+	_update_player_appearance()
 	ended = false
 	message_label.visible = false
 
