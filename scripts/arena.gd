@@ -328,7 +328,7 @@ func _normalize_creature_profile(profile: Dictionary) -> Dictionary:
 	var capacity: Dictionary = combat_tuning.get("creature_profile_capacity", {})
 	var attributes: Array = capacity.get("attributes", [])
 	var ranges: Dictionary = capacity.get("input_ranges", {})
-	var target_total := float(capacity.get("total_points", 12.0))
+	var target_total := float(capacity.get("total_points", 21.0))
 	var minimum := float(capacity.get("minimum_rating", 1.0))
 	var maximum := float(capacity.get("maximum_rating", 5.0))
 	var ratings: Dictionary = {}
@@ -337,7 +337,10 @@ func _normalize_creature_profile(profile: Dictionary) -> Dictionary:
 		var attribute_range: Dictionary = ranges.get(attribute_id, {})
 		var input_min := float(attribute_range.get("minimum", 0.0))
 		var input_max := float(attribute_range.get("maximum", 1.0))
-		var normalized_input := clampf((float(profile.get(attribute_id, input_min)) - input_min) / maxf(input_max - input_min, 0.000001), 0.0, 1.0)
+		var source_value := _creature_capacity_source_value(profile, attribute_id)
+		var normalized_input := clampf((source_value - input_min) / maxf(input_max - input_min, 0.000001), 0.0, 1.0)
+		if str(capacity.get("directions", {}).get(attribute_id, "higher_is_better")) == "lower_is_better":
+			normalized_input = 1.0 - normalized_input
 		ratings[attribute_id] = lerpf(minimum, maximum, normalized_input)
 	var lower_shift := -10.0
 	var upper_shift := 10.0
@@ -357,10 +360,45 @@ func _normalize_creature_profile(profile: Dictionary) -> Dictionary:
 		var attribute_range: Dictionary = ranges[attribute_id]
 		var rating := clampf(float(ratings[attribute_id]) + (lower_shift + upper_shift) * 0.5, minimum, maximum)
 		var normalized_input := (rating - minimum) / (maximum - minimum)
-		adjusted[attribute_id] = lerpf(float(attribute_range.minimum), float(attribute_range.maximum), normalized_input)
+		if str(capacity.get("directions", {}).get(attribute_id, "higher_is_better")) == "lower_is_better":
+			normalized_input = 1.0 - normalized_input
+		var target_value := lerpf(float(attribute_range.minimum), float(attribute_range.maximum), normalized_input)
+		match attribute_id:
+			"recovery":
+				var attack_profile: Dictionary = adjusted.attack_profile.duplicate(true)
+				attack_profile.duration = float(attack_profile.windup) + float(attack_profile.impact) + target_value
+				adjusted.attack_profile = attack_profile
+			"combo_potential":
+				var combo_profile: Dictionary = adjusted.combo_profile.duplicate(true)
+				var damage_scaling: Array = combo_profile.damage_scaling.duplicate()
+				var first_hit_damage := float(damage_scaling[0])
+				var later_hit_damage := 0.0
+				for hit_index in range(1, damage_scaling.size()):
+					later_hit_damage += float(damage_scaling[hit_index])
+				var target_damage_total := target_value / (1.0 + float(combo_profile.chain_window))
+				var later_hit_multiplier := maxf(0.0, target_damage_total - first_hit_damage) / maxf(later_hit_damage, 0.000001)
+				for hit_index in range(1, damage_scaling.size()):
+					damage_scaling[hit_index] = float(damage_scaling[hit_index]) * later_hit_multiplier
+				combo_profile.damage_scaling = damage_scaling
+				adjusted.combo_profile = combo_profile
+			_:
+				adjusted[attribute_id] = target_value
 		final_total += rating
 	assert(is_equal_approx(final_total, target_total), "creature profile attribute budget must be exactly conserved")
 	return adjusted
+
+
+func _creature_capacity_source_value(profile: Dictionary, attribute_id: String) -> float:
+	if attribute_id == "recovery":
+		var attack_profile: Dictionary = profile.attack_profile
+		return maxf(0.0, float(attack_profile.duration) - float(attack_profile.windup) - float(attack_profile.impact))
+	if attribute_id == "combo_potential":
+		var combo_profile: Dictionary = profile.combo_profile
+		var total_damage := 0.0
+		for hit_damage in combo_profile.damage_scaling:
+			total_damage += float(hit_damage)
+		return total_damage * (1.0 + float(combo_profile.chain_window))
+	return float(profile.get(attribute_id, 0.0))
 
 
 func _active_class_mechanics() -> Array:
@@ -830,8 +868,8 @@ func _simulation_state_hash() -> String:
 		"capacity_rules": [class_capacity_normalization_enabled, float(class_capacity.get("total_points", 15.0)), float(creature_capacity.get("total_points", 15.0))],
 		"energy": [_quantize_sim_value(player_energy), _quantize_sim_value(rival_energy), float(energy_rules.get("maximum_energy", 100.0)), float(energy_rules.get("regeneration_per_second", 8.0)), float(energy_rules.get("special_cost", 30.0))],
 		"combat_profiles": [
-			[float(blue_fighter.get("max_hp", 0.0)), float(blue_fighter.get("base_damage", 0.0)), float(blue_fighter.get("special_damage", 0.0)), float(blue_fighter.get("speed", 0.0)), float(blue_fighter.get("reach", 0.0))],
-			[float(red_fighter.get("max_hp", 0.0)), float(red_fighter.get("base_damage", 0.0)), float(red_fighter.get("special_damage", 0.0)), float(red_fighter.get("speed", 0.0)), float(red_fighter.get("reach", 0.0))]
+			[float(blue_fighter.get("max_hp", 0.0)), float(blue_fighter.get("base_damage", 0.0)), float(blue_fighter.get("special_damage", 0.0)), float(blue_fighter.get("speed", 0.0)), float(blue_fighter.get("reach", 0.0)), float(blue_fighter.get("attack_profile", {}).get("duration", 0.0)), blue_fighter.get("combo_profile", {}).get("damage_scaling", [])],
+			[float(red_fighter.get("max_hp", 0.0)), float(red_fighter.get("base_damage", 0.0)), float(red_fighter.get("special_damage", 0.0)), float(red_fighter.get("speed", 0.0)), float(red_fighter.get("reach", 0.0)), float(red_fighter.get("attack_profile", {}).get("duration", 0.0)), red_fighter.get("combo_profile", {}).get("damage_scaling", [])]
 		],
 		"evolved": player_is_evolved,
 		"class_fused": class_fused,

@@ -139,20 +139,29 @@ def main() -> None:
     assert len(class_capacity["attributes"]) * class_capacity["minimum_rating"] <= class_capacity["total_points"] <= len(class_capacity["attributes"]) * class_capacity["maximum_rating"]
     assert 1.0 <= class_capacity["minimum_rating"] < class_capacity["maximum_rating"] <= 5.0
     creature_capacity = combat_tuning["creature_profile_capacity"]
-    creature_attributes = ["max_hp", "base_damage", "special_damage", "speed", "reach"]
+    creature_attributes = ["max_hp", "base_damage", "special_damage", "speed", "reach", "recovery", "combo_potential"]
     assert creature_capacity["normalization"] == "bounded_water_filling"
     assert creature_capacity["attributes"] == creature_attributes
     assert len(creature_attributes) * creature_capacity["minimum_rating"] <= creature_capacity["total_points"] <= len(creature_attributes) * creature_capacity["maximum_rating"]
     assert 1.0 <= creature_capacity["minimum_rating"] < creature_capacity["maximum_rating"] <= 5.0
     assert set(creature_capacity["input_ranges"]) == set(creature_attributes)
+    assert creature_capacity["directions"] == {"recovery": "lower_is_better", "combo_potential": "higher_is_better"}
     for attribute in creature_attributes:
         attribute_range = creature_capacity["input_ranges"][attribute]
-        observed_values = [float(fighter[attribute]) for fighter in roster_data["fighters"]]
-        assert attribute_range["minimum"] <= min(observed_values), f"{attribute} capacity minimum must contain roster data"
-        assert attribute_range["maximum"] >= max(observed_values), f"{attribute} capacity maximum must contain roster data"
-        if attribute != "max_hp":
-            assert attribute_range["minimum"] == min(observed_values), f"{attribute} capacity minimum must match roster data"
-            assert attribute_range["maximum"] == max(observed_values), f"{attribute} capacity maximum must match roster data"
+        def source_value(fighter: dict) -> float:
+            if attribute == "recovery":
+                attack = fighter["attack_profile"]
+                return max(0.0, float(attack["duration"]) - float(attack["windup"]) - float(attack["impact"]))
+            if attribute == "combo_potential":
+                combo = fighter["combo_profile"]
+                return sum(float(value) for value in combo["damage_scaling"]) * (1.0 + float(combo["chain_window"]))
+            return float(fighter[attribute])
+        observed_values = [source_value(fighter) for fighter in roster_data["fighters"]]
+        assert float(attribute_range["minimum"]) <= min(observed_values) + 1e-6, f"{attribute} capacity minimum must contain roster data"
+        assert float(attribute_range["maximum"]) >= max(observed_values) - 1e-6, f"{attribute} capacity maximum must contain roster data"
+        if attribute not in ("max_hp",):
+            assert abs(float(attribute_range["minimum"]) - min(observed_values)) <= 1e-6, f"{attribute} capacity minimum must match roster data"
+            assert abs(float(attribute_range["maximum"]) - max(observed_values)) <= 1e-6, f"{attribute} capacity maximum must match roster data"
         assert attribute_range["minimum"] < attribute_range["maximum"]
     energy_system = combat_tuning["energy_system"]
     assert energy_system["maximum_energy"] > 0.0

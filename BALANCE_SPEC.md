@@ -23,3 +23,7 @@ A matriz ampliada e repetida teve 432/432 partidas completas, zero timeout e SHA
 ## Vida no perfil de criatura (2026-12-04)
 
 `max_hp` passou a ser dado explícito no roster e rating dentro do orçamento de perfil de criatura, agora 15 pontos distribuídos entre vida, dano base/especial, velocidade e alcance. HP inicial, HP máximo do rival/equipe e teto de cura usam o valor ativo; jogo normal preserva 100 HP no roster atual, laboratório aplica perfil normalizado. Duas matrizes reproduzíveis: SHA-256 `b571fe1ef32f61da12cda1d3899a7aaeefc47fdc1c80a0c69b9c5fb7bfe70994`, 432/432 completas, zero timeout; duelo azul 168–120, equipe vermelho 95–49, 34 espelhos divergentes e 26 ICs de classe fora de 50%. Sinais mistos, gate não aprovado. O orçamento continua dividido e parcial.
+
+## Recuperação e combo no perfil de capacidade (2026-12-04)
+
+O perfil de criatura chegou a sete dimensões/21 pontos, incluindo recuperação calculada do intervalo pós-impacto (menor duração é maior rating) e potencial de combo (soma de dano escalado e janela). O runtime AI-only usa o rating para a duração do ataque e o dano dos hits posteriores. Duas matrizes: 432/432 completas, zero timeout, hash `1b83db4c868601083653c4858c5e562f71d663cca08748da2b469549e3597c97`; duelo vermelho 171–117, equipe vermelha 90–54, 39 espelhos divergentes. Resultado diagnóstico mantém viés e não aprova regra competitiva. Pools classe/criatura ainda separados; DPS/invulnerabilidade/cura/sinergias/passivos e modo competitivo real pendentes.

@@ -31,17 +31,27 @@ func _run() -> void:
 	for attribute in normalized_warrior.values():
 		assert(float(attribute) >= 1.0 and float(attribute) <= 5.0, "normalized class ratings must stay within their schema bounds")
 	var profile_capacity: Dictionary = arena.combat_tuning.creature_profile_capacity
+	var recovery_adjusted := false
+	var combo_adjusted := false
 	for fighter in arena.arena_roster:
 		var normalized_profile: Dictionary = arena._normalize_creature_profile(fighter)
 		var profile_total := 0.0
 		for attribute in profile_capacity.attributes:
 			var attribute_id := str(attribute)
 			var attribute_range: Dictionary = profile_capacity.input_ranges[attribute_id]
-			var rating := lerpf(float(profile_capacity.minimum_rating), float(profile_capacity.maximum_rating), (float(normalized_profile[attribute_id]) - float(attribute_range.minimum)) / (float(attribute_range.maximum) - float(attribute_range.minimum)))
-			assert(float(normalized_profile[attribute_id]) >= float(attribute_range.minimum) and float(normalized_profile[attribute_id]) <= float(attribute_range.maximum), "normalized creature profile must stay within source bounds")
+			var source_value: float = arena._creature_capacity_source_value(normalized_profile, attribute_id)
+			assert(source_value >= float(attribute_range.minimum) - 0.000001 and source_value <= float(attribute_range.maximum) + 0.000001, "normalized creature profile must stay within source bounds")
+			var normalized_input: float = (source_value - float(attribute_range.minimum)) / (float(attribute_range.maximum) - float(attribute_range.minimum))
+			if str(profile_capacity.directions.get(attribute_id, "higher_is_better")) == "lower_is_better":
+				normalized_input = 1.0 - normalized_input
+			var rating := lerpf(float(profile_capacity.minimum_rating), float(profile_capacity.maximum_rating), normalized_input)
 			profile_total += rating
 		assert(is_equal_approx(profile_total, float(profile_capacity.total_points)), "competitive creature profile normalization must conserve the configured budget")
 		assert(normalized_profile == arena._normalize_creature_profile(fighter), "creature profile normalization must be deterministic")
+		recovery_adjusted = recovery_adjusted or not is_equal_approx(float(normalized_profile.attack_profile.duration), float(fighter.attack_profile.duration))
+		combo_adjusted = combo_adjusted or normalized_profile.combo_profile.damage_scaling != fighter.combo_profile.damage_scaling
+	assert(recovery_adjusted, "creature capacity budget must apply its recovery rating to active attack duration")
+	assert(combo_adjusted, "creature capacity budget must apply combo potential to follow-up hit scaling")
 	arena.class_capacity_normalization_enabled = false
 	var active_fighter: Dictionary = arena.arena_roster[arena.player_species_index]
 	active_fighter.class_id = "guardian"

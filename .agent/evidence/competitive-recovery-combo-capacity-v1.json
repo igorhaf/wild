@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-04",
+  "budget_scope": "partial_creature_profile",
+  "normalization": "bounded_water_filling",
+  "total_points": 21.0,
+  "rating_bounds": [1.0, 5.0],
+  "attributes": ["max_hp", "base_damage", "special_damage", "speed", "reach", "recovery", "combo_potential"],
+  "source_metrics": {
+    "recovery": "attack_profile.duration - windup - impact; lower_is_better",
+    "combo_potential": "sum(combo_profile.damage_scaling) * (1 + chain_window); higher_is_better"
+  },
+  "runtime_application": {
+    "recovery": "adjust attack_profile.duration while preserving startup and impact",
+    "combo_potential": "adjust follow-up hit damage scaling while preserving first hit"
+  },
+  "matrix": {
+    "matches": 432,
+    "completed": 432,
+    "timeouts": 0,
+    "repeat_sha256": "1b83db4c868601083653c4858c5e562f71d663cca08748da2b469549e3597c97",
+    "duel_red_wins": 171,
+    "duel_blue_wins": 117,
+    "team_red_wins": 90,
+    "team_blue_wins": 54,
+    "side_mirror_divergences": 39
+  },
+  "verification": {
+    "make_test": "pass",
+    "content_validator": "pass",
+    "runtime_effect_smoke": "pass",
+    "repeat_runs_byte_identical": true
+  },
+  "gates": {
+    "unified_capacity_budget": "pending",
+    "client_competitive_mode": "pending",
+    "balance": "not_approved",
+    "100000_combat_lab": "pending"
+  }
+}

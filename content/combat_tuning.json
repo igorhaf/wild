@@ -30,17 +30,23 @@
     "attributes": ["attack", "defense", "mobility", "control", "support"]
   },
   "creature_profile_capacity": {
-    "total_points": 15.0,
+    "total_points": 21.0,
     "minimum_rating": 1.0,
     "maximum_rating": 5.0,
     "normalization": "bounded_water_filling",
-    "attributes": ["max_hp", "base_damage", "special_damage", "speed", "reach"],
+    "attributes": ["max_hp", "base_damage", "special_damage", "speed", "reach", "recovery", "combo_potential"],
     "input_ranges": {
       "max_hp": {"minimum": 80.0, "maximum": 120.0},
       "base_damage": {"minimum": 11.0, "maximum": 16.0},
       "special_damage": {"minimum": 19.0, "maximum": 27.0},
       "speed": {"minimum": 132.0, "maximum": 205.0},
-      "reach": {"minimum": 90.0, "maximum": 108.0}
+      "reach": {"minimum": 90.0, "maximum": 108.0},
+      "recovery": {"minimum": 0.22, "maximum": 0.28},
+      "combo_potential": {"minimum": 2.6442, "maximum": 2.9768}
+    },
+    "directions": {
+      "recovery": "lower_is_better",
+      "combo_potential": "higher_is_better"
     }
   },
   "energy_system": {
