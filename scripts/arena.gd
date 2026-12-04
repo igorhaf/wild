@@ -558,7 +558,7 @@ func _apply_element_status(target: String, status: String) -> void:
 				rival.position = rival.position.move_toward(player.position, 34.0)
 		"renew":
 			var previous_player_hp := player_hp
-			player_hp = minf(100.0, player_hp + _class_healing_amount(8.0, _current_class_stats()))
+			player_hp = minf(float(player_team[0].max_hp), player_hp + _class_healing_amount(8.0, _current_class_stats()))
 			_telemetry_add("blue_healing", player_hp - previous_player_hp)
 		"armor":
 			player_status_timers[status] = 4.0
@@ -585,7 +585,7 @@ func _apply_element_status_to_combatant(combatant: Dictionary, status: String) -
 			var pulled: Node2D = combatant.node
 			pulled.position = pulled.position.move_toward(player.position, 34.0)
 		"renew":
-			player_hp = minf(100.0, player_hp + _class_healing_amount(8.0, _current_class_stats()))
+			player_hp = minf(float(player_team[0].max_hp), player_hp + _class_healing_amount(8.0, _current_class_stats()))
 		"armor":
 			player_status_timers[status] = 4.0
 
@@ -630,7 +630,7 @@ func _apply_class_mechanic(mechanic: Dictionary, target_hit: bool, target: Dicti
 				special_cd = maxf(0.0, special_cd - float(mechanic.cooldown_refund))
 			"renewal_pulse":
 				var previous_player_hp := player_hp
-				player_hp = minf(100.0, player_hp + _class_healing_amount(float(mechanic.heal), _current_class_stats()))
+				player_hp = minf(float(player_team[0].max_hp), player_hp + _class_healing_amount(float(mechanic.heal), _current_class_stats()))
 				_telemetry_add("blue_healing", player_hp - previous_player_hp)
 				player_status_timers.erase("burn")
 				player_status_timers.erase("slow")
@@ -827,11 +827,11 @@ func _simulation_state_hash() -> String:
 			"blue": [str(blue_fighter.class_id), str(blue_fighter.class_partner_id), str(blue_fighter.element_id), str(blue_fighter.element_partner_id), class_fused, element_fused],
 			"red": [str(red_fighter.get("class_id", "")), str(red_fighter.get("class_partner_id", "")), str(red_fighter.get("element_id", "")), str(red_fighter.get("element_partner_id", "")), rival_class_fused, rival_element_fused]
 		},
-		"capacity_rules": [class_capacity_normalization_enabled, float(class_capacity.get("total_points", 15.0)), float(creature_capacity.get("total_points", 12.0))],
+		"capacity_rules": [class_capacity_normalization_enabled, float(class_capacity.get("total_points", 15.0)), float(creature_capacity.get("total_points", 15.0))],
 		"energy": [_quantize_sim_value(player_energy), _quantize_sim_value(rival_energy), float(energy_rules.get("maximum_energy", 100.0)), float(energy_rules.get("regeneration_per_second", 8.0)), float(energy_rules.get("special_cost", 30.0))],
 		"combat_profiles": [
-			[float(blue_fighter.get("base_damage", 0.0)), float(blue_fighter.get("special_damage", 0.0)), float(blue_fighter.get("speed", 0.0)), float(blue_fighter.get("reach", 0.0))],
-			[float(red_fighter.get("base_damage", 0.0)), float(red_fighter.get("special_damage", 0.0)), float(red_fighter.get("speed", 0.0)), float(red_fighter.get("reach", 0.0))]
+			[float(blue_fighter.get("max_hp", 0.0)), float(blue_fighter.get("base_damage", 0.0)), float(blue_fighter.get("special_damage", 0.0)), float(blue_fighter.get("speed", 0.0)), float(blue_fighter.get("reach", 0.0))],
+			[float(red_fighter.get("max_hp", 0.0)), float(red_fighter.get("base_damage", 0.0)), float(red_fighter.get("special_damage", 0.0)), float(red_fighter.get("speed", 0.0)), float(red_fighter.get("reach", 0.0))]
 		],
 		"evolved": player_is_evolved,
 		"class_fused": class_fused,
@@ -867,7 +867,7 @@ func _team_state_signature(team: Array[Dictionary]) -> Array:
 		var position := _combatant_position(combatant)
 		signature.append([
 			str(combatant.id), str(combatant.team), int(combatant.fighter_index), _quantize_sim_value(position.x), _quantize_sim_value(position.y),
-			_quantize_sim_value(_combatant_hp(combatant)),
+			_quantize_sim_value(_combatant_hp(combatant)), _quantize_sim_value(float(combatant.max_hp)),
 			_quantize_sim_value(float(combatant.attack_cooldown)),
 			_quantize_sim_value(float(combatant.attack_windup)),
 			_quantize_sim_value(float(combatant.hitstun)),
@@ -1066,7 +1066,7 @@ func _set_arena_team_size(requested_size: int) -> void:
 	free_training_mode = false
 	rival_team[0].id = str(arena_roster[1].id)
 	rival_team[0].fighter_index = 1
-	rival_team[0].max_hp = 100.0
+	rival_team[0].max_hp = float(arena_roster[int(rival_team[0].fighter_index)].max_hp)
 	rival.name = "Brambleback"
 	rival_sprite.texture = load(str(arena_roster[1].get("idle_animation", arena_roster[1].texture)))
 	rival_sprite.hframes = 4 if arena_roster[1].has("idle_animation") else 1
@@ -1224,6 +1224,7 @@ func _set_ai_only_mode(blue_fighter_index: int = -1, red_fighter_index: int = -1
 		player_species_index = posmod(blue_fighter_index, arena_roster.size())
 		player_team[0].fighter_index = player_species_index
 		player_team[0].id = str(arena_roster[player_species_index].id)
+		player_team[0].max_hp = float(arena_roster[player_species_index].max_hp)
 		_update_player_appearance()
 	var rival_fighter_index := posmod(red_fighter_index, arena_roster.size()) if red_fighter_index >= 0 else (player_species_index + 1) % arena_roster.size()
 	rival_team[0].fighter_index = rival_fighter_index
@@ -1236,7 +1237,7 @@ func _set_ai_only_mode(blue_fighter_index: int = -1, red_fighter_index: int = -1
 	_refresh_combatant_registry()
 	ai_blue_agent = CombatAgentScript.new(blue_style, _combat_agent_seed(str(arena_roster[player_species_index].id), blue_style, agent_seed))
 	ai_red_agent = CombatAgentScript.new(red_style, _combat_agent_seed(str(arena_roster[rival_fighter_index].id), red_style, agent_seed))
-	rival_team[0].max_hp = 100.0
+	rival_team[0].max_hp = float(arena_roster[rival_fighter_index].max_hp)
 	rival.name = str(arena_roster[rival_fighter_index].id)
 	rival_sprite.texture = load(str(arena_roster[rival_fighter_index].get("idle_animation", arena_roster[rival_fighter_index].texture)))
 	rival_sprite.hframes = 4 if arena_roster[rival_fighter_index].has("idle_animation") else 1
@@ -1422,7 +1423,7 @@ func _update_training_dummy(delta: float) -> void:
 
 
 func _reset_training_session() -> void:
-	player_hp = 100.0
+	player_hp = float(player_team[0].max_hp)
 	rival_hp = float(rival_team[0].max_hp)
 	player_has_engaged = false
 	hitstop_ticks_remaining = 0
@@ -1581,6 +1582,7 @@ func _advance_tournament() -> void:
 		player_species_index = tournament_original_player_species_index
 		player_team[0].fighter_index = player_species_index
 		player_team[0].id = str(arena_roster[player_species_index].id)
+		player_team[0].max_hp = float(arena_roster[player_species_index].max_hp)
 		_update_player_appearance()
 		_update_hud()
 		message_label.text = "TOURNAMENT CHAMPION · %s" % str(champion.get("creature_id", champion_id)).replace("_", " ").to_upper()
@@ -1613,6 +1615,7 @@ func _launch_tournament_match(match_id: String) -> void:
 		player_species_index = _fighter_index_for_id(str(_tournament_participant(blue_id).creature_id))
 		player_team[0].fighter_index = player_species_index
 		player_team[0].id = str(arena_roster[player_species_index].id)
+		player_team[0].max_hp = float(arena_roster[player_species_index].max_hp)
 		_update_player_appearance()
 		_configure_rival_roster_fighter(_fighter_index_for_id(str(_tournament_participant(red_id).creature_id)))
 		_reset_match()
@@ -1693,7 +1696,7 @@ func _configure_rival_roster_fighter(fighter_index: int) -> void:
 	var fighter: Dictionary = arena_roster[safe_index]
 	rival_team[0].fighter_index = safe_index
 	rival_team[0].id = str(fighter.id)
-	rival_team[0].max_hp = 100.0
+	rival_team[0].max_hp = float(fighter.max_hp)
 	rival.name = str(fighter.id)
 	rival_sprite.texture = load(str(fighter.get("idle_animation", fighter.texture)))
 	rival_sprite.hframes = 4 if fighter.has("idle_animation") else 1
@@ -1711,7 +1714,8 @@ func _refresh_combatant_registry() -> void:
 
 func _make_primary_combatant(node: Node2D, sprite: Sprite2D, team_id: String, fighter_index: int) -> Dictionary:
 	var facing := 1.0 if team_id == "blue" else -1.0
-	return {"id":str(arena_roster[fighter_index].id), "team":team_id, "fighter_index":fighter_index, "node":node, "sprite":sprite, "primary":true, "hp":100.0, "max_hp":100.0, "spawn_position":node.position, "initial_facing":facing, "attack_cooldown":0.0, "attack_windup":0.0, "hitstun":0.0, "knockdown":0.0, "recovery_invulnerability":0.0, "facing":facing}
+	var maximum_hp := float(arena_roster[fighter_index].get("max_hp", 100.0))
+	return {"id":str(arena_roster[fighter_index].id), "team":team_id, "fighter_index":fighter_index, "node":node, "sprite":sprite, "primary":true, "hp":maximum_hp, "max_hp":maximum_hp, "spawn_position":node.position, "initial_facing":facing, "attack_cooldown":0.0, "attack_windup":0.0, "hitstun":0.0, "knockdown":0.0, "recovery_invulnerability":0.0, "facing":facing}
 
 
 func _create_support_combatant(fighter_index: int, team_id: String, spawn: Vector2, faces_left: bool) -> Dictionary:
@@ -1731,7 +1735,8 @@ func _create_support_combatant(fighter_index: int, team_id: String, spawn: Vecto
 	node.add_child(sprite)
 	var initial_facing := -1.0 if faces_left else 1.0
 	var support_agent = CombatAgentScript.new("support", _combat_agent_seed(str(fighter.id), "support_%s" % team_id, fighter_index + 1))
-	return {"id":str(fighter.id), "team":team_id, "fighter_index":fighter_index, "node":node, "sprite":sprite, "primary":false, "hp":100.0, "max_hp":100.0, "spawn_position":spawn, "initial_facing":initial_facing, "attack_cooldown":0.6, "attack_windup":0.0, "attack_damage":7.0, "hitstun":0.0, "facing":initial_facing, "animation_time":0.0, "knockdown":0.0, "recovery_invulnerability":0.0, "status_timers":{}, "burn_tick":0.0, "support_agent":support_agent, "support_cooldown":0.0}
+	var maximum_hp := float(fighter.get("max_hp", 100.0))
+	return {"id":str(fighter.id), "team":team_id, "fighter_index":fighter_index, "node":node, "sprite":sprite, "primary":false, "hp":maximum_hp, "max_hp":maximum_hp, "spawn_position":spawn, "initial_facing":initial_facing, "attack_cooldown":0.6, "attack_windup":0.0, "attack_damage":7.0, "hitstun":0.0, "facing":initial_facing, "animation_time":0.0, "knockdown":0.0, "recovery_invulnerability":0.0, "status_timers":{}, "burn_tick":0.0, "support_agent":support_agent, "support_cooldown":0.0}
 
 
 func _combatant_hp(combatant: Dictionary) -> float:
@@ -3049,7 +3054,12 @@ func _tick_player_dash_animation(delta: float) -> void:
 func _cycle_player_creature() -> void:
 	if tournament_active or ended or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding:
 		return
+	var health_ratio := player_hp / maxf(1.0, float(player_team[0].max_hp))
 	player_species_index = (player_species_index + 1) % arena_roster.size()
+	player_team[0].fighter_index = player_species_index
+	player_team[0].id = str(arena_roster[player_species_index].id)
+	player_team[0].max_hp = float(arena_roster[player_species_index].max_hp)
+	player_hp = clampf(health_ratio * float(player_team[0].max_hp), 0.0, float(player_team[0].max_hp))
 	get_node("/root/GameState").selected_creature_id = str(_current_fighter().id)
 	class_fused = false
 	element_fused = false
@@ -3330,9 +3340,9 @@ func _reset_match() -> void:
 		"red_healing": 0.0,
 		"red_support_actions": 0
 	}
-	player_hp = 100.0
+	player_hp = float(player_team[0].max_hp)
 	player_energy = float(_energy_rules().get("maximum_energy", 100.0))
-	rival_hp = float(rival_team[0].max_hp) if boss_challenge_mode and not rival_team.is_empty() else 100.0
+	rival_hp = float(rival_team[0].max_hp) if not rival_team.is_empty() else 100.0
 	rival_energy = float(_energy_rules().get("maximum_energy", 100.0))
 	player_has_engaged = false
 	berserker_stacks = 0

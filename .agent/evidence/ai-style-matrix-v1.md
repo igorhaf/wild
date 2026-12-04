@@ -1,30 +1,28 @@
-# Matriz AI-only: capacidade parcial e economia de energia v12
+# Matriz AI-only: orçamento parcial de capacidade v13
 
 Data: 2026-12-04
 
 Relatório: `ai-style-matrix-v1.json`
 
-SHA-256: `e379509a7190ced9cf2d77d27b902d5e33ce3c765943e128bf7a23e5b55f5e91`
+SHA-256: `b571fe1ef32f61da12cda1d3899a7aaeefc47fdc1c80a0c69b9c5fb7bfe70994`
 
 ## Regras experimentais
 
-Os cinco ratings de classe (`attack`, `defense`, `mobility`, `control`, `support`) têm orçamento separado de 15 pontos, ratings 1–5. Os atributos do perfil de criatura (`base_damage`, `special_damage`, `speed`, `reach`) têm orçamento separado de 12 pontos, também ratings 1–5. Ambas as projeções usam `bounded_water_filling`; perfis de criatura são convertidos dos limites do roster, normalizados antes da arena AI-only e reconvertidos. A regra e os perfis aparecem no hash de simulação.
+O runner aplica três modelos parciais: 15 pontos em cinco ratings de classe; 15 pontos em cinco atributos de criatura (`max_hp`, `base_damage`, `special_damage`, `speed`, `reach`); e uma economia de energia independente (máximo 100, regeneração 5/s, custo-base de Element Burst 30, modificado por fusão). As duas projeções de ratings usam `bounded_water_filling`, soma conservada, faixas de 1–5 e conversão de criatura entre ratings e os intervalos definidos em `combat_tuning.json`. A vida máxima é um atributo real do roster e governa a vida inicial e a cura; o elenco não normalizado mantém 100 HP por criatura. O runner aplica perfis normalizados antes da arena; perfis, regras e recursos fazem parte do hash.
 
-Element Burst usa energia como runtime: máximo 100, regeneração de 5 por segundo e custo-base de 30 por uso, multiplicado pelo fator de custo da fusão de classe. A regra bloqueia uso insuficiente, aplica-se a azul e vermelho e entra no hash/telemetria. Energia ainda não faz parte de um orçamento total de capacidade.
-
-Faltam orçamento/configuração de HP, energia dentro do orçamento total, recuperação, DPS/combo, invulnerabilidade, cura e custos de passivos/sinergias. O modelo segue somente no laboratório AI-only; não há modo competitivo normalizado do cliente ou loadouts emprestados. O torneio público não usa estas regras.
+Ainda não existe um orçamento total unificado. Energia está fora dos pontos; faltam capacidade de HP alinhada ao orçamento, recuperação, DPS, potencial de combo, invulnerabilidade, cura como rating, sinergias e efeitos passivos. Cliente não oferece modo competitivo normalizado ou loadouts emprestados; torneio público não usa o laboratório.
 
 ## Amostra e diagnóstico
 
-Matriz a 60 Hz: 288 duelos base/fundidos e 144 partidas 2v2; **432/432 completas, zero timeout**. Cobertura estratificada contém todas as 66 fusões de classe e 66 elementais. Duas execuções finais produziram JSON byte-idêntico, SHA-256 `e379509a7190ced9cf2d77d27b902d5e33ce3c765943e128bf7a23e5b55f5e91`.
+A 60 Hz: 288 duelos base/fundidos e 144 lutas 2v2, **432/432 completas, zero timeout**; cobertura das 66 fusões de classe e 66 elementais. Duas execuções produziram JSON byte-idêntico, SHA-256 `b571fe1ef32f61da12cda1d3899a7aaeefc47fdc1c80a0c69b9c5fb7bfe70994`.
 
-- Duelo: 179 vitórias vermelhas, 109 azuis; 103/144 pares espelhados mantiveram o vencedor por criatura e 41 divergiram.
-- Equipe: 95 vitórias vermelhas, 49 azuis; suporte registrou 179 ações e 2.031,802103 HP curados.
-- Totais de Element Burst na matriz: 735 usos em duelos e equipes; energia gasta registrada em cada lado, com custo de fusão aplicado.
-- 48 pares classe-elemento cobertos; 22 intervalos de classe com IC Wilson não ajustado sem 50%.
+- Duelos: 168 vitórias azuis e 120 vermelhas; 110/144 espelhos mantiveram o vencedor por criatura e 34 divergiram.
+- Equipes: 49 vitórias azuis e 95 vermelhas; 179 ações de suporte, 2.031,802103 HP curados.
+- 48 pares classe-elemento; 26 intervalos de classe com IC Wilson não ajustado sem 50%.
+- A nova vida de perfil coincide com o orçamento de cinco atributos. Mudanças em resultados frente à matriz anterior são diagnósticas; bot, conteúdo e amostra continuam limitados.
 
-Os resultados de vitória são iguais aos da matriz anterior à economia de energia. Esse diagnóstico não prova equilíbrio: os agentes e a amostra são limitados, e o viés vermelho continua. Nenhum tuning foi aplicado para forçar paridade.
+Há sinais mistos: menos espelhos divergentes (34 vs. 41 na execução anterior), mas mais intervalos de classe fora de 50% (26 vs. 22). Isso não aprova balanceamento humano e não motivou tuning adicional.
 
 ## Verificação e limites
 
-Smoke de classe/energia, `make test`, validação de conteúdo e assets/proveniência passaram. Nenhum gate de balanceamento, capacidade completa, multiplayer ou distribuição foi aprovado. A matriz pré-energia está em `ai-style-matrix-v11.md/json`; v10 preserva a execução anterior com orçamento apenas de classe.
+`make test` passou; smoke e validador verificam soma, bounds, vida inicial aplicada e limites do roster. Gate de balanceamento, capacidade total, multiplayer e distribuição não aprovado. Evidência pré-vida em `ai-style-matrix-v12.md/json`; v11 pré-energia; v10 preserva a matriz com apenas o orçamento parcial de classe.

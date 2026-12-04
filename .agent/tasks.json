@@ -981,6 +981,28 @@
       ],
       "acceptance": "Add configured energy maximum, regeneration and Element Burst cost; charge both player and red AI, prevent casts without energy, apply class-fusion cost modifiers, expose HUD/telemetry/hash state, and validate resource bounds. Verify smoke, full make test and the 432-bout lab twice byte-identically. Treat tuning and balance as provisional.",
       "evidence": ".agent/evidence/energy-economy-v1.md/json; .agent/evidence/ai-style-matrix-v1.md/json; make test"
+    },
+    {
+      "id": "arena.creature_health_capacity_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.energy_economy_v1",
+        "arena.class_capacity_normalizer_v1"
+      ],
+      "files": [
+        "content/arena_roster.json",
+        "content/combat_tuning.json",
+        "scripts/arena.gd",
+        "tools/run_ai_style_matrix.gd",
+        "tools/validate_content.py",
+        "tests/class_mechanics_smoke.gd",
+        ".agent/evidence/competitive-health-capacity-v1.md",
+        ".agent/evidence/competitive-health-capacity-v1.json",
+        ".agent/evidence/ai-style-matrix-v1.md",
+        ".agent/evidence/ai-style-matrix-v1.json"
+      ],
+      "acceptance": "Add explicit max_hp to every arena creature, include it as the fifth rating in a 15-point creature-profile budget, anchor and validate ranges, apply the normalized value to initial HP/healing/team totals, include it in simulation hash, and assert both sides in AI lab. Run full make test and repeated 432-match matrix. Keep capacity partial and balance unapproved.",
+      "evidence": ".agent/evidence/competitive-health-capacity-v1.md/json; .agent/evidence/ai-style-matrix-v1.md/json; make test"
     }
   ]
 }

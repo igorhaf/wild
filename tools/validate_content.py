@@ -139,7 +139,7 @@ def main() -> None:
     assert len(class_capacity["attributes"]) * class_capacity["minimum_rating"] <= class_capacity["total_points"] <= len(class_capacity["attributes"]) * class_capacity["maximum_rating"]
     assert 1.0 <= class_capacity["minimum_rating"] < class_capacity["maximum_rating"] <= 5.0
     creature_capacity = combat_tuning["creature_profile_capacity"]
-    creature_attributes = ["base_damage", "special_damage", "speed", "reach"]
+    creature_attributes = ["max_hp", "base_damage", "special_damage", "speed", "reach"]
     assert creature_capacity["normalization"] == "bounded_water_filling"
     assert creature_capacity["attributes"] == creature_attributes
     assert len(creature_attributes) * creature_capacity["minimum_rating"] <= creature_capacity["total_points"] <= len(creature_attributes) * creature_capacity["maximum_rating"]
@@ -148,8 +148,11 @@ def main() -> None:
     for attribute in creature_attributes:
         attribute_range = creature_capacity["input_ranges"][attribute]
         observed_values = [float(fighter[attribute]) for fighter in roster_data["fighters"]]
-        assert attribute_range["minimum"] == min(observed_values), f"{attribute} capacity minimum must match roster data"
-        assert attribute_range["maximum"] == max(observed_values), f"{attribute} capacity maximum must match roster data"
+        assert attribute_range["minimum"] <= min(observed_values), f"{attribute} capacity minimum must contain roster data"
+        assert attribute_range["maximum"] >= max(observed_values), f"{attribute} capacity maximum must contain roster data"
+        if attribute != "max_hp":
+            assert attribute_range["minimum"] == min(observed_values), f"{attribute} capacity minimum must match roster data"
+            assert attribute_range["maximum"] == max(observed_values), f"{attribute} capacity maximum must match roster data"
         assert attribute_range["minimum"] < attribute_range["maximum"]
     energy_system = combat_tuning["energy_system"]
     assert energy_system["maximum_energy"] > 0.0

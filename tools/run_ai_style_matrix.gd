@@ -35,6 +35,15 @@ func _run() -> void:
 	arena.set_physics_process(false)
 	arena.ambience_player.stop()
 	arena.impact_player.stop()
+	var profile_capacity: Dictionary = arena.combat_tuning.creature_profile_capacity
+	for fighter in arena.arena_roster:
+		var capacity_total := 0.0
+		for attribute in profile_capacity.attributes:
+			var attribute_id := str(attribute)
+			var attribute_range: Dictionary = profile_capacity.input_ranges[attribute_id]
+			var rating := lerpf(float(profile_capacity.minimum_rating), float(profile_capacity.maximum_rating), (float(fighter[attribute_id]) - float(attribute_range.minimum)) / (float(attribute_range.maximum) - float(attribute_range.minimum)))
+			capacity_total += rating
+		assert(is_equal_approx(capacity_total, float(profile_capacity.total_points)), "AI lab must apply the exact creature profile budget to every roster entry")
 	for style_index in CombatAgentScript.SUPPORTED_STYLES.size():
 		var style_id: String = CombatAgentScript.SUPPORTED_STYLES[style_index]
 		var matchup_index := 0
@@ -215,6 +224,8 @@ func _play_match(arena, roster: Array, blue_index: int, red_index: int, style_id
 	arena.class_fused = false
 	arena.element_fused = false
 	arena._set_ai_only_mode(blue_index, red_index, style_id, style_id, 2026, team_size)
+	assert(is_equal_approx(arena.player_hp, float(arena.arena_roster[blue_index].max_hp)), "AI lab blue starting health must use normalized creature health")
+	assert(is_equal_approx(arena.rival_hp, float(arena.arena_roster[red_index].max_hp)), "AI lab red starting health must use normalized creature health")
 	arena.class_fused = not blue_class_fusion.is_empty()
 	arena.element_fused = not blue_element_fusion.is_empty()
 	arena.rival_class_fused = not red_class_fusion.is_empty()

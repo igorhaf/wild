@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-04",
+  "normalization": "bounded_water_filling",
+  "budget_scope": "creature_profile_only_partial",
+  "total_points": 15.0,
+  "rating_bounds": [1.0, 5.0],
+  "attributes": ["max_hp", "base_damage", "special_damage", "speed", "reach"],
+  "health": {
+    "roster_base_hp": 100.0,
+    "normalized_input_range": [80.0, 120.0],
+    "used_for_initial_hp": true,
+    "used_for_healing_cap": true,
+    "used_for_team_health_total": true
+  },
+  "matrix": {
+    "matches": 432,
+    "completed": 432,
+    "timeouts": 0,
+    "repeat_sha256": "b571fe1ef32f61da12cda1d3899a7aaeefc47fdc1c80a0c69b9c5fb7bfe70994",
+    "duel_blue_wins": 168,
+    "duel_red_wins": 120,
+    "team_blue_wins": 49,
+    "team_red_wins": 95,
+    "side_mirror_divergences": 34,
+    "class_intervals_outside_50pct": 26
+  },
+  "verification": {
+    "make_test": "pass",
+    "content_validator": "pass",
+    "runner_profile_sum_and_hp_assertions": "pass",
+    "repeat_runs_byte_identical": true
+  },
+  "gates": {
+    "unified_capacity_budget": "pending",
+    "competitive_client_mode": "pending",
+    "balance": "not_approved",
+    "100000_combat_lab": "pending"
+  }
+}
