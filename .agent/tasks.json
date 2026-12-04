@@ -866,6 +866,22 @@
       ],
       "acceptance": "Emit a deterministic, replayable tick/event trace for both orientations of a mirrored 2v2 projectile matchup, including target identity/distance, HP, statuses, projectiles and support telemetry. Verify the two matches complete and repeated trace JSON is byte-identical. Does not claim root-cause isolation or balance.",
       "evidence": ".agent/evidence/ai-team-nearest-target-trace-v1.md/json; two make trace-team-target runs"
+    },
+    {
+      "id": "arena.ai_ranged_disengage_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.team_target_trace_v1",
+        "arena.long_range_projectile_v1"
+      ],
+      "files": [
+        "scripts/arena.gd",
+        "tools/trace_ai_team_target.gd",
+        ".agent/evidence/ai-team-nearest-target-trace-v1.json",
+        ".agent/evidence/ai-style-matrix-v1.json"
+      ],
+      "acceptance": "Allow the red AI long-range style to execute its genuine retreat movement below its minimum projectile distance even when its melee hitbox intersects. Instrument real decisions, verify mirrored trace disengagement in both orientations, rerun the complete matrix twice and run make test. This behavioral correction does not claim overall combat balance.",
+      "evidence": ".agent/evidence/ai-team-nearest-target-trace-v1.md/json; .agent/evidence/ai-style-matrix-v1.md/json; make test"
     }
   ]
 }

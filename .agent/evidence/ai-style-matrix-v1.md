@@ -1,34 +1,33 @@
-# Laboratório AI-only com fusões, projéteis e equipes v7
+# Laboratório AI-only com fusões, equipes e recuo de longa distância v8
 
 Data: 2026-12-04
-Implementação da seleção de alvo: `6429f73`
+Implementação: `1e9884d`
 Relatório: `ai-style-matrix-v1.json`
-SHA-256: `ce891e76f7d6068f98750ae139d74a97e3f24f6fe823db74ccb33203164541c9`
+SHA-256: `bd173e66533b691fa18a07814fb0fec7d4b05b0785c140edcc279aed44928118`
 
 ## Carga verificada
 
-Matriz determinística em 60 Hz com 12 estilos. Duelos 1v1 com loadouts base e fundidos: 288 combates. Equipes AI-only 2v2 com suporte autônomo: 144 combates, organizados em 12 estilos × seis pares de criaturas × duas orientações. Total **432/432 completos, sem timeout**. A carga de equipe cobre 12 classes e 12 elementos. Duas execuções completas produziram JSON byte-idêntico.
-
-O líder vermelho agora decide em relação ao oponente ativo mais próximo, como o líder azul, preservando o snapshot de tick-start quando o alvo é o oponente primário 1v1. Isso evita limitar a decisão de alvo à criatura primária quando há companheiros ativos.
+Matriz determinística em 60 Hz com 12 estilos. Duelos 1v1 de loadouts-base/fundidos: 288 combates; equipes AI-only 2v2 com suporte: 144 combates (12 estilos × 6 pares × 2 orientações). Total: **432/432 completos, zero timeout**. A matriz de equipe inclui todas as 12 classes e 12 elementos. Duas execuções foram byte-idênticas.
 
 ## Resultado e alertas
 
-- Duelos: 115/144 pares espelhados invariantes; 29 divergentes.
-- Equipes: 43/72 vencedores mudaram de lado entre cada par espelhado; 29/72 continuaram favorecendo o mesmo lado.
-- Vitórias 2v2: azul 49, vermelho 95 — forte vantagem vermelha, ainda sem causa isolada.
-- Telemetria 2v2: 171 ações de suporte; 2.036,148705 HP curados.
-- Partidas não resolvidas no total: 0.
-- Cobertura cíclica de fusões dos duelos: 66/66 fusões de classe e 66/66 elementais.
-- Projéteis long range no recorte anterior n=24: 419 disparos/411 acertos (98,1%); precisa de contrajogo e amostra maior.
+- Duelos: 115/144 pares espelhados invariantes, 29 divergentes.
+- Equipes: 44/72 resultados espelhados trocaram vencedor de lado; 28/72 mantiveram o lado vencedor.
+- Vitórias 2v2: 48 azuis, 96 vermelhas — vantagem vermelha forte e não explicada.
+- Telemetria 2v2: 167 ações de suporte, 1.990,415184 HP curados.
+- Projéteis long range no recorte n=24 anterior: 419 disparos/411 acertos (98,1%); diagnóstico insuficiente para tuning.
 
-O benchmark anterior, que mantinha a decisão vermelha concentrada no primário, registrou 102 vitórias azuis/42 vermelhas. A alteração de alvo deslocou o viés para 49/95. Essa sensibilidade reforça a necessidade de trace e investigação de regras por ator; não é um ajuste de balanceamento nem prova de equilíbrio. Nenhum gate foi aprovado.
+## Correção observada
 
-## Testes
+Trace por decisão revelou que o líder vermelho só consultava movimento quando a hitbox corpo a corpo não alcançava o alvo. A política `long_range` portanto não recuava quando o alvo entrava abaixo de 145 unidades, se a hitbox melee já intersectava. Agora o líder vermelho executa o recuo da política nesta faixa; limite mínimo usa `AI_PROJECTILE_MIN_RANGE`. A telemetria de decisão está desligada por padrão e habilitada apenas pelo runner de trace.
 
-- `make benchmark-styles` repetido: 432/432 partidas completas, 0 timeout; saída JSON SHA-256 acima.
-- `make test`: PASS — importação Godot, onze smokes de gameplay, validadores de ativos/proveniência e conteúdo.
-- Relatório integral: `.agent/evidence/ai-style-matrix-v1.json`.
+No trace do par espelhado Ember/River Otter, azul ainda venceu ambas. O vermelho passou de 2 para 6 disparos no primeiro confronto após a correção, e registrou 89/67 decisões de recuo nos dois lados espelhados; no segundo o vermelho continuou com 7 disparos. Em toda a matriz 2v2, o agregado passou de 49–95 para 48–96, variação pequena e sem explicação da vantagem geral. Isso valida comportamento de recuo em dois cenários; não prova equilíbrio.
 
-## Próxima unidade
+## Testes e evidências
 
-Investigar a assimetria de alvo/ação 2v2 usando traces por tick; estratificar nível/XP sob um teto explícito para estatísticas competitivas; ampliar contrajogo e amostras de projéteis; escalar o laboratório determinístico a pelo menos 100.000 combates. Modos casual/competitivo/livre e demais critérios obrigatórios continuam pendentes.
+- `make benchmark-styles` duas vezes: 432/432 completos, saída idêntica com SHA-256 acima.
+- `make trace-team-target` duas vezes: trace idêntico, SHA-256 `e2ca274c0b417af9ef7443eed999de4f5fd1e1b3249dabb0d18f5b36d00cc13a`. Ambos os confrontos completam; trace registra decisão real, alvo, direção, run, ação e estado RNG.
+- `make test`: PASS — import Godot, onze smokes de gameplay, validadores de assets/proveniência e conteúdo.
+- Trace: `.agent/evidence/ai-team-nearest-target-trace-v1.json` e `.md`.
+
+As 100.000 lutas, progressão estratificada, explicação da vantagem vermelha, validação humana e todos os gates seguem pendentes. Nenhum gate de equilíbrio foi aprovado.

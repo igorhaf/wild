@@ -1,25 +1,25 @@
-# Trace de alvo 2v2 — long range
+# Trace de decisões 2v2 — recuo de longa distância
 
 Data: 2026-12-04
-Ferramenta: `42c5034` (`make trace-team-target`)
-Trace JSON SHA-256: `973dcda956ba3d82d6adaff835141a0c3ecd2a6b705a16e69e4e86b3e2a57333`
+Ferramenta: `tools/trace_ai_team_target.gd`, execução `make trace-team-target`
+Implementação: `1e9884d`
+Trace JSON SHA-256: `e2ca274c0b417af9ef7443eed999de4f5fd1e1b3249dabb0d18f5b36d00cc13a`
 
-## Cenário
+## Cenário e campos
 
-Duas lutas reproduzíveis 2v2, estilo `long_range`, seed 2026, par Ember Fox/River Otter e classes/elementos espelhados (Guardian/Nature contra Berserker/Earth). Captura telemetria de cada ação ofensiva/suporte, HP, times, posições, estados, projéteis, alvo primário mais próximo e snapshots a cada 30 ticks. Duas execuções produziram o mesmo trace byte a byte.
+Duas partidas fixas em 60 Hz, estilo `long_range`, seed 2026, Ember Fox/River Otter e classes/elementos espelhados (Guardian/Nature contra Berserker/Earth). Cada decisão real registra tick, lado, fase (entrada de movimento, decisão de combate, movimento do rival ou suporte), ator/alvo e equipe, distância, vetor de movimento, execução/corrida, ataque/especial/projétil/guarda/suporte e estado RNG. Snapshots registram posições, HP, status e projéteis. A coleta fica desligada na partida normal.
 
-## Observações registradas
+## Achado e mudança
 
-- Ember no azul vs Otter no vermelho: azul venceu no tick 1575. Líder azul: 12 disparos/11 acertos; vermelho: 2/2. Um snapshot no tick 90 registra o alvo azul a 244,15 unidades e o alvo vermelho (apoio River Otter azul) a 183,60. No tick 270, esse alvo vermelho estava a 142,32, abaixo do alcance mínimo de projétil de 145.
-- Otter no azul vs Ember no vermelho: azul venceu no tick 1659. Líder azul: 12/12 projéteis; vermelho: 7/7. No tick 90, ambos escolheram Amber Beetle (apoio oposto) a aproximadamente 244–245 unidades.
-- Ambos os líderes permaneceram inicialmente nos pontos espelhados da arena; companheiros convergiram e começaram a troca de dano. O suporte em cada lado agiu uma vez por partida neste recorte.
+Antes da correção, o movimento do agente vermelho só era consultado quando `can_strike` era falso. Com alvo a menos de 145 unidades e hitbox melee intersectando, o `long_range` vermelho não recebia chance de recuar. A correção libera a decisão de movimento para o estilo `long_range` abaixo do limite de disparo, mesmo com interseção melee.
 
-Os dados mostram que a distância do alvo e sua seleção variam entre lados; o líder vermelho, em uma das orientações, passa a selecionar um alvo abaixo do alcance de disparo. O trace não captura a intenção interna completa de movimento do agente e não prova a causa raiz do viés nem que mirar/sair do alcance seja a única causa. Não alterar dano/alcance com base neste recorte.
+- Ember azul vs River Otter vermelho: partida completa em 1620 ticks; azul venceu. Azul disparou 12 (12 acertos), vermelho 6 (6 acertos); 89 decisões vermelhas de recuo em alcance curto.
+- River Otter azul vs Ember vermelho: completa em 1662 ticks; azul venceu. Azul disparou 12 (12 acertos), vermelho 7 (7 acertos); 67 decisões de recuo.
+- O trace inclui todas as 4.567 e 5.025 decisões de agente registradas em cada partida, além de 44 e 43 eventos ofensivos/telemetria.
+- Duas execuções de `make trace-team-target` deram JSON byte-idêntico.
 
-## Verificação
+A correção restaura o comportamento explícito de recuo em dois cenários. Ela não resolveu a vantagem global: matriz 2v2 após a mudança continua 48 vitórias azuis/96 vermelhas. Isso não é equilíbrio comprovado nem motivo para modificar dano. A causa da assimetria mais ampla segue em aberto.
 
-- `make trace-team-target` duas vezes; hash idêntico acima.
-- As duas partidas encerraram; nenhum timeout.
-- A primeira tentativa do script falhou em inferência de tipo para os totais de HP; os tipos foram declarados explicitamente e as duas execuções finais passaram.
+## Validação
 
-Próximo: registrar intents de movimento/decisão por tick e replicar o diagnóstico com mais pares, estilos e composições. A matriz de 432 partidas continua diagnóstica e o gate de equilíbrio permanece aberto.
+`make test` passou após a mudança: import Godot, onze smokes, validadores de assets/proveniência e conteúdo. Uma tentativa de compactar o trace encontrou incompatibilidade entre Array e TypedArray; o trace foi trocado para Array sem tipo, e as execuções finais passaram com os mesmos resultados.

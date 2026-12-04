@@ -1,3 +1,9 @@
+# Retomada — recuo de IA de longa distância
+
+- Última unidade `arena.ai_ranged_disengage_v1`, implementação `1e9884d`: líder vermelho pode recuar abaixo do alcance mínimo mesmo dentro da hitbox corpo a corpo. Trace decisional repetido e matriz repetida; 432/432 partidas completas, SHA-256 matriz `bd173e66533b691fa18a07814fb0fec7d4b05b0785c140edcc279aed44928118`; recuos verificados 89/67 em duas orientações. O viés global vermelho ainda é 96–48; nenhuma aprovação de balanceamento. `make test` passou. Evidência nos relatórios AI matrix e target trace.
+- Próximo: ampliar o trace a múltiplos estilos/pares e localizar o restante da assimetria; estratificar XP/níveis sob teto PvP; continuar laboratório até pelo menos 100.000 partidas completas.
+- Goal nativo ativo, separado de Orbit. Preservar `goal`; sem publicação/distribuição.
+
 # Retomada — trace 2v2
 
 - Última unidade `arena.team_target_trace_v1`, ferramenta `42c5034`: trace determinístico do par long-range Ember/Otter em duas orientações. Azul venceu ambas; líderes dispararam 12 vs 2 e 12 vs 7; alvo vermelho chegou a 142,32 unidades, abaixo do alcance de projétil 145. Duas execuções byte-idênticas (SHA-256 `973dcda956ba3d82d6adaff835141a0c3ecd2a6b705a16e69e4e86b3e2a57333`). A intenção de movimento não está no trace, então a causa não foi provada. Evidência `.agent/evidence/ai-team-nearest-target-trace-v1.md/json`.
