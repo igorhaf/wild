@@ -792,5 +792,14 @@
     "tools/run_ai_style_matrix.gd": "eb56721abcbeb71571ead078901dbdb47a7a2cd43cfd15bf389318abebd7fa97",
     "tests/ai_combat_benchmark_unit.py": "d770d5720a6da44e67002e43395d66e4cd583eeff681f81416c02a2673da8ad4",
     ".agent/evidence/ai-combat-benchmark-smoke.json": "b6538dac7d63fa44f9b408e5197e000669483a8ab06cf254fd1567bfd0000e74"
+  },
+  "active_execution": {
+    "kind": "resumable_combat_lab_100k",
+    "command": "make benchmark-combat-100k",
+    "session_id": 28807,
+    "manifest": ".agent/evidence/ai-combat-benchmark-progress.json",
+    "target_matches": 100000,
+    "last_observed_completed_matches": 1296,
+    "last_observed_utc": "2026-12-04 20:28:42 UTC"
   }
 }
