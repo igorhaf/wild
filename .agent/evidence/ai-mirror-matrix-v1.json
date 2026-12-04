@@ -1,0 +1,324 @@
+{
+	"completed_match_count": 12,
+	"match_count": 12,
+	"max_ticks_per_match": 7200,
+	"pairs": [
+		{
+			"a_blue": {
+				"blue_creature": "ember_fox",
+				"blue_hp": 72.98,
+				"final_hash": "72f126b2a959e7dfdecb5e18edbee4476df8b48974765a9444fb8fc5e131e920",
+				"metrics": {
+					"blue_attack_starts": 12,
+					"blue_damage": 100.0,
+					"blue_guard_ticks": 0,
+					"blue_hits": 12,
+					"blue_special_hits": 0,
+					"blue_special_starts": 0,
+					"red_attack_starts": 7,
+					"red_damage": 27.02,
+					"red_hits": 2,
+					"red_special_hits": 0,
+					"red_special_starts": 0,
+					"ticks": 356
+				},
+				"red_creature": "moss_badger",
+				"red_hp": 0.0,
+				"ticks": 356,
+				"winner": "blue"
+			},
+			"b_blue": {
+				"blue_creature": "moss_badger",
+				"blue_hp": 0.0,
+				"final_hash": "122ea68c054022990f5be0d5f552f6ab54c1664b396081bf70b5d72a67319d59",
+				"metrics": {
+					"blue_attack_starts": 7,
+					"blue_damage": 40.53,
+					"blue_guard_ticks": 0,
+					"blue_hits": 3,
+					"blue_special_hits": 0,
+					"blue_special_starts": 0,
+					"red_attack_starts": 11,
+					"red_damage": 100.0,
+					"red_hits": 8,
+					"red_special_hits": 0,
+					"red_special_starts": 0,
+					"ticks": 318
+				},
+				"red_creature": "ember_fox",
+				"red_hp": 59.47,
+				"ticks": 318,
+				"winner": "red"
+			},
+			"creature_a": "ember_fox",
+			"creature_b": "moss_badger",
+			"winner_creature_side_invariant": true,
+			"winner_side_flipped": true
+		},
+		{
+			"a_blue": {
+				"blue_creature": "ember_fox",
+				"blue_hp": 34.0,
+				"final_hash": "46072547eac24b1b89b06fb3c3c3ecacf122ee53c0938e8581c6b789d052521f",
+				"metrics": {
+					"blue_attack_starts": 16,
+					"blue_damage": 100.0,
+					"blue_guard_ticks": 0,
+					"blue_hits": 10,
+					"blue_special_hits": 0,
+					"blue_special_starts": 0,
+					"red_attack_starts": 14,
+					"red_damage": 66,
+					"red_hits": 6,
+					"red_special_hits": 0,
+					"red_special_starts": 0,
+					"ticks": 489
+				},
+				"red_creature": "river_otter",
+				"red_hp": 0.0,
+				"ticks": 489,
+				"winner": "blue"
+			},
+			"b_blue": {
+				"blue_creature": "river_otter",
+				"blue_hp": 0.0,
+				"final_hash": "9535cc8b5e54b5bebb31deec6d6bc88da5fa22ec31ba168917234112cce1e12d",
+				"metrics": {
+					"blue_attack_starts": 12,
+					"blue_damage": 55,
+					"blue_guard_ticks": 0,
+					"blue_hits": 6,
+					"blue_special_hits": 0,
+					"blue_special_starts": 0,
+					"red_attack_starts": 13,
+					"red_damage": 100.0,
+					"red_hits": 8,
+					"red_special_hits": 0,
+					"red_special_starts": 0,
+					"ticks": 403
+				},
+				"red_creature": "ember_fox",
+				"red_hp": 45.0,
+				"ticks": 403,
+				"winner": "red"
+			},
+			"creature_a": "ember_fox",
+			"creature_b": "river_otter",
+			"winner_creature_side_invariant": true,
+			"winner_side_flipped": true
+		},
+		{
+			"a_blue": {
+				"blue_creature": "ember_fox",
+				"blue_hp": 0.0,
+				"final_hash": "93e9b49bd319bfe60ae7fa7d8f7dee112a2b96b9bd8a030a0c61837fc60ebbb4",
+				"metrics": {
+					"blue_attack_starts": 7,
+					"blue_damage": 0.0,
+					"blue_guard_ticks": 0,
+					"blue_hits": 0,
+					"blue_special_hits": 0,
+					"blue_special_starts": 0,
+					"red_attack_starts": 7,
+					"red_damage": 100.0,
+					"red_hits": 7,
+					"red_special_hits": 0,
+					"red_special_starts": 0,
+					"ticks": 201
+				},
+				"red_creature": "amber_beetle",
+				"red_hp": 100.0,
+				"ticks": 201,
+				"winner": "red"
+			},
+			"b_blue": {
+				"blue_creature": "amber_beetle",
+				"blue_hp": 0.0,
+				"final_hash": "29f0b9091b1d1e03ce44db6fef739b0a18bc6774d18e5be26dc8793a5d2790f1",
+				"metrics": {
+					"blue_attack_starts": 14,
+					"blue_damage": 99.36,
+					"blue_guard_ticks": 0,
+					"blue_hits": 8,
+					"blue_special_hits": 0,
+					"blue_special_starts": 0,
+					"red_attack_starts": 13,
+					"red_damage": 100.0,
+					"red_hits": 8,
+					"red_special_hits": 0,
+					"red_special_starts": 0,
+					"ticks": 455
+				},
+				"red_creature": "ember_fox",
+				"red_hp": 0.64,
+				"ticks": 455,
+				"winner": "red"
+			},
+			"creature_a": "ember_fox",
+			"creature_b": "amber_beetle",
+			"winner_creature_side_invariant": false,
+			"winner_side_flipped": false
+		},
+		{
+			"a_blue": {
+				"blue_creature": "moss_badger",
+				"blue_hp": 0.0,
+				"final_hash": "c3562b149f0ae2abddfc153559baf9240594e331a05564e7fbff5c64867ac9c7",
+				"metrics": {
+					"blue_attack_starts": 9,
+					"blue_damage": 54.04,
+					"blue_guard_ticks": 0,
+					"blue_hits": 5,
+					"blue_special_hits": 0,
+					"blue_special_starts": 0,
+					"red_attack_starts": 14,
+					"red_damage": 100,
+					"red_hits": 10,
+					"red_special_hits": 0,
+					"red_special_starts": 0,
+					"ticks": 465
+				},
+				"red_creature": "river_otter",
+				"red_hp": 45.96,
+				"ticks": 465,
+				"winner": "red"
+			},
+			"b_blue": {
+				"blue_creature": "river_otter",
+				"blue_hp": 100.0,
+				"final_hash": "e44f429a8bb91be9b82e8005b8aa3a8237e7bdfa875cee65cd3829168b61e3b1",
+				"metrics": {
+					"blue_attack_starts": 12,
+					"blue_damage": 100,
+					"blue_guard_ticks": 0,
+					"blue_hits": 12,
+					"blue_special_hits": 0,
+					"blue_special_starts": 0,
+					"red_attack_starts": 8,
+					"red_damage": 0.0,
+					"red_hits": 0,
+					"red_special_hits": 0,
+					"red_special_starts": 0,
+					"ticks": 381
+				},
+				"red_creature": "moss_badger",
+				"red_hp": 0.0,
+				"ticks": 381,
+				"winner": "blue"
+			},
+			"creature_a": "moss_badger",
+			"creature_b": "river_otter",
+			"winner_creature_side_invariant": true,
+			"winner_side_flipped": true
+		},
+		{
+			"a_blue": {
+				"blue_creature": "moss_badger",
+				"blue_hp": 0.0,
+				"final_hash": "00c199317226d8f70dcdef8f85264f0a2c383f545b209be3c509773de4d7362b",
+				"metrics": {
+					"blue_attack_starts": 5,
+					"blue_damage": 13.51,
+					"blue_guard_ticks": 0,
+					"blue_hits": 1,
+					"blue_special_hits": 0,
+					"blue_special_starts": 0,
+					"red_attack_starts": 8,
+					"red_damage": 100.0,
+					"red_hits": 7,
+					"red_special_hits": 0,
+					"red_special_starts": 0,
+					"ticks": 233
+				},
+				"red_creature": "amber_beetle",
+				"red_hp": 86.49,
+				"ticks": 233,
+				"winner": "red"
+			},
+			"b_blue": {
+				"blue_creature": "amber_beetle",
+				"blue_hp": 72.98,
+				"final_hash": "aa03209d37e2a2fda49e689e1082b6e242e6d10b892e946a741d2f37fadf9c3c",
+				"metrics": {
+					"blue_attack_starts": 11,
+					"blue_damage": 100.0,
+					"blue_guard_ticks": 0,
+					"blue_hits": 11,
+					"blue_special_hits": 0,
+					"blue_special_starts": 0,
+					"red_attack_starts": 5,
+					"red_damage": 27.02,
+					"red_hits": 2,
+					"red_special_hits": 0,
+					"red_special_starts": 0,
+					"ticks": 326
+				},
+				"red_creature": "moss_badger",
+				"red_hp": 0.0,
+				"ticks": 326,
+				"winner": "blue"
+			},
+			"creature_a": "moss_badger",
+			"creature_b": "amber_beetle",
+			"winner_creature_side_invariant": true,
+			"winner_side_flipped": true
+		},
+		{
+			"a_blue": {
+				"blue_creature": "river_otter",
+				"blue_hp": 0.0,
+				"final_hash": "3801eca0a0a7a4f185dd830a05552c8d8e2de7aac4458cc1e5a2b94137c817c1",
+				"metrics": {
+					"blue_attack_starts": 8,
+					"blue_damage": 33,
+					"blue_guard_ticks": 0,
+					"blue_hits": 3,
+					"blue_special_hits": 0,
+					"blue_special_starts": 0,
+					"red_attack_starts": 8,
+					"red_damage": 100.0,
+					"red_hits": 7,
+					"red_special_hits": 0,
+					"red_special_starts": 0,
+					"ticks": 268
+				},
+				"red_creature": "amber_beetle",
+				"red_hp": 67.0,
+				"ticks": 268,
+				"winner": "red"
+			},
+			"b_blue": {
+				"blue_creature": "amber_beetle",
+				"blue_hp": 34.0,
+				"final_hash": "952c5855b9a7576a46fc4e71c38605d481f841095bdb3da422598bf9ccc94673",
+				"metrics": {
+					"blue_attack_starts": 15,
+					"blue_damage": 100.0,
+					"blue_guard_ticks": 0,
+					"blue_hits": 9,
+					"blue_special_hits": 0,
+					"blue_special_starts": 0,
+					"red_attack_starts": 13,
+					"red_damage": 66,
+					"red_hits": 6,
+					"red_special_hits": 0,
+					"red_special_starts": 0,
+					"ticks": 457
+				},
+				"red_creature": "river_otter",
+				"red_hp": 0.0,
+				"ticks": 457,
+				"winner": "blue"
+			},
+			"creature_a": "river_otter",
+			"creature_b": "amber_beetle",
+			"winner_creature_side_invariant": true,
+			"winner_side_flipped": true
+		}
+	],
+	"schema_version": 1,
+	"side_invariant_pair_count": 5,
+	"side_mismatch_pair_count": 1,
+	"simulation": "fixed_60_hz",
+	"unresolved_match_count": 0
+}

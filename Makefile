@@ -1,7 +1,7 @@
 GODOT ?= godot
 PYTHON ?= python3
 
-.PHONY: run import test regenerate-art regenerate-audio regenerate-evolution-art regenerate-content verify-assets
+.PHONY: run import test benchmark-mirror regenerate-art regenerate-audio regenerate-evolution-art regenerate-content verify-assets
 
 run:
 	$(GODOT) --path .
@@ -23,6 +23,9 @@ test: import
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/scene-flow-smoke.log --headless --path . --script res://tests/scene_flow_smoke.gd
 	$(PYTHON) tools/validate_assets.py
 	$(PYTHON) tools/validate_content.py
+
+benchmark-mirror: import
+	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/ai-mirror-matrix.log --headless --path . --script res://tools/run_ai_mirror_matrix.gd
 
 regenerate-art:
 	$(PYTHON) tools/split_creature_sheet.py

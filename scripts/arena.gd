@@ -996,6 +996,9 @@ func _set_ai_only_mode(blue_fighter_index: int = -1, red_fighter_index: int = -1
 	rival_sprite.flip_h = true
 	_refresh_combatant_registry()
 	_reset_match()
+	# Mirror the 1v1 spawn positions around the arena center for side-balance runs.
+	player.position = Vector2(190.0, 270.0)
+	rival.position = Vector2(450.0, 270.0)
 	_update_hud()
 	queue_redraw()
 	var mode_button := ui.get_node_or_null("ArenaModeButton") as Button
