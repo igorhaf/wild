@@ -137,6 +137,11 @@ def main() -> None:
     }
     assert tournament_rules["seeding"]["algorithm"] == "sha256(seed|participant_id|creature_id)_ascending"
     assert set(tournament_rules["legal_creatures"]) == {fighter["id"] for fighter in roster_data["fighters"]}
+    assert tournament_rules["loadout"] == {
+        "class_fusions_allowed": False,
+        "element_fusions_allowed": False,
+        "evolution_forms_allowed": False,
+    }
     assert not tournament_rules["progression"]["normalize_stats"]
     assert not tournament_rules["progression"]["ranked_rating_changes"]
     assert not tournament_rules["progression"]["xp_rewards"]

@@ -26,7 +26,7 @@ func _run() -> void:
 	var illegal_entrants := entrants.duplicate(true)
 	illegal_entrants[3].creature_id = "unknown_creature"
 	assert(not bracket.create_tournament(illegal_entrants, 20261204).ok, "unlisted creatures should be rejected by public rules")
-	assert(record.rules_version == "1.0.0" and str(record.rules_sha256).length() == 64, "record should pin public rule version and exact rules file hash")
+	assert(record.rules_version == "1.1.0" and str(record.rules_sha256).length() == 64, "record should pin public rule version and exact rules file hash")
 	assert(record.matches.size() == 3 and record.matches[0].match_id == "R1-M1" and record.matches[2].status == "locked", "four entrants should generate two semifinals and a locked final")
 	var early_final: Dictionary = bracket.record_match(record, "R2-M1", str(record.participants[0].participant_id), 1, 0)
 	assert(not early_final.ok, "final should not resolve before both semifinal winners exist")

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "rules_version": "1.0.0",
-  "rules_id": "anima_wilds.local_exhibition_4_v1",
+  "rules_version": "1.1.0",
+  "rules_id": "anima_wilds.local_exhibition_4_v1_1",
   "title": "Anima Wilds Local Exhibition",
   "publication": "public_repository",
   "competitive_status": "unranked_prototype",
@@ -22,6 +22,11 @@
     "river_otter",
     "amber_beetle"
   ],
+  "loadout": {
+    "class_fusions_allowed": false,
+    "element_fusions_allowed": false,
+    "evolution_forms_allowed": false
+  },
   "progression": {
     "normalize_stats": false,
     "ranked_rating_changes": false,

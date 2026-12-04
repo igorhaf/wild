@@ -7,6 +7,7 @@ const IMPACT_AUDIO: AudioStreamWAV = preload("res://assets/audio/creature_impact
 const ROOTBACK_WARNING_AUDIO: AudioStreamWAV = preload("res://assets/audio/rootback_warning.wav")
 const ROOTBACK_IMPACT_AUDIO: AudioStreamWAV = preload("res://assets/audio/rootback_impact.wav")
 const ProfileStoreScript = preload("res://scripts/profile_store.gd")
+const TournamentBracketScript = preload("res://scripts/tournament_bracket.gd")
 
 const ARENA_RECT := Rect2(46.0, 136.0, 548.0, 196.0)
 const ENEMY_SPEED := 112.0
@@ -38,6 +39,14 @@ var boss_challenge_mode := false
 var cooperative_boss_mode := false
 var ai_only_mode := false
 var free_training_mode := false
+var tournament_active := false
+var tournament_record: Dictionary = {}
+var tournament_current_match_id := ""
+var tournament_player_id := "human_player"
+var tournament_record_path := ""
+var tournament_seed := 0
+var tournament_original_player_species_index := 0
+var tournament_bracket
 var training_dummy_recovery_timer := 0.0
 var training_damage_total := 0.0
 var training_best_combo := 0
@@ -144,6 +153,8 @@ var player_title_label: Label
 var rival_hp_label: Label
 var message_label: Label
 var boss_warning_label: Label
+var tournament_status_label: Label
+var tournament_button: Button
 var cooldown_label: Label
 var loadout_label: Label
 var progress_label: Label
@@ -154,6 +165,7 @@ var boss_audio_player: AudioStreamPlayer
 
 
 func _ready() -> void:
+	tournament_bracket = TournamentBracketScript.new()
 	controls_settings = get_node("/root/ControlSettings")
 	profile_store = ProfileStoreScript.new(profile_path)
 	_load_combat_content()
@@ -560,10 +572,10 @@ func _consume_combat_commands() -> Array[Dictionary]:
 			"cycle_creature":
 				_cycle_player_creature()
 			"toggle_class_fusion":
-				if not ended and player_attack_flash <= 0.0 and player_dash_animation_timer <= 0.0 and special_flash <= 0.0 and not player_guarding:
+				if not tournament_active and not ended and player_attack_flash <= 0.0 and player_dash_animation_timer <= 0.0 and special_flash <= 0.0 and not player_guarding:
 					class_fused = not class_fused
 			"toggle_element_fusion":
-				if not ended and player_attack_flash <= 0.0 and player_dash_animation_timer <= 0.0 and special_flash <= 0.0 and not player_guarding:
+				if not tournament_active and not ended and player_attack_flash <= 0.0 and player_dash_animation_timer <= 0.0 and special_flash <= 0.0 and not player_guarding:
 					element_fused = not element_fused
 			"toggle_evolution":
 				_toggle_evolution_form()
@@ -573,7 +585,9 @@ func _consume_combat_commands() -> Array[Dictionary]:
 				else:
 					_player_jump()
 			"rematch":
-				if ended:
+				if ended and tournament_active:
+					_advance_tournament()
+				elif ended:
 					_reset_match()
 				elif free_training_mode:
 					_reset_training_session()
@@ -704,6 +718,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.is_action_pressed("ui_cancel"):
 			_toggle_controls_panel()
 			get_viewport().set_input_as_handled()
+		return
+	if tournament_active:
+		if ended and event.is_action_pressed("rematch", false, false):
+			_queue_combat_command({"action":"rematch"})
+		get_viewport().set_input_as_handled()
 		return
 	if ai_only_mode:
 		return
@@ -945,7 +964,7 @@ func _set_free_training_mode() -> void:
 		controls_hint_label.visible = false
 
 
-func _set_ai_only_mode() -> void:
+func _set_ai_only_mode(blue_fighter_index: int = -1, red_fighter_index: int = -1) -> void:
 	_set_arena_team_size(1)
 	free_for_all_mode = false
 	survival_mode = false
@@ -953,7 +972,12 @@ func _set_ai_only_mode() -> void:
 	cooperative_boss_mode = false
 	ai_only_mode = true
 	free_training_mode = false
-	var rival_fighter_index := (player_species_index + 1) % arena_roster.size()
+	if blue_fighter_index >= 0:
+		player_species_index = posmod(blue_fighter_index, arena_roster.size())
+		player_team[0].fighter_index = player_species_index
+		player_team[0].id = str(arena_roster[player_species_index].id)
+		_update_player_appearance()
+	var rival_fighter_index := posmod(red_fighter_index, arena_roster.size()) if red_fighter_index >= 0 else (player_species_index + 1) % arena_roster.size()
 	rival_team[0].fighter_index = rival_fighter_index
 	rival_team[0].id = str(arena_roster[rival_fighter_index].id)
 	rival_team[0].max_hp = 100.0
@@ -1086,6 +1110,8 @@ func _spawn_survival_wave(wave_number: int) -> void:
 
 
 func _cycle_arena_team_size(button: Button) -> void:
+	if tournament_active:
+		return
 	if free_training_mode:
 		_set_boss_challenge_mode(true)
 	elif cooperative_boss_mode:
@@ -1119,6 +1145,185 @@ func _arena_mode_label() -> String:
 	if free_for_all_mode:
 		return "MODE FFA"
 	return "MODE %dv%d" % [arena_team_size, arena_team_size]
+
+
+func _on_tournament_button_pressed() -> void:
+	if tournament_active:
+		if ended:
+			_advance_tournament()
+		return
+	_start_local_tournament()
+
+
+func _start_local_tournament() -> void:
+	var human_creature_id := str(_current_fighter().id)
+	var entrants: Array[Dictionary] = [{"participant_id":tournament_player_id, "creature_id":human_creature_id, "kind":"human"}]
+	for fighter_index in arena_roster.size():
+		if fighter_index == player_species_index:
+			continue
+		entrants.append({"participant_id":"cpu_%s" % str(arena_roster[fighter_index].id), "creature_id":str(arena_roster[fighter_index].id), "kind":"ai"})
+	if entrants.size() != 4:
+		return
+	tournament_original_player_species_index = player_species_index
+	var seed_base := int(Time.get_unix_time_from_system()) * 1000
+	var created: Dictionary = {}
+	var selected_record_path := ""
+	for seed_offset in range(4096):
+		tournament_seed = seed_base + seed_offset
+		created = tournament_bracket.create_tournament(entrants, tournament_seed)
+		if not bool(created.get("ok", false)):
+			break
+		var first_semifinal: Dictionary = created.record.matches[0]
+		var candidate_path := "user://tournaments/local-exhibition-%d.json" % tournament_seed
+		if tournament_player_id in [str(first_semifinal.participant_a), str(first_semifinal.participant_b)] and not FileAccess.file_exists(candidate_path):
+			selected_record_path = candidate_path
+			break
+	if not bool(created.get("ok", false)) or selected_record_path.is_empty():
+		return
+	tournament_record = created.record
+	tournament_current_match_id = ""
+	var tournament_dir := ProjectSettings.globalize_path("user://tournaments")
+	DirAccess.make_dir_recursive_absolute(tournament_dir)
+	tournament_record_path = selected_record_path
+	if not tournament_bracket.save_record(tournament_record, tournament_record_path):
+		tournament_status_label.text = "TOURNAMENT COULD NOT CREATE A VERIFIABLE LOCAL RECORD"
+		tournament_status_label.visible = true
+		return
+	tournament_active = true
+	_launch_tournament_match("R1-M1")
+
+
+func _advance_tournament() -> void:
+	if not tournament_active or not ended:
+		return
+	if str(tournament_record.get("status", "")) == "complete":
+		var champion_id := str(tournament_record.champion_id)
+		var champion: Dictionary = _tournament_participant(champion_id)
+		tournament_active = false
+		_set_arena_team_size(1)
+		player_species_index = tournament_original_player_species_index
+		player_team[0].fighter_index = player_species_index
+		player_team[0].id = str(arena_roster[player_species_index].id)
+		_update_player_appearance()
+		_update_hud()
+		message_label.text = "TOURNAMENT CHAMPION · %s" % str(champion.get("creature_id", champion_id)).replace("_", " ").to_upper()
+		message_label.visible = true
+		tournament_status_label.text = "LOCAL EXHIBITION · COMPLETE · RULES %s" % str(tournament_record.rules_version)
+		tournament_status_label.visible = true
+		tournament_button.text = "NEW CUP"
+		tournament_button.disabled = false
+		var mode_button := ui.get_node_or_null("ArenaModeButton") as Button
+		if mode_button != null:
+			mode_button.disabled = false
+		return
+	for tournament_match in tournament_record.matches:
+		if str(tournament_match.status) == "pending":
+			_launch_tournament_match(str(tournament_match.match_id))
+			return
+
+
+func _launch_tournament_match(match_id: String) -> void:
+	var tournament_match: Dictionary = _tournament_match(match_id)
+	if tournament_match.is_empty():
+		return
+	var participant_a := str(tournament_match.participant_a)
+	var participant_b := str(tournament_match.participant_b)
+	var human_in_match := participant_a == tournament_player_id or participant_b == tournament_player_id
+	var blue_id := tournament_player_id if human_in_match else participant_a
+	var red_id := participant_b if human_in_match and participant_a == tournament_player_id else (participant_a if human_in_match else participant_b)
+	if human_in_match:
+		_set_arena_team_size(1)
+		player_species_index = _fighter_index_for_id(str(_tournament_participant(blue_id).creature_id))
+		player_team[0].fighter_index = player_species_index
+		player_team[0].id = str(arena_roster[player_species_index].id)
+		_update_player_appearance()
+		_configure_rival_roster_fighter(_fighter_index_for_id(str(_tournament_participant(red_id).creature_id)))
+		_reset_match()
+		_update_hud()
+	else:
+		_set_ai_only_mode(
+			_fighter_index_for_id(str(_tournament_participant(blue_id).creature_id)),
+			_fighter_index_for_id(str(_tournament_participant(red_id).creature_id))
+		)
+	tournament_current_match_id = match_id
+	tournament_active = true
+	var round_title := "SEMIFINAL" if match_id.begins_with("R1") else "FINAL"
+	tournament_status_label.text = "LOCAL EXHIBITION v%s · %s · %s VS %s" % [str(tournament_record.rules_version), round_title, str(_tournament_participant(blue_id).creature_id).replace("_", " ").to_upper(), str(_tournament_participant(red_id).creature_id).replace("_", " ").to_upper()]
+	tournament_status_label.visible = true
+	tournament_button.text = "TOURNAMENT LIVE"
+	tournament_button.disabled = true
+	var mode_button := ui.get_node_or_null("ArenaModeButton") as Button
+	if mode_button != null:
+		mode_button.disabled = true
+	var controls_button := ui.get_node_or_null("ControlsButton") as Button
+	if controls_button != null:
+		controls_button.disabled = tournament_active
+
+
+func _record_tournament_result(blue_won: bool) -> void:
+	var tournament_match: Dictionary = _tournament_match(tournament_current_match_id)
+	if tournament_match.is_empty():
+		return
+	var blue_id := str(tournament_match.participant_a) if ai_only_mode else tournament_player_id
+	var red_id := str(tournament_match.participant_b) if ai_only_mode else (str(tournament_match.participant_b) if str(tournament_match.participant_a) == tournament_player_id else str(tournament_match.participant_a))
+	var winner_id := blue_id if blue_won else red_id
+	var score_a := 1 if winner_id == str(tournament_match.participant_a) else 0
+	var score_b := 1 if winner_id == str(tournament_match.participant_b) else 0
+	var resolution: Dictionary = tournament_bracket.record_match(tournament_record, tournament_current_match_id, winner_id, score_a, score_b)
+	if not bool(resolution.get("ok", false)):
+		push_error("Tournament result rejected: %s" % str(resolution.get("error", "unknown error")))
+		return
+	tournament_record = resolution.record
+	if not tournament_bracket.save_record(tournament_record, tournament_record_path):
+		push_error("Could not persist the verified local tournament result")
+	var match_title := "SEMIFINAL" if tournament_current_match_id.begins_with("R1") else "FINAL"
+	var outcome := "WIN" if blue_won else "LOSS"
+	tournament_status_label.text = "LOCAL EXHIBITION · %s RECORDED · %s · PRESS ENTER OR NEXT MATCH" % [match_title, outcome]
+	tournament_status_label.visible = true
+	tournament_button.text = "FINISH CUP" if str(tournament_record.status) == "complete" else "NEXT MATCH"
+	tournament_button.disabled = false
+	var mode_button := ui.get_node_or_null("ArenaModeButton") as Button
+	if mode_button != null:
+		mode_button.disabled = false
+	var controls_button := ui.get_node_or_null("ControlsButton") as Button
+	if controls_button != null:
+		controls_button.disabled = false
+
+
+func _tournament_match(match_id: String) -> Dictionary:
+	for tournament_match in tournament_record.get("matches", []):
+		if str(tournament_match.get("match_id", "")) == match_id:
+			return tournament_match
+	return {}
+
+
+func _tournament_participant(participant_id: String) -> Dictionary:
+	for participant in tournament_record.get("participants", []):
+		if str(participant.get("participant_id", "")) == participant_id:
+			return participant
+	return {}
+
+
+func _fighter_index_for_id(creature_id: String) -> int:
+	for fighter_index in arena_roster.size():
+		if str(arena_roster[fighter_index].id) == creature_id:
+			return fighter_index
+	return 0
+
+
+func _configure_rival_roster_fighter(fighter_index: int) -> void:
+	var safe_index := clampi(fighter_index, 0, arena_roster.size() - 1)
+	var fighter: Dictionary = arena_roster[safe_index]
+	rival_team[0].fighter_index = safe_index
+	rival_team[0].id = str(fighter.id)
+	rival_team[0].max_hp = 100.0
+	rival.name = str(fighter.id)
+	rival_sprite.texture = load(str(fighter.get("idle_animation", fighter.texture)))
+	rival_sprite.hframes = 4 if fighter.has("idle_animation") else 1
+	var sprite_scale := float(fighter.get("idle_scale", 0.24)) if rival_sprite.hframes == 4 else 0.24
+	rival_sprite.scale = Vector2(sprite_scale, sprite_scale)
+	rival_sprite.position = Vector2(0.0, -52.0)
+	rival_sprite.flip_h = true
 
 
 func _refresh_combatant_registry() -> void:
@@ -1390,6 +1595,7 @@ func _create_hud() -> void:
 	top.add_theme_stylebox_override("panel", style)
 	ui.add_child(top)
 	var controls_button := Button.new()
+	controls_button.name = "ControlsButton"
 	controls_button.text = "CONTROLS"
 	controls_button.position = Vector2(536.0, 82.0)
 	controls_button.size = Vector2(88.0, 22.0)
@@ -1404,9 +1610,17 @@ func _create_hud() -> void:
 	mode_button.add_theme_font_size_override("font_size", 9)
 	mode_button.pressed.connect(_cycle_arena_team_size.bind(mode_button))
 	ui.add_child(mode_button)
+	tournament_button = Button.new()
+	tournament_button.name = "TournamentButton"
+	tournament_button.text = "TOURNAMENT"
+	tournament_button.position = Vector2(322.0, 82.0)
+	tournament_button.size = Vector2(100.0, 22.0)
+	tournament_button.add_theme_font_size_override("font_size", 9)
+	tournament_button.pressed.connect(_on_tournament_button_pressed)
+	ui.add_child(tournament_button)
 	boss_warning_label = Label.new()
 	boss_warning_label.name = "BossWarning"
-	boss_warning_label.position = Vector2(190.0, 116.0)
+	boss_warning_label.position = Vector2(190.0, 128.0)
 	boss_warning_label.size = Vector2(320.0, 24.0)
 	boss_warning_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	boss_warning_label.add_theme_color_override("font_color", Color("#fff0c2"))
@@ -1416,6 +1630,18 @@ func _create_hud() -> void:
 	boss_warning_label.add_theme_font_size_override("font_size", 12)
 	boss_warning_label.visible = false
 	ui.add_child(boss_warning_label)
+	tournament_status_label = Label.new()
+	tournament_status_label.name = "TournamentStatus"
+	tournament_status_label.position = Vector2(20.0, 128.0)
+	tournament_status_label.size = Vector2(600.0, 24.0)
+	tournament_status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	tournament_status_label.add_theme_color_override("font_color", Color("#fff0c2"))
+	tournament_status_label.add_theme_color_override("font_shadow_color", Color("#152337"))
+	tournament_status_label.add_theme_constant_override("shadow_offset_x", 1)
+	tournament_status_label.add_theme_constant_override("shadow_offset_y", 1)
+	tournament_status_label.add_theme_font_size_override("font_size", 11)
+	tournament_status_label.visible = false
+	ui.add_child(tournament_status_label)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
 	top.add_child(row)
@@ -1475,7 +1701,7 @@ func _create_hud() -> void:
 	ui.add_child(loadout_label)
 
 	progress_label = Label.new()
-	progress_label.position = Vector2(20.0, 81.0)
+	progress_label.position = Vector2(20.0, 104.0)
 	progress_label.size = Vector2(600.0, 18.0)
 	progress_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	progress_label.add_theme_color_override("font_color", Color("#e5d6a3"))
@@ -2193,7 +2419,7 @@ func _tick_player_dash_animation(delta: float) -> void:
 
 
 func _cycle_player_creature() -> void:
-	if ended or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding:
+	if tournament_active or ended or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding:
 		return
 	player_species_index = (player_species_index + 1) % arena_roster.size()
 	get_node("/root/GameState").selected_creature_id = str(_current_fighter().id)
@@ -2206,7 +2432,7 @@ func _cycle_player_creature() -> void:
 
 
 func _toggle_evolution_form() -> void:
-	if ended or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding:
+	if tournament_active or ended or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding:
 		return
 	var fighter := _current_fighter()
 	var evolution: Dictionary = evolution_catalog.get(str(fighter.evolution_id), {})
@@ -2337,12 +2563,14 @@ func _play_impact() -> void:
 func _finish_match(won: bool) -> void:
 	ended = true
 	var result: Dictionary = {"earned":0}
-	if not ai_only_mode:
+	if not ai_only_mode and not tournament_active:
 		result = profile_store.record_match(str(_current_fighter().id), won, player_has_engaged)
-	if boss_challenge_mode and won:
+	if boss_challenge_mode and won and not tournament_active:
 		var boss_reward_amount := 350 if cooperative_boss_mode else 250
 		var boss_reward: Dictionary = profile_store.grant_xp(str(_current_fighter().id), boss_reward_amount)
 		result.earned = int(result.earned) + int(boss_reward.earned)
+	if tournament_active:
+		_record_tournament_result(won)
 	var result_title := ""
 	if ai_only_mode:
 		result_title = "BLUE AI WINS" if won else "RED AI WINS"
@@ -2354,7 +2582,12 @@ func _finish_match(won: bool) -> void:
 		result_title = "YOU WIN" if won else "ELIMINATED"
 	else:
 		result_title = "EMBER WINS THE BOUT" if won else "BRAMBLEBACK TAKES THE ROUND"
-	message_label.text = result_title + ("\nAI exhibition · no profile rewards" if ai_only_mode else "  ·  +%d XP\nPress ENTER to rematch" % int(result.earned))
+	if tournament_active:
+		message_label.text = result_title + "\nTOURNAMENT RESULT SAVED · PRESS ENTER FOR NEXT MATCH"
+	elif ai_only_mode:
+		message_label.text = result_title + "\nAI exhibition · no profile rewards"
+	else:
+		message_label.text = result_title + "  ·  +%d XP\nPress ENTER to rematch" % int(result.earned)
 	message_label.visible = true
 
 
@@ -2512,12 +2745,14 @@ func _update_hud() -> void:
 	if mode_button != null:
 		mode_button.text = _arena_mode_label()
 	if is_instance_valid(boss_warning_label):
-		boss_warning_label.visible = (boss_challenge_mode and boss_telegraph_remaining > 0.0) or free_training_mode
+		boss_warning_label.visible = not tournament_active and ((boss_challenge_mode and boss_telegraph_remaining > 0.0) or free_training_mode)
 		if free_training_mode:
 			var dummy_state := "RESET %.1fs" % training_dummy_recovery_timer if training_dummy_recovery_timer > 0.0 else "ENTER RESET"
 			boss_warning_label.text = "DAMAGE %04d  ·  BEST COMBO %02d  ·  %s" % [int(training_damage_total), training_best_combo, dummy_state]
 		elif boss_warning_label.visible:
 			boss_warning_label.text = "%s  ·  DODGE OR INTERRUPT" % boss_telegraph_pattern
+	if is_instance_valid(tournament_status_label):
+		tournament_status_label.visible = not tournament_status_label.text.is_empty()
 	if combo_label != null:
 		combo_label.visible = player_combo_step > 0 and player_attack_flash > 0.0
 		combo_label.text = "%d HIT COMBO  ·  %d%%" % [player_combo_step + 1, int(player_attack_damage_scale * 100.0)]
