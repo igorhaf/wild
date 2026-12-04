@@ -39,6 +39,8 @@ def update_manifest():
         (ROOT / "assets/audio/obstacle_clear.wav", "original short pickup sound for course berries"),
         (ROOT / "assets/audio/flag_capture_start.wav", "original playful start signal for the animal flag match"),
         (ROOT / "assets/audio/flag_score.wav", "original paired chime for a successful flag capture"),
+        (ROOT / "assets/audio/survival_start.wav", "original low-to-high call for the start of the animal survival challenge"),
+        (ROOT / "assets/audio/survival_wave_clear.wav", "original bright chord for clearing an animal survival wave"),
         (ROOT / "assets/audio/treasure_found.wav", "soft original chime for discovered seed caches"),
         (ROOT / "assets/audio/precision_hit.wav", "short original ping for a seed target hit"),
     )
@@ -347,6 +349,42 @@ def flag_score():
     return samples
 
 
+def survival_start():
+    """Warm three-note call that introduces the animal survival challenge."""
+    duration = 0.86
+    notes = ((0.0, 261.63), (0.18, 392.0), (0.42, 523.25))
+    samples = []
+    for i in range(int(RATE * duration)):
+        t = i / RATE
+        value = 0.0
+        for start, frequency in notes:
+            age = t - start
+            if 0.0 <= age < 0.38:
+                envelope = min(1.0, age * 80.0) * math.exp(-5.4 * age)
+                value += 0.2 * envelope * math.sin(2.0 * math.pi * frequency * age)
+        samples.append(value)
+    peak = max(abs(sample) for sample in samples)
+    return [sample * (0.65 / peak) for sample in samples] if peak > 0.0 else samples
+
+
+def survival_wave_clear():
+    """Short rising chord to confirm that an animal rival pack was defeated."""
+    duration = 0.54
+    notes = ((0.0, 523.25), (0.08, 659.25), (0.17, 783.99), (0.29, 1046.5))
+    samples = []
+    for i in range(int(RATE * duration)):
+        t = i / RATE
+        value = 0.0
+        for start, frequency in notes:
+            age = t - start
+            if 0.0 <= age < 0.3:
+                envelope = min(1.0, age * 100.0) * math.exp(-7.2 * age)
+                value += 0.16 * envelope * math.sin(2.0 * math.pi * frequency * age)
+        samples.append(value)
+    peak = max(abs(sample) for sample in samples)
+    return [sample * (0.64 / peak) for sample in samples] if peak > 0.0 else samples
+
+
 def treasure_found():
     """Soft, short bell chord for a successfully discovered grove cache."""
     duration = 0.82
@@ -446,6 +484,8 @@ if __name__ == "__main__":
     write_wav(ROOT / "assets/audio/obstacle_clear.wav", obstacle_clear())
     write_wav(ROOT / "assets/audio/flag_capture_start.wav", flag_capture_start())
     write_wav(ROOT / "assets/audio/flag_score.wav", flag_score())
+    write_wav(ROOT / "assets/audio/survival_start.wav", survival_start())
+    write_wav(ROOT / "assets/audio/survival_wave_clear.wav", survival_wave_clear())
     write_wav(ROOT / "assets/audio/treasure_found.wav", treasure_found())
     write_wav(ROOT / "assets/audio/precision_hit.wav", precision_hit())
     write_wav(ROOT / "assets/audio/creature_impact.wav", impact())

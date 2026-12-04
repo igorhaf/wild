@@ -443,5 +443,6 @@
   "recommendations": [
     "Review outlying class/element/fusion interactions with larger independent-seed samples; do not auto-tune from this report."
   ],
-  "assessment": "O viés global da posição vermelha, os extremos de estilos e os pares orientados não aprovam equilíbrio. Amostras por fusão e estrato não isolam causalidade. Não ajustar automaticamente com base neste relatório; manter lab/calibração e reexecuções independentes pendentes."
+  "assessment": "O viés global da posição vermelha, os extremos de estilos e os pares orientados não aprovam equilíbrio. Amostras por fusão e estrato não isolam causalidade. Não ajustar automaticamente com base neste relatório; manter lab/calibração e reexecuções independentes pendentes.",
+  "version_note": "Hashes da execução identificam a versão anterior da arena. Depois da amostragem, scripts/arena.gd recebeu alterações ao minigame de sobrevivência; nenhuma amostra futura deve ser agregada neste manifesto. Um benchmark novo e versionado é necessário para aceitar o gate de balanceamento."
 }

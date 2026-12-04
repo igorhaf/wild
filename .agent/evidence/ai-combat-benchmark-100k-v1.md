@@ -23,3 +23,7 @@
 O resultado confirma um viés agregado de lado vermelho e grande dispersão por estilo. A interpretação do runner é “AI self-play diagnostic only”; intervalos de Wilson não provam equilíbrio contra jogadores. Seguir a recomendação do runner: ampliar amostras independentes por estilo/classe/elemento/fusão, revisar pares e orientação, investigar o alerta de lado e só então formular calibração controlada, seguida de benchmark completo versionado. Não há gate de combate aprovado por concluir 100k execuções.
 
 Resumo auditável curado: `.agent/evidence/ai-combat-benchmark-100k-v1.json`.
+
+### Validade da versão amostrada
+
+O manifesto preserva os hashes exatos da arena e dos dados usados na execução. Depois da coleta, `scripts/arena.gd` mudou para limitar e ajustar dificuldade somente no modo minigame de sobrevivência. Essa unidade não altera intencionalmente o combate normal, mas o hash global do motor mudou; qualquer benchmark futuro deverá ser uma nova versão amostral com manifesto novo, sem misturar lotes desta execução.

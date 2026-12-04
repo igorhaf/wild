@@ -1,6 +1,6 @@
 {
   "generator": "tools/generate_audio.py",
-  "generator_sha256": "4d9b0757b2e20cf7b5fd13bf6dcf1b5545ed1ae3ead869765527405e150b6a0c",
+  "generator_sha256": "ae7b42471d9f03f6477cad1688805e7bae80de1c536209ca752ac444e55dc1c3",
   "version": "1.0",
   "date": "2026-12-04",
   "sample_rate_hz": 22050,
@@ -104,6 +104,20 @@
       "role": "original paired chime for a successful flag capture",
       "sha256": "cd34d8d15cc96bf8e875017351a2b803db1119c6fe0a0d8d8f18d53f38cd62e2",
       "size_bytes": 27386,
+      "source": "deterministic local synthesis; no external sample"
+    },
+    {
+      "path": "assets/audio/survival_start.wav",
+      "role": "original low-to-high call for the start of the animal survival challenge",
+      "sha256": "c151ea0f79b678d3f3ede95d0d1e67a86a126542a4af7252b4d56206f9e94775",
+      "size_bytes": 37970,
+      "source": "deterministic local synthesis; no external sample"
+    },
+    {
+      "path": "assets/audio/survival_wave_clear.wav",
+      "role": "original bright chord for clearing an animal survival wave",
+      "sha256": "007d5e2292c9d0913d2f9f2542ee52a2e5e4bf77f59d61303204139b0ffc1bc4",
+      "size_bytes": 23858,
       "source": "deterministic local synthesis; no external sample"
     },
     {

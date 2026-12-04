@@ -41,6 +41,10 @@ var survival_mode := false
 var survival_wave_index := 0
 var survival_damage_multiplier := 1.0
 var survival_wave_pending := false
+var survival_minigame_mode := false
+var survival_minigame_completed := false
+var survival_wave_limit := 0
+var survival_minigame_difficulty := 1
 var boss_challenge_mode := false
 var cooperative_boss_mode := false
 var ai_only_mode := false
@@ -239,6 +243,8 @@ func _ready() -> void:
 	_create_hud()
 	_create_audio()
 	_reset_match()
+	if survival_minigame_mode:
+		_set_survival_mode()
 	queue_redraw()
 
 
@@ -988,7 +994,7 @@ func _simulate_tick(delta: float, input_snapshot: Dictionary) -> void:
 	if free_training_mode:
 		_update_training_dummy(delta)
 	if survival_wave_pending and not ended:
-		_spawn_survival_wave(survival_wave_index + 1)
+		_advance_survival_wave()
 	player_input_direction = input_snapshot.get("move", Vector2.ZERO)
 	if typeof(player_input_direction) != TYPE_VECTOR2:
 		player_input_direction = Vector2.ZERO
@@ -1045,7 +1051,7 @@ func _simulate_tick(delta: float, input_snapshot: Dictionary) -> void:
 		_update_team_combatants(delta)
 	_tick_projectiles(delta)
 	if survival_wave_pending and not ended:
-		_spawn_survival_wave(survival_wave_index + 1)
+		_advance_survival_wave()
 	_record_combat_tick(player_input_direction, player_run_requested, guard_requested, consumed_commands)
 
 
@@ -1435,6 +1441,7 @@ func _set_free_for_all() -> void:
 
 func _set_survival_mode() -> void:
 	_reset_match()
+	survival_minigame_completed = false
 	for team in [player_team, rival_team]:
 		for index in range(1, team.size()):
 			var teammate: Dictionary = team[index]
@@ -1455,6 +1462,12 @@ func _set_survival_mode() -> void:
 	var mode_button := ui.get_node_or_null("ArenaModeButton") as Button
 	if mode_button != null:
 		mode_button.text = _arena_mode_label()
+		mode_button.disabled = survival_minigame_mode
+	if survival_minigame_mode:
+		for node_name in ["TournamentButton", "CompetitiveTrialButton", "ArenaRulesetOption"]:
+			var option := ui.get_node_or_null(node_name)
+			if option != null:
+				option.visible = false
 	if is_instance_valid(controls_hint_label):
 		controls_hint_label.visible = false
 
@@ -1769,9 +1782,12 @@ func _spawn_survival_wave(wave_number: int) -> void:
 		(previous_enemy.node as Node2D).queue_free()
 	rival_team.resize(1)
 	survival_wave_index = maxi(1, wave_number)
-	survival_damage_multiplier = 1.0 + float(survival_wave_index - 1) * 0.08
 	rival_team[0].team = "red"
-	rival_hp = 100.0 + minf(120.0, float(survival_wave_index - 1) * 10.0)
+	var enemy_scale := 1.0
+	if survival_minigame_mode:
+		enemy_scale = 0.84 + 0.16 * float(clampi(survival_minigame_difficulty, 0, 2))
+	survival_damage_multiplier = (1.0 + float(survival_wave_index - 1) * 0.08) * enemy_scale
+	rival_hp = (100.0 + minf(120.0, float(survival_wave_index - 1) * 10.0)) * enemy_scale
 	rival_team[0].max_hp = rival_hp
 	rival.position = Vector2(470.0, 270.0)
 	rival_status_timers.clear()
@@ -1788,16 +1804,25 @@ func _spawn_survival_wave(wave_number: int) -> void:
 	for support_index in support_count:
 		var fighter_index := (survival_wave_index + support_index) % arena_roster.size()
 		var enemy := _create_support_combatant(fighter_index, "red", spawn_points[support_index], true)
-		var max_hp := 100.0 + minf(120.0, float(survival_wave_index - 1) * 10.0)
+		var max_hp := (100.0 + minf(120.0, float(survival_wave_index - 1) * 10.0)) * enemy_scale
 		enemy.max_hp = max_hp
 		enemy.hp = max_hp
-		enemy.attack_damage = minf(20.0, 7.0 + float(survival_wave_index - 1) * 0.75)
+		enemy.attack_damage = minf(20.0, 7.0 + float(survival_wave_index - 1) * 0.75) * enemy_scale
 		rival_team.append(enemy)
 	_refresh_combatant_registry()
 	rival_animation_state = FighterAnim.IDLE
 	message_label.visible = false
 	_update_hud()
 	queue_redraw()
+
+
+func _advance_survival_wave() -> void:
+	if survival_minigame_mode and survival_wave_index >= survival_wave_limit:
+		survival_wave_pending = false
+		survival_minigame_completed = true
+		_finish_match(true)
+	else:
+		_spawn_survival_wave(survival_wave_index + 1)
 
 
 func _cycle_arena_team_size(button: Button) -> void:
@@ -4069,7 +4094,7 @@ func _finish_match(won: bool) -> void:
 	elif boss_challenge_mode:
 		result_title = "CROWNED ROOTBACK DEFEATED" if won else "ROOTBACK WINS"
 	elif survival_mode:
-		result_title = "SURVIVED %d WAVES" % maxi(0, survival_wave_index - 1)
+		result_title = "SURVIVED %d WAVES" % (survival_wave_index if survival_minigame_completed else maxi(0, survival_wave_index - 1))
 	elif free_for_all_mode:
 		result_title = "YOU WIN" if won else "ELIMINATED"
 	elif casual_arena_mode:

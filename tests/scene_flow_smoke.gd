@@ -127,6 +127,21 @@ func _run() -> void:
 	await process_frame
 	grove = current_scene
 	assert(grove != null and grove.name == "MosslightGrove", "Escape should return from flag capture to exploration")
+	var survival_key := InputEventKey.new()
+	survival_key.keycode = KEY_V
+	survival_key.physical_keycode = KEY_V
+	survival_key.pressed = true
+	grove._unhandled_input(survival_key)
+	await process_frame
+	await process_frame
+	var survival = current_scene
+	assert(survival != null and survival.name == "MosslightSurvivalWaves" and survival.arena.survival_mode, "V should enter dedicated survival minigame using the real arena")
+	assert(not survival.started, "survival scene should show its tutorial before combat starts")
+	survival._input(escape_key)
+	await process_frame
+	await process_frame
+	grove = current_scene
+	assert(grove != null and grove.name == "MosslightGrove", "Escape should return from survival waves to exploration")
 	var memory_key := InputEventKey.new()
 	memory_key.keycode = KEY_L
 	memory_key.physical_keycode = KEY_L
@@ -147,7 +162,7 @@ func _run() -> void:
 	await process_frame
 	arena = current_scene
 	assert(arena != null and arena.player_species_index == 1, "arena should restore the creature selected in exploration")
-	print("scene_flow_smoke: PASS (arena, exploration, eight minigames, shared selection and arena portal)")
+	print("scene_flow_smoke: PASS (arena, exploration, nine minigames, shared selection and arena portal)")
 	arena.ambience_player.stop()
 	arena.impact_player.stop()
 	arena.queue_free()

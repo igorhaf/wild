@@ -227,3 +227,9 @@ Integrados seis amuletos emprestados e quatro estratos de nível real ao vetor c
 
 - Foram concluídas 100.224 partidas AI-only (232 seeds, zero timeout). Vermelho venceu 56.611 contra 43.613 do Azul. O relatório auditado registra classes, elementos, estilos, fusões, equipamento e alertas: `.agent/evidence/ai-combat-benchmark-100k-v1.md/json`.
 - O viés estatístico e a dispersão por matchup impedem aprovar balanceamento. Investigar orientação/lado e repetir amostras independentes antes da calibração; nenhum gate foi promovido.
+
+## 2026-12-04 — Minigame 9/12: Sobrevivência por Ondas
+
+- O modo agora tem entrada própria no bosque, tutorial pausado, três dificuldades, 10 ondas finitas no runtime real da arena, vitória/derrota, vida transportada entre ondas, recorde, replay, recompensas idempotentes e áudio original.
+- `make test`, smoke focal, fluxo de nove cenas, captura OpenGL repetível/inspecionada e validadores passaram. Evidência `.agent/evidence/survival-waves-minigame-v1.md`; checkpoint 0065. GATE-14 9/12, parcial.
+- Restam Futebol de Criaturas, Arena Knock-out e Expedição Cooperativa Temporizada.

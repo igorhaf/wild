@@ -229,3 +229,14 @@ Limites explícitos: matchmaking é local contra IA e usa apenas nível e poder 
 - Runner retomável concluiu o alvo de 100.000 em 232 seeds, zero timeouts: 66.816 duelos e 33.408 lutas de equipe. Geral: Azul 43.613, Vermelho 56.611.
 - Auditoria de estilos, 12 classes/elementos, 66 fusões de cada tipo, 28 estratos de equipamento/progressão e 144 pares de estilos está em `.agent/evidence/ai-combat-benchmark-100k-v1.md/json`. Há 41 anomalias registradas, incluindo viés estatístico de lado vermelho.
 - Execução concluída não implica equilíbrio: intervalos e resultados são autocompetição AI-only; balanceamento, identificação causal, amostras independentes e gates de arena continuam pendentes. Sem tuning automático.
+
+## 2026-12-04 — Minigame 9/12: Sobrevivência por Ondas
+
+- Criei acesso dedicado `V` no bosque com tutorial que pausa o combate, três dificuldades, batalha na arena 2D real, dez ondas finitas e condição de vitória; falha ocorre por nocaute. A saúde persiste entre ondas e equipes inimigas crescem/ganham capacidade.
+- Recorde por criatura/dificuldade, replay, XP/token diário idempotente e sons originais sintetizados. Captura OpenGL 1280×720 repetida e revisada.
+- `make test` passou integralmente, junto aos smokes de regras, cena e equipe e validadores. Evidência `.agent/evidence/survival-waves-minigame-v1.md`; checkpoint 0065.
+- GATE-14 permanece parcial em 9/12, sem aprovação. Restam Futebol de Criaturas, Arena Knock-out e Expedição Cooperativa Temporizada.
+
+### Proveniência do benchmark
+
+A execução AI-only de 100.224 jogos continua válida como baseline de sua própria versão hashada, mas `scripts/arena.gd` mudou nesta unidade para oferecer dificuldade e limite finito ao minigame. Por integridade de versão, não misturar amostras futuras; criar nova execução versionada antes de avaliar o gate de balanceamento.
