@@ -44,6 +44,7 @@ def build_class_fusions(classes: list[dict]) -> list[dict]:
             "components": [first["id"], second["id"]],
             "description": f"Une {first['role']} a {second['role']}; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
             "signature": f"hybrid:{first['signature']}+{second['signature']}",
+            "special_mechanics": [first["special_mechanic"], second["special_mechanic"]],
             "stats": stats,
             "resource_cost_multiplier": 1.12,
             "recovery_multiplier": 1.08,

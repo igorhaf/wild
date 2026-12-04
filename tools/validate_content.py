@@ -45,6 +45,9 @@ def main() -> None:
     for item in classes:
         assert set(item["stats"]) == {"attack", "defense", "mobility", "control", "support"}
         assert all(1 <= value <= 5 for value in item["stats"].values())
+        assert item["special_mechanic"]["id"]
+    mechanic_ids = [item["special_mechanic"]["id"] for item in classes]
+    assert len(mechanic_ids) == len(set(mechanic_ids)) == 12, "each base class needs a unique functional special mechanic"
     assert len(class_fusions) == len(element_fusions) == 66, "each unordered pair must have a fusion"
     assert {fusion["id"] for fusion in class_fusions} == expected_pairs(classes), "class fusion matrix is incomplete"
     assert {fusion["id"] for fusion in element_fusions} == expected_pairs(elements), "element fusion matrix is incomplete"
@@ -53,6 +56,7 @@ def main() -> None:
     for fusion in class_fusions:
         assert fusion["resource_cost_multiplier"] > 1.0 and fusion["recovery_multiplier"] > 1.0
         assert all(1.0 <= value <= 5.0 for value in fusion["stats"].values())
+        assert len(fusion["special_mechanics"]) == 2
     for fusion in element_fusions:
         assert len(fusion["status_effects"]) == 2
         assert 0.9 <= fusion["power_multiplier"] <= 1.2

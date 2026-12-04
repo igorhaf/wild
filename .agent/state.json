@@ -7,16 +7,74 @@
   "overall_status": "in_progress",
   "phase": 1,
   "current_task": "arena.vertical_slice",
-  "completed_tasks": ["specification.persisted", "native_goal.activated", "foundation.docs.created", "environment.godot_capabilities", "foundation.git_checkpoint", "foundation.godot_bootstrap", "arena.hitbox_system", "arena.animation_states", "arena.combat_content_catalog", "arena.evolution_visuals", "progression.local_xp_levels", "exploration.grove_slice"],
-  "pending_tasks": ["arena.vertical_slice", "phase2.art_direction_validation", "phase3.progression_full"],
-  "dependencies": ["Godot 4.6.1 stable runtime", "local Git", "Pillow 10.2.0 for sprite separation"],
+  "completed_tasks": [
+    "specification.persisted",
+    "native_goal.activated",
+    "foundation.docs.created",
+    "environment.godot_capabilities",
+    "foundation.git_checkpoint",
+    "foundation.godot_bootstrap",
+    "arena.hitbox_system",
+    "arena.animation_states",
+    "arena.combat_content_catalog",
+    "arena.evolution_visuals",
+    "progression.local_xp_levels",
+    "exploration.grove_slice",
+    "arena.class_signature_mechanics"
+  ],
+  "pending_tasks": [
+    "arena.vertical_slice",
+    "phase2.art_direction_validation",
+    "phase3.progression_full"
+  ],
+  "dependencies": [
+    "Godot 4.6.1 stable runtime",
+    "local Git",
+    "Pillow 10.2.0 for sprite separation"
+  ],
   "last_checkpoint": "8691615",
-  "next_action": "Continue phase-1/2 quality work: add distinctive combat behavior to more classes, improve audiovisual polish and extend the grove's interaction/art. Then complete phase 3 branching and mastery progression before moving through remaining phases.",
-  "tests_executed": ["make test (arena, exploration and scene-flow smoke tests)", "deterministic regeneration of base/evolved sprites, fusion catalogs and audio", "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080", "Godot OpenGL captures of arena HUD, both evolved forms and Mosslight Grove at 1280x720"],
-  "tests_passed": ["arena_smoke: roster, data-driven attacks, class/element fusion toggles and names, Magma burn/stagger, Névoa slow/push, XP/levels/profile save-load, level-10 evolution lock/unlock and forms, AI, dash immunity, hitboxes, animation states and rematch", "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC", "scene_flow_smoke: arena → grove → arena with creature selection preserved", "Godot editor resource import", "asset/provenance validation: four base and two evolved creature sprites, two audio assets", "content catalog validation: 12 classes/elements and 66 fusion pairs in each catalog", "9 original art/audio files remained byte-identical after source regeneration; evolution sprite normalization reproduced identical hashes", "visual captures inspected at three arena resolutions plus current HUD/evolutions and grove at 1280x720"],
-  "tests_failed": ["Transient GDScript type inference errors, canonical fusion-name key mismatch, evolution level mismatch and autoload identifier resolution in --script were corrected; all final make test checks passed.", "The capture helper once referenced the arena after freeing it; the profile path now remains in a local variable. Synthetic key injection did not switch animation state in headless mode; tests control simulated movement state instead."],
-  "evidence": [".agent/evidence/arena-smoke-test.md", ".agent/evidence/arena-960x540.png", ".agent/evidence/arena-1280x720.png", ".agent/evidence/arena-1920x1080.png", ".agent/evidence/arena-content-1280x720.png", ".agent/evidence/arena-cindercrest-1280x720.png", ".agent/evidence/arena-bramblefort-1280x720.png", ".agent/evidence/exploration-mosslight-1280x720.png"],
-  "known_issues": ["Arena background and animation are early slice quality, not final production art.", "The grove is a small deterministic tile-field prototype; biome transitions, streamed persistent chunks, collision, quests, discoveries and environmental art remain.", "Animation states currently use procedural transforms on single sprites, without hand-authored frame sequences; branching evolutions, mastery, distinct/balanced class mechanics, production lighting, full effects and broad audiovisual review remain.", "The generated 66-pair fusion catalogs have not passed combat-lab or competitive balance validation; only representative fusion behaviors are currently integrated.", "Local profile data is versioned and written through a temporary file, but it is not encrypted or suitable for online authority; server persistence and integrity protections remain future work.", "Current XP rewards are fixed prototype values and have not been balanced against duration or opponent strength."],
+  "next_action": "Continue arena.vertical_slice: improve original animation/art and audiovisual quality, then add the production-quality visual review and final scene-flow evidence. Next, expand branching evolution/mastery progression.",
+  "tests_executed": [
+    "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
+    "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
+    "Godot OpenGL captures of arena HUD, both evolved forms and Mosslight Grove at 1280x720",
+    "make test (Godot import; arena, class-mechanics, exploration and scene-flow smoke tests; asset and content validators)",
+    "deterministic regeneration of class and elemental fusion catalogs (two runs, identical SHA-256)"
+  ],
+  "tests_passed": [
+    "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
+    "scene_flow_smoke: arena → grove → arena with creature selection preserved",
+    "Godot editor resource import",
+    "asset/provenance validation: four base and two evolved creature sprites, two audio assets",
+    "content catalog validation: 12 classes/elements and 66 fusion pairs in each catalog",
+    "9 original art/audio files remained byte-identical after source regeneration; evolution sprite normalization reproduced identical hashes",
+    "visual captures inspected at three arena resolutions plus current HUD/evolutions and grove at 1280x720",
+    "arena_smoke: roster, combat/fusions/statuses, XP profile save-load, level-10 evolutions, AI, dash immunity, hitboxes, animation states and rematch",
+    "class_mechanics_smoke: twelve unique class signatures, representative effects and combined Elementalist+Sharpshooter range/damage tradeoff"
+  ],
+  "tests_failed": [
+    "Transient GDScript type inference errors, canonical fusion-name key mismatch, evolution level mismatch and autoload identifier resolution in --script were corrected; all final make test checks passed.",
+    "The capture helper once referenced the arena after freeing it; the profile path now remains in a local variable. Synthetic key injection did not switch animation state in headless mode; tests control simulated movement state instead."
+  ],
+  "evidence": [
+    ".agent/evidence/arena-smoke-test.md",
+    ".agent/evidence/arena-960x540.png",
+    ".agent/evidence/arena-1280x720.png",
+    ".agent/evidence/arena-1920x1080.png",
+    ".agent/evidence/arena-content-1280x720.png",
+    ".agent/evidence/arena-cindercrest-1280x720.png",
+    ".agent/evidence/arena-bramblefort-1280x720.png",
+    ".agent/evidence/exploration-mosslight-1280x720.png",
+    ".agent/checkpoints/0008-class-signature-mechanics.md"
+  ],
+  "known_issues": [
+    "Arena background and animation are early slice quality, not final production art.",
+    "The grove is a small deterministic tile-field prototype; biome transitions, streamed persistent chunks, collision, quests, discoveries and environmental art remain.",
+    "The generated 66-pair fusion catalogs have not passed combat-lab or competitive balance validation; only representative fusion behaviors are currently integrated.",
+    "Local profile data is versioned and written through a temporary file, but it is not encrypted or suitable for online authority; server persistence and integrity protections remain future work.",
+    "Current XP rewards are fixed prototype values and have not been balanced against duration or opponent strength.",
+    "Class signature effects are functional and covered by a dedicated smoke test, but their values have not been balanced; the 66 class-fusion and 66 elemental-fusion behaviors are not fully implemented or validated."
+  ],
   "blockers": [],
   "content_version": "0.1.0",
   "protocol_version": null,
@@ -26,7 +84,7 @@
     "assets/art/concepts/creature-quartet-source.png": "2021d9950545b112fdc5aa5bff2829653cd97482e89ce22d0a0711251856e3e9",
     ".agent/evidence/arena-1280x720.png": "22eb1fbec95a7699c90c7d6dde4852da27b73890d98661a781e41371683324ee",
     ".agent/evidence/arena-content-1280x720.png": "fd6c2c7cd39a334dac9f7b7012853a50055dd6c7e029760ec9afe4d2948791a3",
-    "content/fusions.generated.json": "f73066895ff04203748106795ea428294b12dfb77ece0aad6dcfeea35ade8102",
+    "content/fusions.generated.json": "d115c51c31cfde9b8119b0256a672c8f719a70545fd5496cea3dc706c62f984a",
     "assets/art/evolution-provenance.json": "89fb98b379b4974aa5369751bbf6a1c1eac504b14fa4ab485a7a735281d60c1f",
     "assets/creatures/cindercrest.png": "1848a73d581e32d38840fd10acb7ae48943b02becb829bee6eacc54b9776dfc5",
     "assets/creatures/bramblefort.png": "654ebebeabe9e9702f32762a3287fe44c6e615d211160552640f87678dd01eda",

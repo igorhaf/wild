@@ -35,6 +35,7 @@ var player_has_engaged := false
 var rival_status_timers: Dictionary = {}
 var player_status_timers: Dictionary = {}
 var rival_burn_tick := 0.0
+var berserker_stacks := 0
 var player_attack_cd := 0.0
 var rival_attack_cd := 0.0
 var dash_cd := 0.0
@@ -151,14 +152,47 @@ func _current_class_stats() -> Dictionary:
 	return class_catalog[fighter.class_id].stats
 
 
+func _active_class_mechanics() -> Array:
+	var component_ids: Array = []
+	if class_fused:
+		component_ids = _current_class_fusion().components
+	else:
+		component_ids = [_current_fighter().class_id]
+	var mechanics: Array = []
+	for component_id in component_ids:
+		mechanics.append(class_catalog[str(component_id)].special_mechanic)
+	return mechanics
+
+
+func _has_class_mechanic(mechanic_id: String) -> bool:
+	for mechanic in _active_class_mechanics():
+		if str(mechanic.id) == mechanic_id:
+			return true
+	return false
+
+
 func _class_attack_multiplier() -> float:
 	var rating := float(_current_class_stats().attack)
-	return clampf(1.0 + (rating - 3.0) * 0.035, 0.9, 1.1)
+	var multiplier := clampf(1.0 + (rating - 3.0) * 0.035, 0.9, 1.1)
+	if player_status_timers.has("attuned"):
+		for mechanic in _active_class_mechanics():
+			if str(mechanic.id) == "attunement":
+				multiplier *= float(mechanic.damage_multiplier)
+	if _has_class_mechanic("momentum_rush"):
+		for mechanic in _active_class_mechanics():
+			if str(mechanic.id) == "momentum_rush":
+				multiplier *= 1.0 + float(mechanic.stack_damage) * float(berserker_stacks)
+	return multiplier
 
 
 func _class_movement_multiplier() -> float:
 	var rating := float(_current_class_stats().mobility)
-	return clampf(1.0 + (rating - 3.0) * 0.018, 0.94, 1.06)
+	var multiplier := clampf(1.0 + (rating - 3.0) * 0.018, 0.94, 1.06)
+	if player_status_timers.has("adaptive"):
+		for mechanic in _active_class_mechanics():
+			if str(mechanic.id) == "adaptive_hide":
+				multiplier *= float(mechanic.speed_multiplier)
+	return multiplier
 
 
 func _active_element_data() -> Dictionary:
@@ -230,6 +264,58 @@ func _active_element_statuses() -> Array:
 	if element_fused:
 		return _current_element_fusion().status_effects
 	return [_active_element_data().status]
+
+
+func _special_range() -> float:
+	var multiplier := 1.0
+	if element_fused:
+		multiplier *= float(_current_element_fusion().area_multiplier)
+	for mechanic in _active_class_mechanics():
+		if str(mechanic.id) == "elemental_wave":
+			multiplier *= float(mechanic.area_multiplier)
+		if str(mechanic.id) == "aiming_arc":
+			multiplier *= float(mechanic.range_multiplier)
+	return 160.0 * multiplier
+
+
+func _apply_class_specials(target_hit: bool) -> void:
+	for mechanic in _active_class_mechanics():
+		_apply_class_mechanic(mechanic, target_hit)
+
+
+func _apply_class_mechanic(mechanic: Dictionary, target_hit: bool) -> void:
+	match str(mechanic.id):
+			"impact_surge":
+				if target_hit:
+					_damage_rival(float(mechanic.bonus_damage), float(mechanic.knockback_bonus) / 18.0)
+			"guard_pulse":
+				player_status_timers["armor"] = float(mechanic.duration)
+			"precision_mark":
+				if target_hit:
+					rival_status_timers["reveal"] = float(mechanic.reveal_duration)
+			"attunement":
+				player_status_timers["attuned"] = float(mechanic.duration)
+				special_cd = maxf(0.0, special_cd - float(mechanic.cooldown_refund))
+			"renewal_pulse":
+				player_hp = minf(100.0, player_hp + float(mechanic.heal))
+				player_status_timers.erase("burn")
+				player_status_timers.erase("slow")
+			"companion_echo":
+				if target_hit:
+					_damage_rival(float(mechanic.echo_damage), 0.5)
+					_spawn_burst(rival.position + Vector2(0.0, -30.0), Color("#d6e49a"), 7)
+			"momentum_rush":
+				if target_hit:
+					berserker_stacks = mini(int(mechanic.max_stacks), berserker_stacks + 1)
+			"feint_step":
+				if target_hit:
+					player.position.x = clampf(rival.position.x + player_facing * float(mechanic.reposition_distance), ARENA_RECT.position.x + 25.0, ARENA_RECT.end.x - 25.0)
+					dash_invulnerability_timer = maxf(dash_invulnerability_timer, float(mechanic.invulnerability))
+			"zone_shift":
+				if target_hit:
+					rival_status_timers["root"] = float(mechanic.root_duration)
+			"adaptive_hide":
+				player_status_timers["adaptive"] = float(mechanic.duration)
 
 
 func _process(delta: float) -> void:
@@ -551,6 +637,10 @@ func _player_attack() -> void:
 	var attack_box := _make_melee_hitbox(player.position, player_facing, float(_current_fighter().reach), 56.0)
 	if attack_box.intersects(_make_hurtbox(rival.position)):
 		_damage_rival(float(_current_fighter().base_damage) * _class_attack_multiplier(), 1)
+		if _has_class_mechanic("momentum_rush"):
+			for mechanic in _active_class_mechanics():
+				if str(mechanic.id) == "momentum_rush":
+					berserker_stacks = mini(int(mechanic.max_stacks), berserker_stacks + 1)
 		_spawn_burst(rival.position + Vector2(-player_facing * 20.0, -56.0), _active_element_color(), 9)
 
 
@@ -572,13 +662,23 @@ func _player_special() -> void:
 	special_flash = 0.42
 	var special_color := _active_element_color()
 	_spawn_burst(player.position + Vector2(player_facing * 55.0, -58.0), special_color, 22)
-	if player.position.distance_to(rival.position) < 160.0:
+	var target_hit := player.position.distance_to(rival.position) < _special_range()
+	if target_hit:
 		var class_data: Dictionary = _current_class_fusion() if class_fused else class_catalog[_current_fighter().class_id]
 		var cost_multiplier := float(class_data.resource_cost_multiplier) if class_fused else 1.0
-		_damage_rival(float(_current_fighter().special_damage) * _class_attack_multiplier() * _active_element_power_multiplier() / cost_multiplier, 1)
+		_damage_rival(float(_current_fighter().special_damage) * _class_attack_multiplier() * _active_element_power_multiplier() * _special_damage_multiplier() / cost_multiplier, 1)
 		for status in _active_element_statuses():
 			_apply_element_status("rival", str(status))
 		_spawn_burst(rival.position + Vector2(0.0, -60.0), special_color.lightened(0.16), 17)
+	_apply_class_specials(target_hit)
+
+
+func _special_damage_multiplier() -> float:
+	var multiplier := 1.0
+	for mechanic in _active_class_mechanics():
+		if str(mechanic.id) == "aiming_arc":
+			multiplier *= float(mechanic.damage_multiplier)
+	return multiplier
 
 
 func _player_dash() -> void:
@@ -654,6 +754,12 @@ func _damage_player(amount: float) -> void:
 		return
 	if player_status_timers.has("armor"):
 		amount *= 0.55
+	if player_status_timers.has("adaptive"):
+		for mechanic in _active_class_mechanics():
+			if str(mechanic.id) == "adaptive_hide":
+				amount *= 1.0 - float(mechanic.damage_reduction)
+	if _has_class_mechanic("momentum_rush"):
+		berserker_stacks = 0
 	player_hp = maxf(0.0, player_hp - amount)
 	player_hit_flash = 0.18
 	_play_impact()

@@ -2,9 +2,9 @@
   "schema_version": 1,
   "content_version": "0.1.0",
   "generator": "tools/generate_fusions.py",
-  "generator_sha256": "d03c744a28d673c34fb6be4139e16c5570d218856deec7da1d92a854c5422d5c",
+  "generator_sha256": "d4ca2a8efd55d5b83edb980877364469235553aab9ead9da3d8670bfb99b10e6",
   "sources": {
-    "classes.json": "b8e093a2dad3b6a1cb6792680b6a9a6989f89831f2d1bd75db9c21131c3a297d",
+    "classes.json": "79184803e73d92d4e219d1ad6b3353e1a519350c30f1f5b67fc246053d2d9d1a",
     "elements.json": "2632467cde0f1143281e733b466dbdfbaeecfa53155f30d63a9b8632f7be5d7a"
   },
   "class_fusions": [
@@ -17,6 +17,18 @@
       ],
       "description": "Une proteção e interrupção a pressão próxima; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:guard_counter+combo_impact",
+      "special_mechanics": [
+        {
+          "id": "guard_pulse",
+          "damage_reduction": 0.45,
+          "duration": 3.0
+        },
+        {
+          "id": "impact_surge",
+          "knockback_bonus": 36,
+          "bonus_damage": 4
+        }
+      ],
       "stats": {
         "attack": 3.5,
         "defense": 4.0,
@@ -37,6 +49,18 @@
       ],
       "description": "Une mobilidade e punição a pressão próxima; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:precision_mark+combo_impact",
+      "special_mechanics": [
+        {
+          "id": "precision_mark",
+          "reveal_duration": 3.2,
+          "damage_multiplier": 1.25
+        },
+        {
+          "id": "impact_surge",
+          "knockback_bonus": 36,
+          "bonus_damage": 4
+        }
+      ],
       "stats": {
         "attack": 5.0,
         "defense": 2.0,
@@ -57,6 +81,17 @@
       ],
       "description": "Une controle de área elemental a pressão próxima; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:elemental_wave+combo_impact",
+      "special_mechanics": [
+        {
+          "id": "elemental_wave",
+          "area_multiplier": 1.35
+        },
+        {
+          "id": "impact_surge",
+          "knockback_bonus": 36,
+          "bonus_damage": 4
+        }
+      ],
       "stats": {
         "attack": 4.5,
         "defense": 2.5,
@@ -77,6 +112,19 @@
       ],
       "description": "Une adaptação e leitura a pressão próxima; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:attunement+combo_impact",
+      "special_mechanics": [
+        {
+          "id": "attunement",
+          "cooldown_refund": 0.45,
+          "damage_multiplier": 1.08,
+          "duration": 2.5
+        },
+        {
+          "id": "impact_surge",
+          "knockback_bonus": 36,
+          "bonus_damage": 4
+        }
+      ],
       "stats": {
         "attack": 4.0,
         "defense": 3.0,
@@ -97,6 +145,17 @@
       ],
       "description": "Une recuperação e mitigação a pressão próxima; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:renewal_pulse+combo_impact",
+      "special_mechanics": [
+        {
+          "id": "renewal_pulse",
+          "heal": 18
+        },
+        {
+          "id": "impact_surge",
+          "knockback_bonus": 36,
+          "bonus_damage": 4
+        }
+      ],
       "stats": {
         "attack": 3.0,
         "defense": 3.5,
@@ -117,6 +176,17 @@
       ],
       "description": "Une apoio por companheiros a pressão próxima; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:companion_echo+combo_impact",
+      "special_mechanics": [
+        {
+          "id": "companion_echo",
+          "echo_damage": 8
+        },
+        {
+          "id": "impact_surge",
+          "knockback_bonus": 36,
+          "bonus_damage": 4
+        }
+      ],
       "stats": {
         "attack": 4.0,
         "defense": 2.5,
@@ -137,6 +207,18 @@
       ],
       "description": "Une pressão crescente a pressão próxima; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:momentum_rush+combo_impact",
+      "special_mechanics": [
+        {
+          "id": "momentum_rush",
+          "stack_damage": 0.045,
+          "max_stacks": 4
+        },
+        {
+          "id": "impact_surge",
+          "knockback_bonus": 36,
+          "bonus_damage": 4
+        }
+      ],
       "stats": {
         "attack": 5.0,
         "defense": 2.5,
@@ -157,6 +239,18 @@
       ],
       "description": "Une fintas e reposicionamento a pressão próxima; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:feint_step+combo_impact",
+      "special_mechanics": [
+        {
+          "id": "feint_step",
+          "reposition_distance": 74,
+          "invulnerability": 0.2
+        },
+        {
+          "id": "impact_surge",
+          "knockback_bonus": 36,
+          "bonus_damage": 4
+        }
+      ],
       "stats": {
         "attack": 3.5,
         "defense": 2.5,
@@ -177,6 +271,17 @@
       ],
       "description": "Une negação de espaço a pressão próxima; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:zone_shift+combo_impact",
+      "special_mechanics": [
+        {
+          "id": "zone_shift",
+          "root_duration": 2.8
+        },
+        {
+          "id": "impact_surge",
+          "knockback_bonus": 36,
+          "bonus_damage": 4
+        }
+      ],
       "stats": {
         "attack": 3.5,
         "defense": 3.0,
@@ -197,6 +302,18 @@
       ],
       "description": "Une precisão à distância a pressão próxima; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:aiming_arc+combo_impact",
+      "special_mechanics": [
+        {
+          "id": "aiming_arc",
+          "range_multiplier": 1.55,
+          "damage_multiplier": 0.9
+        },
+        {
+          "id": "impact_surge",
+          "knockback_bonus": 36,
+          "bonus_damage": 4
+        }
+      ],
       "stats": {
         "attack": 4.5,
         "defense": 2.5,
@@ -217,6 +334,19 @@
       ],
       "description": "Une adaptação corporal a pressão próxima; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:adaptive_hide+combo_impact",
+      "special_mechanics": [
+        {
+          "id": "adaptive_hide",
+          "speed_multiplier": 1.12,
+          "damage_reduction": 0.25,
+          "duration": 4.0
+        },
+        {
+          "id": "impact_surge",
+          "knockback_bonus": 36,
+          "bonus_damage": 4
+        }
+      ],
       "stats": {
         "attack": 4.0,
         "defense": 3.0,
@@ -237,6 +367,18 @@
       ],
       "description": "Une mobilidade e punição a proteção e interrupção; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:precision_mark+guard_counter",
+      "special_mechanics": [
+        {
+          "id": "precision_mark",
+          "reveal_duration": 3.2,
+          "damage_multiplier": 1.25
+        },
+        {
+          "id": "guard_pulse",
+          "damage_reduction": 0.45,
+          "duration": 3.0
+        }
+      ],
       "stats": {
         "attack": 3.5,
         "defense": 3.0,
@@ -257,6 +399,17 @@
       ],
       "description": "Une controle de área elemental a proteção e interrupção; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:elemental_wave+guard_counter",
+      "special_mechanics": [
+        {
+          "id": "elemental_wave",
+          "area_multiplier": 1.35
+        },
+        {
+          "id": "guard_pulse",
+          "damage_reduction": 0.45,
+          "duration": 3.0
+        }
+      ],
       "stats": {
         "attack": 3.0,
         "defense": 3.5,
@@ -277,6 +430,19 @@
       ],
       "description": "Une proteção e interrupção a adaptação e leitura; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:guard_counter+attunement",
+      "special_mechanics": [
+        {
+          "id": "guard_pulse",
+          "damage_reduction": 0.45,
+          "duration": 3.0
+        },
+        {
+          "id": "attunement",
+          "cooldown_refund": 0.45,
+          "damage_multiplier": 1.08,
+          "duration": 2.5
+        }
+      ],
       "stats": {
         "attack": 2.5,
         "defense": 4.0,
@@ -297,6 +463,17 @@
       ],
       "description": "Une proteção e interrupção a recuperação e mitigação; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:guard_counter+renewal_pulse",
+      "special_mechanics": [
+        {
+          "id": "guard_pulse",
+          "damage_reduction": 0.45,
+          "duration": 3.0
+        },
+        {
+          "id": "renewal_pulse",
+          "heal": 18
+        }
+      ],
       "stats": {
         "attack": 1.5,
         "defense": 4.5,
@@ -317,6 +494,17 @@
       ],
       "description": "Une proteção e interrupção a apoio por companheiros; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:guard_counter+companion_echo",
+      "special_mechanics": [
+        {
+          "id": "guard_pulse",
+          "damage_reduction": 0.45,
+          "duration": 3.0
+        },
+        {
+          "id": "companion_echo",
+          "echo_damage": 8
+        }
+      ],
       "stats": {
         "attack": 2.5,
         "defense": 3.5,
@@ -337,6 +525,18 @@
       ],
       "description": "Une pressão crescente a proteção e interrupção; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:momentum_rush+guard_counter",
+      "special_mechanics": [
+        {
+          "id": "momentum_rush",
+          "stack_damage": 0.045,
+          "max_stacks": 4
+        },
+        {
+          "id": "guard_pulse",
+          "damage_reduction": 0.45,
+          "duration": 3.0
+        }
+      ],
       "stats": {
         "attack": 3.5,
         "defense": 3.5,
@@ -357,6 +557,18 @@
       ],
       "description": "Une proteção e interrupção a fintas e reposicionamento; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:guard_counter+feint_step",
+      "special_mechanics": [
+        {
+          "id": "guard_pulse",
+          "damage_reduction": 0.45,
+          "duration": 3.0
+        },
+        {
+          "id": "feint_step",
+          "reposition_distance": 74,
+          "invulnerability": 0.2
+        }
+      ],
       "stats": {
         "attack": 2.0,
         "defense": 3.5,
@@ -377,6 +589,17 @@
       ],
       "description": "Une negação de espaço a proteção e interrupção; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:zone_shift+guard_counter",
+      "special_mechanics": [
+        {
+          "id": "zone_shift",
+          "root_duration": 2.8
+        },
+        {
+          "id": "guard_pulse",
+          "damage_reduction": 0.45,
+          "duration": 3.0
+        }
+      ],
       "stats": {
         "attack": 2.0,
         "defense": 4.0,
@@ -397,6 +620,18 @@
       ],
       "description": "Une proteção e interrupção a precisão à distância; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:guard_counter+aiming_arc",
+      "special_mechanics": [
+        {
+          "id": "guard_pulse",
+          "damage_reduction": 0.45,
+          "duration": 3.0
+        },
+        {
+          "id": "aiming_arc",
+          "range_multiplier": 1.55,
+          "damage_multiplier": 0.9
+        }
+      ],
       "stats": {
         "attack": 3.0,
         "defense": 3.5,
@@ -417,6 +652,19 @@
       ],
       "description": "Une proteção e interrupção a adaptação corporal; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:guard_counter+adaptive_hide",
+      "special_mechanics": [
+        {
+          "id": "guard_pulse",
+          "damage_reduction": 0.45,
+          "duration": 3.0
+        },
+        {
+          "id": "adaptive_hide",
+          "speed_multiplier": 1.12,
+          "damage_reduction": 0.25,
+          "duration": 4.0
+        }
+      ],
       "stats": {
         "attack": 2.5,
         "defense": 4.0,
@@ -437,6 +685,17 @@
       ],
       "description": "Une mobilidade e punição a controle de área elemental; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:precision_mark+elemental_wave",
+      "special_mechanics": [
+        {
+          "id": "precision_mark",
+          "reveal_duration": 3.2,
+          "damage_multiplier": 1.25
+        },
+        {
+          "id": "elemental_wave",
+          "area_multiplier": 1.35
+        }
+      ],
       "stats": {
         "attack": 4.5,
         "defense": 1.5,
@@ -457,6 +716,19 @@
       ],
       "description": "Une mobilidade e punição a adaptação e leitura; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:precision_mark+attunement",
+      "special_mechanics": [
+        {
+          "id": "precision_mark",
+          "reveal_duration": 3.2,
+          "damage_multiplier": 1.25
+        },
+        {
+          "id": "attunement",
+          "cooldown_refund": 0.45,
+          "damage_multiplier": 1.08,
+          "duration": 2.5
+        }
+      ],
       "stats": {
         "attack": 4.0,
         "defense": 2.0,
@@ -477,6 +749,17 @@
       ],
       "description": "Une mobilidade e punição a recuperação e mitigação; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:precision_mark+renewal_pulse",
+      "special_mechanics": [
+        {
+          "id": "precision_mark",
+          "reveal_duration": 3.2,
+          "damage_multiplier": 1.25
+        },
+        {
+          "id": "renewal_pulse",
+          "heal": 18
+        }
+      ],
       "stats": {
         "attack": 3.0,
         "defense": 2.5,
@@ -497,6 +780,17 @@
       ],
       "description": "Une mobilidade e punição a apoio por companheiros; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:precision_mark+companion_echo",
+      "special_mechanics": [
+        {
+          "id": "precision_mark",
+          "reveal_duration": 3.2,
+          "damage_multiplier": 1.25
+        },
+        {
+          "id": "companion_echo",
+          "echo_damage": 8
+        }
+      ],
       "stats": {
         "attack": 4.0,
         "defense": 1.5,
@@ -517,6 +811,18 @@
       ],
       "description": "Une mobilidade e punição a pressão crescente; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:precision_mark+momentum_rush",
+      "special_mechanics": [
+        {
+          "id": "precision_mark",
+          "reveal_duration": 3.2,
+          "damage_multiplier": 1.25
+        },
+        {
+          "id": "momentum_rush",
+          "stack_damage": 0.045,
+          "max_stacks": 4
+        }
+      ],
       "stats": {
         "attack": 5.0,
         "defense": 1.5,
@@ -537,6 +843,18 @@
       ],
       "description": "Une mobilidade e punição a fintas e reposicionamento; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:precision_mark+feint_step",
+      "special_mechanics": [
+        {
+          "id": "precision_mark",
+          "reveal_duration": 3.2,
+          "damage_multiplier": 1.25
+        },
+        {
+          "id": "feint_step",
+          "reposition_distance": 74,
+          "invulnerability": 0.2
+        }
+      ],
       "stats": {
         "attack": 3.5,
         "defense": 1.5,
@@ -557,6 +875,17 @@
       ],
       "description": "Une mobilidade e punição a negação de espaço; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:precision_mark+zone_shift",
+      "special_mechanics": [
+        {
+          "id": "precision_mark",
+          "reveal_duration": 3.2,
+          "damage_multiplier": 1.25
+        },
+        {
+          "id": "zone_shift",
+          "root_duration": 2.8
+        }
+      ],
       "stats": {
         "attack": 3.5,
         "defense": 2.0,
@@ -577,6 +906,18 @@
       ],
       "description": "Une mobilidade e punição a precisão à distância; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:precision_mark+aiming_arc",
+      "special_mechanics": [
+        {
+          "id": "precision_mark",
+          "reveal_duration": 3.2,
+          "damage_multiplier": 1.25
+        },
+        {
+          "id": "aiming_arc",
+          "range_multiplier": 1.55,
+          "damage_multiplier": 0.9
+        }
+      ],
       "stats": {
         "attack": 4.5,
         "defense": 1.5,
@@ -597,6 +938,19 @@
       ],
       "description": "Une mobilidade e punição a adaptação corporal; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:precision_mark+adaptive_hide",
+      "special_mechanics": [
+        {
+          "id": "precision_mark",
+          "reveal_duration": 3.2,
+          "damage_multiplier": 1.25
+        },
+        {
+          "id": "adaptive_hide",
+          "speed_multiplier": 1.12,
+          "damage_reduction": 0.25,
+          "duration": 4.0
+        }
+      ],
       "stats": {
         "attack": 4.0,
         "defense": 2.0,
@@ -617,6 +971,18 @@
       ],
       "description": "Une controle de área elemental a adaptação e leitura; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:elemental_wave+attunement",
+      "special_mechanics": [
+        {
+          "id": "elemental_wave",
+          "area_multiplier": 1.35
+        },
+        {
+          "id": "attunement",
+          "cooldown_refund": 0.45,
+          "damage_multiplier": 1.08,
+          "duration": 2.5
+        }
+      ],
       "stats": {
         "attack": 3.5,
         "defense": 2.5,
@@ -637,6 +1003,16 @@
       ],
       "description": "Une controle de área elemental a recuperação e mitigação; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:elemental_wave+renewal_pulse",
+      "special_mechanics": [
+        {
+          "id": "elemental_wave",
+          "area_multiplier": 1.35
+        },
+        {
+          "id": "renewal_pulse",
+          "heal": 18
+        }
+      ],
       "stats": {
         "attack": 2.5,
         "defense": 3.0,
@@ -657,6 +1033,16 @@
       ],
       "description": "Une controle de área elemental a apoio por companheiros; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:elemental_wave+companion_echo",
+      "special_mechanics": [
+        {
+          "id": "elemental_wave",
+          "area_multiplier": 1.35
+        },
+        {
+          "id": "companion_echo",
+          "echo_damage": 8
+        }
+      ],
       "stats": {
         "attack": 3.5,
         "defense": 2.0,
@@ -677,6 +1063,17 @@
       ],
       "description": "Une pressão crescente a controle de área elemental; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:momentum_rush+elemental_wave",
+      "special_mechanics": [
+        {
+          "id": "momentum_rush",
+          "stack_damage": 0.045,
+          "max_stacks": 4
+        },
+        {
+          "id": "elemental_wave",
+          "area_multiplier": 1.35
+        }
+      ],
       "stats": {
         "attack": 4.5,
         "defense": 2.0,
@@ -697,6 +1094,17 @@
       ],
       "description": "Une controle de área elemental a fintas e reposicionamento; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:elemental_wave+feint_step",
+      "special_mechanics": [
+        {
+          "id": "elemental_wave",
+          "area_multiplier": 1.35
+        },
+        {
+          "id": "feint_step",
+          "reposition_distance": 74,
+          "invulnerability": 0.2
+        }
+      ],
       "stats": {
         "attack": 3.0,
         "defense": 2.0,
@@ -717,6 +1125,16 @@
       ],
       "description": "Une negação de espaço a controle de área elemental; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:zone_shift+elemental_wave",
+      "special_mechanics": [
+        {
+          "id": "zone_shift",
+          "root_duration": 2.8
+        },
+        {
+          "id": "elemental_wave",
+          "area_multiplier": 1.35
+        }
+      ],
       "stats": {
         "attack": 3.0,
         "defense": 2.5,
@@ -737,6 +1155,17 @@
       ],
       "description": "Une controle de área elemental a precisão à distância; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:elemental_wave+aiming_arc",
+      "special_mechanics": [
+        {
+          "id": "elemental_wave",
+          "area_multiplier": 1.35
+        },
+        {
+          "id": "aiming_arc",
+          "range_multiplier": 1.55,
+          "damage_multiplier": 0.9
+        }
+      ],
       "stats": {
         "attack": 4.0,
         "defense": 2.0,
@@ -757,6 +1186,18 @@
       ],
       "description": "Une controle de área elemental a adaptação corporal; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:elemental_wave+adaptive_hide",
+      "special_mechanics": [
+        {
+          "id": "elemental_wave",
+          "area_multiplier": 1.35
+        },
+        {
+          "id": "adaptive_hide",
+          "speed_multiplier": 1.12,
+          "damage_reduction": 0.25,
+          "duration": 4.0
+        }
+      ],
       "stats": {
         "attack": 3.5,
         "defense": 2.5,
@@ -777,6 +1218,18 @@
       ],
       "description": "Une recuperação e mitigação a adaptação e leitura; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:renewal_pulse+attunement",
+      "special_mechanics": [
+        {
+          "id": "renewal_pulse",
+          "heal": 18
+        },
+        {
+          "id": "attunement",
+          "cooldown_refund": 0.45,
+          "damage_multiplier": 1.08,
+          "duration": 2.5
+        }
+      ],
       "stats": {
         "attack": 2.0,
         "defense": 3.5,
@@ -797,6 +1250,18 @@
       ],
       "description": "Une adaptação e leitura a apoio por companheiros; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:attunement+companion_echo",
+      "special_mechanics": [
+        {
+          "id": "attunement",
+          "cooldown_refund": 0.45,
+          "damage_multiplier": 1.08,
+          "duration": 2.5
+        },
+        {
+          "id": "companion_echo",
+          "echo_damage": 8
+        }
+      ],
       "stats": {
         "attack": 3.0,
         "defense": 2.5,
@@ -817,6 +1282,19 @@
       ],
       "description": "Une pressão crescente a adaptação e leitura; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:momentum_rush+attunement",
+      "special_mechanics": [
+        {
+          "id": "momentum_rush",
+          "stack_damage": 0.045,
+          "max_stacks": 4
+        },
+        {
+          "id": "attunement",
+          "cooldown_refund": 0.45,
+          "damage_multiplier": 1.08,
+          "duration": 2.5
+        }
+      ],
       "stats": {
         "attack": 4.0,
         "defense": 2.5,
@@ -837,6 +1315,19 @@
       ],
       "description": "Une fintas e reposicionamento a adaptação e leitura; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:feint_step+attunement",
+      "special_mechanics": [
+        {
+          "id": "feint_step",
+          "reposition_distance": 74,
+          "invulnerability": 0.2
+        },
+        {
+          "id": "attunement",
+          "cooldown_refund": 0.45,
+          "damage_multiplier": 1.08,
+          "duration": 2.5
+        }
+      ],
       "stats": {
         "attack": 2.5,
         "defense": 2.5,
@@ -857,6 +1348,18 @@
       ],
       "description": "Une negação de espaço a adaptação e leitura; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:zone_shift+attunement",
+      "special_mechanics": [
+        {
+          "id": "zone_shift",
+          "root_duration": 2.8
+        },
+        {
+          "id": "attunement",
+          "cooldown_refund": 0.45,
+          "damage_multiplier": 1.08,
+          "duration": 2.5
+        }
+      ],
       "stats": {
         "attack": 2.5,
         "defense": 3.0,
@@ -877,6 +1380,19 @@
       ],
       "description": "Une adaptação e leitura a precisão à distância; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:attunement+aiming_arc",
+      "special_mechanics": [
+        {
+          "id": "attunement",
+          "cooldown_refund": 0.45,
+          "damage_multiplier": 1.08,
+          "duration": 2.5
+        },
+        {
+          "id": "aiming_arc",
+          "range_multiplier": 1.55,
+          "damage_multiplier": 0.9
+        }
+      ],
       "stats": {
         "attack": 3.5,
         "defense": 2.5,
@@ -897,6 +1413,20 @@
       ],
       "description": "Une adaptação e leitura a adaptação corporal; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:attunement+adaptive_hide",
+      "special_mechanics": [
+        {
+          "id": "attunement",
+          "cooldown_refund": 0.45,
+          "damage_multiplier": 1.08,
+          "duration": 2.5
+        },
+        {
+          "id": "adaptive_hide",
+          "speed_multiplier": 1.12,
+          "damage_reduction": 0.25,
+          "duration": 4.0
+        }
+      ],
       "stats": {
         "attack": 3.0,
         "defense": 3.0,
@@ -917,6 +1447,16 @@
       ],
       "description": "Une recuperação e mitigação a apoio por companheiros; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:renewal_pulse+companion_echo",
+      "special_mechanics": [
+        {
+          "id": "renewal_pulse",
+          "heal": 18
+        },
+        {
+          "id": "companion_echo",
+          "echo_damage": 8
+        }
+      ],
       "stats": {
         "attack": 2.0,
         "defense": 3.0,
@@ -937,6 +1477,17 @@
       ],
       "description": "Une pressão crescente a recuperação e mitigação; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:momentum_rush+renewal_pulse",
+      "special_mechanics": [
+        {
+          "id": "momentum_rush",
+          "stack_damage": 0.045,
+          "max_stacks": 4
+        },
+        {
+          "id": "renewal_pulse",
+          "heal": 18
+        }
+      ],
       "stats": {
         "attack": 3.0,
         "defense": 3.0,
@@ -957,6 +1508,17 @@
       ],
       "description": "Une recuperação e mitigação a fintas e reposicionamento; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:renewal_pulse+feint_step",
+      "special_mechanics": [
+        {
+          "id": "renewal_pulse",
+          "heal": 18
+        },
+        {
+          "id": "feint_step",
+          "reposition_distance": 74,
+          "invulnerability": 0.2
+        }
+      ],
       "stats": {
         "attack": 1.5,
         "defense": 3.0,
@@ -977,6 +1539,16 @@
       ],
       "description": "Une negação de espaço a recuperação e mitigação; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:zone_shift+renewal_pulse",
+      "special_mechanics": [
+        {
+          "id": "zone_shift",
+          "root_duration": 2.8
+        },
+        {
+          "id": "renewal_pulse",
+          "heal": 18
+        }
+      ],
       "stats": {
         "attack": 1.5,
         "defense": 3.5,
@@ -997,6 +1569,17 @@
       ],
       "description": "Une recuperação e mitigação a precisão à distância; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:renewal_pulse+aiming_arc",
+      "special_mechanics": [
+        {
+          "id": "renewal_pulse",
+          "heal": 18
+        },
+        {
+          "id": "aiming_arc",
+          "range_multiplier": 1.55,
+          "damage_multiplier": 0.9
+        }
+      ],
       "stats": {
         "attack": 2.5,
         "defense": 3.0,
@@ -1017,6 +1600,18 @@
       ],
       "description": "Une recuperação e mitigação a adaptação corporal; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:renewal_pulse+adaptive_hide",
+      "special_mechanics": [
+        {
+          "id": "renewal_pulse",
+          "heal": 18
+        },
+        {
+          "id": "adaptive_hide",
+          "speed_multiplier": 1.12,
+          "damage_reduction": 0.25,
+          "duration": 4.0
+        }
+      ],
       "stats": {
         "attack": 2.0,
         "defense": 3.5,
@@ -1037,6 +1632,17 @@
       ],
       "description": "Une pressão crescente a apoio por companheiros; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:momentum_rush+companion_echo",
+      "special_mechanics": [
+        {
+          "id": "momentum_rush",
+          "stack_damage": 0.045,
+          "max_stacks": 4
+        },
+        {
+          "id": "companion_echo",
+          "echo_damage": 8
+        }
+      ],
       "stats": {
         "attack": 4.0,
         "defense": 2.0,
@@ -1057,6 +1663,17 @@
       ],
       "description": "Une fintas e reposicionamento a apoio por companheiros; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:feint_step+companion_echo",
+      "special_mechanics": [
+        {
+          "id": "feint_step",
+          "reposition_distance": 74,
+          "invulnerability": 0.2
+        },
+        {
+          "id": "companion_echo",
+          "echo_damage": 8
+        }
+      ],
       "stats": {
         "attack": 2.5,
         "defense": 2.0,
@@ -1077,6 +1694,16 @@
       ],
       "description": "Une negação de espaço a apoio por companheiros; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:zone_shift+companion_echo",
+      "special_mechanics": [
+        {
+          "id": "zone_shift",
+          "root_duration": 2.8
+        },
+        {
+          "id": "companion_echo",
+          "echo_damage": 8
+        }
+      ],
       "stats": {
         "attack": 2.5,
         "defense": 2.5,
@@ -1097,6 +1724,17 @@
       ],
       "description": "Une precisão à distância a apoio por companheiros; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:aiming_arc+companion_echo",
+      "special_mechanics": [
+        {
+          "id": "aiming_arc",
+          "range_multiplier": 1.55,
+          "damage_multiplier": 0.9
+        },
+        {
+          "id": "companion_echo",
+          "echo_damage": 8
+        }
+      ],
       "stats": {
         "attack": 3.5,
         "defense": 2.0,
@@ -1117,6 +1755,18 @@
       ],
       "description": "Une adaptação corporal a apoio por companheiros; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:adaptive_hide+companion_echo",
+      "special_mechanics": [
+        {
+          "id": "adaptive_hide",
+          "speed_multiplier": 1.12,
+          "damage_reduction": 0.25,
+          "duration": 4.0
+        },
+        {
+          "id": "companion_echo",
+          "echo_damage": 8
+        }
+      ],
       "stats": {
         "attack": 3.0,
         "defense": 2.5,
@@ -1137,6 +1787,18 @@
       ],
       "description": "Une pressão crescente a fintas e reposicionamento; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:momentum_rush+feint_step",
+      "special_mechanics": [
+        {
+          "id": "momentum_rush",
+          "stack_damage": 0.045,
+          "max_stacks": 4
+        },
+        {
+          "id": "feint_step",
+          "reposition_distance": 74,
+          "invulnerability": 0.2
+        }
+      ],
       "stats": {
         "attack": 3.5,
         "defense": 2.0,
@@ -1157,6 +1819,17 @@
       ],
       "description": "Une pressão crescente a negação de espaço; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:momentum_rush+zone_shift",
+      "special_mechanics": [
+        {
+          "id": "momentum_rush",
+          "stack_damage": 0.045,
+          "max_stacks": 4
+        },
+        {
+          "id": "zone_shift",
+          "root_duration": 2.8
+        }
+      ],
       "stats": {
         "attack": 3.5,
         "defense": 2.5,
@@ -1177,6 +1850,18 @@
       ],
       "description": "Une pressão crescente a precisão à distância; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:momentum_rush+aiming_arc",
+      "special_mechanics": [
+        {
+          "id": "momentum_rush",
+          "stack_damage": 0.045,
+          "max_stacks": 4
+        },
+        {
+          "id": "aiming_arc",
+          "range_multiplier": 1.55,
+          "damage_multiplier": 0.9
+        }
+      ],
       "stats": {
         "attack": 4.5,
         "defense": 2.0,
@@ -1197,6 +1882,19 @@
       ],
       "description": "Une pressão crescente a adaptação corporal; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:momentum_rush+adaptive_hide",
+      "special_mechanics": [
+        {
+          "id": "momentum_rush",
+          "stack_damage": 0.045,
+          "max_stacks": 4
+        },
+        {
+          "id": "adaptive_hide",
+          "speed_multiplier": 1.12,
+          "damage_reduction": 0.25,
+          "duration": 4.0
+        }
+      ],
       "stats": {
         "attack": 4.0,
         "defense": 2.5,
@@ -1217,6 +1915,17 @@
       ],
       "description": "Une negação de espaço a fintas e reposicionamento; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:zone_shift+feint_step",
+      "special_mechanics": [
+        {
+          "id": "zone_shift",
+          "root_duration": 2.8
+        },
+        {
+          "id": "feint_step",
+          "reposition_distance": 74,
+          "invulnerability": 0.2
+        }
+      ],
       "stats": {
         "attack": 2.0,
         "defense": 2.5,
@@ -1237,6 +1946,18 @@
       ],
       "description": "Une fintas e reposicionamento a precisão à distância; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:feint_step+aiming_arc",
+      "special_mechanics": [
+        {
+          "id": "feint_step",
+          "reposition_distance": 74,
+          "invulnerability": 0.2
+        },
+        {
+          "id": "aiming_arc",
+          "range_multiplier": 1.55,
+          "damage_multiplier": 0.9
+        }
+      ],
       "stats": {
         "attack": 3.0,
         "defense": 2.0,
@@ -1257,6 +1978,19 @@
       ],
       "description": "Une fintas e reposicionamento a adaptação corporal; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:feint_step+adaptive_hide",
+      "special_mechanics": [
+        {
+          "id": "feint_step",
+          "reposition_distance": 74,
+          "invulnerability": 0.2
+        },
+        {
+          "id": "adaptive_hide",
+          "speed_multiplier": 1.12,
+          "damage_reduction": 0.25,
+          "duration": 4.0
+        }
+      ],
       "stats": {
         "attack": 2.5,
         "defense": 2.5,
@@ -1277,6 +2011,17 @@
       ],
       "description": "Une negação de espaço a precisão à distância; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:zone_shift+aiming_arc",
+      "special_mechanics": [
+        {
+          "id": "zone_shift",
+          "root_duration": 2.8
+        },
+        {
+          "id": "aiming_arc",
+          "range_multiplier": 1.55,
+          "damage_multiplier": 0.9
+        }
+      ],
       "stats": {
         "attack": 3.0,
         "defense": 2.5,
@@ -1297,6 +2042,18 @@
       ],
       "description": "Une negação de espaço a adaptação corporal; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:zone_shift+adaptive_hide",
+      "special_mechanics": [
+        {
+          "id": "zone_shift",
+          "root_duration": 2.8
+        },
+        {
+          "id": "adaptive_hide",
+          "speed_multiplier": 1.12,
+          "damage_reduction": 0.25,
+          "duration": 4.0
+        }
+      ],
       "stats": {
         "attack": 2.5,
         "defense": 3.0,
@@ -1317,6 +2074,19 @@
       ],
       "description": "Une adaptação corporal a precisão à distância; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
       "signature": "hybrid:adaptive_hide+aiming_arc",
+      "special_mechanics": [
+        {
+          "id": "adaptive_hide",
+          "speed_multiplier": 1.12,
+          "damage_reduction": 0.25,
+          "duration": 4.0
+        },
+        {
+          "id": "aiming_arc",
+          "range_multiplier": 1.55,
+          "damage_multiplier": 0.9
+        }
+      ],
       "stats": {
         "attack": 3.5,
         "defense": 2.5,

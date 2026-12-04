@@ -75,3 +75,10 @@ As imagens confirmam legibilidade do HUD e silhuetas distintas nos três tamanho
 - `scene_flow_smoke` troca efetivamente da arena para o bosque e retorna pelo portal, confirmando que `GameState` preserva a criatura escolhida.
 - Captura de jogo OpenGL em 1280×720 revisada: `.agent/evidence/exploration-mosslight-1280x720.png` (SHA-256 `6b94e9004c217879ceb61798e8a0f9202decba5d5c72a73db5d4ba8d4949d19f`). A leitura do portal, caminho, criatura, NPC e instruções está clara; o bosque ainda não é cenário de produção.
 - Limites desta fatia: não há chunks com streaming e persistência, biomas múltiplos, colisão de obstáculos, coleta, missões ou mapa completo.
+
+## Complemento — mecânicas especiais de classe (2026-12-03)
+
+- `make test` passou integralmente: importação Godot, arena, teste dedicado das classes, exploração, fluxo de cenas, validação de ativos/proveniência e validação do conteúdo.
+- `tests/class_mechanics_smoke.gd` verificou 12 identificadores especiais únicos; os efeitos Warrior, Guardian, Assassin, Mystic, Healer, Summoner, Berserker, Illusionist, Controller e Shapeshifter; e o alcance combinado Elementalist+Sharpshooter. O especial de cada classe também alimenta suas fusões por componentes.
+- O efeito `elemental_wave` multiplica área e `aiming_arc` combina alcance com redução de dano. O teste confirma esses dois efeitos no par Elementalist+Sharpshooter.
+- Isso comprova execução funcional do conjunto de protótipo, não equilíbrio, qualidade final de animação/efeitos, nem comportamento de todas as 66 fusões de classe e 66 elementais.

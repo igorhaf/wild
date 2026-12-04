@@ -106,6 +106,9 @@ func _run() -> void:
 	# Element Burst deals roster damage with class and element modifiers.
 	var hp_before_special: float = arena.rival_hp
 	var expected_special: float = float(arena._current_fighter().special_damage) * arena._class_attack_multiplier() * arena._active_element_power_multiplier()
+	for mechanic in arena._active_class_mechanics():
+		if mechanic.id == "impact_surge":
+			expected_special += float(mechanic.bonus_damage)
 	arena._player_special()
 	assert(is_equal_approx(arena.rival_hp, hp_before_special - expected_special), "Element Burst should apply class and element modifiers")
 	assert(arena.special_cd == 4.0, "Solar Burst should start cooldown")

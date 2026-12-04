@@ -7,7 +7,7 @@ Todo conteúdo deve ter identificador estável, dados versionados, regras de com
 ## Catálogos implementados
 
 - `content/arena_roster.json`: quatro perfis selecionáveis; as formas de evolução da raposa e do texugo são selecionáveis a partir do nível 10. Os dados de evolução do texugo e da raposa têm arte; os estágios das outras espécies ainda são metadados sem arte nem comportamento próprio.
-- `content/classes.json`: 12 classes com papéis, assinaturas, limites e atributos versionados.
+- `content/classes.json`: 12 classes com papéis, assinaturas, limites, atributos e uma mecânica especial funcional distinta por classe.
 - `content/elements.json`: 12 elementos com cor, poder, comportamento e estado associado.
 - `content/fusions.generated.json`: as 66 combinações não ordenadas para classes e elementos, produzidas por `tools/generate_fusions.py`.
 - `tools/validate_content.py`: valida quantidades, unicidade, referências, orçamento e hashes dos gerados.
@@ -15,4 +15,4 @@ Todo conteúdo deve ter identificador estável, dados versionados, regras de com
 - V seleciona a forma-base ou forma evoluída a partir do nível 10 para as duas espécies com arte. XP, nível até 100, partidas e vitórias são persistidos por criatura no perfil local em `user://anima_wilds_profile.json`. Maestria, caminhos ramificados e efeitos de atributos das evoluções ainda não estão implementados.
 - `scenes/exploration.tscn` é a amostra funcional de exploração atual: bosque procedural determinístico local, portal de arena e NPC errante. Não conta como o mundo aberto completo da especificação.
 
-Somente as combinações ligadas ao elenco da arena têm demonstração de combate atual (Magma e Névoa; Vanguarda das Brasas, Bastião do Vínculo e o par do Atirador). A existência das outras entradas no catálogo não significa que seus comportamentos estejam implementados, balanceados ou validados.
+As 12 mecânicas especiais de classe estão ligadas ao golpe especial e verificadas em `tests/class_mechanics_smoke.gd`; a fusão de classes ativa as duas mecânicas componentes. O teste também verifica o alcance combinado de Elementalista+Atirador. As outras combinações de classe e elemento ainda não tiveram todos os comportamentos de combate, balanceamento ou validação implementados. A existência de entradas no catálogo não comprova esses critérios.
