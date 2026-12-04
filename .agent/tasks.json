@@ -459,7 +459,7 @@
         "tools/validate_content.py"
       ],
       "acceptance": "Replace hard-coded player/rival references with deterministic fighter/team collections and deliver a playable local 2v2 prototype with independent targeting, movement, attacks, hitboxes, team knockout and rematch coverage. This is the foundation for the full specified mode matrix, not approval of it.",
-      "evidence": ".agent/evidence/team-arena-smoke.md; .agent/evidence/local-team-sizes.md; .agent/evidence/free-for-all-smoke.md; .agent/evidence/survival-waves-smoke.md; .agent/evidence/boss-challenge-smoke.md (verified subunits; full mode matrix remains open); .agent/evidence/free-training-smoke.md (verified subunit; full mode matrix remains open); .agent/evidence/cooperative-rootback-boss.md (verified local human + AI boss subunit; full mode matrix remains open); .agent/evidence/tournament-bracket-v1.md (verified public rules/bracket engine subunit; tournament mode/UI remains open); .agent/evidence/ai-only-duel.md (verified local AI-only 1v1 subunit; teams/tournament integration remain open); .agent/evidence/tournament-flow-v1_1.md (playable local human + AI bracket; no ranked balance or multiplayer)"
+      "evidence": ".agent/evidence/team-arena-smoke.md; .agent/evidence/local-team-sizes.md; .agent/evidence/free-for-all-smoke.md; .agent/evidence/survival-waves-smoke.md; .agent/evidence/boss-challenge-smoke.md (verified subunits; full mode matrix remains open); .agent/evidence/free-training-smoke.md (verified subunit; full mode matrix remains open); .agent/evidence/cooperative-rootback-boss.md (verified local human + AI boss subunit; full mode matrix remains open); .agent/evidence/tournament-bracket-v1.md (verified public rules/bracket engine subunit; tournament mode/UI remains open); .agent/evidence/ai-only-duel.md (verified local AI-only 1v1 subunit; teams/tournament integration remain open); .agent/evidence/tournament-flow-v1_1.md (playable local human + AI bracket; no ranked balance or multiplayer); .agent/evidence/ai-side-symmetry-telemetry.md (mirrored baseline for one base-creature pair only)"
     },
     {
       "id": "arena.free_for_all_eight",
@@ -593,6 +593,20 @@
       ],
       "acceptance": "Expose a playable local tournament from the arena; create a reproducibly seeded four-entrant bracket with selected human and three bots; resolve human matches through arena combat and non-human semifinal through actual AI-only simulation; persist and validate each result under versioned/hash-pinned public rules; prevent tournament progression/loadout rewards prohibited by the rules. This remains an unranked local prototype, not approval of tournament balance or online play.",
       "evidence": ".agent/evidence/tournament-flow-v1_1.md"
+    },
+    {
+      "id": "arena.ai_side_symmetry_telemetry",
+      "status": "complete",
+      "depends_on": [
+        "arena.ai_only_duel"
+      ],
+      "files": [
+        "scripts/arena.gd",
+        "tests/ai_only_smoke.gd",
+        "Makefile"
+      ],
+      "acceptance": "Give both autonomous duel sides the same baseline movement/attack rules and class stat modifiers; persist schema-versioned side telemetry locally; verify exact replay stability and one base-roster side-swap result. This proves only the measured base-creature pair, not global species/class/loadout balance or special/guard parity.",
+      "evidence": ".agent/evidence/ai-side-symmetry-telemetry.md"
     },
     {
       "id": "arena.local_team_sizes",
