@@ -4,6 +4,7 @@ const MAX_TICKS := 7200
 const CombatAgentScript = preload("res://scripts/combat_agent.gd")
 
 var records: Array[Dictionary] = []
+var team_records: Array[Dictionary] = []
 
 
 func _initialize() -> void:
@@ -91,6 +92,22 @@ func _run() -> void:
 					"winner_creature_side_invariant": not fused_winner.is_empty() and fused_winner == fused_reverse_winner,
 					"winner_side_flipped": str(fused_forward.winner) != str(fused_reverse.winner)
 				})
+				var team_forward: Dictionary = _play_match(arena, roster, first_index, second_index, style_id, class_a, class_b, element_a, element_b, {}, {}, {}, {}, 2)
+				var team_reverse: Dictionary = _play_match(arena, roster, second_index, first_index, style_id, class_b, class_a, element_b, element_a, {}, {}, {}, {}, 2)
+				arena.particles.clear()
+				team_records.append({
+					"style_id": style_id,
+					"creature_a": str(roster[first_index].id),
+					"creature_b": str(roster[second_index].id),
+					"class_a": class_a,
+					"class_b": class_b,
+					"element_a": element_a,
+					"element_b": element_b,
+					"a_blue": team_forward,
+					"b_blue": team_reverse,
+					"support_actions": int(team_forward.metrics.blue_support_actions) + int(team_forward.metrics.red_support_actions) + int(team_reverse.metrics.blue_support_actions) + int(team_reverse.metrics.red_support_actions),
+					"healing": float(team_forward.metrics.blue_healing) + float(team_forward.metrics.red_healing) + float(team_reverse.metrics.blue_healing) + float(team_reverse.metrics.red_healing)
+				})
 				matchup_index += 1
 	var class_summary := _summarize_loadout_dimension("class")
 	var element_summary := _summarize_loadout_dimension("element")
@@ -119,7 +136,7 @@ func _run() -> void:
 		"simulation": "fixed_60_hz",
 		"agent_seed": 2026,
 		"styles": CombatAgentScript.SUPPORTED_STYLES,
-		"loadout_sampling": "base_and_cyclic_class_element_fusions; no_progression_or_teams_yet",
+		"loadout_sampling": "base_and_cyclic_class_element_fusions; team_support_base_loadouts; no_progression",
 		"class_element_pair_coverage": _count_class_element_pairs(),
 		"classes": class_ids,
 		"elements": element_ids,
@@ -127,9 +144,12 @@ func _run() -> void:
 		"max_ticks_per_match": MAX_TICKS,
 		"class_fusion_pair_coverage": class_fusion_coverage,
 		"element_fusion_pair_coverage": element_fusion_coverage,
-		"match_count": records.size() * 2,
-		"completed_match_count": _count_completed_matches(),
-		"unresolved_match_count": records.size() * 2 - _count_completed_matches(),
+		"match_count": records.size() * 2 + team_records.size() * 2,
+		"completed_match_count": _count_completed_matches() + _count_team_completed_matches(),
+		"unresolved_match_count": records.size() * 2 + team_records.size() * 2 - _count_completed_matches() - _count_team_completed_matches(),
+		"team_match_count": team_records.size() * 2,
+		"team_completed_match_count": _count_team_completed_matches(),
+		"team_support_summary": _summarize_team_support(),
 		"side_invariant_pair_count": _count_invariant_pairs(),
 		"side_mismatch_pair_count": records.size() - _count_invariant_pairs(),
 		"style_summary": _summarize_styles(),
@@ -140,7 +160,8 @@ func _run() -> void:
 		"element_fusion_summary": element_fusion_summary,
 		"anomaly_summary": anomaly_report.summary,
 		"anomalies": anomaly_report.records,
-		"records": records
+		"records": records,
+		"team_records": team_records
 	}
 	var output := FileAccess.open("res://.agent/evidence/ai-style-matrix-v1.json", FileAccess.WRITE)
 	assert(output != null, "could not write the reproducible AI style matrix")
@@ -151,7 +172,7 @@ func _run() -> void:
 	quit(0)
 
 
-func _play_match(arena, roster: Array, blue_index: int, red_index: int, style_id: String, blue_class_id: String, red_class_id: String, blue_element_id: String, red_element_id: String, blue_class_fusion: Dictionary = {}, red_class_fusion: Dictionary = {}, blue_element_fusion: Dictionary = {}, red_element_fusion: Dictionary = {}) -> Dictionary:
+func _play_match(arena, roster: Array, blue_index: int, red_index: int, style_id: String, blue_class_id: String, red_class_id: String, blue_element_id: String, red_element_id: String, blue_class_fusion: Dictionary = {}, red_class_fusion: Dictionary = {}, blue_element_fusion: Dictionary = {}, red_element_fusion: Dictionary = {}, team_size: int = 1) -> Dictionary:
 	var blue_fighter: Dictionary = arena.arena_roster[blue_index]
 	blue_fighter.class_id = blue_class_id
 	if not blue_class_fusion.is_empty():
@@ -170,7 +191,7 @@ func _play_match(arena, roster: Array, blue_index: int, red_index: int, style_id
 	arena.arena_roster[red_index] = red_fighter
 	arena.class_fused = false
 	arena.element_fused = false
-	arena._set_ai_only_mode(blue_index, red_index, style_id, style_id, 2026)
+	arena._set_ai_only_mode(blue_index, red_index, style_id, style_id, 2026, team_size)
 	arena.class_fused = not blue_class_fusion.is_empty()
 	arena.element_fused = not blue_element_fusion.is_empty()
 	arena.rival_class_fused = not red_class_fusion.is_empty()
@@ -181,7 +202,7 @@ func _play_match(arena, roster: Array, blue_index: int, red_index: int, style_id
 		if arena.ended:
 			break
 		arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move":Vector2.ZERO, "run":false, "guard":false})
-	var winner := "blue" if arena.ended and arena.player_hp > 0.0 else ("red" if arena.ended else "timeout")
+	var winner := "blue" if arena.ended and arena._team_total_health(arena.player_team) > 0.0 else ("red" if arena.ended else "timeout")
 	var result := {
 		"blue_creature": str(roster[blue_index].id),
 		"red_creature": str(roster[red_index].id),
@@ -199,6 +220,8 @@ func _play_match(arena, roster: Array, blue_index: int, red_index: int, style_id
 		"ticks": int(arena.match_telemetry.ticks),
 		"blue_hp": snappedf(arena.player_hp, 0.001),
 		"red_hp": snappedf(arena.rival_hp, 0.001),
+		"blue_team_hp": snappedf(arena._team_total_health(arena.player_team), 0.001),
+		"red_team_hp": snappedf(arena._team_total_health(arena.rival_team), 0.001),
 		"metrics": arena.match_telemetry.duplicate(true),
 		"final_hash": arena._simulation_state_hash()
 	}
@@ -219,6 +242,34 @@ func _count_completed_matches() -> int:
 			if str(record[field].winner) != "timeout":
 				count += 1
 	return count
+
+
+func _count_team_completed_matches() -> int:
+	var count := 0
+	for record in team_records:
+		for field in ["a_blue", "b_blue"]:
+			if str(record[field].winner) != "timeout":
+				count += 1
+	return count
+
+
+func _summarize_team_support() -> Dictionary:
+	var summary := {"matches":team_records.size() * 2, "completed":0, "support_actions":0, "healing":0.0, "blue_wins":0, "red_wins":0, "timeouts":0}
+	for record in team_records:
+		for field in ["a_blue", "b_blue"]:
+			var result: Dictionary = record[field]
+			var winner := str(result.winner)
+			if winner == "timeout":
+				summary.timeouts += 1
+				continue
+			summary.completed += 1
+			if winner == "blue":
+				summary.blue_wins += 1
+			else:
+				summary.red_wins += 1
+			summary.support_actions += int(result.metrics.blue_support_actions) + int(result.metrics.red_support_actions)
+			summary.healing += float(result.metrics.blue_healing) + float(result.metrics.red_healing)
+	return summary
 
 
 func _count_invariant_pairs() -> int:
