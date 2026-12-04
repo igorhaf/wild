@@ -462,6 +462,21 @@
       "evidence": ".agent/evidence/team-arena-smoke.md (local 2v2 prototype verified; broader acceptance remains open)"
     },
     {
+      "id": "arena.local_team_sizes",
+      "status": "complete",
+      "depends_on": [
+        "arena.multifighter_2v2_slice"
+      ],
+      "files": [
+        "scripts/arena.gd",
+        "tests/team_arena_smoke.gd",
+        "tools/capture_team_arena.gd",
+        "Makefile"
+      ],
+      "acceptance": "Local arena exposes 1v1 through 4v4 team sizes, creates and resets each size deterministically, permits dynamic mode switching, scales team health/HUD, and has smoke plus inspected visual coverage.",
+      "evidence": ".agent/evidence/local-team-sizes.md"
+    },
+    {
       "id": "arena.multifighter_2v2_slice",
       "status": "complete",
       "depends_on": [

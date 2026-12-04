@@ -25,6 +25,7 @@ var profile_store
 var arena_roster: Array = []
 var player_team: Array[Dictionary] = []
 var rival_team: Array[Dictionary] = []
+var arena_team_size := 2
 var evolution_catalog: Dictionary = {}
 var class_catalog: Dictionary = {}
 var element_catalog: Dictionary = {}
@@ -116,6 +117,7 @@ var player_bar: ColorRect
 var rival_bar: ColorRect
 var player_team_label: Label
 var rival_team_label: Label
+var controls_hint_label: Label
 var player_hp_label: Label
 var player_title_label: Label
 var rival_hp_label: Label
@@ -672,13 +674,56 @@ func _create_fighters() -> void:
 	rival_sprite.flip_h = true
 	rival_sprite.position = Vector2(0.0, -52.0)
 	rival.add_child(rival_sprite)
-	player_team = [_make_primary_combatant(player, player_sprite, "blue", 0), _create_support_combatant(2, "blue", Vector2(145.0, 304.0), false)]
-	rival_team = [_make_primary_combatant(rival, rival_sprite, "red", 1), _create_support_combatant(3, "red", Vector2(520.0, 235.0), true)]
+	arena_team_size = clampi(arena_team_size, 1, 4)
+	player_team = [_make_primary_combatant(player, player_sprite, "blue", player_species_index)]
+	rival_team = [_make_primary_combatant(rival, rival_sprite, "red", 1)]
+	_populate_team_supports()
+
+
+func _populate_team_supports() -> void:
+	var blue_roster_order: Array[int] = [2, 3, 1, 0]
+	var red_roster_order: Array[int] = [3, 2, 0, 1]
+	blue_roster_order.erase(player_species_index)
+	red_roster_order.erase(1)
+	var blue_spawns: Array[Vector2] = [Vector2(105.0, 210.0), Vector2(105.0, 315.0), Vector2(270.0, 210.0)]
+	var red_spawns: Array[Vector2] = [Vector2(535.0, 220.0), Vector2(535.0, 315.0), Vector2(370.0, 315.0)]
+	for support_index in range(arena_team_size - 1):
+		var blue_index := blue_roster_order[support_index]
+		var red_index := red_roster_order[support_index]
+		player_team.append(_create_support_combatant(blue_index, "blue", blue_spawns[support_index], false))
+		rival_team.append(_create_support_combatant(red_index, "red", red_spawns[support_index], true))
+
+
+func _set_arena_team_size(requested_size: int) -> void:
+	var new_size := clampi(requested_size, 1, 4)
+	if new_size == arena_team_size:
+		return
+	_reset_match()
+	for team in [player_team, rival_team]:
+		for index in range(1, team.size()):
+			var support: Dictionary = team[index]
+			(support.node as Node2D).queue_free()
+		team.resize(1)
+	arena_team_size = new_size
+	_populate_team_supports()
+	_reset_match()
+	_update_hud()
+	queue_redraw()
+	var mode_button := ui.get_node_or_null("ArenaModeButton") as Button
+	if mode_button != null:
+		mode_button.text = "MODE %dv%d" % [arena_team_size, arena_team_size]
+	if is_instance_valid(controls_hint_label):
+		controls_hint_label.visible = arena_team_size <= 2
+
+
+func _cycle_arena_team_size(button: Button) -> void:
+	_set_arena_team_size(1 if arena_team_size >= 4 else arena_team_size + 1)
+	button.text = "MODE %dv%d" % [arena_team_size, arena_team_size]
 
 
 func _make_primary_combatant(node: Node2D, sprite: Sprite2D, team_id: String, fighter_index: int) -> Dictionary:
 	var facing := 1.0 if team_id == "blue" else -1.0
-	return {"id":str(arena_roster[fighter_index].id), "team":team_id, "fighter_index":fighter_index, "node":node, "sprite":sprite, "primary":true, "hp":100.0, "max_hp":100.0, "attack_cooldown":0.0, "attack_windup":0.0, "hitstun":0.0, "knockdown":0.0, "recovery_invulnerability":0.0, "facing":facing}
+	return {"id":str(arena_roster[fighter_index].id), "team":team_id, "fighter_index":fighter_index, "node":node, "sprite":sprite, "primary":true, "hp":100.0, "max_hp":100.0, "spawn_position":node.position, "attack_cooldown":0.0, "attack_windup":0.0, "hitstun":0.0, "knockdown":0.0, "recovery_invulnerability":0.0, "facing":facing}
 
 
 func _create_support_combatant(fighter_index: int, team_id: String, spawn: Vector2, faces_left: bool) -> Dictionary:
@@ -696,7 +741,7 @@ func _create_support_combatant(fighter_index: int, team_id: String, spawn: Vecto
 	sprite.position = Vector2(0.0, -52.0)
 	sprite.flip_h = faces_left
 	node.add_child(sprite)
-	return {"id":str(fighter.id), "team":team_id, "fighter_index":fighter_index, "node":node, "sprite":sprite, "primary":false, "hp":100.0, "max_hp":100.0, "attack_cooldown":0.6, "attack_windup":0.0, "hitstun":0.0, "facing":-1.0 if faces_left else 1.0, "animation_time":0.0, "knockdown":0.0, "recovery_invulnerability":0.0}
+	return {"id":str(fighter.id), "team":team_id, "fighter_index":fighter_index, "node":node, "sprite":sprite, "primary":false, "hp":100.0, "max_hp":100.0, "spawn_position":spawn, "attack_cooldown":0.6, "attack_windup":0.0, "hitstun":0.0, "facing":-1.0 if faces_left else 1.0, "animation_time":0.0, "knockdown":0.0, "recovery_invulnerability":0.0}
 
 
 func _combatant_hp(combatant: Dictionary) -> float:
@@ -734,6 +779,13 @@ func _team_total_health(team: Array[Dictionary]) -> float:
 	var total := 0.0
 	for combatant in team:
 		total += _combatant_hp(combatant)
+	return total
+
+
+func _team_max_health(team: Array[Dictionary]) -> float:
+	var total := 0.0
+	for combatant in team:
+		total += float(combatant.max_hp)
 	return total
 
 
@@ -870,6 +922,14 @@ func _create_hud() -> void:
 	controls_button.add_theme_font_size_override("font_size", 9)
 	controls_button.pressed.connect(_toggle_controls_panel)
 	ui.add_child(controls_button)
+	var mode_button := Button.new()
+	mode_button.name = "ArenaModeButton"
+	mode_button.text = "MODE %dv%d" % [arena_team_size, arena_team_size]
+	mode_button.position = Vector2(430.0, 82.0)
+	mode_button.size = Vector2(96.0, 22.0)
+	mode_button.add_theme_font_size_override("font_size", 9)
+	mode_button.pressed.connect(_cycle_arena_team_size.bind(mode_button))
+	ui.add_child(mode_button)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
 	top.add_child(row)
@@ -885,10 +945,12 @@ func _create_hud() -> void:
 	var rival_stack := _make_health_stack(_team_title(rival_team), Color("a8c879"), false)
 	row.add_child(rival_stack)
 
-	var controls := Label.new()
+	controls_hint_label = Label.new()
+	var controls := controls_hint_label
 	controls.text = "WASD / ARROWS OR GAMEPAD   ·   OPEN CONTROLS TO REMAP KEYBOARD / GAMEPAD"
 	controls.position = Vector2(25.0, 325.0)
 	controls.size = Vector2(590.0, 30.0)
+	controls.visible = arena_team_size <= 2
 	controls.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	controls.add_theme_color_override("font_color", Color("d5dce2"))
 	controls.add_theme_font_size_override("font_size", 9)
@@ -1717,6 +1779,8 @@ func _reset_match() -> void:
 	player.position = Vector2(190.0, 270.0)
 	rival.position = Vector2(470.0, 270.0)
 	for combatant in player_team + rival_team:
+		var node: Node2D = combatant.node
+		node.position = combatant.spawn_position
 		if bool(combatant.primary):
 			continue
 		combatant.hp = float(combatant.max_hp)
@@ -1726,11 +1790,8 @@ func _reset_match() -> void:
 		combatant.knockdown = 0.0
 		combatant.recovery_invulnerability = 0.0
 		combatant.animation_time = 0.0
-		var node: Node2D = combatant.node
 		var sprite: Sprite2D = combatant.sprite
 		var side := str(combatant.team)
-		var index := int(combatant.fighter_index)
-		node.position = Vector2(145.0, 304.0) if side == "blue" else Vector2(520.0, 235.0)
 		sprite.position = Vector2(0.0, -52.0)
 		sprite.rotation = 0.0
 		sprite.flip_h = side == "red"
@@ -1822,12 +1883,16 @@ func _update_hud() -> void:
 		return
 	var player_team_hp := _team_total_health(player_team)
 	var rival_team_hp := _team_total_health(rival_team)
-	player_bar.size.x = 260.0 * player_team_hp / 200.0
-	rival_bar.size.x = 260.0 * rival_team_hp / 200.0
-	player_hp_label.text = "%03d / 200" % int(player_team_hp)
-	rival_hp_label.text = "%03d / 200" % int(rival_team_hp)
+	player_bar.size.x = 260.0 * player_team_hp / maxf(1.0, _team_max_health(player_team))
+	rival_bar.size.x = 260.0 * rival_team_hp / maxf(1.0, _team_max_health(rival_team))
+	player_hp_label.text = "%03d / %03d" % [int(player_team_hp), int(_team_max_health(player_team))]
+	rival_hp_label.text = "%03d / %03d" % [int(rival_team_hp), int(_team_max_health(rival_team))]
 	player_title_label.text = _team_title(player_team)
 	rival_team_label.text = _team_title(rival_team)
+	var dense_team_layout := arena_team_size > 2
+	loadout_label.position.y = 90.0 if dense_team_layout else 279.0
+	cooldown_label.position.y = 300.0
+	cooldown_label.visible = not dense_team_layout
 	if progress_label != null:
 		var progress: Dictionary = profile_store.get_progress(str(_current_fighter().id))
 		var level := int(progress.level)
@@ -1840,6 +1905,8 @@ func _update_hud() -> void:
 		loadout_label.text = fusion_text
 		loadout_label.add_theme_color_override("font_color", _active_element_color())
 	cooldown_label.text = "DASH %s      ELEMENT BURST %s" % ["READY" if dash_cd <= 0.0 else "%.1fs" % dash_cd, "READY" if special_cd <= 0.0 else "%.1fs" % special_cd]
+	if dense_team_layout:
+		loadout_label.text = "%s  ·  DASH %s  ·  BURST %s" % [fusion_text, "READY" if dash_cd <= 0.0 else "%.1fs" % dash_cd, "READY" if special_cd <= 0.0 else "%.1fs" % special_cd]
 	if combo_label != null:
 		combo_label.visible = player_combo_step > 0 and player_attack_flash > 0.0
 		combo_label.text = "%d HIT COMBO  ·  %d%%" % [player_combo_step + 1, int(player_attack_damage_scale * 100.0)]

@@ -6,6 +6,28 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+	for requested_team_size in range(1, 5):
+		var probe = load("res://scenes/arena.tscn").instantiate()
+		var probe_profile := "user://team_size_%d_smoke_profile.json" % requested_team_size
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(probe_profile))
+		probe.arena_team_size = requested_team_size
+		probe.profile_path = probe_profile
+		root.add_child(probe)
+		await process_frame
+		probe.set_process(false)
+		probe.set_physics_process(false)
+		assert(probe.player_team.size() == requested_team_size and probe.rival_team.size() == requested_team_size, "team setup should honor the requested size from 1v1 through 4v4")
+		assert(probe._team_max_health(probe.player_team) == requested_team_size * 100.0, "team health capacity should scale with team size")
+		probe._reset_match()
+		assert(probe._team_total_health(probe.rival_team) == requested_team_size * 100.0, "team reset should restore all members for each supported size")
+		probe.ambience_player.stop()
+		probe.impact_player.stop()
+		probe.queue_free()
+		await process_frame
+		await create_timer(0.25).timeout
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(probe_profile))
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(probe_profile + ".tmp"))
+
 	var arena = load("res://scenes/arena.tscn").instantiate()
 	var profile_path := "user://team_arena_smoke_profile.json"
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(profile_path))
@@ -21,6 +43,7 @@ func _run() -> void:
 
 	var blue_support: Dictionary = arena.player_team[1]
 	var red_support: Dictionary = arena.rival_team[1]
+	assert(arena.ui.get_node("ArenaModeButton").text == "MODE 2v2", "the local arena should expose its current team mode")
 	arena.player.position = Vector2(80.0, 100.0)
 	arena.rival.position = Vector2(580.0, 100.0)
 	blue_support.node.position = Vector2(290.0, 250.0)
@@ -42,14 +65,18 @@ func _run() -> void:
 
 	arena._reset_match()
 	assert(not arena.ended and arena._team_total_health(arena.player_team) == 200.0 and arena._team_total_health(arena.rival_team) == 200.0, "rematch should restore every fighter")
-	assert(red_support.node.position == Vector2(520.0, 235.0), "rematch should restore each teammate spawn")
+	assert(red_support.node.position == Vector2(535.0, 220.0), "rematch should restore each teammate spawn")
 	arena._damage_player(100.0)
 	assert(arena.player_hp == 0.0 and not arena.ended, "the player's primary knockout should leave its teammate in the match")
 	arena._player_attack()
 	assert(arena.player_attack_flash == 0.0, "a knocked-out primary should not keep acting while its teammate remains")
 	arena._damage_combatant(blue_support, 100.0, 1.0, 0.0, "light")
 	assert(arena.ended, "eliminating the player's final teammate should end the match")
-	print("team_arena_smoke: PASS (2v2 teams, independent support AI and hitbox, team elimination and rematch)")
+	arena._set_arena_team_size(4)
+	assert(arena.player_team.size() == 4 and arena.rival_team.size() == 4 and arena.ui.get_node("ArenaModeButton").text == "MODE 4v4", "switching local mode should rebuild the arena as 4v4")
+	arena._set_arena_team_size(1)
+	assert(arena.player_team.size() == 1 and arena.rival_team.size() == 1 and arena.ui.get_node("ArenaModeButton").text == "MODE 1v1", "switching local mode should rebuild the arena as 1v1")
+	print("team_arena_smoke: PASS (1v1–4v4 setup, independent 2v2 support AI/hitbox, team elimination and rematch)")
 	arena.ambience_player.stop()
 	arena.impact_player.stop()
 	arena.queue_free()

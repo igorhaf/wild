@@ -17,13 +17,15 @@ func _capture() -> void:
 	arena.set_physics_process(false)
 	arena.player.position = Vector2(190.0, 270.0)
 	arena.rival.position = Vector2(470.0, 270.0)
-	arena.player_team[1].node.position = Vector2(145.0, 304.0)
-	arena.rival_team[1].node.position = Vector2(520.0, 235.0)
 	arena._update_hud()
 	arena.queue_redraw()
 	await process_frame
 	var output_path := ProjectSettings.globalize_path("res://.agent/evidence/arena-team-2v2-1280x720.png")
 	assert(root.get_texture().get_image().save_png(output_path) == OK, "could not save team arena capture")
+	arena._set_arena_team_size(4)
+	await process_frame
+	var four_v_four_path := ProjectSettings.globalize_path("res://.agent/evidence/arena-team-4v4-1280x720.png")
+	assert(root.get_texture().get_image().save_png(four_v_four_path) == OK, "could not save 4v4 arena capture")
 	arena.ambience_player.stop()
 	arena.impact_player.stop()
 	arena.queue_free()
