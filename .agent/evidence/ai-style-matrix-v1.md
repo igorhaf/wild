@@ -1,24 +1,24 @@
-# Matriz preliminar de estilos AI-only v1
+# Matriz AI-only de estilos v2
 
-Data: 2026-12-04  
-Implementação: `1a0a3a7`  
-Relatório determinístico: `ai-style-matrix-v1.json`  
-SHA-256: `c0d5dcf4bc03235399b7cb0e711c0b1f2c243f936e36e52bc33d3d6fbcc434c3`
+Data: 2026-12-04
+Implementação: `06adf55`
+Relatório: `ai-style-matrix-v1.json`
+SHA-256: `336be00be6485cb291b061aa959047f30dbbee6e17a19e57ba4e130eb3d88ba8`
 
 ## Escopo e resultado
 
-O runner `make benchmark-styles` usa a arena real em simulação headless de 60 Hz e seed 2026. Para cada estilo, executa os seis pares não ordenados do elenco-base (`ember_fox`, `moss_badger`, `river_otter`, `amber_beetle`) em ambas as posições: 5 estilos × 6 pares × 2 orientações = 60 partidas. Cada combate tem limite explícito de 7.200 ticks. O JSON registra vencedor, duração, HP final, métricas por lado e hash de estado.
+O runner usa a cena de arena em simulação headless fixa a 60 Hz. Percorre os seis pares não ordenados do elenco-base (`ember_fox`, `moss_badger`, `river_otter`, `amber_beetle`), em ambas as posições, para cada um dos 12 estilos listados em `PROJECT_SPEC.md`: agressivo, defensivo, oportunista, técnico, longa distância, corpo a corpo, suporte, controle, especialista em combos, iniciante simulado, adaptativo e aleatório controlado. Isso gera 72 pares espelhados e 144 combates, cada um limitado a 7.200 ticks.
 
-Estilos ligados e cobertos por teste de replay: `aggressive`, `defensive`, `opportunistic`, `beginner` e `random_controlled`. As 60 partidas terminaram sem timeout. Em 27 dos 30 pares espelhados (estilo × par de criaturas), vencedor e lado vencedor foram invariantes; três pares ainda divergiram. A matriz foi executada duas vezes e o arquivo foi idêntico: SHA-256 acima.
+Resultado: 144/144 partidas completas, sem timeout. 58/72 pares foram invariantes à troca de lado; 14 divergiram. Vitórias observadas: Amber Beetle 66, Ember Fox 47, River Otter 28, Moss Badger 3. Esses números são um sinal de desequilíbrio na amostra diagnóstica, sem calibração para persegui-los.
 
-O resumo por estilo contém número de partidas completas, vitórias por criatura, duração média, dano médio e média de acertos geométricos. Não há intervalo de confiança nesta amostra pequena e não foi feita calibração dos valores de combate.
+O runner reutiliza uma instância da arena e oferece `combat_benchmark_fast_mode`, que pula trace por tick, áudio, HUD e partículas e desativa gravação de telemetria em disco. O smoke comparou duelo normal e rápido e confirmou telemetria/resultados e hash final iguais. A política `combo_specialist` usa janela de cadeia conectada nos dois lados; smoke confirma pelo menos uma cadeia real azul e vermelha.
 
-## Verificação
+## Reprodutibilidade e verificação
 
-- `make benchmark-styles` duas vezes: 60/60 completas em cada execução; `cmp` confirmou JSON idêntico.
+- Duas execuções consecutivas de `make benchmark-styles`: 144/144 completas em ambas, JSON byte-idêntico; SHA-256 acima.
+- `ai_only_smoke`: os 12 estilos terminam o duelo real contra o agressivo; verifica identificação na telemetria, replays determinísticos já cobertos, equivalência do modo rápido e combo conectado em ambos os lados.
 - `make test`: PASS — import Godot, onze smokes de gameplay e validadores de ativos/proveniência e conteúdo.
-- `ai_only_smoke`: confirma replay fixo para beginner/opportunistic, defensive e controlled-random, estilos no registro de telemetria e decisões diferentes do baseline agressivo.
 
-## Limites e trabalho restante
+## Limites obrigatórios ainda abertos
 
-Este resultado é diagnóstico e não aprova nenhum gate. A especificação pede 12 estilos; aqui há cinco. A amostra usa somente as quatro criaturas-base, sem estratificação por classe, elemento, fusão, nível ou composição. Trinta comparações laterais não demonstram equilíbrio estatístico. O espelho Ember Fox × Amber Beetle ainda diverge em alguns estilos; a causa de interrupção/ordem de resolução permanece aberta. O laboratório precisa ampliar cenários, emitir relatórios de anomalias e intervalos apropriados e executar ao menos 100.000 combates completos. Casual, competitivo normalizado por orçamento, modo livre com aviso e demais requisitos do jogo continuam pendentes.
+Esta matriz não conclui `arena.combat_lab` nem aprova gate. Ela só usa quatro criaturas-base e carga padrão, sem estratificação por classe, elemento, fusão ou progressão; não executa 100.000 partidas, intervalos de confiança ou relatório completo de anomalias. Não há ações de suporte em equipe ligadas à observação `ally_needs_support`; o estilo longa distância ainda não dispõe de ataque de projétil próprio. Os estilos técnico/controle/adaptativo são heurísticas iniciais, não políticas validadas como contrajogadas. A amostra mostra forte diferença entre criaturas e 14/72 divergências laterais; causa e balanceamento continuam abertos.

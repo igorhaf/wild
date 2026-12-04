@@ -717,6 +717,22 @@
       ],
       "acceptance": "Wire five deterministic agent policies to real AI-only arena decisions, test replay diversity and emit a reproducible 60-match base-roster side matrix with timeout accounting. Diagnostic subunit only: it does not complete the required 12 styles, class/element/fusion stratification, 100,000 combats or balance gates.",
       "evidence": ".agent/evidence/ai-style-matrix-v1.md; .agent/evidence/ai-style-matrix-v1.json"
+    },
+    {
+      "id": "arena.combat_agent_styles_v2",
+      "status": "complete",
+      "depends_on": [
+        "arena.combat_agent_styles_v1"
+      ],
+      "files": [
+        "scripts/combat_agent.gd",
+        "scripts/arena.gd",
+        "tests/ai_only_smoke.gd",
+        "tools/run_ai_style_matrix.gd",
+        "Makefile"
+      ],
+      "acceptance": "Wire policy branches for all twelve specification-named agent styles; make combo-specialist chaining work on both AI-only sides; emit a repeatable 144-bout base-roster side matrix with timeout accounting; test the fast-mode result/hash against normal simulation. This remains a diagnostic subunit only: no support-team behavior, ranged projectile style, loadout stratification, 100,000 combats or balance gate is implied.",
+      "evidence": ".agent/evidence/ai-style-matrix-v1.md; .agent/evidence/ai-style-matrix-v1.json"
     }
   ]
 }
