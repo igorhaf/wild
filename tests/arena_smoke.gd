@@ -15,6 +15,15 @@ func _run() -> void:
 	await process_frame
 	assert(arena.player != null and arena.rival != null, "fighters should initialize")
 	assert(arena.player_hp == 100.0 and arena.rival_hp == 100.0, "fighters should start at full health")
+	assert(arena.player_sprite.hframes == 4, "fox should load its four-frame idle breathing strip")
+	arena.player_animation_state = 0
+	for frame_index in 4:
+		arena.player_animation_time = float(frame_index) * 0.16 + 0.08
+		arena._update_fighter_animation(arena.player, arena.player_sprite, 0.0, 0.0)
+		assert(arena.player_sprite.frame == frame_index, "idle breathing loop should visit each authored frame")
+	arena.player_animation_time = 0.72
+	arena._update_fighter_animation(arena.player, arena.player_sprite, 0.0, 0.0)
+	assert(arena.player_sprite.frame == 0, "idle breathing loop should wrap cleanly")
 	arena._update_fighter_animation(arena.player, arena.player_sprite, 0.016, 0.0)
 	assert(arena.player_animation_state == 0, "an idle creature should use the idle state")
 	arena.player_is_moving = true
@@ -28,6 +37,7 @@ func _run() -> void:
 	select_key.pressed = true
 	arena._unhandled_input(select_key)
 	assert(arena.player_species_index == 1 and arena.player_title_label.text == arena.arena_roster[1].title, "Q should select the next creature and update HUD")
+	assert(arena.player_sprite.hframes == 1, "creature without an authored sheet should retain its single-frame source")
 	assert(root.get_node("GameState").selected_creature_id == "moss_badger", "selected creature should be shared with the exploration scene")
 	var evolution_key := InputEventKey.new()
 	evolution_key.keycode = KEY_V
@@ -50,6 +60,7 @@ func _run() -> void:
 		arena.profile_store.grant_xp("ember_fox", arena.profile_store.xp_to_next(fox_level))
 	arena._unhandled_input(evolution_key)
 	assert(arena.player_is_evolved and arena.player_sprite.texture.resource_path.ends_with("cindercrest.png"), "V should preview the fox's evolved sprite")
+	assert(arena.player_sprite.hframes == 1, "evolution portrait should not inherit the base idle sheet slicing")
 	arena._unhandled_input(evolution_key)
 	arena._player_attack()
 	assert(arena.rival_hp == 100.0, "melee strike should not hit outside its range")

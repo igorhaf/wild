@@ -48,7 +48,15 @@ def main() -> None:
         assert image.mode == "RGBA" and list(image.size) == asset["dimensions"]
         assert image.getchannel("A").getbbox(), f"{asset['path']} is fully transparent"
         assert (ROOT / asset["reference"]).is_file()
-    print(f"validate_assets: PASS ({len(data['derivatives'])} base and {len(evolution['assets'])} evolved creature sprites, two audio assets, source and pipeline hashes)")
+    animation = json.loads((ROOT / "assets/art/animation-provenance.json").read_text())
+    animation_path = ROOT / animation["asset"]
+    animation_image = Image.open(animation_path)
+    assert sha256(animation_path) == animation["asset_sha256"], "animation sprite hash differs from provenance"
+    assert animation_image.mode == "RGBA" and animation_image.size == (2172, 724)
+    assert animation_image.getchannel("A").getbbox(), "animation sprite is fully transparent"
+    assert animation["layout"] == {"columns": 4, "rows": 1, "frame_width": 543, "frame_height": 724, "animation": "idle breathing loop"}
+    assert sha256(ROOT / animation["source_reference"]) == animation["source_reference_sha256"]
+    print(f"validate_assets: PASS ({len(data['derivatives'])} base, {len(evolution['assets'])} evolved and 1 animated creature asset, two audio assets, provenance hashes)")
 
 
 if __name__ == "__main__":

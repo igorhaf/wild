@@ -77,6 +77,8 @@ def main() -> None:
         assert fighter["class_id"] != fighter["class_partner_id"]
         assert fighter["element_id"] != fighter["element_partner_id"]
         assert (ROOT / fighter["texture"].removeprefix("res://")).is_file()
+        if "idle_animation" in fighter:
+            assert (ROOT / fighter["idle_animation"].removeprefix("res://")).is_file()
         assert fighter["evolution_id"] in evolution_ids, "fighter evolution must reference a defined evolution"
         assert evolutions[fighter["evolution_id"]]["species_id"] == fighter["id"]
     assert len(roster_data["evolutions"]) >= 2

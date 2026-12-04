@@ -375,9 +375,10 @@ func _create_fighters() -> void:
 	player.position = Vector2(190.0, 270.0)
 	add_child(player)
 	player_sprite = Sprite2D.new()
-	player_sprite.texture = load(str(fighter.texture))
+	player_sprite.texture = load(str(fighter.get("idle_animation", fighter.texture)))
+	player_sprite.hframes = 4 if fighter.has("idle_animation") else 1
 	player_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	player_sprite.scale = Vector2(0.24, 0.24)
+	player_sprite.scale = Vector2(0.2, 0.2) if player_sprite.hframes == 4 else Vector2(0.24, 0.24)
 	player_sprite.position = Vector2(0.0, -54.0)
 	player.add_child(player_sprite)
 
@@ -600,8 +601,11 @@ func _update_fighter_animation(fighter: Node2D, sprite: Sprite2D, delta: float, 
 	var facing := player_facing if is_player else (-1.0 if rival_sprite.flip_h else 1.0)
 	sprite.position = Vector2.ZERO
 	sprite.rotation = 0.0
-	sprite.scale = Vector2(0.24, 0.24)
+	var base_scale := 0.2 if sprite.hframes == 4 else 0.24
+	sprite.scale = Vector2(base_scale, base_scale)
 	sprite.modulate = Color.WHITE
+	if sprite.hframes == 4:
+		sprite.frame = int(fposmod(state_time, 0.64) / 0.16) if state == FighterAnim.IDLE else 0
 	match state:
 		FighterAnim.IDLE:
 			sprite.position.y = base_y + sin(state_time * 3.6 + phase) * 1.5
@@ -729,10 +733,18 @@ func _update_player_appearance() -> void:
 	if player_is_evolved:
 		var evolution: Dictionary = evolution_catalog[str(fighter.evolution_id)]
 		player_sprite.texture = load(str(evolution.texture))
+		player_sprite.hframes = 1
 		player_sprite.scale = Vector2.ONE * 0.24 * float(evolution.get("sprite_scale", 1.0))
 		player_title_label.text = "%s  ·  EVOLVED" % str(evolution.name).to_upper()
+	elif fighter.has("idle_animation"):
+		player_sprite.texture = load(str(fighter.idle_animation))
+		player_sprite.hframes = 4
+		player_sprite.frame = 0
+		player_sprite.scale = Vector2(0.2, 0.2)
+		player_title_label.text = str(fighter.title)
 	else:
 		player_sprite.texture = load(str(fighter.texture))
+		player_sprite.hframes = 1
 		player_sprite.scale = Vector2(0.24, 0.24)
 		player_title_label.text = str(fighter.title)
 	player_title_label.add_theme_color_override("font_color", _active_element_color())

@@ -82,3 +82,10 @@ As imagens confirmam legibilidade do HUD e silhuetas distintas nos três tamanho
 - `tests/class_mechanics_smoke.gd` verificou 12 identificadores especiais únicos; os efeitos Warrior, Guardian, Assassin, Mystic, Healer, Summoner, Berserker, Illusionist, Controller e Shapeshifter; e o alcance combinado Elementalist+Sharpshooter. O especial de cada classe também alimenta suas fusões por componentes.
 - O efeito `elemental_wave` multiplica área e `aiming_arc` combina alcance com redução de dano. O teste confirma esses dois efeitos no par Elementalist+Sharpshooter.
 - Isso comprova execução funcional do conjunto de protótipo, não equilíbrio, qualidade final de animação/efeitos, nem comportamento de todas as 66 fusões de classe e 66 elementais.
+
+## Complemento — primeira tira de animação integrada (2026-12-03)
+
+- A raposa tem quatro quadros authored de respiração ociosa em uma linha RGBA (2172×724, 543×724 por quadro); manifest e prompt estão registrados em `assets/art/animation-provenance.json`. SHA-256 do sprite: `00fbf59732e8e4e451aa506e70fa97347bb37a31eb8f4b6245887f9610aa6ff5`.
+- `arena_smoke` verifica 4 quadros, wrap para o primeiro, fallback single-frame das criaturas sem animação e não recortar o sprite evoluído. `validate_assets.py` confere dimensões, alpha, hash e referência-base. `make test`: PASS.
+- Captura renderizada em execução Godot/OpenGL, 1280×720: `.agent/evidence/arena-fox-idle-1280x720.png`, SHA-256 `5ec78232245a51904f96e675262fcbeec8b350c784c6fd8d856b0fd73e985f13`. Inspecionada: a raposa mantém alinhamento ao chão e proporção compatível com o texugo; a animação tem movimento sutil e não altera a legibilidade do HUD.
+- A tira é somente uma amostra para a raposa ociosa. Animações por espécie/família e todos os outros estados listados na especificação continuam pendentes.
