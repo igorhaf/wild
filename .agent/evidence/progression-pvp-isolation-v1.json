@@ -1,0 +1,114 @@
+{
+	"case": "same_base_loadout_level_1_vs_level_100",
+	"combat_level_scaling": "not_present_in_current_ai_only_simulation",
+	"competitive_capacity_budget": "not_implemented; this probe does not establish normalization",
+	"profile_levels": {
+		"blue": [
+			1,
+			100
+		],
+		"red": [
+			1,
+			100
+		]
+	},
+	"results": {
+		"level_1": {
+			"ended": true,
+			"final_hash": "c3e68200b6512acb7e0f0753fc75ae06f985c5588fa8b33d4bf812e3f50261f4",
+			"profile_level": 1,
+			"telemetry": {
+				"blue_attack_starts": 9,
+				"blue_damage": 97.5,
+				"blue_guard_ticks": 0,
+				"blue_healing": 0.0,
+				"blue_hits": 7,
+				"blue_projectile_hits": 0,
+				"blue_projectile_starts": 0,
+				"blue_special_hits": 2,
+				"blue_special_interruptions": 0,
+				"blue_special_starts": 2,
+				"blue_support_actions": 0,
+				"red_attack_starts": 7,
+				"red_damage": 46.4744,
+				"red_healing": 0.0,
+				"red_hits": 5,
+				"red_projectile_hits": 0,
+				"red_projectile_starts": 0,
+				"red_special_hits": 0,
+				"red_special_interruptions": 1,
+				"red_special_starts": 1,
+				"red_support_actions": 0,
+				"ticks": 315
+			},
+			"ticks": 315,
+			"winner": "blue"
+		},
+		"level_100": {
+			"ended": true,
+			"final_hash": "c3e68200b6512acb7e0f0753fc75ae06f985c5588fa8b33d4bf812e3f50261f4",
+			"profile_level": 100,
+			"telemetry": {
+				"blue_attack_starts": 9,
+				"blue_damage": 97.5,
+				"blue_guard_ticks": 0,
+				"blue_healing": 0.0,
+				"blue_hits": 7,
+				"blue_projectile_hits": 0,
+				"blue_projectile_starts": 0,
+				"blue_special_hits": 2,
+				"blue_special_interruptions": 0,
+				"blue_special_starts": 2,
+				"blue_support_actions": 0,
+				"red_attack_starts": 7,
+				"red_damage": 46.4744,
+				"red_healing": 0.0,
+				"red_hits": 5,
+				"red_projectile_hits": 0,
+				"red_projectile_starts": 0,
+				"red_special_hits": 0,
+				"red_special_interruptions": 1,
+				"red_special_starts": 1,
+				"red_support_actions": 0,
+				"ticks": 315
+			},
+			"ticks": 315,
+			"winner": "blue"
+		},
+		"level_1_replay": {
+			"ended": true,
+			"final_hash": "c3e68200b6512acb7e0f0753fc75ae06f985c5588fa8b33d4bf812e3f50261f4",
+			"profile_level": 1,
+			"telemetry": {
+				"blue_attack_starts": 9,
+				"blue_damage": 97.5,
+				"blue_guard_ticks": 0,
+				"blue_healing": 0.0,
+				"blue_hits": 7,
+				"blue_projectile_hits": 0,
+				"blue_projectile_starts": 0,
+				"blue_special_hits": 2,
+				"blue_special_interruptions": 0,
+				"blue_special_starts": 2,
+				"blue_support_actions": 0,
+				"red_attack_starts": 7,
+				"red_damage": 46.4744,
+				"red_healing": 0.0,
+				"red_hits": 5,
+				"red_projectile_hits": 0,
+				"red_projectile_starts": 0,
+				"red_special_hits": 0,
+				"red_special_interruptions": 1,
+				"red_special_starts": 1,
+				"red_support_actions": 0,
+				"ticks": 315
+			},
+			"ticks": 315,
+			"winner": "blue"
+		}
+	},
+	"same_hash_level_1_vs_100": true,
+	"same_telemetry_level_1_vs_100": true,
+	"schema_version": 1,
+	"status": "diagnostic_only"
+}

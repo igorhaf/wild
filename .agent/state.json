@@ -57,7 +57,8 @@
     "arena.team_support_matrix_v1",
     "arena.ai_team_nearest_target_v1",
     "arena.team_target_trace_v1",
-    "arena.ai_ranged_disengage_v1"
+    "arena.ai_ranged_disengage_v1",
+    "progression.pvp_level_isolation_v1"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -72,8 +73,8 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "fef8a83",
-  "next_action": "Expand decision traces across agent styles and species to isolate the remaining 2v2 red-side advantage; stratify XP/levels under an explicit competitive cap; investigate other duel mirror and projectile counterplay anomalies; then scale the deterministic workload to at least 100,000 complete bouts. No balance gate is approved. Casual/competitive/free modes and all remaining specification requirements are mandatory.",
+  "last_checkpoint": "0035-progression-pvp-level-isolation.md",
+  "next_action": "Define and validate an explicit competitive capacity budget from measured real combat dimensions (HP, energy, strength, speed, mobility, defense, reach, control, recovery, DPS, combo, invulnerability, healing, synergies and passives); stratify lab by XP/level/evolution/equipment/fusions under that budget; expand 2v2 decision traces and projectile counterplay; scale to at least 100,000 complete reproducible bouts. No balance or normalization gate approved.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -129,7 +130,8 @@
     "make trace-team-target twice for mirrored long-range team matches; compare full JSON output SHA-256",
     "make trace-team-target after ranged AI close-range disengage correction; repeat and compare trace JSON hash",
     "make benchmark-styles twice after ranged AI disengage correction; compare full 432-bout matrix hash",
-    "make test after AI disengage behavior and decision trace serialization changes"
+    "make test after AI disengage behavior and decision trace serialization changes",
+    "make test on 2026-12-04: Godot import, eleven existing gameplay smokes, progression PvP level-isolation smoke, asset/provenance validation and content validation"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -233,7 +235,9 @@
     "AI 2v2 decision trace confirms red long-range agent retreats below projectile minimum even inside melee hitbox: 89 and 67 disengage decisions in mirrored bouts; red projectile use 6 and 7 starts",
     "AI matrix repeated byte-identically after ranged disengage correction: 432/432 complete, zero timeouts; SHA-256 bd173e66533b691fa18a07814fb0fec7d4b05b0785c140edcc279aed44928118",
     "Decision trace repeated byte-identically after ranged disengage correction: SHA-256 e2ca274c0b417af9ef7443eed999de4f5fd1e1b3249dabb0d18f5b36d00cc13a",
-    "make test after ranged AI disengage fix: Godot import, eleven gameplay smokes, asset/provenance and content validators"
+    "make test after ranged AI disengage fix: Godot import, eleven gameplay smokes, asset/provenance and content validators",
+    "progression_pvp_isolation_smoke: level-1 replay and level-100 profile match produced identical telemetry and final hash c3e68200b6512acb7e0f0753fc75ae06f985c5588fa8b33d4bf812e3f50261f4",
+    "make test on 2026-12-04: Godot import, all twelve gameplay smokes, asset/provenance and content validators passed"
   ],
   "tests_failed": [
     "Transient GDScript type inference errors, canonical fusion-name key mismatch, evolution level mismatch and autoload identifier resolution in --script were corrected; all final make test checks passed.",
@@ -374,7 +378,10 @@
     ".agent/evidence/ai-team-nearest-target-trace-v1.json",
     ".agent/evidence/ai-style-matrix-v1.md",
     ".agent/evidence/ai-team-nearest-target-trace-v1.md",
-    ".agent/evidence/ai-team-nearest-target-trace-v1.json"
+    ".agent/evidence/ai-team-nearest-target-trace-v1.json",
+    ".agent/evidence/progression-pvp-isolation-v1.md",
+    ".agent/evidence/progression-pvp-isolation-v1.json",
+    ".agent/logs/progression-pvp-isolation-smoke.log"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -402,7 +409,8 @@
     "XP threshold formula now conforms and is configurable, but rewards by source/mode have not been measured or balanced; anti-farming, activity attribution, mastery/history completeness and post-level-100 horizontal progression remain pending. GATE-04 remains unapproved.",
     "Long-range projectile has 411/419 hits in only 24 n=24 agent bouts; this high observed hit rate calls for counterplay and larger sampling. 29/144 mirror divergences remain; team-support behavior, progression-stratified team scenarios and 100,000 full bouts remain pending. No balance gate.",
     "The 2v2 AI diagnostic shifted from blue-side 102–42 wins to red-side 95–49 after red target selection began tracking the nearest active opponent; the underlying asymmetry is unresolved and no balance gate is approved.",
-    "After fixing long-range red-side close-range disengagement, the full 2v2 AI matrix still shows a strong red-side win advantage (96–48); no cause or balance approval established."
+    "After fixing long-range red-side close-range disengagement, the full 2v2 AI matrix still shows a strong red-side win advantage (96–48); no cause or balance approval established.",
+    "Competitive capacity normalization remains undefined and unimplemented. Level-isolation evidence only covers an unevolved Ember Fox vs Moss Badger AI-only base duel; no conclusion for evolution, gear, fusions, teams or human PvP."
   ],
   "blockers": [],
   "content_version": "0.1.0",
@@ -489,10 +497,10 @@
     ".agent/evidence/ai-style-matrix-v1.json": "bd173e66533b691fa18a07814fb0fec7d4b05b0785c140edcc279aed44928118",
     ".agent/evidence/ai-style-matrix-v1.md": "6644ad41c65768d21023e77d96222d284245d3c3e6756bfa89886ace78801428",
     ".agent/checkpoints/0024-combat-agent-styles.md": "39fa8f5c6d7ef7e711f468a0ec5a9cbb8923bf6b91c9a83c33ae423bb679790b",
-    "IMPLEMENTATION.md": "afb5d7295fa5b1a2ad4642d1780619e18bbd38db2fbc0c0c41f75c905fe388e7",
-    "PROGRESS.md": "156ac893cd11dcf91c71d4b0e9b38bed7be0fd68c060fcde431371bd3ad08bb9",
-    "RESUME.md": "22420a442db0e901ced0c1e63c72697f128090e07b48d1c8fbabaecc68a721bb",
-    ".agent/tasks.json": "cde27ac0e75039f764663de1c54593802faf28546d2e92aa095f53fc36a11b8a",
+    "IMPLEMENTATION.md": "77778c9f9817b4f5bba1bf08f659b9ba7cba1f1c3e93b8a88ac942742811989f",
+    "PROGRESS.md": "9688606744a2b45c1e1a57fadbf44a5a409f9ad9f38fddd628a77589c2f2a215",
+    "RESUME.md": "4ba7e69170f893452f97de26bd48dfe51173029dc9afda1523294faf853a0928",
+    ".agent/tasks.json": "6579a5cf54c3cf0631c42713f4ea50dd4939375cb2fa925bdd3e10fd9c9bb0a0",
     ".agent/checkpoints/0025-combat-agent-styles-v2.md": "06b349a0a5d0709a28a8760b5073629ae8e2a9a92db8cd31b50a79f4df8c907c",
     ".agent/logs/ai-style-matrix.log": "1ddf29cd03b6b62f25961910ba667f6edea8d200aedbbc10c42ced77e9c0c6f0",
     ".agent/checkpoints/0026-combat-agent-class-element-lab.md": "38a8a50a08439edff38b8918993c7dba8646ecdab5cd94e30401dc7807645d01",
@@ -506,7 +514,14 @@
     ".agent/checkpoints/0028-progression-xp-curve.md": "1258b24f26e7cd115db8134b4aaab2936ee33136676bc517722ae548a30847fe",
     ".agent/checkpoints/0029-long-range-projectile-lab.md": "e8cf8812fd37a8b76c6f9ac5980959989062b2ba0672c8767dc4a74543ae9bd5",
     "tools/trace_ai_team_target.gd": "df6db251f3ad65630fb80d8bfec90c916527be793a6d3a2b299f5ce548f1d770",
-    ".agent/evidence/ai-team-nearest-target-trace-v1.json": "e2ca274c0b417af9ef7443eed999de4f5fd1e1b3249dabb0d18f5b36d00cc13a"
+    ".agent/evidence/ai-team-nearest-target-trace-v1.json": "e2ca274c0b417af9ef7443eed999de4f5fd1e1b3249dabb0d18f5b36d00cc13a",
+    "tests/progression_pvp_isolation_smoke.gd": "81e335eb5db58a1cd2fe16861714c0f9acd5f69c14c3c22772b7127bd4cd688c",
+    "Makefile": "3421b6e4a443b035e2f64990030a723f84f44681d2fab413497b6082209a06a9",
+    ".agent/evidence/progression-pvp-isolation-v1.json": "52908af3c9ffc59ad8874db000de19dfed052379daafd1aff142f3f827ae3e19",
+    ".agent/evidence/progression-pvp-isolation-v1.md": "3ae274c3311ceef5e453915a30255fea4c52670b7326344cca971d871c55f832",
+    ".agent/logs/progression-pvp-isolation-smoke.log": "587562f66dd697e2980ac3d00fe7bd14612d910600bf9ed761fb5068ac54188a",
+    ".agent/checkpoints/0035-progression-pvp-level-isolation.md": "ea0fb37eed682d018685bb2bb06de1aa85dfa7b7714af7756316e599af4fe021",
+    "tests/progression_pvp_isolation_smoke.gd.uid": "c2a539ec6e1c128b738874d1eb25e0caf872004c8346d3f1e8dbf96cb21ec29f"
   },
   "last_implementation_commit": "1e9884d"
 }

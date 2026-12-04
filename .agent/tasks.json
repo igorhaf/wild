@@ -882,6 +882,22 @@
       ],
       "acceptance": "Allow the red AI long-range style to execute its genuine retreat movement below its minimum projectile distance even when its melee hitbox intersects. Instrument real decisions, verify mirrored trace disengagement in both orientations, rerun the complete matrix twice and run make test. This behavioral correction does not claim overall combat balance.",
       "evidence": ".agent/evidence/ai-team-nearest-target-trace-v1.md/json; .agent/evidence/ai-style-matrix-v1.md/json; make test"
+    },
+    {
+      "id": "progression.pvp_level_isolation_v1",
+      "status": "complete",
+      "depends_on": [
+        "progression.xp_curve_compliance",
+        "arena.ai_ranged_disengage_v1"
+      ],
+      "files": [
+        "tests/progression_pvp_isolation_smoke.gd",
+        "Makefile",
+        ".agent/evidence/progression-pvp-isolation-v1.json",
+        ".agent/evidence/progression-pvp-isolation-v1.md"
+      ],
+      "acceptance": "Compare the same unevolved base AI-only duel and seed with individual level-1 and level-100 profiles plus a level-1 replay; require completed matches, identical telemetry/final hash, and explicitly report that competitive capacity normalization is not implemented.",
+      "evidence": ".agent/evidence/progression-pvp-isolation-v1.md/json; make test"
     }
   ]
 }

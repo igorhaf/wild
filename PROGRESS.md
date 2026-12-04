@@ -92,3 +92,7 @@
 
 
 - `arena.ai_ranged_disengage_v1` corrige o gate de movimento da IA vermelha: o estilo `long_range` agora pode executar recuo abaixo de 145 unidades mesmo quando a hitbox corpo a corpo já intersecta o alvo. Trace de decisão, desligado por padrão, captura alvo, distância, intenção e ações; em dois espelhos validou 89 e 67 recuos e elevou os disparos vermelhos de 2 para 6 no primeiro confronto. Matriz repetida: 432/432, zero timeout, SHA-256 `bd173e66533b691fa18a07814fb0fec7d4b05b0785c140edcc279aed44928118`. O viés 2v2 global continua 48–96 vermelho, portanto nenhum gate de equilíbrio foi aprovado. `make test` passou. Evidência `.agent/evidence/ai-style-matrix-v1.md` e `.agent/evidence/ai-team-nearest-target-trace-v1.md/json`.
+
+## 2026-12-04
+
+- `progression.pvp_level_isolation_v1`: teste AI-only controlado compara perfis nível 1 e 100 no mesmo loadout-base e seed, além de repetir o nível 1. As três partidas terminaram com telemetria/hash idênticos (`c3e68200b6512acb7e0f0753fc75ae06f985c5588fa8b33d4bf812e3f50261f4`). Isso prova somente que o perfil de nível não altera esse duelo-base atual; não prova normalização competitiva nem cobre evolução/equipamento/fusões/equipes. `make test` integral passou. O Goal continua ativo e todos os gates finais seguem abertos.
