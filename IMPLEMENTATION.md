@@ -111,3 +111,8 @@ Cada espécie declara `max_energy`; o rating de energia passou a integrar o pool
 
 
 - **Trial competitivo local com loadout emprestado (2026-12-04):** o botão `COMPETE` abre seleção de criatura-base, classe e elemento; luta humano vs IA local com classe/elemento espelhados e orçamento unificado de 45 pontos nos dois lados. O ruleset v0.1.0 é protótipo não ranqueado. O fluxo não concede progresso e restaura o estado anterior ao sair. Smoke cobre draft, combate, soma/limites e isolamento; captura 1280×720 revisada. Torneio segue separado. Falta adicionar fusões, equipamentos/progressão, modalidades casual/livre/online e completar balanceamento/gates. Evidência `.agent/evidence/competitive-borrowed-loadout-local-v1.md`; checkpoint 0046.
+
+
+## Fusões emprestadas no trial local (2026-12-04)
+
+O draft `COMPETE` oferece as 66 fusões de classe e as 66 elementais junto das escolhas-base. A fusão substitui o poder-base correspondente e é aplicada igualmente ao humano e à IA. O vetor unificado continua com 15 dimensões/45 pontos por lado; evolução e progressão permanecem desligadas. Smoke, validadores e `make test` passaram. Duas matrizes terminaram 432/432 e repetiram byte a byte (SHA-256 `5cb8156f1412c036413d869c6e1b2997e8b07d2677fdc2074e0706d3e718b29c`); vantagem diagnóstica vermelha 168–120 nos duelos, 92–52 nas equipes e 32 espelhos divergentes. Nenhum gate aprovado. Checkpoint 0047.

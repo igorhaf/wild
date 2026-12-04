@@ -5,3 +5,11 @@
 - Limites: cliente ainda não oferece fusões neste draft; equipamentos/progressão não alimentam o vetor; sem modos casual/livre/online, servidor ou ranking; 100.000 partidas e gates restantes pendem.
 - Próxima ação: adicionar opções de fusões às configurações emprestadas e fontes de equipamentos/progressão ao vetor unificado, cobrindo runtime/hash/estratos; então integrar outros modos do cliente e expandir a matriz.
 - Goal único ativo e projeto independente de Orbit; preservar `goal`; sem publicação/distribuição externa.
+
+
+## Continuidade — fusões no draft local (2026-12-04)
+
+- O projeto é independente de Orbit; Goal nativo único ativo. Arquivo `goal` preexistente continua intocado e não versionado.
+- Trial `COMPETE` agora expõe creature, classe/elemento base e 66+66 fusões emprestadas, com fusão espelhada na IA, 15 dimensões/45 pontos, sem evolução/XP/perfil. Torneio permanece separado.
+- Verificação atual: `make test` passou; smoke cobre as fusões; duas matrizes 432/432 byte-idênticas SHA `5cb8156f1412c036413d869c6e1b2997e8b07d2677fdc2074e0706d3e718b29c`; captura OpenGL revisada. Diagnóstico vermelho 168–120 duelo, 92–52 equipe, 32/144 espelhos divergentes. Nenhum gate aprovado.
+- Checkpoint 0047; próxima unidade: bindings/estratos/efeitos de equipamento e progressão no orçamento unificado, com hash e isolamento. Continuam pendentes casual/livre/online, 100k partidas e demais gates.

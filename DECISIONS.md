@@ -33,3 +33,8 @@ Decisão: mapear as 15 dimensões para um único vetor bounded water-filling de 
 ## 2026-12-04 — trial local separado do torneio
 
 Decisão: oferecer uma partida humana contra IA com criatura inicial, classe-base e elemento-base emprestados, usando a capacidade unificada e sem conceder progressão. Espelhar os dois poderes no bot para a primeira configuração e manter o torneio de exibição independente. O modo está marcado publicamente como protótipo não ranqueado. Próximo: habilitar fusões e fontes de equipamento/progressão sob o mesmo vetor. Evidência `.agent/evidence/competitive-borrowed-loadout-local-v1.md`; equilíbrio permanece reprovado/pendente.
+
+
+## 2026-12-04 — fusões no draft local
+
+Permitir todas as 66 fusões de classe e as 66 elementais como opções emprestadas, espelhando a configuração no adversário IA e preservando a projeção comum de 45 pontos. A fusão selecionada substitui o poder-base da categoria correspondente. Manter evolução, progresso e torneio público isolados. Smoke, regressão completa e matriz repetida passaram; viés vermelho permanece. Próxima: bindings determinísticos de equipamentos/progressão. Evidência `.agent/evidence/competitive-borrowed-loadout-fusions-v1.md`; checkpoint 0047.

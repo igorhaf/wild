@@ -49,3 +49,8 @@ O laboratório AI-only passou a usar um único vetor de 45 pontos nas 15 dimens�
 ## Draft local de capacidades emprestadas (2026-12-04)
 
 Uma fatia local permite experimentar quatro animais iniciais e 12 classes/elementos emprestados num duelo humano contra bot, com vetor unificado de 45 pontos por lado e sem XP/perfil. Isso melhora acesso para novos jogadores, mas é ruleset de protótipo não ranqueado; fusions, equipamentos e progressão ainda não estão no draft. A matriz do laboratório segue com vantagem vermelha e 32 espelhos divergentes de 144. Sem aprovação de balanceamento ou gate competitivo.
+
+
+## Diagnóstico após draft emprestado com fusões (2026-12-04)
+
+Matriz v20 repetida byte a byte: 432/432 partidas, SHA-256 `5cb8156f1412c036413d869c6e1b2997e8b07d2677fdc2074e0706d3e718b29c`. Duelos 168–120 e equipes 92–52 favorecem o vermelho; 32 de 144 espelhos divergiram. A regra de loadout local agora inclui 66 fusões por catálogo, sem alterar o laboratório de amostragem. Evidência diagnóstica apenas; nenhum valor, ranking ou gate foi aprovado.

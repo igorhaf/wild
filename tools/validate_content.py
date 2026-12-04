@@ -224,7 +224,9 @@ def main() -> None:
     assert competitive_trial["format"] == {"type": "single_match", "match_mode": "duel_1v1", "opponent": "local_ai"}
     assert set(trial_loadout["creature_ids"]) == {fighter["id"] for fighter in roster_data["fighters"]}
     assert set(trial_loadout["class_ids"]) == class_ids and set(trial_loadout["element_ids"]) == element_ids
-    assert trial_loadout["class_fusions_allowed"] is False and trial_loadout["element_fusions_allowed"] is False and trial_loadout["evolution_forms_allowed"] is False
+    assert trial_loadout["class_fusions_allowed"] is True and trial_loadout["element_fusions_allowed"] is True and trial_loadout["evolution_forms_allowed"] is False
+    assert set(trial_loadout["class_fusion_ids"]) == {fusion["id"] for fusion in class_fusions}
+    assert set(trial_loadout["element_fusion_ids"]) == {fusion["id"] for fusion in element_fusions}
     assert competitive_trial["capacity"]["dimensions"] == unified_dimensions and competitive_trial["capacity"]["total_points"] == 45
     assert competitive_trial["progression"] == {"progression_stats_used": False, "xp_rewards": False, "record_rewards": False, "ranked_rating_changes": False}
 

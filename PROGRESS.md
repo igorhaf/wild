@@ -117,3 +117,8 @@ Concluída a integração do vetor único por loadout para fontes de criatura, c
 ## Draft competitivo local emprestado (2026-12-04)
 
 Implementado um primeiro acesso competitivo local independente do torneio: quatro animais iniciais, 12 classes e 12 elementos emprestados, seleção no cliente e duelo humano contra IA. Ambos os lados usam a projeção unificada de 45 pontos; o perfil e o XP não mudam. Ruleset marcado como protótipo local não ranqueado. `make test`, smoke, validadores e captura visual passaram. A matriz 432/432 repetiu com SHA `787b0d54f74eb3ed7065563b64c54d241ba37b5d2df95b62e5827cfc0a8a4b2e`, porém continua desequilibrada (vermelho 168–120 no duelo e 92–52 em equipe; 32 espelhos divergentes). Fusões, equipamento/progressão, casual/livre/online, 100.000 lutas e gates ainda pendem.
+
+
+## Draft competitivo com fusões (2026-12-04)
+
+Implementadas opções de fusão emprestadas (66 de classe + 66 elementais), espelhadas nos dois lados da luta local e normalizadas pelas 15 dimensões/45 pontos. Smoke cobre seleção, runtime, limites/soma, combate real e isolamento. `make test` passou. Matriz repetida: 432/432, hash `5cb8156f1412c036413d869c6e1b2997e8b07d2677fdc2074e0706d3e718b29c`, duelos vermelho 168–120, equipe vermelho 92–52, 32/144 divergências laterais. Resultado diagnóstico, sem gate. Próxima tarefa: fontes de equipamento/progressão no vetor; casual/livre/online e 100.000 partidas ainda pendentes. Evidências `.agent/evidence/competitive-borrowed-loadout-fusions-v1.md/json`; checkpoint 0047.

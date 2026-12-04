@@ -4542,7 +4542,7 @@
 				"blue_element_id": "water",
 				"blue_hp": 12.181,
 				"blue_team_hp": 12.181,
-				"final_hash": "4700e59b510c475ab616bb35ec6517e50c509c964017c9c087c813fae1c8ea76",
+				"final_hash": "1715e1caadffc14309b4642ae5c178c5b248de8601f477801cd6bd4316c88021",
 				"metrics": {
 					"blue_attack_starts": 13,
 					"blue_damage": 105.354879938725,
@@ -4589,7 +4589,7 @@
 				"blue_element_id": "shadow",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "fae283adce47ab41199d397f04df0a2e8aff6c33079306596cb063aa6e0782dc",
+				"final_hash": "3687cfd43071be47ce642751e0dab5510de45e045b7914e3130be6ca51441a9f",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 99.7433770500729,
@@ -4648,7 +4648,7 @@
 				"blue_element_id": "fire",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "1e680983267147b1b7ce9c483a8c4194cd5451448c23ad230703d88e3f218b42",
+				"final_hash": "be0464ab00da4d5bf946bc48f93aeb1d4a1002633a5616f005bbb83244530da5",
 				"metrics": {
 					"blue_attack_starts": 15,
 					"blue_damage": 91.0651523806656,
@@ -4695,7 +4695,7 @@
 				"blue_element_id": "ice",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "d63e425ca4409ce1ff78fd296f00e53567960c9db49cc5e52729508740ea842a",
+				"final_hash": "47a0c879e2c39246ef0f5c34e3c474281925db7b8d946b421979716520faa5fe",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 95.4765506343841,
@@ -4758,7 +4758,7 @@
 				"blue_element_id": "nature",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "9884a7ad2fc9703e74cc58ce6c3b6e542812b0024973af8257f27772e2414941",
+				"final_hash": "e46c8cab8648cdc50ce2ab142263831cb30a7711e0960617a6fbcbd802282fb5",
 				"metrics": {
 					"blue_attack_starts": 16,
 					"blue_damage": 92.9120841057127,
@@ -4805,7 +4805,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "174be477ad1fb005f214312249b8e767e6fecf768396a34749717f2652811e44",
+				"final_hash": "14c7e77b81f708047c80ccfcae04b60b765a2303e693cd76f43e816847f685e7",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 58.6435947688108,
@@ -4864,7 +4864,7 @@
 				"blue_element_id": "water",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "b6a93e7a9d334330a17f9066b44869961a97d6d83aba934ca80177522a3bf7cb",
+				"final_hash": "6434deb3d3769ef704fc8cbb72884385c5977b8b74b5c5cc8c6787f1dba1f712",
 				"metrics": {
 					"blue_attack_starts": 4,
 					"blue_damage": 46.0355834595878,
@@ -4911,7 +4911,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "f61e204477c0a6b7c2d7d036becc385940494d9ced76990592c0dc95e80182df",
+				"final_hash": "29dbc6f60a231b409b21de9b07a485ee6cfbe8a936fbf0cdd5a19f7d5e9fb3da",
 				"metrics": {
 					"blue_attack_starts": 13,
 					"blue_damage": 89.2608269143145,
@@ -4974,7 +4974,7 @@
 				"blue_element_id": "wind",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "598ff9acd2230a80e2124d608e21b0d90e4d9da56b4c174b785d83adbdd1a7b9",
+				"final_hash": "fbc1463155c592ac5e03da1ff135aa8a216e2188bc071f450fb31c82a1a00b26",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 70.1507492121474,
@@ -5021,7 +5021,7 @@
 				"blue_element_id": "metal",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "853e127f4149cc1ac1ded09228067d6479a885cf5573bf2d8d30992cfc349cbd",
+				"final_hash": "44b2757628fdb3ca4cb336f349c0664e1d6a285dfb197fd561452ce4eec17f18",
 				"metrics": {
 					"blue_attack_starts": 13,
 					"blue_damage": 55.3067427786561,
@@ -5080,7 +5080,7 @@
 				"blue_element_id": "nature",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "627c2e6ec965a6fd0e78c194e7c9f3b327c4bad0f1ad3fe4941d4c73a4662f5f",
+				"final_hash": "9ad942dff721c3e72335061b905e3cdd4d92feeb9cff3978b34ae73bd520a3b9",
 				"metrics": {
 					"blue_attack_starts": 1,
 					"blue_damage": 0.0,
@@ -5127,7 +5127,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 49.912,
 				"blue_team_hp": 49.912,
-				"final_hash": "50ada4a5394c9f63cc2f7b772822ad0167aa54d03e48817c9ea604386f40e71b",
+				"final_hash": "c34f06e9eed10422bad121c6b2694adb154a40327622b3c017287048de92135f",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 100.414716933783,
@@ -5190,7 +5190,7 @@
 				"blue_element_id": "spirit",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "938bb877f3650a3b83d3aa2307aabfe6957489c3aff65dfa37b0032665fb5110",
+				"final_hash": "d1d86ca18342b692a47aaefdd20b7c18586114746d5c0b51116ecc00499f5c5c",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 46.617061606757,
@@ -5237,7 +5237,7 @@
 				"blue_element_id": "ice",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "f0a299414daa8cb04ccd82a5916d54c580e8db98e0c591c0acfa98e61f6d3fbd",
+				"final_hash": "9312c09a577113fa308d2bb843e5ffaf366556fb3272b024b98041dd5b77cb07",
 				"metrics": {
 					"blue_attack_starts": 21,
 					"blue_damage": 110.425868797377,
@@ -5296,7 +5296,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 33.24,
 				"blue_team_hp": 33.24,
-				"final_hash": "920aa0b3b08fc74189bf88d5fa1e0e3230a7f76c195ce4aeecee2f60caebccf2",
+				"final_hash": "8cfc5c42b8303c555ae167b2643261f32b75433818c03704060d9d1413033bed",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 99.9051465201465,
@@ -5343,7 +5343,7 @@
 				"blue_element_id": "gravity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "cf7550c8d20fe15081abffbb025b1272d6481c5ff8caa049e7ba9c08a6744ca5",
+				"final_hash": "6a2012693136efa9592469234e599a1be93366da923376e44a9757d64daaefe6",
 				"metrics": {
 					"blue_attack_starts": 13,
 					"blue_damage": 96.4803675146032,
@@ -5406,7 +5406,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "9cdac071dd1e69794a685f6cba2ed5a5b319b1a5619d18475b5eef4f60258557",
+				"final_hash": "3f2a18867732b0b4a0b811eb649d520f6abc021729b1487fa327a2b5b8171bb7",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 91.5520578462327,
@@ -5453,7 +5453,7 @@
 				"blue_element_id": "gravity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "7600252630fc5606204d9385f9ea671672a237a74e982515c46066f5625ce6f2",
+				"final_hash": "8a337140b387f2040af33a132ef25af182ca8d3f2709febacd3ef5cb2e104008",
 				"metrics": {
 					"blue_attack_starts": 4,
 					"blue_damage": 52.4356279407571,
@@ -5512,7 +5512,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "63bbd5f961b0ba0199aa80ad8b721c5d924d87d4eee4299edd3fdfeabc1da780",
+				"final_hash": "7b80032265bbdb786f28bd18d981bde71517d020743a7b6f71586ff91e6eadec",
 				"metrics": {
 					"blue_attack_starts": 1,
 					"blue_damage": 10.8799663486464,
@@ -5559,7 +5559,7 @@
 				"blue_element_id": "metal",
 				"blue_hp": 9.58,
 				"blue_team_hp": 9.58,
-				"final_hash": "ef222d25423f02d9615d34b616bedc84a71a205d2ca1e3d81199cf975ca8ee8c",
+				"final_hash": "4c201f06a77d3885fb8d3c6305cf317b0000f6efc124492a0c17755a7699b23e",
 				"metrics": {
 					"blue_attack_starts": 15,
 					"blue_damage": 120.83063077704,
@@ -5622,7 +5622,7 @@
 				"blue_element_id": "fire",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "7ad2b6ec2cb34f253bb16a481ad049400e7ba96e1ea8fd7d9a2798f9d45e67e3",
+				"final_hash": "2ff261e3097fdf7614139965d64d99c60d25e8867b9ff79438565b4842fcc000",
 				"metrics": {
 					"blue_attack_starts": 12,
 					"blue_damage": 72.3313656688097,
@@ -5669,7 +5669,7 @@
 				"blue_element_id": "light",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "676c837cc9b4ab8b8b76eda43116a09b41773e4866f703b14aee3b4a8e5ad08d",
+				"final_hash": "3dea7c7153ab6638c704db829fc999ba022eaffef7ec2ff0b0062b1440842ae6",
 				"metrics": {
 					"blue_attack_starts": 16,
 					"blue_damage": 85.0578373673498,
@@ -5728,7 +5728,7 @@
 				"blue_element_id": "light",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "182e6b92bdf419954c861d1935a0c937d9877a3a37deaae17b7b5f1dbf6cb250",
+				"final_hash": "d85e3823f23bf87c40c5fa8541ecbb2f2678aaed1af4163702cab4eccd0e65cb",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 65.0371239958988,
@@ -5775,7 +5775,7 @@
 				"blue_element_id": "gravity",
 				"blue_hp": 31.499,
 				"blue_team_hp": 31.499,
-				"final_hash": "e48b97dfba8c37139cad25531923a1ce1aacbaa2d098099be0a0fff00c481c34",
+				"final_hash": "f48137c7109a315bc0beb8f4eabe3491ec93721130f58ac6ad3bb09dee1f18b0",
 				"metrics": {
 					"blue_attack_starts": 12,
 					"blue_damage": 99.9051465201465,
@@ -5838,7 +5838,7 @@
 				"blue_element_id": "spirit",
 				"blue_hp": 14.039,
 				"blue_team_hp": 14.039,
-				"final_hash": "65f815115597bfb7db0d778f475762629f683620c60493758c332c378e67f1a4",
+				"final_hash": "908ea846d23afd8c38eb932ee25d00a3272d0934c1115a4bbff7b69e95644b23",
 				"metrics": {
 					"blue_attack_starts": 14,
 					"blue_damage": 107.236004121693,
@@ -5885,7 +5885,7 @@
 				"blue_element_id": "ice",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "4ab27f5dc1bbd751cf75f76710f7fd7430312bd5e54104a7136e0d113ba2ed7c",
+				"final_hash": "298b499819bc3bc51e7c43dcdf34aa22b4a401a61a2cb68c264bb3d2ff30f323",
 				"metrics": {
 					"blue_attack_starts": 4,
 					"blue_damage": 0.0,
@@ -5944,7 +5944,7 @@
 				"blue_element_id": "gravity",
 				"blue_hp": 5.344,
 				"blue_team_hp": 5.344,
-				"final_hash": "62ec75ff0bd03a69b2309dc436fb1d40e649940c84479a54fe424c828061decf",
+				"final_hash": "27bc26c3aec88de2baf5bf8a9320d9dc73f0a7236327c47c93c747b1af4f1092",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 100.354879938725,
@@ -5991,7 +5991,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "8bf089c1d22aa0ce00fd3130ade06e314e4e3edb9f7046d9969062bea5becd4c",
+				"final_hash": "cbd2d9b94b8f01a3fc31767b7d326171ae46da4e8278bbb4d7f7cbb98a0fe311",
 				"metrics": {
 					"blue_attack_starts": 3,
 					"blue_damage": 0.0,
@@ -6054,7 +6054,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 34.034,
 				"blue_team_hp": 34.034,
-				"final_hash": "a6707ed77bc7b80783fafae3547734c43f041406c450bae0171e1aba361474f9",
+				"final_hash": "e6266bcaed8535dbb09bed0a7ae369fe78004cd3cac7fe257e8ab17d35a9962e",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 101.409636243386,
@@ -6101,7 +6101,7 @@
 				"blue_element_id": "gravity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "6cc32e0a7f48f2b21a28b0a05e413fc13e5ad758e9a806f00826f16484009146",
+				"final_hash": "7da89c1df5e1e135c94c6f36763082040a3da01b2a351642d2756354ec03d0f7",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 22.8973709477109,
@@ -6160,7 +6160,7 @@
 				"blue_element_id": "ice",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "27ef34f04dc62e55331a9d3238ed7b9c4f02200c18c03ef87b2abad204ed759b",
+				"final_hash": "ea77b08a72dfbfdffa3434578219ce356b1278cc83180190bfcd8b29628870a2",
 				"metrics": {
 					"blue_attack_starts": 4,
 					"blue_damage": 54.7980662118135,
@@ -6207,7 +6207,7 @@
 				"blue_element_id": "fire",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "b0b7a902391c720b28a008c480d437c5ec82505a177bfce5714b40a9f8a29c97",
+				"final_hash": "e5d5498d64719838e4de92e0b9f21ff704c8a8e85af7b9651a749b93ed8ebd3e",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 28.982990074136,
@@ -6270,7 +6270,7 @@
 				"blue_element_id": "fire",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "06c53ab0d5815fdae9a5ad38898be62b70b7591103911bdb71f058855c32ee47",
+				"final_hash": "94542490fc4afbfa3bacc612a114f6b28ae7a4cf788f3f89ef6ec46778ccf473",
 				"metrics": {
 					"blue_attack_starts": 2,
 					"blue_damage": 0.0,
@@ -6317,7 +6317,7 @@
 				"blue_element_id": "light",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "783c8bfdc3325ccee79c965994fd42e4c2ab215efd6530cf6f7120a671fc331e",
+				"final_hash": "c77ce0b099eafd0f0c507d1531d72c2d18f3934f32fec74f2f4adedc59f3271d",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 100.924181808367,
@@ -6376,7 +6376,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "fdf616efd2e5aee3ba97c38b03e3faeed31cd696d23f675cc872759ad848ffd5",
+				"final_hash": "05aaf91587d749fc7c9558a870bbac51acf9ec18a755da415cac3214ea4d87c2",
 				"metrics": {
 					"blue_attack_starts": 3,
 					"blue_damage": 0.0,
@@ -6423,7 +6423,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 9.665,
 				"blue_team_hp": 9.665,
-				"final_hash": "45663c88ff153527dee96d3758c05ed7a411e2310d078fde0b0bb242ededebb1",
+				"final_hash": "3edc9cbaee332c345d81b18470ff29eb4f1c66afafa34ba9a2a94b15913cc250",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 99.9889987411552,
@@ -6486,7 +6486,7 @@
 				"blue_element_id": "shadow",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "4721d164147ccb43f645ef7220d5ea7b8a914491f98d2ae3dd24160cfa2748a1",
+				"final_hash": "d1b34b4b555ded327bdb4452f2aa3846789eb38171ee91c1be04681756b2dbfd",
 				"metrics": {
 					"blue_attack_starts": 4,
 					"blue_damage": 0.0,
@@ -6533,7 +6533,7 @@
 				"blue_element_id": "water",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "860842ee47fd185dced8c1be18b9857752e7e96471620bf70ad35611597a061a",
+				"final_hash": "a2f237b9b8e4391d3ca31e6c57634ac4bb999908ab823a743471779fc995b878",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 84.3111070138889,
@@ -6592,7 +6592,7 @@
 				"blue_element_id": "light",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "987e04f945ab97d1e374b65217e272d7e62a43351ae013ae80421e0fc39d54b3",
+				"final_hash": "9f29809a43c89d02667609b0ca0973b8d7c67a6666b773a27f30bc49e8bf2530",
 				"metrics": {
 					"blue_attack_starts": 4,
 					"blue_damage": 0.0,
@@ -6639,7 +6639,7 @@
 				"blue_element_id": "spirit",
 				"blue_hp": 43.297,
 				"blue_team_hp": 43.297,
-				"final_hash": "8a78700d28dab5756ecb62bf3d054104ebb826ac2b4ccaddc0698407a956ad09",
+				"final_hash": "490cc99ecc50a827340a43af017e11dfa6e489c3deb3d6b38dcd8994c9aa63a7",
 				"metrics": {
 					"blue_attack_starts": 13,
 					"blue_damage": 104.490877159895,
@@ -6702,7 +6702,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "4a499724712e2cfd15fabd61e88235f2dcc1513b3e2c293f201a55d96404dff7",
+				"final_hash": "413f26b29c4cbd0764486ba4f3c0c01fba2de807fcf41668302454256a733ef4",
 				"metrics": {
 					"blue_attack_starts": 3,
 					"blue_damage": 0.0,
@@ -6749,7 +6749,7 @@
 				"blue_element_id": "nature",
 				"blue_hp": 41.276,
 				"blue_team_hp": 41.276,
-				"final_hash": "839f1cedc64b97f8bb9ca1bd9bc3db3565308b230115c191860df611b36b981c",
+				"final_hash": "ec84fa5b3f791a5fdd4a9bdd3737f365051519ca44e4aaa661e8a3c4cd2fa93f",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 106.818482032397,
@@ -6808,7 +6808,7 @@
 				"blue_element_id": "metal",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "f69d69f626998a29a40b1e24835d049a063f060404aae0c1e321a1c956338a45",
+				"final_hash": "b64a1c7a9b611667c9e092068553651954ec5d4abc33d93aba1ee7fa80e533af",
 				"metrics": {
 					"blue_attack_starts": 2,
 					"blue_damage": 0.0,
@@ -6855,7 +6855,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 20.371,
 				"blue_team_hp": 20.371,
-				"final_hash": "5017825b866521e7f72003d8547ba6797ac0ca5b743238425d32e5c7940a23e9",
+				"final_hash": "97bcc30d9536ba2806d8dbe30549e97d0094778b70637c4e2aa2ac56b7bceac7",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 102.342980650274,
@@ -6918,7 +6918,7 @@
 				"blue_element_id": "metal",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "527198ff3fce472856999b7d5a3d175b552671a7cb25e7628fef5df5e4945b3d",
+				"final_hash": "a89fec5f23e8e6c0fdb5927476a668b56ce9b7598bc192e250e370fdb259fdff",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 23.27028443127,
@@ -6965,7 +6965,7 @@
 				"blue_element_id": "wind",
 				"blue_hp": 37.036,
 				"blue_team_hp": 37.036,
-				"final_hash": "4ebd26ee5c7d1b9ec29edffcc1c67cedad4580a796170f67780abdaaac449eea",
+				"final_hash": "eae1ac2df474975fa7414eb9d38142c0134c916d01687f403a6dd414393cecc6",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 100.98778998779,
@@ -7024,7 +7024,7 @@
 				"blue_element_id": "gravity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "1b1683fd20056901f1c32e36dbeb6ab17b4075bf26aedf272a7667d9f3a88920",
+				"final_hash": "c7c59b3d16c0b78da60a615608ad8127e51a9a3382c6a936d0867cf47b74520d",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 26.6145834055644,
@@ -7071,7 +7071,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 21.161,
 				"blue_team_hp": 21.161,
-				"final_hash": "d7104a0819b8446d0f1c241d9912a42dc7570c1c79b35ddb4779a1b7e7ee2e8b",
+				"final_hash": "969427a9ec8747a06cf826603682b2acb26a5284827889d00b6c60edee871516",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 97.9145776643991,
@@ -7134,7 +7134,7 @@
 				"blue_element_id": "shadow",
 				"blue_hp": 72.835,
 				"blue_team_hp": 72.835,
-				"final_hash": "2b9e74c774e5b9b2cd18976418f2860623d2997b728f62f977557decfcf19ab8",
+				"final_hash": "8accbeb956280e6c8f991a9a04a0c3f1c033054865f9c375a4cd6f3426ecdc20",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 105.354879938725,
@@ -7181,7 +7181,7 @@
 				"blue_element_id": "water",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "d12b16dfb4c13be22cf3e7ce307e9990affe0629213f48c26bfbb95049f2c36b",
+				"final_hash": "b6c50eb23070c15af9193a911f996b2df37b34331bf76c4ca92f7e6d16843df6",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 38.5080870709415,
@@ -7240,7 +7240,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 99.077,
 				"blue_team_hp": 99.077,
-				"final_hash": "221768681b902f21cbf1b9d7f1e083a992636c54fb5a88732ed395616244e294",
+				"final_hash": "a101cc4e74111ab405550b219faefa26ceaeb54a9d2acd1419505e8d645eca70",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 100.061563020381,
@@ -7287,7 +7287,7 @@
 				"blue_element_id": "nature",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "9e534ef116ef73dca2a56ea91e85618c629ab79df4e0266ae263e764c10e5f39",
+				"final_hash": "90ad7179b5d5e0422d731d32d0d4a03eae7b2d1f219f285ebe9c065e3b6ab470",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 65.8309404227114,
@@ -7350,7 +7350,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 101.656,
 				"blue_team_hp": 101.656,
-				"final_hash": "094e293fbf1f35406fa772e0ffceba4b402c1bf1ccfe5b9573941b1765022787",
+				"final_hash": "66a0cef4d7bb0f190f3e01f9917291da7ac6520c3e8a7d947d41073aa01c7ea5",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 102.668656898657,
@@ -7397,7 +7397,7 @@
 				"blue_element_id": "nature",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "9b8345dd4c8d591b1e3491f28edc0957b10817840f25cfa5e8a677fe35a16309",
+				"final_hash": "07297ee4d85c3f2cc71922b76b66fdf92c9ea0db17b6589c51a29882402b45de",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 0.0,
@@ -7456,7 +7456,7 @@
 				"blue_element_id": "fire",
 				"blue_hp": 97.287,
 				"blue_team_hp": 97.287,
-				"final_hash": "80b4752d258d0a12b0778fae0e2264925a68a676f6d719fb50825d5554e7864d",
+				"final_hash": "0e42d0e985c0a4047e41f7ce194287204fb53ed78f8206b772d4e1f427550020",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 98.2467115885975,
@@ -7503,7 +7503,7 @@
 				"blue_element_id": "ice",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "f0270e353cb3e3bbeccfdc650f993cc4c450b10eb23e972b60d479879dd5468b",
+				"final_hash": "963927d3d114b8542b7158b9ef55096f4c443cc7503e6166b95b0c2c4cc83230",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 0.0,
@@ -7566,7 +7566,7 @@
 				"blue_element_id": "metal",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "259751813104d729ee96d43d395acbe3d894d666f0602ca2af32fc6f9ca8aadf",
+				"final_hash": "fc2581e08f27c9fd6b7edbe2705dd5c5d6c48272fffac080dc8adeb3bace3b4c",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 28.4815693987992,
@@ -7613,7 +7613,7 @@
 				"blue_element_id": "wind",
 				"blue_hp": 52.351,
 				"blue_team_hp": 52.351,
-				"final_hash": "f93b35e914e68c58925f82934eb40d5ced5dad183a7ea18c2400620cd2c6ab7d",
+				"final_hash": "4d448cb0a2fe1ad177407afaf0ba37d29c614ab741d0eaea15686799a3d5cbd8",
 				"metrics": {
 					"blue_attack_starts": 12,
 					"blue_damage": 102.166460693899,
@@ -7672,7 +7672,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "a62952bf51a1c700ac808e91a138a581f98ca576db432ba69a22f7cf557e3495",
+				"final_hash": "cf84e4eec157a550b00bb6db3d89babbbce637578b11be5336a8ed011742d435",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 24.5812713590901,
@@ -7719,7 +7719,7 @@
 				"blue_element_id": "gravity",
 				"blue_hp": 25.459,
 				"blue_team_hp": 25.459,
-				"final_hash": "26f828cda76373e95f8b3f2f0e8b8e2d9aeaa60d81e1426b70fbd4a6e5aabfa0",
+				"final_hash": "1578c237f4cb36386e9d024d4ac942707e98348bcb076521226bc26a24bfc332",
 				"metrics": {
 					"blue_attack_starts": 14,
 					"blue_damage": 98.8396647750106,
@@ -7782,7 +7782,7 @@
 				"blue_element_id": "ice",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "17bcfdfd0cca5f9fa73f200bd166fa28a52f7abd23f0500a6e5765e9fc9623f5",
+				"final_hash": "33e2d6c1bef418368d011dcfa8ab72f8c2bc9212ec01bf7b78ff169cb14513ce",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 0.0,
@@ -7829,7 +7829,7 @@
 				"blue_element_id": "spirit",
 				"blue_hp": 101.41,
 				"blue_team_hp": 101.41,
-				"final_hash": "7d8c3f20552f1456139e504d35b58f5a2463b544c7675f1600c51620c0d81f1f",
+				"final_hash": "f24e453ca2bb731c69450075e05c0bdb61f13ebe64ed62f7c114b873cd62f316",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 105.804519111812,
@@ -7888,7 +7888,7 @@
 				"blue_element_id": "shadow",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "94511795c9f7116d9d4a991f28da81d61e967b2d32715f5bbaffe5ccbc8e8387",
+				"final_hash": "77696071bc485a2a32117bd539e46620c0a19ae25d178d250566f2502832fb92",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 26.6724822138278,
@@ -7935,7 +7935,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 98.365,
 				"blue_team_hp": 98.365,
-				"final_hash": "bcb8d23f6c519febf03b9a010dbdf5b076906e6facc81185306429c923ee9479",
+				"final_hash": "b1bea1aa936116d03449c0ac0c835be27eee8d77c3814ad7a011703cd4ffd3f4",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 102.053137275258,
@@ -7998,7 +7998,7 @@
 				"blue_element_id": "gravity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "1f55ae820c7d1add4b408656ca33d03fa7509921d057c83449392bc2b405bdf2",
+				"final_hash": "728e1c81bfcb048c2af3464fb283485e7eb3deedd9847701e64c754a30439d3b",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 27.2959134807063,
@@ -8045,7 +8045,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 68.712,
 				"blue_team_hp": 68.712,
-				"final_hash": "c340424a51ebe97fca84934298fb7ad7d9f52213220161a9fdd77ffe4d7b083c",
+				"final_hash": "23fbd51021046dde781ad3b3cb15214bb5a80a98ff513f0dd608efeb60728962",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 102.829531371673,
@@ -8104,7 +8104,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "5863f609f17c5fb8685983cccfc57ccc922f2e7640b870f678c6417d014cdad3",
+				"final_hash": "d410c5bd2ab518834a0694c5a40a049565b19d0e6997099971a5846afe1c7d07",
 				"metrics": {
 					"blue_attack_starts": 4,
 					"blue_damage": 0.0,
@@ -8151,7 +8151,7 @@
 				"blue_element_id": "light",
 				"blue_hp": 18.553,
 				"blue_team_hp": 18.553,
-				"final_hash": "1d62c4349aaa4b006cef728e477f0eed1016e8842c1f61b8d5a3d1631dcdf47d",
+				"final_hash": "6116e9e8ca1bb9393e71736ce948dbd1d8480909622bb0d2c1d12ed44839b14d",
 				"metrics": {
 					"blue_attack_starts": 12,
 					"blue_damage": 101.733545679115,
@@ -8214,7 +8214,7 @@
 				"blue_element_id": "light",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "466544927a6021f2a40b6889f7348f3fba9ddd170edc1a35d039e987cb9608d9",
+				"final_hash": "76f637073200385bee570e557d8813518842512b25ac51cc5ff48f2e2b53c11e",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 0.0,
@@ -8261,7 +8261,7 @@
 				"blue_element_id": "fire",
 				"blue_hp": 50.871,
 				"blue_team_hp": 50.871,
-				"final_hash": "93e025d939802bb0f6ad6b61b8cd736609f1d61da8424a2d7df4508acdc10bce",
+				"final_hash": "10af963cc72aa4ca83534c9a433f65678a9323bd0969d724a7cd8851eae28147",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 100.750316174529,
@@ -8320,7 +8320,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "d6bf887cbd8aeb7e82721c3852053f25f3e95f4cfc72578522dc2be2d758b1f3",
+				"final_hash": "327c1d652ee953f164e94fcf39f8627ebe7b87833efd113c36f985bb7ff04da3",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 0.0,
@@ -8367,7 +8367,7 @@
 				"blue_element_id": "gravity",
 				"blue_hp": 78.923,
 				"blue_team_hp": 78.923,
-				"final_hash": "bcb65bf4d2deb7467d2386dfea49e356981e0a1accd2df2b6e5e6ab80f1bc710",
+				"final_hash": "a7bff7145b3783d173348fefb96338590a2be25831c22b93e21f9a7e1e1538c1",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 98.2242796092796,
@@ -8430,7 +8430,7 @@
 				"blue_element_id": "ice",
 				"blue_hp": 51.237,
 				"blue_team_hp": 51.237,
-				"final_hash": "bdf124c510800c0a851d89e61d307fccb6c69e8f766159415ee8d7f6aa2fb302",
+				"final_hash": "1be4c6fde8f994797e07215f29f77b464e8aa9b54580d2bdf8b524e0811f81f0",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 107.236004121693,
@@ -8477,7 +8477,7 @@
 				"blue_element_id": "spirit",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "60023e8805141c5675c52d3117ee621bc67c97424ce9bf6bf248202d5a089182",
+				"final_hash": "8abacfdcc5e05e313469b88a49636d7265c646d1d43fa53d8ca54a1d7bdc11b3",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 29.5614551002069,
@@ -8536,7 +8536,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 98.681,
 				"blue_team_hp": 98.681,
-				"final_hash": "4f451841b73debb85ed2dbb5cf7bfb9ef10a5585b601de6eb0ec5b5f8e05d725",
+				"final_hash": "20f56602d53c05069527a283b72cc0bfbd3e0b94c34c714d21fffe7170b837fb",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 101.958365265659,
@@ -8583,7 +8583,7 @@
 				"blue_element_id": "gravity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "caa035a30c99b9ab97e8efa943068bd7f12dfb2b9d62e88dbe1ccf4bd73fac80",
+				"final_hash": "536f9713aa3b90f07fa91bfd1b13b35f550a8d57d2311a75005d32f9403cbeaa",
 				"metrics": {
 					"blue_attack_starts": 4,
 					"blue_damage": 29.0081995643621,
@@ -8646,7 +8646,7 @@
 				"blue_element_id": "gravity",
 				"blue_hp": 56.931,
 				"blue_team_hp": 56.931,
-				"final_hash": "417c30201be34c91bf96bffa07992e7ac51c4d17f7018d71a533f291fce6670e",
+				"final_hash": "2ce448dbe33bdd36602142b88bb62f378949c57edb401b14b905aab2e8535f37",
 				"metrics": {
 					"blue_attack_starts": 13,
 					"blue_damage": 101.409636243386,
@@ -8693,7 +8693,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "3f471f00a5db1bbbc3ab5a595cc51e4307b58df6c07a0dbaac50e3fd62b2092b",
+				"final_hash": "d25cf7fb005493cb21845384a53287fbb45d897e10ec8b174211cc4b2696b432",
 				"metrics": {
 					"blue_attack_starts": 12,
 					"blue_damage": 71.6051181755225,
@@ -8752,7 +8752,7 @@
 				"blue_element_id": "spirit",
 				"blue_hp": 81.22,
 				"blue_team_hp": 81.22,
-				"final_hash": "a8e4c36079d02f8416349aa5346681e007e06375f508420fa747ce895d231aac",
+				"final_hash": "a864689f103478118677cdbad8b8dc0cda1a6613750a8d52de1bd80d9bb4899b",
 				"metrics": {
 					"blue_attack_starts": 13,
 					"blue_damage": 98.4521886446886,
@@ -8799,7 +8799,7 @@
 				"blue_element_id": "fire",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "77169e56acaf4c5c7f8f566f46dbede8579a09a1012fae419d76dfd922f0336c",
+				"final_hash": "1d29d9d845d8917f2cd9fab7dc4af064dddb9d0073eacdb72bf85c95a8ea5f2f",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 30,
@@ -8862,7 +8862,7 @@
 				"blue_element_id": "light",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "986a5e1e9ad50066807fb6a150e78028c547d41f3a59c9d2b65b8f04875d951b",
+				"final_hash": "71babe76cc4523144e506f846fd37edc5eed53902bb8827cd478c5614993cfbe",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 38.4450930038028,
@@ -8909,7 +8909,7 @@
 				"blue_element_id": "fire",
 				"blue_hp": 71.135,
 				"blue_team_hp": 71.135,
-				"final_hash": "94b9977e97bd9d801a9c5e9fc7b66e8896662e533a29d7189724cfecb9103632",
+				"final_hash": "91dc6bfeefc9d6a52482549ddf926a6623633d126723b89043184656d8faf446",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 100.76497386571,
@@ -8968,7 +8968,7 @@
 				"blue_element_id": "ice",
 				"blue_hp": 5.25,
 				"blue_team_hp": 5.25,
-				"final_hash": "754fa33df9329c08ebf48445f53aac0576f7b843f3dd72127b3c58773b655e18",
+				"final_hash": "01e4f453ebb0cffa2b0436e09dbf5feaad2d987c3c5c24783aa0d057996d7b05",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 97.1125558609894,
@@ -9015,7 +9015,7 @@
 				"blue_element_id": "fire",
 				"blue_hp": 3.773,
 				"blue_team_hp": 3.773,
-				"final_hash": "ea8db2eb1d10ca7f8b34d597d4fdfd4912c66c20cd6072255bd1ee799e001b4b",
+				"final_hash": "c539212adc0ddf5124aa65428645779c3f5d334f7336e05207905be2de8c4532",
 				"metrics": {
 					"blue_attack_starts": 12,
 					"blue_damage": 96.6139614020345,
@@ -9078,7 +9078,7 @@
 				"blue_element_id": "water",
 				"blue_hp": 14.836,
 				"blue_team_hp": 14.836,
-				"final_hash": "b28dcea214858310c5a83e079cfd196d50de0016c567ce0afd78e8b22916f613",
+				"final_hash": "d972907e10c9c24701a9e3b5a8506760bdbc97c40590f9e93897669205621c1b",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 102.397242063492,
@@ -9125,7 +9125,7 @@
 				"blue_element_id": "shadow",
 				"blue_hp": 102.397,
 				"blue_team_hp": 102.397,
-				"final_hash": "524ecb7fbdf5e7338e017f1c7ed70b670d96d2c57148ec197327a8069acbd21a",
+				"final_hash": "f886fcd8e00f0659052f176461418841ffb2316c70b5686cfbfeed501d57e831",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 104.905240765638,
@@ -9184,7 +9184,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "636f36a6060b23ece5f8329c9485bd18c81f3c4b0bf8159d28ca851e4b9cada7",
+				"final_hash": "d5cddd1e1d0ceea05b54fef60b3b9b2d4083eb08fb9ca0fb848f76c96e8b4dfa",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 31.6841427589118,
@@ -9231,7 +9231,7 @@
 				"blue_element_id": "ice",
 				"blue_hp": 22.368,
 				"blue_team_hp": 22.368,
-				"final_hash": "6a82ab4bfd8f082ab5e82a06b4287fff9533237e62982659764ed83248a85901",
+				"final_hash": "4589660eebcdb63bf1c80950e5c5b36d36a5ea21acff192fca39aa8f6f282509",
 				"metrics": {
 					"blue_attack_starts": 13,
 					"blue_damage": 101.798569467587,
@@ -9294,7 +9294,7 @@
 				"blue_element_id": "nature",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "f98ac0eb32feb18e13f3aeb6f76d3f874586d39b8ca74986b8d5fe96edaae907",
+				"final_hash": "31d5d5a6732d58c4de30cd474833c8e2bf7f41e46e8d532d00315e15f21e85b2",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 13.9225003605764,
@@ -9341,7 +9341,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 98.08,
 				"blue_team_hp": 98.08,
-				"final_hash": "fc6f161dede35e783082a27859454b388d3775cd4d85e21dc21f067f32fc9c5c",
+				"final_hash": "de2d29c938a9c42425fdc69b5c977a7d7bb2091858029a1ed467e67a9108bf39",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 106.818482032397,
@@ -9400,7 +9400,7 @@
 				"blue_element_id": "light",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "0994abd951682738c01847db9dbcf1de7756fbab28e2875ad58178c538a261a9",
+				"final_hash": "b69217a76e8f474234360734b2d203240ff2b2db959845a7aef0298c3d15862c",
 				"metrics": {
 					"blue_attack_starts": 3,
 					"blue_damage": 15.8669031844083,
@@ -9447,7 +9447,7 @@
 				"blue_element_id": "metal",
 				"blue_hp": 89.886,
 				"blue_team_hp": 89.886,
-				"final_hash": "62a3bf59190c44a5fea40b5bbc16b1b88946ee65051f8d7ec1edebd25f73350d",
+				"final_hash": "78f43df7419a37f9fddadab87ada973abd6083a4e891e93b0e2068a249493bb6",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 99.6506729579663,
@@ -9510,7 +9510,7 @@
 				"blue_element_id": "wind",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "af5a6276f6d0011a94c7185ac9bb390e80d6bf0c15b8b3efb008b4bce1de6f42",
+				"final_hash": "e40671cac369c6efb941b81d975983674e72dba1daaf560ad7c859bd48f9ab93",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 34.0069007895953,
@@ -9557,7 +9557,7 @@
 				"blue_element_id": "metal",
 				"blue_hp": 100.338,
 				"blue_team_hp": 100.338,
-				"final_hash": "8bf9f1fba82e48640ef1bf992805bf1ad1f1c5f852dadca51f0572700fc6f77d",
+				"final_hash": "2154ec33fc5799967ce82c78af9d7c3aa93de2745174b155bc5354b435b2150f",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 100.98778998779,
@@ -9616,7 +9616,7 @@
 				"blue_element_id": "nature",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "03c9df9eedecb835cf4e50194381690dd1faba067831a6ab38bd3d66da5a83c0",
+				"final_hash": "be9789aacf9cfcdc4bc3f919644134ea93bf70f56576f111c52a02810cace664",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 36.7843648204062,
@@ -9663,7 +9663,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 69.966,
 				"blue_team_hp": 69.966,
-				"final_hash": "b62183e1c9c470b10aa99ff7945f8e2bde81cc94af729446b10d88f1d791661e",
+				"final_hash": "e53374371c7a432236040ada05b4f8cfe9ac28fc4bfb9912aafd2a9b0774ff70",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 98.0600907029478,
@@ -9726,7 +9726,7 @@
 				"blue_element_id": "water",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "2572978ba221fad6bcf4586cdd1afb4cd4bfd86f6a146f89270594e9d9f2e388",
+				"final_hash": "eb8a6241e4679b07e84342c28f04f18144a869a59d7a40c20af18c9b5ff038a7",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 105.178593993257,
@@ -9773,7 +9773,7 @@
 				"blue_element_id": "shadow",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "f1baea30a8d82be19490c7cf51097575022ec8406de9a078b9c4201845ac14af",
+				"final_hash": "8b7c097741108ed8240496fb41b14289f972249050cb5564a28832364fc4eb27",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 99.1198161206035,
@@ -9832,7 +9832,7 @@
 				"blue_element_id": "nature",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "e2e5aed876be2ad4b88241f7bb56faf5a1c3f81a3c9e3ced78c877b4504914f8",
+				"final_hash": "7c129795da52fb5e886120cd35973769a97cf5d9db38eb488e10e35418f2ceaf",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 180.63015102208,
@@ -9879,7 +9879,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 26.241,
 				"blue_team_hp": 26.241,
-				"final_hash": "b9a91de56183b07dd8e454c03c9afe78d539b81c76254037380ac44321715dd6",
+				"final_hash": "821e84cb81da7ead6720582fa93dabecfc2f0ebc399640e990326658eb370421",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 253.669301067501,
@@ -9942,7 +9942,7 @@
 				"blue_element_id": "nature",
 				"blue_hp": 0.511,
 				"blue_team_hp": 0.511,
-				"final_hash": "8b460297980642e0e1194dd83866b0beeb7247cfb9ac6b8e2cde5bca80c82095",
+				"final_hash": "0893dfb61f9984af309803051baae916b8f0f056d84d7988b4e0b13fb6589ad4",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 102.668656898657,
@@ -9989,7 +9989,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "52342a5acc032bf4e71e768ee25680447bba1b5b6207d564b9c4aeab95ec8c29",
+				"final_hash": "d229baef53114580d7c07a5a6f48a32a330cf0cf038a2c163ecaddefe1b1150a",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 92.7165778084383,
@@ -10048,7 +10048,7 @@
 				"blue_element_id": "fire",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "2a7bb56d8d97645b183361a0f327ea655d954e4d46002a04318674284d25ef1c",
+				"final_hash": "577ceb8b873453063b62b0a23e8166cc5d907efaeba637fb04616fe706931517",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 81.2418882527496,
@@ -10095,7 +10095,7 @@
 				"blue_element_id": "shadow",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "23642224b9f5d914b6b46a1b0ef22cf860e2b1632b8a4a79a523e34967cabbd5",
+				"final_hash": "7042c2c3d28e125d78d5b0418191df2afc8e82261fa9291aa38fbc6454f9a540",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 53.8388229115063,
@@ -10158,7 +10158,7 @@
 				"blue_element_id": "wind",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "d872b031c0f755488c12082ab8c5781cfc7ec96eecdb97b1c1ccf047ef3e169d",
+				"final_hash": "9021d7bc57a9143c2108e75aba4637e83c4dbe3536850014db4244d4748b6217",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 76.9771376141346,
@@ -10205,7 +10205,7 @@
 				"blue_element_id": "metal",
 				"blue_hp": 51.605,
 				"blue_team_hp": 51.605,
-				"final_hash": "cfd2524d55b0d89e72ba30922c29246dd284a9175f95c187ca09354c88737fe9",
+				"final_hash": "70fccbc04e8f329f5865a4bc2bb02b71055a2d6a521896096959cb9e67811295",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 102.166460693899,
@@ -10264,7 +10264,7 @@
 				"blue_element_id": "fire",
 				"blue_hp": 6.031,
 				"blue_team_hp": 6.031,
-				"final_hash": "e120df47d3bd3e489e094db278f0a0c006e42f663db7ab3f5f59ff5fe6d58e37",
+				"final_hash": "e9efa8c9983829fbc71b7fc5af3e23ed23c363468bf4ca7bec17fdf5acebdcd0",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 91.9202966345903,
@@ -10311,7 +10311,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "557ffe65f785ce29efed443a4f4ab73ffe277e4620ef98a0baa032d32ed325ca",
+				"final_hash": "66427e7f0977f3ce7f5b900f4307db4b30220f2af6779d4c249f21544c291991",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 76.9101942381429,
@@ -10374,7 +10374,7 @@
 				"blue_element_id": "spirit",
 				"blue_hp": 96.333,
 				"blue_team_hp": 96.333,
-				"final_hash": "5a9cfdff3750de978e01c1d2ea3659a1e5c92dd264599f40eb139b80d67ffade",
+				"final_hash": "8874218030be47b32edf0918fe33bd6b803971bc681b60ec328c3acdd3b72082",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 101.409636243386,
@@ -10421,7 +10421,7 @@
 				"blue_element_id": "ice",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "469f5fe4585b49d3c1b42287d3cf92ff04742ee1f7effe6626ac46781a90fdf2",
+				"final_hash": "2d768a118fcea43546599c8d5f15e9f9110be56da94af559e53651eab4490293",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 69.2628791121685,
@@ -10480,7 +10480,7 @@
 				"blue_element_id": "fire",
 				"blue_hp": 57.363,
 				"blue_team_hp": 57.363,
-				"final_hash": "2b3c18b41df0a332cb23460f7a2fea4fe24a9518b851b37a0763341ad71f0ad8",
+				"final_hash": "06265a9de78cba884a77f1eabe3b5574f84d76f46f4ba6db8626dd4e019cfc4a",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 131.832680016241,
@@ -10527,7 +10527,7 @@
 				"blue_element_id": "ice",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "abfb72ba3cd3cbae3075134820e78546df3f870bdf5c17e1337e754b5f0a82e6",
+				"final_hash": "47ee9658ad4152b85dd10be9bad6567546c23bcdb77a8a6c319dd845d5a6b2e7",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 78.7634587507952,
@@ -10590,7 +10590,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "8d3d2aee05fbebc6c556fc89fb41168b88a002311a10ee4b7276e36cc53bc65b",
+				"final_hash": "921e121df116ef5d9e7f87489b7eff2aca23a1768e848809286d206d59e7ecef",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 63.7102260959123,
@@ -10637,7 +10637,7 @@
 				"blue_element_id": "gravity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "ca0b2d8004601c5929a6a262900e90c0edc166deb98866dd77573dcb999dd094",
+				"final_hash": "e0de1dc420238a97505d5c93d5e25e979aff23bff091c3ba12cab6dc0e605182",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 81.1312489237044,
@@ -10696,7 +10696,7 @@
 				"blue_element_id": "light",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "d187fdd184f2be54f9f32df9da1a5aa257c1883c475092988ef3daf125e388d1",
+				"final_hash": "3920b90ea5bba79c8a398e5e87aaf2586fffe53530063edaa3e9b02be505fe39",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 87.5280830706924,
@@ -10743,7 +10743,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 27.232,
 				"blue_team_hp": 27.232,
-				"final_hash": "41fa1fdcb67aa7a356bbee1a046634b93930c23a65bd91336d5168e24cbc6519",
+				"final_hash": "96d893c3f3d7e991303dd48290188a031ab89bd413d49c9d48949d4690ac7ae7",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 102.567800236818,
@@ -10806,7 +10806,7 @@
 				"blue_element_id": "fire",
 				"blue_hp": 3.295,
 				"blue_team_hp": 3.295,
-				"final_hash": "3080876a8208766fa70a08fce7b7287ae44879b1f20470368f799f0fc541fb30",
+				"final_hash": "277c6d77625053af16e684284b9c00d9ee6394d7c61a4cb375e5aac3ac959df5",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 96.1254672847186,
@@ -10853,7 +10853,7 @@
 				"blue_element_id": "light",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "e427be399ed8cf3cd539a5aea8a22b32cf163ead875ce368904687f1d049f951",
+				"final_hash": "ecc0f799acb8e6d246bfdcd83ebe5bef014bbdb8a198f48e6f8bec3654ea44f5",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 98.4541685250427,
@@ -10912,7 +10912,7 @@
 				"blue_element_id": "gravity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "34d528507e5cbd8928b882696395add853c83e6d82052e57d75e14b709de7194",
+				"final_hash": "1b7532b5bc88cf3b5512f95a315026e18ced0030ce1ec7c0d68d4dbfee513e9a",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 77.6294068806456,
@@ -10959,7 +10959,7 @@
 				"blue_element_id": "light",
 				"blue_hp": 69.984,
 				"blue_team_hp": 69.984,
-				"final_hash": "ae44e16dc30fac6c555daf76483ac0f5997b8b067a83225760b4d9b3c9c7565f",
+				"final_hash": "f3deb76e7226c447cb62513d3a4d35776d3b93d15e36afebc20e43eba5784af6",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 97.0547789115646,
@@ -11022,7 +11022,7 @@
 				"blue_element_id": "spirit",
 				"blue_hp": 15.172,
 				"blue_team_hp": 15.172,
-				"final_hash": "411c83941a53a08698e9a2c4a008ae3da1929231c240ae98d98d9436e1e846d6",
+				"final_hash": "c6d4a92468d67cce9aadd3b35483969596c54395b031f33ad131ed71518f8e08",
 				"metrics": {
 					"blue_attack_starts": 20,
 					"blue_damage": 107.236004121693,
@@ -11069,7 +11069,7 @@
 				"blue_element_id": "ice",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "1c6609a5dfc450852bad32be38a880664ec22781bb6b911cc0dbd6b5310437b5",
+				"final_hash": "f0f54cee8adb51b5244316de4603a00b325d1b374b33828333e701079b4c258b",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 59.1229102004137,
@@ -11128,7 +11128,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 48.26,
 				"blue_team_hp": 48.26,
-				"final_hash": "a31531dff1ce55907780a7965be33b43eee64b1e089ddaecba89d4849625dae0",
+				"final_hash": "ee095eaf9d94aefe998d0bc0196b1dbe3ac20fab9a6aacbc7ad54c6507f1c52e",
 				"metrics": {
 					"blue_attack_starts": 16,
 					"blue_damage": 103.047187631033,
@@ -11175,7 +11175,7 @@
 				"blue_element_id": "shadow",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "4cac92a43e8b05939b2871e8fcd60744305396990fee5449600f76234f34f096",
+				"final_hash": "a550314bf2246a8c886eef183004d38a60d56be514ed4d097ff51fa533419c89",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 54.5657032113135,
@@ -11238,7 +11238,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 62.421,
 				"blue_team_hp": 62.421,
-				"final_hash": "086783be3015010551253ed1311e4a6ce36f3de997689f5529b30a5939614f7c",
+				"final_hash": "b2ab8c62188a07c76303896dd24a8afe647b9dc16a68917b587ee55149178663",
 				"metrics": {
 					"blue_attack_starts": 14,
 					"blue_damage": 101.409636243386,
@@ -11285,7 +11285,7 @@
 				"blue_element_id": "gravity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "77b6a6280566cf09391358ef176ed0ca9a192c8fbad741ee33224225fb31c912",
+				"final_hash": "f4c8493ce46539e41044bf522381d2ac8bace91c0eac5e734d145ea7ea3d69fd",
 				"metrics": {
 					"blue_attack_starts": 14,
 					"blue_damage": 63.2018970034747,
@@ -11344,7 +11344,7 @@
 				"blue_element_id": "ice",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "2bce4ebb6c20794e846bd1adf385a78692fcee707b0dab4e3eeab62a93dacecf",
+				"final_hash": "82a91117d4d34edcdf922824135267b7707c4a66c6ab0ee829d9802a0647ddac",
 				"metrics": {
 					"blue_attack_starts": 13,
 					"blue_damage": 51.1575829933323,
@@ -11391,7 +11391,7 @@
 				"blue_element_id": "metal",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "d3946e3f2d8798b87c13263cf65df56bd9f67394da33f76222375ec1ecfa876e",
+				"final_hash": "d553ef0d4800f982b56235c3518985d6c6e80ff6c498ad92d947ce7f16d1312b",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 24.9779157560971,
@@ -11454,7 +11454,7 @@
 				"blue_element_id": "fire",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "e6e915a3b801980f8f2eb986dc3daaed2e7fd74bd033e42183691d5219f6f972",
+				"final_hash": "24a42e3acfa1d10aeda16a0f2ac804ff17fb360a421198b84d1d38b822b0170f",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 24.99443258578,
@@ -11501,7 +11501,7 @@
 				"blue_element_id": "light",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "6a9a6b5d007a0b1c550a3663b9946c1e2892ae5c7e9338316a574dfc2ad085b4",
+				"final_hash": "154188f1fee11cf90d93e172d074b816d791a1a0d356b4d3b4f496720b95dae2",
 				"metrics": {
 					"blue_attack_starts": 14,
 					"blue_damage": 82.3870871905036,
@@ -11560,7 +11560,7 @@
 				"blue_element_id": "metal",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "5749207a80736bcbb2fd3fe6dfab46677c361ac986b253abed85151eb0f69422",
+				"final_hash": "dfbea2ec038e5ea966796fef5341dc25d0941fbd0a66a707d485791eff900f93",
 				"metrics": {
 					"blue_attack_starts": 3,
 					"blue_damage": 13.5081955667673,
@@ -11607,7 +11607,7 @@
 				"blue_element_id": "fire",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "35ec923d7a1b9023fdafbc671a3b85cb4202ff9b49bd5633191803df168ce87e",
+				"final_hash": "d409c5b95f3c2facec3d3bb01738337b4ed3ecfadab9868483d9b1002b12a61a",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 70,
@@ -11670,7 +11670,7 @@
 				"blue_element_id": "shadow",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "f8efd861a0fb9e84057d48bb3006bd4c037576f1157268eaa264c3ae58c17857",
+				"final_hash": "853db0ac31eb1b9b90aafe44b2268f0ddb803d8e8d6b7327288a326e398b958f",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 0.0,
@@ -11717,7 +11717,7 @@
 				"blue_element_id": "water",
 				"blue_hp": 57.892,
 				"blue_team_hp": 57.892,
-				"final_hash": "af410a72d9b9c9cebc27164f28ae84f10ccc2f908c5debf95067f0e6b4b81170",
+				"final_hash": "8c3f82a01d6f234406727a53a8643974183c7e6bde716e6769f824d7bccda267",
 				"metrics": {
 					"blue_attack_starts": 20,
 					"blue_damage": 104.905240765638,
@@ -11776,7 +11776,7 @@
 				"blue_element_id": "ice",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "9807c69ccb7f4be9561fdf8d556ebf0e33427a8e33f1c37e4069166ff434ecb1",
+				"final_hash": "5595a2dfcd99671d4dd8684879808b2cb3e1ec4576bb8100b8d683918fcb7b73",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 44.139129447766,
@@ -11823,7 +11823,7 @@
 				"blue_element_id": "fire",
 				"blue_hp": 22.104,
 				"blue_team_hp": 22.104,
-				"final_hash": "6c022890c01120aaa7e876b078bcabf226f4677d24c132bd75983c422fd4f105",
+				"final_hash": "28e489cfa2a47ed5cb26a19b2441e2504489e431e87a5bb8e322ece0ff191e2b",
 				"metrics": {
 					"blue_attack_starts": 17,
 					"blue_damage": 101.480386856421,
@@ -11886,7 +11886,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "0347ca6f5bd175a19608c9aa48e5c5811ba0befae98a42cc22e3de6b8a65637d",
+				"final_hash": "72b50de2109fb6bb027860967a6d13ceeb4ced6a41d1628ce7050b295eaca72c",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 13.9225003605764,
@@ -11933,7 +11933,7 @@
 				"blue_element_id": "nature",
 				"blue_hp": 50.187,
 				"blue_team_hp": 50.187,
-				"final_hash": "fa344ae12a0b792692e4de9beb1428060376e50b251d989daea959d9aad73afa",
+				"final_hash": "bf65135c0289519ff556762c2064b2fff32a998f7996ff7b6ba8fd2399c8ed6b",
 				"metrics": {
 					"blue_attack_starts": 15,
 					"blue_damage": 106.818482032397,
@@ -11992,7 +11992,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "0026b98574732c74e59d97b5a0af18f03a078908b33b2c74e13ca66f6906befb",
+				"final_hash": "41dd28af39f90715ff4a11741cae28d67e8b8ef435e1f09c4c410adf88a92fb6",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 28.9983603463412,
@@ -12039,7 +12039,7 @@
 				"blue_element_id": "water",
 				"blue_hp": 62.341,
 				"blue_team_hp": 62.341,
-				"final_hash": "ba563bd241af0844cd0d14efa6d48ac1a282fee73f00c6d48286dbd8abd2424b",
+				"final_hash": "546e87621479f1133a0c47274ae4f61242fff6b8feadee4c5fe18c1ffc8e7ebc",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 102.467786600285,
@@ -12102,7 +12102,7 @@
 				"blue_element_id": "metal",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "ebe4bf37c0d8d75731fded9c17d327c86b17afdd66a4137e93809b158dc49acb",
+				"final_hash": "6a1f4ef473b2d822e6e050e45788da8abfa6c04f2ef6ddf7c244cf804e066b8a",
 				"metrics": {
 					"blue_attack_starts": 12,
 					"blue_damage": 56.8052704462296,
@@ -12149,7 +12149,7 @@
 				"blue_element_id": "wind",
 				"blue_hp": 53.797,
 				"blue_team_hp": 53.797,
-				"final_hash": "0f7b6161d2255ab2770ec0ef798b001938a8174cd63d837becb4be604a9a8683",
+				"final_hash": "cda1a4212daea6a533c1a43835d2b603a19077652f3065e111780206093ef47b",
 				"metrics": {
 					"blue_attack_starts": 16,
 					"blue_damage": 100.98778998779,
@@ -12208,7 +12208,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "d197c1be4fe87f4ee67c0b2274ced586f2364e50889a9854122846e10487f7b9",
+				"final_hash": "6c8578893297be03cf921dd7c065d9278fc8dab53fa1e2c69854d1053d7d3785",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 36.2959577619241,
@@ -12255,7 +12255,7 @@
 				"blue_element_id": "nature",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "dda9d7ec0d639813becaea2cfe59b428fc9da0ceb735441b2b1faea0a700d7d7",
+				"final_hash": "243f10960b0f2da92640749c8c507afba4227073005f918297d4a428f6a6046b",
 				"metrics": {
 					"blue_attack_starts": 14,
 					"blue_damage": 83.4240870621153,
@@ -12318,7 +12318,7 @@
 				"blue_element_id": "shadow",
 				"blue_hp": 104.155,
 				"blue_team_hp": 104.155,
-				"final_hash": "b4fec81bab6989f61cf2484784ef0c9729782033c97473d17da24e84e9b781d0",
+				"final_hash": "b883734aa870a0378428af5c6cb17e99a141ee5b4c9f533dbddbb421cba7db84",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 105.354879938725,
@@ -12365,7 +12365,7 @@
 				"blue_element_id": "water",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "e437652f8bacd0e69ff4f067115835b0e21c7884d5cbe1a01d04846a8c432cfe",
+				"final_hash": "7cbd20482d7e379caa46133cbb721f0252fed7f4e55563fb7a3c28d7f33abb34",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 0.0,
@@ -12424,7 +12424,7 @@
 				"blue_element_id": "gravity",
 				"blue_hp": 100.201,
 				"blue_team_hp": 100.201,
-				"final_hash": "b82d257d35f896f6fcf4e4dc0e6741e08c49e994ac8b6bc6e2278b127aa20d3b",
+				"final_hash": "b0ace2336beaf31d145f586660a276a353041dd6647df7f7f71098b015cafabc",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 101.573749881043,
@@ -12471,7 +12471,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "8544660120d368ad081702e49f8c24c4a839c3f62dd40cc2dc1b10f0762a4f46",
+				"final_hash": "bead484c374620b0a442c95e3fb012ca4a6d0f3cf3118f89ab93fd09de561635",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 0.0,
@@ -12534,7 +12534,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 101.656,
 				"blue_team_hp": 101.656,
-				"final_hash": "ab8d4681147e7a9bc101f1977f822864fb1c5e97eb8378a5cf230332bb3afcfb",
+				"final_hash": "b777b552d69d013553a509eac5ecc83c8e3a7e92d35b510c33c144aa3c484eb2",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 102.668656898657,
@@ -12581,7 +12581,7 @@
 				"blue_element_id": "nature",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "432f4ea1ca352ec252f54447f9f10233a849f92e1d4f629afa9b0b6457b69304",
+				"final_hash": "3bdfe663b4cd8a25d85d7fbee2526afc531cc31fb23734076642680fcd549ab7",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 0.0,
@@ -12640,7 +12640,7 @@
 				"blue_element_id": "metal",
 				"blue_hp": 98.323,
 				"blue_team_hp": 98.323,
-				"final_hash": "6d9b99bfe9b2c7e4917721812a8a41076700626d990631c220497cf89386eeb4",
+				"final_hash": "3b48f28c990c438c299ec8a46a008189c0dc9f1059c6b09c6c64368c7ce89c70",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 99.8339438339438,
@@ -12687,7 +12687,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "47fb136fe66077b34478e6c799c56a37cf0deeb00ea6bedf2e2abf7f757f3b81",
+				"final_hash": "6ee2cf1b2959510b3d0ec291d01765524ea3bcddc1f2a0bea582bffa08f35ad2",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 0.0,
@@ -12750,7 +12750,7 @@
 				"blue_element_id": "metal",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "52b1d2a1de2ed5e218e579f6749966716a997be46ce818d7a98b706fa71d884f",
+				"final_hash": "62351fc38c6e2070a20a82843d41492e7ba041267f8ae86d257f4f84c548207d",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 0.0,
@@ -12797,7 +12797,7 @@
 				"blue_element_id": "wind",
 				"blue_hp": 99.99,
 				"blue_team_hp": 99.99,
-				"final_hash": "3aafbb1cc388062e9a71da6a496425a1623398b36c42dbfd04c450a65f93fdbb",
+				"final_hash": "9195e53dfae1e9bc45d4f406eec2a243195169bc3f65d6412cebd80b4ef5cd10",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 102.166460693899,
@@ -12856,7 +12856,7 @@
 				"blue_element_id": "gravity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "3c0db8e2aecf68889c5e69056f76e010a81639197aa2ce6880c0e76141c55b84",
+				"final_hash": "abf3d951a10f1cda4ab2037f0b6fe4a8230672c6a9ff8dd6b37075f0ab028f84",
 				"metrics": {
 					"blue_attack_starts": 3,
 					"blue_damage": 0.0,
@@ -12903,7 +12903,7 @@
 				"blue_element_id": "light",
 				"blue_hp": 98.477,
 				"blue_team_hp": 98.477,
-				"final_hash": "ea51d26aeb609438ce2f77b82620f45a0ee682fbb20dc72a25a02bd66163cb45",
+				"final_hash": "195e229ed8967a2f05578bd92a7fb989e5d0447838c953ac59c0c77cb15dd58b",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 97.4351983821103,
@@ -12966,7 +12966,7 @@
 				"blue_element_id": "ice",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "94d7ad8ff69bbfdfcfe607bf4d51a6cc468024b91152368467e8360ad1714d48",
+				"final_hash": "f9527c7e32306c0cd77c92b9d84271dffa712cc600ecb42bf8aa8167e13cd9eb",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 0.0,
@@ -13013,7 +13013,7 @@
 				"blue_element_id": "spirit",
 				"blue_hp": 101.41,
 				"blue_team_hp": 101.41,
-				"final_hash": "a5c1b0a53b4174761476060f602ab1a6c33e79241ed4179ff5c11be5ed48db2e",
+				"final_hash": "538b1c8beef1e1183e45fe3d82e86b0c33545e3741a17bdf6371134309650a9d",
 				"metrics": {
 					"blue_attack_starts": 13,
 					"blue_damage": 105.804519111812,
@@ -13072,7 +13072,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "0c217ec329c09db476cfb1805081689d565f09d8a72a59a722135214f1f821fa",
+				"final_hash": "ef72125ff20a17cfee526c08c2c1a7b45ddadb90c4c1aec4b2758492d2aa72c1",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 0.0,
@@ -13119,7 +13119,7 @@
 				"blue_element_id": "gravity",
 				"blue_hp": 99.592,
 				"blue_team_hp": 99.592,
-				"final_hash": "adc7e3180753360210cf674afaee2bf0b83f729c1e6ef952185be9dc03a8bc80",
+				"final_hash": "5296e342e0c5685b7daa51cf70cf063245a7b748223c6db7c0562b215b67cc09",
 				"metrics": {
 					"blue_attack_starts": 12,
 					"blue_damage": 100.354879938725,
@@ -13182,7 +13182,7 @@
 				"blue_element_id": "gravity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "b33443f303e5e38fb8491f158e64b7eeb37c0e9fdff575a958cdfdef0cab7079",
+				"final_hash": "96ba249cddcb20ff98c0a3b2128de847d89c4df5b653bb93a65ef9d5ffdfce2a",
 				"metrics": {
 					"blue_attack_starts": 3,
 					"blue_damage": 0.0,
@@ -13229,7 +13229,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 102.013,
 				"blue_team_hp": 102.013,
-				"final_hash": "a913a4a9f51a2b94c6041597e059ed9100e8567c2921bcead501725751027cf7",
+				"final_hash": "e7f25ac11bdad89d9de066d0e081fff0421dd06a43743a233cf42a3bfa4bc5f2",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 102.829531371673,
@@ -13288,7 +13288,7 @@
 				"blue_element_id": "fire",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "63fa7e2e4271a646c8ca86508d7522ebeb1389d3170efb00a2eec48df0cfa92b",
+				"final_hash": "dce75f0d5482f675fe5e07ae85110fded19b925bf5e9734c340c684ef4e2d218",
 				"metrics": {
 					"blue_attack_starts": 3,
 					"blue_damage": 0.0,
@@ -13335,7 +13335,7 @@
 				"blue_element_id": "ice",
 				"blue_hp": 98.278,
 				"blue_team_hp": 98.278,
-				"final_hash": "8d114ce1199da9e3bf38c2bc971bec7f7f0cd1403d642d64680a525440c3f342",
+				"final_hash": "387d5b05d6daacd9a3d74fd0eb106a449e4613c05b58fe9cde56cf9c942ac41a",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 100.038229037797,
@@ -13398,7 +13398,7 @@
 				"blue_element_id": "light",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "47ea1b1c133ce6405eaefdd686d84e5e232aa24c97732cce58da61606e2a1041",
+				"final_hash": "dbb51779186eeb7ddd122100ec99e9d4b37e1b48b0a2bfa440751daff1edc86a",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 0.0,
@@ -13445,7 +13445,7 @@
 				"blue_element_id": "fire",
 				"blue_hp": 99.619,
 				"blue_team_hp": 99.619,
-				"final_hash": "d66f967ff3022f74fbd59200cbf4345d905769ecf87ec982385cbf9f4399e1a4",
+				"final_hash": "1a22327fdbcbe15eacf303477436f9b28dbd850d6bad806bf964dcfb71dd4c38",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 101.749166666667,
@@ -13504,7 +13504,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "e8dfbde4fa056ab6923675a9890b27b8225a4c5466f9f08815461a621ef3b478",
+				"final_hash": "7ba0dbf8286f90803b7fa346c7f3b0994ca2adc69d56946d8eb6af655dcd314b",
 				"metrics": {
 					"blue_attack_starts": 3,
 					"blue_damage": 0.0,
@@ -13551,7 +13551,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 98.278,
 				"blue_team_hp": 98.278,
-				"final_hash": "2dce7b55ed313f3fd265a1d031eb69f05fbb976a70fcc4b74b1106fe79a35706",
+				"final_hash": "81dcb42f7570b80bba1608595bc9d6bf16b015f5e525188c5d989cda93d88e3a",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 96.7770323129252,
@@ -13614,7 +13614,7 @@
 				"blue_element_id": "ice",
 				"blue_hp": 102.083,
 				"blue_team_hp": 102.083,
-				"final_hash": "fe68bd9cb01770a35e28a27a52acef97ba269b4fcd2604e587d4454b107a38e9",
+				"final_hash": "bf7455f3ff6683dbcd41d0fbd6b4a8e16bad9380d47e244349555d366616644d",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 107.236004121693,
@@ -13661,7 +13661,7 @@
 				"blue_element_id": "spirit",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "19a741730e02493f79107ca11122408f89eb8e2162995e959b2ad98d541ffabb",
+				"final_hash": "6df1cf4ad431cc45fe15609b1796249afcdac29b40918215778afded4ce305c3",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 0.0,
@@ -13720,7 +13720,7 @@
 				"blue_element_id": "spirit",
 				"blue_hp": 97.287,
 				"blue_team_hp": 97.287,
-				"final_hash": "b7beb08b0d0f6a249b730e0127f8dc44d822925c5abf9934e4078985dd22405c",
+				"final_hash": "e8ee882abe4729bafb7834aed9029c05dc048ff913b5738eed9986303b6c1652",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 104.490877159895,
@@ -13767,7 +13767,7 @@
 				"blue_element_id": "light",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "b3931386485538a012f009c221d6c3baf2ee863d022eea26838903ad0357a057",
+				"final_hash": "4bf98d8d581832b688a06ae21e04b05de36cea1c0270f3894d414c1f84b2f768",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 0.0,
@@ -13830,7 +13830,7 @@
 				"blue_element_id": "gravity",
 				"blue_hp": 102.726,
 				"blue_team_hp": 102.726,
-				"final_hash": "c3d954f29d810570cf852cd0b21cd1db26f88d4277e301a34d861390094c92b9",
+				"final_hash": "2c5419f0bb14723f01032a03bb9866c82433a99f21db5759a305e3fe522571fc",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 101.409636243386,
@@ -13877,7 +13877,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "d1810e85098dacc85798ee09d1d1e76e04a7e8ed9adcea81e629f4a2b5446e7a",
+				"final_hash": "37f4bbcfc360a595c840aef79680498cd3cf5fceef07c6e905a9ea2550ae35d6",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 0.0,
@@ -13936,7 +13936,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 98.323,
 				"blue_team_hp": 98.323,
-				"final_hash": "b02230a73a853a5530d7ecb023246a75f53f31127c852d99cf3515270090ebbb",
+				"final_hash": "56d526db65d22365d0611fb8d7e3539eb8f5a5b2431b24f25148193fab4a3930",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 98.8404931972789,
@@ -13983,7 +13983,7 @@
 				"blue_element_id": "metal",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "9930c289d60ff7d5e0d367321929480238308224b37439646cc5e2bb1f34ecdd",
+				"final_hash": "4c80664184db75cbbf62c32cb5667ac19051dd4474a7f7434b0283df619062a2",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 0.0,
@@ -14046,7 +14046,7 @@
 				"blue_element_id": "light",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "afba2b87fe9ff2247a8c92bee42e81e46bc33a1cc457ef4029dbbfe48fae8ad6",
+				"final_hash": "2285a063ae92c13670e3066af8d72b315ed4d05590764c4b0c0d0c162d176fc2",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 0.0,
@@ -14093,7 +14093,7 @@
 				"blue_element_id": "fire",
 				"blue_hp": 100.412,
 				"blue_team_hp": 100.412,
-				"final_hash": "097b20606bb258ae1454efc870a9c91a65f756e1bedeb8d9ca930235b9a7ac53",
+				"final_hash": "050b9014558df4e9ef265c036b1f4fce9e66397dd772ec20ee1d8d16e7b94de2",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 101.615780916303,
@@ -14152,7 +14152,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "352a61e5c20792e62dae483f5069f53663424f805f1736c1172c0f2bbbb2c577",
+				"final_hash": "2fe897e96d65f13d8c47a49a425fec00de5480417d236acc96cbf2506e4a59e9",
 				"metrics": {
 					"blue_attack_starts": 4,
 					"blue_damage": 0.0,
@@ -14199,7 +14199,7 @@
 				"blue_element_id": "gravity",
 				"blue_hp": 96.616,
 				"blue_team_hp": 96.616,
-				"final_hash": "6d396349b879a177d2e0e31c16302489872017072a037e39ecd54bb11add5745",
+				"final_hash": "d72b5a7f6b735e390011b8d8762d1e87ffe0cac7ca1bbcd95d63ae7601073953",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 96.4715542329778,
@@ -14262,7 +14262,7 @@
 				"blue_element_id": "water",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "d5863227a966c448e1d5cfb7704f03d35bdecd56ad36312649dac56a19c14206",
+				"final_hash": "30e6dbf06d0d62401f02bbaab5a0a495d8d2b50010c3a732006282bd1f920c30",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 0.0,
@@ -14309,7 +14309,7 @@
 				"blue_element_id": "shadow",
 				"blue_hp": 102.397,
 				"blue_team_hp": 102.397,
-				"final_hash": "45d8ce2b928c9eb4faf7698010a48c79829e804d40aa5fbff3e4fa67ced29b24",
+				"final_hash": "159660b112f723ddd70b39dc338fa876115a306004d11a39fa271cae95bd5d06",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 104.905240765638,
@@ -14368,7 +14368,7 @@
 				"blue_element_id": "nature",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "c6923e541e0a07c935e2e1704db1e127960b08adf89a506646e3202cfbea507f",
+				"final_hash": "4b3858eb00794e704969b4fac6e820cf380e585650b7b417b9e6d9541d6e98e1",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 0.0,
@@ -14415,7 +14415,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 98.68,
 				"blue_team_hp": 98.68,
-				"final_hash": "afcaa228f8cf302e559dc9e950738488964e64133cf80602b843493d0c537437",
+				"final_hash": "6b276a123d5fd8b16d03a1f2c340105ce9a6d36f20266eee3730c4117404946f",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 100.868180957525,
@@ -14478,7 +14478,7 @@
 				"blue_element_id": "nature",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "e285b1853e69fefa660f919190119c86157082455f1df042bcd6b3359f40eba7",
+				"final_hash": "58e7fbed70a6e8780c8a890f9eb9d3aad79e0a85fe5b598ee47fa5f86df9a9e9",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 0.0,
@@ -14525,7 +14525,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 98.08,
 				"blue_team_hp": 98.08,
-				"final_hash": "c2c3d4620564dac686a42def705b4f015dda16490f7d1d5398431e9ec91f8f1d",
+				"final_hash": "c909a1941cebdce440c414bcbc09f5d80fe90dfaca4b91fc741a68be90c9f36f",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 106.818482032397,
@@ -14584,7 +14584,7 @@
 				"blue_element_id": "ice",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "6331828381eed099c27adbbf862dab056e47ba1c1f0b8146a09b04a61e32e9bc",
+				"final_hash": "b9de0e094800a7a3c689b4511ef21cd50d814a25da0554e0777db8ca9f64c25c",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 0.0,
@@ -14631,7 +14631,7 @@
 				"blue_element_id": "fire",
 				"blue_hp": 95.533,
 				"blue_team_hp": 95.533,
-				"final_hash": "980eae9621b2151187b7c5cdc341c4cc2757fd87a1f6bf14ab4145da0b0e7613",
+				"final_hash": "2c5383ae82ae5d63bf827cdfa4c1bb6f2f5f302cedf6b3ac982bab4a54e31add",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 100.527439809526,
@@ -14694,7 +14694,7 @@
 				"blue_element_id": "wind",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "fddb1e3d930c5e4bf59f118b01047946d0691e23f79b3bfb37084b8742ceaccb",
+				"final_hash": "cf3849c01ffbd524a6483e27ba53d42c32785e860df148fe15e81a7b9b016cb1",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 0.0,
@@ -14741,7 +14741,7 @@
 				"blue_element_id": "metal",
 				"blue_hp": 100.338,
 				"blue_team_hp": 100.338,
-				"final_hash": "4be2d3b082f922275a9b08188330bed6425d34f1ba231542f8ab42619ce2d51f",
+				"final_hash": "bbd7f4691a258da0f9a21dc9c055e9f7cc3b218b3ee6095021d0bb23ee2682e2",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 100.98778998779,
@@ -14800,7 +14800,7 @@
 				"blue_element_id": "gravity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "6a2d948b8dd0c6fe2eb44553a9dafe99ec46100e95eb871d1db6d4f47e28aa78",
+				"final_hash": "2579ed3309abda332fdeda637ebd8399660ee07f38d56da0bb140aac3cff5bdd",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 0.0,
@@ -14847,7 +14847,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 97.101,
 				"blue_team_hp": 97.101,
-				"final_hash": "4b08e1fd0fcacb9d357436d4e4571afdf5d2bcde301006434546840abf4a89e3",
+				"final_hash": "45153ebb7fb9913f29b44bd2c161e0e5c09aa08d874199cca640f5a371c8b699",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 98.3651157407407,
@@ -14910,7 +14910,7 @@
 				"blue_element_id": "water",
 				"blue_hp": 15.843,
 				"blue_team_hp": 15.843,
-				"final_hash": "11facc27a10b916a6e5efdb650d0305cb6ab81c50df7c0dfe7f12dc43eab966b",
+				"final_hash": "fccdcdc26e62d2fb4cb6ba848df0fc94dbc4c730453a291e7e8d24aca9ae576d",
 				"metrics": {
 					"blue_attack_starts": 18,
 					"blue_damage": 105.354879938725,
@@ -14957,7 +14957,7 @@
 				"blue_element_id": "shadow",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "f991324845c74f92480d531e1dc9002cb14e631d07302c1762e2335be546a1cd",
+				"final_hash": "758546e3c5f66c8a5d30437fdd19053088bf7bccddf77c511cd5805832f82e4d",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 75.5437465723308,
@@ -15016,7 +15016,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 79.182,
 				"blue_team_hp": 79.182,
-				"final_hash": "3ecf9a4f39957cf3d32f36c5ed24f0e6db4dc49816f1cf7050a2c9265c53aa6f",
+				"final_hash": "b360c0b7cbfde5ddb7762978c74440825f3aa70a6b7f656f3e819ab1b0651dfc",
 				"metrics": {
 					"blue_attack_starts": 16,
 					"blue_damage": 102.053137275258,
@@ -15063,7 +15063,7 @@
 				"blue_element_id": "shadow",
 				"blue_hp": 25.125,
 				"blue_team_hp": 25.125,
-				"final_hash": "3f946740a935daa761e8fa38f8a77e932c29a38ffab78c57c1dfec0b77c38d63",
+				"final_hash": "5c51f3763e2538d351a169573e0dfa468441f8eab9bb4cd6e2952cddc2eacd32",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 98.8396647750106,
@@ -15126,7 +15126,7 @@
 				"blue_element_id": "nature",
 				"blue_hp": 60.009,
 				"blue_team_hp": 60.009,
-				"final_hash": "33249d4f33a307283f12ddc2ac7da2192bfe789ae57b4f9fd0aeda7697b5880b",
+				"final_hash": "4f3769f8860b9f53bfdf1ec8cd49965d413f90cbeb0990ed4dce8dbff36d4851",
 				"metrics": {
 					"blue_attack_starts": 12,
 					"blue_damage": 102.668656898657,
@@ -15173,7 +15173,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "e47062eb0da557b21b180c0c85420a6180b51d6288cff3127e39a96c00666e63",
+				"final_hash": "ddf4062a8c4f909934db82769557801383c63bb92b3a3ee71e90212ad2913a57",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 78.8607220561877,
@@ -15232,7 +15232,7 @@
 				"blue_element_id": "light",
 				"blue_hp": 72.753,
 				"blue_team_hp": 72.753,
-				"final_hash": "7922826a403590ae50e1a714965ad9069a86db5bcccb35181fbf6018bed7334f",
+				"final_hash": "4b6a4f3f60b81b0d8c5999d03a76af46628ba19e13d00713b462c60476e62981",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 98.2717205215419,
@@ -15279,7 +15279,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "8770e09b9c1dc5db19973a778668f136c57df3792e80162c61038a95af960f58",
+				"final_hash": "1516b288c3423b51a3d5bb9ae69757faddf1db46039a9ce3ca8ede5950c4fb38",
 				"metrics": {
 					"blue_attack_starts": 15,
 					"blue_damage": 90.0825533625924,
@@ -15342,7 +15342,7 @@
 				"blue_element_id": "wind",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "f4bb67a6eff70e7ef17cc566675840b242b968ef626ffe11a5375b8031ff36f1",
+				"final_hash": "95c51f0891db52ad0b80314d14ac100bed719324708ae3fdf48ae842673f18dd",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 46.2009876524796,
@@ -15389,7 +15389,7 @@
 				"blue_element_id": "metal",
 				"blue_hp": 59.493,
 				"blue_team_hp": 59.493,
-				"final_hash": "58598aea11a8c7b9ca0237bc5326977b256ecf2f9a74a975c68bbc7b6d5ccb0f",
+				"final_hash": "741f908e02223f208f4c226f392eb7b85bb6f91d604df40bc142d9a4c5c25531",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 102.166460693899,
@@ -15448,7 +15448,7 @@
 				"blue_element_id": "gravity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "543476052a95aa6d632b80a54f4bb80b8de2a027f14748728a447fca84d0d76a",
+				"final_hash": "14f6ddb6749ff74469cdc0e2930216462d202a47448a3d147afa4524973aa78f",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 43.3980344559975,
@@ -15495,7 +15495,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "d043ee68aadc54d22975d7a575a068fe29dc8a11fe715700cb869bffd4d30ef6",
+				"final_hash": "0c2bdf91849ce6fdbb4dae1ea56caf0bc995ce5fdb7f34bac43a56c3f4d6da92",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 96.2427515776194,
@@ -15558,7 +15558,7 @@
 				"blue_element_id": "spirit",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "9453646781598e5249249d05968d133a9bbba4f1378024288d97c89329e29d94",
+				"final_hash": "6c38208859f34391958d4dc8d8a9c888c1bd3997137390ac0520580f8655d88b",
 				"metrics": {
 					"blue_attack_starts": 3,
 					"blue_damage": 13.481532407316,
@@ -15605,7 +15605,7 @@
 				"blue_element_id": "ice",
 				"blue_hp": 48.861,
 				"blue_team_hp": 48.861,
-				"final_hash": "cfe16c2b0782584d7ae2fbfe9a1cb9d3ff5411c76b398fe6491146765a22e440",
+				"final_hash": "0dc4adfc0b5359b4a7001074f084db57a9d56adff9cd8bfa233cd5fc34b5b66f",
 				"metrics": {
 					"blue_attack_starts": 15,
 					"blue_damage": 113.30315515922,
@@ -15664,7 +15664,7 @@
 				"blue_element_id": "gravity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "7daeb334d4be043f7e3a51068a26c36b1bd6514d67c0359775925cc5939e83f1",
+				"final_hash": "abab75e1ef99b6531edce0990345188fc156a32faecf524c993ff75609c0f3f7",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 43.5356692349907,
@@ -15711,7 +15711,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 54.035,
 				"blue_team_hp": 54.035,
-				"final_hash": "de59ea99dfc83ee3bd833428c628a229c5fb7203ea7cfc14f327b846e9bf68e8",
+				"final_hash": "1aa1e115a305b58fa4bec97fb62ab37a864957ff0c33058c8ac82c0f00e5e8b2",
 				"metrics": {
 					"blue_attack_starts": 18,
 					"blue_damage": 101.958365265659,
@@ -15774,7 +15774,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "32c2bb08ee416002b87d3dd26cc9c791ef9b071bd7e3d583625fa0228cf97962",
+				"final_hash": "d886a4662e2c99abc262a90fd26587bd5c1997c3cc36ef6b5c1423d88308f531",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 50.6081876251733,
@@ -15821,7 +15821,7 @@
 				"blue_element_id": "gravity",
 				"blue_hp": 68.712,
 				"blue_team_hp": 68.712,
-				"final_hash": "dfacb7e62ce5b1160cf67058810016b395e5509c80510a34e8bc1683d25ae2bf",
+				"final_hash": "223a9b4c441eb30848256b1db3a30cd1b145c5d9dc9f14e15d097e4122cec8cf",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 102.829531371673,
@@ -15880,7 +15880,7 @@
 				"blue_element_id": "fire",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "ccd07bb107e40fd4d1b3629af1b14ad3265f14a9cf27ba0a29fb0849ae9cba18",
+				"final_hash": "8f1bb5d620b2691a90c6f2cfe30343e582846938dd13ff388ac340fa7277e2b9",
 				"metrics": {
 					"blue_attack_starts": 2,
 					"blue_damage": 29,
@@ -15927,7 +15927,7 @@
 				"blue_element_id": "spirit",
 				"blue_hp": 43.605,
 				"blue_team_hp": 43.605,
-				"final_hash": "4b234a2a6b13dabf2b3793139b3028f7c54f5739b7d8c945cc30d8d54472e8c1",
+				"final_hash": "57a7e92ab5e78e69a6abd8c6aa549bb1be18012c76b0d2bc8e64b5b54afbccc9",
 				"metrics": {
 					"blue_attack_starts": 13,
 					"blue_damage": 102.053137275258,
@@ -15990,7 +15990,7 @@
 				"blue_element_id": "fire",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "6e63cdffe3d4db090d0ec8d52972a0cbf1b221a1ebd76c84e00bca36a0b3c6c3",
+				"final_hash": "de4f01d664fd7c2592c0738ab3cf3e07ffd82896e196dbf3ac98cce487551c1c",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 41.6656828344048,
@@ -16037,7 +16037,7 @@
 				"blue_element_id": "light",
 				"blue_hp": 77.953,
 				"blue_team_hp": 77.953,
-				"final_hash": "fb5cbcb39a10d07437aa33931dd9a3496dfee0a2e1a840b056794fa6db60e03d",
+				"final_hash": "b6885dcfbb80e4dd6eaafde8567c094fb30dbdaf6418c9eed6855747ca67427a",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 101.749166666667,
@@ -16096,7 +16096,7 @@
 				"blue_element_id": "fire",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "ac65536faa15d4c60907125a43763260d6e46bcbdbb2b8d5ef01d1ac9c7bdc9a",
+				"final_hash": "c4d7782e71d7851cc4eadd54e22ab0ad7341b16baef798d3f771a41443971290",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 53.1500511050419,
@@ -16143,7 +16143,7 @@
 				"blue_element_id": "ice",
 				"blue_hp": 13.827,
 				"blue_team_hp": 13.827,
-				"final_hash": "09db4b5f801394e498917af0a1b869a45a7142fc0dd99d50b7b23c2d7c46e148",
+				"final_hash": "64ae82b42bba99bb9af6101a9ca6d50cfdc59913bc6fa025036ec4f2f418fb37",
 				"metrics": {
 					"blue_attack_starts": 14,
 					"blue_damage": 98.4521886446886,
@@ -16206,7 +16206,7 @@
 				"blue_element_id": "spirit",
 				"blue_hp": 51.237,
 				"blue_team_hp": 51.237,
-				"final_hash": "dd1c9b71ecfc1679a37d690a7887608855d63e30e11fec96668ef252dbd22d27",
+				"final_hash": "54fb34017c613b62c4ed70ccbd25fe9cc772134d2229656d4bafc10ba4b80f02",
 				"metrics": {
 					"blue_attack_starts": 17,
 					"blue_damage": 107.236004121693,
@@ -16253,7 +16253,7 @@
 				"blue_element_id": "ice",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "0a9bd0e94cb4e95b2460a6cdea4ff5146339f724f24961131dc3aa897e9399ae",
+				"final_hash": "80ce4f0625eec3812dbda84b5ece8f343adff62b14b9cbeecdf6bcab5abd7876",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 59.1229102004137,
@@ -16312,7 +16312,7 @@
 				"blue_element_id": "ice",
 				"blue_hp": 22.772,
 				"blue_team_hp": 22.772,
-				"final_hash": "505fbe57fa809a1e6be6773451da7d553bc1bcc4f255a4dcff01cdef7b5971dc",
+				"final_hash": "fc3b5d3f70fc94e501cc8a47f6d73e024f57d5b0018a72051bd7a29895b3c0d6",
 				"metrics": {
 					"blue_attack_starts": 16,
 					"blue_damage": 101.798569467587,
@@ -16359,7 +16359,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "cc248454f1cc22252da505c2386ccdcd763bd61fb249716209c359de4265dc99",
+				"final_hash": "789b06561515d38fc9903ab63dae916a8879b78a6b30832676f8427d0747112e",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 47.4692969787255,
@@ -16422,7 +16422,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "913b999c12317a47e8fc8aaddbfa8a05fe7385851c35dd1eff0227cd0856a4f5",
+				"final_hash": "65ca9e4faacf1b53df95b3a68ff2133bb095debd401517c784ab3cd6b7de2b52",
 				"metrics": {
 					"blue_attack_starts": 19,
 					"blue_damage": 92.554868119877,
@@ -16469,7 +16469,7 @@
 				"blue_element_id": "gravity",
 				"blue_hp": 20.651,
 				"blue_team_hp": 20.651,
-				"final_hash": "c85362ee74d78529d41ef37a2d2ade7de760bb9e3689bb3c4f9ab602648e0c71",
+				"final_hash": "5245b657a4d4cb146c53c92e4e8ab590fca596b5d3afa910b268030e93b3b2a9",
 				"metrics": {
 					"blue_attack_starts": 19,
 					"blue_damage": 102.725999215764,
@@ -16528,7 +16528,7 @@
 				"blue_element_id": "metal",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "5ec1ea60b31afa9176375211afbe363ab71e2e6b80a79f2516f7cdf56116799d",
+				"final_hash": "e920753b3930e33b6ba2bffab9a3c60832e5b1d7966cbf58b1f92c7af70aa50b",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 28.2229360571393,
@@ -16575,7 +16575,7 @@
 				"blue_element_id": "light",
 				"blue_hp": 2.728,
 				"blue_team_hp": 2.728,
-				"final_hash": "146ad63d25cf747b3802f7bda9386f02185a33c2b113b57318c0abbeeb606e03",
+				"final_hash": "26ac7a909e7a3ba97a36319620cfc125ee0c26facafec7599b27233416cd5e0a",
 				"metrics": {
 					"blue_attack_starts": 16,
 					"blue_damage": 98.1382208996445,
@@ -16638,7 +16638,7 @@
 				"blue_element_id": "fire",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "765a11950fab9d0a2a07801ff76ff1c48cbb8f11cebeef26d788fbf68b6941ab",
+				"final_hash": "f1ea7f9e21b2ac39509f2fdbc85651ff426dc1f3796a1f9104cfb5df0e096d79",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 0.0,
@@ -16685,7 +16685,7 @@
 				"blue_element_id": "light",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "e06cde462243caafccf9166f18cb625d013533082b641631218414f000e6b543",
+				"final_hash": "ef9d29c355ca8caeb9db41f5c9026d31bf681844deee9fba4e80bde9ce83308f",
 				"metrics": {
 					"blue_attack_starts": 14,
 					"blue_damage": 49.4322523143022,
@@ -16744,7 +16744,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "7a02acdf94ac7803df532a4ca6380a8bc379db53cbc8042d7b4a994ae1c57a7b",
+				"final_hash": "5dc91ea145fa03f29fac8ebc4a75049127edb6634bc9b3fa095326a605f7fa60",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 29.035800388304,
@@ -16791,7 +16791,7 @@
 				"blue_element_id": "nature",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "87774120e50905a7a5e75726615b0374036fd27c97775777fe4b3014b8f67807",
+				"final_hash": "79730195b9922fec9c7907d02b6ae016a4e48fdb9084b692c5b634b8c7576ae0",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 33.2672432639634,
@@ -16854,7 +16854,7 @@
 				"blue_element_id": "shadow",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "c1e099a971c2fece55d16a993be429703a683438086c6795ce8ae2ec3a6d03ba",
+				"final_hash": "e25d99265e604af581a20b336006d8c93555776b586506bf779a0403a0eab479",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 25.8754063942403,
@@ -16901,7 +16901,7 @@
 				"blue_element_id": "water",
 				"blue_hp": 57.892,
 				"blue_team_hp": 57.892,
-				"final_hash": "4089f9fca387c384198b32c4056f11723f7366c491bd8d26530e4bf3a7e94903",
+				"final_hash": "1b1160c6b0a5643d3ad7b569d36caacb29652d8e58a06b33e7f45261e14d59a0",
 				"metrics": {
 					"blue_attack_starts": 20,
 					"blue_damage": 104.905240765638,
@@ -16960,7 +16960,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "73f15d84420858fc2c7e99adab747674c77a8a5e3dec15805aefc2799698f991",
+				"final_hash": "d58b55eda690c73b9404fac884f9e281f5724ab5a07c4df44fd798aa803a91dc",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 87.8505790419968,
@@ -17007,7 +17007,7 @@
 				"blue_element_id": "nature",
 				"blue_hp": 13.618,
 				"blue_team_hp": 13.618,
-				"final_hash": "1dc96ae116755ffc9f293fb711c03f3d023fa22d0e2b68d8ce47dbb4837b00ba",
+				"final_hash": "151073bd250fbd765e96bd8b4c15e5e9eb10dc10fee4451083c70fbe33b2f1bc",
 				"metrics": {
 					"blue_attack_starts": 19,
 					"blue_damage": 101.733545679115,
@@ -17070,7 +17070,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "00e86647bb6cb449bc1cf0a7e3e5e2533ddf1442a17543278ecf2e6eaf827c1a",
+				"final_hash": "a1a8ed4d892e7263007c2d00abc780df60f38e2ce80b510575ca5be083370026",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 27.8450007211529,
@@ -17117,7 +17117,7 @@
 				"blue_element_id": "nature",
 				"blue_hp": 70.235,
 				"blue_team_hp": 70.235,
-				"final_hash": "fbe98bea04420447bb0e1f01e5adabc94b0103a82153bd00abe134a2180e3269",
+				"final_hash": "2a08bd976197206b25db929b0fe783da8a0d6e11fb2d7dd4d6822c79b1d02139",
 				"metrics": {
 					"blue_attack_starts": 14,
 					"blue_damage": 106.818482032397,
@@ -17176,7 +17176,7 @@
 				"blue_element_id": "shadow",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "a7dd4dfd1fbd902c4b0d2f17f783007dea40de0ade124c737383eb66dab1889c",
+				"final_hash": "9c86263964db6ca897709a447df551d34e4ff8acb15e62a7f8fbf50b2a73d687",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 33.3115218096085,
@@ -17223,7 +17223,7 @@
 				"blue_element_id": "fire",
 				"blue_hp": 6.776,
 				"blue_team_hp": 6.776,
-				"final_hash": "da80f71f48b276659f476fde88ecc6080b3064c5b3d521376932179c2c314865",
+				"final_hash": "0c6607a0fdeda3e73d96321d9042b9df4e0b5fb160effdbc9f8c3641a5898f66",
 				"metrics": {
 					"blue_attack_starts": 14,
 					"blue_damage": 102.952415621433,
@@ -17286,7 +17286,7 @@
 				"blue_element_id": "metal",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "7da7995deea6015984a91bbbdb47fc888afefe90695be9c9f73ae049e66bc955",
+				"final_hash": "5836efc30d96e999b449fcdf58aeebccfaef36a595ec7adb3d6e789507561dcd",
 				"metrics": {
 					"blue_attack_starts": 18,
 					"blue_damage": 87.5073165046883,
@@ -17333,7 +17333,7 @@
 				"blue_element_id": "wind",
 				"blue_hp": 53.797,
 				"blue_team_hp": 53.797,
-				"final_hash": "f1af3e44c5d375e4b8ff59ca01b20ef3f6c5370feb9169b6799b3925826474aa",
+				"final_hash": "fb3190d3d2007dc63b3ca628d6ddcf90443b6d393e47da0f6e54ec0bc9311408",
 				"metrics": {
 					"blue_attack_starts": 16,
 					"blue_damage": 100.98778998779,
@@ -17392,7 +17392,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "98b8258be46160ff8958936fab69f272eb9e862daa29b38ca650c5c9f6907659",
+				"final_hash": "10d4833c606f2602c4f1e9f05c688e717c1651cff2d71abd7cb6e15d12389fb5",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 44.1786970790838,
@@ -17439,7 +17439,7 @@
 				"blue_element_id": "fire",
 				"blue_hp": 50.652,
 				"blue_team_hp": 50.652,
-				"final_hash": "a6fcddb83e33f58878bbae47980d78039ef84b80201836965bb153921be950ab",
+				"final_hash": "1b9cf8419371173acb0ca5b318dc3c47415663db1300dacbecbaa76bd7e45b19",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 97.4119217687075,
@@ -17502,7 +17502,7 @@
 				"blue_element_id": "shadow",
 				"blue_hp": 104.155,
 				"blue_team_hp": 104.155,
-				"final_hash": "05f8da475b1c1a639c434a20dc9aa6325d4d6f3a0261bdf3fc8e1bd94726beff",
+				"final_hash": "9287feca0fd223ef4858e3f21a000f8ea809d79ab9c97227e18263c85ab530cc",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 105.354879938725,
@@ -17549,7 +17549,7 @@
 				"blue_element_id": "water",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "a41ebbc45a91bd73f1e51501e643e1c68900d0a67873b51593fe0901ef823820",
+				"final_hash": "eb8de1dc5c25103cb168a0a859ac6d1bfae4db4dbae751dd200643b14963a4ab",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 0.0,
@@ -17608,7 +17608,7 @@
 				"blue_element_id": "ice",
 				"blue_hp": 98.681,
 				"blue_team_hp": 98.681,
-				"final_hash": "f2c4b60ca53dd7d2721ea029003f862c73fee5174d47e4643eeffe066ab81ee7",
+				"final_hash": "9a42fdea1ff09b598869512317374bacfa8e97e63051adbd0cab5ed193adc9e3",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 101.348930294499,
@@ -17655,7 +17655,7 @@
 				"blue_element_id": "fire",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "c78514f45f7feb374a2b3bb4c7d0ab6fb6c834745d07df3c6ebd4c77b27b347c",
+				"final_hash": "4fc7fd72fac2709fe52511dbec0899b0c73425b62f2e763a4efc9614ff535da4",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 0.0,
@@ -17718,7 +17718,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 101.656,
 				"blue_team_hp": 101.656,
-				"final_hash": "fbffd2710105a7e3ecccef0f25bc97bff5556f28db6d840172d7d299b74c81c8",
+				"final_hash": "dd21ccc4b99bd400a9dec78fee6fc4f98736a12eb3401441fdfe57c023020762",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 102.668656898657,
@@ -17765,7 +17765,7 @@
 				"blue_element_id": "nature",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "ce065cf2c4b79bb2127b5905e883bd3d5106102bafd3e0711f52b3aa0778348c",
+				"final_hash": "b7d6740114cc8f04661c394a78210f3ad1f937277b2de79e651be92b1a5b4043",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 0.0,
@@ -17824,7 +17824,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 99.791,
 				"blue_team_hp": 99.791,
-				"final_hash": "c5cc1b9967d9e2038b92eb1348944b82d6fbdbe99c27dd2b51400c17a0ec9af2",
+				"final_hash": "108d9a622051d5c9fbe6bef7ce6516423a5d54d6e4c0a52a2236433b3e6ff4d5",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 99.052123015873,
@@ -17871,7 +17871,7 @@
 				"blue_element_id": "light",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "06030b926e71bb80107eb26bdec26c9714cf40e07c4acdce35ece82b5a15cc5e",
+				"final_hash": "68e1d93d4bec691e9ef862d7f727b1ff6b0c63c215ab165345864e3b0cc7527c",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 0.0,
@@ -17934,7 +17934,7 @@
 				"blue_element_id": "metal",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "05e4bab6b0e65def542ac16d20e63aa71d26616b7370c3aa7fb8f053b8c88661",
+				"final_hash": "49db91715d5096efb62b9f607a3e1295cc9b31482f048f3286f739665d327942",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 0.0,
@@ -17981,7 +17981,7 @@
 				"blue_element_id": "wind",
 				"blue_hp": 66.592,
 				"blue_team_hp": 66.592,
-				"final_hash": "28c9b1ae0038b1c2689080f60413f9fc3b63e6b3083994ddb95a7ee1f1a1821f",
+				"final_hash": "1dce5a1fe6c803afb2599c2be0b5dba0d2b05e05c2cb28947197a4cc9e301e4c",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 102.166460693899,
@@ -18040,7 +18040,7 @@
 				"blue_element_id": "light",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "e7e7bdb3e3f6839da398cd94194deeb556da5939e877e72a27a7022ba27baa78",
+				"final_hash": "c4a1e9e7c9ad4513fd3db945aac4b1300f4783be6fd244d44e6df34be0d43923",
 				"metrics": {
 					"blue_attack_starts": 4,
 					"blue_damage": 0.0,
@@ -18087,7 +18087,7 @@
 				"blue_element_id": "gravity",
 				"blue_hp": 85.339,
 				"blue_team_hp": 85.339,
-				"final_hash": "b23a41d2443e3b41240789f5803ea2f9e11e3e6f00357620c4a219b7f919058b",
+				"final_hash": "bfcf103b61a53f5f0d12db820491913190d4c29e93ea05f2808a619f2f302087",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 97.9533763075441,
@@ -18150,7 +18150,7 @@
 				"blue_element_id": "ice",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "95c0ef4b692d2c0434054580695f9cf5fc64555991ede805e67db9ba118a4b3a",
+				"final_hash": "40931ef889d8a3a6e58bf1203e7f4d18d6d0a36963aca005cfdb701a9d62ac7a",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 0.0,
@@ -18197,7 +18197,7 @@
 				"blue_element_id": "spirit",
 				"blue_hp": 101.41,
 				"blue_team_hp": 101.41,
-				"final_hash": "6af8e2ac3be7d5eae93e2e70bfdd7e124f821f5a36fd251d012a9916be395d2c",
+				"final_hash": "2f6afd3c0f6d8a8461080a03b11db28f76d235b2558875fb2a682c69fc2f58b5",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 105.804519111812,
@@ -18256,7 +18256,7 @@
 				"blue_element_id": "shadow",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "9ec11c340389877f236fc2d70615a4d14ac26de02ba767e38a60b5e7c9ccbbd4",
+				"final_hash": "5693e8bf45276b11476078402737799c63f35f280ffa67bf984e965b649601a5",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 0.0,
@@ -18303,7 +18303,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 97.2,
 				"blue_team_hp": 97.2,
-				"final_hash": "c7e19a39da15b4ae14c094a0ef89fb733669c572ef6ca50bb2db2963de3ca355",
+				"final_hash": "c15e340501903db930a5031ec5556bbab7d56b31c14db1d92a8653bb450609c6",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 103.047187631033,
@@ -18366,7 +18366,7 @@
 				"blue_element_id": "gravity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "9d88a13f1970f48d7e34fcef712a358748165ca4b402e743f07377941bc01f29",
+				"final_hash": "db4bbed2797d20fe61c2f088fa12b9ca468af7c7434adafb53c7d8592ceb3956",
 				"metrics": {
 					"blue_attack_starts": 3,
 					"blue_damage": 0.0,
@@ -18413,7 +18413,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 102.013,
 				"blue_team_hp": 102.013,
-				"final_hash": "706c8581cc69c0905d28fc9969ea32ec7d2ca085c788b75f3618ac582f4bfd10",
+				"final_hash": "6727bc13471698475bf0c682d8abdf5d06327c0ff8cb460aed3fe43e6c09e56a",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 102.829531371673,
@@ -18472,7 +18472,7 @@
 				"blue_element_id": "metal",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "f2ff3f15c0739c52081e9c487d122427f36b599518f05a28294d8304fc2a69e2",
+				"final_hash": "1004aa846a18193a7f08ede5713f929f632d64580495ab9b7e23c9f56d6a3e47",
 				"metrics": {
 					"blue_attack_starts": 3,
 					"blue_damage": 0.0,
@@ -18519,7 +18519,7 @@
 				"blue_element_id": "ice",
 				"blue_hp": 97.497,
 				"blue_team_hp": 97.497,
-				"final_hash": "f225dc38d0b2f1e0c3a4ffe1be84afd66fe06f58c863d7b7c562f3124b10ece7",
+				"final_hash": "21497892304a304e0331b82a0ba1a92d9252d56b5e3efcc8c2bc2322a67009ae",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 100.899291121412,
@@ -18582,7 +18582,7 @@
 				"blue_element_id": "light",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "22cc39f62ffe8e0a26187371c93b276522a24d340ff7b6b91d66117116223fcb",
+				"final_hash": "916ae3dbcacdcacd0a9fa0b4cce0dd533b2afc63e6025b19b9e6c215cd2e1011",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 0.0,
@@ -18629,7 +18629,7 @@
 				"blue_element_id": "fire",
 				"blue_hp": 74.919,
 				"blue_team_hp": 74.919,
-				"final_hash": "317e01ed3e3967d3225447d26a86f5b1ffb18157e6a63e755f3c5733cbeb404a",
+				"final_hash": "8faf9e25e8ffbe2fd3916cb33dc58175839aea950128336e876e2906befcdbbf",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 100.750316174529,
@@ -18688,7 +18688,7 @@
 				"blue_element_id": "fire",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "fad15f69b4e38c67f5ab2a016895e0effb1de6c3e641d03b07b9b1447450b00c",
+				"final_hash": "687db46ded8e468697ce8600f691eb2def18a3a97f78f9f083d64211a5df052b",
 				"metrics": {
 					"blue_attack_starts": 4,
 					"blue_damage": 0.0,
@@ -18735,7 +18735,7 @@
 				"blue_element_id": "metal",
 				"blue_hp": 97.509,
 				"blue_team_hp": 97.509,
-				"final_hash": "3291fbdf646ffd674e5e5bb75ccc4c28c7257b7eb4e8e7d538649902a4ca0a6f",
+				"final_hash": "b230256af8b297dd54edceb94688a5e891573911ab0ce7afd5762177b6c827b6",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 98.6288633786848,
@@ -18798,7 +18798,7 @@
 				"blue_element_id": "ice",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "bf58d80b0756371e096f6b2f48b4d2e78326d6bfd5723a2b90e0bf1d0076038f",
+				"final_hash": "7104fe40a9ef5ba48cdc4fc72a46bd2306bdd7ea839659adfcafbdda1504f66b",
 				"metrics": {
 					"blue_attack_starts": 16,
 					"blue_damage": 93.6241747642107,
@@ -18845,7 +18845,7 @@
 				"blue_element_id": "spirit",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "ab899f698db9a4dd3cb36a38540a3cda5d6a2c95e9a6bccccb07a7f2d6a4c501",
+				"final_hash": "21acbed15b0b68a7beb069136b6977080072bdc6972e583c89e59722e28cf1b2",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 79.1019962348229,
@@ -18904,7 +18904,7 @@
 				"blue_element_id": "fire",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "611a871f57bc850b0390151eb214c4957e7ffcc96412e12ca1092762c56fdd2b",
+				"final_hash": "4815dcf56e62943ecc0aaf2a0e88b70b32c353c1e7ec31bf57f80b1b584c44ee",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 59.2063408156195,
@@ -18951,7 +18951,7 @@
 				"blue_element_id": "ice",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "62e38617e165c3809b563cc57f65da0710dbb44326ac5b2cd5c3de6851bd3078",
+				"final_hash": "de130b7be433896ef4c3fddafd540edb5cf9b705b0174ed32e313ccc6bf67ead",
 				"metrics": {
 					"blue_attack_starts": 3,
 					"blue_damage": 20.6646604700954,
@@ -19014,7 +19014,7 @@
 				"blue_element_id": "gravity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "760c48eefceed3e7386b3fbef8bbadc1af226575f9087819e009f59074d9fb32",
+				"final_hash": "5cc617359899d3db6f8f9044bec3c00af4dfc9dfb1437e4da71960f1cb9ac5a4",
 				"metrics": {
 					"blue_attack_starts": 13,
 					"blue_damage": 73.5905627193324,
@@ -19061,7 +19061,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "01b9ad31bf0835966bd6f13d29c4c08f0dabc84decf57f358e1150f488f28390",
+				"final_hash": "958c02be5b083c673267d8a0a19086399e61352483f11eac1f7e7b13b0a9fe12",
 				"metrics": {
 					"blue_attack_starts": 14,
 					"blue_damage": 93.7553505625178,
@@ -19120,7 +19120,7 @@
 				"blue_element_id": "water",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "52ba743c556f1971b2e1019ba5ecc650cf74e6ba03685763cf21d9bedb1e591a",
+				"final_hash": "f088faba58dd7bc06b67ac3a5de6bd44d099efd94e051076199959dc37712ee6",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 15.3451944865293,
@@ -19167,7 +19167,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "e77e12e65fdf06cc95723aaecebfc3d70c16b6212242a44c92dcb19959483177",
+				"final_hash": "e855c5de4cb654b6c16dfc7c86d68cae7d5841f31214235afc8792afd24f1b3a",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 79.0777226000564,
@@ -19230,7 +19230,7 @@
 				"blue_element_id": "light",
 				"blue_hp": 14.387,
 				"blue_team_hp": 14.387,
-				"final_hash": "b27538b125738e796031558ea9674e749ed17ba66d31083b27391edd9953989b",
+				"final_hash": "3dabaa1ef1220a58e24e5afd80d1e00ffc9d505874d41ee821367a61311a1a67",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 100.411609585043,
@@ -19277,7 +19277,7 @@
 				"blue_element_id": "fire",
 				"blue_hp": 9.547,
 				"blue_team_hp": 9.547,
-				"final_hash": "9ca41fed0ff7d4e71fb8b1b9471a545d17b4ade287c853e952b4b3c25ecb2eab",
+				"final_hash": "c52425b074e00b11d8aecf73bab2cfa833f13129b5196a7ff256084af1a3dd23",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 100.242391303811,
@@ -19336,7 +19336,7 @@
 				"blue_element_id": "nature",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "df150a0c2d3238481088bab5548d623a78eaad1b9274c64fda5677362e52aa9c",
+				"final_hash": "63d04879c596e31cee7d2ef46a9811dbea1f1f66fcecb15c41d5fa04b9bb97f7",
 				"metrics": {
 					"blue_attack_starts": 1,
 					"blue_damage": 0.0,
@@ -19383,7 +19383,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "25102558ec1654c197d1dad5a1662fe1b7ee19a286bc16c485992893ee99ac8c",
+				"final_hash": "689baede080d64c31368837b759ed6ca2493a5e4d8e0682584189e4c00024118",
 				"metrics": {
 					"blue_attack_starts": 12,
 					"blue_damage": 84.0972368943842,
@@ -19446,7 +19446,7 @@
 				"blue_element_id": "water",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "714b4328105bcfc753ab5fc2dcda6a053fd22ee9f90e5575bf4479fd18de7bf8",
+				"final_hash": "6fe1baa7a60575fc8b15fd256e5ba3b2f7aa8a3513ad7e3fa218ae6b9e23ac22",
 				"metrics": {
 					"blue_attack_starts": 2,
 					"blue_damage": 12.9377031971201,
@@ -19493,7 +19493,7 @@
 				"blue_element_id": "shadow",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "4e94b712992515ffd3da9edb6f950b4cc41ab26aba47fa465df11a8bb7e2be9b",
+				"final_hash": "58d8535c19413c66821e6f4168137b5fbe3af03550af3f8a82e8ff7c52c981aa",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 87.5142999787496,
@@ -19552,7 +19552,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 7.424,
 				"blue_team_hp": 7.424,
-				"final_hash": "5c28929e0fb84278267176f4ac8d30c60aa7d9232ebf037bcd886b78cef09b44",
+				"final_hash": "a5d7c4699a1b31668df2382087152cdc8a44e2c5ff6244931bcd433fefdbe3db",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 99.9051465201465,
@@ -19599,7 +19599,7 @@
 				"blue_element_id": "gravity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "aaae7acea7f02b78179f66c0489f9d5561a1d755f5bf5c23cc552f37a182d755",
+				"final_hash": "bdc9bdbafe7058742a83e60adb3824426b1884f59fc0a4153a19e6e806f3a9e3",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 52.7865621573106,
@@ -19662,7 +19662,7 @@
 				"blue_element_id": "nature",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "ebd1b9890ec5651ceaaf99e72ddd5a7ed36426d78c7411c9c01f149c522412ae",
+				"final_hash": "ec1481abb38527596a666337b1a6f9726b2da9b2fc23d7f4f60f1bc21534e88c",
 				"metrics": {
 					"blue_attack_starts": 2,
 					"blue_damage": 35.8610793790965,
@@ -19709,7 +19709,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 30.029,
 				"blue_team_hp": 30.029,
-				"final_hash": "77c42d781277d61678ee0965d8bdb6a99b7f364e6292864978dd4d33cf9c3a13",
+				"final_hash": "227e576309d96bae6c374be37c1008e1137b8475730c4f3599f52396847b2d41",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 106.818482032397,
@@ -19768,7 +19768,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "bd2090f18586119a7a7ab4c869cf1dcf9959078890372a79213595e6d44998b6",
+				"final_hash": "506457afda95c4352431fdb5a4941cdce83918e3891f4987ec2103df4e9cf733",
 				"metrics": {
 					"blue_attack_starts": 1,
 					"blue_damage": 10.8799663486464,
@@ -19815,7 +19815,7 @@
 				"blue_element_id": "metal",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "98d2fbc4a82cbaad204aa2be2cf679e79052be7d4eaa733f46ebf76481c56b20",
+				"final_hash": "732831e1c2b0854ff87a13d5b2dd5ce94b86275b14f0499fc9df458e33ae653a",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 64.5071015830821,
@@ -19878,7 +19878,7 @@
 				"blue_element_id": "wind",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "ced945ed529554c5083b4a73c5d9217f712232348e1c8296acf15125f3138c34",
+				"final_hash": "7ccc77e96aeb3256fcd59c2337c0d459d2d9fa673afceb6587d5df813c003cc3",
 				"metrics": {
 					"blue_attack_starts": 12,
 					"blue_damage": 67.541886804555,
@@ -19925,7 +19925,7 @@
 				"blue_element_id": "metal",
 				"blue_hp": 32.843,
 				"blue_team_hp": 32.843,
-				"final_hash": "d4b9c207e4077e6bd1eb97a5d286d80e49998407e4e8e81c44d381712f550330",
+				"final_hash": "ca0b7a1731fbc019f0650402a90ac4368285b67479d31758cf57360d7f045574",
 				"metrics": {
 					"blue_attack_starts": 15,
 					"blue_damage": 100.98778998779,
@@ -19984,7 +19984,7 @@
 				"blue_element_id": "light",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "925f6431c515a63fd1a2587089336c1be6d7e56a92bdbf91264cf614b9f645d2",
+				"final_hash": "f315c4013e2b759ae8fd567698f49f597882d1e0b08605c267bec57d1a03da36",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 65.0371239958988,
@@ -20031,7 +20031,7 @@
 				"blue_element_id": "gravity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "4c09bf9147405f0490d9fc687eab35b01edb9165b1e5e5cfec31ad9bad565973",
+				"final_hash": "8fc52d9944af9cc5a06a69b50495b71661a73440d3a21d82483f3dca072cc0ba",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 90.6358610459424,
@@ -20346,7 +20346,7 @@
 				"blue_element_id": "water",
 				"blue_hp": 26.461,
 				"blue_team_hp": 26.461,
-				"final_hash": "f508bb72af09b34d9ad9216d238ef81029ae121bc21acfac2ade7611f1b9e476",
+				"final_hash": "afc8570d8de68946fa7948b4272c7ec376c2609687e7c8ee7a299d39edd50c75",
 				"metrics": {
 					"blue_attack_starts": 20,
 					"blue_damage": 114.339944233155,
@@ -20393,7 +20393,7 @@
 				"blue_element_id": "shadow",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "abbd4e4ac18c31668c7861510a4e42f5edc5cda52095de9657fc753aee00b830",
+				"final_hash": "720f482f2707dcc99a1ca737cd3b38927ca70899f88a9f63b2a51e7445efcd8d",
 				"metrics": {
 					"blue_attack_starts": 15,
 					"blue_damage": 47.304482720307,
@@ -20451,7 +20451,7 @@
 				"blue_element_id": "nature",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "509a1280d6f4f9189fbd7bd2d112718d0c529fc3eb8170e540bf10b5f12c4641",
+				"final_hash": "2723606b4beffb0b92f8422dd19104321624e8139207b0e1f81c50d30bff9b50",
 				"metrics": {
 					"blue_attack_starts": 24,
 					"blue_damage": 101.207874695578,
@@ -20498,7 +20498,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 7.202,
 				"blue_team_hp": 7.202,
-				"final_hash": "e0097cd79c01040be25f55cfd897df2530a93a5ce683a6d3897c8b4f99837cb7",
+				"final_hash": "4ee8206710ab1b6571b38a55f24856061cfd26c22138747fa46fc2833d627fa5",
 				"metrics": {
 					"blue_attack_starts": 27,
 					"blue_damage": 110.641062427634,
@@ -20556,7 +20556,7 @@
 				"blue_element_id": "wind",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "2812ac0dae0b1d437ca39e6b2d26b7dccb5a86ddcaa379ed7c998b47d9195204",
+				"final_hash": "317a06b81aa501879c5c032f4e7b798c98906fe4f6af5878358dd15c710d7be8",
 				"metrics": {
 					"blue_attack_starts": 13,
 					"blue_damage": 33.7401471008594,
@@ -20603,7 +20603,7 @@
 				"blue_element_id": "metal",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "498efbcc3f9e487d27bd2e74b45dc13ee42f5975fd86a361c8006951a4252cd3",
+				"final_hash": "06346e4243b79ded9c4af7b4619d431b4282adb7d2b1f2d1afd4467adf12f3a0",
 				"metrics": {
 					"blue_attack_starts": 20,
 					"blue_damage": 77.3963140078493,
@@ -20661,7 +20661,7 @@
 				"blue_element_id": "spirit",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "fc2c8d0d920027eb14b024331c6ecf0c470deb90407ff907dea28a5819f0da45",
+				"final_hash": "b5130edddb87db0c12a91fb688c964621dc05f0b0b88a1d7d41f3a6f7f847e17",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 57.9871760990217,
@@ -20708,7 +20708,7 @@
 				"blue_element_id": "ice",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "bdc31aab30284268d74601b51c1edcb0057649e3af53ce291f56304aa24b21e3",
+				"final_hash": "094f1c9fcb54dfa280cea13e9d7145753d7383a856df59f9358f0cb7bee63b20",
 				"metrics": {
 					"blue_attack_starts": 22,
 					"blue_damage": 52.2481341763946,
@@ -20766,7 +20766,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "658051ba5a11ee4b31d30cd263bac80ca95b61288508fd52af32a1e7d2f0ea16",
+				"final_hash": "4c189b4303659188d8584695c0d023f9d08fb51a038fdd128f5a29e069fbfd62",
 				"metrics": {
 					"blue_attack_starts": 12,
 					"blue_damage": 42.0001922285814,
@@ -20813,7 +20813,7 @@
 				"blue_element_id": "gravity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "537a4606488ea8606f9f47da3680e841ff0afa377dec2b6bbed26a07c01548c6",
+				"final_hash": "9656e208c6ceb0e832fe2b5d85fab81145a874685281ebeae38c82a3b20d29f7",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 52.4356279407571,
@@ -20871,7 +20871,7 @@
 				"blue_element_id": "fire",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "d939eab9fcac1845fc91008e9b063cfe08f2d1b74c219be02121e9fd6f00ae7c",
+				"final_hash": "7d01af15c715532258bacae1df34a6f5572384979f4dc272115faf796e50765d",
 				"metrics": {
 					"blue_attack_starts": 14,
 					"blue_damage": 23.2977183553256,
@@ -20918,7 +20918,7 @@
 				"blue_element_id": "light",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "ed36775bc81fb65e5e64f8a3a2b4d3defa50ab88fa6f13e82cbc6873a77e5ac0",
+				"final_hash": "2c8ff390e8f7c177e3639ebbf897f7470dfbb6a082d45f3cd09c9fab00406acf",
 				"metrics": {
 					"blue_attack_starts": 26,
 					"blue_damage": 108.139335652907,
@@ -20976,7 +20976,7 @@
 				"blue_element_id": "spirit",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "f8c1379ef39cd9191fb14a67e94ed57b315d35eb7b94080840f60f5457604ce9",
+				"final_hash": "de539308d0d0ed5bfe3ae6e1adc2686d21195c7b9b379c482fbdc1db676acf47",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 27.4397828232535,
@@ -21023,7 +21023,7 @@
 				"blue_element_id": "ice",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "5b5185886f9a6064a7b7b3030421fc9ad499115dd8cdc0cfee49e92835840dbe",
+				"final_hash": "2d36855a91fd95da802bdcbeed8cc6dfbd6aac3bc8d0ea74abfdcd6bf26cce9b",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 14.7807275501034,
@@ -21081,7 +21081,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 50.668,
 				"blue_team_hp": 50.668,
-				"final_hash": "a8ef9482b785950589718e417e154ff1ff180bc0024a52b4f31703d1ec2a03b7",
+				"final_hash": "335cc5dbece2ec00a8e19f3d9d730c866e93c45a00e86f9c09ed4e01d1167a52",
 				"metrics": {
 					"blue_attack_starts": 13,
 					"blue_damage": 101.409636243386,
@@ -21128,7 +21128,7 @@
 				"blue_element_id": "gravity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "8b40c9807c830a3d60a881689e5a4f1cc4f2a91cee58481f4a94cc5ea2294a54",
+				"final_hash": "f1d15d8f109fe9991bed27c48d79d61f3abf857000c90fbaac221460ab524ba8",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 22.8973709477109,
@@ -21186,7 +21186,7 @@
 				"blue_element_id": "fire",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "713fe4680e343e690b624e8fa67a09910bc4fd0977bd79115045d6e583c511b8",
+				"final_hash": "a37523c1430f9ab2692044f8077b527c8e8fb9096072cd34fc854598d44a5d85",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 12.49721629289,
@@ -21233,7 +21233,7 @@
 				"blue_element_id": "light",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "c5ce330af44ae70994d658216262745b259666160e06bb12fb56a6ea9705bf76",
+				"final_hash": "3737f4be88f2be7827cf1eecd49b22d296269a05acd82318824bdbecfc1c3062",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 45.312897954777,
@@ -21291,7 +21291,7 @@
 				"blue_element_id": "shadow",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "641c1c42167b010a50542fcc048aeb1dca269e13978030d9c0af8026b9815821",
+				"final_hash": "18b5a1f6502c51a564e8dadf2694c26be806d93633e1073cf1f6a3751642b823",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 12.9377031971201,
@@ -21338,7 +21338,7 @@
 				"blue_element_id": "water",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "98377f2191d24846fe7534a1b85e3c0bd1982eb13906a15d6d58d465eae5e8ce",
+				"final_hash": "f85336a07f6982e0e5de2fd2edf90d61b2608cb64fd1e1029ca93ce1eb0b1410",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 23.9568769990073,
@@ -21396,7 +21396,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "b7f7af0550c236ae76f8c95169c1f275dba2a8b8d009c8f5313bf60f82db5b92",
+				"final_hash": "fa7ff9d4c212a48bfc7adfd9117c1487f13d79b6647180368279207ee601458c",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 13.9225003605764,
@@ -21443,7 +21443,7 @@
 				"blue_element_id": "nature",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "7c6d53b09c905ea9347b775c9c9071b327d60ebe697a136aac078daf1af79f74",
+				"final_hash": "6ce0ba2eb15a9d3662772f55fb73d2b364cc8eca1d600b454c6f6f2d5e7b2c24",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 14.7079536173774,
@@ -21501,7 +21501,7 @@
 				"blue_element_id": "metal",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "dd877d9288ec027791335ce630fc44df8218b4279f8c5e07fae97291fa0149f7",
+				"final_hash": "bda013c8ba55db6e4357e3aea98eb899fb41a7157cf1469a8efbb361d07aa9ca",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 23.27028443127,
@@ -21548,7 +21548,7 @@
 				"blue_element_id": "wind",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "59782341767628507f84022621e0dc0e4f9b5fcd83aec5c6671dd171e6e42aa4",
+				"final_hash": "ba874d3c25df4edb4469c42ac76b62d6b7767af1a7993a1549f0407500e81d83",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 13.2239440191024,
@@ -21606,7 +21606,7 @@
 				"blue_element_id": "shadow",
 				"blue_hp": 104.155,
 				"blue_team_hp": 124.475,
-				"final_hash": "b3e5fe54176874811065870219046b35fa1d2235339f013aa449b0c23647816c",
+				"final_hash": "1205bc84d58e058b83266510dda661c4815cbaefc9eb864a498859ae2c9d97e1",
 				"metrics": {
 					"blue_attack_starts": 13,
 					"blue_damage": 114.339944233155,
@@ -21653,7 +21653,7 @@
 				"blue_element_id": "water",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "d159dbd3eb8b3c79605396e4ff2073dfeab7cd6f7176e488aaad8ae1fcc4c618",
+				"final_hash": "2dd87c21bb75b041bd6902edeb3c1931cf69d8e009345f0f9efa4ffc4dc4a487",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 12.8360290236472,
@@ -21711,7 +21711,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 35.514,
 				"blue_team_hp": 35.514,
-				"final_hash": "88e68b1dfc64c729916bde69f397d39f30de4838d9f78db60c591eddaeeca742",
+				"final_hash": "68587b0a9caceee057357547da812d947624284afef0f8fb4b645addbef9cf79",
 				"metrics": {
 					"blue_attack_starts": 19,
 					"blue_damage": 102.668656898657,
@@ -21758,7 +21758,7 @@
 				"blue_element_id": "nature",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "cfd4639ea18d92a22197a64f8b19db4bb67ad43d4f96101ca1c61a79b00d88b9",
+				"final_hash": "1135da3350f393796a29629b2229961e1dd9ec58d0a32b0a66ef6a4c6b493207",
 				"metrics": {
 					"blue_attack_starts": 19,
 					"blue_damage": 37.2267447981669,
@@ -21816,7 +21816,7 @@
 				"blue_element_id": "metal",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "c7faf05921f8fad27deaa529155c7e88679c9a1ad4a884d3a7013d10301e3f47",
+				"final_hash": "b492167d6abcc720bf9e0de5b4342ebf992582f61d28f684f3a5804cebb852f8",
 				"metrics": {
 					"blue_attack_starts": 13,
 					"blue_damage": 10.8031840454529,
@@ -21863,7 +21863,7 @@
 				"blue_element_id": "wind",
 				"blue_hp": 13.813,
 				"blue_team_hp": 13.813,
-				"final_hash": "e514efc47cfd71e27c1e3daf3ce402b8ba1df58417240f47f287f170cc6ed291",
+				"final_hash": "1c6b582ce475c8bf091470491e26739d6705a07d5eb883ea31ffe3e10acd75e3",
 				"metrics": {
 					"blue_attack_starts": 21,
 					"blue_damage": 111.096012966065,
@@ -21921,7 +21921,7 @@
 				"blue_element_id": "ice",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "47902107f111490b9392cdfb90fab62de1d8c5b58c3109399c429487d60a6468",
+				"final_hash": "629b5353b3748f7920e4ed2d9c3c2f792aef818d313f99c097b907aab6beb76e",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 6.96053018518518,
@@ -21968,7 +21968,7 @@
 				"blue_element_id": "spirit",
 				"blue_hp": 67.191,
 				"blue_team_hp": 67.191,
-				"final_hash": "801e3dcc0c5196b0f190a976d410c54b099449ab591593ccd7241cdf35e4f63a",
+				"final_hash": "dbb5a40ec1ed6bfa6f6c9d6078a80d33f4f2ac213b8a4dd86b3fc93f8ea91b51",
 				"metrics": {
 					"blue_attack_starts": 23,
 					"blue_damage": 105.804519111812,
@@ -22026,7 +22026,7 @@
 				"blue_element_id": "gravity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "6d861cac2c64f18ce4caa197140444865e1083b358099c7d8f855d81b3b1656d",
+				"final_hash": "6cecb2723f234d8d721ba3f7f666b41ebc80df8291fa846f7bac57f443eac851",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 13.6479567403531,
@@ -22073,7 +22073,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 80.884,
 				"blue_team_hp": 118.587,
-				"final_hash": "24244219aa0f80548dad4d3ca38acc53ffd49bfc2410ffc307d92825ae91b069",
+				"final_hash": "547c201904c29f42f3747b288107321f4a305f5bdf95471df98df08353a62bc1",
 				"metrics": {
 					"blue_attack_starts": 15,
 					"blue_damage": 111.91212498543,
@@ -22131,7 +22131,7 @@
 				"blue_element_id": "light",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "3b4cfabac59c17d6942a1dee8a1030a5490e8a11af61ef3c32f8cf7bc60b6d0e",
+				"final_hash": "028e409f013e6ca14a55607df1468b6e3739a73508867b0d001298979da98d3a",
 				"metrics": {
 					"blue_attack_starts": 13,
 					"blue_damage": 0.0,
@@ -22178,7 +22178,7 @@
 				"blue_element_id": "fire",
 				"blue_hp": 83.633,
 				"blue_team_hp": 103.591,
-				"final_hash": "59cf686483742f72c9df6f00a8c9e3ea3a5cee4d48b03cac44503e6138160971",
+				"final_hash": "ec8c569421f1436a75ca041b3b025b25c4d4483738568e713c9e3c6fb0f36885",
 				"metrics": {
 					"blue_attack_starts": 16,
 					"blue_damage": 120.281548587265,
@@ -22236,7 +22236,7 @@
 				"blue_element_id": "ice",
 				"blue_hp": 87.767,
 				"blue_team_hp": 88.758,
-				"final_hash": "1b6d0368804df442c238178d5107b2415460ab3dbabbcc97527ff1adc39d0c29",
+				"final_hash": "3feeb12b80fd3db92368e7aba33fbf6384704b967a7ce6fe3a1ddeff1f6fdc88",
 				"metrics": {
 					"blue_attack_starts": 16,
 					"blue_damage": 114.438658736375,
@@ -22283,7 +22283,7 @@
 				"blue_element_id": "spirit",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "7b8e348e783dcd3f757552b013d27062ac3adaf89c4705f35bfcfd5044a082fd",
+				"final_hash": "624949f1e31594a95cc835702e2158a0a54019d51eed2f7c74bd58753e2a1542",
 				"metrics": {
 					"blue_attack_starts": 12,
 					"blue_damage": 39.5509981174115,
@@ -22341,7 +22341,7 @@
 				"blue_element_id": "gravity",
 				"blue_hp": 95.618,
 				"blue_team_hp": 100.736,
-				"final_hash": "6c09962c0c823501acf0358871ae41e349bfba71b2a266f0885ad82ecedf9fdc",
+				"final_hash": "54a2643edfd585636e894408dfe2e0806ed1557be45c4605acb6a6908594b852",
 				"metrics": {
 					"blue_attack_starts": 15,
 					"blue_damage": 101.409636243386,
@@ -22388,7 +22388,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "fcae0659f2ee394f14bea3290218d230f63c3c0f70b94857f38760164fabc414",
+				"final_hash": "17f2a80f5c3646f3564141210ad0e605666a8b517ba7da8166166ed33685fdd1",
 				"metrics": {
 					"blue_attack_starts": 13,
 					"blue_damage": 0.0,
@@ -22446,7 +22446,7 @@
 				"blue_element_id": "light",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "d1099e532b51bf885276d2846be64c63dbf706d380cae4cb397298439936e950",
+				"final_hash": "da3002d84763f9ca43b2aa6977f16f65b343234bdbe9524389ca027ef924af5a",
 				"metrics": {
 					"blue_attack_starts": 13,
 					"blue_damage": 12.49721629289,
@@ -22493,7 +22493,7 @@
 				"blue_element_id": "fire",
 				"blue_hp": 100.412,
 				"blue_team_hp": 108.183,
-				"final_hash": "14e8ed78938294fc306425a874753a197ab3955819e2b8a0144cef81d640eb7f",
+				"final_hash": "c5a7c03c8163c2d8a4ca7ebd88b3b076bb33dacfdc39916482e0c3d7328f7498",
 				"metrics": {
 					"blue_attack_starts": 14,
 					"blue_damage": 109.632980893381,
@@ -22551,7 +22551,7 @@
 				"blue_element_id": "water",
 				"blue_hp": 56.991,
 				"blue_team_hp": 56.991,
-				"final_hash": "ed7d7d0c95c5d63f6cdf2256a2410ca7a866f8dd459d5e6ac0085afdc573456b",
+				"final_hash": "b6ebefd925e6f961f07e7ecacf39ec80464ec1ec90697fa334802165fc8f9a76",
 				"metrics": {
 					"blue_attack_starts": 17,
 					"blue_damage": 102.397242063492,
@@ -22598,7 +22598,7 @@
 				"blue_element_id": "shadow",
 				"blue_hp": 34.793,
 				"blue_team_hp": 34.793,
-				"final_hash": "96324b98fe1a1b910fa4e025428de8dfb234187ab343e8150d25e9d7ac5cf4a4",
+				"final_hash": "26282e8dd781b5e019d30e083be67a32dad55202da14797e0347b6be3efdc200",
 				"metrics": {
 					"blue_attack_starts": 22,
 					"blue_damage": 104.905240765638,
@@ -22656,7 +22656,7 @@
 				"blue_element_id": "nature",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "3765a9252ea2ecdaa1118d40deafb78060c0e04aa301a3303c5d733ebb7bd842",
+				"final_hash": "7343367251ca5197522520857d36eac5aa111534928ea2dbfd78a9f84d4135e2",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 13.9225003605764,
@@ -22703,7 +22703,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 72.674,
 				"blue_team_hp": 72.674,
-				"final_hash": "1ece9b94cc2a416a8c28bac0c00cbae4b9a6dc4e758024dbf0f71743de16a186",
+				"final_hash": "599e87ccbdffcd677e209a260a41f5b997ea0394e9cc82faf9eaef2d42b1935b",
 				"metrics": {
 					"blue_attack_starts": 12,
 					"blue_damage": 106.818482032397,
@@ -22761,7 +22761,7 @@
 				"blue_element_id": "wind",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "3b84130767b50045a311d5c16ada1dea6674642057f82d69a9a7ac455c7cc941",
+				"final_hash": "434809922b23d164e2c99bcf6771da3f5f17b20df0f7d8ed2caf8f6d854f0c26",
 				"metrics": {
 					"blue_attack_starts": 15,
 					"blue_damage": 16.3104375787169,
@@ -22808,7 +22808,7 @@
 				"blue_element_id": "metal",
 				"blue_hp": 100.338,
 				"blue_team_hp": 117.694,
-				"final_hash": "27039a6620d357f2a7833aedbff838ebebfb252ffd11501ef8d653c10ea3d178",
+				"final_hash": "ad9f7d853de2d8a69de4323dbd0341ebd20957ac4743708f5c118423992dbaab",
 				"metrics": {
 					"blue_attack_starts": 19,
 					"blue_damage": 111.338940704632,
@@ -22866,7 +22866,7 @@
 				"blue_element_id": "water",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "a5dd2f994ac9de6d5b5f4f1bdebe254c17a3f47ae907e19fe6532afefb981398",
+				"final_hash": "dbf0c1e3a44d54cbc8dda6744c3d958f797887d2d36a44c73fb42c12ee152ce0",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 114.339944233155,
@@ -22913,7 +22913,7 @@
 				"blue_element_id": "shadow",
 				"blue_hp": 10.631,
 				"blue_team_hp": 10.631,
-				"final_hash": "e14a73a59ecf2d4bff3b924bb0d7db7b23a97b048b4d2898da7bf8074ac62beb",
+				"final_hash": "6a1034474d0761f65eea51b01ed6556196f058170b16454dd6799df3f54378bb",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 104.154570644335,
@@ -22971,7 +22971,7 @@
 				"blue_element_id": "nature",
 				"blue_hp": 101.656,
 				"blue_team_hp": 135.557,
-				"final_hash": "ed58d7dbe31c1ee09f2b6fe613cc0cf401a64aaa41b223b9aae48f4e201f27cb",
+				"final_hash": "8a9534d1b1b5cb0bce588d8ef084143ad47216ab623b88f48ad9d121e35f0a4b",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 111.653721193087,
@@ -23018,7 +23018,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 102.56,
 				"blue_team_hp": 133.797,
-				"final_hash": "6ef4592c2a93b35fb8cc0287eb4c1c29f293bc9a046512c6d69289d0c3370802",
+				"final_hash": "bf5aea102485231153993548227e24a4c07be4b886d71bffb30efa4e49548574",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 110.084777933971,
@@ -23076,7 +23076,7 @@
 				"blue_element_id": "wind",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "40a746916d41ae9cefb4f23d24e45cec38afabf9309ccad2d0e48fc28d3d56d9",
+				"final_hash": "cef5868b2e71994462cdc8434cd55c86984a661fd622775b9220e9d5ec9df857",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 76.9771376141346,
@@ -23123,7 +23123,7 @@
 				"blue_element_id": "metal",
 				"blue_hp": 80.325,
 				"blue_team_hp": 130.52,
-				"final_hash": "1eceaa1646469ac765a335cde584efce540864fb0d33e9fc52827fe21b29a196",
+				"final_hash": "728c5450406022d1940540b8568134454dc2f321b31f0621b526e29ad6682c91",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 102.166460693899,
@@ -23181,7 +23181,7 @@
 				"blue_element_id": "spirit",
 				"blue_hp": 105.805,
 				"blue_team_hp": 156.794,
-				"final_hash": "a0cc459f179abbef1ea83b90fa047b94729d7ffb8579bf81964fd74d5735d507",
+				"final_hash": "97d6945296fe3cb78d7af83863c34cf512c390629b1524f0bf1d60a5b6b0c4d6",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 101.409636243386,
@@ -23228,7 +23228,7 @@
 				"blue_element_id": "ice",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "d7273040261ede0b8b239185da0d569dc1e097170dccee201d3c415af020c736",
+				"final_hash": "a7570304e79d2243fd768d0d591d806e84799283179e5b380c9f9030366ce147",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 76.9587545690761,
@@ -23286,7 +23286,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 89.432,
 				"blue_team_hp": 127.856,
-				"final_hash": "54236325dc570afd596c114a58eb19ad90f01f3cae8b7276daf9e71cf7f4d21b",
+				"final_hash": "e57767be9e340cd1f37ab686ac20c962a910f0741524ed4834bf1d942f0bfba7",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 111.095649963122,
@@ -23333,7 +23333,7 @@
 				"blue_element_id": "gravity",
 				"blue_hp": 101.823,
 				"blue_team_hp": 142.195,
-				"final_hash": "d6cdc7b671b6f874f2fca85d57a15d233af3f3ced47d61f9bd1dac11d92043f0",
+				"final_hash": "c7d1c6886f98360f07080aa7f0be8ec2f8e51c6a8cec6f89c4d5930aa151920d",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 102.829531371673,
@@ -23391,7 +23391,7 @@
 				"blue_element_id": "fire",
 				"blue_hp": 90.81,
 				"blue_team_hp": 90.883,
-				"final_hash": "6035b9ac017a318f8038c74d73737ee2cc50e5746517db57dde06d00eda7ebab",
+				"final_hash": "282b45fdeacefce59e3ff34a9c44d96e9b261ec94a7a4d4c64fa3f6af6df2e39",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 104.807905304265,
@@ -23438,7 +23438,7 @@
 				"blue_element_id": "light",
 				"blue_hp": 99.619,
 				"blue_team_hp": 123.964,
-				"final_hash": "f82b65527e06a6c282c1c782caffd7ef91008ccda6a2537a8a1f6e83a1d90fa8",
+				"final_hash": "61a0da8519356136de05249839a9443898d38e85bfefa80759a25daf3e3099ed",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 101.749166666667,
@@ -23496,7 +23496,7 @@
 				"blue_element_id": "spirit",
 				"blue_hp": 15.172,
 				"blue_team_hp": 15.172,
-				"final_hash": "d8c35b913c18aa8998f4522d8e68d119ba3bffe73c778c8a79c313c6baa0e068",
+				"final_hash": "41d986788f4373e828ad40019b6b03e6f0c8eb5b7c91579790690f698057f8c8",
 				"metrics": {
 					"blue_attack_starts": 31,
 					"blue_damage": 116.221068416122,
@@ -23543,7 +23543,7 @@
 				"blue_element_id": "ice",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "7f81ede3afb5ef6ca47a8e74a21e10c62b5226be73aa800f583702c970dcf94d",
+				"final_hash": "508e297b45209a7daffe5bc646456a526726c4fe50184baa1426d4a0d4ac322c",
 				"metrics": {
 					"blue_attack_starts": 15,
 					"blue_damage": 34.9777212861001,
@@ -23601,7 +23601,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 102.726,
 				"blue_team_hp": 110.07,
-				"final_hash": "fa9c6e2ba2df5429f208188ec9f5baf599765f62de7b73f373584513e5893ec1",
+				"final_hash": "135d03ae38c8a88f2282c787eaa7d57ee0bee9c587b7de352139896483bc1004",
 				"metrics": {
 					"blue_attack_starts": 21,
 					"blue_damage": 110.394700537816,
@@ -23648,7 +23648,7 @@
 				"blue_element_id": "gravity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "566b4166512c8cc7775151bae3e3d0c51bd86d76069841442482149c7f40e7de",
+				"final_hash": "680a888da66cbfd9c8d059ff3db155a9dc8eac03949b71b221a2dd87faae5edd",
 				"metrics": {
 					"blue_attack_starts": 17,
 					"blue_damage": 30.4625214390925,
@@ -23706,7 +23706,7 @@
 				"blue_element_id": "fire",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "76756e265eb1121611ddb61491afa64319373b6cb3c0a6dd2f77841ad53d22da",
+				"final_hash": "819564454ffd35d7bee25ebe8a3b7e1b7087c0690cd3866057fa67fdc4a58b63",
 				"metrics": {
 					"blue_attack_starts": 15,
 					"blue_damage": 37.49164887867,
@@ -23753,7 +23753,7 @@
 				"blue_element_id": "light",
 				"blue_hp": 9.547,
 				"blue_team_hp": 9.547,
-				"final_hash": "8d1fffc042d7badc706604cbb4930964d41c1c9f914bcd4be8311599d8a56736",
+				"final_hash": "22b05bcfa73146c09dfb76d62c8a95a797fc8fff1c302501d23c4c3b1041fa57",
 				"metrics": {
 					"blue_attack_starts": 24,
 					"blue_damage": 110.825717329054,
@@ -23811,7 +23811,7 @@
 				"blue_element_id": "shadow",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "2273c787cc11c29a86141d7041366deb1f83cd309f9cab7e567c226a5fac90fb",
+				"final_hash": "a89bb49f153056773461fce5806b8e413cf41bd5547ddaa73e36d751ade0c87c",
 				"metrics": {
 					"blue_attack_starts": 16,
 					"blue_damage": 12.9377031971201,
@@ -23858,7 +23858,7 @@
 				"blue_element_id": "water",
 				"blue_hp": 49.611,
 				"blue_team_hp": 49.611,
-				"final_hash": "c3f137830ca96a3f79c1b5d0ffae65b47c92b2a88299d54d801b6db812c304a6",
+				"final_hash": "00bb3c49d2cb7aa6e33bb2570f7d721f465d3cbadfd565b7e179345db8db9196",
 				"metrics": {
 					"blue_attack_starts": 33,
 					"blue_damage": 113.890305060067,
@@ -23916,7 +23916,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "66385aa976a9514c15a8ba1ab319ce49eaba5792deecd31b2a2994a4d8ee40bc",
+				"final_hash": "517ba3224ddf42cf4d710862f710e5e76e314d4f27bc735d2ec29463ace3d650",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 27.8450007211529,
@@ -23963,7 +23963,7 @@
 				"blue_element_id": "nature",
 				"blue_hp": 64.109,
 				"blue_team_hp": 64.109,
-				"final_hash": "a2404d5818ed5193f9a55d525089764856789c95c9f29442bce455c5286730b8",
+				"final_hash": "8b9e53381e878f8e4382f07553a544fe2c7547756dec239a2d7fc58c659cbe7c",
 				"metrics": {
 					"blue_attack_starts": 24,
 					"blue_damage": 117.162559759913,
@@ -24021,7 +24021,7 @@
 				"blue_element_id": "metal",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "449f12d38de6d14897ff5e5bae9c802640603e86743cf95d192a8e9e51bcb48f",
+				"final_hash": "bb3a8170aaa381f3613ee7ccf9fcfbeef64996fab9b688497b1765abac897e6f",
 				"metrics": {
 					"blue_attack_starts": 17,
 					"blue_damage": 30.9688106190372,
@@ -24068,7 +24068,7 @@
 				"blue_element_id": "wind",
 				"blue_hp": 100.338,
 				"blue_team_hp": 109.973,
-				"final_hash": "fba665b3cd173712ec6a7b0d74be1a7ea10cf0dc7af8e18ef2e1fb9345d70c5a",
+				"final_hash": "df28a4eb72d80bd36b4affbcf04510f9a2e921c5f4efc92db1f7e616823322aa",
 				"metrics": {
 					"blue_attack_starts": 20,
 					"blue_damage": 111.338940704632,
@@ -24126,7 +24126,7 @@
 				"blue_element_id": "shadow",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "7b92f35a3e39168eb75cb2d2615f8fd1b98951a4f3103abd75eb88232e5d4a90",
+				"final_hash": "25006dc6ea73373f57efb13d643f358459bdb111d24767c2145f401001d46132",
 				"metrics": {
 					"blue_attack_starts": 3,
 					"blue_damage": 0.0,
@@ -24173,7 +24173,7 @@
 				"blue_element_id": "water",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "11ca06279b1ae1796c00c20503c709e107b5deb3bca915f84e5fecf78955ee9b",
+				"final_hash": "750517669972548d4e81378b3eaa208e86a5350a27599752de9699044fda64a9",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 12.8360290236472,
@@ -24231,7 +24231,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "7c9cb52e3ee16e86c47145458da972c800f46d04684f55be00680406ca1e8370",
+				"final_hash": "710ba685dca09988f8461efc75f927c2ef7c23d6ae3bc58395b95180f67ec5fd",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 11.8961799690768,
@@ -24278,7 +24278,7 @@
 				"blue_element_id": "nature",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "30fe057fca520553064e9fca6657b431a686c2480ee7d0c485bdbf17d20b6283",
+				"final_hash": "e30c9c5f36402031d4b1f9e7ca7914a9bd05008de0a75a963c737e046d4fffe7",
 				"metrics": {
 					"blue_attack_starts": 4,
 					"blue_damage": 0.0,
@@ -24336,7 +24336,7 @@
 				"blue_element_id": "metal",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "7012e6128949e27616b1288d21921dc31540f828f90d645a38bd79a4d131ee0c",
+				"final_hash": "20943b6111b01fe6ac7d73035eea29de3199b9cddc123edcdf10595b9bb57d3b",
 				"metrics": {
 					"blue_attack_starts": 4,
 					"blue_damage": 0.0,
@@ -24383,7 +24383,7 @@
 				"blue_element_id": "wind",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "d05abbd929b969fbc5c2fc24ebe51b397b1357c3f27653f21f86b75493b80a6a",
+				"final_hash": "c7b26a4b764ea0887106bfa9a4977f27b911dcbda54a810e44102b6d0efa23e0",
 				"metrics": {
 					"blue_attack_starts": 4,
 					"blue_damage": 7.49933910057082,
@@ -24441,7 +24441,7 @@
 				"blue_element_id": "ice",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "403c9aa77e3e211204889eee5dc93c2d5f540bac19a102d1c89d9c83acd8029c",
+				"final_hash": "45dd536357ea61fa7deb10d710fc18d0ca7fa185b76f106b7dbb00a91c76348c",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 13.481532407316,
@@ -24488,7 +24488,7 @@
 				"blue_element_id": "spirit",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "0ecd91b3d7e13bc6fe8e457e56feb6df30a4d92bf0be71d732516d1ee6a51f75",
+				"final_hash": "b98e9443ba3b8b3cb3e615e0e5196a822ea92ae1a34a6f70d8fde7e939efc34d",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 0.0,
@@ -24546,7 +24546,7 @@
 				"blue_element_id": "gravity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "124ce6380d62929b92b9fb90aea50c399974a8eed12ce553cebaa494c4a8cd96",
+				"final_hash": "2863e8f79aa6e6287f82135358a4740ca475d1658508428599453692069d1418",
 				"metrics": {
 					"blue_attack_starts": 4,
 					"blue_damage": 0.0,
@@ -24593,7 +24593,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "244331ab6e2b954ce5e083e6586166992650f7fddd870102f2da8df6c84f0652",
+				"final_hash": "a4016371ff55718e0334342a0ecca3db6d15ee313845d286c3e1013807baaac6",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 6.92077312159316,
@@ -24651,7 +24651,7 @@
 				"blue_element_id": "light",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "67587801e9681e5d77708d93c2959f7095f8aaac4b681affbfa1a7856f1d90a2",
+				"final_hash": "622dcb44bebe42cd1613ae748ba2fde79cd41d049d88cd68ab3c9377e77b17f6",
 				"metrics": {
 					"blue_attack_starts": 3,
 					"blue_damage": 0.0,
@@ -24698,7 +24698,7 @@
 				"blue_element_id": "fire",
 				"blue_hp": 90.084,
 				"blue_team_hp": 99.102,
-				"final_hash": "8f2c1e1922b8248a6448fcd7616b5137c9ca81565beb4fb723a379f4e0953783",
+				"final_hash": "e3e388a27afcb44a8e31c107aca1cd0485c138fe8d068a71d2fba0fd577491b4",
 				"metrics": {
 					"blue_attack_starts": 14,
 					"blue_damage": 101.749166666667,
@@ -24756,7 +24756,7 @@
 				"blue_element_id": "ice",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "1042bdc9006cb1489455e38d818f42dcdaae992f289de3603f75b01fa14a15fb",
+				"final_hash": "0e4bc7c3bf32632e286ab7bc50153acf18a00eda351b3f6b948f74ef1b8ebea0",
 				"metrics": {
 					"blue_attack_starts": 3,
 					"blue_damage": 11.7030218455263,
@@ -24803,7 +24803,7 @@
 				"blue_element_id": "spirit",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "7261f31f7f707d5ef86f2e3a6b3aa83dd75a57a6544589fbadcc227456e7408a",
+				"final_hash": "52d2436f7d067f37a801db79cdf3beb9aef3a0afab24545a069860ade852aada",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 14.7807275501034,
@@ -24861,7 +24861,7 @@
 				"blue_element_id": "gravity",
 				"blue_hp": 15.125,
 				"blue_team_hp": 15.125,
-				"final_hash": "1e6917359f34f115fd88a70af45a8dbb580d0850f4b4a6424e993184ade43c10",
+				"final_hash": "a2f0ab81e03986500f9070552ce746d34697991523605f4c73a2779d8a73dd10",
 				"metrics": {
 					"blue_attack_starts": 13,
 					"blue_damage": 101.409636243386,
@@ -24908,7 +24908,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "e2bc21727362ba6ad7e37cbef1a0d1ea5e6e316761884fa1a0d0832df209835a",
+				"final_hash": "f4b945f54d2f9abfc776f6da0d0c44ca66b810fad5452dde880e0b70d651f62b",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 0.0,
@@ -24966,7 +24966,7 @@
 				"blue_element_id": "light",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "6b2db9c52d9cac7685324ab74a588ca3171e78188438ab1ebb84798734dfc16e",
+				"final_hash": "08f29163f61f27d46f1c727efca3e53066fc23310d2e8f9110375959ec5aa532",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 12.49721629289,
@@ -25013,7 +25013,7 @@
 				"blue_element_id": "fire",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "eba54d30976b3466846b5b924c6787da720682db317d0b8e28d29a805a8c6b1f",
+				"final_hash": "7b67750a53af4285e470a69ed9ae6cb4ccad64bfc96967aee5e1e2346e20dc03",
 				"metrics": {
 					"blue_attack_starts": 3,
 					"blue_damage": 16.4774174381007,
@@ -25071,7 +25071,7 @@
 				"blue_element_id": "water",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "c520037b24590c2ae50424531f175dc7983d38d7f8b68c46a8db8ffdd01779ac",
+				"final_hash": "39b3e8ec76c2cfb16f703a45374de6e9f8bd4b078a4fe3d8a6924b5ae1a5aee4",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 12.9377031971201,
@@ -25118,7 +25118,7 @@
 				"blue_element_id": "shadow",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "bfc88b72fd3ab4a17d8f9a59d24f5bce1df5c23608ff9c6a1bf2954fd7662bef",
+				"final_hash": "3101e1b9dfb8171c3f89752ccf80aa4d98212d387868f5abe972a97bd3a4baa7",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 10.5210758531771,
@@ -25176,7 +25176,7 @@
 				"blue_element_id": "nature",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "4170b3c4234b22ea3c305813521b0150d11a639591776d9af449eeb83b45863c",
+				"final_hash": "c0677a218243d64dddf2bafb03160dd927946ea50f8b8622f7c248ebb952db91",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 13.9225003605764,
@@ -25223,7 +25223,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "44113ff9dc7b00e2bfcb67343f271844a5522db7ac392091d89fd6057b8155f8",
+				"final_hash": "d2bf6a1fbaad32d47cd311eede96ccaa7f389e6f7d931e1ac1ee8a63d91b263a",
 				"metrics": {
 					"blue_attack_starts": 3,
 					"blue_damage": 14.7079536173774,
@@ -25281,7 +25281,7 @@
 				"blue_element_id": "wind",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "fb89d374f672037b40c716c4fc54585f177f0532d9c4d92ec31705a20afd666e",
+				"final_hash": "5cd4116c23f817db6067987ff62068b353789c71e4946ff678203b1c2ff95a61",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 0.0,
@@ -25328,7 +25328,7 @@
 				"blue_element_id": "metal",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "208967acae1ceb16aef931b7a58e373e2509bad32632f7c1bb857065f1115b9a",
+				"final_hash": "390507c87fc2ddea1fec2dd503d66b87c0f4142e62165045ac12b241b46eee82",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 13.2239440191024,
@@ -25386,7 +25386,7 @@
 				"blue_element_id": "water",
 				"blue_hp": 104.155,
 				"blue_team_hp": 104.155,
-				"final_hash": "dee04220b4170e5dbffb2a3903a7d4ec2a15e1bd3c5a41acd8898d7df4df9aa6",
+				"final_hash": "e0d5add251f5e22c72385149abb9657b398e9b1fec2ee964c06322d99b33eab9",
 				"metrics": {
 					"blue_attack_starts": 23,
 					"blue_damage": 114.339944233155,
@@ -25433,7 +25433,7 @@
 				"blue_element_id": "shadow",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "14707b5dfe1989de70e3f435c90d61c8eff70069e103d21d47f0bf20cafc6985",
+				"final_hash": "ef0651babebc1dda4765f983094dfecd5171bb26497d0bbdd2fce6355cdcb764",
 				"metrics": {
 					"blue_attack_starts": 12,
 					"blue_damage": 19.7197010456058,
@@ -25491,7 +25491,7 @@
 				"blue_element_id": "nature",
 				"blue_hp": 85.09,
 				"blue_team_hp": 85.09,
-				"final_hash": "936df78502170916dd585851b81989bd5058fdfca067290168784f759d502ccb",
+				"final_hash": "8429b3a56dbbbc98cf8d2a0acd6c6b782a03bcdc0ba45b6b41880ccb72fd22a8",
 				"metrics": {
 					"blue_attack_starts": 19,
 					"blue_damage": 111.653721193087,
@@ -25538,7 +25538,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "d414e07a7568ffbefa8ec7933b367cccb507f529ba6d868377a0bb30dfd16b41",
+				"final_hash": "97f8828b4efdf1d18a326b09e308c2b04aa3fc013ec937f5369116962b410a1f",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 25.772996490818,
@@ -25596,7 +25596,7 @@
 				"blue_element_id": "wind",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "5a04bff3da6483a6139ee7f25d183e304e6eecc88cbd015575e97aa83da351d2",
+				"final_hash": "ac83ee1f02fdfb58437ef8d5411ba22c692563f88e4056b44107d7d5e19e610b",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 34.6303500842174,
@@ -25643,7 +25643,7 @@
 				"blue_element_id": "metal",
 				"blue_hp": 95.986,
 				"blue_team_hp": 95.986,
-				"final_hash": "8727b8beb66bcb3d6c12b356e27cdd41848d73e6e9de91a1f84b3eb172edb8e4",
+				"final_hash": "49bf81846d5eda56728193fe2a7063050679aa28b0dc97529a29657328ed36d2",
 				"metrics": {
 					"blue_attack_starts": 17,
 					"blue_damage": 120.02556523823,
@@ -25701,7 +25701,7 @@
 				"blue_element_id": "spirit",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "4b619c9f70ed10793fceca5038778cefc672cb59fd1531d844f8b53a4456c1ef",
+				"final_hash": "e26c7cd78b04b26815f68476790d16b3a74a8d5ca1ec95d8ccaac4e36507fefc",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 52.7895259915659,
@@ -25748,7 +25748,7 @@
 				"blue_element_id": "ice",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "e382c3e1fad6405e0b294abb0e235acc95b379b34d771846e5bc78d2e6262b9b",
+				"final_hash": "6f59cbfcece381f58db558197aedd45459528a044232ccc92838e86c86826535",
 				"metrics": {
 					"blue_attack_starts": 23,
 					"blue_damage": 60.6374547594235,
@@ -25806,7 +25806,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 78.867,
 				"blue_team_hp": 89.572,
-				"final_hash": "5c4d26e347648f365fc20652b025f43016864cc771dcd1fcc93822ae4afbcf88",
+				"final_hash": "d62a803866029a998ab896ee24dde0899e079fa67aeb5f3032a3a33665128ec3",
 				"metrics": {
 					"blue_attack_starts": 16,
 					"blue_damage": 111.095649963122,
@@ -25853,7 +25853,7 @@
 				"blue_element_id": "gravity",
 				"blue_hp": 102.013,
 				"blue_team_hp": 102.013,
-				"final_hash": "bfb17c1844047f74ae53e78b5b989959a182009a5864d5a889f6d65a0fb37846",
+				"final_hash": "a10e841b511c82b80707ab4124cee97a6eed236ac929a8b93b4ab8cc9106d2f8",
 				"metrics": {
 					"blue_attack_starts": 16,
 					"blue_damage": 111.91212498543,
@@ -25911,7 +25911,7 @@
 				"blue_element_id": "fire",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "c473585c999dfb2dde0eed95ba42f3695d9bfbe9a9aa80898f4d46a104829c38",
+				"final_hash": "cab0b595683195a3674930e29844dac6b6a524299e11b915487d9eed51885140",
 				"metrics": {
 					"blue_attack_starts": 15,
 					"blue_damage": 16.1471110034944,
@@ -25958,7 +25958,7 @@
 				"blue_element_id": "light",
 				"blue_hp": 95.719,
 				"blue_team_hp": 95.719,
-				"final_hash": "55f68a05766bb9bfbf6ea7c82167943f21d852df25b0f0367d346a0dd8e710cb",
+				"final_hash": "79306d7585043df2883adcd43ec863d7514ff706e30e962b3baea5880d67abb5",
 				"metrics": {
 					"blue_attack_starts": 16,
 					"blue_damage": 111.219242351142,
@@ -26016,7 +26016,7 @@
 				"blue_element_id": "spirit",
 				"blue_hp": 66.018,
 				"blue_team_hp": 66.018,
-				"final_hash": "2c05a49bac616d9596bbeb6f8ddb40a31f633d0d92aec1b1596c4243a981bcca",
+				"final_hash": "56c798bc3ecab4d6839ddd43b480ff5e09c8cc5122a5535a370a5c231fd6785b",
 				"metrics": {
 					"blue_attack_starts": 23,
 					"blue_damage": 116.221068416122,
@@ -26063,7 +26063,7 @@
 				"blue_element_id": "ice",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "7a7cb9034e7bcc362b499a0b37c23ad82c3364eb9f4a61022366c1a6bef5c5e0",
+				"final_hash": "0effa6c1cb31d051383784e9423094e06764c29fbb28cdd597eac1da33d3096a",
 				"metrics": {
 					"blue_attack_starts": 14,
 					"blue_damage": 14.7807275501034,
@@ -26121,7 +26121,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 56.353,
 				"blue_team_hp": 56.353,
-				"final_hash": "bf68135939453513e8dacfce77aaef168601658e9f0398af8147d20737a465d7",
+				"final_hash": "94dca37270b288d6f5d14fae393b5d5f9a9bec94eeabde42c92e557eea31a60b",
 				"metrics": {
 					"blue_attack_starts": 23,
 					"blue_damage": 101.409636243386,
@@ -26168,7 +26168,7 @@
 				"blue_element_id": "gravity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "d883192a436e8441da4b523f8ef816a04a9b999273284ea1f94910cf5a5c6325",
+				"final_hash": "1c7e5e842a50b170509f06e60812064f7860ce419de20e24ca0f426546fc2654",
 				"metrics": {
 					"blue_attack_starts": 18,
 					"blue_damage": 30.4625214390925,
@@ -26226,7 +26226,7 @@
 				"blue_element_id": "fire",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "cc2e0918297d8e6a23b4e533fb74d26fde41098a359b3112a26d5affb4f9d92e",
+				"final_hash": "4aeae95cf928c075945e5ff4c97fc9fa43ed751d6f1df88a621db35c9c4b5d57",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 12.49721629289,
@@ -26273,7 +26273,7 @@
 				"blue_element_id": "light",
 				"blue_hp": 61.673,
 				"blue_team_hp": 61.673,
-				"final_hash": "34d34cad2fd16ca22cb382b81a2053f3bb05575d35821c5ab682f102b0f88a9d",
+				"final_hash": "fc0ed8d54656345e35d7c4e57b7455e45d858c241e7874d6b1a5d2f33e233f21",
 				"metrics": {
 					"blue_attack_starts": 18,
 					"blue_damage": 110.825717329054,
@@ -26331,7 +26331,7 @@
 				"blue_element_id": "shadow",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "b49ba8a67391ca205735e7eb7ea3468ffa54a69f4feeb699c772c6faba592471",
+				"final_hash": "9d14dc128242c5c8044ea1d41edf29ce77e558f6d19c1ba56c38a2b529026d42",
 				"metrics": {
 					"blue_attack_starts": 19,
 					"blue_damage": 25.8754063942403,
@@ -26378,7 +26378,7 @@
 				"blue_element_id": "water",
 				"blue_hp": 19.111,
 				"blue_team_hp": 19.111,
-				"final_hash": "4117f1dc6b9cc08667234ed358307756da369050bf75760e2d30956d15c6f0ac",
+				"final_hash": "fec681da7526fc7e0341d85041600cad85cfe3e20478b6de6bc549af1086ddf0",
 				"metrics": {
 					"blue_attack_starts": 34,
 					"blue_damage": 113.890305060067,
@@ -26436,7 +26436,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "6d381364aabee733ea5a8b143c34a0a016581859b0bffd435eac485e5b40b86d",
+				"final_hash": "80e55e94aeeb7695162e548d2020fdc1256b604af0a2df4808b1e0bdd4e56bcf",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 13.9225003605764,
@@ -26483,7 +26483,7 @@
 				"blue_element_id": "nature",
 				"blue_hp": 78.032,
 				"blue_team_hp": 78.032,
-				"final_hash": "1b7200e57eafe7552c2d4c910fb5c4e701af792b89c795c11fdd8dd7c83111e0",
+				"final_hash": "d96479d47a3f5cc26ebd760f9192952e827a10cdf0a0df2c07819b5b823a0232",
 				"metrics": {
 					"blue_attack_starts": 18,
 					"blue_damage": 117.162559759913,
@@ -26541,7 +26541,7 @@
 				"blue_element_id": "metal",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "b4f8b8011410d5342b0c183d68c1020bc3c639b2a2c5254478cecdc507d07662",
+				"final_hash": "1a6539b08195c03a7abf8fa1e71f5e983fd9bd0c03ae69c7808d82c8aefe327a",
 				"metrics": {
 					"blue_attack_starts": 18,
 					"blue_damage": 23.27028443127,
@@ -26588,7 +26588,7 @@
 				"blue_element_id": "wind",
 				"blue_hp": 47.752,
 				"blue_team_hp": 47.752,
-				"final_hash": "49a095e4ca26b8ab04775058a6276466fd4286f4a26c2580f8196045ecf85639",
+				"final_hash": "e23b7f0c31fe4e36d24ae42689d723cfc34f2e69d4bb4281e74630a80c1a8c21",
 				"metrics": {
 					"blue_attack_starts": 28,
 					"blue_damage": 111.338940704632,
@@ -26646,7 +26646,7 @@
 				"blue_element_id": "shadow",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "4ba6e21bc5a08f439bc71fd87727775cd02686ab54497599dff8f2849e4c5559",
+				"final_hash": "042af5cd3f1eb473b511cbbf36ecb727b8ed6b973e40cbbe9753b3463f4cf67c",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 27.2412830855368,
@@ -26693,7 +26693,7 @@
 				"blue_element_id": "water",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "c8ff9a98d8d6332d77da45529a26ee8095596b263c8901a9ccf79e132aec5d64",
+				"final_hash": "91f3c1c81752a052663471b52b1b612fe2d1ebdc583706c331c11ca4146cdf8c",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 19.7197010456058,
@@ -26751,7 +26751,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 94.937,
 				"blue_team_hp": 94.937,
-				"final_hash": "a806269d95b85aa248e98b5299ae7d445e223f33c48d6da27bc88a155b122c11",
+				"final_hash": "c834a571cffadbbc474f510f5687f79d6aa3b37efc718bcc9a0f89617ef6582d",
 				"metrics": {
 					"blue_attack_starts": 18,
 					"blue_damage": 120.638785487516,
@@ -26798,7 +26798,7 @@
 				"blue_element_id": "nature",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "b8f55e785c1f16ac7cb1f5cfc9e1ab4063a5760596e336e0acc5279fb74c81e3",
+				"final_hash": "b763b17819e5831b1ddedeaa9355934cc05d55d32a56f893337c14853a19b0b2",
 				"metrics": {
 					"blue_attack_starts": 13,
 					"blue_damage": 10.9152807572742,
@@ -26856,7 +26856,7 @@
 				"blue_element_id": "metal",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "196c8be6b419c6af2aede9dab1789a14ae4ee66c8e16a5136c5b5a2f6bd4ffef",
+				"final_hash": "b5577d2e9d3f4e83521b936ca19e8a3f04d871d5d60b5ab23eea79b1a3dab0aa",
 				"metrics": {
 					"blue_attack_starts": 12,
 					"blue_damage": 28.4815693987992,
@@ -26903,7 +26903,7 @@
 				"blue_element_id": "wind",
 				"blue_hp": 19.699,
 				"blue_team_hp": 19.699,
-				"final_hash": "3d45a46deb0b5d4afb018c0be36fedb8f0aee1713428ef7f08dfc5c73d919c6e",
+				"final_hash": "345edeed582f5e5931d7c5c2bf090c471a2ea4e0c3e32bd926bb290edf0b8f6d",
 				"metrics": {
 					"blue_attack_starts": 16,
 					"blue_damage": 120.02556523823,
@@ -26961,7 +26961,7 @@
 				"blue_element_id": "ice",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "aacaf3c32798a235c77d8eb05c18c6349d515b7d99c337e464a7a1d8a60257b2",
+				"final_hash": "f3128a41ee298b541a0d792d76593e0d117e0e871cd10a8e6f096bbb2ff65bcf",
 				"metrics": {
 					"blue_attack_starts": 4,
 					"blue_damage": 0.0,
@@ -27008,7 +27008,7 @@
 				"blue_element_id": "spirit",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "4292b31710a0bd6625190948d1b295950be806d41b17323828badc419117d2ec",
+				"final_hash": "d3ebf49c0777a709cd39327249e1afcb53e47cbe475c709c785796dc1e8db971",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 19.9323373657281,
@@ -27066,7 +27066,7 @@
 				"blue_element_id": "gravity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "6426ccd924d1d72f256335e61b429afcb5a3e3629faade6c4310d6109f3310fc",
+				"final_hash": "42aca45662a332141299cb54488dcf3e0197f8a002b6af0ee99c76b2f8501a0c",
 				"metrics": {
 					"blue_attack_starts": 14,
 					"blue_damage": 13.6479567403531,
@@ -27113,7 +27113,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 80.884,
 				"blue_team_hp": 80.884,
-				"final_hash": "919766ee5acacc9b6da76c7126bd33bfc2c8fc236a3ca2b20f4aa485c5a803dd",
+				"final_hash": "5f8f65f2df86946cd711b066f1165d4301277f5a734cf690912f49ac4aa64f9a",
 				"metrics": {
 					"blue_attack_starts": 16,
 					"blue_damage": 120.994718599187,
@@ -27171,7 +27171,7 @@
 				"blue_element_id": "light",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "b90e13b63be506f5b205628d97cb0cd85e57a0c51718d083dc7dcd8df1bb9f2d",
+				"final_hash": "5b90530035503e515bb1737a0df1fd164eac3164452f07021f1c8e0d99ba6b48",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 9.53414313577491,
@@ -27218,7 +27218,7 @@
 				"blue_element_id": "fire",
 				"blue_hp": 55.034,
 				"blue_team_hp": 55.034,
-				"final_hash": "d15f6998c4c99b263dc78778b79abaee17157de743f97d78f3190b3d1b94be97",
+				"final_hash": "00ebbc671eab236fe347b2417ce5bbc232adb0d22061a31e1daaaa7889b2a24b",
 				"metrics": {
 					"blue_attack_starts": 13,
 					"blue_damage": 128.603342194959,
@@ -27276,7 +27276,7 @@
 				"blue_element_id": "ice",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "99686a68cf9e9d9bb9df0b8ee9eca2223b08b865ff84bacb134ede9730d05874",
+				"final_hash": "910770866990b187f55c848ee5baea32817bfd378e330bba92157a0196fa7512",
 				"metrics": {
 					"blue_attack_starts": 28,
 					"blue_damage": 102.498288097515,
@@ -27323,7 +27323,7 @@
 				"blue_element_id": "spirit",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "3902da4c05f89b0a39f65f9782d21f34e8f4710c82462d8dc499135fbcf30542",
+				"final_hash": "3bad641b7d3d8ae5da0f93c77de4bdee8ffa3635bd32b29fc301e09374f16fb2",
 				"metrics": {
 					"blue_attack_starts": 14,
 					"blue_damage": 35.8558162298856,
@@ -27381,7 +27381,7 @@
 				"blue_element_id": "gravity",
 				"blue_hp": 92.639,
 				"blue_team_hp": 92.639,
-				"final_hash": "bc6fb868799ed348f32e11247c2523d752d4cc560f9f3839728c5c39f44e86fe",
+				"final_hash": "5e71b9f1c37e2917ba94745db509c725671554ed6f58ef6f331b48b02f0cc656",
 				"metrics": {
 					"blue_attack_starts": 15,
 					"blue_damage": 110.394700537816,
@@ -27428,7 +27428,7 @@
 				"blue_element_id": "electricity",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "8457601d6d27ee8453c1564091483989369b873d27841f94010962a69b91188f",
+				"final_hash": "407e13f1e715f0ee5427f7e38d4e03429864ea86f9ed35ddaa983230c42d3f7c",
 				"metrics": {
 					"blue_attack_starts": 26,
 					"blue_damage": 111.364425144137,
@@ -27486,7 +27486,7 @@
 				"blue_element_id": "light",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "383c3b6045169cc76997a54a372e6eb0eded2174cb0e81ed29df40c1dfe56874",
+				"final_hash": "636b216fe7a0af99da372cda0dc13c93bac4f8fe54fc2657e53956b77372a1d9",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 22.8235726376903,
@@ -27533,7 +27533,7 @@
 				"blue_element_id": "fire",
 				"blue_hp": 55.629,
 				"blue_team_hp": 55.629,
-				"final_hash": "02ba16b4daf3684309bd5c2c2eea623200032cf3709a2d78a8fa1870e1999e20",
+				"final_hash": "72e37a7f4ddbb7cf9ee24db55fe46bfe764e1149fd218f97b5febb4917511921",
 				"metrics": {
 					"blue_attack_starts": 16,
 					"blue_damage": 110.825717329054,
@@ -27591,7 +27591,7 @@
 				"blue_element_id": "water",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "6808549a08b0ed9f50e7cdc5975dfbd35c0d9585fef2a19bd33184173b0ae9b0",
+				"final_hash": "5d480c6cc4be99f8093504ff684f50bcc69e3916ea19ddab6e4eec91ec07cba5",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 12.9377031971201,
@@ -27638,7 +27638,7 @@
 				"blue_element_id": "shadow",
 				"blue_hp": 59.143,
 				"blue_team_hp": 59.143,
-				"final_hash": "320d7f2f2dcbac22b6e4e194ef3c7756dd6975c62b868d8a7d934f55df059e09",
+				"final_hash": "75da8d43dafd5e8c1c86d075e1c4f4f246ccf2fa4f243fc5e71142d577a8595a",
 				"metrics": {
 					"blue_attack_starts": 22,
 					"blue_damage": 113.890305060067,
@@ -27696,7 +27696,7 @@
 				"blue_element_id": "nature",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "ae00feeb344d4f181dfdfd6eae54cf9bba2ef8697dfcc385a6e597ec3f1c519d",
+				"final_hash": "2a7c949dc4f909381d21883d7ce26712884ec019305d1f182d33178189eedc10",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 45.7755404107011,
@@ -27743,7 +27743,7 @@
 				"blue_element_id": "earth",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "1f33a28214cb6c49a2b3c90f6d3bb0a5faf4fd93d8f3894f1e1e38dc286329ff",
+				"final_hash": "8d712f1d23b01695d9c1acdb0d490e49ae53a76cc5db59ac7b43c6b300f8b26b",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 26.2700836970824,
@@ -27801,7 +27801,7 @@
 				"blue_element_id": "wind",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "7eb3228ea41ac1cf7b534a88a06fcde9b3936e4ff24111b7630eb645a8c34db5",
+				"final_hash": "855532a4ad70c25eb36b0e2b7cd3ac7608deb4a42cccddac0d8dccdcce6ff721",
 				"metrics": {
 					"blue_attack_starts": 17,
 					"blue_damage": 26.5751391624066,
@@ -27848,7 +27848,7 @@
 				"blue_element_id": "metal",
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
-				"final_hash": "05c7a5b036dc7cf5ce0eb599f726f3e19fa2904d18ba474c6b20a1e956081119",
+				"final_hash": "42a612335e35c98b85bd89ddcae7670930326d8c940087f36d8bb2245a54dba2",
 				"metrics": {
 					"blue_attack_starts": 26,
 					"blue_damage": 101.461282323084,

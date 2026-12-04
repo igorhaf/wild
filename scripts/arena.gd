@@ -73,6 +73,8 @@ var competitive_loadout_popup: PopupPanel
 var competitive_species_option: OptionButton
 var competitive_class_option: OptionButton
 var competitive_element_option: OptionButton
+var competitive_class_fusion_option: OptionButton
+var competitive_element_fusion_option: OptionButton
 var competitive_start_button: Button
 var telemetry_path := "user://telemetry/arena-matches.jsonl"
 var telemetry_enabled := true
@@ -1804,7 +1806,7 @@ func _create_competitive_loadout_popup() -> void:
 	ui.add_child(competitive_loadout_backdrop)
 	competitive_loadout_popup = PopupPanel.new()
 	competitive_loadout_popup.name = "CompetitiveLoadoutPopup"
-	competitive_loadout_popup.size = Vector2i(430, 292)
+	competitive_loadout_popup.size = Vector2i(400, 310)
 	var popup_style := StyleBoxFlat.new()
 	popup_style.bg_color = Color("101b2b")
 	popup_style.border_color = Color("8091a7")
@@ -1818,18 +1820,18 @@ func _create_competitive_loadout_popup() -> void:
 	competitive_loadout_popup.popup_hide.connect(_on_competitive_loadout_popup_hide)
 	ui.add_child(competitive_loadout_popup)
 	var layout := VBoxContainer.new()
-	layout.custom_minimum_size = Vector2(400.0, 260.0)
+	layout.custom_minimum_size = Vector2(370.0, 280.0)
 	layout.add_theme_constant_override("separation", 8)
 	competitive_loadout_popup.add_child(layout)
 	var title := Label.new()
 	title.text = "LOCAL COMPETITIVE TRIAL"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 16)
+	title.add_theme_font_size_override("font_size", 14)
 	layout.add_child(title)
 	var note := Label.new()
-	note.text = "Borrow a starter creature and powers. Progress is not used."
+	note.text = "Choose base powers or fusions. No progression or rewards."
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	note.add_theme_font_size_override("font_size", 10)
+	note.add_theme_font_size_override("font_size", 9)
 	layout.add_child(note)
 	competitive_species_option = _make_competitive_option("CREATURE")
 	for fighter in arena_roster:
@@ -1858,16 +1860,38 @@ func _create_competitive_loadout_popup() -> void:
 		if str(element_id) == "fire":
 			competitive_element_option.select(competitive_element_option.item_count - 1)
 	layout.add_child(competitive_element_option)
+	competitive_class_fusion_option = _make_competitive_option("CLASS FUSION")
+	competitive_class_fusion_option.add_item("Base class only")
+	competitive_class_fusion_option.set_item_metadata(0, "")
+	var class_fusion_ids: Array = class_fusion_catalog.keys()
+	class_fusion_ids.sort()
+	for fusion_id in class_fusion_ids:
+		var fusion: Dictionary = class_fusion_catalog[str(fusion_id)]
+		competitive_class_fusion_option.add_item(str(fusion.get("name", fusion_id)))
+		competitive_class_fusion_option.set_item_metadata(competitive_class_fusion_option.item_count - 1, str(fusion_id))
+	layout.add_child(competitive_class_fusion_option)
+	competitive_element_fusion_option = _make_competitive_option("ELEMENT FUSION")
+	competitive_element_fusion_option.add_item("Base element only")
+	competitive_element_fusion_option.set_item_metadata(0, "")
+	var element_fusion_ids: Array = element_fusion_catalog.keys()
+	element_fusion_ids.sort()
+	for fusion_id in element_fusion_ids:
+		var fusion: Dictionary = element_fusion_catalog[str(fusion_id)]
+		competitive_element_fusion_option.add_item(str(fusion.get("name", fusion_id)))
+		competitive_element_fusion_option.set_item_metadata(competitive_element_fusion_option.item_count - 1, str(fusion_id))
+	layout.add_child(competitive_element_fusion_option)
 	var actions := HBoxContainer.new()
 	actions.alignment = BoxContainer.ALIGNMENT_CENTER
 	actions.add_theme_constant_override("separation", 12)
 	competitive_start_button = Button.new()
 	competitive_start_button.name = "StartCompetitiveTrial"
 	competitive_start_button.text = "START NORMALIZED MATCH"
+	competitive_start_button.add_theme_font_size_override("font_size", 12)
 	competitive_start_button.pressed.connect(_start_competitive_trial)
 	actions.add_child(competitive_start_button)
 	var cancel_button := Button.new()
 	cancel_button.text = "CANCEL"
+	cancel_button.add_theme_font_size_override("font_size", 12)
 	cancel_button.pressed.connect(_close_competitive_loadout_popup)
 	actions.add_child(cancel_button)
 	layout.add_child(actions)
@@ -1875,7 +1899,8 @@ func _create_competitive_loadout_popup() -> void:
 
 func _make_competitive_option(label_text: String) -> OptionButton:
 	var option := OptionButton.new()
-	option.custom_minimum_size = Vector2(380.0, 30.0)
+	option.custom_minimum_size = Vector2(340.0, 24.0)
+	option.add_theme_font_size_override("font_size", 12)
 	option.tooltip_text = label_text
 	return option
 
@@ -1887,7 +1912,7 @@ func _on_competitive_trial_button_pressed() -> void:
 	if tournament_active or ai_only_mode or boss_challenge_mode or survival_mode or free_for_all_mode:
 		return
 	competitive_loadout_backdrop.visible = true
-	competitive_loadout_popup.popup_centered(Vector2i(430, 292))
+	competitive_loadout_popup.popup_centered(Vector2i(400, 310))
 
 
 func _close_competitive_loadout_popup() -> void:
@@ -1908,9 +1933,21 @@ func _start_competitive_trial() -> void:
 	var selected_species_id := str(competitive_species_option.get_item_metadata(competitive_species_option.selected))
 	var class_id := str(competitive_class_option.get_item_metadata(competitive_class_option.selected))
 	var element_id := str(competitive_element_option.get_item_metadata(competitive_element_option.selected))
+	var class_fusion_id := str(competitive_class_fusion_option.get_item_metadata(competitive_class_fusion_option.selected))
+	var element_fusion_id := str(competitive_element_fusion_option.get_item_metadata(competitive_element_fusion_option.selected))
 	var borrowed_loadout: Dictionary = competitive_trial_rules.get("borrowed_loadout", {})
 	if selected_species_id not in borrowed_loadout.get("creature_ids", []) or class_id not in borrowed_loadout.get("class_ids", []) or element_id not in borrowed_loadout.get("element_ids", []):
 		return
+	var class_fusion: Dictionary = class_fusion_catalog.get(class_fusion_id, {}) if not class_fusion_id.is_empty() else {}
+	var element_fusion: Dictionary = element_fusion_catalog.get(element_fusion_id, {}) if not element_fusion_id.is_empty() else {}
+	if not class_fusion_id.is_empty() and (not borrowed_loadout.get("class_fusions_allowed", false) or class_fusion.is_empty()):
+		return
+	if not element_fusion_id.is_empty() and (not borrowed_loadout.get("element_fusions_allowed", false) or element_fusion.is_empty()):
+		return
+	if not class_fusion.is_empty():
+		class_id = str(class_fusion.components[0])
+	if not element_fusion.is_empty():
+		element_id = str(element_fusion.components[0])
 	competitive_trial_original_species_index = player_species_index
 	competitive_trial_original_team_size = arena_team_size
 	competitive_trial_original_rival_index = int(rival_team[0].fighter_index)
@@ -1924,16 +1961,12 @@ func _start_competitive_trial() -> void:
 	var player_index := _fighter_index_for_id(selected_species_id)
 	var opponent_index := (player_index + 1) % arena_roster.size()
 	unified_capacity_normalization_enabled = true
-	_prepare_unified_capacity_roster(player_index, opponent_index, class_id, class_id, element_id, element_id)
+	_prepare_unified_capacity_roster(player_index, opponent_index, class_id, class_id, element_id, element_id, class_fusion, class_fusion, element_fusion, element_fusion)
 	player_species_index = player_index
 	player_team[0].fighter_index = player_index
 	player_team[0].id = str(arena_roster[player_index].id)
 	player_team[0].max_hp = float(arena_roster[player_index].max_hp)
 	_configure_rival_roster_fighter(opponent_index)
-	class_fused = false
-	element_fused = false
-	rival_class_fused = false
-	rival_element_fused = false
 	player_is_evolved = false
 	ai_only_mode = false
 	ai_blue_agent = null
@@ -1941,6 +1974,11 @@ func _start_competitive_trial() -> void:
 	_update_player_appearance()
 	_refresh_combatant_registry()
 	_reset_match()
+	class_fused = not class_fusion.is_empty()
+	element_fused = not element_fusion.is_empty()
+	rival_class_fused = class_fused
+	rival_element_fused = element_fused
+	_update_player_appearance()
 	player.position = Vector2(190.0, 270.0)
 	rival.position = Vector2(450.0, 270.0)
 	_close_competitive_loadout_popup()
@@ -1951,7 +1989,7 @@ func _start_competitive_trial() -> void:
 	if mode_button != null:
 		mode_button.disabled = true
 	competitive_trial_button.text = "EXIT TRIAL"
-	tournament_status_label.text = "NORMALIZED LOCAL MATCH · BORROWED %s / %s · NO XP" % [str(class_catalog[class_id].name).to_upper(), str(element_catalog[element_id].name).to_upper()]
+	tournament_status_label.text = "NORMALIZED LOCAL MATCH · %s / %s · NO XP" % [_active_class_name().to_upper(), _active_element_name().to_upper()]
 	tournament_status_label.visible = true
 	_update_hud()
 	queue_redraw()
