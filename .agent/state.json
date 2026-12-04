@@ -777,9 +777,11 @@
     "content/arena_matchmaking_rules.json": "b8cfbfc1b2b58c6949789c146c25a5b2ba3c15a778f211fe26985c484993e572",
     ".agent/evidence/ai-style-matrix-v22.json": "fad1b408318c216155f487e1d6788102213225bcfe0ee7dbdaef55ed69b50859",
     "assets/backgrounds/mosslight-grove-source.png": "26bcabb12486a3e84fcde56c1786f03d41f31a35a450633345f20923534e91e8",
-    "assets/backgrounds/mosslight-grove-background.png": "e0b8508c0f2589643f7e6da9bec2dfb719a4f005b4c94b687afcd112c91c0db1"
+    "assets/backgrounds/mosslight-grove-background.png": "e0b8508c0f2589643f7e6da9bec2dfb719a4f005b4c94b687afcd112c91c0db1",
+    "assets/backgrounds/mosslight-grove.provenance.json": "8d827431821a69e5ebaa6e4bd4bfd0834439ba55514a3810e1b837815a3bac4c",
+    "tools/process_mosslight_background.py": "3f50289cd2d8d261eddce10458d8e7fa21a98926ddc29e1e77f9018e82f8bb0e"
   },
-  "last_implementation_commit": "b396175",
+  "last_implementation_commit": "e7e749e",
   "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",
   "artifact_hashes": {
     "content/competitive_trial_rules.json": "9d92e13ce765109330a5d3742e8d47e14a5918964e8773df66c6a319cdf06a60",
@@ -809,7 +811,7 @@
     "session_id": 45099,
     "manifest": ".agent/evidence/ai-combat-benchmark-progress.json",
     "target_matches": 100000,
-    "last_observed_completed_matches": 9504,
-    "last_observed_utc": "2026-12-04 20:42:07 UTC"
+    "last_observed_completed_matches": 11232,
+    "last_observed_utc": "2026-12-04 20:43:52 UTC"
   }
 }
