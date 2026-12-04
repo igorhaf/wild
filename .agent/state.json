@@ -52,7 +52,7 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "fdf0811",
+  "last_checkpoint": "307d20e",
   "next_action": "Continue arena.multifighter_modes with tournaments and cooperative/competitive arena rule variants as scoped units. The specification still requires at least 16 original bosses, so add 15 more plus exploration and cooperative encounters; then continue all phases and acceptance gates.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
