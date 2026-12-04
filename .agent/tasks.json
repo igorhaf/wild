@@ -683,7 +683,7 @@
         "content/fusions.generated.json"
       ],
       "acceptance": "Implement the specified headless combat engine with stratified, reproducible style-diverse agents; test classes, elements and fusions without exhaustive enumeration; detect stalls and property violations; produce match matrices, win rates, damage/duration/ability metrics, confidence intervals where appropriate and anomaly reports; execute at least 100,000 complete combats. Current AI-only mirror tooling is preliminary diagnostic evidence only.",
-      "evidence": ".agent/evidence/ai-style-matrix-v1.md e ai-style-matrix-v1.json (baseline parcial v3); critério de 100.000 combates e cobertura integral pendentes"
+      "evidence": ".agent/evidence/ai-style-matrix-v1.md/json (baseline parcial v4); progressão/equipes e 100.000 partidas ainda pendentes"
     },
     {
       "id": "arena.competitive_casual_free_modes",
@@ -751,6 +751,23 @@
       ],
       "acceptance": "Executar especiais e efeitos de classe/elemento nos dois lados; registrar cura/interrupção; gerar matriz determinística de 144 combates com cobertura balanceada de 12 classes e 12 elementos, intervalos de Wilson e cobertura de 48 pares classe-elemento. Esta subunidade não conclui o laboratório: fusões, progressão, suporte funcional, anomalias e 100.000 partidas continuam pendentes.",
       "evidence": ".agent/evidence/ai-style-matrix-v1.md; make test; duas execuções byte-idênticas"
+    },
+    {
+      "id": "arena.combat_fusion_matrix_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.combat_agent_styles_v3",
+        "arena.combat_content_catalog"
+      ],
+      "files": [
+        "scripts/arena.gd",
+        "tools/run_ai_style_matrix.gd",
+        "tests/ai_only_smoke.gd",
+        ".agent/evidence/ai-style-matrix-v1.json",
+        ".agent/evidence/ai-style-matrix-v1.md"
+      ],
+      "acceptance": "Aplicar loadouts fundidos de classe e elemento simetricamente à arena AI-only dos dois lados; incluí-los no hash/telemetria; cobrir todas as 66 fusões de cada catálogo por amostragem determinística; detectar espelhos divergentes, partidas não resolvidas e IC marginais exploratórios. A unidade não conclui o laboratório nem aprova equilíbrio.",
+      "evidence": ".agent/evidence/ai-style-matrix-v1.md; make benchmark-styles duas vezes; make test"
     }
   ]
 }

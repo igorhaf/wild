@@ -59,3 +59,6 @@ Detalhes, comandos e hashes aprovados serão adicionados conforme cada unidade t
 
 
 - Laboratório de combate v3: arenas AI-only habilitam especiais e efeitos de classe/elemento nos dois lados; telemetria inclui cura, acertos, inícios e interrupções. A amostragem cíclica cobre 12 estilos, 12 classes e 12 elementos em 144 partidas completas, 48 pares classe-elemento × seis amostras. Matriz repetida duas vezes com JSON idêntico (`6546b63a145ff68d17626e9ae241703ff38c0e7f64b0518efcef3783c91f0508`); `make test` passou. Espelhos invariantes: 57/72. Ainda sem loadouts fundidos, progressão, equipe funcional para suporte, projétil de longa distância, 100.000 partidas ou gate de balanceamento.
+
+
+- Laboratório AI-only v4: o agente vermelho agora aplica loadouts fundidos com estatísticas, mecânicas e efeitos de elemento; hash de simulação e telemetria incluem os loadouts de ambos os lados. Matriz base + fusões: 288/288 completas, 66 fusões de classe e 66 elementais cobertas; 113/144 pares de espelho invariantes. Duas execuções idênticas (`ab4cf9845741569372f4b2273d01b671ded618e5262a46470df531e079d94257`), `make test` passou e replay fundido dos dois lados é determinístico. Sem progressão/equipes, suporte funcional, projétil ou 100.000 partidas; sem gate de balanceamento.

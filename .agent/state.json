@@ -49,7 +49,8 @@
     "arena.ai_attack_event_trace",
     "arena.combat_agent_styles_v1",
     "arena.combat_agent_styles_v2",
-    "arena.combat_agent_styles_v3"
+    "arena.combat_agent_styles_v3",
+    "arena.combat_fusion_matrix_v1"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -65,7 +66,7 @@
     "Pillow 10.2.0 for sprite separation"
   ],
   "last_checkpoint": "8e0de72",
-  "next_action": "Extend the combat lab with fused class/element loadouts, progression levels and real team-support scenarios; implement projectile-based long-range attacks and complete anomaly reporting, investigate 15/72 side-mirror divergences, then run at least 100,000 complete matches. Current 144-match stratified diagnostic is not sufficient to tune balance. Afterwards implement casual power bands, competitive budget normalization and warned free mode; all remaining spec requirements and PC builds remain mandatory.",
+  "next_action": "Add progression levels and real team compositions to the combat lab; implement ally-context support behavior and dedicated projectile actions for long_range; investigate the 31/144 side-mirror divergences and unadjusted interval flags without tuning from undersampled data; then execute at least 100,000 complete deterministic matches. No balance gate is approved. Afterwards implement casual power bands, competitive budget normalization and warned free mode; all remaining spec requirements and PC builds remain mandatory.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -107,7 +108,9 @@
     "make test after twelve-style combat agent and fast benchmark mode: eleven gameplay smokes plus asset/provenance and content validators",
     "ai_only_smoke: each of twelve styles completes against aggressive; blue and red combo-specialists connect a real chain; fast-mode outcome/telemetry/hash matches normal mode",
     "make benchmark-styles twice after two-sided class/element specials and stratified loadouts: 144 complete matches, 0 timeouts, 12 classes and 12 elements × 24 matches, 48 class-element pairs × 6 matches, JSON byte-identical SHA-256 6546b63a145ff68d17626e9ae241703ff38c0e7f64b0518efcef3783c91f0508",
-    "make test after combat-lab v3: Godot import, eleven gameplay smokes, asset/provenance and content validators"
+    "make test after combat-lab v3: Godot import, eleven gameplay smokes, asset/provenance and content validators",
+    "make benchmark-styles twice after symmetric class/element fusion loadouts and anomaly reporting: 288 complete matches per run, 0 timeouts, 66/66 class and elemental fusions covered, repeated JSON SHA-256 ab4cf9845741569372f4b2273d01b671ded618e5262a46470df531e079d94257",
+    "make test after fusion-aware AI-only simulation and loadout hashing: Godot import, eleven gameplay smokes, asset/provenance and content validators"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -192,7 +195,9 @@
     "All twelve named agent policies complete a real AI-only matchup; both sides can execute connected combo chains as combo_specialist; fast mode returns same telemetry and final state hash as regular mode.",
     "make test passed after dual-side combo specialist and benchmark mode integration.",
     "Stratified AI-only matrix: 144/144 complete, 0 timeouts; 12 class and 12 element coverage at n=24, 48 class-element pairs at n=6; 57/72 side-invariant, 15 divergent; repeated output byte-identical. Diagnostic only.",
-    "make test after combat-lab v3 passed: Godot import, eleven gameplay smokes, asset/provenance and content validators."
+    "make test after combat-lab v3 passed: Godot import, eleven gameplay smokes, asset/provenance and content validators.",
+    "Fusion-aware combat matrix: 288/288 complete, 0 timeouts; 66 class and 66 elemental fusions covered at n=4 or 6, plus base matrix; 113/144 side-mirror pairs invariant, 31 divergent; detector reports zero unresolved matches. Two runs byte-identical. Diagnostic only.",
+    "make test passed after symmetric fusion simulation; ai_only_smoke confirms repeatable fused class/element match and loadout IDs on both sides."
   ],
   "tests_failed": [
     "Transient GDScript type inference errors, canonical fusion-name key mismatch, evolution level mismatch and autoload identifier resolution in --script were corrected; all final make test checks passed.",
@@ -218,7 +223,8 @@
     "A shared tick-start attack-intent queue plus per-event trace did not remove the Ember/Amber mirror mismatch. The cause remains under investigation; no combat balance values were changed to force the expected result.",
     "First AI style-matrix runner attempt stopped at GDScript parse errors (loop scope and duplicate dictionary key); corrected before usable report.",
     "Initial opportunistic policy produced 12/12 timeouts because it could wait indefinitely for an opponent recovery/attack; added a deterministic bounded initiation cadence and reran the matrix to 60/60 completion.",
-    "Initial result comparison after enabling red-side combo scheduling differed from the pre-change matrix as expected because combat mechanics changed; the updated 144-match matrix was rerun twice and is byte-identical at the new hash."
+    "Initial result comparison after enabling red-side combo scheduling differed from the pre-change matrix as expected because combat mechanics changed; the updated 144-match matrix was rerun twice and is byte-identical at the new hash.",
+    "First expanded fusion matrix run failed its base class-element sample-count assertion because fusion records entered the base-pair ID set; scoped that set to base rows and reran successfully. Earlier test suite and final benchmark both pass."
   ],
   "evidence": [
     ".agent/evidence/arena-smoke-test.md",
@@ -316,7 +322,9 @@
     ".agent/checkpoints/0025-combat-agent-styles-v2.md",
     ".agent/evidence/ai-style-matrix-v1.md",
     ".agent/evidence/ai-style-matrix-v1.json",
-    ".agent/logs/ai-style-matrix.log"
+    ".agent/logs/ai-style-matrix.log",
+    ".agent/logs/ai-only-smoke.log",
+    ".agent/checkpoints/0027-combat-agent-fusion-lab.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -339,7 +347,8 @@
     "The shared AI-only attack queue and tick trace did not remove the Ember Fox/Amber Beetle mirror mismatch; startup, interruption, cooldown and KO ordering need deeper combat-resolution analysis.",
     "The 12 named policy identifiers now exist, but support is not connected to team-context observations; long_range has no projectile action; technical/control/adaptive are initial heuristics only.",
     "Latest 144-match baseline recorded 66 Amber, 47 Ember, 28 River and 3 Moss wins, with 14/72 mirrored pairs divergent. Four-species default-loadout sample is not a statistically supported balance result.",
-    "Combat-lab v3 covers 12 base classes/elements but no fusions, progression or team compositions; support has no functional ally behavior, long_range has no dedicated projectile, anomaly reporting is incomplete. Current diagnostic is 144 complete matches, 57/72 mirror invariant; 15 divergences remain. No balance gate and the required 100,000 matches are pending."
+    "Combat-lab v3 covers 12 base classes/elements but no fusions, progression or team compositions; support has no functional ally behavior, long_range has no dedicated projectile, anomaly reporting is incomplete. Current diagnostic is 144 complete matches, 57/72 mirror invariant; 15 divergences remain. No balance gate and the required 100,000 matches are pending.",
+    "Latest fusion-aware lab supersedes prior 144-match base-only counts: 288 matches, 31/144 side-mirror divergences, 28 unadjusted Wilson flags with n=4–6 for fusions. No level/progression or team scenarios; support still lacks actual ally behavior, long_range lacks a projectile, and 100,000 matches remain mandatory. These signals are not a balance gate."
   ],
   "blockers": [],
   "content_version": "0.1.0",
@@ -396,14 +405,14 @@
     ".agent/evidence/arena-boss-crowned-rootback-phase-1-1280x720.png": "e99e99bb0e97d4d08f83591fa69b7638741dbbb41d7e222ff3e567c5792d3aca",
     ".agent/evidence/arena-free-training-1280x720.png": "0d09a84770ae3ece1336598b9c9a9d1eb4b7645f47233f9d2dffc7997649e98b",
     ".agent/evidence/arena-coop-boss-1280x720.png": "35b51b97934f4cdf844418ceb3feedfd67957956478134c116411a05e24748d3",
-    "scripts/arena.gd": "f7c2e179262080d98ea4f2370c1ff19e1c7fc54576beae5254fb827a7f9ed8ae",
+    "scripts/arena.gd": "41b9c335a5375237d138d379b7c5fdf00b770c3d0bc6664aa76e92e8fcf08e87",
     "tests/team_arena_smoke.gd": "e18aa31d56e9ac0779fa1169b11270d0d727b28cfd7eb8adcd6c157a5faf158f",
     ".agent/evidence/cooperative-rootback-boss.md": "573184d7c13c02f4ff9bf09401ae5a75712b0f0ae16bcc53cf8e5f312c3ea2d5",
     "content/tournament_rules.json": "03db558c179896f884250b557f63127c48636ec07c7408c50d8693292a130af4",
     "scripts/tournament_bracket.gd": "e1834a2dad367e88611c90de4e7717ec0c2ec52e19eb9452067d1ad0155675a0",
     "tests/tournament_bracket_smoke.gd": "d95072f659a2ceeb216ecc2bae456c7a74d5b9a205e34b882d490a405de3e898",
     ".agent/evidence/tournament-bracket-v1.md": "43091a4b482227bb2a0c08a5786d5426877e2a0c4b25fff1f88e1c76cd356c0f",
-    "tests/ai_only_smoke.gd": "7d97679aeabb4e24a7fb99a16a477c5345a04b65defad13dc90bd086f1682608",
+    "tests/ai_only_smoke.gd": "c010538f4523cf46125d403808ea4d3d80b7ebbdac7e2c3ba9716bd6451a0655",
     "tools/capture_team_arena.gd": "70e0185f20e33262491c66e288efae260a99036acf228a4eb14cb5ffb9a23e4f",
     ".agent/evidence/arena-ai-only-1280x720.png": "1e4b992e6b2b940cb4c2a88e40d24672dd5cf7a50fffad382423aef96572905a",
     ".agent/evidence/ai-only-duel.md": "e7682291931c89cc1a341753165769a4973739e98dc827d585254408dc72e08e",
@@ -413,7 +422,7 @@
     ".agent/evidence/tournament-flow-v1_1.md": "76ac56d6d49e601b6fbe94856bb355d2614344d8474f6220967aa624b0abc84c",
     ".agent/evidence/ai-side-symmetry-telemetry.md": "586f4cb6a396e9abd75b14863c175975c546685d88bae9ba5f04e42286d6c97b",
     ".agent/checkpoints/0020-ai-side-symmetry-telemetry.md": "55f0299671cefcf31318f65f1f2cb216660b0ec2db176db4b4e6490aa807ce56",
-    ".agent/logs/ai-only-smoke.log": "49bc855ef7c868d072b6242a2a01a47b2d299d2adc2b07d2713ec387870b2e8b",
+    ".agent/logs/ai-only-smoke.log": "aabad3e32b67a0fcf0e708e0120c88ebc37ab31dc7e3cccba80687493572af50",
     "tools/run_ai_mirror_matrix.gd": "9089e5e6c8af836c7aea5d0506eb566571448a7fbcb1573b504188c3c1942801",
     ".agent/evidence/ai-mirror-matrix-v1.json": "dd675782898d0c2bec201a2385a4ed6abf70d1e96aed13314fb7000a550f2b30",
     ".agent/evidence/ai-mirror-matrix-v1.md": "235b031ca49d149247cb3b56e45f2e3299476ddba944dc7179337d4990b76fca",
@@ -422,17 +431,18 @@
     ".agent/checkpoints/0022-ai-mirror-tick-snapshots.md": "0a5170d1c8bc546c066f9f21adabcaab3e684810e46a6e5208de935c22e140f9",
     ".agent/checkpoints/0023-ai-attack-event-trace.md": "2b16ab49fefab404c6ff0a0f148700ba978758dc889e1fff179ba308987f7ec8",
     "scripts/combat_agent.gd": "b388557fcb3155fabef7b7577421757d0076c54cb544bccf6c35d4e296935d3c",
-    "tools/run_ai_style_matrix.gd": "0ca176bf3d2312ad891a1d981b9430d27e85f909c0cccced6b07a9b06d6e1012",
-    ".agent/evidence/ai-style-matrix-v1.json": "6546b63a145ff68d17626e9ae241703ff38c0e7f64b0518efcef3783c91f0508",
-    ".agent/evidence/ai-style-matrix-v1.md": "82101c81e7611cb358468c0a540b767d603b6cedca1670205474402e145a5122",
+    "tools/run_ai_style_matrix.gd": "964328bd2007bdef27f5e37355a539fb9c3595a5eefe82777cdba0604b7db722",
+    ".agent/evidence/ai-style-matrix-v1.json": "ab4cf9845741569372f4b2273d01b671ded618e5262a46470df531e079d94257",
+    ".agent/evidence/ai-style-matrix-v1.md": "4da37bbcacfd9e7366c9108bf6cbac705628e92808cfb92b0e9ef1ea064a47e0",
     ".agent/checkpoints/0024-combat-agent-styles.md": "39fa8f5c6d7ef7e711f468a0ec5a9cbb8923bf6b91c9a83c33ae423bb679790b",
-    "IMPLEMENTATION.md": "c5a101d7233c9714c398584351816813b47f99c72f93592529381b9e130eb7f8",
-    "PROGRESS.md": "0bf93279af7b22597163353cc20333742a8db97f4f977670f5dcb64ef03a2d52",
-    "RESUME.md": "6441a36360543cb83a50cf570cfbb8f9eb9898ce8d2488ac037d401718cbb255",
-    ".agent/tasks.json": "607caab303bf0e52047421d07a623ac6856638bb5585ef2cb3b1ee20b2973930",
+    "IMPLEMENTATION.md": "37b6096569fd3560f9d9383251200ff8d21fda6402339d51e133a866f3185052",
+    "PROGRESS.md": "0e0ec0072346db1e47392c1e86dfe045a3ed20776369768751e8138016f202e1",
+    "RESUME.md": "3ad34fe2a00af31732c50b58a2e5bb8568ce6c0e815afdd0088e2b1f93aa607d",
+    ".agent/tasks.json": "b71f350b050899a7de5db0b38e456934122ef344fdb591e82609f93b60ff31a0",
     ".agent/checkpoints/0025-combat-agent-styles-v2.md": "06b349a0a5d0709a28a8760b5073629ae8e2a9a92db8cd31b50a79f4df8c907c",
-    ".agent/logs/ai-style-matrix.log": "f2e5d9418fc73b69b23ce7410203c455552f7fc1390ea2f5639457094bc51434",
-    ".agent/checkpoints/0026-combat-agent-class-element-lab.md": "38a8a50a08439edff38b8918993c7dba8646ecdab5cd94e30401dc7807645d01"
+    ".agent/logs/ai-style-matrix.log": "18c320c24391ba6dbcb1a28f20dce4de4e524d5e98bcb4ac2fb5a2b719b86544",
+    ".agent/checkpoints/0026-combat-agent-class-element-lab.md": "38a8a50a08439edff38b8918993c7dba8646ecdab5cd94e30401dc7807645d01",
+    ".agent/checkpoints/0027-combat-agent-fusion-lab.md": "50b1d87eb6cc52818cb03f9aab24a26fd30388b21ce0ca94d7584a22e6d099be"
   },
-  "last_implementation_commit": "1831bc5"
+  "last_implementation_commit": "a9a4577"
 }
