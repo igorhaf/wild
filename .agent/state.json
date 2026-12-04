@@ -799,7 +799,7 @@
     "session_id": 28807,
     "manifest": ".agent/evidence/ai-combat-benchmark-progress.json",
     "target_matches": 100000,
-    "last_observed_completed_matches": 1296,
-    "last_observed_utc": "2026-12-04 20:28:42 UTC"
+    "last_observed_completed_matches": 2160,
+    "last_observed_utc": "2026-12-04 20:29:57 UTC"
   }
 }
