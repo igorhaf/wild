@@ -118,8 +118,13 @@ var player_special_duration := 0.0
 var player_special_windup := 0.0
 var player_special_impact := 0.0
 var player_special_pending := false
+var rival_special_cd := 0.0
+var rival_special_elapsed := 0.0
+var rival_special_duration := 0.0
+var rival_special_pending := false
 var player_hitstun_timer := 0.0
 var rival_hitstun_timer := 0.0
+var player_burn_tick := 0.0
 var player_attack_elapsed := 0.0
 var player_attack_duration := 0.0
 var player_attack_pending := false
@@ -297,6 +302,10 @@ func _class_attack_multiplier() -> float:
 		for mechanic in _active_class_mechanics():
 			if str(mechanic.id) == "momentum_rush":
 				multiplier *= 1.0 + float(mechanic.stack_damage) * float(berserker_stacks)
+	if rival_status_timers.has("reveal"):
+		for mechanic in _active_class_mechanics():
+			if str(mechanic.id) == "precision_mark":
+				multiplier *= float(mechanic.damage_multiplier)
 	return multiplier
 
 
@@ -344,11 +353,24 @@ func _tick_statuses(delta: float) -> void:
 		rival_burn_tick += delta
 		if rival_burn_tick >= 1.0 and rival_hp > 0.0:
 			rival_burn_tick -= 1.0
+			var previous_rival_hp := rival_hp
 			rival_hp = maxf(0.0, rival_hp - 2.0)
+			_telemetry_add("blue_damage", previous_rival_hp - rival_hp)
 			if rival_hp <= 0.0:
 				_evaluate_match_end()
 	else:
 		rival_burn_tick = 0.0
+	if player_status_timers.has("burn"):
+		player_burn_tick += delta
+		if player_burn_tick >= 1.0 and player_hp > 0.0:
+			player_burn_tick -= 1.0
+			var previous_hp := player_hp
+			player_hp = maxf(0.0, player_hp - 2.0)
+			_telemetry_add("red_damage", previous_hp - player_hp)
+			if player_hp <= 0.0:
+				_evaluate_match_end()
+	else:
+		player_burn_tick = 0.0
 	for status in player_status_timers.keys():
 		player_status_timers[status] = maxf(0.0, float(player_status_timers[status]) - delta)
 		if player_status_timers[status] <= 0.0:
@@ -360,7 +382,10 @@ func _apply_element_status(target: String, status: String) -> void:
 	match status:
 		"burn":
 			opposing[status] = 3.0
-			rival_burn_tick = 0.0
+			if target == "rival":
+				rival_burn_tick = 0.0
+			else:
+				player_burn_tick = 0.0
 		"slow", "stagger", "interrupt", "root", "blind", "reveal":
 			opposing[status] = 2.0
 		"push":
@@ -370,7 +395,9 @@ func _apply_element_status(target: String, status: String) -> void:
 			if target == "rival":
 				rival.position = rival.position.move_toward(player.position, 34.0)
 		"renew":
+			var previous_player_hp := player_hp
 			player_hp = minf(100.0, player_hp + 8.0)
+			_telemetry_add("blue_healing", player_hp - previous_player_hp)
 		"armor":
 			player_status_timers[status] = 4.0
 
@@ -440,7 +467,9 @@ func _apply_class_mechanic(mechanic: Dictionary, target_hit: bool, target: Dicti
 				player_status_timers["attuned"] = float(mechanic.duration)
 				special_cd = maxf(0.0, special_cd - float(mechanic.cooldown_refund))
 			"renewal_pulse":
+				var previous_player_hp := player_hp
 				player_hp = minf(100.0, player_hp + float(mechanic.heal))
+				_telemetry_add("blue_healing", player_hp - previous_player_hp)
 				player_status_timers.erase("burn")
 				player_status_timers.erase("slow")
 			"companion_echo":
@@ -527,6 +556,7 @@ func _simulate_tick(delta: float, input_snapshot: Dictionary) -> void:
 	_tick_player_jump(delta)
 	_tick_player_dash_animation(delta)
 	special_cd = maxf(0.0, special_cd - delta)
+	rival_special_cd = maxf(0.0, rival_special_cd - delta)
 	player_hitstun_timer = maxf(0.0, player_hitstun_timer - delta)
 	rival_hitstun_timer = maxf(0.0, rival_hitstun_timer - delta)
 	if player_attack_flash <= 0.0 and player_attack_cd <= 0.0:
@@ -541,6 +571,7 @@ func _simulate_tick(delta: float, input_snapshot: Dictionary) -> void:
 	_tick_player_attack_animation(delta)
 	_tick_rival_attack_animation(delta)
 	_tick_player_special(delta)
+	_tick_rival_special(delta)
 	_tick_statuses(delta)
 	if not ended:
 		_update_player(delta)
@@ -629,7 +660,7 @@ func _simulation_state_hash() -> String:
         "survival": [survival_mode, survival_wave_index, _quantize_sim_value(survival_damage_multiplier), survival_wave_pending],
 		"boss": [boss_challenge_mode, boss_phase, boss_attack_cycle, _quantize_sim_value(boss_attack_cooldown), _quantize_sim_value(boss_telegraph_remaining), boss_telegraph_pattern, _quantize_sim_value(boss_vulnerable_timer)],
 		"cooperative_boss": cooperative_boss_mode,
-		"ai_only": [ai_only_mode, str(ai_blue_agent.style_id) if ai_blue_agent != null else "", str(ai_red_agent.style_id) if ai_red_agent != null else "", int(ai_blue_agent.rng.state) if ai_blue_agent != null else 0, int(ai_red_agent.rng.state) if ai_red_agent != null else 0],
+		"ai_only": [ai_only_mode, str(ai_blue_agent.style_id) if ai_blue_agent != null else "", str(ai_red_agent.style_id) if ai_red_agent != null else "", int(ai_blue_agent.rng.state) if ai_blue_agent != null else 0, int(ai_red_agent.rng.state) if ai_red_agent != null else 0, _quantize_sim_value(rival_special_cd), rival_special_pending, _quantize_sim_value(rival_special_elapsed), _quantize_sim_value(player_burn_tick)],
 		"training": [free_training_mode, _quantize_sim_value(training_dummy_recovery_timer), _quantize_sim_value(training_damage_total), training_best_combo],
 		"cooldowns": [_quantize_sim_value(player_attack_cd), _quantize_sim_value(rival_attack_cd), _quantize_sim_value(dash_cd), _quantize_sim_value(special_cd)],
 		"hitstun": [_quantize_sim_value(player_hitstun_timer), _quantize_sim_value(rival_hitstun_timer)],
@@ -1065,9 +1096,12 @@ func _queue_ai_only_command() -> void:
 	if target.is_empty():
 		return
 	var attack_box := _make_melee_hitbox(player.position, player_facing, float(_current_fighter().reach), 56.0)
-	var observation := {"direction":ai_only_rival_snapshot_position - player.position, "distance":player.position.distance_to(ai_only_rival_snapshot_position), "in_attack_range":attack_box.intersects(_make_hurtbox(ai_only_rival_snapshot_position)), "attack_ready":(player_attack_cd <= 0.0 and player_attack_flash <= 0.0) or combo_ready, "combo_ready":combo_ready, "opponent_attacking":rival_attack_flash > 0.0, "opponent_recovering":rival_hitstun_timer > 0.0 or rival_knockdown_timer > 0.0, "tick":simulation_tick}
+	var distance := player.position.distance_to(ai_only_rival_snapshot_position)
+	var observation := {"direction":ai_only_rival_snapshot_position - player.position, "distance":distance, "in_attack_range":attack_box.intersects(_make_hurtbox(ai_only_rival_snapshot_position)), "attack_ready":(player_attack_cd <= 0.0 and player_attack_flash <= 0.0) or combo_ready, "combo_ready":combo_ready, "special_ready":special_cd <= 0.0 and special_flash <= 0.0, "in_special_range":distance <= _special_range(), "opponent_attacking":rival_attack_flash > 0.0, "opponent_recovering":rival_hitstun_timer > 0.0 or rival_knockdown_timer > 0.0, "tick":simulation_tick}
 	var decision: Dictionary = ai_blue_agent.decide(observation)
-	if bool(decision.attack):
+	if bool(decision.special):
+		_queue_combat_command({"action":"special"})
+	elif bool(decision.attack):
 		_queue_combat_command({"action":"light", "vertical":0})
 
 
@@ -1083,16 +1117,28 @@ func _ai_player_combo_ready() -> bool:
 func _queue_ai_only_rival_command() -> void:
 	if ended or rival_hp <= 0.0 or rival_hitstun_timer > 0.0 or rival_knockdown_timer > 0.0:
 		return
+	if rival_special_pending:
+		return
 	var combo_ready := _ai_rival_combo_ready()
-	if (rival_attack_flash > 0.0 and not combo_ready) or (rival_attack_cd > 0.0 and not combo_ready):
+	var attack_available := (rival_attack_cd <= 0.0 and rival_attack_flash <= 0.0) or combo_ready
+	var special_available := rival_special_cd <= 0.0 and rival_attack_flash <= 0.0
+	if not attack_available and not special_available:
 		return
 	var fighter: Dictionary = arena_roster[int(rival_team[0].fighter_index)]
 	var offset := ai_only_player_snapshot_position - ai_only_rival_snapshot_position
 	var facing := signf(offset.x) if not is_zero_approx(offset.x) else (-1.0 if rival_sprite.flip_h else 1.0)
 	var attack_box := _make_melee_hitbox(ai_only_rival_snapshot_position, facing, float(fighter.reach), 56.0)
 	var in_attack_range := attack_box.intersects(_make_hurtbox(ai_only_player_snapshot_position))
-	var observation := {"direction":offset, "distance":offset.length(), "in_attack_range":in_attack_range, "attack_ready":(rival_attack_cd <= 0.0 and rival_attack_flash <= 0.0) or combo_ready, "combo_ready":combo_ready, "opponent_attacking":player_attack_flash > 0.0, "opponent_recovering":player_hitstun_timer > 0.0 or player_knockdown_timer > 0.0, "tick":simulation_tick}
+	var distance := offset.length()
+	var observation := {"direction":offset, "distance":distance, "in_attack_range":in_attack_range, "attack_ready":attack_available, "combo_ready":combo_ready, "special_ready":special_available, "in_special_range":distance <= _rival_special_range(fighter), "opponent_attacking":player_attack_flash > 0.0, "opponent_recovering":player_hitstun_timer > 0.0 or player_knockdown_timer > 0.0, "tick":simulation_tick}
 	var decision: Dictionary = ai_red_agent.decide(observation)
+	if bool(decision.special) and special_available:
+		rival_special_cd = 4.0
+		rival_special_elapsed = 0.0
+		rival_special_duration = 0.76
+		rival_special_pending = true
+		_telemetry_add("red_special_starts", 1)
+		return
 	if not bool(decision.attack):
 		return
 	var combo_profile: Dictionary = fighter.combo_profile
@@ -1178,6 +1224,7 @@ func _spawn_survival_wave(wave_number: int) -> void:
 	rival.position = Vector2(470.0, 270.0)
 	rival_status_timers.clear()
 	rival_burn_tick = 0.0
+	player_burn_tick = 0.0
 	rival_hitstun_timer = 0.0
 	rival_knockdown_timer = 0.0
 	rival_recovery_invulnerability_timer = 0.0
@@ -1939,7 +1986,7 @@ func _update_player(delta: float) -> void:
 		player_is_running = false
 		return
 	var direction := player_input_direction
-	if player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding or player_hitstun_timer > 0.0 or counter_attack_flash > 0.0 or player_knockdown_timer > 0.0:
+	if player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding or player_hitstun_timer > 0.0 or counter_attack_flash > 0.0 or player_knockdown_timer > 0.0 or player_status_timers.has("stagger") or player_status_timers.has("interrupt") or player_status_timers.has("root") or player_status_timers.has("blind"):
 		direction = Vector2.ZERO
 	if direction.length_squared() > 0.0:
 		player_has_engaged = true
@@ -1949,7 +1996,8 @@ func _update_player(delta: float) -> void:
 	player_is_moving = not direction.is_zero_approx()
 	player_is_running = player_is_moving and player_run_requested and player_air_height <= 0.0
 	var run_multiplier := float(_current_fighter().get("run_multiplier", 1.6)) if player_is_running else 1.0
-	player.position += direction * float(_current_fighter().speed) * _class_movement_multiplier() * run_multiplier * delta
+	var status_mobility_multiplier := 0.55 if player_status_timers.has("slow") else 1.0
+	player.position += direction * float(_current_fighter().speed) * _class_movement_multiplier() * run_multiplier * status_mobility_multiplier * delta
 	player.position = Vector2(
 		clampf(player.position.x, ARENA_RECT.position.x + 25.0, ARENA_RECT.end.x - 25.0),
 		clampf(player.position.y, ARENA_RECT.position.y + 32.0, ARENA_RECT.end.y - 5.0)
@@ -2008,7 +2056,7 @@ func _update_rival(delta: float) -> void:
 	var attack_box := _make_melee_hitbox(rival.position, rival_facing, rival_reach, 58.0)
 	var target_box := _make_hurtbox(target_position)
 	var can_strike := attack_box.intersects(target_box)
-	if rival_knockdown_timer > 0.0 or rival_hitstun_timer > 0.0:
+	if rival_knockdown_timer > 0.0 or rival_hitstun_timer > 0.0 or rival_special_pending:
 		pass
 	elif (rival_status_timers.has("stagger") or rival_status_timers.has("interrupt") or rival_status_timers.has("root") or rival_status_timers.has("blind")):
 		pass
@@ -2018,6 +2066,8 @@ func _update_rival(delta: float) -> void:
 		if ai_only_mode:
 			var class_stats: Dictionary = class_catalog[str(rival_fighter.class_id)].stats
 			var mobility_multiplier := clampf(1.0 + (float(class_stats.mobility) - 3.0) * 0.018, 0.94, 1.06)
+			if rival_status_timers.has("adaptive") and str(class_catalog[str(rival_fighter.class_id)].special_mechanic.id) == "adaptive_hide":
+				mobility_multiplier *= float(class_catalog[str(rival_fighter.class_id)].special_mechanic.speed_multiplier)
 			var movement_observation := {"direction":offset, "distance":distance, "in_attack_range":can_strike, "attack_ready":rival_attack_cd <= 0.0, "opponent_attacking":player_attack_flash > 0.0, "opponent_recovering":player_hitstun_timer > 0.0 or player_knockdown_timer > 0.0, "tick":simulation_tick}
 			var movement_decision: Dictionary = ai_red_agent.decide(movement_observation)
 			var run_multiplier := float(rival_fighter.get("run_multiplier", 1.6)) if bool(movement_decision.run) else 1.0
@@ -2277,7 +2327,7 @@ func _update_fighter_animation(fighter: Node2D, sprite: Sprite2D, delta: float, 
 
 
 func _player_attack(heavy: bool = false, vertical_direction: int = 0) -> void:
-	if ended or player_hp <= 0.0 or player_hitstun_timer > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding or counter_attack_flash > 0.0 or player_knockdown_timer > 0.0:
+	if ended or player_hp <= 0.0 or player_hitstun_timer > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding or counter_attack_flash > 0.0 or player_knockdown_timer > 0.0 or player_status_timers.has("stagger") or player_status_timers.has("interrupt") or player_status_timers.has("root") or player_status_timers.has("blind"):
 		return
 	var combo_profile: Dictionary = _current_fighter().combo_profile
 	if player_attack_flash > 0.0:
@@ -2311,6 +2361,11 @@ func _player_attack(heavy: bool = false, vertical_direction: int = 0) -> void:
 
 func _tick_player_attack_animation(delta: float) -> void:
 	if player_attack_flash <= 0.0:
+		return
+	if player_attack_pending and (player_status_timers.has("stagger") or player_status_timers.has("interrupt") or player_status_timers.has("root") or player_status_timers.has("blind")):
+		player_attack_pending = false
+		player_attack_flash = 0.0
+		player_attack_connected = false
 		return
 	var previous_elapsed := player_attack_elapsed
 	player_attack_elapsed = minf(player_attack_duration, player_attack_elapsed + delta)
@@ -2403,12 +2458,107 @@ func _resolve_rival_melee_impact() -> void:
 		rival_berserker_stacks = mini(int(class_catalog[str(rival_fighter.class_id)].special_mechanic.max_stacks), rival_berserker_stacks + 1)
 
 
+func _rival_special_range(fighter: Dictionary) -> float:
+	var multiplier := 1.0
+	var mechanic: Dictionary = class_catalog[str(fighter.class_id)].special_mechanic
+	if str(mechanic.id) == "elemental_wave":
+		multiplier *= float(mechanic.area_multiplier)
+	elif str(mechanic.id) == "aiming_arc":
+		multiplier *= float(mechanic.range_multiplier)
+	return 160.0 * multiplier
+
+
+func _tick_rival_special(delta: float) -> void:
+	if not rival_special_pending:
+		return
+	var previous_elapsed := rival_special_elapsed
+	rival_special_elapsed = minf(rival_special_duration, rival_special_elapsed + delta)
+	if previous_elapsed < 0.24 and rival_special_elapsed >= 0.24:
+		_resolve_rival_special_impact()
+	if rival_special_elapsed >= rival_special_duration:
+		rival_special_pending = false
+
+
+func _resolve_rival_special_impact() -> void:
+	if not rival_special_pending:
+		return
+	var fighter: Dictionary = arena_roster[int(rival_team[0].fighter_index)]
+	var class_data: Dictionary = class_catalog[str(fighter.class_id)]
+	var element_data: Dictionary = element_catalog[str(fighter.element_id)]
+	var distance := rival.position.distance_to(player.position)
+	var target_hit := player_hp > 0.0 and distance <= _rival_special_range(fighter)
+	if target_hit:
+		_telemetry_add("red_special_hits", 1)
+		var class_multiplier := _class_attack_multiplier_for_fighter(fighter)
+		var element_multiplier := 0.96 + float(element_data.power) * 0.01
+		var special_multiplier := 0.9 if str(class_data.special_mechanic.id) == "aiming_arc" else 1.0
+		var special_damage := float(fighter.special_damage) * class_multiplier * element_multiplier * special_multiplier
+		if str(class_data.special_mechanic.id) == "momentum_rush":
+			var berserker: Dictionary = class_data.special_mechanic
+			special_damage *= 1.0 + float(berserker.stack_damage) * float(rival_berserker_stacks)
+		_damage_player(special_damage, rival.position, 1.0, 0.16)
+		_apply_rival_element_status(str(element_data.status))
+		_apply_rival_class_special(class_data.special_mechanic)
+
+
+func _apply_rival_element_status(status: String) -> void:
+	match status:
+		"burn", "slow", "stagger", "interrupt", "root", "blind", "reveal":
+			player_status_timers[status] = 3.0 if status == "burn" else 2.0
+			if status == "burn":
+				player_burn_tick = 0.0
+		"push":
+			player.position.x = clampf(player.position.x - signf(player.position.x - rival.position.x) * 30.0, ARENA_RECT.position.x + 25.0, ARENA_RECT.end.x - 25.0)
+		"pull":
+			player.position = player.position.move_toward(rival.position, 34.0)
+		"renew":
+			var previous_rival_hp := rival_hp
+			rival_hp = minf(float(rival_team[0].max_hp), rival_hp + 8.0)
+			_telemetry_add("red_healing", rival_hp - previous_rival_hp)
+		"armor":
+			rival_status_timers[status] = 4.0
+
+
+func _apply_rival_class_special(mechanic: Dictionary) -> void:
+	match str(mechanic.id):
+		"impact_surge":
+			_damage_player(float(mechanic.bonus_damage), rival.position, float(mechanic.knockback_bonus) / 18.0)
+		"guard_pulse":
+			rival_status_timers["armor"] = float(mechanic.duration)
+		"precision_mark":
+			player_status_timers["reveal"] = float(mechanic.reveal_duration)
+		"attunement":
+			rival_status_timers["attuned"] = float(mechanic.duration)
+			rival_special_cd = maxf(0.0, rival_special_cd - float(mechanic.cooldown_refund))
+		"renewal_pulse":
+			var previous_rival_hp := rival_hp
+			rival_hp = minf(float(rival_team[0].max_hp), rival_hp + float(mechanic.heal))
+			_telemetry_add("red_healing", rival_hp - previous_rival_hp)
+			rival_status_timers.erase("burn")
+			rival_status_timers.erase("slow")
+		"companion_echo":
+			_damage_player(float(mechanic.echo_damage), rival.position, 0.5, 0.12)
+		"momentum_rush":
+			rival_berserker_stacks = mini(int(mechanic.max_stacks), rival_berserker_stacks + 1)
+		"feint_step":
+			rival.position.x = clampf(rival.position.x - signf(player.position.x - rival.position.x) * float(mechanic.reposition_distance), ARENA_RECT.position.x + 25.0, ARENA_RECT.end.x - 25.0)
+			rival_recovery_invulnerability_timer = float(mechanic.invulnerability)
+		"zone_shift":
+			player_status_timers["root"] = float(mechanic.root_duration)
+		"adaptive_hide":
+			rival_status_timers["adaptive"] = float(mechanic.duration)
+
+
 func _class_attack_multiplier_for_fighter(fighter: Dictionary) -> float:
 	var class_data: Dictionary = class_catalog[str(fighter.class_id)]
 	var multiplier := clampf(1.0 + (float(class_data.stats.attack) - 3.0) * 0.035, 0.9, 1.1)
 	var mechanic: Dictionary = class_data.special_mechanic
 	if str(mechanic.id) == "momentum_rush":
 		multiplier *= 1.0 + float(mechanic.stack_damage) * float(rival_berserker_stacks)
+	if str(mechanic.id) == "attunement" and rival_status_timers.has("attuned"):
+		multiplier *= float(mechanic.damage_multiplier)
+	if str(mechanic.id) == "precision_mark" and player_status_timers.has("reveal"):
+		multiplier *= float(mechanic.damage_multiplier)
 	return multiplier
 
 
@@ -2421,6 +2571,9 @@ func _perform_counterattack(target: Dictionary = {}) -> void:
 	counter_window_timer = 0.0
 	counter_attack_flash = 0.24
 	player_guarding = false
+	if rival_special_pending:
+		_telemetry_add("red_special_interruptions", 1)
+		rival_special_pending = false
 	rival_attack_pending = false
 	rival_attack_flash = 0.0
 	if target.is_empty():
@@ -2448,7 +2601,7 @@ func _make_hurtbox(position: Vector2) -> Rect2:
 
 
 func _player_special() -> void:
-	if ended or player_hp <= 0.0 or player_hitstun_timer > 0.0 or special_cd > 0.0 or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding or counter_attack_flash > 0.0 or player_knockdown_timer > 0.0:
+	if ended or player_hp <= 0.0 or player_hitstun_timer > 0.0 or special_cd > 0.0 or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding or counter_attack_flash > 0.0 or player_knockdown_timer > 0.0 or player_status_timers.has("stagger") or player_status_timers.has("interrupt") or player_status_timers.has("root") or player_status_timers.has("blind"):
 		return
 	player_has_engaged = true
 	_telemetry_add("blue_special_starts", 1)
@@ -2463,6 +2616,10 @@ func _player_special() -> void:
 
 func _tick_player_special(delta: float) -> void:
 	if not player_special_pending:
+		return
+	if player_status_timers.has("stagger") or player_status_timers.has("interrupt") or player_status_timers.has("root") or player_status_timers.has("blind"):
+		player_special_pending = false
+		special_flash = 0.0
 		return
 	var previous_elapsed := player_special_elapsed
 	player_special_elapsed = minf(player_special_duration, player_special_elapsed + delta)
@@ -2589,6 +2746,9 @@ func _update_player_appearance() -> void:
 func _damage_rival(amount: float, knockback: float, hitstun: float = 0.16, impact_kind: String = "light") -> void:
 	if rival_hp <= 0.0:
 		return
+	if rival_special_pending:
+		_telemetry_add("red_special_interruptions", 1)
+		rival_special_pending = false
 	if free_training_mode and training_dummy_recovery_timer > 0.0:
 		return
 	if rival_knockdown_timer > 0.0 or rival_recovery_invulnerability_timer > 0.0:
@@ -2601,6 +2761,13 @@ func _damage_rival(amount: float, knockback: float, hitstun: float = 0.16, impac
 			boss_vulnerable_timer = 1.15
 	if rival_status_timers.has("reveal"):
 		amount *= 1.25
+	if rival_status_timers.has("armor") or rival_status_timers.has("adaptive"):
+		var defense_mechanic: Dictionary = class_catalog[str(arena_roster[int(rival_team[0].fighter_index)].class_id)].special_mechanic
+		var reduction := float(defense_mechanic.get("damage_reduction", 0.25))
+		if rival_status_timers.has("armor"):
+			amount *= 1.0 - clampf(reduction, 0.0, 0.8)
+		elif str(defense_mechanic.id) == "adaptive_hide":
+			amount *= 1.0 - clampf(reduction, 0.0, 0.8)
 	var previous_hp := rival_hp
 	rival_hp = maxf(0.0, rival_hp - amount)
 	_telemetry_add("blue_damage", previous_hp - rival_hp)
@@ -2638,6 +2805,7 @@ func _damage_player(amount: float, source_position: Vector2 = Vector2.INF, knock
 	if dash_invulnerability_timer > 0.0 or player_knockdown_timer > 0.0 or player_recovery_invulnerability_timer > 0.0:
 		return
 	if player_special_pending:
+		_telemetry_add("blue_special_interruptions", 1)
 		player_special_pending = false
 		special_flash = 0.0
 	var source_is_rival := source_position == Vector2.INF or source_position == rival.position
@@ -2727,12 +2895,16 @@ func _reset_match() -> void:
 		"blue_guard_ticks": 0,
 		"blue_special_starts": 0,
 		"blue_special_hits": 0,
+		"blue_special_interruptions": 0,
 		"blue_damage": 0.0,
+		"blue_healing": 0.0,
 		"red_attack_starts": 0,
 		"red_hits": 0,
 		"red_special_starts": 0,
 		"red_special_hits": 0,
-		"red_damage": 0.0
+		"red_special_interruptions": 0,
+		"red_damage": 0.0,
+		"red_healing": 0.0
 	}
 	player_hp = 100.0
 	rival_hp = float(rival_team[0].max_hp) if boss_challenge_mode and not rival_team.is_empty() else 100.0
@@ -2742,6 +2914,7 @@ func _reset_match() -> void:
 	rival_status_timers.clear()
 	player_status_timers.clear()
 	rival_burn_tick = 0.0
+	player_burn_tick = 0.0
 	player.position = Vector2(190.0, 270.0)
 	rival.position = Vector2(475.0, 294.0) if boss_challenge_mode else Vector2(470.0, 270.0)
 	for combatant in player_team + rival_team:
@@ -2799,6 +2972,10 @@ func _reset_match() -> void:
 	player_special_duration = 0.0
 	player_special_pending = false
 	special_flash = 0.0
+	rival_special_cd = 0.0
+	rival_special_elapsed = 0.0
+	rival_special_duration = 0.0
+	rival_special_pending = false
 	rival_attack_resolved = false
 	player_hit_flash = 0.0
 	rival_hit_flash = 0.0
