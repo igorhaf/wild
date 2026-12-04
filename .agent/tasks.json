@@ -1116,6 +1116,22 @@
       ],
       "acceptance": "Apply one exact 45-point bounded-water-filling vector across the fifteen configured dimensions to both sides and all AI-lab loadouts using creature, class, element and fusion sources. Wire every rating into runtime combat, hash auditable source/effective state, disable the partial pools in this lab only, and cover effects with a dedicated smoke. Run make test and two byte-identical 432-match matrices. Keep equipment/progression sources, client competitive modes, balance and full acceptance gates pending.",
       "evidence": ".agent/evidence/unified-loadout-capacity-runtime-v1.md/json; ai-style-matrix v18; make test"
+    },
+    {
+      "id": "arena.competitive_borrowed_loadout_local_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.unified_capacity_runtime_v1"
+      ],
+      "files": [
+        "content/competitive_trial_rules.json",
+        "scripts/arena.gd",
+        "tools/validate_content.py",
+        "tests/competitive_borrowed_loadout_smoke.gd",
+        "Makefile"
+      ],
+      "acceptance": "Add a separate local human-vs-AI normalized arena entry. Let the player borrow any current starter creature, class and element; give the opponent a mirrored borrowed power configuration; apply the existing 45-point/15-dimension normalization to both fighters; disable progression rewards and lock disallowed loadout changes; preserve the public unranked exhibition tournament. Verify real combat, choices, both sums/bounds, profile isolation, exit restoration of creature/team selection, fusion/evolution flags and rival selection, content validation and full regression suite. Keep fusions, equipment, progression sources, online matchmaking, ranked balance and full spec gates pending.",
+      "evidence": ".agent/evidence/competitive-borrowed-loadout-local-v1.md/json; .agent/evidence/arena-competitive-loadout-1280x720.png; matrix v19; make test"
     }
   ]
 }

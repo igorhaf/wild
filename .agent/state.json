@@ -68,7 +68,8 @@
     "arena.creature_dps_invulnerability_capacity_v1",
     "arena.creature_energy_capacity_v1",
     "arena.unified_capacity_projection_v1",
-    "arena.unified_capacity_runtime_v1"
+    "arena.unified_capacity_runtime_v1",
+    "arena.competitive_borrowed_loadout_local_v1"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -83,8 +84,8 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0045-unified-loadout-capacity-runtime.md",
-  "next_action": "Integrate borrowed competitive loadouts into client tournament/casual/free modes; define and collect equipment and progression sources in the same 15-dimension per-combatant 45-point vector, with deterministic strata and runtime/hash smokes. Then expand the AI lab to at least 100,000 complete matches, analyze balance without pre-approving gates, and continue all remaining PROJECT_SPEC phases and packaging.",
+  "last_checkpoint": "0046-competitive-borrowed-loadout-local.md",
+  "next_action": "Add fused class/element configurations to the local borrowed-loadout draft, then map equipment and progression sources into the existing 15-dimension 45-point vector with explicit deterministic strata and runtime/hash smokes. Integrate casual/free/online competitive modes, extend the lab to at least 100,000 complete matches, analyze balance without approval shortcuts, and continue remaining PROJECT_SPEC phases and packaging.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -175,7 +176,11 @@
     "make test after unified per-loadout runtime integration (Godot import, gameplay smokes including unified_capacity_runtime_smoke, asset and content validators)",
     "unified_capacity_runtime_smoke: 15 dimensions, both sides, class/element fusions, 45-point bounds/conservation, runtime mappings for combat/healing/energy and deterministic hash",
     "make benchmark-styles twice: 432/432 complete each, 288 duels and 144 team bouts, zero unresolved; exact JSON SHA-256 5dd3fb1656968b124fe8f4733ae6636d1f2b2e2391ea1f1609b0a351bbb2af0e",
-    "preserved the preceding AI-style report as matrix v17 before generating matrix v18"
+    "preserved the preceding AI-style report as matrix v17 before generating matrix v18",
+    "make test after local borrowed competitive loadout UI and human-vs-AI path (Godot import, gameplay smokes, content and asset validators)",
+    "competitive_borrowed_loadout_smoke: all draft choices, mirrored AI configuration, both 45-point normalized sides, actual attacks, profile/progression isolation and state restoration",
+    "OpenGL 1280x720 capture of the borrowed-loadout panel, visually inspected",
+    "make benchmark-styles twice after adding the versioned local competitive trial rules hash: 432/432 matches each, exact JSON SHA-256 787b0d54f74eb3ed7065563b64c54d241ba37b5d2df95b62e5827cfc0a8a4b2e"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -304,7 +309,12 @@
     "make test after unified per-loadout capacity runtime integration",
     "unified_capacity_runtime_smoke: all fifteen runtime dimensions and fusion mappings, both sides, healing, energy and deterministic state hash",
     "make benchmark-styles twice: 432/432 complete, byte-identical SHA-256 5dd3fb1656968b124fe8f4733ae6636d1f2b2e2391ea1f1609b0a351bbb2af0e",
-    "validate_assets.py and validate_content.py after unified source schema validation"
+    "validate_assets.py and validate_content.py after unified source schema validation",
+    "make test after local competitive borrowed-loadout trial",
+    "competitive_borrowed_loadout_smoke: draft, normalized human-vs-AI combat, no progression rewards and restoration",
+    "OpenGL 1280x720 competitive loadout capture reviewed",
+    "make benchmark-styles twice: 432/432 complete and byte-identical SHA-256 787b0d54f74eb3ed7065563b64c54d241ba37b5d2df95b62e5827cfc0a8a4b2e",
+    "Rerun make test after fixing competitive-trial exit ordering; competitive_borrowed_loadout_smoke and full suite passed with pre-trial fusion state restored after _reset_match"
   ],
   "tests_failed": [
     "Transient GDScript type inference errors, canonical fusion-name key mismatch, evolution level mismatch and autoload identifier resolution in --script were corrected; all final make test checks passed.",
@@ -337,7 +347,8 @@
     "Decision trace compaction initially attempted to append packed arrays to a TypedArray[Dictionary], producing runtime type-validation errors; trace storage changed to an untyped Array and the final repeated trace runs passed.",
     "First full test pass after enabling class stats exposed raw-damage assumptions in arena, stagger and team KO fixtures; assertions were updated to include defender mitigation and one-shot fixture damage. Focused and subsequent full make test passed.",
     "Initial class-stat runtime matrix exposed stale expected raw damage/stagger and KO fixture values; updated assertions to include defender mitigation, then focused/full suites passed. One control smoke fixture temporarily retained Controller on the defender; restored its class before subsequent impact checks.",
-    "Initial focused smoke exposed missing generic handling for energy economy multipliers and the matrix runner had mixed indentation; both were corrected, then focused smoke, make test and repeated matrix passed."
+    "Initial focused smoke exposed missing generic handling for energy economy multipliers and the matrix runner had mixed indentation; both were corrected, then focused smoke, make test and repeated matrix passed.",
+    "Initial draft smoke used a stale PopupPanel child path; it now calls the named start button reference. Initial visual capture showed excess background bleed; an opaque framed panel and dim backdrop were added, recaptured and visually reviewed."
   ],
   "evidence": [
     ".agent/evidence/arena-smoke-test.md",
@@ -482,7 +493,16 @@
     ".agent/evidence/ai-style-matrix-v18.json",
     ".agent/checkpoints/0045-unified-loadout-capacity-runtime.md",
     ".agent/logs/unified-capacity-runtime-smoke.log",
-    ".agent/logs/ai-style-matrix-repeat.log"
+    ".agent/logs/ai-style-matrix-repeat.log",
+    ".agent/evidence/competitive-borrowed-loadout-local-v1.md",
+    ".agent/evidence/competitive-borrowed-loadout-local-v1.json",
+    ".agent/evidence/ai-style-matrix-v19.md",
+    ".agent/evidence/ai-style-matrix-v19.json",
+    ".agent/evidence/arena-competitive-loadout-1280x720.png",
+    ".agent/checkpoints/0046-competitive-borrowed-loadout-local.md",
+    ".agent/logs/competitive-borrowed-loadout-smoke.log",
+    ".agent/logs/ai-style-matrix-competitive-client-run1.log",
+    ".agent/logs/ai-style-matrix-competitive-client-run2.log"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -514,7 +534,8 @@
     "Competitive capacity exists only as separate class and creature pools in the AI lab. Energy now has a per-species reserve and runtime rating; there is still no unified 15-dimension model, borrowed-loadout client mode or evidence for human PvP fairness across progression/equipment/fusions/teams.",
     "Class effects changed the matrix materially but did not resolve the side advantage: current diagnostic duels have 168 red/120 blue wins; teams 92 red/52 blue. Coefficients are provisional and no normalization or balance gate is approved.",
     "The partial class 15-point and creature 30-point lab pools still do not implement the specification capacity model or production competitive mode. Current diagnostic duels favor red 168–120 and teams red 85–59; no balance gate approved.",
-    "Unified 45-point capacity is integrated only in the AI-only combat lab with species/class/element/fusion sources; equipment, progression, client competitive borrowed loadouts, 100,000-match sampling, balance approval and final packaging remain pending."
+    "Unified 45-point capacity is integrated only in the AI-only combat lab with species/class/element/fusion sources; equipment, progression, client competitive borrowed loadouts, 100,000-match sampling, balance approval and final packaging remain pending.",
+    "Local borrowed-loadout trial currently permits only base class/element configurations; class/element fusions, equipment/progression capacity sources, casual/free/online client modes, 100,000-match diagnostic scale and competitive balance approval remain pending."
   ],
   "blockers": [],
   "content_version": "0.1.0",
@@ -683,7 +704,12 @@
     ".agent/evidence/ai-style-matrix-v16.json": "e3a4e30af7ac29f31ffda879f11fa932fbffb51799ce78719104739ebdababf0",
     ".agent/checkpoints/0044-unified-capacity-projection.md": "0728b613ed7b507e5ba6a8325407596a8c61aa2dd808bd51332c88e6720aa459",
     ".agent/evidence/ai-style-matrix-v18.json": "5dd3fb1656968b124fe8f4733ae6636d1f2b2e2391ea1f1609b0a351bbb2af0e",
-    ".agent/evidence/unified-loadout-capacity-runtime-v1.json": "96585e56d64727ccd91a9bab84d800e8485c004381d79833187c194d2f5ff547"
+    ".agent/evidence/unified-loadout-capacity-runtime-v1.json": "96585e56d64727ccd91a9bab84d800e8485c004381d79833187c194d2f5ff547",
+    "content/competitive_trial_rules.json": "5ef6ef5d6413ae52b25e07a49c0fb72af334c63f9d3a0efb7cef7b9ddeca5b7e",
+    ".agent/evidence/ai-style-matrix-v19.json": "787b0d54f74eb3ed7065563b64c54d241ba37b5d2df95b62e5827cfc0a8a4b2e",
+    ".agent/evidence/competitive-borrowed-loadout-local-v1.json": "4d9320c3787de223266d06d9e267392bcec489ea12fd95bed5820fd1b7905986",
+    ".agent/evidence/arena-competitive-loadout-1280x720.png": "ffce9d6a91ea483c678042a6bd5ce327c1a4f811336a6c9bd3b66fafce5396dc"
   },
-  "last_implementation_commit": "27875f1"
+  "last_implementation_commit": "27875f1",
+  "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17"
 }
