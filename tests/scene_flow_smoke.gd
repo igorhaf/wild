@@ -156,6 +156,20 @@ func _run() -> void:
 	await process_frame
 	grove = current_scene
 	assert(grove != null and grove.name == "MosslightGrove", "Escape should return from creature football to exploration")
+	var ring_key := InputEventKey.new()
+	ring_key.keycode = KEY_K
+	ring_key.physical_keycode = KEY_K
+	ring_key.pressed = true
+	grove._unhandled_input(ring_key)
+	await process_frame
+	await process_frame
+	var ring = current_scene
+	assert(ring != null and ring.name == "WildseedRingOutArena" and ring.tutorial_panel.visible, "K should enter the ring-out minigame tutorial")
+	ring._unhandled_key_input(escape_key)
+	await process_frame
+	await process_frame
+	grove = current_scene
+	assert(grove != null and grove.name == "MosslightGrove", "Escape should return from ring-out to exploration")
 	var memory_key := InputEventKey.new()
 	memory_key.keycode = KEY_L
 	memory_key.physical_keycode = KEY_L
@@ -176,7 +190,7 @@ func _run() -> void:
 	await process_frame
 	arena = current_scene
 	assert(arena != null and arena.player_species_index == 1, "arena should restore the creature selected in exploration")
-	print("scene_flow_smoke: PASS (arena, exploration, ten minigames, shared selection and arena portal)")
+	print("scene_flow_smoke: PASS (arena, exploration, eleven minigames, shared selection and arena portal)")
 	arena.ambience_player.stop()
 	arena.impact_player.stop()
 	arena.queue_free()

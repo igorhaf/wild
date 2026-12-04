@@ -247,3 +247,10 @@ A execução AI-only de 100.224 jogos continua válida como baseline de sua pró
 - Três dificuldades, vantagem de velocidade da River Otter e chute forte do Moss Badger, recorde por criatura/dificuldade, replay e prêmio diário idempotente de XP/tokens. Áudio original de apito inicial, chute e gol.
 - `make test`, smoke focal, fluxo de dez minigames, captura OpenGL repetida/revisada, validadores e teste unitário passaram. Evidência `.agent/evidence/creature-football-minigame-v1.md`; checkpoint 0066.
 - GATE-14 parcial em 10/12. Faltam Arena de Expulsão, Expedição Cooperativa Temporizada e pacote de aceitação integral.
+
+## 2026-12-04 — Minigame 11/12: Arena de Expulsão
+
+- Ring-out 2D local com quatro animais, três níveis de dificuldade, golpes que acumulam dano e impulso, dash, último sobrevivente e desempate por dano no cronômetro. River Otter tem mobilidade superior; Moss Badger tem mais força e resistência a impulso.
+- Tutorial, HUD, vitória/derrota/empate, recorde por criatura/dificuldade, replay, XP e tokens diários idempotentes, entrada `K` e retorno Escape. Três efeitos sonoros originais.
+- Import e áudio determinístico, smoke focal, fluxo das onze modalidades, captura OpenGL 1280×720 repetível e inspecionada, `make test` e validadores passaram. `.agent/evidence/knockout-arena-minigame-v1.md`; checkpoint 0067.
+- GATE-14 continua parcial em 11/12. Falta Expedição Cooperativa Temporizada e a validação global; nenhum gate aprovado.

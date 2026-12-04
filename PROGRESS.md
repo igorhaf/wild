@@ -239,3 +239,10 @@ Integrados seis amuletos emprestados e quatro estratos de nível real ao vetor c
 - Partida 2×2 animal com passe/chute, gols, goleiro e IA de campo, três dificuldades, vantagens anatômicas, vitória/derrota/empate, recorde, replay e recompensa diária idempotente. Entrada `Y`; três sons originais.
 - `make test`, smoke focal, fluxo dos dez minigames, captura OpenGL repetível/revisada e validadores passaram. Evidência `.agent/evidence/creature-football-minigame-v1.md`; checkpoint 0066. GATE-14 parcial 10/12.
 - Faltam Arena de Expulsão e Expedição Cooperativa Temporizada.
+
+## 2026-12-04 — Minigame 11/12: Arena de Expulsão
+
+- Implementado ring-out 2D com quatro animais, ataques com impulso, dash, três dificuldades, último animal em ring, critério de desempate, recorde e replay. Acesso `K`; Escape retorna ao bosque.
+- Smoke verificou tutorial, ataque/dano/impulso, ring-out, vitória, derrota, empate, recorde, recompensa diária idempotente e replay. Captura OpenGL repetida duas vezes, SHA-256 idêntico, revisada visualmente; áudio original regenerado duas vezes com hashes idênticos.
+- `make test` passou com exit code 0, incluindo onze minigames no fluxo de cenas e validadores. `.agent/evidence/knockout-arena-minigame-v1.md`; checkpoint 0067.
+- GATE-14 parcial 11/12; falta Expedição Cooperativa Temporizada e a aceitação integral. Nenhum gate foi aprovado.

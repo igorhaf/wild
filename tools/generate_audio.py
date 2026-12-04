@@ -44,6 +44,9 @@ def update_manifest():
         (ROOT / "assets/audio/football_start.wav", "original whistle-like call for the animal football match"),
         (ROOT / "assets/audio/football_kick.wav", "original soft impact cue for kicking or passing the football"),
         (ROOT / "assets/audio/football_goal.wav", "original bright chord for an animal football goal"),
+        (ROOT / "assets/audio/knockout_start.wav", "original energetic call for the animal ring-out arena"),
+        (ROOT / "assets/audio/knockout_hit.wav", "original soft woody impact for a non-graphic animal strike"),
+        (ROOT / "assets/audio/ring_out.wav", "original low descending cue for an animal leaving the ring"),
         (ROOT / "assets/audio/treasure_found.wav", "soft original chime for discovered seed caches"),
         (ROOT / "assets/audio/precision_hit.wav", "short original ping for a seed target hit"),
     )
@@ -436,6 +439,54 @@ def football_goal():
     return [sample * (0.62 / peak) for sample in samples] if peak > 0.0 else samples
 
 
+def knockout_start():
+    """Brisk rising drum-and-bell call for the friendly ring-out challenge."""
+    duration = 0.78
+    notes = ((0.0, 329.63), (0.15, 440.0), (0.33, 587.33), (0.52, 783.99))
+    samples = []
+    for i in range(int(RATE * duration)):
+        t = i / RATE
+        value = 0.0
+        for start, frequency in notes:
+            age = t - start
+            if 0.0 <= age < 0.26:
+                envelope = min(1.0, age * 100.0) * math.exp(-7.5 * age)
+                value += 0.18 * envelope * math.sin(2.0 * math.pi * frequency * age)
+        samples.append(value)
+    peak = max(abs(sample) for sample in samples)
+    return [sample * (0.63 / peak) for sample in samples] if peak > 0.0 else samples
+
+
+def knockout_hit():
+    """Soft midrange thump for an abstract ring strike, without harsh transient."""
+    duration = 0.15
+    samples = []
+    for i in range(int(RATE * duration)):
+        t = i / RATE
+        envelope = math.exp(-30.0 * t)
+        frequency = 155.0 - 72.0 * t / duration
+        samples.append(0.42 * envelope * math.sin(2.0 * math.pi * frequency * t))
+    return samples
+
+
+def ring_out():
+    """Gentle descending two-note cue when a creature is pushed beyond the ring."""
+    duration = 0.48
+    notes = ((0.0, 392.0), (0.16, 293.66))
+    samples = []
+    for i in range(int(RATE * duration)):
+        t = i / RATE
+        value = 0.0
+        for start, frequency in notes:
+            age = t - start
+            if 0.0 <= age < 0.25:
+                envelope = min(1.0, age * 90.0) * math.exp(-8.0 * age)
+                value += 0.2 * envelope * math.sin(2.0 * math.pi * frequency * age)
+        samples.append(value)
+    peak = max(abs(sample) for sample in samples)
+    return [sample * (0.62 / peak) for sample in samples] if peak > 0.0 else samples
+
+
 def treasure_found():
     """Soft, short bell chord for a successfully discovered grove cache."""
     duration = 0.82
@@ -540,6 +591,9 @@ if __name__ == "__main__":
     write_wav(ROOT / "assets/audio/football_start.wav", football_start())
     write_wav(ROOT / "assets/audio/football_kick.wav", football_kick())
     write_wav(ROOT / "assets/audio/football_goal.wav", football_goal())
+    write_wav(ROOT / "assets/audio/knockout_start.wav", knockout_start())
+    write_wav(ROOT / "assets/audio/knockout_hit.wav", knockout_hit())
+    write_wav(ROOT / "assets/audio/ring_out.wav", ring_out())
     write_wav(ROOT / "assets/audio/treasure_found.wav", treasure_found())
     write_wav(ROOT / "assets/audio/precision_hit.wav", precision_hit())
     write_wav(ROOT / "assets/audio/creature_impact.wav", impact())

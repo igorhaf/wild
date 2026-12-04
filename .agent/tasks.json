@@ -1309,14 +1309,24 @@
         "minigames.ground_race_v1"
       ],
       "files": [
+        ".agent/checkpoints/0067-knockout-arena-minigame.md",
+        ".agent/evidence/gate-progress-audit-v12.md",
+        ".agent/evidence/knockout-arena-minigame-v1.md",
         "PROJECT_SPEC.md",
+        "assets/audio/knockout_hit.wav",
+        "assets/audio/knockout_start.wav",
+        "assets/audio/ring_out.wav",
         "scenes/minigames/",
+        "scenes/minigames/knockout_arena.tscn",
         "scripts/minigames/",
+        "scripts/minigames/knockout_arena.gd",
+        "tests/knockout_arena_smoke.gd",
         "tests/scene_flow_smoke.gd",
-        ".agent/evidence/gate-progress-audit-v11.md"
+        "tools/capture_knockout_arena.gd",
+        "tools/generate_audio.py"
       ],
       "acceptance": "Implement and validate all 12 complete minigames named in PROJECT_SPEC.md, with rules, tutorial, win conditions, scoring, progression rewards, UI, audio, artwork, appropriate bots, adjustable difficulty and quick replay; verify anatomical advantages and competitive normalization.",
-      "evidence": "PARTIAL (10/12): .agent/evidence/gate-progress-audit-v11.md; two dedicated minigames and gate-wide criteria remain."
+      "evidence": "PARTIAL (11/12): .agent/evidence/gate-progress-audit-v12.md; falta a Expedição Cooperativa Temporizada e a aceitação integral de GATE-14."
     },
     {
       "id": "minigames.treasure_hunt_v1",
@@ -1554,6 +1564,33 @@
       ],
       "acceptance": "Deliver an animal-led local 2v2 2D football minigame with tutorial, adjustable rival difficulty, field, ball possession/physics, passing, shooting, autonomous runner and goalkeeper, goals, win/loss/draw, scoring, anatomical advantages, best record, quick replay, idempotent daily XP/currency and original audio. Integrate exploration entry/return and verify simulation, scene flow, deterministic audio, rendered runtime, asset/content validation and full regression. Keep GATE-14 pending until all twelve games and gate-wide criteria pass.",
       "evidence": ".agent/evidence/creature-football-minigame-v1.md; .agent/evidence/creature-football-1280x720.png; focused smoke, full suite and validators"
+    },
+    {
+      "id": "minigames.knockout_arena_v1",
+      "status": "complete",
+      "depends_on": [
+        "exploration.grove_slice",
+        "equipment.inventory_store_v1",
+        "minigames.creature_football_v1"
+      ],
+      "files": [
+        "scenes/minigames/knockout_arena.tscn",
+        "scripts/minigames/knockout_arena.gd",
+        "scripts/exploration.gd",
+        "tests/knockout_arena_smoke.gd",
+        "tests/scene_flow_smoke.gd",
+        "tools/capture_knockout_arena.gd",
+        "tools/generate_audio.py",
+        "assets/audio/knockout_start.wav",
+        "assets/audio/knockout_hit.wav",
+        "assets/audio/ring_out.wav",
+        "assets/audio/manifest.json",
+        "Makefile",
+        ".agent/evidence/knockout-arena-minigame-v1.md",
+        ".agent/checkpoints/0067-knockout-arena-minigame.md"
+      ],
+      "acceptance": "Deliver an animal-led local 2D ring-out minigame with tutorial, four animal fighters, three difficulty levels, strike damage/knockback, dash, last-creature-standing victory, lowest-damage timeout result, defeat, record, replay and idempotent daily XP/currency. Integrate exploration entry/return, original deterministic audio, anatomical advantages, OpenGL capture and scene smoke; verify focused rules, complete regression, assets and content. Keep GATE-14 partial until the 12th minigame and full gate criteria pass.",
+      "evidence": ".agent/evidence/knockout-arena-minigame-v1.md; .agent/evidence/knockout-arena-1280x720.png; smoke, scene flow, full test suite and validators"
     }
   ]
 }

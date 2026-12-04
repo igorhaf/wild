@@ -1,6 +1,6 @@
 {
   "generator": "tools/generate_audio.py",
-  "generator_sha256": "a7d64f92fe6579628b6b39fd670277cd3d3d056e48d76a7087a61886ff289fa5",
+  "generator_sha256": "3d39b89386e6ed00520b81fb0e2db2a7cb64b96308aadd58e161b4b9086bd23b",
   "version": "1.0",
   "date": "2026-12-04",
   "sample_rate_hz": 22050,
@@ -139,6 +139,27 @@
       "role": "original bright chord for an animal football goal",
       "sha256": "691590243412e2e1fe093585e1006416f4b91e90c0b4da1af52bfa158877e7a3",
       "size_bytes": 39734,
+      "source": "deterministic local synthesis; no external sample"
+    },
+    {
+      "path": "assets/audio/knockout_start.wav",
+      "role": "original energetic call for the animal ring-out arena",
+      "sha256": "8c2967cc4d4e6603d9c3d64fe82cd37dceb0d81d90bdf21848ab913e6f8c90d9",
+      "size_bytes": 34442,
+      "source": "deterministic local synthesis; no external sample"
+    },
+    {
+      "path": "assets/audio/knockout_hit.wav",
+      "role": "original soft woody impact for a non-graphic animal strike",
+      "sha256": "97a739f681696fc0e1c6d26189456d65e1c028f4d651feab1dbf8bdf71ef78a4",
+      "size_bytes": 6658,
+      "source": "deterministic local synthesis; no external sample"
+    },
+    {
+      "path": "assets/audio/ring_out.wav",
+      "role": "original low descending cue for an animal leaving the ring",
+      "sha256": "631e15b903af18ee0fe7280e053399c3fd766ff43e713bcf5851c6c492d11864",
+      "size_bytes": 21212,
       "source": "deterministic local synthesis; no external sample"
     },
     {
