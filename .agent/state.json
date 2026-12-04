@@ -603,5 +603,5 @@
     ".agent/evidence/ai-style-matrix-v13.json": "b571fe1ef32f61da12cda1d3899a7aaeefc47fdc1c80a0c69b9c5fb7bfe70994",
     ".agent/checkpoints/0041-recovery-combo-capacity.md": "4d40b6ca620e8886a2599efdfd2fce60b8f0afae4b19ef00f02a86e15366ced9"
   },
-  "last_implementation_commit": "3b02230"
+  "last_implementation_commit": "3a85918"
 }
