@@ -523,5 +523,5 @@
     ".agent/checkpoints/0035-progression-pvp-level-isolation.md": "ea0fb37eed682d018685bb2bb06de1aa85dfa7b7714af7756316e599af4fe021",
     "tests/progression_pvp_isolation_smoke.gd.uid": "c2a539ec6e1c128b738874d1eb25e0caf872004c8346d3f1e8dbf96cb21ec29f"
   },
-  "last_implementation_commit": "1e9884d"
+  "last_implementation_commit": "eeae7c6"
 }
