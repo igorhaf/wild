@@ -209,3 +209,10 @@ Integrados seis amuletos emprestados e quatro estratos de nível real ao vetor c
 - Curso aéreo 2D em três altitudes contra rival besouro, com anéis, térmicas, correntes e nuvens. Bater asas consome energia e acelera; planar recupera energia, mas reduz altitude gradualmente; recolher asas esquiva de nuvens. Três dificuldades alteram o rival. Amber Beetle tem vantagem anatômica explícita de voo/eficiência de 8%/16%; outros animais usam baseline.
 - Tutorial, score, vitória/derrota, recorde, replay, recompensa diária idempotente, entrada F/retorno Escape. Síntese original de dois sons e fundo de céu 2D.
 - Smokes, fluxo dos seis minigames, import, geração determinística, captura OpenGL idêntica/revisada e validadores passaram. Evidência `.agent/evidence/aerial-circuit-minigame-v1.md`; checkpoint 0062. GATE-14 permanece parcial, 6/12.
+
+
+## 2026-12-04 — Minigame 7/12: Trilha de Obstáculos
+
+- Trilha animal 2D com três faixas, troncos/vãos para saltar, galhos para abaixar, rochas para evitar e frutas para coletar. Sprint gasta fôlego, corrida comum recupera; três dificuldades escalam o texugo rival. River Otter salta mais longe e Moss Badger reduz impacto por romper obstáculos.
+- Tutorial, score, vitória/derrota, recorde local, replay e prêmio diário idempotente de XP/moeda; entrada O e retorno Escape. Sons originais sintetizados de largada e frutos.
+- Import, smoke de mecânicas, fluxo de sete minigames, geração de áudio reprodutível, captura OpenGL repetida/inspecionada e validadores passaram. Evidência `.agent/evidence/obstacle-course-minigame-v1.md`; checkpoint 0063. GATE-14 parcial, 7/12.

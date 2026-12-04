@@ -4,7 +4,7 @@
 
 - Goal nativo `01a23e5c-67fe-7a61-b23f-4db0c543bf17` permanece ativo. Anima Wilds é um projeto separado; não aplicar instruções de Orbit.
 - Escopo integral e requisitos: `PROJECT_SPEC.md` (SHA-256 `9735540430b82d34cca8588da594d162914739f03b1c25d7393812a7bfa331b6`). Não declarar gates globais sem evidência.
-- Tarefa principal: `minigames.full_catalog`, checkpoint mais recente `0062-aerial-circuit-minigame.md`.
+- Tarefa principal: `minigames.full_catalog`, checkpoint mais recente `0063-obstacle-course-minigame.md`.
 
 ## Execução longa
 
@@ -25,7 +25,7 @@
 - `0057-ground-race-minigame.md`: corrida 2D integrada ao bosque, com recorde, recompensa idempotente e sinal original; evidência `.agent/evidence/ground-race-minigame-v1.md`.
 - `0058-treasure-hunt-minigame.md`: caça diária direcional e determinística com chime; evidência `.agent/evidence/treasure-hunt-minigame-v1.md`.
 - `0059-precision-trial-minigame.md`: mira de sementes móveis, precisão, recorde/recompensa e ping; smokes, fluxo, captura e validadores passaram. Evidência `.agent/evidence/precision-trial-minigame-v1.md`. GATE-14 3/12 naquele checkpoint, 4/12 após a unidade seguinte e agora 6/12, ainda em andamento.
-- Snapshot atual em `.agent/evidence/gate-progress-audit-v7.md`: 16 `IN_PROGRESS`, 5 `NOT_STARTED`, zero `VERIFIED`; GATE-14 permanece em andamento após 6/12 minigames. É apenas acompanhamento; os 21 gates ainda precisam de pacotes de aceitação integrais.
+- Snapshot atual em `.agent/evidence/gate-progress-audit-v8.md`: 16 `IN_PROGRESS`, 5 `NOT_STARTED`, zero `VERIFIED`; GATE-14 permanece em andamento após 7/12 minigames. É apenas acompanhamento; os 21 gates ainda precisam de pacotes de aceitação integrais.
 
 ## Próximos trabalhos após o laboratório
 
@@ -40,3 +40,5 @@ Preservar o arquivo preexistente e não versionado `goal` e o manifesto mutável
 - `0061-aquatic-race-minigame.md`: Corrida das Águas v1 verificada; GATE-14 5/12. Próxima unidade de catálogo: Circuito Aéreo.
 
 - `0062-aerial-circuit-minigame.md`: Circuito Aéreo v1 verificado; GATE-14 6/12. Próxima unidade de catálogo: Corrida de Obstáculos.
+
+- `0063-obstacle-course-minigame.md`: Trilha de Obstáculos v1 verificada; GATE-14 7/12. Próxima unidade de catálogo: Sobrevivência por Ondas.

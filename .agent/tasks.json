@@ -1313,10 +1313,10 @@
         "scenes/minigames/",
         "scripts/minigames/",
         "tests/scene_flow_smoke.gd",
-        ".agent/evidence/gate-progress-audit-v7.md"
+        ".agent/evidence/gate-progress-audit-v8.md"
       ],
       "acceptance": "Implement and validate all 12 complete minigames named in PROJECT_SPEC.md, with rules, tutorial, win conditions, scoring, progression rewards, UI, audio, artwork, appropriate bots, adjustable difficulty and quick replay; verify anatomical advantages and competitive normalization.",
-      "evidence": ".agent/evidence/gate-progress-audit-v7.md"
+      "evidence": ".agent/evidence/gate-progress-audit-v8.md"
     },
     {
       "id": "minigames.treasure_hunt_v1",
@@ -1434,6 +1434,32 @@
       ],
       "acceptance": "Deliver a 2D animal aerial circuit with daily deterministic course, tutorial, difficulty-scaled rival, altitude, flight/glide wing-energy control, rings, thermals/updrafts/cloud hazards, anatomy-aware flight advantage, scoring/win/loss, record, quick replay and idempotent progression rewards. Integrate scene entry/return; test simulation, scene flow, deterministic sound generation, rendered audio, assets and content. Keep GATE-14 partial until the complete catalog and gate acceptance pass.",
       "evidence": ".agent/evidence/aerial-circuit-minigame-v1.md; aerial-circuit-1280x720.png; focused smoke, scene flow, validators"
+    },
+    {
+      "id": "minigames.obstacle_course_v1",
+      "status": "complete",
+      "depends_on": [
+        "exploration.grove_slice",
+        "equipment.inventory_store_v1",
+        "minigames.ground_race_v1"
+      ],
+      "files": [
+        "scenes/minigames/obstacle_course.tscn",
+        "scripts/minigames/obstacle_course.gd",
+        "scripts/exploration.gd",
+        "tests/obstacle_course_smoke.gd",
+        "tests/scene_flow_smoke.gd",
+        "tools/capture_obstacle_course.gd",
+        "tools/generate_audio.py",
+        "assets/audio/obstacle_course_start.wav",
+        "assets/audio/obstacle_clear.wav",
+        "assets/audio/manifest.json",
+        "Makefile",
+        ".agent/evidence/obstacle-course-minigame-v1.md",
+        ".agent/checkpoints/0063-obstacle-course-minigame.md"
+      ],
+      "acceptance": "Deliver an animal-led deterministic 2D obstacle course with tutorial, lane changes, sprint/stamina, jump, duck/roll, logs/gaps/branches/boulders/collectibles, difficulty-scaled animal rival, anatomy-specific capabilities, scoring, win/loss, record, quick replay and idempotent progression rewards. Integrate entry/return; verify simulation, scene flow, deterministic original audio, rendered runtime and asset/content validators. Keep GATE-14 partial until all twelve minigames pass gate-wide acceptance.",
+      "evidence": ".agent/evidence/obstacle-course-minigame-v1.md; obstacle-course-1280x720.png; focused smoke, scene flow, validators"
     }
   ]
 }

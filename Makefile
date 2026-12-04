@@ -29,6 +29,7 @@ test: import
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/exploration-smoke.log --headless --path . --script res://tests/exploration_smoke.gd
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/aquatic-race-smoke.log --headless --path . --script res://tests/aquatic_race_smoke.gd
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/aerial-circuit-smoke.log --headless --path . --script res://tests/aerial_circuit_smoke.gd
+	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/obstacle-course-smoke.log --headless --path . --script res://tests/obstacle_course_smoke.gd
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/scene-flow-smoke.log --headless --path . --script res://tests/scene_flow_smoke.gd
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/elemental-memory-smoke.log --headless --path . --script res://tests/elemental_memory_smoke.gd
 	$(PYTHON) tools/validate_assets.py

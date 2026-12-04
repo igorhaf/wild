@@ -35,6 +35,8 @@ def update_manifest():
         (ROOT / "assets/audio/aquatic_pearl.wav", "original bright pearl pickup chime for the aquatic race"),
         (ROOT / "assets/audio/aerial_circuit_start.wav", "original airy ascending start signal for the aerial circuit"),
         (ROOT / "assets/audio/aerial_ring.wav", "original high shimmer for flying through a sky ring"),
+        (ROOT / "assets/audio/obstacle_course_start.wav", "original rhythmic start signal for the obstacle course"),
+        (ROOT / "assets/audio/obstacle_clear.wav", "original short pickup sound for course berries"),
         (ROOT / "assets/audio/treasure_found.wav", "soft original chime for discovered seed caches"),
         (ROOT / "assets/audio/precision_hit.wav", "short original ping for a seed target hit"),
     )
@@ -255,6 +257,51 @@ def aerial_ring():
     return samples
 
 
+def obstacle_course_start():
+    """Warm wood taps and a rising call to start the forest obstacle course."""
+    duration = 1.05
+    taps = (0.0, 0.28, 0.56)
+    samples = []
+    for i in range(int(RATE * duration)):
+        t = i / RATE
+        value = 0.0
+        for start in taps:
+            age = t - start
+            if 0.0 <= age < 0.2:
+                envelope = min(1.0, age * 90.0) * math.exp(-18.0 * age)
+                tone = math.sin(2.0 * math.pi * (190.0 - 80.0 * age) * age)
+                value += 0.19 * envelope * tone
+        age = t - 0.62
+        if 0.0 <= age < 0.36:
+            envelope = min(1.0, age * 90.0) * math.exp(-5.0 * age)
+            value += 0.13 * envelope * math.sin(2.0 * math.pi * 587.33 * age)
+        samples.append(value)
+    peak = max(abs(sample) for sample in samples)
+    if peak > 0.0:
+        samples = [sample * (0.68 / peak) for sample in samples]
+    return samples
+
+
+def obstacle_clear():
+    """Soft paired berry chime for the forest trail obstacle race."""
+    duration = 0.42
+    notes = ((0.0, 783.99), (0.1, 1046.5))
+    samples = []
+    for i in range(int(RATE * duration)):
+        t = i / RATE
+        value = 0.0
+        for start, frequency in notes:
+            age = t - start
+            if 0.0 <= age < 0.28:
+                envelope = min(1.0, age * 120.0) * math.exp(-10.0 * age)
+                value += 0.16 * envelope * math.sin(2.0 * math.pi * frequency * age)
+        samples.append(value)
+    peak = max(abs(sample) for sample in samples)
+    if peak > 0.0:
+        samples = [sample * (0.64 / peak) for sample in samples]
+    return samples
+
+
 def treasure_found():
     """Soft, short bell chord for a successfully discovered grove cache."""
     duration = 0.82
@@ -350,6 +397,8 @@ if __name__ == "__main__":
     write_wav(ROOT / "assets/audio/aquatic_pearl.wav", aquatic_pearl())
     write_wav(ROOT / "assets/audio/aerial_circuit_start.wav", aerial_circuit_start())
     write_wav(ROOT / "assets/audio/aerial_ring.wav", aerial_ring())
+    write_wav(ROOT / "assets/audio/obstacle_course_start.wav", obstacle_course_start())
+    write_wav(ROOT / "assets/audio/obstacle_clear.wav", obstacle_clear())
     write_wav(ROOT / "assets/audio/treasure_found.wav", treasure_found())
     write_wav(ROOT / "assets/audio/precision_hit.wav", precision_hit())
     write_wav(ROOT / "assets/audio/creature_impact.wav", impact())
