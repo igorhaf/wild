@@ -62,7 +62,7 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "a5f64a1",
+  "last_checkpoint": "6fe81b9",
   "next_action": "Investigate the remaining Ember Fox vs Amber Beetle mirror divergences in the five-style matrix; add the other seven required agent policies and stratify reproducible runs across classes, elements and fusions. Build anomaly/stall reporting, appropriate confidence intervals and the required 100,000 complete combats. Then use measured evidence for casual power bands, competitive capacity-budget normalization and warned free mode. Keep all balance gates unapproved; full arena, RPG, multiplayer, world, community, remaining phases and final PC builds remain required.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
@@ -404,7 +404,12 @@
     "scripts/combat_agent.gd": "317a3d8a9c45af8c48a21499294f682abf200b0e553e728f00c587153b141b08",
     "tools/run_ai_style_matrix.gd": "ba318f83b3b28dfde89ea43d6bc88c31223d5fa5780f4696c8e69b42a84f4d5d",
     ".agent/evidence/ai-style-matrix-v1.json": "c0d5dcf4bc03235399b7cb0e711c0b1f2c243f936e36e52bc33d3d6fbcc434c3",
-    ".agent/evidence/ai-style-matrix-v1.md": "0c13337ce336b9d14c3569b38be476afeeb6ff43cbe66f062f65d6934320a91b"
+    ".agent/evidence/ai-style-matrix-v1.md": "0c13337ce336b9d14c3569b38be476afeeb6ff43cbe66f062f65d6934320a91b",
+    ".agent/checkpoints/0024-combat-agent-styles.md": "39fa8f5c6d7ef7e711f468a0ec5a9cbb8923bf6b91c9a83c33ae423bb679790b",
+    "IMPLEMENTATION.md": "1f4ef2a5cd90191688a5c156e26c9fb1c94188ad5d05cdb32ba8d46eac4c1dad",
+    "PROGRESS.md": "28ef804b7529ae517712bf0f1c4e30153e4787b82a230d4cf30e85eb7b37bb62",
+    "RESUME.md": "b6f564416fad1742bbf8ee50bc127feed63d0f60b133c72ef911a245f3a5fbfe",
+    ".agent/tasks.json": "798dab3ad3370d444eee8d370bb0f56d9b4bebdbbca16c9dbab3138569da7e66"
   },
   "last_implementation_commit": "1a0a3a7"
 }
