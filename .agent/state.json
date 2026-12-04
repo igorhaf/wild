@@ -6,7 +6,7 @@
   "spec_sha256": "9735540430b82d34cca8588da594d162914739f03b1c25d7393812a7bfa331b6",
   "overall_status": "in_progress",
   "phase": 1,
-  "current_task": "arena.combat_lab",
+  "current_task": "arena.competitive_loadout_equipment_progression_sources_v1",
   "completed_tasks": [
     "specification.persisted",
     "native_goal.activated",
@@ -69,7 +69,8 @@
     "arena.creature_energy_capacity_v1",
     "arena.unified_capacity_projection_v1",
     "arena.unified_capacity_runtime_v1",
-    "arena.competitive_borrowed_loadout_local_v1"
+    "arena.competitive_borrowed_loadout_local_v1",
+    "arena.competitive_loadout_fusions_v1"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -77,15 +78,17 @@
     "phase2.art_direction_validation",
     "phase3.progression_full",
     "arena.combat_lab",
-    "arena.competitive_casual_free_modes"
+    "arena.competitive_casual_free_modes",
+    "arena.competitive_loadout_equipment_progression_sources_v1",
+    "arena.combat_lab_100k"
   ],
   "dependencies": [
     "Godot 4.6.1 stable runtime",
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0046-competitive-borrowed-loadout-local.md",
-  "next_action": "Add fused class/element configurations to the local borrowed-loadout draft, then map equipment and progression sources into the existing 15-dimension 45-point vector with explicit deterministic strata and runtime/hash smokes. Integrate casual/free/online competitive modes, extend the lab to at least 100,000 complete matches, analyze balance without approval shortcuts, and continue remaining PROJECT_SPEC phases and packaging.",
+  "last_checkpoint": "0047-competitive-borrowed-fusions.md",
+  "next_action": "Map equipment and progression strata into the existing 15-dimension 45-point competitive loadout vector with deterministic validation, runtime effects, state hashes and profile-isolation smokes; then integrate casual/free/online modes, scale the deterministic lab toward 100,000 completed matches, analyze balance without gate shortcuts, and continue every remaining PROJECT_SPEC phase and packaging.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -314,7 +317,10 @@
     "competitive_borrowed_loadout_smoke: draft, normalized human-vs-AI combat, no progression rewards and restoration",
     "OpenGL 1280x720 competitive loadout capture reviewed",
     "make benchmark-styles twice: 432/432 complete and byte-identical SHA-256 787b0d54f74eb3ed7065563b64c54d241ba37b5d2df95b62e5827cfc0a8a4b2e",
-    "Rerun make test after fixing competitive-trial exit ordering; competitive_borrowed_loadout_smoke and full suite passed with pre-trial fusion state restored after _reset_match"
+    "Rerun make test after fixing competitive-trial exit ordering; competitive_borrowed_loadout_smoke and full suite passed with pre-trial fusion state restored after _reset_match",
+    "competitive_borrowed_loadout_smoke: 66 class and 66 element fusion choices, mirrored fused profiles, 45-point bounds on both sides, human-vs-AI combat and progression isolation",
+    "make test after enabling borrowed class/element fusions in local competitive draft",
+    "make benchmark-styles twice after fusion-enabled client rules; 432/432 complete each, byte-identical SHA-256 5cb8156f1412c036413d869c6e1b2997e8b07d2677fdc2074e0706d3e718b29c"
   ],
   "tests_failed": [
     "Transient GDScript type inference errors, canonical fusion-name key mismatch, evolution level mismatch and autoload identifier resolution in --script were corrected; all final make test checks passed.",
@@ -502,7 +508,12 @@
     ".agent/checkpoints/0046-competitive-borrowed-loadout-local.md",
     ".agent/logs/competitive-borrowed-loadout-smoke.log",
     ".agent/logs/ai-style-matrix-competitive-client-run1.log",
-    ".agent/logs/ai-style-matrix-competitive-client-run2.log"
+    ".agent/logs/ai-style-matrix-competitive-client-run2.log",
+    ".agent/evidence/competitive-borrowed-loadout-fusions-v1.md",
+    ".agent/evidence/competitive-borrowed-loadout-fusions-v1.json",
+    ".agent/evidence/ai-style-matrix-v20.md",
+    ".agent/evidence/ai-style-matrix-v20.json",
+    ".agent/checkpoints/0047-competitive-borrowed-fusions.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -711,5 +722,10 @@
     ".agent/evidence/arena-competitive-loadout-1280x720.png": "ffce9d6a91ea483c678042a6bd5ce327c1a4f811336a6c9bd3b66fafce5396dc"
   },
   "last_implementation_commit": "336c237",
-  "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17"
+  "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",
+  "artifact_hashes": {
+    "content/competitive_trial_rules.json": "ca68e57f0303464710a50935c2900f47a586f22ea58c15180a6349ec48b8d72a",
+    ".agent/evidence/ai-style-matrix-v20.json": "5cb8156f1412c036413d869c6e1b2997e8b07d2677fdc2074e0706d3e718b29c",
+    ".agent/evidence/arena-competitive-loadout-1280x720.png": "2b4bbd85129af5d66baa0433891dd406ed32f9c9ace23ad1e25b023fcb5070db"
+  }
 }
