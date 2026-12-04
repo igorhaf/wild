@@ -17,6 +17,8 @@ func _run() -> void:
 	var random_run: Dictionary = await _run_ai_match("ai_only_random_first", 0, 1, "random_controlled", "aggressive")
 	var random_replay: Dictionary = await _run_ai_match("ai_only_random_second", 0, 1, "random_controlled", "aggressive")
 	var combo_red_run: Dictionary = await _run_ai_match("ai_only_combo_red", 0, 1, "aggressive", "combo_specialist")
+	var fused_run: Dictionary = await _run_ai_match("ai_only_fused", 0, 1, "aggressive", "aggressive", false, "guardian__warrior", "earth__fire")
+	var fused_replay: Dictionary = await _run_ai_match("ai_only_fused_replay", 0, 1, "aggressive", "aggressive", false, "guardian__warrior", "earth__fire")
 	var style_runs: Dictionary = {}
 	for style_id in CombatAgentScript.SUPPORTED_STYLES:
 		style_runs[style_id] = await _run_ai_match("ai_style_%s" % style_id, 0, 1, style_id, "aggressive")
@@ -45,11 +47,14 @@ func _run() -> void:
 		assert(style_record.telemetry.blue_ai_style == style_id, "style %s should be retained in match telemetry" % style_id)
 	assert(int(style_runs.combo_specialist.max_combo) >= 1, "combo specialist should use a connected in-window chain in the real arena")
 	assert(int(combo_red_run.max_rival_combo) >= 1, "red-side combo specialist should use a connected in-window chain symmetrically")
+	assert(fused_run.ended and fused_run.final_hash == fused_replay.final_hash and fused_run.telemetry == fused_replay.telemetry, "both sides should replay fused class and element loadouts deterministically")
+	assert(fused_run.telemetry.blue_class_fusion_id == "guardian__warrior" and fused_run.telemetry.red_class_fusion_id == "guardian__warrior", "fused class identity should be recorded for both AI sides")
+	assert(fused_run.telemetry.blue_element_fusion_id == "earth__fire" and fused_run.telemetry.red_element_fusion_id == "earth__fire", "fused element identity should be recorded for both AI sides")
 	print("ai_only_smoke: PASS (deterministic telemetry=%s; mirrored=%s; mixed styles=%s; no profile rewards)" % [JSON.stringify(first_run.telemetry), JSON.stringify(mirrored_run.telemetry), JSON.stringify(style_run.telemetry)])
 	quit(0)
 
 
-func _run_ai_match(suffix: String, blue_fighter_index: int = 0, red_fighter_index: int = 1, blue_style: String = "aggressive", red_style: String = "aggressive", fast_mode: bool = false) -> Dictionary:
+func _run_ai_match(suffix: String, blue_fighter_index: int = 0, red_fighter_index: int = 1, blue_style: String = "aggressive", red_style: String = "aggressive", fast_mode: bool = false, class_fusion_id: String = "", element_fusion_id: String = "") -> Dictionary:
 	var arena = load("res://scenes/arena.tscn").instantiate()
 	var profile_path := "user://%s_profile.json" % suffix
 	var telemetry_path := "user://%s_telemetry.jsonl" % suffix
@@ -66,6 +71,24 @@ func _run_ai_match(suffix: String, blue_fighter_index: int = 0, red_fighter_inde
 	arena.set_physics_process(false)
 	await process_frame
 	arena._set_ai_only_mode(blue_fighter_index, red_fighter_index, blue_style, red_style, 1234)
+	if not class_fusion_id.is_empty():
+		var class_fusion: Dictionary = arena.class_fusion_catalog[class_fusion_id]
+		for fighter_index in [blue_fighter_index, red_fighter_index]:
+			var fighter: Dictionary = arena.arena_roster[fighter_index]
+			fighter.class_id = str(class_fusion.components[0])
+			fighter.class_partner_id = str(class_fusion.components[1])
+			arena.arena_roster[fighter_index] = fighter
+		arena.class_fused = true
+		arena.rival_class_fused = true
+	if not element_fusion_id.is_empty():
+		var element_fusion: Dictionary = arena.element_fusion_catalog[element_fusion_id]
+		for fighter_index in [blue_fighter_index, red_fighter_index]:
+			var fighter: Dictionary = arena.arena_roster[fighter_index]
+			fighter.element_id = str(element_fusion.components[0])
+			fighter.element_partner_id = str(element_fusion.components[1])
+			arena.arena_roster[fighter_index] = fighter
+		arena.element_fused = true
+		arena.rival_element_fused = true
 	arena.simulation_tick = 0
 	arena.command_log.clear()
 	var progress_before: Dictionary = arena.profile_store.get_progress(str(arena.arena_roster[arena.player_species_index].id)).duplicate(true)

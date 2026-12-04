@@ -15,8 +15,11 @@ func _run() -> void:
 	var roster: Array = roster_data.get("fighters", [])
 	var class_data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://content/classes.json"))
 	var element_data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://content/elements.json"))
+	var fusion_data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://content/fusions.generated.json"))
 	var class_ids: Array = class_data.get("classes", []).map(func(record: Dictionary) -> String: return str(record.id))
 	var element_ids: Array = element_data.get("elements", []).map(func(record: Dictionary) -> String: return str(record.id))
+	var class_fusions: Array = fusion_data.get("class_fusions", [])
+	var element_fusions: Array = fusion_data.get("element_fusions", [])
 	assert(roster.size() == 4, "style matrix expects the current four-creature roster")
 	assert(class_ids.size() == 12 and element_ids.size() == 12, "stratified class/element matrix expects twelve IDs in each catalog")
 	var arena = load("res://scenes/arena.tscn").instantiate()
@@ -48,6 +51,7 @@ func _run() -> void:
 				var reverse_winner := _winner_creature(reverse)
 				records.append({
 					"style_id": style_id,
+					"loadout_kind": "base",
 					"creature_a": str(roster[first_index].id),
 					"creature_b": str(roster[second_index].id),
 					"class_a": class_a,
@@ -59,27 +63,70 @@ func _run() -> void:
 					"winner_creature_side_invariant": not forward_winner.is_empty() and forward_winner == reverse_winner,
 					"winner_side_flipped": str(forward.winner) != str(reverse.winner)
 				})
+				var fusion_slot := posmod(slot, class_fusions.size())
+				var class_fusion_a: Dictionary = class_fusions[fusion_slot]
+				var class_fusion_b: Dictionary = class_fusions[posmod(fusion_slot + 33, class_fusions.size())]
+				var element_fusion_a: Dictionary = element_fusions[posmod(fusion_slot * 5 + 7, element_fusions.size())]
+				var element_fusion_b: Dictionary = element_fusions[posmod(fusion_slot * 5 + 40, element_fusions.size())]
+				var fused_forward: Dictionary = _play_match(arena, roster, first_index, second_index, style_id, str(class_fusion_a.components[0]), str(class_fusion_b.components[0]), str(element_fusion_a.components[0]), str(element_fusion_b.components[0]), class_fusion_a, class_fusion_b, element_fusion_a, element_fusion_b)
+				var fused_reverse: Dictionary = _play_match(arena, roster, second_index, first_index, style_id, str(class_fusion_b.components[0]), str(class_fusion_a.components[0]), str(element_fusion_b.components[0]), str(element_fusion_a.components[0]), class_fusion_b, class_fusion_a, element_fusion_b, element_fusion_a)
+				arena.particles.clear()
+				var fused_winner := _winner_creature(fused_forward)
+				var fused_reverse_winner := _winner_creature(fused_reverse)
+				records.append({
+					"style_id": style_id,
+					"loadout_kind": "fused_class_and_element",
+					"creature_a": str(roster[first_index].id),
+					"creature_b": str(roster[second_index].id),
+					"class_a": str(class_fusion_a.components[0]),
+					"class_b": str(class_fusion_b.components[0]),
+					"element_a": str(element_fusion_a.components[0]),
+					"element_b": str(element_fusion_b.components[0]),
+					"class_fusion_a": str(class_fusion_a.id),
+					"class_fusion_b": str(class_fusion_b.id),
+					"element_fusion_a": str(element_fusion_a.id),
+					"element_fusion_b": str(element_fusion_b.id),
+					"a_blue": fused_forward,
+					"b_blue": fused_reverse,
+					"winner_creature_side_invariant": not fused_winner.is_empty() and fused_winner == fused_reverse_winner,
+					"winner_side_flipped": str(fused_forward.winner) != str(fused_reverse.winner)
+				})
 				matchup_index += 1
 	var class_summary := _summarize_loadout_dimension("class")
 	var element_summary := _summarize_loadout_dimension("element")
 	var class_element_summary := _summarize_loadout_dimension("class_element")
+	var class_fusion_summary := _summarize_loadout_dimension("class_fusion")
+	var element_fusion_summary := _summarize_loadout_dimension("element_fusion")
+	var anomaly_report := _build_anomaly_report({"class":class_summary, "element":element_summary, "class_element":class_element_summary, "class_fusion":class_fusion_summary, "element_fusion":element_fusion_summary})
 	for class_id in class_ids:
 		assert(int(class_summary[class_id].matches) == 24, "stratification should give each base class 24 agent bouts")
 	for element_id in element_ids:
 		assert(int(element_summary[element_id].matches) == 24, "stratification should give each base element 24 agent bouts")
 	for pair_id in class_element_summary:
 		assert(int(class_element_summary[pair_id].matches) == 6, "stratification should give each class-element pair six agent bouts")
+	var class_fusion_coverage := 0
+	for fusion in class_fusions:
+		if int(class_fusion_summary[str(fusion.id)].matches) > 0:
+			class_fusion_coverage += 1
+	assert(class_fusion_coverage == class_fusions.size(), "sample should include every class fusion")
+	var element_fusion_coverage := 0
+	for fusion in element_fusions:
+		if int(element_fusion_summary[str(fusion.id)].matches) > 0:
+			element_fusion_coverage += 1
+	assert(element_fusion_coverage == element_fusions.size(), "sample should include every element fusion")
 	var report := {
 		"schema_version": 1,
 		"simulation": "fixed_60_hz",
 		"agent_seed": 2026,
 		"styles": CombatAgentScript.SUPPORTED_STYLES,
-		"loadout_sampling": "balanced_cyclic_base_classes_and_elements_no_fusions_yet",
+		"loadout_sampling": "base_and_cyclic_class_element_fusions; no_progression_or_teams_yet",
 		"class_element_pair_coverage": _count_class_element_pairs(),
 		"classes": class_ids,
 		"elements": element_ids,
 		"roster": roster.map(func(fighter: Dictionary) -> String: return str(fighter.id)),
 		"max_ticks_per_match": MAX_TICKS,
+		"class_fusion_pair_coverage": class_fusion_coverage,
+		"element_fusion_pair_coverage": element_fusion_coverage,
 		"match_count": records.size() * 2,
 		"completed_match_count": _count_completed_matches(),
 		"unresolved_match_count": records.size() * 2 - _count_completed_matches(),
@@ -89,6 +136,10 @@ func _run() -> void:
 		"class_summary": class_summary,
 		"element_summary": element_summary,
 		"class_element_summary": class_element_summary,
+		"class_fusion_summary": class_fusion_summary,
+		"element_fusion_summary": element_fusion_summary,
+		"anomaly_summary": anomaly_report.summary,
+		"anomalies": anomaly_report.records,
 		"records": records
 	}
 	var output := FileAccess.open("res://.agent/evidence/ai-style-matrix-v1.json", FileAccess.WRITE)
@@ -100,18 +151,30 @@ func _run() -> void:
 	quit(0)
 
 
-func _play_match(arena, roster: Array, blue_index: int, red_index: int, style_id: String, blue_class_id: String, red_class_id: String, blue_element_id: String, red_element_id: String) -> Dictionary:
+func _play_match(arena, roster: Array, blue_index: int, red_index: int, style_id: String, blue_class_id: String, red_class_id: String, blue_element_id: String, red_element_id: String, blue_class_fusion: Dictionary = {}, red_class_fusion: Dictionary = {}, blue_element_fusion: Dictionary = {}, red_element_fusion: Dictionary = {}) -> Dictionary:
 	var blue_fighter: Dictionary = arena.arena_roster[blue_index]
 	blue_fighter.class_id = blue_class_id
+	if not blue_class_fusion.is_empty():
+		blue_fighter.class_partner_id = str(blue_class_fusion.components[1])
 	blue_fighter.element_id = blue_element_id
+	if not blue_element_fusion.is_empty():
+		blue_fighter.element_partner_id = str(blue_element_fusion.components[1])
 	arena.arena_roster[blue_index] = blue_fighter
 	var red_fighter: Dictionary = arena.arena_roster[red_index]
 	red_fighter.class_id = red_class_id
+	if not red_class_fusion.is_empty():
+		red_fighter.class_partner_id = str(red_class_fusion.components[1])
 	red_fighter.element_id = red_element_id
+	if not red_element_fusion.is_empty():
+		red_fighter.element_partner_id = str(red_element_fusion.components[1])
 	arena.arena_roster[red_index] = red_fighter
 	arena.class_fused = false
 	arena.element_fused = false
 	arena._set_ai_only_mode(blue_index, red_index, style_id, style_id, 2026)
+	arena.class_fused = not blue_class_fusion.is_empty()
+	arena.element_fused = not blue_element_fusion.is_empty()
+	arena.rival_class_fused = not red_class_fusion.is_empty()
+	arena.rival_element_fused = not red_element_fusion.is_empty()
 	arena.simulation_tick = 0
 	arena.command_log.clear()
 	for _tick in MAX_TICKS:
@@ -128,6 +191,10 @@ func _play_match(arena, roster: Array, blue_index: int, red_index: int, style_id
 		"red_class_id": red_class_id,
 		"blue_element_id": blue_element_id,
 		"red_element_id": red_element_id,
+		"blue_class_fusion_id": str(blue_class_fusion.get("id", "")),
+		"red_class_fusion_id": str(red_class_fusion.get("id", "")),
+		"blue_element_fusion_id": str(blue_element_fusion.get("id", "")),
+		"red_element_fusion_id": str(red_element_fusion.get("id", "")),
 		"winner": winner,
 		"ticks": int(arena.match_telemetry.ticks),
 		"blue_hp": snappedf(arena.player_hp, 0.001),
@@ -165,6 +232,8 @@ func _count_invariant_pairs() -> int:
 func _count_class_element_pairs() -> int:
 	var pairs := {}
 	for record in records:
+		if str(record.get("loadout_kind", "base")) != "base":
+			continue
 		pairs["%s|%s" % [record.class_a, record.element_a]] = true
 		pairs["%s|%s" % [record.class_b, record.element_b]] = true
 	return pairs.size()
@@ -210,9 +279,17 @@ func _summarize_loadout_dimension(dimension: String) -> Dictionary:
 	elif dimension == "element":
 		var content: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://content/elements.json"))
 		ids = content.get("elements", []).map(func(record: Dictionary) -> String: return str(record.id))
+	elif dimension == "class_fusion":
+		var content: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://content/fusions.generated.json"))
+		ids = content.get("class_fusions", []).map(func(record: Dictionary) -> String: return str(record.id))
+	elif dimension == "element_fusion":
+		var content: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://content/fusions.generated.json"))
+		ids = content.get("element_fusions", []).map(func(record: Dictionary) -> String: return str(record.id))
 	else:
 		var pair_ids := {}
 		for record in records:
+			if str(record.get("loadout_kind", "base")) != "base":
+				continue
 			pair_ids["%s|%s" % [record.class_a, record.element_a]] = true
 			pair_ids["%s|%s" % [record.class_b, record.element_b]] = true
 		ids = pair_ids.keys()
@@ -220,13 +297,19 @@ func _summarize_loadout_dimension(dimension: String) -> Dictionary:
 	for id in ids:
 		output[id] = {"matches":0, "wins":0, "win_rate":0.0, "win_rate_95_wilson":[], "damage_dealt":0.0, "damage_dealt_per_match":0.0, "healing":0.0, "special_starts":0, "special_hits":0, "special_interruptions":0}
 	for pair_record in records:
+		var fused_dimension := dimension in ["class_fusion", "element_fusion"]
+		if fused_dimension != (str(pair_record.get("loadout_kind", "base")) == "fused_class_and_element"):
+			continue
 		for field in ["a_blue", "b_blue"]:
 			var match_record: Dictionary = pair_record[field]
 			if str(match_record.winner) == "timeout":
 				continue
 			for side in ["blue", "red"]:
 				var loadout_id := ""
-				if dimension == "class_element":
+				if dimension == "class_fusion" or dimension == "element_fusion":
+					var fusion_type := "class" if dimension == "class_fusion" else "element"
+					loadout_id = str(match_record["%s_%s_fusion_id" % [side, fusion_type]])
+				elif dimension == "class_element":
 					loadout_id = "%s|%s" % [match_record["%s_class_id" % side], match_record["%s_element_id" % side]]
 				else:
 					var id_field := "%s_%s_id" % [side, dimension]
@@ -262,6 +345,31 @@ func _wilson_interval(wins: int, sample_count: int) -> Array[float]:
 	var center := (rate + z * z / (2.0 * n)) / denominator
 	var margin := z * sqrt((rate * (1.0 - rate) / n) + (z * z / (4.0 * n * n))) / denominator
 	return [snappedf(clampf(center - margin, 0.0, 1.0), 0.000001), snappedf(clampf(center + margin, 0.0, 1.0), 0.000001)]
+
+
+func _build_anomaly_report(summaries: Dictionary) -> Dictionary:
+	var anomalies: Array[Dictionary] = []
+	var summary := {"side_mirror_divergences":0, "unresolved_matches":0, "loadout_win_rate_ci_excludes_50pct":0}
+	for pair_record in records:
+		if not bool(pair_record.winner_creature_side_invariant):
+			anomalies.append({"kind":"side_mirror_divergence", "style_id":pair_record.style_id, "loadout_kind":pair_record.loadout_kind, "creature_a":pair_record.creature_a, "creature_b":pair_record.creature_b, "class_a":pair_record.class_a, "class_b":pair_record.class_b, "element_a":pair_record.element_a, "element_b":pair_record.element_b, "class_fusion_a":pair_record.get("class_fusion_a", ""), "class_fusion_b":pair_record.get("class_fusion_b", ""), "element_fusion_a":pair_record.get("element_fusion_a", ""), "element_fusion_b":pair_record.get("element_fusion_b", "")})
+		for match_key in ["a_blue", "b_blue"]:
+			if str(pair_record[match_key].winner) == "timeout":
+				anomalies.append({"kind":"unresolved_match", "style_id":pair_record.style_id, "loadout_kind":pair_record.loadout_kind, "creature_a":pair_record.creature_a, "creature_b":pair_record.creature_b, "orientation":match_key})
+	for dimension in summaries:
+		for loadout_id in summaries[dimension]:
+			var stats: Dictionary = summaries[dimension][loadout_id]
+			if int(stats.matches) < 6:
+				continue
+			var interval: Array = stats.win_rate_95_wilson
+			if float(interval[0]) > 0.5 or float(interval[1]) < 0.5:
+				anomalies.append({"kind":"loadout_win_rate_ci_excludes_50pct", "dimension":dimension, "loadout_id":loadout_id, "matches":stats.matches, "wins":stats.wins, "win_rate":stats.win_rate, "win_rate_95_wilson":interval})
+	for anomaly in anomalies:
+		match str(anomaly.kind):
+			"side_mirror_divergence": summary.side_mirror_divergences += 1
+			"unresolved_match": summary.unresolved_matches += 1
+			"loadout_win_rate_ci_excludes_50pct": summary.loadout_win_rate_ci_excludes_50pct += 1
+	return {"summary":summary, "records":anomalies}
 
 
 func _mean(values: Array[float]) -> float:

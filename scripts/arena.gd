@@ -71,6 +71,8 @@ var element_fusion_catalog: Dictionary = {}
 var combat_tuning: Dictionary = {}
 var class_fused := false
 var element_fused := false
+var rival_class_fused := false
+var rival_element_fused := false
 var player_is_evolved := false
 var player_facing := 1.0
 var player_is_moving := false
@@ -647,9 +649,15 @@ func _consume_combat_commands() -> Array[Dictionary]:
 
 
 func _simulation_state_hash() -> String:
+	var blue_fighter: Dictionary = _current_fighter()
+	var red_fighter: Dictionary = arena_roster[int(rival_team[0].fighter_index)] if not rival_team.is_empty() else {}
 	var snapshot := {
 		"tick": simulation_tick,
 		"fighter": str(_current_fighter().id),
+		"loadouts": {
+			"blue": [str(blue_fighter.class_id), str(blue_fighter.class_partner_id), str(blue_fighter.element_id), str(blue_fighter.element_partner_id), class_fused, element_fused],
+			"red": [str(red_fighter.get("class_id", "")), str(red_fighter.get("class_partner_id", "")), str(red_fighter.get("element_id", "")), str(red_fighter.get("element_partner_id", "")), rival_class_fused, rival_element_fused]
+		},
 		"evolved": player_is_evolved,
 		"class_fused": class_fused,
 		"element_fused": element_fused,
@@ -660,7 +668,7 @@ func _simulation_state_hash() -> String:
         "survival": [survival_mode, survival_wave_index, _quantize_sim_value(survival_damage_multiplier), survival_wave_pending],
 		"boss": [boss_challenge_mode, boss_phase, boss_attack_cycle, _quantize_sim_value(boss_attack_cooldown), _quantize_sim_value(boss_telegraph_remaining), boss_telegraph_pattern, _quantize_sim_value(boss_vulnerable_timer)],
 		"cooperative_boss": cooperative_boss_mode,
-		"ai_only": [ai_only_mode, str(ai_blue_agent.style_id) if ai_blue_agent != null else "", str(ai_red_agent.style_id) if ai_red_agent != null else "", int(ai_blue_agent.rng.state) if ai_blue_agent != null else 0, int(ai_red_agent.rng.state) if ai_red_agent != null else 0, _quantize_sim_value(rival_special_cd), rival_special_pending, _quantize_sim_value(rival_special_elapsed), _quantize_sim_value(player_burn_tick)],
+		"ai_only": [ai_only_mode, rival_class_fused, rival_element_fused, str(ai_blue_agent.style_id) if ai_blue_agent != null else "", str(ai_red_agent.style_id) if ai_red_agent != null else "", int(ai_blue_agent.rng.state) if ai_blue_agent != null else 0, int(ai_red_agent.rng.state) if ai_red_agent != null else 0, _quantize_sim_value(rival_special_cd), rival_special_pending, _quantize_sim_value(rival_special_elapsed), _quantize_sim_value(player_burn_tick)],
 		"training": [free_training_mode, _quantize_sim_value(training_dummy_recovery_timer), _quantize_sim_value(training_damage_total), training_best_combo],
 		"cooldowns": [_quantize_sim_value(player_attack_cd), _quantize_sim_value(rival_attack_cd), _quantize_sim_value(dash_cd), _quantize_sim_value(special_cd)],
 		"hitstun": [_quantize_sim_value(player_hitstun_timer), _quantize_sim_value(rival_hitstun_timer)],
@@ -1133,7 +1141,8 @@ func _queue_ai_only_rival_command() -> void:
 	var observation := {"direction":offset, "distance":distance, "in_attack_range":in_attack_range, "attack_ready":attack_available, "combo_ready":combo_ready, "special_ready":special_available, "in_special_range":distance <= _rival_special_range(fighter), "opponent_attacking":player_attack_flash > 0.0, "opponent_recovering":player_hitstun_timer > 0.0 or player_knockdown_timer > 0.0, "tick":simulation_tick}
 	var decision: Dictionary = ai_red_agent.decide(observation)
 	if bool(decision.special) and special_available:
-		rival_special_cd = 4.0
+		var recovery_multiplier := float(_rival_class_fusion(fighter).recovery_multiplier) if rival_class_fused else 1.0
+		rival_special_cd = 4.0 * recovery_multiplier
 		rival_special_elapsed = 0.0
 		rival_special_duration = 0.76
 		rival_special_pending = true
@@ -2454,17 +2463,21 @@ func _resolve_rival_melee_impact() -> void:
 	var hitstun := float(rival_fighter.combo_profile.hitstun) if ai_only_mode else 0.18
 	_damage_combatant(target, damage * rival_attack_damage_scale * survival_damage_multiplier, 1.0, hitstun, "light", rival.position)
 	rival_attack_connected = true
-	if ai_only_mode and str(class_catalog[str(rival_fighter.class_id)].special_mechanic.id) == "momentum_rush":
-		rival_berserker_stacks = mini(int(class_catalog[str(rival_fighter.class_id)].special_mechanic.max_stacks), rival_berserker_stacks + 1)
+	if ai_only_mode:
+		for mechanic in _rival_class_mechanics(rival_fighter):
+			if str(mechanic.id) == "momentum_rush":
+				rival_berserker_stacks = mini(int(mechanic.max_stacks), rival_berserker_stacks + 1)
 
 
 func _rival_special_range(fighter: Dictionary) -> float:
 	var multiplier := 1.0
-	var mechanic: Dictionary = class_catalog[str(fighter.class_id)].special_mechanic
-	if str(mechanic.id) == "elemental_wave":
-		multiplier *= float(mechanic.area_multiplier)
-	elif str(mechanic.id) == "aiming_arc":
-		multiplier *= float(mechanic.range_multiplier)
+	if rival_element_fused:
+		multiplier *= float(_rival_element_data(fighter).area_multiplier)
+	for mechanic in _rival_class_mechanics(fighter):
+		if str(mechanic.id) == "elemental_wave":
+			multiplier *= float(mechanic.area_multiplier)
+		elif str(mechanic.id) == "aiming_arc":
+			multiplier *= float(mechanic.range_multiplier)
 	return 160.0 * multiplier
 
 
@@ -2483,22 +2496,27 @@ func _resolve_rival_special_impact() -> void:
 	if not rival_special_pending:
 		return
 	var fighter: Dictionary = arena_roster[int(rival_team[0].fighter_index)]
-	var class_data: Dictionary = class_catalog[str(fighter.class_id)]
-	var element_data: Dictionary = element_catalog[str(fighter.element_id)]
+	var class_fusion: Dictionary = _rival_class_fusion(fighter) if rival_class_fused else {}
+	var class_mechanics := _rival_class_mechanics(fighter)
+	var element_data := _rival_element_data(fighter)
 	var distance := rival.position.distance_to(player.position)
 	var target_hit := player_hp > 0.0 and distance <= _rival_special_range(fighter)
 	if target_hit:
 		_telemetry_add("red_special_hits", 1)
 		var class_multiplier := _class_attack_multiplier_for_fighter(fighter)
-		var element_multiplier := 0.96 + float(element_data.power) * 0.01
-		var special_multiplier := 0.9 if str(class_data.special_mechanic.id) == "aiming_arc" else 1.0
-		var special_damage := float(fighter.special_damage) * class_multiplier * element_multiplier * special_multiplier
-		if str(class_data.special_mechanic.id) == "momentum_rush":
-			var berserker: Dictionary = class_data.special_mechanic
-			special_damage *= 1.0 + float(berserker.stack_damage) * float(rival_berserker_stacks)
+		var element_multiplier := float(element_data.power_multiplier) if rival_element_fused else 0.96 + float(element_data.power) * 0.01
+		var special_multiplier := 1.0
+		for mechanic in class_mechanics:
+			if str(mechanic.id) == "aiming_arc":
+				special_multiplier *= float(mechanic.damage_multiplier)
+		var cost_multiplier := float(class_fusion.resource_cost_multiplier) if rival_class_fused else 1.0
+		var special_damage := float(fighter.special_damage) * class_multiplier * element_multiplier * special_multiplier / cost_multiplier
 		_damage_player(special_damage, rival.position, 1.0, 0.16)
-		_apply_rival_element_status(str(element_data.status))
-		_apply_rival_class_special(class_data.special_mechanic)
+		var statuses: Array = element_data.status_effects if rival_element_fused else [str(element_data.status)]
+		for status in statuses:
+			_apply_rival_element_status(str(status))
+		for mechanic in class_mechanics:
+			_apply_rival_class_special(mechanic)
 
 
 func _apply_rival_element_status(status: String) -> void:
@@ -2550,16 +2568,38 @@ func _apply_rival_class_special(mechanic: Dictionary) -> void:
 
 
 func _class_attack_multiplier_for_fighter(fighter: Dictionary) -> float:
-	var class_data: Dictionary = class_catalog[str(fighter.class_id)]
-	var multiplier := clampf(1.0 + (float(class_data.stats.attack) - 3.0) * 0.035, 0.9, 1.1)
-	var mechanic: Dictionary = class_data.special_mechanic
-	if str(mechanic.id) == "momentum_rush":
-		multiplier *= 1.0 + float(mechanic.stack_damage) * float(rival_berserker_stacks)
-	if str(mechanic.id) == "attunement" and rival_status_timers.has("attuned"):
-		multiplier *= float(mechanic.damage_multiplier)
-	if str(mechanic.id) == "precision_mark" and player_status_timers.has("reveal"):
-		multiplier *= float(mechanic.damage_multiplier)
+	var stats := _rival_class_stats(fighter)
+	var multiplier := clampf(1.0 + (float(stats.attack) - 3.0) * 0.035, 0.9, 1.1)
+	for mechanic in _rival_class_mechanics(fighter):
+		if str(mechanic.id) == "momentum_rush":
+			multiplier *= 1.0 + float(mechanic.stack_damage) * float(rival_berserker_stacks)
+		if str(mechanic.id) == "attunement" and rival_status_timers.has("attuned"):
+			multiplier *= float(mechanic.damage_multiplier)
+		if str(mechanic.id) == "precision_mark" and player_status_timers.has("reveal"):
+			multiplier *= float(mechanic.damage_multiplier)
 	return multiplier
+
+
+func _rival_class_fusion(fighter: Dictionary) -> Dictionary:
+	return class_fusion_catalog[_fusion_key(str(fighter.class_id), str(fighter.class_partner_id))]
+
+
+func _rival_class_stats(fighter: Dictionary) -> Dictionary:
+	if rival_class_fused:
+		return _rival_class_fusion(fighter).stats
+	return class_catalog[str(fighter.class_id)].stats
+
+
+func _rival_class_mechanics(fighter: Dictionary) -> Array:
+	if rival_class_fused:
+		return _rival_class_fusion(fighter).special_mechanics
+	return [class_catalog[str(fighter.class_id)].special_mechanic]
+
+
+func _rival_element_data(fighter: Dictionary) -> Dictionary:
+	if rival_element_fused:
+		return element_fusion_catalog[_fusion_key(str(fighter.element_id), str(fighter.element_partner_id))]
+	return element_catalog[str(fighter.element_id)]
 
 
 func _is_rival_on_guarded_side() -> bool:
@@ -3001,6 +3041,8 @@ func _reset_match() -> void:
 	special_cd = 0.0
 	class_fused = false
 	element_fused = false
+	rival_class_fused = false
+	rival_element_fused = false
 	player_is_evolved = false
 	_update_player_appearance()
 	ended = false
@@ -3027,6 +3069,8 @@ func _telemetry_add(metric: String, amount: float) -> void:
 func _persist_match_telemetry(blue_won: bool) -> void:
 	if not telemetry_enabled:
 		return
+	var blue_fighter: Dictionary = _current_fighter()
+	var red_fighter: Dictionary = arena_roster[int(rival_team[0].fighter_index)] if not rival_team.is_empty() else {}
 	var record := {
 		"schema_version": 1,
 		"simulation": "fixed_60_hz",
@@ -3035,6 +3079,14 @@ func _persist_match_telemetry(blue_won: bool) -> void:
 		"red_creature": str(rival_team[0].id),
 		"blue_ai_style": str(ai_blue_agent.style_id) if ai_only_mode and ai_blue_agent != null else "",
 		"red_ai_style": str(ai_red_agent.style_id) if ai_only_mode and ai_red_agent != null else "",
+		"blue_class_id": str(blue_fighter.class_id),
+		"red_class_id": str(red_fighter.get("class_id", "")),
+		"blue_element_id": str(blue_fighter.element_id),
+		"red_element_id": str(red_fighter.get("element_id", "")),
+		"blue_class_fusion_id": str(_current_class_fusion().id) if class_fused else "",
+		"red_class_fusion_id": str(_rival_class_fusion(red_fighter).id) if rival_class_fused else "",
+		"blue_element_fusion_id": str(_current_element_fusion().id) if element_fused else "",
+		"red_element_fusion_id": str(_rival_element_data(red_fighter).id) if rival_element_fused else "",
 		"winner": "blue" if blue_won else "red",
 		"duration_seconds": _quantize_sim_value(float(match_telemetry.get("ticks", 0)) * COMBAT_TICK_DELTA),
 		"metrics": match_telemetry.duplicate(true)
