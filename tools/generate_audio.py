@@ -33,6 +33,8 @@ def update_manifest():
         (ROOT / "assets/audio/ground_race_start.wav", "original melodic ground-race start signal"),
         (ROOT / "assets/audio/aquatic_race_start.wav", "original bubbling water-race start signal"),
         (ROOT / "assets/audio/aquatic_pearl.wav", "original bright pearl pickup chime for the aquatic race"),
+        (ROOT / "assets/audio/aerial_circuit_start.wav", "original airy ascending start signal for the aerial circuit"),
+        (ROOT / "assets/audio/aerial_ring.wav", "original high shimmer for flying through a sky ring"),
         (ROOT / "assets/audio/treasure_found.wav", "soft original chime for discovered seed caches"),
         (ROOT / "assets/audio/precision_hit.wav", "short original ping for a seed target hit"),
     )
@@ -201,6 +203,58 @@ def aquatic_pearl():
     return samples
 
 
+def aerial_circuit_start():
+    """Light ascending whistle and bell cue for the animal flight circuit."""
+    duration = 1.08
+    notes = ((0.0, 392.0), (0.23, 523.25), (0.47, 659.25), (0.71, 783.99))
+    samples = []
+    for i in range(int(RATE * duration)):
+        t = i / RATE
+        value = 0.0
+        for start, frequency in notes:
+            age = t - start
+            if 0.0 <= age < 0.4:
+                envelope = min(1.0, age * 95.0) * math.exp(-6.2 * age)
+                vibrato = 1.0 + 0.006 * math.sin(2.0 * math.pi * 6.0 * age)
+                value += 0.14 * envelope * (
+                    math.sin(2.0 * math.pi * frequency * vibrato * age)
+                    + 0.17 * math.sin(2.0 * math.pi * frequency * 2.99 * age)
+                )
+        glide_age = t - 0.12
+        if 0.0 <= glide_age < 0.62:
+            envelope = math.sin(math.pi * glide_age / 0.62) ** 2
+            glide_phase = 440.0 * glide_age + 420.0 * glide_age * glide_age
+            value += 0.045 * envelope * math.sin(2.0 * math.pi * glide_phase)
+        samples.append(value)
+    peak = max(abs(sample) for sample in samples)
+    if peak > 0.0:
+        samples = [sample * (0.68 / peak) for sample in samples]
+    return samples
+
+
+def aerial_ring():
+    """Crisp airy double chime for passing a floating course ring."""
+    duration = 0.48
+    notes = ((0.0, 1318.51), (0.11, 1760.0))
+    samples = []
+    for i in range(int(RATE * duration)):
+        t = i / RATE
+        value = 0.0
+        for start, frequency in notes:
+            age = t - start
+            if 0.0 <= age < 0.32:
+                envelope = min(1.0, age * 120.0) * math.exp(-9.0 * age)
+                value += 0.16 * envelope * (
+                    math.sin(2.0 * math.pi * frequency * age)
+                    + 0.13 * math.sin(2.0 * math.pi * frequency * 2.01 * age)
+                )
+        samples.append(value)
+    peak = max(abs(sample) for sample in samples)
+    if peak > 0.0:
+        samples = [sample * (0.65 / peak) for sample in samples]
+    return samples
+
+
 def treasure_found():
     """Soft, short bell chord for a successfully discovered grove cache."""
     duration = 0.82
@@ -294,6 +348,8 @@ if __name__ == "__main__":
     write_wav(ROOT / "assets/audio/ground_race_start.wav", ground_race_start())
     write_wav(ROOT / "assets/audio/aquatic_race_start.wav", aquatic_race_start())
     write_wav(ROOT / "assets/audio/aquatic_pearl.wav", aquatic_pearl())
+    write_wav(ROOT / "assets/audio/aerial_circuit_start.wav", aerial_circuit_start())
+    write_wav(ROOT / "assets/audio/aerial_ring.wav", aerial_ring())
     write_wav(ROOT / "assets/audio/treasure_found.wav", treasure_found())
     write_wav(ROOT / "assets/audio/precision_hit.wav", precision_hit())
     write_wav(ROOT / "assets/audio/creature_impact.wav", impact())

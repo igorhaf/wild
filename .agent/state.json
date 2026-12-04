@@ -81,7 +81,8 @@
     "minigames.treasure_hunt_v1",
     "minigames.precision_trial_v1",
     "minigames.elemental_memory_v1",
-    "minigames.aquatic_race_v1"
+    "minigames.aquatic_race_v1",
+    "minigames.aerial_circuit_v1"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -99,8 +100,8 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0061-aquatic-race-minigame.md",
-  "next_action": "Implementar o sexto minigame obrigatório, Circuito Aéreo, em 2D e integrado ao bosque/progressão. Manter retomável make benchmark-combat-100k, auditar e calibrar seus 100.000 combates sem reduzir PROJECT_SPEC; depois prosseguir continuamente pelos demais sistemas e gates.",
+  "last_checkpoint": "0062-aerial-circuit-minigame.md",
+  "next_action": "Implementar o sétimo minigame obrigatório, Corrida de Obstáculos, em 2D e integrada ao bosque/progressão. Manter retomável make benchmark-combat-100k, auditar os resultados de 100.000 lutas e calibrar sem reduzir PROJECT_SPEC; seguir pelos sistemas/gates restantes.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -251,7 +252,12 @@
     "make import após adição dos dois WAVs aquáticos",
     "síntese de áudio executada duas vezes; WAVs e manifesto com hashes idênticos",
     "captura OpenGL/Xvfb 1280x720 executada duas vezes; PNGs byte-idênticos e inspeção visual",
-    "validate_assets.py e validate_content.py após adição dos recursos aquáticos; git diff --check"
+    "validate_assets.py e validate_content.py após adição dos recursos aquáticos; git diff --check",
+    "aerial_circuit_smoke: curso determinístico, vantagem do Amber Beetle e baseline de outras espécies, altitude, voo/planagem, energia, anel, térmica, nuvem, esquiva, rival, vitória/derrota, recorde, recompensa idempotente e replay",
+    "scene_flow_smoke: arena, exploração, seis minigames, seleção compartilhada e retorno ao portal de arena",
+    "síntese de áudio aquática/aérea validada em dez/doze WAVs; geração aérea repetida com hashes idênticos",
+    "make import e captura OpenGL/Xvfb 1280x720 dupla do Circuito Aéreo; captura visual inspecionada",
+    "validate_assets.py, validate_content.py e git diff --check após Circuito Aéreo"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -422,7 +428,13 @@
     "make import com dois WAVs aquáticos novos: PASS",
     "geração determinística de aquatic_race_start.wav e aquatic_pearl.wav: PASS",
     "capturas OpenGL reproduzíveis SHA-256 57c68d2b44575fbf7c359beae0ca078f266badafb2044a5ee5008c79dff24313: PASS",
-    "validate_assets.py (10 WAVs) e validate_content.py: PASS; git diff --check: PASS"
+    "validate_assets.py (10 WAVs) e validate_content.py: PASS; git diff --check: PASS",
+    "aerial_circuit_smoke: PASS",
+    "scene_flow_smoke com seis minigames: PASS",
+    "make import: PASS com novos sons de largada e anel",
+    "aerial_circuit_start.wav e aerial_ring.wav deterministicamente regenerados com hashes idênticos",
+    "captura OpenGL do Circuito Aéreo idêntica nas duas execuções: SHA-256 029337953fa4f6ce6eb06df3aabbcea4b92e348d83c19acc6afc8b80c623d90f",
+    "validate_assets.py: PASS (12 WAVs); validate_content.py: PASS; git diff --check: PASS"
   ],
   "tests_failed": [
     "Transient GDScript type inference errors, canonical fusion-name key mismatch, evolution level mismatch and autoload identifier resolution in --script were corrected; all final make test checks passed.",
@@ -687,7 +699,7 @@
     "This visual unit does not satisfy full biome, environmental animation or art acceptance criteria.",
     "Inventory, trader UI and creature-specific selection now persist, but charms do not yet affect PvE combat stats; Casual/Free equipment-aware matchmaking remains incomplete.",
     "100,000-match combat balance lab is still running; no balance gate is approved.",
-    "GATE-14 contém cinco dos doze minigames; sete e validação integral seguem pendentes. Dificuldade e recompensas da Corrida Aquática ainda não foram balanceadas, e opções ampliadas de acessibilidade seguem pendentes."
+    "GATE-14 contém seis dos doze minigames; seis e validação integral seguem pendentes. Dificuldade/recompensas do Circuito Aéreo ainda não foram balanceadas e as opções ampliadas de acessibilidade continuam pendentes."
   ],
   "blockers": [],
   "content_version": "0.1.0",
@@ -902,7 +914,7 @@
     "scripts/arena.gd": "8e62bd42a2a9554eac5ee9394a85aeed524a4bfeeb5ee5d54a5a45312dd5acb5",
     "tests/arena_ruleset_smoke.gd": "eede1e9b175bf0608307f343452080e7b3af52a26489ad8eca3ccd9dc78f2c90",
     "tools/validate_content.py": "61418d03406510f07b3820cf3e7d70e47875a404d79c8de1043052a2a77e2bad",
-    "Makefile": "1c18f47f95925f6570e6f1d85d648e38cd08b486136d0b6167a4f09165e17f8c",
+    "Makefile": "4ec08173871933cd00b2a8151735f07b941d9e4821b0062d4d69b6f4280e7259",
     ".agent/evidence/arena-rulesets-local-v1.json": "47f386926a21100ea10e4ef7887ea7fbe2e9dca6bf9e54a1a203a6bc6b35f920",
     ".agent/evidence/ai-style-matrix-v1.json": "fad1b408318c216155f487e1d6788102213225bcfe0ee7dbdaef55ed69b50859",
     ".agent/evidence/ai-style-matrix-v22.json": "fad1b408318c216155f487e1d6788102213225bcfe0ee7dbdaef55ed69b50859",
@@ -932,10 +944,10 @@
     "scripts/minigames/elemental_memory.gd": "a4ff0f54b5df33f8dbb2df62aa39c2c008dd947a1ffa07a892132c6122a6cd5a",
     "scripts/minigames/elemental_memory.gd.uid": "10a25d0a9af05327436181dd7778affcbf15b630867f81799214f87783adee82",
     "scenes/minigames/elemental_memory.tscn": "e9121f7756a5b2feee9548e2395b6a373960ba9fdd32dd5e738292afcae51977",
-    "scripts/exploration.gd": "0806911b922dbd75659fdf3039d17dc6d65b23617a8adc11e5c2619f8e01f03e",
+    "scripts/exploration.gd": "9735b5b6ff9b7a13c669134b9e090523d24bb9698c20f46a941de6ae396ab2b4",
     "tests/elemental_memory_smoke.gd": "84ef8280a8f0d4fd44f7fda86785300e9a364d02f155fd24d541684c1a2a5daf",
     "tests/elemental_memory_smoke.gd.uid": "09cb6436ee362f6875d5c5721ffe3e00d2d4753c42f6a43e9aeecae0b98bb607",
-    "tests/scene_flow_smoke.gd": "bc7198e3338421bd9f28cef395eeb4a3d252d871b970054bcf60b1b5ca8e63bc",
+    "tests/scene_flow_smoke.gd": "8e91717cf6c34dc266979003e5ebcb6478567e06bb70237e023dd34a6ec5608c",
     "tools/capture_elemental_memory.gd": "662559d40c06e099280227d4dd51fcb4d239505b3cd05dcffcff2db51de7844e",
     "tools/capture_elemental_memory.gd.uid": "46cef85610c814b44802e2362105264a33267f08482a4bffbd3679215d7bcdba",
     ".agent/evidence/elemental-memory-1280x720.png": "9e55498c9dc48c479f83914e2bd235550e9c603ebcc2a7993d0ea8c1ac11f5ce",
@@ -943,11 +955,11 @@
     ".agent/evidence/gate-progress-audit-v5.md": "bba60f87e9662c5ca5a1833f603037b8e0ccf123cb832455a13d30615c402cdd",
     ".agent/checkpoints/0060-elemental-memory-minigame.md": "f80954ad219a7b478d9f14699b2f8ba668efadb427fd9696c64acb0b8e638fb1",
     ".agent/logs/elemental-memory-smoke.log": "d1d57f2633de1838f256828ccabe177c3f92f0df64893e11e3125db7e1094a2c",
-    ".agent/logs/scene-flow-smoke.log": "cfb7efbbfbb2985615376ca7e0e7e092d9221a9deba739936ff0c77234f76e21",
+    ".agent/logs/scene-flow-smoke.log": "2eeeb49bf87d628307ec1594a8416b874ce4ad7efac3bd2b6ec5c07c5baff6b6",
     ".agent/logs/elemental-memory-capture.log": "4e84b6ea97b5d73a6c11339daa21806c0d0d57c4e230cfc73e16fad113d03c42",
-    ".agent/logs/editor-import.log": "2ad51f01b705f37e54640e817f23e61e1eea7bcfd3a0bd9e28df0165ef23940b",
-    "tools/generate_audio.py": "735478d9ab007d04881f19741e63a39ab2329cbdce662adbfb10c032ab7e561c",
-    "assets/audio/manifest.json": "1d9b567ce35e08db8f741d8d64d99c30cc9d6d56a979b866e010767359533a42",
+    ".agent/logs/editor-import.log": "9b8ba1f203c70f54408b6fb834e61d19a10d1b3adecc272e805fdad437ba7715",
+    "tools/generate_audio.py": "039d10a9b0e03645912787073b136c986831806f9dccf60fe86de685e7296a46",
+    "assets/audio/manifest.json": "b014f78fbf461d3c01c48939644b007082529da8aaf334380c889a1df69cf447",
     "assets/audio/aquatic_race_start.wav": "28e519e9fdf9858422b8fefbeda67ccacd31407c091111526320b2dff9782721",
     "assets/audio/aquatic_pearl.wav": "0a34b13356dc854d817a3a7c54a8b0fbec74105140bdccfe10459182233d8294",
     "scenes/minigames/aquatic_race.tscn": "701131f8a87ed73b21399f2ad93be7bedd6a208da54575e0bb548f68a0336a57",
@@ -963,7 +975,24 @@
     ".agent/checkpoints/0061-aquatic-race-minigame.md": "4954f24dbdb0f84ac183bcaf584e050c56663c66f8d64f8b4a1617bfb2207581",
     ".agent/logs/aquatic-race-smoke.log": "68a6a5d071de9e4644f3b92b2748b258e406bbc8d6eb1680fdad4d202662625c",
     ".agent/logs/aquatic-race-capture.log": "aa3e21156748c55b1d9f00bc389c4ef961891abd623c6763323816fefd01b056",
-    "RESUME.md": "e08160fa7f230817eb68e1465ef16561daf6e5325f8850cc8ff79e2195f70814"
+    "RESUME.md": "a02dcde16976023e325a4a0525f1614c6bcf06903dbfffca7c6ed5c9c6d72e6e",
+    "assets/audio/aerial_circuit_start.wav": "c28e23616bd00dc1d2e99fd55a52f0a40bd6b6c9ea8b57c956ac67662e721a47",
+    "assets/audio/aerial_circuit_start.wav.import": "6d1c68e8b76d85651551dae6a906ea43024331fbc811f19ba28516d35b538761",
+    "assets/audio/aerial_ring.wav": "8308704f6a69ee21ddb0089293d91d526c949250d8f00d17d83dadcc208f9ad0",
+    "assets/audio/aerial_ring.wav.import": "11ea6206d8e4d4018a15109b2b9aae33f03cc80c80523d7f819523a871348bf1",
+    "scenes/minigames/aerial_circuit.tscn": "3aec7600569a9c39d60b3a9b263e03ded11c04d958ac19336a3705432aa73d96",
+    "scripts/minigames/aerial_circuit.gd": "2d46b872929fddf5dd2785f3cdcd8cab3220ee1edb80e817df24735f26897f77",
+    "scripts/minigames/aerial_circuit.gd.uid": "f22480957ae0c50ad97018c95de168220120d46d09efb4ab2a531d91ac4d4b51",
+    "tests/aerial_circuit_smoke.gd": "8e99bb173158e37e3dd6adc999f7b350a0536e6bef35a8680a5f2202446bbcbc",
+    "tests/aerial_circuit_smoke.gd.uid": "0b83d5f37eb45f41c96249fee7b354689c27ffe59704c2b709b162b1852364fd",
+    "tools/capture_aerial_circuit.gd": "67215d9068e1dab84a4b9cc4e8a45b083e2abbf3c1a9edf094e9a5af7e13d567",
+    "tools/capture_aerial_circuit.gd.uid": "93ce11a870758aeb08da06d82b74ab621b58851a6832e11a62907967739b6e8b",
+    ".agent/evidence/aerial-circuit-1280x720.png": "029337953fa4f6ce6eb06df3aabbcea4b92e348d83c19acc6afc8b80c623d90f",
+    ".agent/evidence/aerial-circuit-minigame-v1.md": "dae2e782d80886531e52be47c3b87cf84e1ea4cc84173b79cbdf1836c0c57585",
+    ".agent/evidence/gate-progress-audit-v7.md": "16d9de90360255a2ee57727fabbe0f88fac6a2af257b34f4e7eabbb0805e40d5",
+    ".agent/checkpoints/0062-aerial-circuit-minigame.md": "16414ef3ab4f0f80081ea5257067ae4547de04a7225a417050924c4e6d5e2f44",
+    ".agent/logs/aerial-circuit-smoke.log": "97ba2cf2b8e112031e8fee9d979464a5a09d9d5f491950e63c9beff8d7261c76",
+    ".agent/logs/aerial-circuit-capture.log": "ca064b6de634a833e8ad60082f51b11cab3a5b5331e7ea25cebc33c7631d45fe"
   },
   "active_execution": {
     "kind": "resumable_combat_lab_100k",
@@ -971,7 +1000,7 @@
     "session_id": 14503,
     "manifest": ".agent/evidence/ai-combat-benchmark-progress.json",
     "target_matches": 100000,
-    "last_observed_completed_matches": 84672,
-    "last_observed_utc": "2026-12-04 22:23:15 UTC"
+    "last_observed_completed_matches": 90720,
+    "last_observed_utc": "2026-12-04 22:30:41 UTC"
   }
 }

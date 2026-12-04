@@ -201,3 +201,10 @@ Limites explícitos: matchmaking é local contra IA e usa apenas nível e poder 
 - Corrida 2D subaquática em três faixas de profundidade contra lontra NPC. Curso diário possui pérolas, bolhas de oxigênio, correntes e algas; sprint consome oxigênio, repouso recupera e impulso permite esquiva. Três dificuldades alteram a velocidade rival. River Otter recebe +8% de nado e consome 18% menos oxigênio; outras espécies usam baseline.
 - Implementada vitória/derrota, tutorial, placar, recorde por criatura/dificuldade, replay e recompensa diária idempotente. Acesso U no bosque e retorno por Escape. Fundo submarino 2D procedural e dois sons locais sintetizados para largada e pérolas.
 - Smokes de regras, cena, import, geração determinística de áudio, captura OpenGL repetível/inspecionada e validadores passaram. `.agent/evidence/aquatic-race-minigame-v1.md`; checkpoint 0061. GATE-14 parcial, 5/12.
+
+
+## 2026-12-04 — Minigame 6/12: Circuito Aéreo
+
+- Curso aéreo 2D em três altitudes contra rival besouro, com anéis, térmicas, correntes e nuvens. Bater asas consome energia e acelera; planar recupera energia, mas reduz altitude gradualmente; recolher asas esquiva de nuvens. Três dificuldades alteram o rival. Amber Beetle tem vantagem anatômica explícita de voo/eficiência de 8%/16%; outros animais usam baseline.
+- Tutorial, score, vitória/derrota, recorde, replay, recompensa diária idempotente, entrada F/retorno Escape. Síntese original de dois sons e fundo de céu 2D.
+- Smokes, fluxo dos seis minigames, import, geração determinística, captura OpenGL idêntica/revisada e validadores passaram. Evidência `.agent/evidence/aerial-circuit-minigame-v1.md`; checkpoint 0062. GATE-14 permanece parcial, 6/12.

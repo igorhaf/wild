@@ -1,6 +1,6 @@
 {
   "generator": "tools/generate_audio.py",
-  "generator_sha256": "735478d9ab007d04881f19741e63a39ab2329cbdce662adbfb10c032ab7e561c",
+  "generator_sha256": "039d10a9b0e03645912787073b136c986831806f9dccf60fe86de685e7296a46",
   "version": "1.0",
   "date": "2026-12-04",
   "sample_rate_hz": 22050,
@@ -62,6 +62,20 @@
       "role": "original bright pearl pickup chime for the aquatic race",
       "sha256": "0a34b13356dc854d817a3a7c54a8b0fbec74105140bdccfe10459182233d8294",
       "size_bytes": 25622,
+      "source": "deterministic local synthesis; no external sample"
+    },
+    {
+      "path": "assets/audio/aerial_circuit_start.wav",
+      "role": "original airy ascending start signal for the aerial circuit",
+      "sha256": "c28e23616bd00dc1d2e99fd55a52f0a40bd6b6c9ea8b57c956ac67662e721a47",
+      "size_bytes": 47672,
+      "source": "deterministic local synthesis; no external sample"
+    },
+    {
+      "path": "assets/audio/aerial_ring.wav",
+      "role": "original high shimmer for flying through a sky ring",
+      "sha256": "8308704f6a69ee21ddb0089293d91d526c949250d8f00d17d83dadcc208f9ad0",
+      "size_bytes": 21212,
       "source": "deterministic local synthesis; no external sample"
     },
     {

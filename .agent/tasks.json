@@ -1313,10 +1313,10 @@
         "scenes/minigames/",
         "scripts/minigames/",
         "tests/scene_flow_smoke.gd",
-        ".agent/evidence/gate-progress-audit-v6.md"
+        ".agent/evidence/gate-progress-audit-v7.md"
       ],
       "acceptance": "Implement and validate all 12 complete minigames named in PROJECT_SPEC.md, with rules, tutorial, win conditions, scoring, progression rewards, UI, audio, artwork, appropriate bots, adjustable difficulty and quick replay; verify anatomical advantages and competitive normalization.",
-      "evidence": ".agent/evidence/gate-progress-audit-v6.md"
+      "evidence": ".agent/evidence/gate-progress-audit-v7.md"
     },
     {
       "id": "minigames.treasure_hunt_v1",
@@ -1408,6 +1408,32 @@
       ],
       "acceptance": "Deliver an animal-led deterministic aquatic race with tutorial, adjustable rival difficulty, three depth lanes, swim/sprint oxygen economy, current/air/pearl/kelp interactions, anatomical advantage, win/loss scoring, local record, replay and idempotent progression rewards. Integrate entry/return and verify deterministic course/audio, simulation, scene flow, rendered audio and asset/content validation. Keep full GATE-14 acceptance pending.",
       "evidence": ".agent/evidence/aquatic-race-minigame-v1.md; aquatic-race-1280x720.png; focused smoke, scene flow and validators"
+    },
+    {
+      "id": "minigames.aerial_circuit_v1",
+      "status": "complete",
+      "depends_on": [
+        "exploration.grove_slice",
+        "equipment.inventory_store_v1",
+        "minigames.aquatic_race_v1"
+      ],
+      "files": [
+        "scenes/minigames/aerial_circuit.tscn",
+        "scripts/minigames/aerial_circuit.gd",
+        "scripts/exploration.gd",
+        "tests/aerial_circuit_smoke.gd",
+        "tests/scene_flow_smoke.gd",
+        "tools/capture_aerial_circuit.gd",
+        "tools/generate_audio.py",
+        "assets/audio/aerial_circuit_start.wav",
+        "assets/audio/aerial_ring.wav",
+        "assets/audio/manifest.json",
+        "Makefile",
+        ".agent/evidence/aerial-circuit-minigame-v1.md",
+        ".agent/checkpoints/0062-aerial-circuit-minigame.md"
+      ],
+      "acceptance": "Deliver a 2D animal aerial circuit with daily deterministic course, tutorial, difficulty-scaled rival, altitude, flight/glide wing-energy control, rings, thermals/updrafts/cloud hazards, anatomy-aware flight advantage, scoring/win/loss, record, quick replay and idempotent progression rewards. Integrate scene entry/return; test simulation, scene flow, deterministic sound generation, rendered audio, assets and content. Keep GATE-14 partial until the complete catalog and gate acceptance pass.",
+      "evidence": ".agent/evidence/aerial-circuit-minigame-v1.md; aerial-circuit-1280x720.png; focused smoke, scene flow, validators"
     }
   ]
 }
