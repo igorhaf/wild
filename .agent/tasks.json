@@ -701,6 +701,22 @@
       ],
       "acceptance": "Implement casual matching by power/experience bands; competitive stat normalization under an explicit capacity budget covering the PROJECT_SPEC.md dimensions and loaned competitive creatures/powers; and unnormalized free arena with a clear warning. Version public tournament rules only after measurement supports them.",
       "evidence": "Pending"
+    },
+    {
+      "id": "arena.combat_agent_styles_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.ai_attack_event_trace"
+      ],
+      "files": [
+        "scripts/combat_agent.gd",
+        "scripts/arena.gd",
+        "tests/ai_only_smoke.gd",
+        "tools/run_ai_style_matrix.gd",
+        "Makefile"
+      ],
+      "acceptance": "Wire five deterministic agent policies to real AI-only arena decisions, test replay diversity and emit a reproducible 60-match base-roster side matrix with timeout accounting. Diagnostic subunit only: it does not complete the required 12 styles, class/element/fusion stratification, 100,000 combats or balance gates.",
+      "evidence": ".agent/evidence/ai-style-matrix-v1.md; .agent/evidence/ai-style-matrix-v1.json"
     }
   ]
 }

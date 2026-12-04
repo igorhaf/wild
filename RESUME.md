@@ -7,3 +7,5 @@
 5. Atualizar implementação, progresso, estado, evidências e checkpoint por unidade. O torneio é protótipo local não ranqueado; nenhum gate está aprovado. Não publicar nem distribuir externamente.
 
 O Goal nativo permanece ativo.
+
+- Nova subunidade do laboratório: cinco estilos de agente determinísticos ligados à arena e matriz com 5 estilos × 6 pares do elenco-base × 2 lados = 60 partidas completas, sem timeouts. Duas execuções geraram JSON byte-idêntico (SHA-256 `c0d5dcf4bc03235399b7cb0e711c0b1f2c243f936e36e52bc33d3d6fbcc434c3`). 27/30 pares espelhados passaram; três seguem divergentes. `make test` passou. Evidência `.agent/evidence/ai-style-matrix-v1.md`. Isto não é gate de balanceamento: faltam sete estilos requeridos, estratificação por classes/elementos/fusões, intervalos/análise de anomalias e 100.000 partidas completas. Retomar em `arena.combat_lab`; modo casual/competitivo/livre e todo o restante da especificação permanecem pendentes.
