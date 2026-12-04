@@ -201,7 +201,8 @@
         "arena.directional_lane_attacks",
         "arena.special_cast_phases",
         "arena.combo_chains_hitstun",
-        "arena.fixed_timestep_simulation"
+        "arena.fixed_timestep_simulation",
+        "arena.controls_remapping"
       ],
       "files": [
         "scripts/arena.gd",
@@ -392,6 +393,38 @@
       ],
       "acceptance": "Combat advances at reproducible fixed 60 Hz; input snapshots/queued commands, simulation and rendering are separated; replay logs contain per-tick state hashes; identical 90-tick command streams match at 60/144 Hz render schedules.",
       "evidence": "make test; .agent/logs/combat-determinism-smoke.log; implementation commit f484777"
+    },
+    {
+      "id": "arena.controls_remapping",
+      "status": "complete",
+      "depends_on": [
+        "arena.fixed_timestep_simulation"
+      ],
+      "files": [
+        "scripts/control_settings.gd",
+        "scripts/arena.gd",
+        "project.godot",
+        "tests/control_settings_smoke.gd",
+        "Makefile"
+      ],
+      "acceptance": "Fifteen gameplay/scene actions have keyboard and gamepad defaults; an in-game panel captures remaps, preserves other device bindings, rejects conflicts, persists settings, restores defaults and pauses simulation while remapping.",
+      "evidence": "make test; .agent/logs/control-settings-smoke.log; .agent/evidence/arena-controls-panel-1280x720.png; commit 8b8fdf4"
+    },
+    {
+      "id": "arena.run_jump_counter",
+      "status": "in_progress",
+      "depends_on": [
+        "arena.controls_remapping"
+      ],
+      "files": [
+        "scripts/arena.gd",
+        "scripts/control_settings.gd",
+        "content/arena_roster.json",
+        "tests/arena_smoke.gd",
+        "tools/validate_content.py"
+      ],
+      "acceptance": "Fixed-tick movement supports data-driven running and virtual-height jumps, distinguishable locomotion/air states, aerial basic attacks and telegraphed timed counters; smoke tests verify movement, jump arc, hit compatibility and counter timing.",
+      "evidence": "pending"
     }
   ]
 }
