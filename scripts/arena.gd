@@ -8,6 +8,7 @@ const ROOTBACK_WARNING_AUDIO: AudioStreamWAV = preload("res://assets/audio/rootb
 const ROOTBACK_IMPACT_AUDIO: AudioStreamWAV = preload("res://assets/audio/rootback_impact.wav")
 const ProfileStoreScript = preload("res://scripts/profile_store.gd")
 const TournamentBracketScript = preload("res://scripts/tournament_bracket.gd")
+const CombatAgentScript = preload("res://scripts/combat_agent.gd")
 
 const ARENA_RECT := Rect2(46.0, 136.0, 548.0, 196.0)
 const ENEMY_SPEED := 112.0
@@ -38,6 +39,8 @@ var survival_wave_pending := false
 var boss_challenge_mode := false
 var cooperative_boss_mode := false
 var ai_only_mode := false
+var ai_blue_agent
+var ai_red_agent
 var free_training_mode := false
 var tournament_active := false
 var tournament_record: Dictionary = {}
@@ -619,7 +622,7 @@ func _simulation_state_hash() -> String:
         "survival": [survival_mode, survival_wave_index, _quantize_sim_value(survival_damage_multiplier), survival_wave_pending],
 		"boss": [boss_challenge_mode, boss_phase, boss_attack_cycle, _quantize_sim_value(boss_attack_cooldown), _quantize_sim_value(boss_telegraph_remaining), boss_telegraph_pattern, _quantize_sim_value(boss_vulnerable_timer)],
 		"cooperative_boss": cooperative_boss_mode,
-		"ai_only": ai_only_mode,
+		"ai_only": [ai_only_mode, str(ai_blue_agent.style_id) if ai_blue_agent != null else "", str(ai_red_agent.style_id) if ai_red_agent != null else "", int(ai_blue_agent.rng.state) if ai_blue_agent != null else 0, int(ai_red_agent.rng.state) if ai_red_agent != null else 0],
 		"training": [free_training_mode, _quantize_sim_value(training_dummy_recovery_timer), _quantize_sim_value(training_damage_total), training_best_combo],
 		"cooldowns": [_quantize_sim_value(player_attack_cd), _quantize_sim_value(rival_attack_cd), _quantize_sim_value(dash_cd), _quantize_sim_value(special_cd)],
 		"hitstun": [_quantize_sim_value(player_hitstun_timer), _quantize_sim_value(rival_hitstun_timer)],
@@ -976,7 +979,7 @@ func _set_free_training_mode() -> void:
 		controls_hint_label.visible = false
 
 
-func _set_ai_only_mode(blue_fighter_index: int = -1, red_fighter_index: int = -1) -> void:
+func _set_ai_only_mode(blue_fighter_index: int = -1, red_fighter_index: int = -1, blue_style: String = "aggressive", red_style: String = "aggressive", agent_seed: int = 1) -> void:
 	_set_arena_team_size(1)
 	free_for_all_mode = false
 	survival_mode = false
@@ -992,6 +995,8 @@ func _set_ai_only_mode(blue_fighter_index: int = -1, red_fighter_index: int = -1
 	var rival_fighter_index := posmod(red_fighter_index, arena_roster.size()) if red_fighter_index >= 0 else (player_species_index + 1) % arena_roster.size()
 	rival_team[0].fighter_index = rival_fighter_index
 	rival_team[0].id = str(arena_roster[rival_fighter_index].id)
+	ai_blue_agent = CombatAgentScript.new(blue_style, _combat_agent_seed(str(arena_roster[player_species_index].id), blue_style, agent_seed))
+	ai_red_agent = CombatAgentScript.new(red_style, _combat_agent_seed(str(arena_roster[rival_fighter_index].id), red_style, agent_seed))
 	rival_team[0].max_hp = 100.0
 	rival.name = str(arena_roster[rival_fighter_index].id)
 	rival_sprite.texture = load(str(arena_roster[rival_fighter_index].get("idle_animation", arena_roster[rival_fighter_index].texture)))
@@ -1013,6 +1018,18 @@ func _set_ai_only_mode(blue_fighter_index: int = -1, red_fighter_index: int = -1
 		controls_hint_label.visible = false
 
 
+func _combat_agent_seed(creature_id: String, style_id: String, match_seed: int) -> int:
+	var hashing := HashingContext.new()
+	hashing.start(HashingContext.HASH_SHA256)
+	var identity := "%s|%s|%d" % [creature_id, style_id, match_seed]
+	hashing.update(identity.to_utf8_buffer())
+	var digest: PackedByteArray = hashing.finish()
+	var seed_value := 0
+	for byte_index in range(4):
+		seed_value = (seed_value << 8) | int(digest[byte_index])
+	return maxi(1, seed_value)
+
+
 func _capture_ai_only_input() -> Dictionary:
 	if player_knockdown_timer > 0.0:
 		return {"move":Vector2.ZERO, "run":false, "guard":false}
@@ -1023,7 +1040,9 @@ func _capture_ai_only_input() -> Dictionary:
 	var distance := offset.length()
 	var attack_box := _make_melee_hitbox(player.position, player_facing, float(_current_fighter().reach), 56.0)
 	var in_attack_range := attack_box.intersects(_make_hurtbox(ai_only_rival_snapshot_position))
-	return {"move":offset.normalized() if not in_attack_range else Vector2.ZERO, "run":distance > 170.0, "guard":false}
+	var observation := {"direction":offset, "distance":distance, "in_attack_range":in_attack_range, "attack_ready":player_attack_cd <= 0.0 and player_attack_flash <= 0.0, "opponent_attacking":rival_attack_flash > 0.0, "opponent_recovering":rival_hitstun_timer > 0.0 or rival_knockdown_timer > 0.0, "tick":simulation_tick}
+	var decision: Dictionary = ai_blue_agent.decide(observation)
+	return {"move":decision.move, "run":decision.run, "guard":decision.guard}
 
 
 func _queue_ai_only_command() -> void:
@@ -1038,7 +1057,9 @@ func _queue_ai_only_command() -> void:
 	if target.is_empty():
 		return
 	var attack_box := _make_melee_hitbox(player.position, player_facing, float(_current_fighter().reach), 56.0)
-	if player_attack_cd <= 0.0 and attack_box.intersects(_make_hurtbox(ai_only_rival_snapshot_position)):
+	var observation := {"direction":ai_only_rival_snapshot_position - player.position, "distance":player.position.distance_to(ai_only_rival_snapshot_position), "in_attack_range":attack_box.intersects(_make_hurtbox(ai_only_rival_snapshot_position)), "attack_ready":player_attack_cd <= 0.0 and player_attack_flash <= 0.0, "opponent_attacking":rival_attack_flash > 0.0, "opponent_recovering":rival_hitstun_timer > 0.0 or rival_knockdown_timer > 0.0, "tick":simulation_tick}
+	var decision: Dictionary = ai_blue_agent.decide(observation)
+	if bool(decision.attack):
 		_queue_combat_command({"action":"light", "vertical":0})
 
 
@@ -1049,7 +1070,10 @@ func _queue_ai_only_rival_command() -> void:
 	var offset := ai_only_player_snapshot_position - ai_only_rival_snapshot_position
 	var facing := signf(offset.x) if not is_zero_approx(offset.x) else (-1.0 if rival_sprite.flip_h else 1.0)
 	var attack_box := _make_melee_hitbox(ai_only_rival_snapshot_position, facing, float(fighter.reach), 56.0)
-	if not attack_box.intersects(_make_hurtbox(ai_only_player_snapshot_position)):
+	var in_attack_range := attack_box.intersects(_make_hurtbox(ai_only_player_snapshot_position))
+	var observation := {"direction":offset, "distance":offset.length(), "in_attack_range":in_attack_range, "attack_ready":rival_attack_cd <= 0.0 and rival_attack_flash <= 0.0, "opponent_attacking":player_attack_flash > 0.0, "opponent_recovering":player_hitstun_timer > 0.0 or player_knockdown_timer > 0.0, "tick":simulation_tick}
+	var decision: Dictionary = ai_red_agent.decide(observation)
+	if not bool(decision.attack):
 		return
 	rival_sprite.flip_h = facing < 0.0
 	_telemetry_add("red_attack_starts", 1)
@@ -1951,15 +1975,19 @@ func _update_rival(delta: float) -> void:
 		pass
 	elif not can_strike and distance > 42.0:
 		var enemy_speed := ENEMY_SPEED
+		var movement: Vector2 = offset.normalized()
 		if ai_only_mode:
 			var class_stats: Dictionary = class_catalog[str(rival_fighter.class_id)].stats
 			var mobility_multiplier := clampf(1.0 + (float(class_stats.mobility) - 3.0) * 0.018, 0.94, 1.06)
-			var run_multiplier := float(rival_fighter.get("run_multiplier", 1.6)) if distance > 170.0 else 1.0
+			var movement_observation := {"direction":offset, "distance":distance, "in_attack_range":can_strike, "attack_ready":rival_attack_cd <= 0.0, "opponent_attacking":player_attack_flash > 0.0, "opponent_recovering":player_hitstun_timer > 0.0 or player_knockdown_timer > 0.0, "tick":simulation_tick}
+			var movement_decision: Dictionary = ai_red_agent.decide(movement_observation)
+			var run_multiplier := float(rival_fighter.get("run_multiplier", 1.6)) if bool(movement_decision.run) else 1.0
 			enemy_speed = float(rival_fighter.speed) * mobility_multiplier * run_multiplier
 			enemy_speed *= 0.55 if rival_status_timers.has("slow") else 1.0
-		rival.position += offset.normalized() * enemy_speed * delta
+			movement = movement_decision.get("move", offset.normalized())
+		rival.position += movement * enemy_speed * delta
 	elif can_strike and rival_attack_cd <= 0.0 and not ai_only_mode:
-		rival_attack_cd = float(rival_fighter.attack_profile.duration) if ai_only_mode else 1.25
+		rival_attack_cd = 1.25
 		_telemetry_add("red_attack_starts", 1)
 		rival_attack_elapsed = 0.0
 		rival_attack_duration = float(rival_fighter.attack_profile.duration)
@@ -2779,6 +2807,8 @@ func _persist_match_telemetry(blue_won: bool) -> void:
 		"mode": _arena_mode_label(),
 		"blue_creature": str(player_team[0].id),
 		"red_creature": str(rival_team[0].id),
+		"blue_ai_style": str(ai_blue_agent.style_id) if ai_only_mode and ai_blue_agent != null else "",
+		"red_ai_style": str(ai_red_agent.style_id) if ai_only_mode and ai_red_agent != null else "",
 		"winner": "blue" if blue_won else "red",
 		"duration_seconds": _quantize_sim_value(float(match_telemetry.get("ticks", 0)) * COMBAT_TICK_DELTA),
 		"metrics": match_telemetry.duplicate(true)

@@ -9,6 +9,11 @@ func _run() -> void:
 	var first_run: Dictionary = await _run_ai_match("ai_only_first")
 	var second_run: Dictionary = await _run_ai_match("ai_only_second")
 	var mirrored_run: Dictionary = await _run_ai_match("ai_only_mirrored", 1, 0)
+	var style_run: Dictionary = await _run_ai_match("ai_only_styles_first", 0, 1, "beginner", "opportunistic")
+	var style_replay: Dictionary = await _run_ai_match("ai_only_styles_second", 0, 1, "beginner", "opportunistic")
+	var defensive_run: Dictionary = await _run_ai_match("ai_only_defensive", 0, 1, "defensive", "aggressive")
+	var random_run: Dictionary = await _run_ai_match("ai_only_random_first", 0, 1, "random_controlled", "aggressive")
+	var random_replay: Dictionary = await _run_ai_match("ai_only_random_second", 0, 1, "random_controlled", "aggressive")
 	assert(first_run.log.size() == second_run.log.size() and first_run.log == second_run.log, "same AI matchup should produce identical fixed-tick command logs")
 	assert(first_run.final_hash == second_run.final_hash and first_run.ended, "AI-only match should end reproducibly")
 	assert(first_run.telemetry == second_run.telemetry, "same AI-only replay should produce identical match telemetry")
@@ -19,11 +24,17 @@ func _run() -> void:
 	assert(int(first_run.telemetry.metrics.blue_special_starts) == 0 and int(first_run.telemetry.metrics.red_special_starts) == 0, "the symmetric AI exhibition rules should disable unmatched specials for both bots")
 	assert(first_run.result_text.contains("AI WINS") and first_run.result_text.contains("no profile rewards"), "AI-only result should be explicit and award no progression")
 	assert(first_run.progress_before == first_run.progress_after, "AI-only play must not change player match or XP progression")
-	print("ai_only_smoke: PASS (deterministic telemetry=%s; mirrored=%s; no player input/rewards; reproducible replay)" % [JSON.stringify(first_run.telemetry), JSON.stringify(mirrored_run.telemetry)])
+	assert(style_run.log == style_replay.log and style_run.final_hash == style_replay.final_hash, "mixed agent styles should replay deterministically")
+	assert(style_run.telemetry.blue_ai_style == "beginner" and style_run.telemetry.red_ai_style == "opportunistic", "match telemetry should retain both agent styles")
+	assert(style_run.log != first_run.log, "different agent styles should produce different decisions in the real arena")
+	assert(style_run.ended and defensive_run.ended and random_run.ended and random_replay.ended, "all implemented AI styles should complete this actual matchup")
+	assert(random_run.log == random_replay.log and random_run.final_hash == random_replay.final_hash, "controlled-random style should be reproducible from the same seed")
+	assert(random_run.log != first_run.log and defensive_run.log != first_run.log, "defensive and controlled-random styles should differ from aggressive play")
+	print("ai_only_smoke: PASS (deterministic telemetry=%s; mirrored=%s; mixed styles=%s; no profile rewards)" % [JSON.stringify(first_run.telemetry), JSON.stringify(mirrored_run.telemetry), JSON.stringify(style_run.telemetry)])
 	quit(0)
 
 
-func _run_ai_match(suffix: String, blue_fighter_index: int = 0, red_fighter_index: int = 1) -> Dictionary:
+func _run_ai_match(suffix: String, blue_fighter_index: int = 0, red_fighter_index: int = 1, blue_style: String = "aggressive", red_style: String = "aggressive") -> Dictionary:
 	var arena = load("res://scenes/arena.tscn").instantiate()
 	var profile_path := "user://%s_profile.json" % suffix
 	var telemetry_path := "user://%s_telemetry.jsonl" % suffix
@@ -38,7 +49,7 @@ func _run_ai_match(suffix: String, blue_fighter_index: int = 0, red_fighter_inde
 	arena.set_process(false)
 	arena.set_physics_process(false)
 	await process_frame
-	arena._set_ai_only_mode(blue_fighter_index, red_fighter_index)
+	arena._set_ai_only_mode(blue_fighter_index, red_fighter_index, blue_style, red_style, 1234)
 	arena.simulation_tick = 0
 	arena.command_log.clear()
 	var progress_before: Dictionary = arena.profile_store.get_progress(str(arena.arena_roster[arena.player_species_index].id)).duplicate(true)
