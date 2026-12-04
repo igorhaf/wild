@@ -6,7 +6,7 @@
   "spec_sha256": "9735540430b82d34cca8588da594d162914739f03b1c25d7393812a7bfa331b6",
   "overall_status": "in_progress",
   "phase": 1,
-  "current_task": "arena.multifighter_modes",
+  "current_task": "arena.combat_lab",
   "completed_tasks": [
     "specification.persisted",
     "native_goal.activated",
@@ -44,21 +44,24 @@
     "arena.tournament_rules_and_bracket_engine",
     "arena.ai_only_duel",
     "arena.tournament_playable_local_flow",
-    "arena.ai_side_symmetry_telemetry"
+    "arena.ai_side_symmetry_telemetry",
+    "arena.ai_mirror_matrix_diagnostic"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
     "arena.vertical_slice",
     "phase2.art_direction_validation",
-    "phase3.progression_full"
+    "phase3.progression_full",
+    "arena.combat_lab",
+    "arena.competitive_casual_free_modes"
   ],
   "dependencies": [
     "Godot 4.6.1 stable runtime",
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "cbb284e",
-  "next_action": "Expand mirrored measurements across the full four-creature roster and multiple AI styles; build the reproducible headless combat lab and stratified batch runner required by PROJECT_SPEC.md, then implement casual power bands, a measured competitive capacity budget and normalized arena, and warned unnormalized free mode. Tournament stays unranked until this evidence supports public rules. Continue all remaining arena, RPG, world, NPC, multiplayer, community and PC-build requirements.",
+  "last_checkpoint": "pending-0021",
+  "next_action": "Investigate and remove the Ember Fox vs Amber Beetle side-mirror mismatch using per-tick telemetry; then expand stratified agent styles/classes/elements/fusions and build the headless combat lab with reproducible 100,000 complete combats, duration guards and anomaly reports. Use that evidence to design the casual power bands, competitive capacity budget/normalization and warned free mode. Keep tournament unranked until validated; all other full-game arena, RPG, multiplayer, world, community, gates and PC builds remain required.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -89,7 +92,9 @@
     "focused tournament_bracket_smoke and complete make test rerun after rejecting scores above the published first-to target",
     "make test after local deterministic AI-only duel mode, profile/input isolation and visual capture",
     "make test after arena-integrated local tournament v1.1 flow; additionally captured and inspected the live human semifinal in OpenGL",
-    "make test after schema-versioned local match telemetry and mirrored autonomous 1v1 baseline; exact replay repetition and Ember/Moss side swap inspected"
+    "make test after schema-versioned local match telemetry and mirrored autonomous 1v1 baseline; exact replay repetition and Ember/Moss side swap inspected",
+    "make benchmark-mirror: all six unordered base-roster pairs on both sides (12 complete real AI-only bouts, 7,200 tick guard); repeated twice and compared byte-for-byte",
+    "make test after symmetric AI baseline, mirrored spawn positions and matrix runner"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -160,7 +165,10 @@
     "OpenGL tournament capture at 1280x720 visually reviewed for rules version, round, selected creature matchup, health and live button state",
     "ai_only_smoke: two identical replays produced identical side telemetry; Ember Fox beat Moss Badger on both sides after swapping the matchup, confirming no side-result bias for this one baseline pair",
     "ai_only_smoke: local JSONL telemetry recorded 60 Hz duration, side-specific attack attempts, geometric hitbox intersections, damage, guard ticks and special starts/hits",
-    "make test: Godot import, eleven gameplay smokes, asset/provenance and content validators passed after telemetry/symmetry changes"
+    "make test: Godot import, eleven gameplay smokes, asset/provenance and content validators passed after telemetry/symmetry changes",
+    "make benchmark-mirror: 12/12 bouts completed, zero timeouts; report SHA-256 was identical across independent reruns",
+    "Mirror diagnostic: five of six species pairs preserved winner species and flipped winning side when swapped; Ember Fox vs Amber Beetle failed and was recorded as unresolved evidence, not hidden",
+    "make test: Godot import, eleven gameplay smokes, asset/provenance and content validators passed after AI matrix integration"
   ],
   "tests_failed": [
     "Transient GDScript type inference errors, canonical fusion-name key mismatch, evolution level mismatch and autoload identifier resolution in --script were corrected; all final make test checks passed.",
@@ -180,7 +188,8 @@
     "Tournament engine first parse identified the reserved GDScript keyword `match`; renamed the local variable and the bracket smoke/full suite then passed. The score-verification fixture initially named the participant on the wrong side of its score, corrected before the passing run.",
     "The first full suite run after adding AI-only mode exposed an outdated co-op-to-1v1 cycle assertion; updated the smoke to check the new intermediate AI ONLY mode and reran the complete suite successfully.",
     "Tournament UI first editor parse found input-handling logic inserted into the simulation scope; moved the handler to _unhandled_input and verified the complete tournament flow and full make test.",
-    "First symmetry tuning stopped both AIs outside geometric melee range and produced no-hit draws; both controllers now approach by hitbox intersection and the mirrored/full suite passes. An exact mirrored damage equality assertion was removed after evidence showed the same Ember species won on either side but timings differed; aggregate balance remains unproven."
+    "First symmetry tuning stopped both AIs outside geometric melee range and produced no-hit draws; both controllers now approach by hitbox intersection and the mirrored/full suite passes. An exact mirrored damage equality assertion was removed after evidence showed the same Ember species won on either side but timings differed; aggregate balance remains unproven.",
+    "First mirror runner execution exposed an inferred-Variant parse error and then shutdown resource leaks; explicit JSON typing and standard audio/resource cleanup resolved both. Matrix evidence still contains one actual Ember Fox/Amber Beetle mirror mismatch, intentionally left open for investigation."
   ],
   "evidence": [
     ".agent/evidence/arena-smoke-test.md",
@@ -266,7 +275,10 @@
     ".agent/checkpoints/0019-tournament-playable-local.md",
     ".agent/evidence/arena-tournament-semifinal-1280x720.png",
     ".agent/evidence/ai-side-symmetry-telemetry.md",
-    ".agent/checkpoints/0020-ai-side-symmetry-telemetry.md"
+    ".agent/checkpoints/0020-ai-side-symmetry-telemetry.md",
+    ".agent/evidence/ai-mirror-matrix-v1.md",
+    ".agent/evidence/ai-mirror-matrix-v1.json",
+    ".agent/checkpoints/0021-ai-mirror-matrix.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -282,8 +294,9 @@
     "Survival waves currently scale enemy health and damage with fixed prototype curves; there is no boss, difficulty selection, wave cap, exclusive reward or balance validation.",
     "Crowned Rootback is the first of at least 16 required original bosses; 15 bosses, exploration bosses and cooperative encounters remain.",
     "Free training is a first local practice slice; configurable dummy behavior, frame data, hitbox visualization, combo trials and training replay tools remain absent.",
-    "The AI-only symmetric baseline disables specials and guard for both sides and covers only one mirrored base-species pair. Species, classes, fusions, progression, defensive mechanics and diverse styles remain unmeasured; the large automated combat lab and 100,000-combat minimum from PROJECT_SPEC.md are not implemented.",
-    "Local tournament v1.1 remains an unranked single-human/three-bot exhibition without normalization, ratings, matchmaking or human multiplayer."
+    "Local tournament v1.1 remains an unranked single-human/three-bot exhibition without normalization, ratings, matchmaking or human multiplayer.",
+    "AI-only baseline matrix has only six base-creature pairs and one mirror mismatch (Ember Fox vs Amber Beetle); sample wins are Ember 5, Amber 5, River Otter 2, Moss Badger 0. It has no classes/loadout/fusion-style matrix, confidence intervals or large-sample evidence, and does not satisfy the combat-lab or 100,000-match requirement.",
+    "AI-only mirror matrix disables special/guard equally and is only a diagnostic. Its 12 bouts are not evidence of ranked or overall game balance."
   ],
   "blockers": [],
   "content_version": "0.1.0",
@@ -357,7 +370,12 @@
     ".agent/evidence/tournament-flow-v1_1.md": "76ac56d6d49e601b6fbe94856bb355d2614344d8474f6220967aa624b0abc84c",
     ".agent/evidence/ai-side-symmetry-telemetry.md": "586f4cb6a396e9abd75b14863c175975c546685d88bae9ba5f04e42286d6c97b",
     ".agent/checkpoints/0020-ai-side-symmetry-telemetry.md": "55f0299671cefcf31318f65f1f2cb216660b0ec2db176db4b4e6490aa807ce56",
-    ".agent/logs/ai-only-smoke.log": "49bc855ef7c868d072b6242a2a01a47b2d299d2adc2b07d2713ec387870b2e8b"
+    ".agent/logs/ai-only-smoke.log": "49bc855ef7c868d072b6242a2a01a47b2d299d2adc2b07d2713ec387870b2e8b",
+    "tools/run_ai_mirror_matrix.gd": "087c23df183004d70af739fc0d2fcb84c96a5153bb88a6119a8109d2b6e4f66c",
+    ".agent/evidence/ai-mirror-matrix-v1.json": "17e10e4ba0a6b2be8692fe8174ba4af169775fbe744178a8c56a1dd25d75534a",
+    ".agent/evidence/ai-mirror-matrix-v1.md": "7d6748968596441f69edc3c497db0c202e2d1691621836bbc4443b3f49ab0a6a",
+    ".agent/checkpoints/0021-ai-mirror-matrix.md": "ef1592851ca754ffb690be9f21346bacb8ad4a4be9619d0cebb2ea6749ad7e8e",
+    ".agent/logs/ai-mirror-matrix.log": "9c9f91f9d0c5ff76b892c6788861f9a3bc8a1a8a1dada0397a31feb25c429202"
   },
-  "last_implementation_commit": "90ffbb3"
+  "last_implementation_commit": "499e0b5"
 }
