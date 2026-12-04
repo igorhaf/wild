@@ -10,7 +10,7 @@
   "completed_tasks": ["specification.persisted", "native_goal.activated", "foundation.docs.created", "environment.godot_capabilities", "foundation.git_checkpoint", "foundation.godot_bootstrap", "arena.hitbox_system", "arena.animation_states"],
   "pending_tasks": ["arena.vertical_slice", "phase2.art_direction_validation", "phase3.progression"],
   "dependencies": ["Godot 4.6.1 stable runtime", "local Git", "Pillow 10.2.0 for sprite separation"],
-  "last_checkpoint": "fec0239",
+  "last_checkpoint": "2b6015c",
   "next_action": "Review animation state transitions in a rendered combat capture, then continue missing phase-1 arena attacks and balance.",
   "tests_executed": ["make test", "deterministic regeneration of source/derivative/audio files", "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080"],
   "tests_passed": ["arena_smoke: roster, AI pursuit/attack, dash distance/invulnerability, melee range/facing/depth, idle/move/attack/dash/hit/KO states, special, result/rematch", "Godot editor resource import", "asset/provenance validation", "9 art/audio files remained byte-identical after regeneration", "visual capture and inspection at three resolutions"],
