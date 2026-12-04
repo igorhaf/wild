@@ -692,14 +692,12 @@
         "arena.combat_lab"
       ],
       "files": [
-        "content/arena_roster.json",
-        "content/classes.json",
-        "content/elements.json",
-        "content/fusions.generated.json",
+        "content/competitive_trial_rules.json",
         "scripts/arena.gd",
-        "content/tournament_rules.json"
+        "tests/competitive_borrowed_loadout_smoke.gd",
+        "tools/validate_content.py"
       ],
-      "acceptance": "Implement casual matching by power/experience bands; competitive stat normalization under an explicit capacity budget covering the PROJECT_SPEC.md dimensions and loaned competitive creatures/powers; and unnormalized free arena with a clear warning. Version public tournament rules only after measurement supports them.",
+      "acceptance": "Implement a distinct Arena Casual that uses actual level/equipment strata to form reproducible power/experience bands and a distinct Arena Free that uses unnormalized persisted progression/equipment and presents a clear warning before entry. Keep Competitive fully normalized; preserve the public tournament; verify legal transitions, correct inputs/no rewards, visible warning, profile persistence policy and mode-specific state hashes with focused smokes and full regression suite.",
       "evidence": "Pending"
     },
     {
@@ -1130,7 +1128,7 @@
         "tests/competitive_borrowed_loadout_smoke.gd",
         "Makefile"
       ],
-      "acceptance": "Add a separate local human-vs-AI normalized arena entry. Let the player borrow any current starter creature, class and element; give the opponent a mirrored borrowed power configuration; apply the existing 45-point/15-dimension normalization to both fighters; disable progression rewards and lock disallowed loadout changes; preserve the public unranked exhibition tournament. Verify real combat, choices, both sums/bounds, profile isolation, exit restoration of creature/team selection, fusion/evolution flags and rival selection, content validation and full regression suite. Keep equipment, progression sources, online matchmaking, ranked balance and full spec gates pending.",
+      "acceptance": "Add a separate local human-vs-AI normalized arena entry. Let the player borrow any current starter creature, class and element; give the opponent a mirrored borrowed power configuration; apply the existing 45-point/15-dimension normalization to both fighters; disable progression rewards and lock disallowed loadout changes; preserve the public unranked exhibition tournament. Verify real combat, choices, both sums/bounds, profile isolation, exit restoration of creature/team selection, fusion/evolution flags and rival selection, content validation and full regression suite. Keep persistent PvE inventory/economy, online matchmaking, ranked balance and full spec gates pending.",
       "evidence": ".agent/evidence/competitive-borrowed-loadout-local-v1.md/json; .agent/evidence/arena-competitive-loadout-1280x720.png; matrix v19; make test"
     },
     {
@@ -1152,13 +1150,35 @@
     },
     {
       "id": "arena.competitive_loadout_equipment_progression_sources_v1",
-      "status": "pending",
+      "status": "complete",
       "depends_on": [
         "arena.competitive_loadout_fusions_v1",
         "arena.unified_capacity_runtime_v1"
       ],
-      "files": [],
+      "files": [
+        "content/competitive_loadout_sources.json",
+        "content/competitive_trial_rules.json",
+        "scripts/arena.gd",
+        "tools/validate_content.py",
+        "tests/competitive_borrowed_loadout_smoke.gd",
+        "Makefile",
+        ".agent/evidence/competitive-loadout-equipment-progression-v1.md",
+        "tools/run_ai_style_matrix.gd",
+        "tools/analyze_competitive_sources.py",
+        "Makefile"
+      ],
       "acceptance": "Define deterministic equipment and progression strata/bindings in the common 15-dimension 45-point loadout, apply every dimension effect in the real local competitive runtime on both sides, hash auditable sources/effective ratings, and prove stratum fairness/profile isolation with content validators, focused smokes and full suite. No balance gate is implied.",
+      "evidence": ".agent/evidence/competitive-loadout-equipment-progression-v1.md/json; matrix v21 and source analysis; make test"
+    },
+    {
+      "id": "equipment.pve_inventory_economy_v1",
+      "status": "pending",
+      "depends_on": [
+        "arena.competitive_loadout_equipment_progression_sources_v1",
+        "progression.local_xp_levels"
+      ],
+      "files": [],
+      "acceptance": "Implement persistent animal-compatible equipment ownership, acquisition/reward sources, currency sinks/trading rules and equipment selection for PvE; wire owned equipment into non-competitive gameplay while Competitive continues to borrow and normalize; verify inventory save/load, deterministic item identity, duplicate prevention, validator bounds and profile isolation.",
       "evidence": "pending"
     }
   ]
