@@ -34,6 +34,7 @@ def main() -> None:
     roster_data = read("content/arena_roster.json")
     fusion_data = read("content/fusions.generated.json")
     combat_tuning = read("content/combat_tuning.json")
+    tournament_rules = read("content/tournament_rules.json")
     classes, elements = class_data["classes"], element_data["elements"]
     class_fusions, element_fusions = fusion_data["class_fusions"], fusion_data["element_fusions"]
     validate_unique_ids(classes, "class")
@@ -124,10 +125,29 @@ def main() -> None:
     assert 0.4 <= knockdown["duration"] <= 1.2
     assert 0.1 <= knockdown["recovery_invulnerability"] <= 0.5
 
+    assert tournament_rules["schema_version"] == 1 and tournament_rules["rules_version"]
+    assert tournament_rules["publication"] == "public_repository"
+    assert tournament_rules["competitive_status"] == "unranked_prototype"
+    assert tournament_rules["format"] == {
+        "type": "single_elimination",
+        "entrant_count": 4,
+        "match_mode": "duel_1v1",
+        "series_first_to": 1,
+        "draws_allowed": False,
+    }
+    assert tournament_rules["seeding"]["algorithm"] == "sha256(seed|participant_id|creature_id)_ascending"
+    assert set(tournament_rules["legal_creatures"]) == {fighter["id"] for fighter in roster_data["fighters"]}
+    assert not tournament_rules["progression"]["normalize_stats"]
+    assert not tournament_rules["progression"]["ranked_rating_changes"]
+    assert not tournament_rules["progression"]["xp_rewards"]
+    assert set(tournament_rules["result_record"]["required_fields"]) == {
+        "rules_id", "rules_version", "rules_sha256", "seed", "participants", "matches", "champion_id"
+    }
+
     assert fusion_data["generator_sha256"] == sha256(ROOT / "tools/generate_fusions.py")
     assert fusion_data["sources"]["classes.json"] == sha256(ROOT / "content/classes.json")
     assert fusion_data["sources"]["elements.json"] == sha256(ROOT / "content/elements.json")
-    print("validate_content: PASS (12 classes, 12 elements, 66 class fusions, 66 elemental fusions, four roster entries)")
+    print("validate_content: PASS (12 classes, 12 elements, 66 class fusions, 66 elemental fusions, four roster entries, versioned public tournament rules)")
 
 
 if __name__ == "__main__":
