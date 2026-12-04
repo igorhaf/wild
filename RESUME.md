@@ -1,3 +1,9 @@
+# Retomada — assimetria 2v2
+
+- Unidade atual `arena.ai_team_nearest_target_v1`, implementação `6429f73`: ambos os líderes AI-only consideram o oponente ativo mais próximo. Benchmark repetido: 432/432 completos, zero timeout, SHA-256 `ce891e76f7d6068f98750ae139d74a97e3f24f6fe823db74ccb33203164541c9`; `make test` passou. Viés 2v2 agora vermelho 95–49 (a matriz anterior tinha viés azul 102–42), 43/72 espelhos trocaram lado. É uma anomalia, sem gate aprovado. Evidência `.agent/evidence/ai-style-matrix-v1.md/json`.
+- Próximo: gravar traces de equipe para localizar origem do viés; estratificar níveis/XP sob teto competitivo; investigar divergências e contrajogo de projéteis; avançar para 100.000 combates completos reproduzíveis.
+- Goal nativo ativo, separado de Orbit. Preservar `goal`; sem publicação/distribuição.
+
 # Retomada — laboratório AI 2v2
 
 - Unidade atual `arena.team_support_matrix_v1`, implementação `3149946`: benchmark simula suportes autônomos em equipe. Duas execuções de `make benchmark-styles` foram byte-idênticas (432/432 partidas, SHA-256 `f88a71646b4837993a617ed9317514f562884887ad23aba9e2e1f87d3e55b76c`); `make test` passou. 2v2 teve 102 vitórias azuis/42 vermelhas; anomalia ainda sem causa. Evidência em `.agent/evidence/ai-style-matrix-v1.md/json`.

@@ -54,7 +54,8 @@
     "progression.xp_curve_compliance",
     "arena.long_range_projectile_v1",
     "arena.team_support_agent_v1",
-    "arena.team_support_matrix_v1"
+    "arena.team_support_matrix_v1",
+    "arena.ai_team_nearest_target_v1"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -70,7 +71,7 @@
     "Pillow 10.2.0 for sprite separation"
   ],
   "last_checkpoint": "252d872",
-  "next_action": "Add progression-level stratification under an explicit competitive stat cap; inspect replay traces for the 2v2 blue-side advantage (102–42), 30/72 team mirror outcomes and existing 30/144 duel divergences; improve projectile counterplay and run larger samples; then scale to at least 100,000 complete deterministic combats. No balance gate is approved. Casual/competitive/free modes and all remaining specification criteria remain mandatory.",
+  "next_action": "Record tick-level 2v2 traces to isolate the red-side win advantage and target-selection sensitivity; stratify level/XP under an explicit competitive stat cap; investigate duel mirror mismatches and projectile counterplay at larger samples; then scale deterministic simulation to at least 100,000 complete combats. No balance gate is approved. Casual/competitive/free modes and all remaining requirements stay mandatory.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -120,7 +121,9 @@
     "make benchmark-styles twice after projectile integration: 288 complete matches each, 0 timeouts, 66/66 class and elemental fusion coverage, byte-identical JSON SHA-256 38d73471bfd00f722dbff63920b2d7d4ec96d3c41bb3630a90ce3f56ea3d4fe1",
     "make test after autonomous team support implementation and deterministic support-state hash coverage",
     "make benchmark-styles twice after integrating 2v2 autonomous support matches; compare complete JSON SHA-256",
-    "make test after team-support matrix runner and configurable AI-only team composition"
+    "make test after team-support matrix runner and configurable AI-only team composition",
+    "make benchmark-styles twice after symmetric nearest-active-opponent targeting in team AI",
+    "make test after changing red-side AI target selection for 2v2 opponents"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -216,7 +219,10 @@
     "make test after team support: Godot import, eleven gameplay smokes, asset/provenance validator and content validator",
     "2v2 combat lab: 144/144 complete, zero timeout across 12 AI styles × 6 creature pairs × 2 orientations; all 12 classes and elements represented; 218 support actions and 2620.661884 healing",
     "make benchmark-styles repeated twice byte-identically: 432/432 total duel and team bouts; SHA-256 f88a71646b4837993a617ed9317514f562884887ad23aba9e2e1f87d3e55b76c",
-    "make test after team support matrix: Godot import, eleven gameplay smokes, asset/provenance and content validators"
+    "make test after team support matrix: Godot import, eleven gameplay smokes, asset/provenance and content validators",
+    "AI matrix v7: 432/432 complete, zero timeout, team 144/144; 43/72 team mirrored winners flip, red 95 wins/blue 49, diagnostic only",
+    "Repeated AI matrix JSON is byte-identical: SHA-256 ce891e76f7d6068f98750ae139d74a97e3f24f6fe823db74ccb33203164541c9",
+    "make test after nearest-active-opponent AI target selection: Godot import, eleven gameplay smokes, asset/provenance and content validators"
   ],
   "tests_failed": [
     "Transient GDScript type inference errors, canonical fusion-name key mismatch, evolution level mismatch and autoload identifier resolution in --script were corrected; all final make test checks passed.",
@@ -349,6 +355,7 @@
     ".agent/checkpoints/0029-long-range-projectile-lab.md",
     ".agent/evidence/ai-style-matrix-v1.md",
     ".agent/evidence/team-support-agent-v1.md",
+    ".agent/evidence/ai-style-matrix-v1.md",
     ".agent/evidence/ai-style-matrix-v1.md"
   ],
   "known_issues": [
@@ -375,7 +382,8 @@
     "Combat-lab v3 covers 12 base classes/elements but no fusions, progression or team compositions; support has no functional ally behavior, long_range has no dedicated projectile, anomaly reporting is incomplete. Current diagnostic is 144 complete matches, 57/72 mirror invariant; 15 divergences remain. No balance gate and the required 100,000 matches are pending.",
     "Latest fusion-aware lab supersedes prior 144-match base-only counts: 288 matches, 31/144 side-mirror divergences, 28 unadjusted Wilson flags with n=4–6 for fusions. No level/progression or team scenarios; support still lacks actual ally behavior, long_range lacks a projectile, and 100,000 matches remain mandatory. These signals are not a balance gate.",
     "XP threshold formula now conforms and is configurable, but rewards by source/mode have not been measured or balanced; anti-farming, activity attribution, mastery/history completeness and post-level-100 horizontal progression remain pending. GATE-04 remains unapproved.",
-    "Long-range projectile has 411/419 hits in only 24 n=24 agent bouts; this high observed hit rate calls for counterplay and larger sampling. 29/144 mirror divergences remain; team-support behavior, progression-stratified team scenarios and 100,000 full bouts remain pending. No balance gate."
+    "Long-range projectile has 411/419 hits in only 24 n=24 agent bouts; this high observed hit rate calls for counterplay and larger sampling. 29/144 mirror divergences remain; team-support behavior, progression-stratified team scenarios and 100,000 full bouts remain pending. No balance gate.",
+    "The 2v2 AI diagnostic shifted from blue-side 102–42 wins to red-side 95–49 after red target selection began tracking the nearest active opponent; the underlying asymmetry is unresolved and no balance gate is approved."
   ],
   "blockers": [],
   "content_version": "0.1.0",
@@ -432,7 +440,7 @@
     ".agent/evidence/arena-boss-crowned-rootback-phase-1-1280x720.png": "e99e99bb0e97d4d08f83591fa69b7638741dbbb41d7e222ff3e567c5792d3aca",
     ".agent/evidence/arena-free-training-1280x720.png": "0d09a84770ae3ece1336598b9c9a9d1eb4b7645f47233f9d2dffc7997649e98b",
     ".agent/evidence/arena-coop-boss-1280x720.png": "35b51b97934f4cdf844418ceb3feedfd67957956478134c116411a05e24748d3",
-    "scripts/arena.gd": "f4bf95fce98b5c79702e2aee9238f26fdd3b0e4ee466737c0c97bba8e3c44fa4",
+    "scripts/arena.gd": "2236cf4f45ff68c9a3978a09a2d9dc06f68ae41ba950ca70dc30f665c1d70b26",
     "tests/team_arena_smoke.gd": "a21967e3cec7fb0c137791083ffe79fc6e1b5e5db84a60faeb8d23a47d817bdd",
     ".agent/evidence/cooperative-rootback-boss.md": "573184d7c13c02f4ff9bf09401ae5a75712b0f0ae16bcc53cf8e5f312c3ea2d5",
     "content/tournament_rules.json": "03db558c179896f884250b557f63127c48636ec07c7408c50d8693292a130af4",
@@ -459,7 +467,7 @@
     ".agent/checkpoints/0023-ai-attack-event-trace.md": "2b16ab49fefab404c6ff0a0f148700ba978758dc889e1fff179ba308987f7ec8",
     "scripts/combat_agent.gd": "ee264bf42253a66ebbac82f506c1852efec4c175b597b37f51abf0070f830014",
     "tools/run_ai_style_matrix.gd": "985886bcd980fccdd2bc3b64d9e2b1c6e2ef109561ec7e4cd288dd27b7772b4b",
-    ".agent/evidence/ai-style-matrix-v1.json": "f88a71646b4837993a617ed9317514f562884887ad23aba9e2e1f87d3e55b76c",
+    ".agent/evidence/ai-style-matrix-v1.json": "ce891e76f7d6068f98750ae139d74a97e3f24f6fe823db74ccb33203164541c9",
     ".agent/evidence/ai-style-matrix-v1.md": "6644ad41c65768d21023e77d96222d284245d3c3e6756bfa89886ace78801428",
     ".agent/checkpoints/0024-combat-agent-styles.md": "39fa8f5c6d7ef7e711f468a0ec5a9cbb8923bf6b91c9a83c33ae423bb679790b",
     "IMPLEMENTATION.md": "afb5d7295fa5b1a2ad4642d1780619e18bbd38db2fbc0c0c41f75c905fe388e7",
@@ -479,5 +487,5 @@
     ".agent/checkpoints/0028-progression-xp-curve.md": "1258b24f26e7cd115db8134b4aaab2936ee33136676bc517722ae548a30847fe",
     ".agent/checkpoints/0029-long-range-projectile-lab.md": "e8cf8812fd37a8b76c6f9ac5980959989062b2ba0672c8767dc4a74543ae9bd5"
   },
-  "last_implementation_commit": "3149946"
+  "last_implementation_commit": "6429f73"
 }
