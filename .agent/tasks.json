@@ -2,6 +2,23 @@
   "schema_version": 1,
   "tasks": [
     {
+      "id": "equipment.inventory_store_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.competitive_loadout_equipment_progression_sources_v1",
+        "progression.local_xp_levels"
+      ],
+      "files": [
+        "content/equipment_economy_rules.json",
+        "scripts/equipment_inventory.gd",
+        "tests/equipment_inventory_smoke.gd",
+        "tools/validate_content.py",
+        "Makefile"
+      ],
+      "acceptance": "Persist a versioned animal-compatible unique-item inventory and currency, deterministic instance IDs and reward claims; verify purchase, sale, duplicates, creature-specific selection, reload and catalog consistency.",
+      "evidence": ".agent/evidence/equipment-inventory-v1.md"
+    },
+    {
       "id": "specification.persisted",
       "status": "complete",
       "depends_on": [],
@@ -1188,10 +1205,11 @@
     },
     {
       "id": "equipment.pve_inventory_economy_v1",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "arena.competitive_loadout_equipment_progression_sources_v1",
-        "progression.local_xp_levels"
+        "progression.local_xp_levels",
+        "equipment.inventory_store_v1"
       ],
       "files": [],
       "acceptance": "Implement persistent animal-compatible equipment ownership, acquisition/reward sources, currency sinks/trading rules and equipment selection for PvE; wire owned equipment into non-competitive gameplay while Competitive continues to borrow and normalize; verify inventory save/load, deterministic item identity, duplicate prevention, validator bounds and profile isolation.",

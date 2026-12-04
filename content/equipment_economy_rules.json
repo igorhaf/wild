@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "rules_version": "1.0.0",
+  "currency_id": "grove_tokens",
+  "starting_balance": 0,
+  "duplicate_reward_fraction": 0.2,
+  "equipment": [
+    {"id": "quartz_heart", "purchase_price": 100, "sell_price": 50, "duplicate_reward": 20, "animal_compatible": true},
+    {"id": "gale_thread", "purchase_price": 100, "sell_price": 50, "duplicate_reward": 20, "animal_compatible": true},
+    {"id": "deepwater_pearl", "purchase_price": 150, "sell_price": 75, "duplicate_reward": 30, "animal_compatible": true},
+    {"id": "ember_seed", "purchase_price": 150, "sell_price": 75, "duplicate_reward": 30, "animal_compatible": true},
+    {"id": "moss_sigil", "purchase_price": 220, "sell_price": 110, "duplicate_reward": 44, "animal_compatible": true},
+    {"id": "moon_shell", "purchase_price": 220, "sell_price": 110, "duplicate_reward": 44, "animal_compatible": true}
+  ]
+}

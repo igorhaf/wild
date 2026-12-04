@@ -72,7 +72,8 @@
     "arena.competitive_borrowed_loadout_local_v1",
     "arena.competitive_loadout_fusions_v1",
     "arena.competitive_loadout_equipment_progression_sources_v1",
-    "exploration.mosslight_backdrop_v1"
+    "exploration.mosslight_backdrop_v1",
+    "equipment.inventory_store_v1"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -89,7 +90,7 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0052-mosslight-backdrop.md",
+  "last_checkpoint": "0053-equipment-inventory-store.md",
   "next_action": "Continue the resumable 100,000-match combat lab; monitor the active batch session and manifest, then audit outcomes and balance anomalies before tuning. Do not edit the benchmark hash inputs while active.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
@@ -201,7 +202,9 @@
     "Godot 4.6.1 editor import for new background assets",
     "exploration-background-smoke: scene background integration, nearest sampling, deterministic grove, movement and reachable arena gate",
     "tools/validate_assets.py including Mosslight provenance and output hash",
-    "OpenGL 1280x720 Mosslight exploration capture, visually reviewed"
+    "OpenGL 1280x720 Mosslight exploration capture, visually reviewed",
+    "equipment_inventory_smoke: persistence, source idempotency, stable item identity, purchase/sale, duplicate conversion, per-creature equipment",
+    "tools/validate_content.py with six animal-compatible economy items"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -353,7 +356,9 @@
     "Mosslight processing deterministic: SHA-256 e0b8508c0f2589643f7e6da9bec2dfb719a4f005b4c94b687afcd112c91c0db1",
     "Godot import and exploration-background-smoke passed",
     "Asset provenance validator passed including Mosslight background",
-    "OpenGL capture inspected; portal marker aligns with image portal"
+    "OpenGL capture inspected; portal marker aligns with image portal",
+    "Godot editor import and equipment_inventory_smoke passed",
+    "validate_content.py passed six-item economy and competitive catalog correspondence"
   ],
   "tests_failed": [
     "Transient GDScript type inference errors, canonical fusion-name key mismatch, evolution level mismatch and autoload identifier resolution in --script were corrected; all final make test checks passed.",
@@ -560,7 +565,9 @@
     ".agent/checkpoints/0051-combat-benchmark-runner.md",
     ".agent/evidence/mosslight-backdrop-v1.md",
     ".agent/logs/exploration-background-smoke.log",
-    ".agent/logs/editor-import.log"
+    ".agent/logs/editor-import.log",
+    ".agent/evidence/equipment-inventory-v1.md",
+    ".agent/logs/equipment-inventory-smoke.log"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -599,7 +606,7 @@
     "Mandatory 100,000 complete combat diagnostic has not yet run. Two-seed smoke shows red-side advantage (492–372, descriptive Wilson 0.536–0.602), highly divergent style rates, and sparse per-fusion exposure. No balance gate approved.",
     "Mosslight background redistribution license awaits the project-wide open-source license decision; the provenance includes the official OpenAI Terms of Use reviewed 2026-12-04.",
     "This visual unit does not satisfy full biome, environmental animation or art acceptance criteria.",
-    "Casual/Free modes still lack persistent equipment integration.",
+    "Inventory now has a persistent data layer, but Casual/Free equipment-aware matchmaking and PvE arena runtime integration remain incomplete.",
     "100,000-match combat balance lab is still running; no balance gate is approved."
   ],
   "blockers": [],
@@ -811,7 +818,7 @@
     "session_id": 45099,
     "manifest": ".agent/evidence/ai-combat-benchmark-progress.json",
     "target_matches": 100000,
-    "last_observed_completed_matches": 11232,
-    "last_observed_utc": "2026-12-04 20:43:52 UTC"
+    "last_observed_completed_matches": 14688,
+    "last_observed_utc": "2026-12-04 20:48:12 UTC"
   }
 }

@@ -8,6 +8,13 @@
 - Verificações focadas: importação Godot 4.6.1, `exploration_smoke`, `validate_assets.py` e captura OpenGL 1280×720 revisada. Captura `.agent/evidence/exploration-mosslight-1280x720.png` SHA-256 `b7511cd1ec0b76e4798857c0cd55699fb465948cb2c21f39248c8a2fb34e8835`; log `.agent/logs/exploration-background-smoke.log`.
 - Esta alteração visual não aprova o gate artístico global: outros biomas, transições, animação ambiental e inspeção ampla ainda estão pendentes. A atribuição de licença de redistribuição segue pendente da definição da licença open source do projeto; a proveniência registra os Termos de Uso consultados e seus limites.
 
+## Inventário animal — armazenamento e economia v1
+
+- `scripts/equipment_inventory.gd` persiste uma bolsa local versionada separada do XP, com saldo de Grove Tokens, itens únicos, reivindicações idempotentes, instâncias determinísticas e equipamento selecionado por criatura.
+- Os seis charms do catálogo competitivo têm preços e valores de venda/recompensa declarados em `content/equipment_economy_rules.json`; todos são compatíveis com anatomias animais. Recompensas repetidas por chave são recusadas; uma cópia adicional do mesmo charm vira moeda, sem duplicar a bolsa. Compra desconta saldo, venda desocupa a criatura equipada e concede o valor definido.
+- `validate_content.py` verifica correspondência exata entre catálogos, IDs únicos, limites de preço e conversão de duplicata. `equipment_inventory_smoke` cobre persistência, idempotência, identidade, compra, equipamento individual, duplicata, venda e item desconhecido; Godot import e os validadores passaram.
+- Esta é somente a camada de armazenamento e regra econômica. Fontes de recompensa de PvE, fluxo de loja/interface e aplicação do equipamento em partidas PvE ainda não foram conectados. Competitive segue seu loadout emprestado e normalizado. Nenhum gate de inventário/economia completo foi aprovado.
+
 ## Fatia inicial — arena local
 
 - Godot 4.6.1; projeto 2D com viewport virtual 640×360.

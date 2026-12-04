@@ -36,6 +36,7 @@ def main() -> None:
     combat_tuning = read("content/combat_tuning.json")
     competitive_trial = read("content/competitive_trial_rules.json")
     competitive_loadout_sources = read("content/competitive_loadout_sources.json")
+    equipment_economy = read("content/equipment_economy_rules.json")
     tournament_rules = read("content/tournament_rules.json")
     progression_rules = read("content/progression_rules.json")
     arena_matchmaking = read("content/arena_matchmaking_rules.json")
@@ -263,6 +264,18 @@ def main() -> None:
     assert competitive_trial["capacity"]["dimensions"] == unified_dimensions and competitive_trial["capacity"]["total_points"] == 45
     assert competitive_trial["progression"] == {"progression_stats_used": True, "xp_rewards": False, "record_rewards": False, "ranked_rating_changes": False}
 
+    economy_items = equipment_economy["equipment"]
+    competitive_equipment_ids = {item["id"] for item in competitive_loadout_sources["equipment"]}
+    validate_unique_ids(economy_items, "economy equipment")
+    assert equipment_economy["schema_version"] == 1 and equipment_economy["rules_version"]
+    assert equipment_economy["currency_id"] == "grove_tokens" and equipment_economy["starting_balance"] == 0
+    assert {item["id"] for item in economy_items} == competitive_equipment_ids, "economy and competitive equipment catalogs must match"
+    for item in economy_items:
+        assert item["animal_compatible"] is True, "all current charms must fit animal anatomy"
+        assert 1 <= item["purchase_price"] <= 10000
+        assert 0 <= item["sell_price"] <= item["purchase_price"]
+        assert item["duplicate_reward"] == round(item["purchase_price"] * equipment_economy["duplicate_reward_fraction"])
+
     assert tournament_rules["schema_version"] == 1 and tournament_rules["rules_version"]
     assert tournament_rules["publication"] == "public_repository"
     assert tournament_rules["competitive_status"] == "unranked_prototype"
@@ -310,7 +323,7 @@ def main() -> None:
     assert fusion_data["generator_sha256"] == sha256(ROOT / "tools/generate_fusions.py")
     assert fusion_data["sources"]["classes.json"] == sha256(ROOT / "content/classes.json")
     assert fusion_data["sources"]["elements.json"] == sha256(ROOT / "content/elements.json")
-    print("validate_content: PASS (12 classes, 12 elements, 66 class fusions, 66 elemental fusions, four roster entries, versioned public tournament rules)")
+    print("validate_content: PASS (12 classes, 12 elements, 66+66 fusions, four roster entries, six animal-compatible equipment economy entries, versioned tournament rules)")
 
 
 if __name__ == "__main__":

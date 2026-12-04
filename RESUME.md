@@ -9,3 +9,6 @@
 - Unidade visual paralela recém-concluída: cenário Mosslight reproduzível em `assets/backgrounds/`, integrado à exploração e inspecionado em `.agent/evidence/exploration-mosslight-1280x720.png`; checkpoint `0052-mosslight-backdrop.md`. `make import`, smoke focal e `tools/validate_assets.py` passaram. Licença de redistribuição da arte aguarda definição da licença open source do projeto. Não altere entradas hashadas do benchmark.
 
 - Benchmark retomado na sessão `45099`; manifesto em `in_progress`, 11.232/100.000 partidas completas em 26 lotes, último seed 2051 (observado 2026-12-04 20:43:52 UTC). Execução continua pelo mesmo comando e preserva hashes de entrada.
+- Unidade independente de inventário concluída: `equipment_inventory.gd` e catálogo econômico persistem bolsa/moeda e equipamento por criatura; smoke focal e `validate_content.py` passaram. Checkpoint `0053-equipment-inventory-store.md`. Integração com prêmio PvE, loja/interface e runtime ainda falta; Competitive continua isolado.
+
+- Benchmark observado em 14.688/100.000 lutas, 34 lotes, seed 2059 (2026-12-04 20:48:12 UTC); sessão 45099 continua ativa. Não editar os arquivos hashados.

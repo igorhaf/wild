@@ -4,6 +4,10 @@
 
 - Cenário do bosque recebeu placa artística 2D original, reproduzível e integrada à exploração; o portal foi alinhado pela captura OpenGL. Importação, smoke focal e validador de hashes passaram. Evidência `.agent/evidence/exploration-mosslight-1280x720.png`; checkpoint `0052-mosslight-backdrop.md`. A licença de redistribuição continua pendente da definição da licença open source do projeto, sem aprovação de gate global.
 
+## 2026-12-04 — Inventário animal, base persistente v1
+
+- Adicionada uma bolsa local separada do perfil XP, com seis charms animais, compra, venda, recompensa de moeda e equipamento por criatura; a chave de origem torna os prêmios repetidos idempotentes e cópias extras viram moeda. Smoke e validação de catálogos passaram. Evidência `.agent/evidence/equipment-inventory-v1.md`; checkpoint `0053-equipment-inventory-store.md`. A unidade maior de economia PvE permanece em progresso porque falta ligar recompensas, loja/UI e runtime.
+
 ## 2026-12-04 — Regras locais de Casual e Free
 
 - Added arenas locais Casual/Free em estado de implementação parcial: seleção determinística por experiência/poder usando nível persistido; crescimento de combate por nível; Free com aviso de confirmação e recompensas locais normais; retorno a Exhibition restaura roster-base.
