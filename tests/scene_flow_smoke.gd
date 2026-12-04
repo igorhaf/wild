@@ -71,13 +71,27 @@ func _run() -> void:
 	await process_frame
 	grove = current_scene
 	assert(grove != null and grove.name == "MosslightGrove", "Escape should return from precision trial to exploration")
+	var memory_key := InputEventKey.new()
+	memory_key.keycode = KEY_L
+	memory_key.physical_keycode = KEY_L
+	memory_key.pressed = true
+	grove._unhandled_input(memory_key)
+	await process_frame
+	await process_frame
+	var memory = current_scene
+	assert(memory != null and memory.name == "ElementalMemory", "L should enter the elemental memory minigame")
+	memory._unhandled_key_input(escape_key)
+	await process_frame
+	await process_frame
+	grove = current_scene
+	assert(grove != null and grove.name == "MosslightGrove", "Escape should return from elemental memory to exploration")
 	grove.player.position = grove.ARENA_GATE
 	assert(grove._try_enter_arena(), "the nearby arena portal should change scenes")
 	await process_frame
 	await process_frame
 	arena = current_scene
 	assert(arena != null and arena.player_species_index == 1, "arena should restore the creature selected in exploration")
-	print("scene_flow_smoke: PASS (arena, exploration, three minigames, shared selection and arena portal)")
+	print("scene_flow_smoke: PASS (arena, exploration, four minigames, shared selection and arena portal)")
 	arena.ambience_player.stop()
 	arena.impact_player.stop()
 	arena.queue_free()

@@ -1310,10 +1310,13 @@
       ],
       "files": [
         "PROJECT_SPEC.md",
-        "scenes/minigames/"
+        "scenes/minigames/",
+        "scripts/minigames/",
+        "tests/scene_flow_smoke.gd",
+        ".agent/evidence/gate-progress-audit-v5.md"
       ],
       "acceptance": "Implement and validate all 12 complete minigames named in PROJECT_SPEC.md, with rules, tutorial, win conditions, scoring, progression rewards, UI, audio, artwork, appropriate bots, adjustable difficulty and quick replay; verify anatomical advantages and competitive normalization.",
-      "evidence": ".agent/evidence/gate-progress-audit-v4.md"
+      "evidence": ".agent/evidence/gate-progress-audit-v5.md"
     },
     {
       "id": "minigames.treasure_hunt_v1",
@@ -1357,6 +1360,28 @@
       ],
       "acceptance": "Deliver an animal-led moving seed target accuracy challenge with mouse aiming, adjustable timer/speed/tolerance, scoring, win/loss, record, replay and idempotent progression reward; integrate entry/return and verify simulation plus graphical audio runtime.",
       "evidence": ".agent/evidence/precision-trial-minigame-v1.md"
+    },
+    {
+      "id": "minigames.elemental_memory_v1",
+      "status": "complete",
+      "depends_on": [
+        "exploration.grove_slice",
+        "equipment.inventory_store_v1",
+        "minigames.precision_trial_v1"
+      ],
+      "files": [
+        "scenes/minigames/elemental_memory.tscn",
+        "scripts/minigames/elemental_memory.gd",
+        "scripts/exploration.gd",
+        "tests/elemental_memory_smoke.gd",
+        "tests/scene_flow_smoke.gd",
+        "tools/capture_elemental_memory.gd",
+        ".agent/evidence/elemental-memory-minigame-v1.md",
+        ".agent/checkpoints/0060-elemental-memory-minigame.md",
+        "Makefile"
+      ],
+      "acceptance": "Deliver a deterministic daily elemental-memory puzzle with tutorial, four element choices, adjustable round count/sequence length/timers, keyboard and buttons, scoring, win/loss, local record, replay, idempotent progression reward and original animal/biome presentation/audio. Integrate entry/return to exploration and verify simulation, scene flow and rendered runtime. Keep GATE-14 partial until all twelve minigames and global criteria pass.",
+      "evidence": ".agent/evidence/elemental-memory-minigame-v1.md; elemental-memory-1280x720.png; focused smokes and validators"
     }
   ]
 }

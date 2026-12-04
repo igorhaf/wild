@@ -187,3 +187,10 @@ Limites explícitos: matchmaking é local contra IA e usa apenas nível e poder 
 - `P` no bosque abre desafio de mouse em clareira 2D. Doze alvos-semente móveis, três níveis que ajustam velocidade/tolerância/tempo, meta de oito acertos em até 16 disparos, bônus de precisão, vitória/derrota, recorde por criatura/dificuldade e replay. Escape retorna ao bosque.
 - Recompensa diária de XP/Grove Tokens é idempotente; chime original toca ao acertar. Smoke de regras, fluxo com os três minigames, smokes de exploração/loja, captura OpenGL e validadores passaram. Evidência `.agent/evidence/precision-trial-minigame-v1.md`; checkpoint 0059.
 - GATE-14 segue `IN_PROGRESS` (3/12); faltam nove jogos e validação de gate. Nenhum gate aprovado.
+
+
+## 2026-12-04 — Minigame 4/12: Padrão Elemental
+
+- Puzzle solo com padrões diários determinísticos de Fogo, Água, Terra e Vento; três dificuldades ajustam tamanho das sequências e limites de tempo. Teclas 1–4 e botões, tutorial, pontuação, recorde local, vitória/derrota, replay e recompensas diárias de XP/Grove Tokens idempotentes. Acesso L no bosque, Escape retorna; usa sprite animal, cenário Mosslight e chime.
+- Smoke focal cobriu determinismo, dificuldade, sequência de vitória, erro, recorde, recompensa única e replay. Fluxo de cenas com os quatro jogos e captura OpenGL 1280×720 passaram; captura inspecionada.
+- `.agent/evidence/elemental-memory-minigame-v1.md`; checkpoint 0060. GATE-14 segue parcial, 4/12; oito jogos e pacote integral pendentes.

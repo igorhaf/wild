@@ -6,7 +6,7 @@
   "spec_sha256": "9735540430b82d34cca8588da594d162914739f03b1c25d7393812a7bfa331b6",
   "overall_status": "in_progress",
   "phase": 1,
-  "current_task": "arena.combat_lab",
+  "current_task": "minigames.full_catalog",
   "completed_tasks": [
     "specification.persisted",
     "native_goal.activated",
@@ -79,7 +79,8 @@
     "audio.mosslight_exploration_theme_v1",
     "minigames.ground_race_v1",
     "minigames.treasure_hunt_v1",
-    "minigames.precision_trial_v1"
+    "minigames.precision_trial_v1",
+    "minigames.elemental_memory_v1"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -97,8 +98,8 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0059-precision-trial-minigame.md",
-  "next_action": "Continue make benchmark-combat-100k in session 44408 until completion, then audit coverage/anomalies and tune without weakening PROJECT_SPEC. Next connect equipment to PvE and Casual/Free, then implement the remaining 9 minigames. Multiplayer, strategic 4x4, community tooling, full audio/UI/accessibility, performance, verified PC packages and all remaining gates stay in scope.",
+  "last_checkpoint": "0060-elemental-memory-minigame.md",
+  "next_action": "Implementar o quinto minigame obrigatório, Corrida Aquática, integrado ao bosque e ao progresso persistente. Manter em execução/retomada make benchmark-combat-100k, auditar o resultado de 100.000 partidas e então investigar/tunar desequilíbrio sem enfraquecer a especificação. Prosseguir pelos demais sistemas e gates completos.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -238,7 +239,12 @@
     "exploration and shop smokes passed after P precision-trial entry integration",
     "Xvfb precision-trial capture confirmed hit ping and clean audio shutdown; two captures produced identical SHA-256",
     "precision-hit audio generated twice with identical hash; asset and content validators passed",
-    "GATE-14 remains in progress with three of twelve specified minigames delivered"
+    "GATE-14 remains in progress with three of twelve specified minigames delivered",
+    "elemental_memory_smoke: determinismo diário, quatro elementos, dificuldades, entrada correta, vitória, score, recorde, recompensa idempotente, erro/derrota e replay",
+    "scene_flow_smoke: arena→bosque→corrida→caça→precisão→memória elemental→bosque→arena",
+    "captura OpenGL/Xvfb 1280x720 do puzzle; inspeção visual e reprodução do chime confirmadas",
+    "make import após unidade de memória elemental",
+    "tools/validate_assets.py; tools/validate_content.py; git diff --check após unidade de memória elemental"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -398,7 +404,12 @@
     "equipment_inventory_smoke and content/assets validators passed",
     "OpenGL shop capture visually inspected",
     "Exploration HUD now visibly reports merchant distance denial and one-time friendship reward",
-    "Gate status snapshot records no VERIFIED gates and identifies 6 NOT_STARTED areas with evidence-based limitations"
+    "Gate status snapshot records no VERIFIED gates and identifies 6 NOT_STARTED areas with evidence-based limitations",
+    "elemental_memory_smoke: PASS",
+    "scene_flow_smoke com quatro minigames: PASS",
+    "captura OpenGL/Xvfb 1280x720 e inspeção visual: PASS",
+    "make import: PASS (avisos de .uid preexistentes regenerados pelo editor)",
+    "validate_assets.py: PASS; validate_content.py: PASS; git diff --check: PASS"
   ],
   "tests_failed": [
     "Transient GDScript type inference errors, canonical fusion-name key mismatch, evolution level mismatch and autoload identifier resolution in --script were corrected; all final make test checks passed.",
@@ -662,7 +673,8 @@
     "Mosslight background redistribution license awaits the project-wide open-source license decision; the provenance includes the official OpenAI Terms of Use reviewed 2026-12-04.",
     "This visual unit does not satisfy full biome, environmental animation or art acceptance criteria.",
     "Inventory, trader UI and creature-specific selection now persist, but charms do not yet affect PvE combat stats; Casual/Free equipment-aware matchmaking remains incomplete.",
-    "100,000-match combat balance lab is still running; no balance gate is approved."
+    "100,000-match combat balance lab is still running; no balance gate is approved.",
+    "GATE-14 contém quatro dos doze minigames; oito e validação integral seguem pendentes. Dificuldade e recompensas ainda não têm balanceamento de duração, e as opções de acessibilidade continuam limitadas (por exemplo, remapeamento de teclas e apresentação de alto contraste)."
   ],
   "blockers": [],
   "content_version": "0.1.0",
@@ -877,7 +889,7 @@
     "scripts/arena.gd": "8e62bd42a2a9554eac5ee9394a85aeed524a4bfeeb5ee5d54a5a45312dd5acb5",
     "tests/arena_ruleset_smoke.gd": "eede1e9b175bf0608307f343452080e7b3af52a26489ad8eca3ccd9dc78f2c90",
     "tools/validate_content.py": "61418d03406510f07b3820cf3e7d70e47875a404d79c8de1043052a2a77e2bad",
-    "Makefile": "62aadd90701c5567b1f088fb88a0bd20656d211e678f911cc184b24340b8f36b",
+    "Makefile": "c14858dc095eb68713edc59bc1dc5b11c4a7b9b92ecd4afe55a1e7d76e178d30",
     ".agent/evidence/arena-rulesets-local-v1.json": "47f386926a21100ea10e4ef7887ea7fbe2e9dca6bf9e54a1a203a6bc6b35f920",
     ".agent/evidence/ai-style-matrix-v1.json": "fad1b408318c216155f487e1d6788102213225bcfe0ee7dbdaef55ed69b50859",
     ".agent/evidence/ai-style-matrix-v22.json": "fad1b408318c216155f487e1d6788102213225bcfe0ee7dbdaef55ed69b50859",
@@ -903,15 +915,32 @@
     "tools/capture_precision_trial.gd": "995372bf29735990d5caa82057f8ec3b0b3e89ea1b7409b96e516c122ad95748",
     "assets/audio/precision_hit.wav": "96dc58db2e49b81d2db31324548f97dd9f904ee432146bf4c725fe918d9369ac",
     ".agent/evidence/precision-trial-1280x720.png": "e4ca7f6d7886a696286a1ba8e5349de8a3b796d86abfeecaaa0e5574682109f4",
-    ".agent/evidence/precision-trial-minigame-v1.md": "f34aa9dc46d41277fcd6939c30ec7158720a027e27ab11ddee0e0857b4063d41"
+    ".agent/evidence/precision-trial-minigame-v1.md": "f34aa9dc46d41277fcd6939c30ec7158720a027e27ab11ddee0e0857b4063d41",
+    "scripts/minigames/elemental_memory.gd": "a4ff0f54b5df33f8dbb2df62aa39c2c008dd947a1ffa07a892132c6122a6cd5a",
+    "scripts/minigames/elemental_memory.gd.uid": "10a25d0a9af05327436181dd7778affcbf15b630867f81799214f87783adee82",
+    "scenes/minigames/elemental_memory.tscn": "e9121f7756a5b2feee9548e2395b6a373960ba9fdd32dd5e738292afcae51977",
+    "scripts/exploration.gd": "96757f52153eb8f110dedc005521ce001079677ff51a88940f5bfbcdc3d4c066",
+    "tests/elemental_memory_smoke.gd": "84ef8280a8f0d4fd44f7fda86785300e9a364d02f155fd24d541684c1a2a5daf",
+    "tests/elemental_memory_smoke.gd.uid": "09cb6436ee362f6875d5c5721ffe3e00d2d4753c42f6a43e9aeecae0b98bb607",
+    "tests/scene_flow_smoke.gd": "7f1b0b43a57092a273cc83097fa62cda1e70956491235c0222351e0052c73a49",
+    "tools/capture_elemental_memory.gd": "662559d40c06e099280227d4dd51fcb4d239505b3cd05dcffcff2db51de7844e",
+    "tools/capture_elemental_memory.gd.uid": "46cef85610c814b44802e2362105264a33267f08482a4bffbd3679215d7bcdba",
+    ".agent/evidence/elemental-memory-1280x720.png": "9e55498c9dc48c479f83914e2bd235550e9c603ebcc2a7993d0ea8c1ac11f5ce",
+    ".agent/evidence/elemental-memory-minigame-v1.md": "7dd2a466367bab098f958b08e0d0990b810422a0e68546d9501a01bab15aea24",
+    ".agent/evidence/gate-progress-audit-v5.md": "bba60f87e9662c5ca5a1833f603037b8e0ccf123cb832455a13d30615c402cdd",
+    ".agent/checkpoints/0060-elemental-memory-minigame.md": "f80954ad219a7b478d9f14699b2f8ba668efadb427fd9696c64acb0b8e638fb1",
+    ".agent/logs/elemental-memory-smoke.log": "d1d57f2633de1838f256828ccabe177c3f92f0df64893e11e3125db7e1094a2c",
+    ".agent/logs/scene-flow-smoke.log": "d4ca941715a5db686d4aa16ad690958423400d871850c7763ee6b3ca3f684c11",
+    ".agent/logs/elemental-memory-capture.log": "4e84b6ea97b5d73a6c11339daa21806c0d0d57c4e230cfc73e16fad113d03c42",
+    ".agent/logs/editor-import.log": "f23ba0470c5e9ea329481cd1000e40158418ebc032ee6522a7445d126b462960"
   },
   "active_execution": {
     "kind": "resumable_combat_lab_100k",
     "command": "make benchmark-combat-100k",
-    "session_id": 85113,
+    "session_id": 59743,
     "manifest": ".agent/evidence/ai-combat-benchmark-progress.json",
     "target_matches": 100000,
-    "last_observed_completed_matches": 66528,
-    "last_observed_utc": "2026-12-04 21:59:36 UTC"
+    "last_observed_completed_matches": 74304,
+    "last_observed_utc": "2026-12-04 22:09:57 UTC"
   }
 }

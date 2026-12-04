@@ -188,3 +188,10 @@ Integrados seis amuletos emprestados e quatro estratos de nível real ao vetor c
 - Implementado desafio de precisão com sementes móveis, mouse, três dificuldades, acertos/disparos, timer, vitória/derrota, pontuação por precisão, recorde, replay, recompensa XP/moeda idempotente e ping musical original.
 - Fluxo testado junto aos outros dois minigames; smokes adjacentes, validadores e captura OpenGL repetível passaram.
 - Evidência `.agent/evidence/precision-trial-minigame-v1.md`; checkpoint 0059. Snapshot v4 atualiza GATE-14 para 3/12, ainda parcial.
+
+
+## 2026-12-04 — Minigame 4/12: Padrão Elemental
+
+- Puzzle solo com padrões diários determinísticos de Fogo, Água, Terra e Vento; três dificuldades ajustam tamanho das sequências e limites de tempo. Teclas 1–4 e botões, tutorial, pontuação, recorde local, vitória/derrota, replay e recompensas diárias de XP/Grove Tokens idempotentes. Acesso L no bosque, Escape retorna; usa sprite animal, cenário Mosslight e chime.
+- Smoke focal cobriu determinismo, dificuldade, sequência de vitória, erro, recorde, recompensa única e replay. Fluxo de cenas com os quatro jogos e captura OpenGL 1280×720 passaram; captura inspecionada.
+- `.agent/evidence/elemental-memory-minigame-v1.md`; checkpoint 0060. GATE-14 segue parcial, 4/12; oito jogos e pacote integral pendentes.
