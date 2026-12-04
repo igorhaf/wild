@@ -1,31 +1,34 @@
-# Laboratório AI-only com fusões v4
+# Laboratório AI-only com fusões e projéteis v5
 
 Data: 2026-12-04
-Implementação: `a9a4577`
+Implementação: `85b133f`
 Relatório: `ai-style-matrix-v1.json`
-SHA-256: `ab4cf9845741569372f4b2273d01b671ded618e5262a46470df531e079d94257`
+SHA-256: `38d73471bfd00f722dbff63920b2d7d4ec96d3c41bb3630a90ce3f56ea3d4fe1`
 
-## Carga e amostragem
+## Carga verificada
 
-A arena Godot roda headless em simulação fixa de 60 Hz, com limite de 7.200 ticks por partida. A matriz cobre 12 estilos, os seis pares não ordenados das quatro criaturas-base e ambos os lados. Para cada combinação estilo/par executa loadouts base e loadouts com fusão de classe e elemento: **288/288 partidas completas, zero timeouts**.
+A matriz headless fixa em 60 Hz cobre 12 estilos, seis pares de criaturas e ambos os lados com loadouts base e fundidos: **288/288 combates completos, sem timeout**. Mantém a cobertura de 66 fusões de classe e 66 elementais por amostragem cíclica. Duas execuções do benchmark geraram JSON byte-idêntico.
 
-No bloco base, cada uma das 12 classes e dos 12 elementos aparece em 24 partidas; 48 combinações classe-elemento aparecem em seis partidas cada. No bloco fundido, a amostragem cíclica cobre as 66 fusões de classe e as 66 fusões elementais, todas com amostra observada de quatro ou seis partidas. Não cobre a combinação cartesiana de fusões. Há intervalos de Wilson de 95% para cada resumo de loadout.
+O estilo `long_range` agora dispara projéteis simulados na arena real: trajetória com velocidade fixa, colisão de lane 2D, dano/efeito elemental, cooldown, visualização, assinatura de hash e telemetria de disparos/acertos. No recorte de 24 combates, registrou 419 disparos e 411 acertos (98,1%). Isso é um alerta exploratório de baixa amostra, não comprovação de taxa realista nem motivo suficiente para alterar valores.
 
-Duas execuções consecutivas produziram JSON idêntico, SHA-256 `ab4cf9845741569372f4b2273d01b671ded618e5262a46470df531e079d94257`. `make test` passou: import Godot, onze smokes de gameplay, validadores de ativos/proveniência e conteúdo. `ai_only_smoke` também repetiu um duelo com a mesma fusão nos dois lados e comparou telemetria e hash final.
+## Resultado atual
 
-## Mudanças verificadas
+- Espelhos laterais: 115/144 invariantes, 29 divergentes.
+- Partidas não resolvidas: 0.
+- Detector: 26 resumos de loadout com intervalo marginal de Wilson não corrigido excluindo 50%.
+- Long range: duração média 19,59 s, dano médio 213,58 por combate e 98,1% acertos/disparo no recorte acima.
+- Todos os números dependem do elenco e de bots; não representam equilíbrio entre jogadores humanos.
 
-- O agente vermelho usa estatísticas, custos/recarga, alcance, mecânicas de classe e efeitos elementais de loadout fundido, de modo equivalente ao lado azul.
-- O hash por tick agora inclui IDs de classes/elementos primários e parceiros e as flags de fusão dos dois combatentes. A telemetria final registra classe, elemento e IDs das fusões de cada lado.
-- O runner seleciona pares de fusão de forma determinística e amostrada; os resumos separam a matriz base da matriz fundida.
-- O relatório aponta divergências de espelhamento, partidas não resolvidas e intervalos marginais de Wilson que não contêm 50%.
+As amostras fundidas continuam n=4–6; os intervalos não têm correção por múltiplas comparações. Não realizar tuning nem aprovar gate com estas amostras.
 
-## Sinais observados
+## Testes
 
-Foram invariantes 113 de 144 comparações espelhadas; 31 divergiram. Não houve partidas não resolvidas. O detector listou 28 casos de loadout com intervalo de Wilson não ajustado que exclui 50%. Esses alertas são exploratórios: as amostras por fusão têm n=4 ou n=6, combinações e resultados não são independentes, e não foi aplicada correção para múltiplas comparações. Eles servem para priorizar novas simulações, não sustentam tuning ou aprovação de equilíbrio.
+- `ai_only_smoke`: azul e vermelho lançam projéteis que colidem; repetição de longa distância gera os mesmos comandos/hash; fast mode preserva telemetria e hash.
+- `make test`: PASS — import Godot, onze smokes de gameplay, validadores de ativos/proveniência e conteúdo.
+- `make benchmark-styles`: duas execuções idênticas, SHA-256 acima; 288 combates completos.
 
-## Limites e próxima etapa
+## Limites e próxima unidade
 
-O benchmark ainda não varia nível/experiência ou composições de equipe. A política `support` não executa comportamento de aliado, e `long_range` não tem projétil dedicado. A amostragem não é um ensaio representativo de todos os loadouts e executou 288, não as 100.000 partidas completas exigidas. `arena.combat_lab` permanece em progresso e nenhum gate está aprovado.
+O laboratório ainda não inclui composições de equipe ou nível de criatura. A política `support` ainda não recebe estado de aliados nem altera suas decisões por necessidade de cura/proteção; o projétil está ligado ao agente `long_range` no modo AI-only. As 100.000 simulações obrigatórias ainda não foram executadas. Continuam as 29 divergências laterais, e a taxa de acerto observada exige contrajogo e amostras maiores.
 
-Próximo: incluir progressão e cenários de equipe; ligar suporte a necessidades reais dos aliados e adicionar ação de projétil; completar detecção de anomalias e investigação das 31 divergências; escalar a execução determinística para pelo menos 100.000 combates completos. O restante do Goal e os executáveis de PC continuam obrigatórios.
+Próximo: implementar contexto real de equipe e suporte (incluindo cura/proteção de aliados), representar progressão nos cenários sem crescimento competitivo ilimitado, investigar divergências/alta taxa de acerto e escalar o workload para pelo menos 100.000 combates reproduzíveis. Nenhum gate de equilíbrio foi aprovado.

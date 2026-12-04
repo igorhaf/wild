@@ -51,7 +51,8 @@
     "arena.combat_agent_styles_v2",
     "arena.combat_agent_styles_v3",
     "arena.combat_fusion_matrix_v1",
-    "progression.xp_curve_compliance"
+    "progression.xp_curve_compliance",
+    "arena.long_range_projectile_v1"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -67,7 +68,7 @@
     "Pillow 10.2.0 for sprite separation"
   ],
   "last_checkpoint": "9bfb55a",
-  "next_action": "Return to arena.combat_lab: include progression levels and real team compositions in fusion-aware matches; implement ally-context support and dedicated long-range projectile actions; investigate 31/144 side-mirror divergences and unadjusted low-sample confidence-interval alerts without tuning from undersampled data; then execute at least 100,000 complete deterministic combat matches. No balance gate is approved. Continue afterward with casual power bands, competitive budget normalization, warned free mode, all other spec requirements and PC builds.",
+  "next_action": "Implement real team-combat lab scenarios and ally-context support behavior including healing/protection, and stratify progression without unbounded competitive stat growth. Investigate the 29/144 side-mirror divergences and the observed 98.1% long-range projectile hit rate in its n=24 diagnostic without tuning from undersampled data. Then scale the deterministic workload to at least 100,000 complete matches across agents, creatures, classes, fusions and powers. No balance gate is approved; casual/competitive/free modes and all remaining spec requirements and PC builds remain mandatory.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -112,7 +113,9 @@
     "make test after combat-lab v3: Godot import, eleven gameplay smokes, asset/provenance and content validators",
     "make benchmark-styles twice after symmetric class/element fusion loadouts and anomaly reporting: 288 complete matches per run, 0 timeouts, 66/66 class and elemental fusions covered, repeated JSON SHA-256 ab4cf9845741569372f4b2273d01b671ded618e5262a46470df531e079d94257",
     "make test after fusion-aware AI-only simulation and loadout hashing: Godot import, eleven gameplay smokes, asset/provenance and content validators",
-    "make test after configurable XP curve: Godot import, eleven gameplay smokes, asset/provenance and content validation; profile smoke checks exact thresholds/transitions and save reload"
+    "make test after configurable XP curve: Godot import, eleven gameplay smokes, asset/provenance and content validation; profile smoke checks exact thresholds/transitions and save reload",
+    "make test after deterministic long-range projectiles: Godot import, eleven gameplay smokes, asset/provenance/content validators; AI smoke checks blue/red projectile collisions, replay hash and fast-mode parity",
+    "make benchmark-styles twice after projectile integration: 288 complete matches each, 0 timeouts, 66/66 class and elemental fusion coverage, byte-identical JSON SHA-256 38d73471bfd00f722dbff63920b2d7d4ec96d3c41bb3630a90ce3f56ea3d4fe1"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -200,7 +203,10 @@
     "make test after combat-lab v3 passed: Godot import, eleven gameplay smokes, asset/provenance and content validators.",
     "Fusion-aware combat matrix: 288/288 complete, 0 timeouts; 66 class and 66 elemental fusions covered at n=4 or 6, plus base matrix; 113/144 side-mirror pairs invariant, 31 divergent; detector reports zero unresolved matches. Two runs byte-identical. Diagnostic only.",
     "make test passed after symmetric fusion simulation; ai_only_smoke confirms repeatable fused class/element match and loadout IDs on both sides.",
-    "Progression curve: configured round(75 + 25L + 8L^2), observed thresholds L1=108, L5=400, L99=80958, L100=0; exact transitions 1→2 at 108 XP and 2→3 at 157 XP; per-creature progress reloads; make test passed."
+    "Progression curve: configured round(75 + 25L + 8L^2), observed thresholds L1=108, L5=400, L99=80958, L100=0; exact transitions 1→2 at 108 XP and 2→3 at 157 XP; per-creature progress reloads; make test passed.",
+    "Long-range projectile smoke: blue and red agents create real projectile impacts; same seed reproduces command logs and final hash; fast mode preserves telemetry/hash.",
+    "Current AI matrix: 288/288 complete, zero timeouts; 115/144 mirror-invariant pairs, 29 divergent; 66/66 fusions in each catalog covered; repeated output byte-identical. Long-range n=24: 419 starts/411 hits (98.1%), diagnostic only.",
+    "make test passed after projectile integration: Godot import, eleven gameplay smokes, asset/provenance/content validators."
   ],
   "tests_failed": [
     "Transient GDScript type inference errors, canonical fusion-name key mismatch, evolution level mismatch and autoload identifier resolution in --script were corrected; all final make test checks passed.",
@@ -328,7 +334,9 @@
     ".agent/logs/ai-style-matrix.log",
     ".agent/logs/ai-only-smoke.log",
     ".agent/checkpoints/0027-combat-agent-fusion-lab.md",
-    ".agent/evidence/progression-xp-curve-v1.md"
+    ".agent/evidence/progression-xp-curve-v1.md",
+    ".agent/checkpoints/0029-long-range-projectile-lab.md",
+    ".agent/evidence/ai-style-matrix-v1.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -353,7 +361,8 @@
     "Latest 144-match baseline recorded 66 Amber, 47 Ember, 28 River and 3 Moss wins, with 14/72 mirrored pairs divergent. Four-species default-loadout sample is not a statistically supported balance result.",
     "Combat-lab v3 covers 12 base classes/elements but no fusions, progression or team compositions; support has no functional ally behavior, long_range has no dedicated projectile, anomaly reporting is incomplete. Current diagnostic is 144 complete matches, 57/72 mirror invariant; 15 divergences remain. No balance gate and the required 100,000 matches are pending.",
     "Latest fusion-aware lab supersedes prior 144-match base-only counts: 288 matches, 31/144 side-mirror divergences, 28 unadjusted Wilson flags with n=4–6 for fusions. No level/progression or team scenarios; support still lacks actual ally behavior, long_range lacks a projectile, and 100,000 matches remain mandatory. These signals are not a balance gate.",
-    "XP threshold formula now conforms and is configurable, but rewards by source/mode have not been measured or balanced; anti-farming, activity attribution, mastery/history completeness and post-level-100 horizontal progression remain pending. GATE-04 remains unapproved."
+    "XP threshold formula now conforms and is configurable, but rewards by source/mode have not been measured or balanced; anti-farming, activity attribution, mastery/history completeness and post-level-100 horizontal progression remain pending. GATE-04 remains unapproved.",
+    "Long-range projectile has 411/419 hits in only 24 n=24 agent bouts; this high observed hit rate calls for counterplay and larger sampling. 29/144 mirror divergences remain; team-support behavior, progression-stratified team scenarios and 100,000 full bouts remain pending. No balance gate."
   ],
   "blockers": [],
   "content_version": "0.1.0",
@@ -410,14 +419,14 @@
     ".agent/evidence/arena-boss-crowned-rootback-phase-1-1280x720.png": "e99e99bb0e97d4d08f83591fa69b7638741dbbb41d7e222ff3e567c5792d3aca",
     ".agent/evidence/arena-free-training-1280x720.png": "0d09a84770ae3ece1336598b9c9a9d1eb4b7645f47233f9d2dffc7997649e98b",
     ".agent/evidence/arena-coop-boss-1280x720.png": "35b51b97934f4cdf844418ceb3feedfd67957956478134c116411a05e24748d3",
-    "scripts/arena.gd": "41b9c335a5375237d138d379b7c5fdf00b770c3d0bc6664aa76e92e8fcf08e87",
+    "scripts/arena.gd": "5d7e1affe84595e673a62c6923cc03918e614038c3ab932ac88f0e86d86aab22",
     "tests/team_arena_smoke.gd": "e18aa31d56e9ac0779fa1169b11270d0d727b28cfd7eb8adcd6c157a5faf158f",
     ".agent/evidence/cooperative-rootback-boss.md": "573184d7c13c02f4ff9bf09401ae5a75712b0f0ae16bcc53cf8e5f312c3ea2d5",
     "content/tournament_rules.json": "03db558c179896f884250b557f63127c48636ec07c7408c50d8693292a130af4",
     "scripts/tournament_bracket.gd": "e1834a2dad367e88611c90de4e7717ec0c2ec52e19eb9452067d1ad0155675a0",
     "tests/tournament_bracket_smoke.gd": "d95072f659a2ceeb216ecc2bae456c7a74d5b9a205e34b882d490a405de3e898",
     ".agent/evidence/tournament-bracket-v1.md": "43091a4b482227bb2a0c08a5786d5426877e2a0c4b25fff1f88e1c76cd356c0f",
-    "tests/ai_only_smoke.gd": "c010538f4523cf46125d403808ea4d3d80b7ebbdac7e2c3ba9716bd6451a0655",
+    "tests/ai_only_smoke.gd": "a82db8e2b89bb227a0dcee096f5e07ce1b3c8f4ce30b039a318c062ca70890e0",
     "tools/capture_team_arena.gd": "70e0185f20e33262491c66e288efae260a99036acf228a4eb14cb5ffb9a23e4f",
     ".agent/evidence/arena-ai-only-1280x720.png": "1e4b992e6b2b940cb4c2a88e40d24672dd5cf7a50fffad382423aef96572905a",
     ".agent/evidence/ai-only-duel.md": "e7682291931c89cc1a341753165769a4973739e98dc827d585254408dc72e08e",
@@ -427,7 +436,7 @@
     ".agent/evidence/tournament-flow-v1_1.md": "76ac56d6d49e601b6fbe94856bb355d2614344d8474f6220967aa624b0abc84c",
     ".agent/evidence/ai-side-symmetry-telemetry.md": "586f4cb6a396e9abd75b14863c175975c546685d88bae9ba5f04e42286d6c97b",
     ".agent/checkpoints/0020-ai-side-symmetry-telemetry.md": "55f0299671cefcf31318f65f1f2cb216660b0ec2db176db4b4e6490aa807ce56",
-    ".agent/logs/ai-only-smoke.log": "aabad3e32b67a0fcf0e708e0120c88ebc37ab31dc7e3cccba80687493572af50",
+    ".agent/logs/ai-only-smoke.log": "fff136e4ac013081e564253c9f8bb2181f9a363fde9f729eb9eea9f179618149",
     "tools/run_ai_mirror_matrix.gd": "9089e5e6c8af836c7aea5d0506eb566571448a7fbcb1573b504188c3c1942801",
     ".agent/evidence/ai-mirror-matrix-v1.json": "dd675782898d0c2bec201a2385a4ed6abf70d1e96aed13314fb7000a550f2b30",
     ".agent/evidence/ai-mirror-matrix-v1.md": "235b031ca49d149247cb3b56e45f2e3299476ddba944dc7179337d4990b76fca",
@@ -435,17 +444,17 @@
     ".agent/logs/ai-mirror-matrix.log": "33d1485305911c6b7f7aac8d3d5061bae4a47a00041dd858bf7c15ea2229746b",
     ".agent/checkpoints/0022-ai-mirror-tick-snapshots.md": "0a5170d1c8bc546c066f9f21adabcaab3e684810e46a6e5208de935c22e140f9",
     ".agent/checkpoints/0023-ai-attack-event-trace.md": "2b16ab49fefab404c6ff0a0f148700ba978758dc889e1fff179ba308987f7ec8",
-    "scripts/combat_agent.gd": "b388557fcb3155fabef7b7577421757d0076c54cb544bccf6c35d4e296935d3c",
-    "tools/run_ai_style_matrix.gd": "964328bd2007bdef27f5e37355a539fb9c3595a5eefe82777cdba0604b7db722",
-    ".agent/evidence/ai-style-matrix-v1.json": "ab4cf9845741569372f4b2273d01b671ded618e5262a46470df531e079d94257",
-    ".agent/evidence/ai-style-matrix-v1.md": "4da37bbcacfd9e7366c9108bf6cbac705628e92808cfb92b0e9ef1ea064a47e0",
+    "scripts/combat_agent.gd": "fd6cf35272c1f64bb684f1875916ffb86693b802366a79ae66821487bb60caf1",
+    "tools/run_ai_style_matrix.gd": "843b13bdc945d6a2efe213740546a876d51379e332d7020474ed9d7becdbc321",
+    ".agent/evidence/ai-style-matrix-v1.json": "38d73471bfd00f722dbff63920b2d7d4ec96d3c41bb3630a90ce3f56ea3d4fe1",
+    ".agent/evidence/ai-style-matrix-v1.md": "6644ad41c65768d21023e77d96222d284245d3c3e6756bfa89886ace78801428",
     ".agent/checkpoints/0024-combat-agent-styles.md": "39fa8f5c6d7ef7e711f468a0ec5a9cbb8923bf6b91c9a83c33ae423bb679790b",
-    "IMPLEMENTATION.md": "fcc104aed92b2cd797a5942a5d9456875af1a1df63b61e95137ccf996c8a0585",
-    "PROGRESS.md": "91848bdc4f087fec10350114843320f2de4140c2c16f91139aa6d32c4bb6a722",
-    "RESUME.md": "83fc9f5dfe0979a61d106d46627ba4ffc2460660459ced991a088a24822c4257",
-    ".agent/tasks.json": "3abe5628befc78ef223e2b7363dadee587ca17f8a119fc750646d535caa35fc0",
+    "IMPLEMENTATION.md": "afb5d7295fa5b1a2ad4642d1780619e18bbd38db2fbc0c0c41f75c905fe388e7",
+    "PROGRESS.md": "156ac893cd11dcf91c71d4b0e9b38bed7be0fd68c060fcde431371bd3ad08bb9",
+    "RESUME.md": "22420a442db0e901ced0c1e63c72697f128090e07b48d1c8fbabaecc68a721bb",
+    ".agent/tasks.json": "cde27ac0e75039f764663de1c54593802faf28546d2e92aa095f53fc36a11b8a",
     ".agent/checkpoints/0025-combat-agent-styles-v2.md": "06b349a0a5d0709a28a8760b5073629ae8e2a9a92db8cd31b50a79f4df8c907c",
-    ".agent/logs/ai-style-matrix.log": "18c320c24391ba6dbcb1a28f20dce4de4e524d5e98bcb4ac2fb5a2b719b86544",
+    ".agent/logs/ai-style-matrix.log": "1ddf29cd03b6b62f25961910ba667f6edea8d200aedbbc10c42ced77e9c0c6f0",
     ".agent/checkpoints/0026-combat-agent-class-element-lab.md": "38a8a50a08439edff38b8918993c7dba8646ecdab5cd94e30401dc7807645d01",
     ".agent/checkpoints/0027-combat-agent-fusion-lab.md": "50b1d87eb6cc52818cb03f9aab24a26fd30388b21ce0ca94d7584a22e6d099be",
     "content/progression_rules.json": "cfad57c81e64471f7ce7aa96e39f29f981300ac7454caafc8681c9a1c99e8ded",
@@ -454,7 +463,8 @@
     "tools/validate_content.py": "835ba3a11dd6a87a3343d43b67e317e7fa141701aff10a8d70018fae5828bb7c",
     "BALANCE_SPEC.md": "e00e96bc853f7242d145fb275d86fe22be5e9f765f96a180cea1ad9e1b7d9bf4",
     ".agent/evidence/progression-xp-curve-v1.md": "1a78ec20521c4d304dd3376e4ea04061d705f5764d68987fad3416537380ac46",
-    ".agent/checkpoints/0028-progression-xp-curve.md": "1258b24f26e7cd115db8134b4aaab2936ee33136676bc517722ae548a30847fe"
+    ".agent/checkpoints/0028-progression-xp-curve.md": "1258b24f26e7cd115db8134b4aaab2936ee33136676bc517722ae548a30847fe",
+    ".agent/checkpoints/0029-long-range-projectile-lab.md": "e8cf8812fd37a8b76c6f9ac5980959989062b2ba0672c8767dc4a74543ae9bd5"
   },
-  "last_implementation_commit": "8e85ee0"
+  "last_implementation_commit": "85b133f"
 }

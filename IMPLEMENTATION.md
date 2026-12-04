@@ -65,3 +65,6 @@ Detalhes, comandos e hashes aprovados serão adicionados conforme cada unidade t
 
 
 - Conformidade inicial da curva de XP: `ProfileStore` lê coeficientes de `content/progression_rules.json` com fallback validado e usa `round(75 + 25L + 8L²)`. Smoke valida os limites 1/5/99/100, subida exata e persistência individual; `make test` passou. Isso não calibra recompensas por modo nem completa progressão. Evidência `.agent/evidence/progression-xp-curve-v1.md`.
+
+
+- O agente `long_range` agora usa projétil determinístico com trajetória, colisão 2D, dano/status, cooldown e feedback visual; ambos os lados compartilham a simulação e telemetria de disparos/acertos. Smoke confirma colisão azul/vermelha, replay/hash e equivalência fast-mode. Na matriz de 288 combates, o estilo registrou 419 disparos/411 acertos (n=24); 115/144 espelhos invariantes. Repetição JSON idêntica (`38d73471bfd00f722dbff63920b2d7d4ec96d3c41bb3630a90ce3f56ea3d4fe1`), `make test` passou. O hit rate é alerta com amostra curta, não balanceamento.

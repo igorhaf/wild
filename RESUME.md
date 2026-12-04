@@ -22,3 +22,7 @@ O Goal nativo permanece ativo.
 
 
 - Unidade adjacente de progressão concluída no commit `8e85ee0`: curva de XP externa/configurável alinhada à fórmula da especificação (`75 + 25L + 8L²`, arredondada), com validação de arquivo e fallback, testes de limites/transições/save e `make test` aprovado. Evidência `.agent/evidence/progression-xp-curve-v1.md`. Recompensas e balanço entre fontes ainda não foram medidos. Próxima ação principal permanece completar laboratório AI-only com níveis e equipes, suporte/projéteis e 100.000 simulações.
+
+
+- Checkpoint mais recente de implementação: `85b133f`. `long_range` executa projéteis reais na simulação AI-only, nos dois lados; `ai_only_smoke` valida impactos, replay e fast-mode parity. `make test` passou. Benchmark regenerado duas vezes: 288/288 completos, zero timeout; 115/144 espelhos invariantes, 29 divergentes; 66 fusões de classe e 66 elementais cobertas. Long range: 419 lançamentos/411 hits em 24 partidas (98,1%), apenas diagnóstico. JSON SHA-256 `38d73471bfd00f722dbff63920b2d7d4ec96d3c41bb3630a90ce3f56ea3d4fe1`. Evidência `.agent/evidence/ai-style-matrix-v1.md`.
+- Retomar `arena.combat_lab`: adicionar equipes e suporte funcional, progressão estratificada sem crescimento PvP ilimitado, contrajogo e investigação de divergências; executar pelo menos 100.000 combates completos. O gate continua aberto; depois seguem casual/competitivo/livre e o restante de PROJECT_SPEC.md.

@@ -683,7 +683,7 @@
         "content/fusions.generated.json"
       ],
       "acceptance": "Implement the specified headless combat engine with stratified, reproducible style-diverse agents; test classes, elements and fusions without exhaustive enumeration; detect stalls and property violations; produce match matrices, win rates, damage/duration/ability metrics, confidence intervals where appropriate and anomaly reports; execute at least 100,000 complete combats. Current AI-only mirror tooling is preliminary diagnostic evidence only.",
-      "evidence": ".agent/evidence/ai-style-matrix-v1.md/json (baseline parcial v4); progressão/equipes e 100.000 partidas ainda pendentes"
+      "evidence": ".agent/evidence/ai-style-matrix-v1.md/json (v5 parcial); suporte/equipe/progressão estratificada e 100.000 partidas pendentes"
     },
     {
       "id": "arena.competitive_casual_free_modes",
@@ -784,6 +784,24 @@
       ],
       "acceptance": "Ler coeficientes configuráveis e finitos, usar arredondamento de 75 + 25L + 8L² até nível 100 e verificar limiares, saturação e persistência individual. Não representa calibração das recompensas ou conclusão da progressão.",
       "evidence": ".agent/evidence/progression-xp-curve-v1.md; make test"
+    },
+    {
+      "id": "arena.long_range_projectile_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.combat_agent_styles_v3",
+        "arena.combat_content_catalog"
+      ],
+      "files": [
+        "scripts/arena.gd",
+        "scripts/combat_agent.gd",
+        "tools/run_ai_style_matrix.gd",
+        "tests/ai_only_smoke.gd",
+        ".agent/evidence/ai-style-matrix-v1.json",
+        ".agent/evidence/ai-style-matrix-v1.md"
+      ],
+      "acceptance": "Disponibilizar ataque de projétil com movimento e colisão determinísticos ao agente long_range em combate AI-only, simetricamente nos dois lados; registrar tentativas/acertos, estado no hash e validar replay e fast-mode parity; regenerar matriz e registrar taxas/limites sem declarar equilíbrio.",
+      "evidence": ".agent/evidence/ai-style-matrix-v1.md; make test; duas execuções make benchmark-styles byte-idênticas"
     }
   ]
 }

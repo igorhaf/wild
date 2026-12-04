@@ -74,3 +74,6 @@
 
 
 - A subunidade `progression.xp_curve_compliance` implementou a curva de XP obrigatória e configurável por JSON: arredondamento de `75 + 25L + 8L²`, níveis 1–100. Valores verificados: L1 108, L5 400, L99 80.958, L100 0; testes cobrem limiar de avanço e save individual. `make test` passou. Fontes/recompensas, anti-abuso, maestrias e progressão horizontal continuam pendentes; gate não aprovado.
+
+
+- `arena.long_range_projectile_v1` implementada: novo ataque de projétil integrado ao agente longo alcance dos dois lados, com movimentação fixa, colisão lane 2D, dano/efeitos elementais, cooldown, hash e telemetria. Smoke verifica impacto real, replay e fast mode. Matriz atualizada: 288/288 completa, zero timeout; 66+66 fusões cobertas; 115/144 espelhos invariantes; 29 divergentes. Long range teve 419 disparos e 411 acertos em 24 partidas. Duas execuções byte-idênticas, SHA-256 `38d73471bfd00f722dbff63920b2d7d4ec96d3c41bb3630a90ce3f56ea3d4fe1`; `make test` passou. Alta taxa é um sinal para contrajogo/amostragem maior, não prova de balanço. Suporte aliado, equipes, progressão estratificada e 100.000 partidas seguem pendentes; sem gate aprovado.
