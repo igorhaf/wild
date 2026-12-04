@@ -1,6 +1,6 @@
 extends Node2D
 
-enum FighterAnim { IDLE, MOVE, ATTACK, DASH, HIT, KNOCKOUT, GUARD }
+enum FighterAnim { IDLE, MOVE, ATTACK, DASH, HIT, KNOCKOUT, GUARD, CHANNELING }
 
 const AMBIENCE_AUDIO: AudioStreamWAV = preload("res://assets/audio/arena_ambience.wav")
 const IMPACT_AUDIO: AudioStreamWAV = preload("res://assets/audio/creature_impact.wav")
@@ -47,6 +47,11 @@ var player_dash_move_pending := false
 var special_cd := 0.0
 var player_attack_flash := 0.0
 var rival_attack_flash := 0.0
+var player_special_elapsed := 0.0
+var player_special_duration := 0.0
+var player_special_windup := 0.0
+var player_special_impact := 0.0
+var player_special_pending := false
 var player_attack_elapsed := 0.0
 var player_attack_duration := 0.0
 var player_attack_pending := false
@@ -350,8 +355,8 @@ func _process(delta: float) -> void:
 	rival_hit_elapsed += delta if rival_hit_flash > 0.0 else 0.0
 	_tick_player_attack_animation(delta)
 	_tick_rival_attack_animation(delta)
+	_tick_player_special(delta)
 	_tick_statuses(delta)
-	special_flash = maxf(0.0, special_flash - delta)
 	_update_particles(delta)
 	if not ended:
 		_update_player(delta)
@@ -364,7 +369,7 @@ func _process(delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.keycode == KEY_CTRL:
-		player_guarding = event.pressed and not event.echo and not ended and player_attack_flash <= 0.0 and player_dash_animation_timer <= 0.0
+		player_guarding = event.pressed and not event.echo and not ended and player_attack_flash <= 0.0 and player_dash_animation_timer <= 0.0 and special_flash <= 0.0
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
 			KEY_SPACE:
@@ -378,10 +383,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_Q:
 				_cycle_player_creature()
 			KEY_F:
-				if not ended and player_attack_flash <= 0.0 and player_dash_animation_timer <= 0.0 and not player_guarding:
+				if not ended and player_attack_flash <= 0.0 and player_dash_animation_timer <= 0.0 and special_flash <= 0.0 and not player_guarding:
 					class_fused = not class_fused
 			KEY_G:
-				if not ended and player_attack_flash <= 0.0 and player_dash_animation_timer <= 0.0 and not player_guarding:
+				if not ended and player_attack_flash <= 0.0 and player_dash_animation_timer <= 0.0 and special_flash <= 0.0 and not player_guarding:
 					element_fused = not element_fused
 			KEY_V:
 				_toggle_evolution_form()
@@ -552,7 +557,7 @@ func _update_player(delta: float) -> void:
 		direction.y -= 1.0
 	if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN):
 		direction.y += 1.0
-	if player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or player_guarding:
+	if player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding:
 		direction = Vector2.ZERO
 	if direction.length_squared() > 0.0:
 		player_has_engaged = true
@@ -625,6 +630,8 @@ func _update_fighter_animation(fighter: Node2D, sprite: Sprite2D, delta: float, 
 		next_state = FighterAnim.ATTACK
 	elif is_player and player_guarding:
 		next_state = FighterAnim.GUARD
+	elif is_player and special_flash > 0.0:
+		next_state = FighterAnim.CHANNELING
 	elif moving:
 		next_state = FighterAnim.MOVE
 	var state: FighterAnim = player_animation_state if is_player else rival_animation_state
@@ -716,6 +723,22 @@ func _update_fighter_animation(fighter: Node2D, sprite: Sprite2D, delta: float, 
 			sprite.position = Vector2(-facing * 2.0, base_y + 4.0)
 			sprite.scale += Vector2(-0.012, 0.018)
 			sprite.modulate = Color("#d3f0d1")
+		FighterAnim.CHANNELING:
+			var channel_windup_progress := clampf(player_special_elapsed / maxf(player_special_windup, 0.001), 0.0, 1.0)
+			var channel_recovery_progress := clampf((player_special_elapsed - player_special_windup - player_special_impact) / maxf(player_special_duration - player_special_windup - player_special_impact, 0.001), 0.0, 1.0)
+			if player_special_elapsed < player_special_windup:
+				var channel_charge := smoothstep(0.0, 1.0, channel_windup_progress)
+				sprite.position = Vector2(-facing * 5.0 * channel_charge, base_y - 8.0 * channel_charge)
+				sprite.scale += Vector2(0.025, 0.025) * channel_charge
+				sprite.rotation = -facing * 0.045 * channel_charge
+				sprite.modulate = Color.WHITE.lerp(_active_element_color().lightened(0.35), channel_charge * 0.35)
+			elif player_special_elapsed < player_special_windup + player_special_impact:
+				sprite.position = Vector2(facing * 13.0, base_y - 4.0)
+				sprite.scale += Vector2(0.04, 0.04)
+			else:
+				var settle := 1.0 - smoothstep(0.0, 1.0, channel_recovery_progress)
+				sprite.position = Vector2(facing * 8.0 * settle, base_y - 5.0 * settle)
+				sprite.scale += Vector2(0.02, 0.02) * settle
 		FighterAnim.KNOCKOUT:
 			sprite.position = Vector2(0.0, base_y + 30.0)
 			sprite.scale.y = 0.19
@@ -723,7 +746,7 @@ func _update_fighter_animation(fighter: Node2D, sprite: Sprite2D, delta: float, 
 
 
 func _player_attack(heavy: bool = false, vertical_direction: int = 0) -> void:
-	if ended or player_attack_cd > 0.0 or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or player_guarding:
+	if ended or player_attack_cd > 0.0 or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding:
 		return
 	player_has_engaged = true
 	var recovery_multiplier := float(_current_class_fusion().recovery_multiplier) if class_fused else 1.0
@@ -811,11 +834,35 @@ func _make_hurtbox(position: Vector2) -> Rect2:
 
 
 func _player_special() -> void:
-	if ended or special_cd > 0.0 or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or player_guarding:
+	if ended or special_cd > 0.0 or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding:
 		return
 	player_has_engaged = true
 	special_cd = 4.0 * (float(_current_class_fusion().recovery_multiplier) if class_fused else 1.0)
-	special_flash = 0.42
+	player_special_windup = 0.24
+	player_special_impact = 0.09
+	player_special_duration = 0.76
+	player_special_elapsed = 0.0
+	player_special_pending = true
+	special_flash = player_special_duration
+
+
+func _tick_player_special(delta: float) -> void:
+	if not player_special_pending:
+		return
+	var previous_elapsed := player_special_elapsed
+	player_special_elapsed = minf(player_special_duration, player_special_elapsed + delta)
+	if previous_elapsed < player_special_windup and player_special_elapsed >= player_special_windup:
+		_resolve_player_special_impact()
+	if player_special_elapsed >= player_special_duration:
+		player_special_pending = false
+		special_flash = 0.0
+	else:
+		special_flash = player_special_duration - player_special_elapsed
+
+
+func _resolve_player_special_impact() -> void:
+	if not player_special_pending:
+		return
 	var special_color := _active_element_color()
 	_spawn_burst(player.position + Vector2(player_facing * 55.0, -58.0), special_color, 22)
 	var target_hit := player.position.distance_to(rival.position) < _special_range()
@@ -838,7 +885,7 @@ func _special_damage_multiplier() -> float:
 
 
 func _player_dash() -> void:
-	if ended or dash_cd > 0.0 or player_attack_flash > 0.0 or player_guarding:
+	if ended or dash_cd > 0.0 or player_attack_flash > 0.0 or special_flash > 0.0 or player_guarding:
 		return
 	player_has_engaged = true
 	dash_cd = 1.0
@@ -873,7 +920,7 @@ func _tick_player_dash_animation(delta: float) -> void:
 
 
 func _cycle_player_creature() -> void:
-	if ended or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0:
+	if ended or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding:
 		return
 	player_species_index = (player_species_index + 1) % arena_roster.size()
 	get_node("/root/GameState").selected_creature_id = str(_current_fighter().id)
@@ -886,7 +933,7 @@ func _cycle_player_creature() -> void:
 
 
 func _toggle_evolution_form() -> void:
-	if ended or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0:
+	if ended or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding:
 		return
 	var fighter := _current_fighter()
 	var evolution: Dictionary = evolution_catalog.get(str(fighter.evolution_id), {})
@@ -939,6 +986,9 @@ func _damage_rival(amount: float, knockback: float) -> void:
 func _damage_player(amount: float) -> void:
 	if dash_invulnerability_timer > 0.0:
 		return
+	if player_special_pending:
+		player_special_pending = false
+		special_flash = 0.0
 	var rival_on_guarded_side := signf(rival.position.x - player.position.x) == player_facing and absf(rival.position.x - player.position.x) <= RIVAL_REACH * 1.5
 	if player_guarding and rival_on_guarded_side:
 		amount *= 0.25
@@ -1006,6 +1056,10 @@ func _reset_match() -> void:
 	player_attack_impact = 0.0
 	player_attack_vertical_direction = 0
 	player_guarding = false
+	player_special_elapsed = 0.0
+	player_special_duration = 0.0
+	player_special_pending = false
+	special_flash = 0.0
 	rival_attack_resolved = false
 	player_hit_flash = 0.0
 	rival_hit_flash = 0.0
@@ -1092,7 +1146,20 @@ func _draw() -> void:
 		if rival_attack_flash > 0.0 and rival_attack_elapsed >= float(rival_attack_profile.windup) and rival_attack_elapsed <= float(rival_attack_profile.windup + rival_attack_profile.impact):
 			draw_arc(rival.position + Vector2(-15.0, -60.0), 35.0, 1.5, 4.6, 14, Color("#a4d78c"), 3.0, true)
 		if special_flash > 0.0:
-			draw_arc(player.position + Vector2(player_facing * 47.0, -58.0), 82.0 * (1.0 - special_flash * 0.4), -1.15, 1.15, 24, Color(1.0, 0.43, 0.15, special_flash * 2.0), 5.0, true)
+			var special_origin := player.position + Vector2(player_facing * 47.0, -58.0)
+			if player_special_elapsed < player_special_windup:
+				var charge := player_special_elapsed / maxf(player_special_windup, 0.001)
+				var charge_color := _active_element_color()
+				charge_color.a = 0.45 + charge * 0.5
+				draw_arc(special_origin, 14.0 + charge * 10.0, 0.0, TAU * charge, 24, charge_color, 3.0, true)
+				draw_arc(special_origin, 22.0 + charge * 5.0, PI, PI + TAU * charge, 24, charge_color.lightened(0.2), 2.0, true)
+			elif player_special_elapsed < player_special_windup + player_special_impact:
+				draw_arc(special_origin, 44.0, 0.0, TAU, 32, Color(_active_element_color(), 0.9), 4.0, true)
+				draw_arc(special_origin, 66.0, 0.0, TAU, 32, Color(_active_element_color(), 0.95), 6.0, true)
+			else:
+				var settle := (player_special_elapsed - player_special_windup - player_special_impact) / maxf(player_special_duration - player_special_windup - player_special_impact, 0.001)
+				var afterglow := Color(_active_element_color(), 0.6 * (1.0 - settle))
+				draw_arc(special_origin, 66.0 + settle * 26.0, -1.15, 1.15, 24, afterglow, 4.0, true)
 	for particle in particles:
 		var color: Color = particle.c
 		color.a = clampf(particle.life / particle.max, 0.0, 1.0)

@@ -229,8 +229,15 @@ func _run() -> void:
 		if mechanic.id == "impact_surge":
 			expected_special += float(mechanic.bonus_damage)
 	arena._player_special()
+	assert(arena.rival_hp == hp_before_special, "Element Burst should telegraph its channel before dealing damage")
+	arena._tick_player_special(arena.player_special_windup - 0.02)
+	assert(arena.rival_hp == hp_before_special, "Element Burst should not hit before its active frame")
+	arena._tick_player_special(0.03)
 	assert(is_equal_approx(arena.rival_hp, hp_before_special - expected_special), "Element Burst should apply class and element modifiers")
 	assert(arena.special_cd == 4.0, "Solar Burst should start cooldown")
+	arena._update_fighter_animation(arena.player, arena.player_sprite, 0.0, 0.0)
+	assert(arena.player_animation_state == 7, "Element Burst should use a channeling animation state")
+	arena._tick_player_special(1.0)
 
 	# F/G enable the fox's class and Magma fusions, including both elemental effects.
 	arena.class_fused = false
@@ -248,10 +255,14 @@ func _run() -> void:
 	arena.rival_hp = 100.0
 	arena.player.position = Vector2(300.0, 270.0)
 	arena.rival.position = Vector2(370.0, 270.0)
+	arena.rival_status_timers.clear()
 	arena.special_cd = 0.0
 	arena._player_special()
+	assert(not arena.rival_status_timers.has("burn"), "Magma effects should wait for the active frame")
+	arena._tick_player_special(arena.player_special_windup)
 	assert(arena.rival_status_timers.has("burn") and arena.rival_status_timers.has("stagger"), "Magma should apply burn and stagger")
 	assert(arena.special_cd > 4.0, "class fusion should increase recovery cost")
+	arena._tick_player_special(1.0)
 	var badger_index := 1
 	arena.player_species_index = badger_index
 	arena.class_fused = false
@@ -262,8 +273,16 @@ func _run() -> void:
 	arena.rival.position = Vector2(370.0, 270.0)
 	arena.special_cd = 0.0
 	arena._player_special()
+	assert(not arena.rival_status_timers.has("slow"), "Water effects should wait for the active frame")
+	arena._tick_player_special(arena.player_special_windup)
 	assert(arena.rival_status_timers.has("slow"), "Water fusion should apply slow")
 	assert(arena.rival.position.x > 370.0, "Wind fusion should push the rival away from the player")
+	arena._tick_player_special(1.0)
+	arena.special_cd = 0.0
+	arena.rival_hp = 100.0
+	arena._player_special()
+	arena._damage_player(8.0)
+	assert(not arena.player_special_pending and arena.special_flash == 0.0 and arena.rival_hp == 100.0, "incoming damage should interrupt an unresolved special")
 
 	arena.rival_hp = 0.0
 	arena._update_fighter_animation(arena.rival, arena.rival_sprite, 0.016, 1.7)
