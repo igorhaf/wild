@@ -65,6 +65,20 @@ func _run() -> void:
 		assert(arena.player_sprite.hframes == 4, "all four base roster creatures should load their authored idle sheets")
 	assert(arena.player_species_index == 0, "roster should cycle through all four creatures")
 	assert(arena.player_sprite.hframes == 4, "cycling back to the fox should restore its animation sheet")
+	var locomotion_signatures: Array[String] = []
+	for species_index in arena.arena_roster.size():
+		arena.player_species_index = species_index
+		arena._update_player_appearance()
+		arena.player_is_moving = true
+		arena.player_animation_state = 1
+		arena.player_animation_time = 0.173
+		arena._update_fighter_animation(arena.player, arena.player_sprite, 0.0, 0.0)
+		locomotion_signatures.append("%.4f|%.4f|%.4f" % [arena.player_sprite.rotation, arena.player_sprite.position.y, arena.player_sprite.scale.x])
+	assert(locomotion_signatures.size() == 4 and locomotion_signatures.duplicate().size() == 4, "each species should have a distinct procedural locomotion profile")
+	arena.player_species_index = 0
+	arena._update_player_appearance()
+	arena.player_is_moving = false
+	arena.player_animation_state = 0
 	while arena.profile_store.level_for("ember_fox") < 10:
 		var fox_level: int = arena.profile_store.level_for("ember_fox")
 		arena.profile_store.grant_xp("ember_fox", arena.profile_store.xp_to_next(fox_level))

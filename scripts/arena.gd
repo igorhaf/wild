@@ -606,6 +606,7 @@ func _update_fighter_animation(fighter: Node2D, sprite: Sprite2D, delta: float, 
 	sprite.position = Vector2.ZERO
 	sprite.rotation = 0.0
 	var fighter_content: Dictionary = _current_fighter() if is_player else arena_roster[1]
+	var movement_profile: Dictionary = fighter_content.movement_profile
 	var base_scale := float(fighter_content.get("idle_scale", 0.24)) if sprite.hframes == 4 else 0.24
 	sprite.scale = Vector2(base_scale, base_scale)
 	sprite.modulate = Color.WHITE
@@ -616,8 +617,10 @@ func _update_fighter_animation(fighter: Node2D, sprite: Sprite2D, delta: float, 
 			sprite.position.y = base_y + sin(state_time * 3.6 + phase) * 1.5
 			sprite.scale.y += sin(state_time * 3.6 + phase) * 0.003
 		FighterAnim.MOVE:
-			sprite.position = Vector2(0.0, base_y + sin(state_time * 13.0 + phase) * 3.2)
-			sprite.scale += Vector2(0.009, -0.009) * sin(state_time * 13.0 + phase)
+			var stride := sin(state_time * float(movement_profile.step_rate) + phase)
+			sprite.position = Vector2(facing * float(movement_profile.lean) * 6.0 * stride, base_y + stride * float(movement_profile.body_bob))
+			sprite.scale += Vector2(float(movement_profile.squash_x), float(movement_profile.squash_y)) * stride
+			sprite.rotation = facing * float(movement_profile.lean) * stride
 		FighterAnim.ATTACK:
 			var strength := clampf(attack_time / (0.21 if is_player else 0.24), 0.0, 1.0)
 			sprite.position = Vector2(facing * 7.0 * strength, base_y - 2.0 * strength)

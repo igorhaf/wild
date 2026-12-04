@@ -80,9 +80,15 @@ def main() -> None:
         if "idle_animation" in fighter:
             assert (ROOT / fighter["idle_animation"].removeprefix("res://")).is_file()
             assert 0.1 <= float(fighter["idle_scale"]) <= 0.4, "animated roster scale should stay within the presentation range"
+        movement = fighter["movement_profile"]
+        assert set(movement) == {"step_rate", "body_bob", "squash_x", "squash_y", "lean"}
+        assert movement["step_rate"] > 0.0 and movement["body_bob"] >= 0.0
+        assert all(abs(movement[field]) <= 0.1 for field in ("squash_x", "squash_y", "lean"))
         assert fighter["evolution_id"] in evolution_ids, "fighter evolution must reference a defined evolution"
         assert evolutions[fighter["evolution_id"]]["species_id"] == fighter["id"]
     assert len(roster_data["evolutions"]) >= 2
+    profiles = [tuple(sorted(fighter["movement_profile"].items())) for fighter in roster_data["fighters"]]
+    assert len(profiles) == len(set(profiles)), "each arena species requires an individual locomotion profile"
 
     assert fusion_data["generator_sha256"] == sha256(ROOT / "tools/generate_fusions.py")
     assert fusion_data["sources"]["classes.json"] == sha256(ROOT / "content/classes.json")

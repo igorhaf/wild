@@ -15,3 +15,7 @@ A cena `Mosslight Grove` testa vista superior oblíqua com tiles procedurais det
 ## Primeira animação de sprite integrada
 
 As quatro criaturas da arena (raposa, texugo, lontra e besouro) agora têm tiras transparentes distintas de quatro quadros para respiração ociosa, geradas com `image_gen` usando os respectivos sprites-base como referência. Tiras, referências, prompts e hashes ficam em `assets/art/animation_sources/` e `assets/art/animation-provenance.json`. O jogo percorre os quatro quadros a 6,25 fps no estado Idle, usa escala por espécie e retorna ao primeiro quadro nos outros estados, que continuam com transforms procedurais. Capturas reais em 1280×720 confirmam escala e legibilidade para as quatro criaturas. A correspondência entre os quadros e o movimento ainda é sutil; a cobertura se limita a Idle, não às outras animações mínimas exigidas.
+
+## Locomoção específica do elenco
+
+O estado Move usa perfis de dados individuais (`step_rate`, `body_bob`, squash horizontal/vertical e inclinação) para a raposa, o texugo, a lontra e o besouro. Os perfis produzem cadências leves, pesadas, onduladas e rápidas/baixas, respectivamente; cada uma continua sendo uma transformação 2D procedural sobre a tira Idle. O smoke test compara as saídas dos quatro perfis e as capturas OpenGL mostram cada pose. Isso não substitui ciclos de corrida desenhados, antecipação/recuperação de golpes nem as animações mínimas pendentes.

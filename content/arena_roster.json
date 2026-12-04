@@ -2,15 +2,159 @@
   "schema_version": 1,
   "content_version": "0.1.0",
   "fighters": [
-    {"id":"ember_fox","title":"CINDERPAW  ·  EMBER FOX","texture":"res://assets/creatures/ember_fox.png","idle_animation":"res://assets/art/animation_sources/ember-fox-idle-strip.png","idle_scale":0.2,"base_damage":13,"special_damage":24,"speed":170,"reach":96,"class_id":"warrior","class_partner_id":"elementalist","element_id":"fire","element_partner_id":"earth","evolution_id":"ember_fox_evolved"},
-    {"id":"moss_badger","title":"BRAMBLEBACK  ·  MOSS BADGER","texture":"res://assets/creatures/moss_badger.png","idle_animation":"res://assets/art/animation_sources/moss-badger-idle-strip.png","idle_scale":0.24,"base_damage":14,"special_damage":22,"speed":145,"reach":90,"class_id":"guardian","class_partner_id":"mystic","element_id":"water","element_partner_id":"wind","evolution_id":"moss_badger_evolved"},
-    {"id":"river_otter","title":"RILL  ·  RIVER OTTER","texture":"res://assets/creatures/river_otter.png","idle_animation":"res://assets/art/animation_sources/river-otter-idle-strip.png","idle_scale":0.24,"base_damage":11,"special_damage":19,"speed":205,"reach":108,"class_id":"mystic","class_partner_id":"guardian","element_id":"water","element_partner_id":"ice","evolution_id":"river_otter_evolved"},
-    {"id":"amber_beetle","title":"GILT  ·  AMBER BEETLE","texture":"res://assets/creatures/amber_beetle.png","idle_animation":"res://assets/art/animation_sources/amber-beetle-idle-strip.png","idle_scale":0.2,"base_damage":16,"special_damage":27,"speed":132,"reach":100,"class_id":"elementalist","class_partner_id":"sharpshooter","element_id":"wind","element_partner_id":"electricity","evolution_id":"amber_beetle_evolved"}
+    {
+      "id": "ember_fox",
+      "title": "CINDERPAW  ·  EMBER FOX",
+      "texture": "res://assets/creatures/ember_fox.png",
+      "idle_animation": "res://assets/art/animation_sources/ember-fox-idle-strip.png",
+      "idle_scale": 0.2,
+      "base_damage": 13,
+      "special_damage": 24,
+      "speed": 170,
+      "reach": 96,
+      "class_id": "warrior",
+      "class_partner_id": "elementalist",
+      "element_id": "fire",
+      "element_partner_id": "earth",
+      "evolution_id": "ember_fox_evolved",
+      "movement_profile": {
+        "step_rate": 13.0,
+        "body_bob": 3.2,
+        "squash_x": 0.009,
+        "squash_y": -0.009,
+        "lean": 0.045
+      }
+    },
+    {
+      "id": "moss_badger",
+      "title": "BRAMBLEBACK  ·  MOSS BADGER",
+      "texture": "res://assets/creatures/moss_badger.png",
+      "idle_animation": "res://assets/art/animation_sources/moss-badger-idle-strip.png",
+      "idle_scale": 0.24,
+      "base_damage": 14,
+      "special_damage": 22,
+      "speed": 145,
+      "reach": 90,
+      "class_id": "guardian",
+      "class_partner_id": "mystic",
+      "element_id": "water",
+      "element_partner_id": "wind",
+      "evolution_id": "moss_badger_evolved",
+      "movement_profile": {
+        "step_rate": 8.5,
+        "body_bob": 1.8,
+        "squash_x": 0.012,
+        "squash_y": -0.014,
+        "lean": 0.022
+      }
+    },
+    {
+      "id": "river_otter",
+      "title": "RILL  ·  RIVER OTTER",
+      "texture": "res://assets/creatures/river_otter.png",
+      "idle_animation": "res://assets/art/animation_sources/river-otter-idle-strip.png",
+      "idle_scale": 0.24,
+      "base_damage": 11,
+      "special_damage": 19,
+      "speed": 205,
+      "reach": 108,
+      "class_id": "mystic",
+      "class_partner_id": "guardian",
+      "element_id": "water",
+      "element_partner_id": "ice",
+      "evolution_id": "river_otter_evolved",
+      "movement_profile": {
+        "step_rate": 11.2,
+        "body_bob": 4.3,
+        "squash_x": 0.013,
+        "squash_y": -0.01,
+        "lean": 0.07
+      }
+    },
+    {
+      "id": "amber_beetle",
+      "title": "GILT  ·  AMBER BEETLE",
+      "texture": "res://assets/creatures/amber_beetle.png",
+      "idle_animation": "res://assets/art/animation_sources/amber-beetle-idle-strip.png",
+      "idle_scale": 0.2,
+      "base_damage": 16,
+      "special_damage": 27,
+      "speed": 132,
+      "reach": 100,
+      "class_id": "elementalist",
+      "class_partner_id": "sharpshooter",
+      "element_id": "wind",
+      "element_partner_id": "electricity",
+      "evolution_id": "amber_beetle_evolved",
+      "movement_profile": {
+        "step_rate": 16.0,
+        "body_bob": 1.3,
+        "squash_x": 0.008,
+        "squash_y": -0.016,
+        "lean": 0.012
+      }
+    }
   ],
   "evolutions": [
-    {"id":"ember_fox_evolved","species_id":"ember_fox","name":"Cindercrest","texture":"res://assets/creatures/cindercrest.png","sprite_scale":1.15,"level":10,"visual_modifiers":["ember_crown","longer_flame_mane"],"stat_modifiers":{"attack":1,"control":1}},
-    {"id":"moss_badger_evolved","species_id":"moss_badger","name":"Bramblefort","texture":"res://assets/creatures/bramblefort.png","sprite_scale":1.2,"level":10,"visual_modifiers":["rootstone_mantle","branch_crown"],"stat_modifiers":{"defense":2,"mobility":-1}},
-    {"id":"river_otter_evolved","species_id":"river_otter","name":"Tidecrest","level":15,"visual_modifiers":["pearl_fin_crown","longer_tide_tail"],"stat_modifiers":{"mobility":1,"support":1}},
-    {"id":"amber_beetle_evolved","species_id":"amber_beetle","name":"Auricrystal","level":15,"visual_modifiers":["split_crystal_horn","sunplate_wings"],"stat_modifiers":{"attack":1,"defense":1}}
+    {
+      "id": "ember_fox_evolved",
+      "species_id": "ember_fox",
+      "name": "Cindercrest",
+      "texture": "res://assets/creatures/cindercrest.png",
+      "sprite_scale": 1.15,
+      "level": 10,
+      "visual_modifiers": [
+        "ember_crown",
+        "longer_flame_mane"
+      ],
+      "stat_modifiers": {
+        "attack": 1,
+        "control": 1
+      }
+    },
+    {
+      "id": "moss_badger_evolved",
+      "species_id": "moss_badger",
+      "name": "Bramblefort",
+      "texture": "res://assets/creatures/bramblefort.png",
+      "sprite_scale": 1.2,
+      "level": 10,
+      "visual_modifiers": [
+        "rootstone_mantle",
+        "branch_crown"
+      ],
+      "stat_modifiers": {
+        "defense": 2,
+        "mobility": -1
+      }
+    },
+    {
+      "id": "river_otter_evolved",
+      "species_id": "river_otter",
+      "name": "Tidecrest",
+      "level": 15,
+      "visual_modifiers": [
+        "pearl_fin_crown",
+        "longer_tide_tail"
+      ],
+      "stat_modifiers": {
+        "mobility": 1,
+        "support": 1
+      }
+    },
+    {
+      "id": "amber_beetle_evolved",
+      "species_id": "amber_beetle",
+      "name": "Auricrystal",
+      "level": 15,
+      "visual_modifiers": [
+        "split_crystal_horn",
+        "sunplate_wings"
+      ],
+      "stat_modifiers": {
+        "attack": 1,
+        "defense": 1
+      }
+    }
   ]
 }

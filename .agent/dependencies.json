@@ -11,10 +11,11 @@
     {"id":"arena.evolution_visuals","depends_on":["arena.combat_content_catalog"]},
     {"id":"progression.local_xp_levels","depends_on":["arena.combat_content_catalog","arena.evolution_visuals"]},
     {"id":"exploration.grove_slice","depends_on":["progression.local_xp_levels"]},
-    {"id":"arena.vertical_slice","depends_on":["arena.hitbox_system","arena.animation_states","arena.combat_content_catalog","arena.evolution_visuals","progression.local_xp_levels","exploration.grove_slice","arena.class_signature_mechanics","arena.authored_idle_animation","arena.dual_species_idle_animations","arena.four_species_idle_animations"]},
+    {"id":"arena.vertical_slice","depends_on":["arena.hitbox_system","arena.animation_states","arena.combat_content_catalog","arena.evolution_visuals","progression.local_xp_levels","exploration.grove_slice","arena.class_signature_mechanics","arena.authored_idle_animation","arena.dual_species_idle_animations","arena.four_species_idle_animations","arena.species_locomotion_profiles"]},
     {"id":"arena.class_signature_mechanics","depends_on":["arena.combat_content_catalog"]},
     {"id":"arena.authored_idle_animation","depends_on":["arena.animation_states","arena.evolution_visuals"]},
     {"id":"arena.dual_species_idle_animations","depends_on":["arena.authored_idle_animation","arena.animation_states"]},
-    {"id":"arena.four_species_idle_animations","depends_on":["arena.dual_species_idle_animations"]}
+    {"id":"arena.four_species_idle_animations","depends_on":["arena.dual_species_idle_animations"]},
+    {"id":"arena.species_locomotion_profiles","depends_on":["arena.four_species_idle_animations"]}
   ]
 }
