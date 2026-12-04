@@ -90,6 +90,13 @@ def main() -> None:
         assert attack["windup"] + attack["impact"] < attack["duration"] <= 0.8
         assert 4.0 <= attack["lunge"] <= 20.0 and 1.0 <= attack["anticipation"] <= 10.0
         assert abs(attack["impact_tilt"]) <= 0.25 and attack["recovery_bounce"] <= 8.0
+        combo = fighter["combo_profile"]
+        assert set(combo) == {"max_hits", "chain_window", "damage_scaling", "hitstun"}
+        assert 2 <= combo["max_hits"] <= 5 and 0.1 <= combo["chain_window"] <= 0.3
+        assert len(combo["damage_scaling"]) == combo["max_hits"]
+        assert combo["damage_scaling"][0] == 1.0
+        assert all(0.35 <= combo["damage_scaling"][index] < combo["damage_scaling"][index - 1] for index in range(1, len(combo["damage_scaling"])))
+        assert 0.08 <= combo["hitstun"] <= 0.4
         assert fighter["evolution_id"] in evolution_ids, "fighter evolution must reference a defined evolution"
         assert evolutions[fighter["evolution_id"]]["species_id"] == fighter["id"]
     assert len(roster_data["evolutions"]) >= 2
@@ -97,6 +104,8 @@ def main() -> None:
     assert len(profiles) == len(set(profiles)), "each arena species requires an individual locomotion profile"
     attack_profiles = [tuple(sorted(fighter["attack_profile"].items())) for fighter in roster_data["fighters"]]
     assert len(attack_profiles) == len(set(attack_profiles)), "each arena species requires an individual attack profile"
+    combo_profiles = [json.dumps(fighter["combo_profile"], sort_keys=True) for fighter in roster_data["fighters"]]
+    assert len(combo_profiles) == len(set(combo_profiles)), "each arena species requires an individual combo profile"
 
     assert fusion_data["generator_sha256"] == sha256(ROOT / "tools/generate_fusions.py")
     assert fusion_data["sources"]["classes.json"] == sha256(ROOT / "content/classes.json")

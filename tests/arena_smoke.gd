@@ -94,6 +94,10 @@ func _run() -> void:
 	assert(arena.player_sprite.position.x < 0.0 and arena.rival_hp == 100.0, "attack windup should pull back before hit resolution")
 	arena._tick_player_attack_animation(0.08)
 	assert(arena.rival_hp == 100.0, "a whiff should resolve at the active frame without damage")
+	arena._tick_player_attack_animation(0.08)
+	var whiff_elapsed: float = arena.player_attack_elapsed
+	arena._player_attack()
+	assert(arena.player_attack_elapsed == whiff_elapsed, "a whiff should not open a combo cancel")
 	arena._tick_player_attack_animation(0.4)
 	arena.player_attack_cd = 0.0
 	var initial_rival_x: float = arena.rival.position.x
@@ -131,6 +135,10 @@ func _run() -> void:
 	assert(arena.player_hp == 92.0 and arena.player_hit_flash > 0.0, "rival active frame should damage and show hit feedback")
 	arena._update_fighter_animation(arena.player, arena.player_sprite, 0.016, 0.0)
 	assert(arena.player_animation_state == 4, "taking damage should select the hit state")
+	assert(arena.player_hitstun_timer > 0.0, "damage should lock player control during hitstun")
+	arena.player_attack_cd = 0.0
+	arena._player_attack()
+	assert(arena.player_attack_flash == 0.0, "hitstun should prevent the player from starting an attack")
 	var hit_recoil_x: float = arena.player_sprite.position.x
 	assert(hit_recoil_x < 0.0, "damage should recoil the player away from the impact")
 	arena.player_hit_elapsed = 0.14
@@ -152,6 +160,7 @@ func _run() -> void:
 	arena.player_guarding = false
 	arena.player_hit_flash = 0.0
 	arena.player_hit_elapsed = 0.0
+	arena.player_hitstun_timer = 0.0
 
 	# Rectangular hitboxes respect facing, range and arena depth.
 	arena.player.position = Vector2(300.0, 270.0)
@@ -283,6 +292,46 @@ func _run() -> void:
 	arena._player_special()
 	arena._damage_player(8.0)
 	assert(not arena.player_special_pending and arena.special_flash == 0.0 and arena.rival_hp == 100.0, "incoming damage should interrupt an unresolved special")
+
+	# A connected three-hit chain scales down and then closes to prevent infinite control.
+	arena.player_hitstun_timer = 0.0
+	arena.rival_hitstun_timer = 0.0
+	arena.rival_status_timers.clear()
+	arena.player.position = Vector2(300.0, 270.0)
+	arena.rival.position = Vector2(365.0, 270.0)
+	arena.player_facing = 1.0
+	arena.rival_hp = 100.0
+	arena.player_attack_cd = 0.0
+	arena.player_attack_flash = 0.0
+	arena._player_attack()
+	var first_combo_damage: float = float(arena._current_fighter().base_damage) * arena._class_attack_multiplier()
+	arena._tick_player_attack_animation(arena.player_attack_windup)
+	assert(is_equal_approx(arena.rival_hp, 100.0 - first_combo_damage) and arena.rival_hitstun_timer > 0.0, "first combo hit should apply full damage and hitstun")
+	var stunned_rival_position: Vector2 = arena.rival.position
+	arena._update_rival(0.05)
+	assert(arena.rival.position == stunned_rival_position, "rival hitstun should suppress AI movement")
+	arena._tick_player_attack_animation(arena.player_attack_impact + 0.02)
+	arena._player_attack()
+	assert(arena.player_combo_step == 1, "a connected hit should allow the second strike during recovery")
+	var second_combo_scale: float = arena.player_attack_damage_scale
+	arena._update_hud()
+	assert(arena.combo_label.visible and "2 HIT COMBO" in arena.combo_label.text, "HUD should identify the active combo count")
+	arena._tick_player_attack_animation(arena.player_attack_windup)
+	var second_combo_damage: float = 100.0 - first_combo_damage - arena.rival_hp
+	assert(is_equal_approx(second_combo_damage, first_combo_damage * second_combo_scale), "second combo strike should use its reduced damage scale")
+	arena._tick_player_attack_animation(arena.player_attack_impact + 0.02)
+	arena._player_attack()
+	assert(arena.player_combo_step == 2, "second connected hit should allow the final strike")
+	var third_combo_scale: float = arena.player_attack_damage_scale
+	arena._update_hud()
+	assert(arena.combo_label.visible and "3 HIT COMBO" in arena.combo_label.text, "HUD should identify the final combo hit")
+	arena._tick_player_attack_animation(arena.player_attack_windup)
+	var third_combo_damage: float = 100.0 - first_combo_damage - second_combo_damage - arena.rival_hp
+	assert(is_equal_approx(third_combo_damage, first_combo_damage * third_combo_scale), "final combo strike should scale damage down further")
+	arena._tick_player_attack_animation(arena.player_attack_impact + 0.02)
+	var final_combo_elapsed: float = arena.player_attack_elapsed
+	arena._player_attack()
+	assert(arena.player_combo_step == 2 and arena.player_attack_elapsed == final_combo_elapsed, "combo limit should reject a fourth consecutive strike")
 
 	arena.rival_hp = 0.0
 	arena._update_fighter_animation(arena.rival, arena.rival_sprite, 0.016, 1.7)

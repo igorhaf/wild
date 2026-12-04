@@ -30,7 +30,9 @@ func _capture() -> void:
 		{"name":"strike-down", "elapsed":float(attack_profile.windup), "kind":"directional", "vertical":1},
 		{"name":"special-charge", "elapsed":0.16, "kind":"special"},
 		{"name":"special-impact", "elapsed":0.24, "kind":"special"},
-		{"name":"special-recovery", "elapsed":0.52, "kind":"special"}
+		{"name":"special-recovery", "elapsed":0.52, "kind":"special"},
+		{"name":"combo-two", "elapsed":0.16, "kind":"combo", "step":1},
+		{"name":"combo-three", "elapsed":0.16, "kind":"combo", "step":2}
 	]
 	for phase in phases:
 		arena.player_attack_flash = 0.0
@@ -84,6 +86,19 @@ func _capture() -> void:
 				arena.player_special_elapsed = phase.elapsed
 				arena.player_special_pending = true
 				arena.special_flash = arena.player_special_duration - arena.player_special_elapsed
+			"combo":
+				arena.player.position = Vector2(280.0, 270.0)
+				arena.rival.position = Vector2(375.0, 270.0)
+				arena.player_attack_duration = float(attack_profile.duration)
+				arena.player_attack_windup = float(attack_profile.windup)
+				arena.player_attack_impact = float(attack_profile.impact)
+				arena.player_attack_elapsed = phase.elapsed
+				arena.player_attack_flash = arena.player_attack_duration - phase.elapsed
+				arena.player_attack_resolved = true
+				arena.player_attack_connected = true
+				arena.player_combo_step = int(phase.step)
+				arena.player_attack_damage_scale = float(arena._current_fighter().combo_profile.damage_scaling[arena.player_combo_step])
+				arena._update_hud()
 		arena._update_fighter_animation(arena.player, arena.player_sprite, 0.0, 0.0)
 		arena.queue_redraw()
 		await process_frame

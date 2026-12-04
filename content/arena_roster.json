@@ -32,6 +32,16 @@
         "anticipation": 10.0,
         "impact_tilt": 0.12,
         "recovery_bounce": 3.0
+      },
+      "combo_profile": {
+        "max_hits": 3,
+        "chain_window": 0.18,
+        "damage_scaling": [
+          1.0,
+          0.75,
+          0.58
+        ],
+        "hitstun": 0.18
       }
     },
     {
@@ -64,6 +74,16 @@
         "anticipation": 8.0,
         "impact_tilt": 0.06,
         "recovery_bounce": 5.0
+      },
+      "combo_profile": {
+        "max_hits": 3,
+        "chain_window": 0.22,
+        "damage_scaling": [
+          1.0,
+          0.8,
+          0.64
+        ],
+        "hitstun": 0.22
       }
     },
     {
@@ -96,6 +116,16 @@
         "anticipation": 10.0,
         "impact_tilt": 0.14,
         "recovery_bounce": 2.0
+      },
+      "combo_profile": {
+        "max_hits": 3,
+        "chain_window": 0.17,
+        "damage_scaling": [
+          1.0,
+          0.72,
+          0.54
+        ],
+        "hitstun": 0.16
       }
     },
     {
@@ -128,6 +158,16 @@
         "anticipation": 7.0,
         "impact_tilt": 0.18,
         "recovery_bounce": 1.0
+      },
+      "combo_profile": {
+        "max_hits": 3,
+        "chain_window": 0.15,
+        "damage_scaling": [
+          1.0,
+          0.82,
+          0.66
+        ],
+        "hitstun": 0.2
       }
     }
   ],

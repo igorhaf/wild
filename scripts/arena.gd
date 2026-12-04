@@ -52,14 +52,19 @@ var player_special_duration := 0.0
 var player_special_windup := 0.0
 var player_special_impact := 0.0
 var player_special_pending := false
+var player_hitstun_timer := 0.0
+var rival_hitstun_timer := 0.0
 var player_attack_elapsed := 0.0
 var player_attack_duration := 0.0
 var player_attack_pending := false
 var player_attack_resolved := false
+var player_attack_connected := false
 var player_attack_heavy := false
 var player_attack_windup := 0.0
 var player_attack_impact := 0.0
 var player_attack_vertical_direction := 0
+var player_attack_damage_scale := 1.0
+var player_combo_step := 0
 var player_guarding := false
 var rival_attack_elapsed := 0.0
 var rival_attack_duration := 0.0
@@ -87,6 +92,7 @@ var message_label: Label
 var cooldown_label: Label
 var loadout_label: Label
 var progress_label: Label
+var combo_label: Label
 var ambience_player: AudioStreamPlayer
 var impact_player: AudioStreamPlayer
 
@@ -349,6 +355,11 @@ func _process(delta: float) -> void:
 	dash_invulnerability_timer = maxf(0.0, dash_invulnerability_timer - delta)
 	_tick_player_dash_animation(delta)
 	special_cd = maxf(0.0, special_cd - delta)
+	player_hitstun_timer = maxf(0.0, player_hitstun_timer - delta)
+	rival_hitstun_timer = maxf(0.0, rival_hitstun_timer - delta)
+	if player_attack_flash <= 0.0 and player_attack_cd <= 0.0:
+		player_combo_step = 0
+		player_attack_connected = false
 	player_hit_flash = maxf(0.0, player_hit_flash - delta)
 	rival_hit_flash = maxf(0.0, rival_hit_flash - delta)
 	player_hit_elapsed += delta if player_hit_flash > 0.0 else 0.0
@@ -369,7 +380,7 @@ func _process(delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.keycode == KEY_CTRL:
-		player_guarding = event.pressed and not event.echo and not ended and player_attack_flash <= 0.0 and player_dash_animation_timer <= 0.0 and special_flash <= 0.0
+		player_guarding = event.pressed and not event.echo and not ended and player_hitstun_timer <= 0.0 and player_attack_flash <= 0.0 and player_dash_animation_timer <= 0.0 and special_flash <= 0.0
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
 			KEY_SPACE:
@@ -483,6 +494,14 @@ func _create_hud() -> void:
 	controls.add_theme_font_size_override("font_size", 9)
 	ui.add_child(controls)
 
+	combo_label = Label.new()
+	combo_label.size = Vector2(150.0, 22.0)
+	combo_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	combo_label.add_theme_color_override("font_color", Color("#fff0be"))
+	combo_label.add_theme_font_size_override("font_size", 11)
+	combo_label.visible = false
+	ui.add_child(combo_label)
+
 	message_label = Label.new()
 	message_label.position = Vector2(0.0, 100.0)
 	message_label.size = Vector2(640.0, 28.0)
@@ -557,7 +576,7 @@ func _update_player(delta: float) -> void:
 		direction.y -= 1.0
 	if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN):
 		direction.y += 1.0
-	if player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding:
+	if player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding or player_hitstun_timer > 0.0:
 		direction = Vector2.ZERO
 	if direction.length_squared() > 0.0:
 		player_has_engaged = true
@@ -580,7 +599,9 @@ func _update_rival(delta: float) -> void:
 	var attack_box := _make_melee_hitbox(rival.position, rival_facing, RIVAL_REACH, 58.0)
 	var target_box := _make_hurtbox(player.position)
 	var can_strike := attack_box.intersects(target_box)
-	if (rival_status_timers.has("stagger") or rival_status_timers.has("interrupt") or rival_status_timers.has("root") or rival_status_timers.has("blind")):
+	if rival_hitstun_timer > 0.0:
+		pass
+	elif (rival_status_timers.has("stagger") or rival_status_timers.has("interrupt") or rival_status_timers.has("root") or rival_status_timers.has("blind")):
 		pass
 	elif not can_strike and distance > 42.0:
 		var enemy_speed := ENEMY_SPEED * (0.55 if rival_status_timers.has("slow") else 1.0)
@@ -746,11 +767,24 @@ func _update_fighter_animation(fighter: Node2D, sprite: Sprite2D, delta: float, 
 
 
 func _player_attack(heavy: bool = false, vertical_direction: int = 0) -> void:
-	if ended or player_attack_cd > 0.0 or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding:
+	if ended or player_hitstun_timer > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding:
 		return
+	var combo_profile: Dictionary = _current_fighter().combo_profile
+	if player_attack_flash > 0.0:
+		var chain_start := player_attack_windup + player_attack_impact
+		var chain_end := chain_start + float(combo_profile.chain_window)
+		if heavy or player_attack_heavy or not player_attack_resolved or not player_attack_connected or player_attack_elapsed < chain_start or player_attack_elapsed > chain_end or player_combo_step >= int(combo_profile.max_hits) - 1:
+			return
+		player_combo_step += 1
+	elif player_attack_cd > 0.0:
+		return
+	else:
+		player_combo_step = 0
 	player_has_engaged = true
 	var recovery_multiplier := float(_current_class_fusion().recovery_multiplier) if class_fused else 1.0
 	var attack_profile: Dictionary = _current_fighter().attack_profile
+	var damage_scaling: Array = combo_profile.damage_scaling
+	player_attack_damage_scale = float(damage_scaling[mini(player_combo_step, damage_scaling.size() - 1)])
 	player_attack_heavy = heavy
 	player_attack_vertical_direction = clampi(vertical_direction, -1, 1)
 	player_attack_windup = float(attack_profile.windup) + (0.12 if heavy else 0.0)
@@ -761,6 +795,7 @@ func _player_attack(heavy: bool = false, vertical_direction: int = 0) -> void:
 	player_attack_flash = player_attack_duration
 	player_attack_pending = true
 	player_attack_resolved = false
+	player_attack_connected = false
 
 
 func _tick_player_attack_animation(delta: float) -> void:
@@ -782,7 +817,10 @@ func _tick_player_attack_animation(delta: float) -> void:
 func _resolve_player_melee_impact() -> void:
 	var attack_box := _make_melee_hitbox(player.position, player_facing, float(_current_fighter().reach) + (18.0 if player_attack_heavy else 0.0), 56.0, player_attack_vertical_direction)
 	if attack_box.intersects(_make_hurtbox(rival.position)):
-		_damage_rival(float(_current_fighter().base_damage) * _class_attack_multiplier() * (1.7 if player_attack_heavy else 1.0), 1.35 if player_attack_heavy else 1.0)
+		player_attack_connected = true
+		var combo_profile: Dictionary = _current_fighter().combo_profile
+		var hitstun := float(combo_profile.hitstun) * player_attack_damage_scale * (1.2 if player_attack_heavy else 1.0)
+		_damage_rival(float(_current_fighter().base_damage) * _class_attack_multiplier() * player_attack_damage_scale * (1.7 if player_attack_heavy else 1.0), 1.35 if player_attack_heavy else 1.0, hitstun)
 		if _has_class_mechanic("momentum_rush"):
 			for mechanic in _active_class_mechanics():
 				if str(mechanic.id) == "momentum_rush":
@@ -834,7 +872,7 @@ func _make_hurtbox(position: Vector2) -> Rect2:
 
 
 func _player_special() -> void:
-	if ended or special_cd > 0.0 or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding:
+	if ended or player_hitstun_timer > 0.0 or special_cd > 0.0 or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding:
 		return
 	player_has_engaged = true
 	special_cd = 4.0 * (float(_current_class_fusion().recovery_multiplier) if class_fused else 1.0)
@@ -885,7 +923,7 @@ func _special_damage_multiplier() -> float:
 
 
 func _player_dash() -> void:
-	if ended or dash_cd > 0.0 or player_attack_flash > 0.0 or special_flash > 0.0 or player_guarding:
+	if ended or player_hitstun_timer > 0.0 or dash_cd > 0.0 or player_attack_flash > 0.0 or special_flash > 0.0 or player_guarding:
 		return
 	player_has_engaged = true
 	dash_cd = 1.0
@@ -968,12 +1006,13 @@ func _update_player_appearance() -> void:
 	player_title_label.add_theme_color_override("font_color", _active_element_color())
 
 
-func _damage_rival(amount: float, knockback: float) -> void:
+func _damage_rival(amount: float, knockback: float, hitstun: float = 0.16) -> void:
 	if rival_status_timers.has("reveal"):
 		amount *= 1.25
 	rival_hp = maxf(0.0, rival_hp - amount)
 	rival_hit_flash = 0.18
 	rival_hit_elapsed = 0.0
+	rival_hitstun_timer = maxf(rival_hitstun_timer, hitstun)
 	if rival_attack_pending:
 		rival_attack_pending = false
 		rival_attack_flash = 0.0
@@ -1001,8 +1040,11 @@ func _damage_player(amount: float) -> void:
 	if _has_class_mechanic("momentum_rush"):
 		berserker_stacks = 0
 	player_hp = maxf(0.0, player_hp - amount)
+	player_combo_step = 0
+	player_attack_connected = false
 	player_hit_flash = 0.18
 	player_hit_elapsed = 0.0
+	player_hitstun_timer = maxf(player_hitstun_timer, 0.04 if player_guarding and rival_on_guarded_side else 0.18)
 	if player_guarding and rival_on_guarded_side:
 		player_hit_flash = 0.0
 		player_animation_state = FighterAnim.GUARD
@@ -1051,11 +1093,16 @@ func _reset_match() -> void:
 	player_attack_pending = false
 	rival_attack_pending = false
 	player_attack_resolved = false
+	player_attack_connected = false
 	player_attack_heavy = false
 	player_attack_windup = 0.0
 	player_attack_impact = 0.0
 	player_attack_vertical_direction = 0
+	player_attack_damage_scale = 1.0
+	player_combo_step = 0
 	player_guarding = false
+	player_hitstun_timer = 0.0
+	rival_hitstun_timer = 0.0
 	player_special_elapsed = 0.0
 	player_special_duration = 0.0
 	player_special_pending = false
@@ -1118,6 +1165,10 @@ func _update_hud() -> void:
 		loadout_label.text = fusion_text
 		loadout_label.add_theme_color_override("font_color", _active_element_color())
 	cooldown_label.text = "DASH %s      ELEMENT BURST %s" % ["READY" if dash_cd <= 0.0 else "%.1fs" % dash_cd, "READY" if special_cd <= 0.0 else "%.1fs" % special_cd]
+	if combo_label != null:
+		combo_label.visible = player_combo_step > 0 and player_attack_flash > 0.0
+		combo_label.text = "%d HIT COMBO  ·  %d%%" % [player_combo_step + 1, int(player_attack_damage_scale * 100.0)]
+		combo_label.position = player.position + Vector2(-75.0, -120.0)
 
 
 func _draw() -> void:
