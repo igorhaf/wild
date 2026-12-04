@@ -1,5 +1,6 @@
 {
   "schema_version": 1,
+  "dash_invulnerability_duration": 0.22,
   "hitstop_ticks": {
     "light": 3,
     "heavy": 5,
@@ -30,23 +31,31 @@
     "attributes": ["attack", "defense", "mobility", "control", "support"]
   },
   "creature_profile_capacity": {
-    "total_points": 21.0,
+    "total_points": 27.0,
     "minimum_rating": 1.0,
     "maximum_rating": 5.0,
     "normalization": "bounded_water_filling",
-    "attributes": ["max_hp", "base_damage", "special_damage", "speed", "reach", "recovery", "combo_potential"],
+    "attributes": ["max_hp", "strength", "special_damage", "speed", "reach", "recovery", "combo_potential", "dps", "invulnerability"],
     "input_ranges": {
       "max_hp": {"minimum": 80.0, "maximum": 120.0},
-      "base_damage": {"minimum": 11.0, "maximum": 16.0},
+      "strength": {"minimum": 11.0, "maximum": 16.0},
       "special_damage": {"minimum": 19.0, "maximum": 27.0},
       "speed": {"minimum": 132.0, "maximum": 205.0},
       "reach": {"minimum": 90.0, "maximum": 108.0},
       "recovery": {"minimum": 0.22, "maximum": 0.28},
-      "combo_potential": {"minimum": 2.6442, "maximum": 2.9768}
+      "combo_potential": {"minimum": 2.6442, "maximum": 2.9768},
+      "dps": {"minimum": 26.083333, "maximum": 42.595238},
+      "invulnerability": {"minimum": 0.2, "maximum": 0.72}
     },
     "directions": {
       "recovery": "lower_is_better",
-      "combo_potential": "higher_is_better"
+      "combo_potential": "higher_is_better",
+      "dps": "higher_is_better",
+      "invulnerability": "higher_is_better"
+    },
+    "runtime_effects": {
+      "dps": {"neutral_rating": 3.0, "change_per_point": 0.04, "minimum_multiplier": 0.92, "maximum_multiplier": 1.08},
+      "invulnerability": {"neutral_rating": 3.0, "change_per_point": 0.08, "minimum_multiplier": 0.84, "maximum_multiplier": 1.16}
     }
   },
   "energy_system": {

@@ -40,14 +40,14 @@ func _run() -> void:
 		var capacity_total := 0.0
 		for attribute in profile_capacity.attributes:
 			var attribute_id := str(attribute)
-			var attribute_range: Dictionary = profile_capacity.input_ranges[attribute_id]
-			var source_value: float = arena._creature_capacity_source_value(fighter, attribute_id)
-			var normalized_input: float = (source_value - float(attribute_range.minimum)) / (float(attribute_range.maximum) - float(attribute_range.minimum))
-			if str(profile_capacity.directions.get(attribute_id, "higher_is_better")) == "lower_is_better":
-				normalized_input = 1.0 - normalized_input
-			var rating := lerpf(float(profile_capacity.minimum_rating), float(profile_capacity.maximum_rating), normalized_input)
+			var rating: float = arena._creature_capacity_rating(fighter, attribute_id)
+			assert(rating >= float(profile_capacity.minimum_rating) and rating <= float(profile_capacity.maximum_rating), "AI lab creature rating must respect schema bounds")
 			capacity_total += rating
 		assert(is_equal_approx(capacity_total, float(profile_capacity.total_points)), "AI lab must apply the exact creature profile budget to every roster entry")
+		for attribute_id in ["dps", "invulnerability"]:
+			var effect: Dictionary = profile_capacity.runtime_effects[attribute_id]
+			var multiplier := float(fighter["competitive_%s_multiplier" % attribute_id])
+			assert(multiplier >= float(effect.minimum_multiplier) and multiplier <= float(effect.maximum_multiplier), "AI lab runtime capacity effects must remain bounded")
 	for style_index in CombatAgentScript.SUPPORTED_STYLES.size():
 		var style_id: String = CombatAgentScript.SUPPORTED_STYLES[style_index]
 		var matchup_index := 0
@@ -165,7 +165,7 @@ func _run() -> void:
 			"maximum_rating": float(arena.combat_tuning.creature_profile_capacity.maximum_rating),
 			"normalization": str(arena.combat_tuning.creature_profile_capacity.normalization),
 			"attributes": arena.combat_tuning.creature_profile_capacity.attributes,
-			"scope": "partial_creature_combat_profile; includes_recovery_and_combo; excludes_energy_from_total_dps_invulnerability_healing_synergies_and_passives"
+			"scope": "partial_creature_combat_profile; includes_recovery_combo_dps_and_invulnerability; excludes_energy_from_total_healing_synergies_and_passives"
 		},
 		"energy_system": {
 			"maximum_energy": float(arena.combat_tuning.energy_system.maximum_energy),

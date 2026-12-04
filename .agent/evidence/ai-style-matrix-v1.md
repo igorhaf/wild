@@ -1,28 +1,29 @@
-# Matriz AI-only: capacidade parcial de criatura v14
+# Matriz AI-only: capacidade parcial de criatura v15
 
 Data: 2026-12-04
 
 Relatório: `ai-style-matrix-v1.json`
-
-SHA-256: `1b83db4c868601083653c4858c5e562f71d663cca08748da2b469549e3597c97`
+SHA-256: `4e024e0d72321f46dee7b220d6df925f8a72c5765fd9c60e7516392ff7f57af0`
 
 ## Regras experimentais
 
-Orçamentos ainda separados: 15 pontos em cinco ratings de classe e 21 pontos em sete atributos do perfil da criatura (`max_hp`, `base_damage`, `special_damage`, `speed`, `reach`, `recovery`, `combo_potential`). O perfil usa bounded water-filling, soma exata, ratings 1–5 e conversão para os campos de combate. Recuperação é a duração de attack menos startup/impact; valor mais baixo recebe rating maior e é aplicado à duração real. Potencial de combo deriva da soma das escalas de hits multiplicada pela janela de cadeia; a projeção reajusta os danos dos hits posteriores. Smoke e runner verificam projeção e efeito ativo.
+Orçamentos seguem separados: 15 ratings de classe e 27 ratings de criatura (nove dimensões, ratings 1–5), ambos com normalização bounded water-filling. O perfil inclui HP, força (`base_damage`), dano especial, velocidade, alcance, recuperação, potencial de combo, DPS e invulnerabilidade. Força e demais campos físicos são convertidos a partir dos ratings; recuperação altera duração de ataque, combo altera os hits posteriores, e DPS/invulnerabilidade alteram multiplicadores ativos no dano e nas janelas de proteção. As fórmulas de DPS e invulnerabilidade, efeitos, limites e ratings efetivos entram na validação e no hash da simulação.
 
-A energia permanece runtime separado: máximo 100, regeneração 5/s, custo-base de Element Burst 30 com multiplicador de fusão. Ainda faltam orçamento unificado, força como dimensão explícita, DPS como capacidade, invulnerabilidade, cura como capacidade, sinergias, passivos e seus custos. O cliente não possui arena competitiva normalizada/loadouts emprestados; regras públicas não usam este modelo.
+A energia permanece fora do orçamento: máximo 100, regeneração 5/s e custo-base de Element Burst 30. Cura, sinergias e passivos ainda não compõem o pool. A normalização continua restrita ao laboratório AI-only; o cliente ainda não oferece modo competitivo com loadouts emprestados.
 
 ## Amostra e diagnóstico
 
-432/432 partidas completas (288 duelos e 144 partidas 2v2), zero timeout; 66 fusões de classe e 66 elementais incluídas. Duas execuções de `make benchmark-styles` produziram JSON byte-idêntico com SHA-256 `1b83db4c868601083653c4858c5e562f71d663cca08748da2b469549e3597c97`.
+432/432 combates concluídos, sem partidas pendentes; 288 duelos e 144 partidas 2v2. A matriz repetida produziu JSON byte-idêntico: `4e024e0d72321f46dee7b220d6df925f8a72c5765fd9c60e7516392ff7f57af0`.
 
-- Duelos: 171 vitórias vermelhas e 117 azuis; 105/144 espelhos mantiveram o vencedor por criatura e 39 divergiram.
-- Equipes: 90 vitórias vermelhas e 54 azuis; 167 ações de suporte, 1.951,442522 HP curados.
-- Cobertura: 48 pares classe-elemento, todas as 66 fusões de classe e 66 elementais.
-- 22 intervalos de classe com IC Wilson não ajustado sem 50%.
+- Duelos: 167 vitórias vermelhas e 121 azuis; 109/144 pares laterais invariantes e 35 divergentes.
+- Equipes: 83 vitórias vermelhas e 61 azuis; 166 ações de suporte e 1931.901 HP curados.
+- Cobertura: 12 estilos, 12 classes, 12 elementos, 48 pares classe-elemento, 66 fusões de classe e 66 elementais.
+- Alertas não ajustados: 24 intervalos de Wilson não incluem 50%; 35 divergências laterais na matriz.
 
-O viés continua; alterar recuperação/combo deslocou vitórias e espelhos, mas a amostra de agente automatizado não mede justiça entre humanos. Sem tuning posterior e sem gate competitivo aprovado.
+A amostra automatizada segue com viés por lado e não demonstra justiça entre jogadores. Ela é evidência diagnóstica, não tuning aprovado nem gate competitivo.
 
 ## Verificação e limites
 
-`make test` passou, incluindo smokes, assets/proveniência e conteúdo. Matrizes anteriores preservadas em `ai-style-matrix-v13.md/json` (vida, antes de recuperação/combo), v12 (energia), v11 (antes de energia). O projeto continua incompleto: dimensões não modeladas, modo competitivo, laboratório de 100.000 lutas e validação humana seguem pendentes.
+`make test` passou; `make benchmark-styles` foi executado duas vezes e gerou o mesmo JSON. `validate_content.py` confere os inputs calculados do roster, o schema e os limites dos efeitos; `class_mechanics_smoke` confere conservação dos 27 ratings e aplicação runtime de DPS/invulnerabilidade. Matriz anterior preservada em `ai-style-matrix-v14.md/json`.
+
+O pool ainda não é unificado com classe e energia; cura, sinergias, passivos, modo competitivo do cliente e as 100.000 lutas exigidas permanecem pendentes. Nenhum gate de aceitação foi aprovado.

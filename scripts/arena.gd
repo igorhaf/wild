@@ -355,15 +355,19 @@ func _normalize_creature_profile(profile: Dictionary) -> Dictionary:
 			lower_shift = shift
 	var adjusted: Dictionary = profile.duplicate(true)
 	var final_total := 0.0
+	var effective_ratings: Dictionary = {}
 	for attribute in attributes:
 		var attribute_id := str(attribute)
 		var attribute_range: Dictionary = ranges[attribute_id]
 		var rating := clampf(float(ratings[attribute_id]) + (lower_shift + upper_shift) * 0.5, minimum, maximum)
+		effective_ratings[attribute_id] = rating
 		var normalized_input := (rating - minimum) / (maximum - minimum)
 		if str(capacity.get("directions", {}).get(attribute_id, "higher_is_better")) == "lower_is_better":
 			normalized_input = 1.0 - normalized_input
 		var target_value := lerpf(float(attribute_range.minimum), float(attribute_range.maximum), normalized_input)
 		match attribute_id:
+			"strength":
+				adjusted.base_damage = target_value
 			"recovery":
 				var attack_profile: Dictionary = adjusted.attack_profile.duplicate(true)
 				attack_profile.duration = float(attack_profile.windup) + float(attack_profile.impact) + target_value
@@ -381,14 +385,22 @@ func _normalize_creature_profile(profile: Dictionary) -> Dictionary:
 					damage_scaling[hit_index] = float(damage_scaling[hit_index]) * later_hit_multiplier
 				combo_profile.damage_scaling = damage_scaling
 				adjusted.combo_profile = combo_profile
+			"dps", "invulnerability":
+				var effects: Dictionary = capacity.get("runtime_effects", {})
+				var effect: Dictionary = effects[attribute_id]
+				var multiplier := 1.0 + (rating - float(effect.neutral_rating)) * float(effect.change_per_point)
+				adjusted["competitive_%s_multiplier" % attribute_id] = clampf(multiplier, float(effect.minimum_multiplier), float(effect.maximum_multiplier))
 			_:
 				adjusted[attribute_id] = target_value
 		final_total += rating
 	assert(is_equal_approx(final_total, target_total), "creature profile attribute budget must be exactly conserved")
+	adjusted["_competitive_capacity_ratings"] = effective_ratings
 	return adjusted
 
 
 func _creature_capacity_source_value(profile: Dictionary, attribute_id: String) -> float:
+	if attribute_id == "strength":
+		return float(profile.base_damage)
 	if attribute_id == "recovery":
 		var attack_profile: Dictionary = profile.attack_profile
 		return maxf(0.0, float(attack_profile.duration) - float(attack_profile.windup) - float(attack_profile.impact))
@@ -398,7 +410,20 @@ func _creature_capacity_source_value(profile: Dictionary, attribute_id: String) 
 		for hit_damage in combo_profile.damage_scaling:
 			total_damage += float(hit_damage)
 		return total_damage * (1.0 + float(combo_profile.chain_window))
+	if attribute_id == "dps":
+		var attack_profile: Dictionary = profile.attack_profile
+		var energy_rules := _energy_rules()
+		var special_cycle := float(energy_rules.special_cost) / maxf(float(energy_rules.regeneration_per_second), 0.000001)
+		return float(profile.base_damage) / maxf(float(attack_profile.duration), 0.000001) + float(profile.special_damage) / maxf(special_cycle, 0.000001)
+	if attribute_id == "invulnerability":
+		var knockdown_rules: Dictionary = combat_tuning.get("knockdown", {})
+		return float(combat_tuning.get("dash_invulnerability_duration", 0.22)) + float(knockdown_rules.get("recovery_invulnerability", 0.24))
 	return float(profile.get(attribute_id, 0.0))
+
+
+func _creature_capacity_rating(profile: Dictionary, attribute_id: String) -> float:
+	var ratings: Dictionary = profile.get("_competitive_capacity_ratings", {})
+	return float(ratings.get(attribute_id, 0.0))
 
 
 func _active_class_mechanics() -> Array:
@@ -435,7 +460,7 @@ func _class_attack_multiplier() -> float:
 		for mechanic in _active_class_mechanics():
 			if str(mechanic.id) == "precision_mark":
 				multiplier *= float(mechanic.damage_multiplier)
-	return multiplier
+	return multiplier * float(_current_fighter().get("competitive_dps_multiplier", 1.0))
 
 
 func _class_movement_multiplier() -> float:
@@ -469,6 +494,14 @@ func _class_healing_amount(amount: float, stats: Dictionary) -> float:
 	var per_point := float(tuning.get("support_healing_change_per_point", 0.05))
 	var multiplier := clampf(1.0 + (float(stats.get("support", neutral)) - neutral) * per_point, float(tuning.get("minimum_effect_multiplier", 0.8)), float(tuning.get("maximum_effect_multiplier", 1.2)))
 	return amount * multiplier
+
+
+func _competitive_invulnerability_multiplier(fighter: Dictionary) -> float:
+	return float(fighter.get("competitive_invulnerability_multiplier", 1.0))
+
+
+func _recovery_invulnerability_duration(fighter: Dictionary) -> float:
+	return float(combat_tuning.knockdown.recovery_invulnerability) * _competitive_invulnerability_multiplier(fighter)
 
 
 func _energy_rules() -> Dictionary:
@@ -865,11 +898,12 @@ func _simulation_state_hash() -> String:
 			"blue": [str(blue_fighter.class_id), str(blue_fighter.class_partner_id), str(blue_fighter.element_id), str(blue_fighter.element_partner_id), class_fused, element_fused],
 			"red": [str(red_fighter.get("class_id", "")), str(red_fighter.get("class_partner_id", "")), str(red_fighter.get("element_id", "")), str(red_fighter.get("element_partner_id", "")), rival_class_fused, rival_element_fused]
 		},
-		"capacity_rules": [class_capacity_normalization_enabled, float(class_capacity.get("total_points", 15.0)), float(creature_capacity.get("total_points", 15.0))],
+		"capacity_rules": [class_capacity_normalization_enabled, float(class_capacity.get("total_points", 15.0)), float(creature_capacity.get("total_points", 27.0))],
 		"energy": [_quantize_sim_value(player_energy), _quantize_sim_value(rival_energy), float(energy_rules.get("maximum_energy", 100.0)), float(energy_rules.get("regeneration_per_second", 8.0)), float(energy_rules.get("special_cost", 30.0))],
+		"dash_invulnerability_duration": float(combat_tuning.get("dash_invulnerability_duration", 0.22)),
 		"combat_profiles": [
-			[float(blue_fighter.get("max_hp", 0.0)), float(blue_fighter.get("base_damage", 0.0)), float(blue_fighter.get("special_damage", 0.0)), float(blue_fighter.get("speed", 0.0)), float(blue_fighter.get("reach", 0.0)), float(blue_fighter.get("attack_profile", {}).get("duration", 0.0)), blue_fighter.get("combo_profile", {}).get("damage_scaling", [])],
-			[float(red_fighter.get("max_hp", 0.0)), float(red_fighter.get("base_damage", 0.0)), float(red_fighter.get("special_damage", 0.0)), float(red_fighter.get("speed", 0.0)), float(red_fighter.get("reach", 0.0)), float(red_fighter.get("attack_profile", {}).get("duration", 0.0)), red_fighter.get("combo_profile", {}).get("damage_scaling", [])]
+			[float(blue_fighter.get("max_hp", 0.0)), float(blue_fighter.get("base_damage", 0.0)), float(blue_fighter.get("special_damage", 0.0)), float(blue_fighter.get("speed", 0.0)), float(blue_fighter.get("reach", 0.0)), float(blue_fighter.get("attack_profile", {}).get("duration", 0.0)), blue_fighter.get("combo_profile", {}).get("damage_scaling", []), float(blue_fighter.get("competitive_dps_multiplier", 1.0)), float(blue_fighter.get("competitive_invulnerability_multiplier", 1.0)), blue_fighter.get("_competitive_capacity_ratings", {})],
+			[float(red_fighter.get("max_hp", 0.0)), float(red_fighter.get("base_damage", 0.0)), float(red_fighter.get("special_damage", 0.0)), float(red_fighter.get("speed", 0.0)), float(red_fighter.get("reach", 0.0)), float(red_fighter.get("attack_profile", {}).get("duration", 0.0)), red_fighter.get("combo_profile", {}).get("damage_scaling", []), float(red_fighter.get("competitive_dps_multiplier", 1.0)), float(red_fighter.get("competitive_invulnerability_multiplier", 1.0)), red_fighter.get("_competitive_capacity_ratings", {})]
 		],
 		"evolved": player_is_evolved,
 		"class_fused": class_fused,
@@ -949,13 +983,14 @@ func _tick_impact_states(delta: float) -> void:
 	if player_knockdown_timer > 0.0:
 		player_knockdown_timer = maxf(0.0, player_knockdown_timer - delta)
 		if player_knockdown_timer == 0.0:
-			player_recovery_invulnerability_timer = float(knockdown_rules.recovery_invulnerability)
+			player_recovery_invulnerability_timer = _recovery_invulnerability_duration(_current_fighter())
 	elif player_recovery_invulnerability_timer > 0.0:
 		player_recovery_invulnerability_timer = maxf(0.0, player_recovery_invulnerability_timer - delta)
 	if rival_knockdown_timer > 0.0:
 		rival_knockdown_timer = maxf(0.0, rival_knockdown_timer - delta)
 		if rival_knockdown_timer == 0.0:
-			rival_recovery_invulnerability_timer = float(knockdown_rules.recovery_invulnerability)
+			var rival_fighter: Dictionary = arena_roster[int(rival_team[0].fighter_index)]
+			rival_recovery_invulnerability_timer = _recovery_invulnerability_duration(rival_fighter)
 	elif rival_recovery_invulnerability_timer > 0.0:
 		rival_recovery_invulnerability_timer = maxf(0.0, rival_recovery_invulnerability_timer - delta)
 
@@ -2380,7 +2415,7 @@ func _player_recovery_input() -> void:
 		return
 	player_knockdown_timer = maxf(0.0, player_knockdown_timer - 0.08)
 	if player_knockdown_timer == 0.0:
-		player_recovery_invulnerability_timer = float(combat_tuning.knockdown.recovery_invulnerability)
+		player_recovery_invulnerability_timer = _recovery_invulnerability_duration(_current_fighter())
 	_spawn_burst(player.position + Vector2(0.0, -24.0), Color("#bde9ff"), 3)
 
 
@@ -2913,7 +2948,7 @@ func _apply_rival_class_special(mechanic: Dictionary) -> void:
 			rival_berserker_stacks = mini(int(mechanic.max_stacks), rival_berserker_stacks + 1)
 		"feint_step":
 			rival.position.x = clampf(rival.position.x - signf(player.position.x - rival.position.x) * float(mechanic.reposition_distance), ARENA_RECT.position.x + 25.0, ARENA_RECT.end.x - 25.0)
-			rival_recovery_invulnerability_timer = float(mechanic.invulnerability)
+			rival_recovery_invulnerability_timer = float(mechanic.invulnerability) * _competitive_invulnerability_multiplier(arena_roster[int(rival_team[0].fighter_index)])
 		"zone_shift":
 			player_status_timers["root"] = _class_control_duration(float(mechanic.root_duration), _rival_class_stats_for_active_fighter())
 		"adaptive_hide":
@@ -2930,7 +2965,7 @@ func _class_attack_multiplier_for_fighter(fighter: Dictionary) -> float:
 			multiplier *= float(mechanic.damage_multiplier)
 		if str(mechanic.id) == "precision_mark" and player_status_timers.has("reveal"):
 			multiplier *= float(mechanic.damage_multiplier)
-	return multiplier
+	return multiplier * float(fighter.get("competitive_dps_multiplier", 1.0))
 
 
 func _rival_class_fusion(fighter: Dictionary) -> Dictionary:
@@ -3080,7 +3115,7 @@ func _tick_player_dash_animation(delta: float) -> void:
 		player.position += player_dash_direction * 72.0
 		player.position = Vector2(clampf(player.position.x, ARENA_RECT.position.x + 25.0, ARENA_RECT.end.x - 25.0), clampf(player.position.y, ARENA_RECT.position.y + 32.0, ARENA_RECT.end.y - 5.0))
 		player_dash_move_pending = false
-		dash_invulnerability_timer = 0.22
+		dash_invulnerability_timer = float(combat_tuning.get("dash_invulnerability_duration", 0.22)) * _competitive_invulnerability_multiplier(_current_fighter())
 		_spawn_burst(player.position + Vector2(0.0, -34.0), Color("#f4b080"), 7)
 	if player_dash_animation_elapsed >= 0.18:
 		player_dash_animation_timer = 0.0
