@@ -1109,7 +1109,7 @@ func _capture_ai_only_input() -> Dictionary:
 	var target := _nearest_enemy_combatant(_combatant_for_node(player), player.position)
 	if target.is_empty():
 		return {"move":Vector2.ZERO, "run":false, "guard":false}
-	var target_position := _combatant_position(target)
+	var target_position := ai_only_rival_snapshot_position if target.node == rival else _combatant_position(target)
 	var offset := target_position - player.position
 	var distance := offset.length()
 	var attack_box := _make_melee_hitbox(player.position, player_facing, float(_current_fighter().reach), 56.0)
@@ -1131,7 +1131,7 @@ func _queue_ai_only_command() -> void:
 	var target := _nearest_enemy_combatant(_combatant_for_node(player), player.position)
 	if target.is_empty():
 		return
-	var target_position := _combatant_position(target)
+	var target_position := ai_only_rival_snapshot_position if target.node == rival else _combatant_position(target)
 	var attack_box := _make_melee_hitbox(player.position, player_facing, float(_current_fighter().reach), 56.0)
 	var distance := player.position.distance_to(target_position)
 	var observation := {"direction":target_position - player.position, "distance":distance, "in_attack_range":attack_box.intersects(_make_hurtbox(target_position)), "attack_ready":(player_attack_cd <= 0.0 and player_attack_flash <= 0.0) or combo_ready, "combo_ready":combo_ready, "special_ready":special_cd <= 0.0 and special_flash <= 0.0, "in_special_range":distance <= _special_range(), "projectile_ready":player_projectile_cd <= 0.0, "in_projectile_range":distance >= 145.0 and distance <= 370.0, "opponent_attacking":rival_attack_flash > 0.0, "opponent_recovering":rival_hitstun_timer > 0.0 or rival_knockdown_timer > 0.0, "tick":simulation_tick}
@@ -1165,12 +1165,18 @@ func _queue_ai_only_rival_command() -> void:
 	if not attack_available and not special_available and not projectile_available:
 		return
 	var fighter: Dictionary = arena_roster[int(rival_team[0].fighter_index)]
-	var offset := ai_only_player_snapshot_position - ai_only_rival_snapshot_position
+	var target := _nearest_enemy_combatant(_combatant_for_node(rival), rival.position)
+	if target.is_empty():
+		return
+	var target_position := ai_only_player_snapshot_position if target.node == player else _combatant_position(target)
+	var offset := target_position - rival.position
 	var facing := signf(offset.x) if not is_zero_approx(offset.x) else (-1.0 if rival_sprite.flip_h else 1.0)
 	var attack_box := _make_melee_hitbox(ai_only_rival_snapshot_position, facing, float(fighter.reach), 56.0)
-	var in_attack_range := attack_box.intersects(_make_hurtbox(ai_only_player_snapshot_position))
+	var in_attack_range := attack_box.intersects(_make_hurtbox(target_position))
 	var distance := offset.length()
-	var observation := {"direction":offset, "distance":distance, "in_attack_range":in_attack_range, "attack_ready":attack_available, "combo_ready":combo_ready, "special_ready":special_available, "in_special_range":distance <= _rival_special_range(fighter), "projectile_ready":projectile_available, "in_projectile_range":distance >= 145.0 and distance <= 370.0, "opponent_attacking":player_attack_flash > 0.0, "opponent_recovering":player_hitstun_timer > 0.0 or player_knockdown_timer > 0.0, "tick":simulation_tick}
+	var target_attacking := player_attack_flash > 0.0 if bool(target.primary) else float(target.get("attack_windup", 0.0)) > 0.0
+	var target_recovering := player_hitstun_timer > 0.0 or player_knockdown_timer > 0.0 if bool(target.primary) else float(target.get("hitstun", 0.0)) > 0.0 or float(target.get("knockdown", 0.0)) > 0.0
+	var observation := {"direction":offset, "distance":distance, "in_attack_range":in_attack_range, "attack_ready":attack_available, "combo_ready":combo_ready, "special_ready":special_available, "in_special_range":distance <= _rival_special_range(fighter), "projectile_ready":projectile_available, "in_projectile_range":distance >= 145.0 and distance <= 370.0, "opponent_attacking":target_attacking, "opponent_recovering":target_recovering, "tick":simulation_tick}
 	var decision: Dictionary = ai_red_agent.decide(observation)
 	if bool(decision.ranged) and projectile_available:
 		_rival_ranged_attack()
