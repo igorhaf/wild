@@ -1047,6 +1047,29 @@
       ],
       "acceptance": "Extend the AI-only creature capacity lab to nine dimensions and 27 points, apply bounded DPS and invulnerability effects to both sides, include effective ratings and runtime values in deterministic state, validate and smoke-test sums/bounds/effects, run full suite and repeated 432-match matrix. Keep unified capacity and final gates pending.",
       "evidence": ".agent/evidence/competitive-dps-invulnerability-capacity-v1.md/json; ai-style-matrix v15; make test"
+    },
+    {
+      "id": "arena.creature_energy_capacity_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.creature_dps_invulnerability_capacity_v1",
+        "arena.energy_economy_v1"
+      ],
+      "files": [
+        "content/arena_roster.json",
+        "content/combat_tuning.json",
+        "scripts/arena.gd",
+        "tools/run_ai_style_matrix.gd",
+        "tools/validate_content.py",
+        "tests/class_mechanics_smoke.gd",
+        ".agent/evidence/competitive-energy-capacity-v1.md",
+        ".agent/evidence/competitive-energy-capacity-v1.json",
+        ".agent/evidence/ai-style-matrix-v1.md",
+        ".agent/evidence/ai-style-matrix-v1.json",
+        ".agent/checkpoints/0043-energy-capacity.md"
+      ],
+      "acceptance": "Add per-species maximum energy as a bounded creature-profile rating, apply normalized maximum, regeneration and special-cost effects at runtime for both sides, include them in hashes/HUD, validate and smoke-test, then run full tests and repeated 432-match matrix. This is a partial pool only; unified 15-dimension capacity and gates remain pending.",
+      "evidence": ".agent/evidence/competitive-energy-capacity-v1.md/json; AI style matrix v16; make test"
     }
   ]
 }
