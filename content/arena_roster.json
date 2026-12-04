@@ -23,6 +23,15 @@
         "squash_x": 0.009,
         "squash_y": -0.009,
         "lean": 0.045
+      },
+      "attack_profile": {
+        "windup": 0.13,
+        "impact": 0.08,
+        "duration": 0.43,
+        "lunge": 12.0,
+        "anticipation": 10.0,
+        "impact_tilt": 0.12,
+        "recovery_bounce": 3.0
       }
     },
     {
@@ -46,6 +55,15 @@
         "squash_x": 0.012,
         "squash_y": -0.014,
         "lean": 0.022
+      },
+      "attack_profile": {
+        "windup": 0.2,
+        "impact": 0.1,
+        "duration": 0.58,
+        "lunge": 8.0,
+        "anticipation": 8.0,
+        "impact_tilt": 0.06,
+        "recovery_bounce": 5.0
       }
     },
     {
@@ -69,6 +87,15 @@
         "squash_x": 0.013,
         "squash_y": -0.01,
         "lean": 0.07
+      },
+      "attack_profile": {
+        "windup": 0.16,
+        "impact": 0.09,
+        "duration": 0.48,
+        "lunge": 16.0,
+        "anticipation": 10.0,
+        "impact_tilt": 0.14,
+        "recovery_bounce": 2.0
       }
     },
     {
@@ -92,6 +119,15 @@
         "squash_x": 0.008,
         "squash_y": -0.016,
         "lean": 0.012
+      },
+      "attack_profile": {
+        "windup": 0.11,
+        "impact": 0.08,
+        "duration": 0.42,
+        "lunge": 10.0,
+        "anticipation": 7.0,
+        "impact_tilt": 0.18,
+        "recovery_bounce": 1.0
       }
     }
   ],

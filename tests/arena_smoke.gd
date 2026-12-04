@@ -88,31 +88,57 @@ func _run() -> void:
 	arena._unhandled_input(evolution_key)
 	arena._player_attack()
 	assert(arena.rival_hp == 100.0, "melee strike should not hit outside its range")
-	arena._update_fighter_animation(arena.player, arena.player_sprite, 0.016, 0.0)
+	arena._tick_player_attack_animation(0.06)
+	arena._update_fighter_animation(arena.player, arena.player_sprite, 0.0, 0.0)
 	assert(arena.player_animation_state == 2, "a whiff should still play the attack state")
+	assert(arena.player_sprite.position.x < 0.0 and arena.rival_hp == 100.0, "attack windup should pull back before hit resolution")
+	arena._tick_player_attack_animation(0.08)
+	assert(arena.rival_hp == 100.0, "a whiff should resolve at the active frame without damage")
+	arena._tick_player_attack_animation(0.4)
 	arena.player_attack_cd = 0.0
 	var initial_rival_x: float = arena.rival.position.x
 	arena._update_rival(0.25)
 	assert(arena.rival.position.x < initial_rival_x, "rival AI should close distance")
 	arena.player.position = Vector2(200.0, 270.0)
 	arena.player_facing = 1.0
+	var dash_start_position: Vector2 = arena.player.position
 	arena._player_dash()
-	assert(arena.player.position.x > 200.0 and arena.dash_cd > 0.0, "dash should move the player and start cooldown")
+	assert(arena.player.position == dash_start_position and arena.dash_cd > 0.0, "dash should start its windup before travel")
 	arena._update_fighter_animation(arena.player, arena.player_sprite, 0.016, 0.0)
 	assert(arena.player_animation_state == 3, "dash should select its animation state")
+	arena.player_dash_animation_elapsed = 0.02
+	arena._update_fighter_animation(arena.player, arena.player_sprite, 0.0, 0.0)
+	var dash_load_x: float = arena.player_sprite.position.x
+	assert(dash_load_x < 0.0, "dash should begin with a backward loading pose")
+	arena._tick_player_dash_animation(0.02)
+	assert(arena.player.position.x > dash_start_position.x and arena.dash_invulnerability_timer > 0.0, "dash should travel and grant evasion at the burst frame")
+	arena._update_fighter_animation(arena.player, arena.player_sprite, 0.0, 0.0)
+	assert(arena.player_sprite.position.x > 0.0, "dash should extend into a forward burst pose")
 	arena._damage_player(8.0)
 	assert(arena.player_hp == 100.0, "dash should briefly prevent incoming damage")
+	arena.player_dash_animation_timer = 0.0
+	arena.player_dash_animation_elapsed = 0.18
 	arena.dash_invulnerability_timer = 0.0
 	arena.player.position = Vector2(300.0, 270.0)
 	arena.rival.position = Vector2(370.0, 270.0)
 	arena.rival_attack_cd = 0.0
 	arena.player_hp = 100.0
 	arena._update_rival(0.016)
-	assert(arena.player_hp == 92.0 and arena.player_hit_flash > 0.0, "rival attack hitbox should damage and show hit feedback")
+	assert(arena.player_hp == 100.0 and arena.rival_attack_pending, "rival should telegraph its attack before the active frame")
+	arena._tick_rival_attack_animation(0.19)
+	assert(arena.player_hp == 100.0, "rival windup should not deal damage")
+	arena._tick_rival_attack_animation(0.02)
+	assert(arena.player_hp == 92.0 and arena.player_hit_flash > 0.0, "rival active frame should damage and show hit feedback")
 	arena._update_fighter_animation(arena.player, arena.player_sprite, 0.016, 0.0)
 	assert(arena.player_animation_state == 4, "taking damage should select the hit state")
+	var hit_recoil_x: float = arena.player_sprite.position.x
+	assert(hit_recoil_x < 0.0, "damage should recoil the player away from the impact")
+	arena.player_hit_elapsed = 0.14
+	arena._update_fighter_animation(arena.player, arena.player_sprite, 0.0, 0.0)
+	assert(absf(arena.player_sprite.position.x) < absf(hit_recoil_x), "damage recovery should settle the recoil")
 	arena.player_hp = 100.0
 	arena.player_hit_flash = 0.0
+	arena.player_hit_elapsed = 0.0
 
 	# Rectangular hitboxes respect facing, range and arena depth.
 	arena.player.position = Vector2(300.0, 270.0)
@@ -121,20 +147,30 @@ func _run() -> void:
 	arena.player_attack_cd = 0.0
 	arena._player_attack()
 	assert(arena.rival_hp == 100.0, "melee should not hit behind the player")
+	arena._tick_player_attack_animation(0.6)
 	arena.player.position = Vector2(300.0, 270.0)
 	arena.rival.position = Vector2(355.0, 150.0)
 	arena.player_facing = 1.0
 	arena.player_attack_cd = 0.0
 	arena._player_attack()
 	assert(arena.rival_hp == 100.0, "melee should not hit a target in another depth lane")
+	arena._tick_player_attack_animation(0.6)
 	arena.rival.position = Vector2(365.0, 270.0)
 	arena.player_facing = 1.0
 	arena.player_attack_cd = 0.0
 	arena._player_attack()
+	assert(arena.rival_hp == 100.0, "melee impact should wait through its species-specific windup")
+	arena._tick_player_attack_animation(0.13)
 	var expected_melee: float = float(arena._current_fighter().base_damage) * arena._class_attack_multiplier()
 	assert(is_equal_approx(arena.rival_hp, 100.0 - expected_melee), "melee strike should use roster damage and class attack rating")
 	assert(arena.player_attack_cd > 0.0, "melee strike should start cooldown")
 	assert(arena.rival_hit_flash > 0.0, "rival should show damage feedback")
+	arena._update_fighter_animation(arena.player, arena.player_sprite, 0.0, 0.0)
+	assert(arena.player_sprite.position.x > 0.0, "active frame should lunge into the strike")
+	arena._tick_player_attack_animation(0.08)
+	arena._update_fighter_animation(arena.player, arena.player_sprite, 0.0, 0.0)
+	assert(arena.player_animation_state == 2, "attack recovery should remain visible after impact")
+	arena._tick_player_attack_animation(0.4)
 	arena._update_fighter_animation(arena.rival, arena.rival_sprite, 0.016, 1.7)
 	assert(arena.rival_animation_state == 4, "rival should enter its hit state")
 

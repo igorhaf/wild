@@ -41,11 +41,24 @@ var rival_attack_cd := 0.0
 var dash_cd := 0.0
 var dash_invulnerability_timer := 0.0
 var player_dash_animation_timer := 0.0
+var player_dash_animation_elapsed := 0.0
+var player_dash_direction := Vector2.ZERO
+var player_dash_move_pending := false
 var special_cd := 0.0
 var player_attack_flash := 0.0
 var rival_attack_flash := 0.0
+var player_attack_elapsed := 0.0
+var player_attack_duration := 0.0
+var player_attack_pending := false
+var player_attack_resolved := false
+var rival_attack_elapsed := 0.0
+var rival_attack_duration := 0.0
+var rival_attack_pending := false
+var rival_attack_resolved := false
 var player_hit_flash := 0.0
 var rival_hit_flash := 0.0
+var player_hit_elapsed := 0.0
+var rival_hit_elapsed := 0.0
 var player_animation_state: FighterAnim = FighterAnim.IDLE
 var rival_animation_state: FighterAnim = FighterAnim.IDLE
 var player_animation_time := 0.0
@@ -324,12 +337,14 @@ func _process(delta: float) -> void:
 	rival_attack_cd = maxf(0.0, rival_attack_cd - delta)
 	dash_cd = maxf(0.0, dash_cd - delta)
 	dash_invulnerability_timer = maxf(0.0, dash_invulnerability_timer - delta)
-	player_dash_animation_timer = maxf(0.0, player_dash_animation_timer - delta)
+	_tick_player_dash_animation(delta)
 	special_cd = maxf(0.0, special_cd - delta)
-	player_attack_flash = maxf(0.0, player_attack_flash - delta)
-	rival_attack_flash = maxf(0.0, rival_attack_flash - delta)
 	player_hit_flash = maxf(0.0, player_hit_flash - delta)
 	rival_hit_flash = maxf(0.0, rival_hit_flash - delta)
+	player_hit_elapsed += delta if player_hit_flash > 0.0 else 0.0
+	rival_hit_elapsed += delta if rival_hit_flash > 0.0 else 0.0
+	_tick_player_attack_animation(delta)
+	_tick_rival_attack_animation(delta)
 	_tick_statuses(delta)
 	special_flash = maxf(0.0, special_flash - delta)
 	_update_particles(delta)
@@ -354,10 +369,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_Q:
 				_cycle_player_creature()
 			KEY_F:
-				if not ended:
+				if not ended and player_attack_flash <= 0.0 and player_dash_animation_timer <= 0.0:
 					class_fused = not class_fused
 			KEY_G:
-				if not ended:
+				if not ended and player_attack_flash <= 0.0 and player_dash_animation_timer <= 0.0:
 					element_fused = not element_fused
 			KEY_V:
 				_toggle_evolution_form()
@@ -528,6 +543,8 @@ func _update_player(delta: float) -> void:
 		direction.y -= 1.0
 	if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN):
 		direction.y += 1.0
+	if player_attack_flash > 0.0 or player_dash_animation_timer > 0.0:
+		direction = Vector2.ZERO
 	if direction.length_squared() > 0.0:
 		player_has_engaged = true
 		direction = direction.normalized()
@@ -556,8 +573,11 @@ func _update_rival(delta: float) -> void:
 		rival.position += offset.normalized() * enemy_speed * delta
 	elif can_strike and rival_attack_cd <= 0.0:
 		rival_attack_cd = 1.25
-		rival_attack_flash = 0.24
-		_damage_player(8.0)
+		rival_attack_elapsed = 0.0
+		rival_attack_duration = float(arena_roster[1].attack_profile.duration)
+		rival_attack_flash = rival_attack_duration
+		rival_attack_pending = true
+		rival_attack_resolved = false
 	if absf(offset.x) > 2.0:
 		rival_sprite.flip_h = offset.x < 0.0
 	rival.position = Vector2(
@@ -607,6 +627,7 @@ func _update_fighter_animation(fighter: Node2D, sprite: Sprite2D, delta: float, 
 	sprite.rotation = 0.0
 	var fighter_content: Dictionary = _current_fighter() if is_player else arena_roster[1]
 	var movement_profile: Dictionary = fighter_content.movement_profile
+	var attack_profile: Dictionary = fighter_content.attack_profile
 	var base_scale := float(fighter_content.get("idle_scale", 0.24)) if sprite.hframes == 4 else 0.24
 	sprite.scale = Vector2(base_scale, base_scale)
 	sprite.modulate = Color.WHITE
@@ -622,17 +643,50 @@ func _update_fighter_animation(fighter: Node2D, sprite: Sprite2D, delta: float, 
 			sprite.scale += Vector2(float(movement_profile.squash_x), float(movement_profile.squash_y)) * stride
 			sprite.rotation = facing * float(movement_profile.lean) * stride
 		FighterAnim.ATTACK:
-			var strength := clampf(attack_time / (0.21 if is_player else 0.24), 0.0, 1.0)
-			sprite.position = Vector2(facing * 7.0 * strength, base_y - 2.0 * strength)
-			sprite.scale += Vector2(0.018, -0.02) * strength
-			sprite.rotation = facing * 0.07 * strength
+			var attack_elapsed := player_attack_elapsed if is_player else rival_attack_elapsed
+			var attack_duration := player_attack_duration if is_player else rival_attack_duration
+			var windup := float(attack_profile.windup)
+			var impact_end := windup + float(attack_profile.impact)
+			if attack_elapsed < windup:
+				var anticipation := smoothstep(0.0, windup, attack_elapsed)
+				sprite.position = Vector2(-facing * float(attack_profile.anticipation) * 1.35 * anticipation, base_y + 3.5 * anticipation)
+				sprite.scale += Vector2(0.02, -0.03) * anticipation
+				sprite.rotation = -facing * float(attack_profile.impact_tilt) * 0.9 * anticipation
+			elif attack_elapsed < impact_end:
+				var impact_progress := clampf((attack_elapsed - windup) / maxf(float(attack_profile.impact), 0.001), 0.0, 1.0)
+				var strike := 1.0 - impact_progress * 0.35
+				sprite.position = Vector2(facing * float(attack_profile.lunge) * strike, base_y - float(attack_profile.recovery_bounce) * impact_progress)
+				sprite.scale += Vector2(0.035, -0.03) * strike
+				sprite.rotation = facing * float(attack_profile.impact_tilt) * strike
+			else:
+				var recovery_duration := maxf(attack_duration - impact_end, 0.001)
+				var recovery := clampf((attack_elapsed - impact_end) / recovery_duration, 0.0, 1.0)
+				var settle := 1.0 - smoothstep(0.0, 1.0, recovery)
+				sprite.position = Vector2(facing * float(attack_profile.lunge) * 0.65 * settle, base_y - sin(recovery * PI) * float(attack_profile.recovery_bounce))
+				sprite.scale += Vector2(0.012, -0.012) * settle
+				sprite.rotation = facing * float(attack_profile.impact_tilt) * 0.45 * settle
 		FighterAnim.DASH:
-			var strength := clampf(dash_time / 0.18, 0.0, 1.0)
-			sprite.position = Vector2(-facing * 8.0 * strength, base_y + 2.0 * strength)
-			sprite.scale += Vector2(0.025, -0.035) * strength
+			var dash_progress := clampf(player_dash_animation_elapsed / 0.18, 0.0, 1.0)
+			if dash_progress < 0.22:
+				var load_pose := smoothstep(0.0, 0.22, dash_progress)
+				sprite.position = Vector2(-facing * 11.0 * load_pose, base_y + 3.0 * load_pose)
+				sprite.scale += Vector2(0.02, -0.035) * load_pose
+				sprite.rotation = -facing * 0.09 * load_pose
+			elif dash_progress < 0.68:
+				var burst := 1.0 - (dash_progress - 0.22) / 0.46
+				sprite.position = Vector2(facing * 12.0 * burst, base_y - 1.5 * burst)
+				sprite.scale += Vector2(0.06, -0.05) * burst
+				sprite.rotation = facing * 0.14 * burst
+			else:
+				var settle := 1.0 - smoothstep(0.68, 1.0, dash_progress)
+				sprite.position = Vector2(facing * 3.0 * settle, base_y)
+				sprite.scale += Vector2(0.012, -0.012) * settle
 		FighterAnim.HIT:
-			var strength := clampf(hit_time / 0.18, 0.0, 1.0)
+			var elapsed_hit := player_hit_elapsed if is_player else rival_hit_elapsed
+			var strength := 1.0 - clampf(elapsed_hit / 0.18, 0.0, 1.0)
 			sprite.position = Vector2(-facing * 6.0 * strength, base_y + 1.0)
+			sprite.scale += Vector2(-0.025, 0.015) * strength
+			sprite.rotation = -facing * 0.08 * strength
 			sprite.modulate = Color(1.0, 1.0 - 0.48 * strength, 1.0 - 0.54 * strength, 1.0)
 		FighterAnim.KNOCKOUT:
 			sprite.position = Vector2(0.0, base_y + 30.0)
@@ -641,11 +695,37 @@ func _update_fighter_animation(fighter: Node2D, sprite: Sprite2D, delta: float, 
 
 
 func _player_attack() -> void:
-	if ended or player_attack_cd > 0.0:
+	if ended or player_attack_cd > 0.0 or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0:
 		return
 	player_has_engaged = true
-	player_attack_cd = 0.46 * (float(_current_class_fusion().recovery_multiplier) if class_fused else 1.0)
-	player_attack_flash = 0.21
+	var recovery_multiplier := float(_current_class_fusion().recovery_multiplier) if class_fused else 1.0
+	var attack_profile: Dictionary = _current_fighter().attack_profile
+	player_attack_duration = float(attack_profile.duration) * recovery_multiplier
+	player_attack_elapsed = 0.0
+	player_attack_cd = player_attack_duration
+	player_attack_flash = player_attack_duration
+	player_attack_pending = true
+	player_attack_resolved = false
+
+
+func _tick_player_attack_animation(delta: float) -> void:
+	if player_attack_flash <= 0.0:
+		return
+	var profile: Dictionary = _current_fighter().attack_profile
+	var previous_elapsed := player_attack_elapsed
+	player_attack_elapsed = minf(player_attack_duration, player_attack_elapsed + delta)
+	if player_attack_pending and not player_attack_resolved and previous_elapsed < float(profile.windup) and player_attack_elapsed >= float(profile.windup):
+		player_attack_resolved = true
+		player_attack_pending = false
+		_resolve_player_melee_impact()
+	if player_attack_elapsed >= player_attack_duration:
+		player_attack_flash = 0.0
+		player_attack_pending = false
+	else:
+		player_attack_flash = player_attack_duration - player_attack_elapsed
+
+
+func _resolve_player_melee_impact() -> void:
 	var attack_box := _make_melee_hitbox(player.position, player_facing, float(_current_fighter().reach), 56.0)
 	if attack_box.intersects(_make_hurtbox(rival.position)):
 		_damage_rival(float(_current_fighter().base_damage) * _class_attack_multiplier(), 1)
@@ -654,6 +734,34 @@ func _player_attack() -> void:
 				if str(mechanic.id) == "momentum_rush":
 					berserker_stacks = mini(int(mechanic.max_stacks), berserker_stacks + 1)
 		_spawn_burst(rival.position + Vector2(-player_facing * 20.0, -56.0), _active_element_color(), 9)
+
+
+func _tick_rival_attack_animation(delta: float) -> void:
+	if rival_attack_flash <= 0.0:
+		return
+	if rival_attack_pending and (rival_status_timers.has("stagger") or rival_status_timers.has("interrupt") or rival_status_timers.has("root") or rival_status_timers.has("blind")):
+		rival_attack_pending = false
+		rival_attack_flash = 0.0
+		return
+	var profile: Dictionary = arena_roster[1].attack_profile
+	var previous_elapsed := rival_attack_elapsed
+	rival_attack_elapsed = minf(rival_attack_duration, rival_attack_elapsed + delta)
+	if rival_attack_pending and not rival_attack_resolved and previous_elapsed < float(profile.windup) and rival_attack_elapsed >= float(profile.windup):
+		rival_attack_resolved = true
+		rival_attack_pending = false
+		_resolve_rival_melee_impact()
+	if rival_attack_elapsed >= rival_attack_duration:
+		rival_attack_flash = 0.0
+		rival_attack_pending = false
+	else:
+		rival_attack_flash = rival_attack_duration - rival_attack_elapsed
+
+
+func _resolve_rival_melee_impact() -> void:
+	var facing := -1.0 if rival_sprite.flip_h else 1.0
+	var attack_box := _make_melee_hitbox(rival.position, facing, RIVAL_REACH, 58.0)
+	if attack_box.intersects(_make_hurtbox(player.position)):
+		_damage_player(8.0)
 
 
 func _make_melee_hitbox(position: Vector2, facing: float, reach: float, height: float) -> Rect2:
@@ -667,7 +775,7 @@ func _make_hurtbox(position: Vector2) -> Rect2:
 
 
 func _player_special() -> void:
-	if ended or special_cd > 0.0:
+	if ended or special_cd > 0.0 or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0:
 		return
 	player_has_engaged = true
 	special_cd = 4.0 * (float(_current_class_fusion().recovery_multiplier) if class_fused else 1.0)
@@ -694,24 +802,42 @@ func _special_damage_multiplier() -> float:
 
 
 func _player_dash() -> void:
-	if ended or dash_cd > 0.0:
+	if ended or dash_cd > 0.0 or player_attack_flash > 0.0:
 		return
 	player_has_engaged = true
 	dash_cd = 1.0
-	dash_invulnerability_timer = 0.22
+	dash_invulnerability_timer = 0.0
 	player_dash_animation_timer = 0.18
+	player_dash_animation_elapsed = 0.0
 	var direction := Vector2(player_facing, 0.0)
 	if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP):
 		direction.y -= 0.45
 	if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN):
 		direction.y += 0.45
-	player.position += direction.normalized() * 72.0
-	player.position = Vector2(clampf(player.position.x, ARENA_RECT.position.x + 25.0, ARENA_RECT.end.x - 25.0), clampf(player.position.y, ARENA_RECT.position.y + 32.0, ARENA_RECT.end.y - 5.0))
-	_spawn_burst(player.position + Vector2(0.0, -34.0), Color("#f4b080"), 7)
+	player_dash_direction = direction.normalized()
+	player_dash_move_pending = true
+
+
+func _tick_player_dash_animation(delta: float) -> void:
+	if player_dash_animation_timer <= 0.0:
+		return
+	var previous_elapsed := player_dash_animation_elapsed
+	player_dash_animation_elapsed = minf(0.18, player_dash_animation_elapsed + delta)
+	if player_dash_move_pending and previous_elapsed < 0.04 and player_dash_animation_elapsed >= 0.04:
+		player.position += player_dash_direction * 72.0
+		player.position = Vector2(clampf(player.position.x, ARENA_RECT.position.x + 25.0, ARENA_RECT.end.x - 25.0), clampf(player.position.y, ARENA_RECT.position.y + 32.0, ARENA_RECT.end.y - 5.0))
+		player_dash_move_pending = false
+		dash_invulnerability_timer = 0.22
+		_spawn_burst(player.position + Vector2(0.0, -34.0), Color("#f4b080"), 7)
+	if player_dash_animation_elapsed >= 0.18:
+		player_dash_animation_timer = 0.0
+		player_dash_move_pending = false
+	else:
+		player_dash_animation_timer = 0.18 - player_dash_animation_elapsed
 
 
 func _cycle_player_creature() -> void:
-	if ended:
+	if ended or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0:
 		return
 	player_species_index = (player_species_index + 1) % arena_roster.size()
 	get_node("/root/GameState").selected_creature_id = str(_current_fighter().id)
@@ -724,7 +850,7 @@ func _cycle_player_creature() -> void:
 
 
 func _toggle_evolution_form() -> void:
-	if ended:
+	if ended or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0:
 		return
 	var fighter := _current_fighter()
 	var evolution: Dictionary = evolution_catalog.get(str(fighter.evolution_id), {})
@@ -764,6 +890,10 @@ func _damage_rival(amount: float, knockback: float) -> void:
 		amount *= 1.25
 	rival_hp = maxf(0.0, rival_hp - amount)
 	rival_hit_flash = 0.18
+	rival_hit_elapsed = 0.0
+	if rival_attack_pending:
+		rival_attack_pending = false
+		rival_attack_flash = 0.0
 	_play_impact()
 	rival.position.x = clampf(rival.position.x + player_facing * 18.0 * knockback, ARENA_RECT.position.x + 25.0, ARENA_RECT.end.x - 25.0)
 	if rival_hp <= 0.0:
@@ -783,6 +913,14 @@ func _damage_player(amount: float) -> void:
 		berserker_stacks = 0
 	player_hp = maxf(0.0, player_hp - amount)
 	player_hit_flash = 0.18
+	player_hit_elapsed = 0.0
+	if player_attack_pending:
+		player_attack_pending = false
+		player_attack_flash = 0.0
+	if player_dash_move_pending:
+		player_dash_move_pending = false
+		player_dash_animation_timer = 0.0
+		dash_invulnerability_timer = 0.0
 	_play_impact()
 	_spawn_burst(player.position + Vector2(0.0, -50.0), Color("#f18b83"), 5)
 	if player_hp <= 0.0:
@@ -811,8 +949,26 @@ func _reset_match() -> void:
 	rival.position = Vector2(470.0, 270.0)
 	player_attack_cd = 0.0
 	rival_attack_cd = 0.0
+	player_attack_flash = 0.0
+	rival_attack_flash = 0.0
+	player_attack_elapsed = 0.0
+	rival_attack_elapsed = 0.0
+	player_attack_duration = 0.0
+	rival_attack_duration = 0.0
+	player_attack_pending = false
+	rival_attack_pending = false
+	player_attack_resolved = false
+	rival_attack_resolved = false
+	player_hit_flash = 0.0
+	rival_hit_flash = 0.0
+	player_hit_elapsed = 0.0
+	rival_hit_elapsed = 0.0
 	dash_cd = 0.0
 	dash_invulnerability_timer = 0.0
+	player_dash_animation_timer = 0.0
+	player_dash_animation_elapsed = 0.0
+	player_dash_direction = Vector2.ZERO
+	player_dash_move_pending = false
 	special_cd = 0.0
 	class_fused = false
 	element_fused = false
@@ -870,10 +1026,12 @@ func _draw() -> void:
 		draw_set_transform(rival.position + Vector2(0.0, -1.0), 0.0, Vector2(1.5, 0.33))
 		draw_circle(Vector2.ZERO, 27.0, Color(0.0, 0.02, 0.04, 0.35))
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-		if player_attack_flash > 0.0:
+		var player_attack_profile: Dictionary = _current_fighter().attack_profile
+		if player_attack_flash > 0.0 and player_attack_elapsed >= float(player_attack_profile.windup) and player_attack_elapsed <= float(player_attack_profile.windup + player_attack_profile.impact):
 			var direction := player_facing
 			draw_arc(player.position + Vector2(direction * 39.0, -60.0), 42.0, -1.05, 1.05, 16, Color("#ffe0a6"), 4.0, true)
-		if rival_attack_flash > 0.0:
+		var rival_attack_profile: Dictionary = arena_roster[1].attack_profile
+		if rival_attack_flash > 0.0 and rival_attack_elapsed >= float(rival_attack_profile.windup) and rival_attack_elapsed <= float(rival_attack_profile.windup + rival_attack_profile.impact):
 			draw_arc(rival.position + Vector2(-15.0, -60.0), 35.0, 1.5, 4.6, 14, Color("#a4d78c"), 3.0, true)
 		if special_flash > 0.0:
 			draw_arc(player.position + Vector2(player_facing * 47.0, -58.0), 82.0 * (1.0 - special_flash * 0.4), -1.15, 1.15, 24, Color(1.0, 0.43, 0.15, special_flash * 2.0), 5.0, true)

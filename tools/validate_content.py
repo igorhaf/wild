@@ -84,11 +84,19 @@ def main() -> None:
         assert set(movement) == {"step_rate", "body_bob", "squash_x", "squash_y", "lean"}
         assert movement["step_rate"] > 0.0 and movement["body_bob"] >= 0.0
         assert all(abs(movement[field]) <= 0.1 for field in ("squash_x", "squash_y", "lean"))
+        attack = fighter["attack_profile"]
+        assert set(attack) == {"windup", "impact", "duration", "lunge", "anticipation", "impact_tilt", "recovery_bounce"}
+        assert 0.05 <= attack["windup"] <= 0.3 and 0.04 <= attack["impact"] <= 0.15
+        assert attack["windup"] + attack["impact"] < attack["duration"] <= 0.8
+        assert 4.0 <= attack["lunge"] <= 20.0 and 1.0 <= attack["anticipation"] <= 10.0
+        assert abs(attack["impact_tilt"]) <= 0.25 and attack["recovery_bounce"] <= 8.0
         assert fighter["evolution_id"] in evolution_ids, "fighter evolution must reference a defined evolution"
         assert evolutions[fighter["evolution_id"]]["species_id"] == fighter["id"]
     assert len(roster_data["evolutions"]) >= 2
     profiles = [tuple(sorted(fighter["movement_profile"].items())) for fighter in roster_data["fighters"]]
     assert len(profiles) == len(set(profiles)), "each arena species requires an individual locomotion profile"
+    attack_profiles = [tuple(sorted(fighter["attack_profile"].items())) for fighter in roster_data["fighters"]]
+    assert len(attack_profiles) == len(set(attack_profiles)), "each arena species requires an individual attack profile"
 
     assert fusion_data["generator_sha256"] == sha256(ROOT / "tools/generate_fusions.py")
     assert fusion_data["sources"]["classes.json"] == sha256(ROOT / "content/classes.json")
