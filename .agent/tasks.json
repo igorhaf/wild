@@ -1070,6 +1070,29 @@
       ],
       "acceptance": "Add per-species maximum energy as a bounded creature-profile rating, apply normalized maximum, regeneration and special-cost effects at runtime for both sides, include them in hashes/HUD, validate and smoke-test, then run full tests and repeated 432-match matrix. This is a partial pool only; unified 15-dimension capacity and gates remain pending.",
       "evidence": ".agent/evidence/competitive-energy-capacity-v1.md/json; AI style matrix v16; make test"
+    },
+    {
+      "id": "arena.unified_capacity_projection_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.creature_energy_capacity_v1"
+      ],
+      "files": [
+        "scripts/competitive_capacity.gd",
+        "scripts/arena.gd",
+        "content/combat_tuning.json",
+        "tools/run_ai_style_matrix.gd",
+        "tools/validate_content.py",
+        "tests/competitive_capacity_smoke.gd",
+        "Makefile",
+        ".agent/evidence/unified-capacity-projection-v1.md",
+        ".agent/evidence/unified-capacity-projection-v1.json",
+        ".agent/evidence/ai-style-matrix-v1.md",
+        ".agent/evidence/ai-style-matrix-v1.json",
+        ".agent/checkpoints/0044-unified-capacity-projection.md"
+      ],
+      "acceptance": "Create one deterministic bounded-water-filling projector and a schema covering the exact 15 PROJECT_SPEC.md capacity dimensions with explicit source bindings, ranges, runtime effects, and a testable neutral budget. Refactor partial class/creature normalizers to use the common projector; validate and run the full suite and repeated 432-match matrix. Explicitly leave full loadout runtime integration pending.",
+      "evidence": ".agent/evidence/unified-capacity-projection-v1.md/json; matrix v17; make test"
     }
   ]
 }

@@ -66,7 +66,8 @@
     "arena.creature_health_capacity_v1",
     "arena.creature_recovery_combo_capacity_v1",
     "arena.creature_dps_invulnerability_capacity_v1",
-    "arena.creature_energy_capacity_v1"
+    "arena.creature_energy_capacity_v1",
+    "arena.unified_capacity_projection_v1"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -81,8 +82,8 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0043-energy-capacity.md",
-  "next_action": "Implement the single 15-dimension loadout capacity vector from PROJECT_SPEC.md §24, combining creature, class, element/fusion and resource sources without double-counting. Map each projected rating to live combat values, including the existing energy reserve/economy plus healing, synergies and passive effects; hash and validate the full vector. Then expose normalized borrowed loadouts in competitive client modes, stratify progression/equipment/fusions, and scale the deterministic lab toward 100,000 completed matches. No balance or acceptance gate approved.",
+  "last_checkpoint": "0044-unified-capacity-projection.md",
+  "next_action": "Integrate the schema into actual per-side loadouts: collect the fifteen source values from creature, class, element/class/element fusions, equipment and progression; project one vector per combatant; apply each resulting rating to runtime values/effects (including healing, synergies and passives); remove the separate 15-point class and 30-point creature pools from competitive mode only after parity tests prove all fifteen effects are covered. Then add borrowed loadouts to the client competitive modes, stratify progression/equipment/fusions and scale the deterministic lab toward 100,000 complete matches. No balance or acceptance gate approved.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -164,7 +165,12 @@
     "Focused validate_content.py after energy-capacity changes",
     "Focused class_mechanics_smoke after energy-capacity changes",
     "make test after energy-capacity changes",
-    "make benchmark-styles twice after energy-capacity changes; byte-identical JSON"
+    "make benchmark-styles twice after energy-capacity changes; byte-identical JSON",
+    "Focused competitive_capacity_smoke after unified projection/schema changes",
+    "Focused validate_content.py after unified projection/schema changes",
+    "Focused class_mechanics_smoke after shared projector refactor",
+    "make test after unified projection/schema changes",
+    "make benchmark-styles twice after shared projector refactor; byte-identical JSON"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -284,7 +290,12 @@
     "make benchmark-styles: PASS twice; 432/432 complete, 0 unresolved, identical SHA-256 4e024e0d72321f46dee7b220d6df925f8a72c5765fd9c60e7516392ff7f57af0",
     "validate_content: PASS; roster max_energy, ten-dimensional partial pool and energy runtime effect validated",
     "class_mechanics_smoke: PASS; 30-point budget, bounded energy reserve/economy, deterministic normalization and real cost/range effects",
-    "make benchmark-styles: PASS twice; 432/432 complete, 0 unresolved, identical SHA-256 e3a4e30af7ac29f31ffda879f11fa932fbffb51799ce78719104739ebdababf0"
+    "make benchmark-styles: PASS twice; 432/432 complete, 0 unresolved, identical SHA-256 e3a4e30af7ac29f31ffda879f11fa932fbffb51799ce78719104739ebdababf0",
+    "competitive_capacity_smoke: PASS; exact 15 dimensions, neutral 3-point vector, 45-point conservation, bounds and deterministic tradeoff projection",
+    "validate_content: PASS; unified schema dimensions/source bindings/ranges/runtime target mappings validated",
+    "class_mechanics_smoke: PASS after refactoring partial class and creature projections to shared algorithm",
+    "make test: PASS; import, 13 smokes, assets and content validators",
+    "make benchmark-styles: PASS twice; 432/432 complete, zero unresolved, identical SHA-256 e6ac3f28e9e5d25de4a4997fa203fd038cc4a6dbe9fd4649b484b44963bfede3"
   ],
   "tests_failed": [
     "Transient GDScript type inference errors, canonical fusion-name key mismatch, evolution level mismatch and autoload identifier resolution in --script were corrected; all final make test checks passed.",
@@ -449,7 +460,12 @@
     ".agent/evidence/competitive-energy-capacity-v1.json",
     ".agent/evidence/ai-style-matrix-v15.md",
     ".agent/evidence/ai-style-matrix-v15.json",
-    ".agent/checkpoints/0043-energy-capacity.md"
+    ".agent/checkpoints/0043-energy-capacity.md",
+    ".agent/evidence/unified-capacity-projection-v1.md",
+    ".agent/evidence/unified-capacity-projection-v1.json",
+    ".agent/evidence/ai-style-matrix-v16.md",
+    ".agent/evidence/ai-style-matrix-v16.json",
+    ".agent/checkpoints/0044-unified-capacity-projection.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -537,7 +553,7 @@
     ".agent/evidence/arena-boss-crowned-rootback-phase-1-1280x720.png": "e99e99bb0e97d4d08f83591fa69b7638741dbbb41d7e222ff3e567c5792d3aca",
     ".agent/evidence/arena-free-training-1280x720.png": "0d09a84770ae3ece1336598b9c9a9d1eb4b7645f47233f9d2dffc7997649e98b",
     ".agent/evidence/arena-coop-boss-1280x720.png": "35b51b97934f4cdf844418ceb3feedfd67957956478134c116411a05e24748d3",
-    "scripts/arena.gd": "a8cd3533f5d6b501351d906179420a599fccdd425b9d64c3d9d9addcb502a0ed",
+    "scripts/arena.gd": "cbfe2a3f459005b5d6cdd481e1d07841623413f1d21e6fc0af82376f77b28b47",
     "tests/team_arena_smoke.gd": "225ee33217a3393cc03a87bf6e765da0e5ee217697ca4265cd89ea1c5714c317",
     ".agent/evidence/cooperative-rootback-boss.md": "573184d7c13c02f4ff9bf09401ae5a75712b0f0ae16bcc53cf8e5f312c3ea2d5",
     "content/tournament_rules.json": "03db558c179896f884250b557f63127c48636ec07c7408c50d8693292a130af4",
@@ -563,14 +579,14 @@
     ".agent/checkpoints/0022-ai-mirror-tick-snapshots.md": "0a5170d1c8bc546c066f9f21adabcaab3e684810e46a6e5208de935c22e140f9",
     ".agent/checkpoints/0023-ai-attack-event-trace.md": "2b16ab49fefab404c6ff0a0f148700ba978758dc889e1fff179ba308987f7ec8",
     "scripts/combat_agent.gd": "ee264bf42253a66ebbac82f506c1852efec4c175b597b37f51abf0070f830014",
-    "tools/run_ai_style_matrix.gd": "1142ac5ac7e1de8a3692fa945e31262c3c51eea7bf0cee4c571e1c6151ffdefc",
-    ".agent/evidence/ai-style-matrix-v1.json": "e3a4e30af7ac29f31ffda879f11fa932fbffb51799ce78719104739ebdababf0",
-    ".agent/evidence/ai-style-matrix-v1.md": "43328708a0db0cb0376603b67a9758286e0d119c6291a296609331864fa2585d",
+    "tools/run_ai_style_matrix.gd": "e2d435cac32617e1e09b0e0d7d7a88eb01fbbfc1b5fba086b732a0df3b37c0f5",
+    ".agent/evidence/ai-style-matrix-v1.json": "e6ac3f28e9e5d25de4a4997fa203fd038cc4a6dbe9fd4649b484b44963bfede3",
+    ".agent/evidence/ai-style-matrix-v1.md": "22acc037857453c88f0ec3aedb52fef091870f8377639cc88056c218197e50b6",
     ".agent/checkpoints/0024-combat-agent-styles.md": "39fa8f5c6d7ef7e711f468a0ec5a9cbb8923bf6b91c9a83c33ae423bb679790b",
-    "IMPLEMENTATION.md": "2510c2e404136e8e9da3248b9943b26828ee58f6c94219cf5b7629a9639f14cd",
-    "PROGRESS.md": "4483f234c2596bccdae950ff71dadcc347ac7c43884031f5fbb773fde2d6261b",
-    "RESUME.md": "cff14be1484096bcf004ad9e60c949b1254169bb28675b63809e22ede848c611",
-    ".agent/tasks.json": "820724a73bd062811dbc7ab56fc17ec737961743693b69a07d7333bfdeb247a8",
+    "IMPLEMENTATION.md": "738c76d84b42b973b2dbab6b6cef2ae93a3896603bf62143e51086142242d253",
+    "PROGRESS.md": "02c47f9903ecfbb6b94e7689b1d8e54ba4b3851ebbfa45a7208dd4d797eaebd2",
+    "RESUME.md": "c3d03586b2b1d781c3264ab9f880a51f6efbd1662175f21a386c4ff7360bb972",
+    ".agent/tasks.json": "f91becf142836147d08ae9147ec0ce8a8fc580828ab28eb7f950cda8b0c3f4a1",
     ".agent/checkpoints/0025-combat-agent-styles-v2.md": "06b349a0a5d0709a28a8760b5073629ae8e2a9a92db8cd31b50a79f4df8c907c",
     ".agent/logs/ai-style-matrix.log": "27cb291b0dafa16f263a9d374a517c9c36f0b8765a33276a057cace064a921e7",
     ".agent/checkpoints/0026-combat-agent-class-element-lab.md": "38a8a50a08439edff38b8918993c7dba8646ecdab5cd94e30401dc7807645d01",
@@ -578,21 +594,21 @@
     "content/progression_rules.json": "cfad57c81e64471f7ce7aa96e39f29f981300ac7454caafc8681c9a1c99e8ded",
     "scripts/profile_store.gd": "3578648a52e227da056febaf372e1794b1c2f9a6c15a34670cff1b8a3d1cdb6f",
     "tests/arena_smoke.gd": "df0e76ca9d7b300b2b71de2cf8c8584bb8d2947c6c670dc02a1868a65c881ea6",
-    "tools/validate_content.py": "edee810ddee6455eda774f7efe4cd6b5db74914e68997b0217c689e3b4777ca4",
-    "BALANCE_SPEC.md": "24dae5c572fdedb0dcdecd747e368fa74ca0aaaf2cca4b42a218887de27c153a",
+    "tools/validate_content.py": "632bd7e435a6760c661fc1abfb9b2ba07bfad263c1bbf143040f3578b21e2b15",
+    "BALANCE_SPEC.md": "cc68cdc275445303ef9640bef6920f46cd1ac0a235cdca72ecf1acfb82ad52b5",
     ".agent/evidence/progression-xp-curve-v1.md": "1a78ec20521c4d304dd3376e4ea04061d705f5764d68987fad3416537380ac46",
     ".agent/checkpoints/0028-progression-xp-curve.md": "1258b24f26e7cd115db8134b4aaab2936ee33136676bc517722ae548a30847fe",
     ".agent/checkpoints/0029-long-range-projectile-lab.md": "e8cf8812fd37a8b76c6f9ac5980959989062b2ba0672c8767dc4a74543ae9bd5",
     "tools/trace_ai_team_target.gd": "df6db251f3ad65630fb80d8bfec90c916527be793a6d3a2b299f5ce548f1d770",
     ".agent/evidence/ai-team-nearest-target-trace-v1.json": "e2ca274c0b417af9ef7443eed999de4f5fd1e1b3249dabb0d18f5b36d00cc13a",
     "tests/progression_pvp_isolation_smoke.gd": "144b5cca94a3896ec3519d673e1777f8027f8481fe47f99b2b080abfcb8f85b1",
-    "Makefile": "3421b6e4a443b035e2f64990030a723f84f44681d2fab413497b6082209a06a9",
+    "Makefile": "0e5c37f297bb1fbc693e5159f3b4066c737c90f4a42cdd2ac06bebc26aed7794",
     ".agent/evidence/progression-pvp-isolation-v1.json": "fe1982ce7f12aa3045bdb7bfc946b3ee2bbb5c6afba30ff9e4f7f74498fa1e04",
     ".agent/evidence/progression-pvp-isolation-v1.md": "3ae274c3311ceef5e453915a30255fea4c52670b7326344cca971d871c55f832",
     ".agent/logs/progression-pvp-isolation-smoke.log": "1994a49ed03e1f31392c702c00d19dfebb1798d94257517ca3b95cc5f5b4f9f4",
     ".agent/checkpoints/0035-progression-pvp-level-isolation.md": "fa12ac370a27d3cb7f298d80dd179ff3fa1067aa4bffb86175df829bc70892cf",
     "tests/progression_pvp_isolation_smoke.gd.uid": "c2a539ec6e1c128b738874d1eb25e0caf872004c8346d3f1e8dbf96cb21ec29f",
-    "content/combat_tuning.json": "f62d930c26c8b7619e49e84ddfa6d6194b93eb52076eea3db66d75eb886940b5",
+    "content/combat_tuning.json": "65573856771f79d550efcc89b85ad258bd5b30718b4bb9789258de547973edd0",
     "tests/class_mechanics_smoke.gd": "dc919f972f8f74168a44234815653b5ceae6e8276bdd715fe7b468be8763d25d",
     "tests/impact_state_smoke.gd": "b9dee8876793ae987c6b4dde86bd0d69ee79b7bcb56cf8620dc6139b2cee7602",
     ".agent/evidence/class-stat-runtime-v1.md": "600577a07962e739f1edc75828fd4a4d296bf898193e06a04678ffb55957e2e0",
@@ -607,7 +623,7 @@
     ".agent/evidence/ai-style-matrix-v9.json": "51d0b16e8d81bcda8bfdd97ed6af8f882a7457051d41abb745e586b11f0fcb76",
     ".agent/evidence/ai-style-matrix-v9.md": "db7e18750edff64e67c06814f9f7b05f41bd769a2b0dd310858f232809b56b8f",
     ".agent/checkpoints/0037-class-capacity-normalizer.md": "d01e71d62e9fc27ab11942d2a975f02d5481793ce2998ab36e2f287ebb9e03bd",
-    "DECISIONS.md": "2901e74b3277c97056661976dea2807a90cc7eb0d75c8167bb0dc1568768d8d0",
+    "DECISIONS.md": "0b33304928218d2733d993d20ae0452370f7b67d5406708ed17d13b9adebba34",
     ".agent/evidence/competitive-creature-profile-capacity-v1.json": "d71c67b2725b9d958abcb39e0411dd72023ad6aaff812ca1478cfde930a7fd95",
     ".agent/evidence/competitive-creature-profile-capacity-v1.md": "d5a4becd1383293ec6b93b10808f59b601030a28ba9bcdd3af0a5ee3f8c309f3",
     ".agent/evidence/ai-style-matrix-v10.json": "9ec17d755b0945055e6e12dbe9ecdcba7a8b1320cd8eb870753dd9f5428b54dc",
@@ -638,7 +654,16 @@
     ".agent/evidence/competitive-energy-capacity-v1.json": "5eccccd6673d7e74c7bc0e49a724c2d824ea3d6a624943cd47f73f59780081e2",
     ".agent/evidence/ai-style-matrix-v15.md": "c69ad9573142581562bca8e3580b08428afab6f83b7a98b6de9617fd492c3fcb",
     ".agent/evidence/ai-style-matrix-v15.json": "4e024e0d72321f46dee7b220d6df925f8a72c5765fd9c60e7516392ff7f57af0",
-    ".agent/checkpoints/0043-energy-capacity.md": "94eacc5f37c919401bf51c77071862020e103af676b9900096bde2d0c2274517"
+    ".agent/checkpoints/0043-energy-capacity.md": "94eacc5f37c919401bf51c77071862020e103af676b9900096bde2d0c2274517",
+    "scripts/competitive_capacity.gd": "3a6b40518aa71995cdde83afaffd6e2cdc18cceeb031dd657789cd414d937bde",
+    "scripts/competitive_capacity.gd.uid": "51929df68344a7d448f97de4c48c20116059ca19768c1639b7b47d778f284bc2",
+    "tests/competitive_capacity_smoke.gd": "ae4d731cbb1e82097f1368b1f0bc5a85d1dbdafbacabaa08f7b1fb825093e1f5",
+    "tests/competitive_capacity_smoke.gd.uid": "e8d263d4f07433dff8525bc95de6f042f94cc5d854c40c49a715499744854a11",
+    ".agent/evidence/unified-capacity-projection-v1.md": "b7779b8a8934550acf9e92afa6bb2905df7209a94d490aea37f35474c5b3b86b",
+    ".agent/evidence/unified-capacity-projection-v1.json": "934742f8419ac15d4aed6b881590d0732ef25f2b768bcc2471259e5302688093",
+    ".agent/evidence/ai-style-matrix-v16.md": "43328708a0db0cb0376603b67a9758286e0d119c6291a296609331864fa2585d",
+    ".agent/evidence/ai-style-matrix-v16.json": "e3a4e30af7ac29f31ffda879f11fa932fbffb51799ce78719104739ebdababf0",
+    ".agent/checkpoints/0044-unified-capacity-projection.md": "0728b613ed7b507e5ba6a8325407596a8c61aa2dd808bd51332c88e6720aa459"
   },
-  "last_implementation_commit": "914393a"
+  "last_implementation_commit": "046ba50"
 }
