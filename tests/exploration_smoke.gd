@@ -15,6 +15,9 @@ func _run() -> void:
 	assert(scene.player != null and scene.npc != null and scene.camera.is_current(), "exploration should create player, autonomous animal and camera")
 	assert(scene.roster.size() == 4 and scene.player_index == 1, "exploration should share the four-creature roster and current selection")
 	assert(scene.player_sprite.texture.resource_path.ends_with("moss_badger.png"), "selected creature should keep the same visual across scenes")
+	var backdrop: Sprite2D = scene.get_node("MosslightGroveBackground")
+	assert(backdrop.texture.resource_path.ends_with("mosslight-grove-background.png"), "Mosslight should use its authored 2D backdrop")
+	assert(backdrop.texture_filter == CanvasItem.TEXTURE_FILTER_NEAREST, "the backdrop should use nearest-neighbor sampling")
 	assert(scene._tile_kind(0, 0) == 100, "the deterministic grove trail should pass through the arena gate")
 	var twin = load("res://scenes/exploration.tscn").instantiate()
 	assert(scene._tile_kind(19, 7) == twin._tile_kind(19, 7), "world tile generation should be deterministic at fixed coordinates")
@@ -23,7 +26,7 @@ func _run() -> void:
 	var starting_position: Vector2 = scene.player.position
 	scene._move_player(Vector2.RIGHT, 1.0)
 	assert(scene.player.position.x > starting_position.x, "exploration movement should update the animal position")
-	scene._move_player(Vector2.RIGHT, 1.0)
+	scene._move_player(scene.ARENA_GATE - scene.player.position, 1.0)
 	assert(scene._near_gate(), "the player should be able to reach the arena gate")
 	var npc_start: Vector2 = scene.npc.position
 	scene._update_npc(2.5)

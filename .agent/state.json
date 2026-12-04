@@ -71,7 +71,8 @@
     "arena.unified_capacity_runtime_v1",
     "arena.competitive_borrowed_loadout_local_v1",
     "arena.competitive_loadout_fusions_v1",
-    "arena.competitive_loadout_equipment_progression_sources_v1"
+    "arena.competitive_loadout_equipment_progression_sources_v1",
+    "exploration.mosslight_backdrop_v1"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -88,8 +89,8 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0051-combat-benchmark-runner.md",
-  "next_action": "Execute make benchmark-combat-100k with the new seeded, cross-style resumable runner. The target will complete 100,224 fights (232 batches) and persist each batch; then audit outcomes, failures, confidence intervals and balance anomalies before changing coefficients.",
+  "last_checkpoint": "0052-mosslight-backdrop.md",
+  "next_action": "Continue the resumable 100,000-match combat lab; monitor the active batch session and manifest, then audit outcomes and balance anomalies before tuning. Do not edit the benchmark hash inputs while active.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -195,7 +196,12 @@
     "make test after local Casual/Free modes (Godot import, gameplay smokes, asset/content validators)",
     "make benchmark-styles twice after arena ruleset hashing; each run completed 432 diagnostic matches and emitted byte-identical reports",
     "make benchmark-combat-smoke with separate one-batch invocations and resumable manifest: seeds 2026 and 2027, 864 complete matches, 576 duels, 288 teams, zero timeouts",
-    "make test after seeded cross-style benchmark runner and Python aggregator integration"
+    "make test after seeded cross-style benchmark runner and Python aggregator integration",
+    "Mosslight background processor run twice for deterministic output",
+    "Godot 4.6.1 editor import for new background assets",
+    "exploration-background-smoke: scene background integration, nearest sampling, deterministic grove, movement and reachable arena gate",
+    "tools/validate_assets.py including Mosslight provenance and output hash",
+    "OpenGL 1280x720 Mosslight exploration capture, visually reviewed"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -343,7 +349,11 @@
     "make test after local Casual/Free rulesets; Godot import, all gameplay smokes, asset and content validators",
     "make benchmark-styles repeated twice: 432/432 per run, 288 duels + 144 team bouts, zero unresolved; identical SHA-256 fad1b408318c216155f487e1d6788102213225bcfe0ee7dbdaef55ed69b50859",
     "benchmark-combat-smoke: resume across two processes preserved 864 exact counts; all 132 directed style pairs across two seeds, 12 classes/elements, 66+66 fusions, 28 equipment/progression pairings; zero unresolved",
-    "make test after combat benchmark harness: Godot import, gameplay smokes, asset/content validators and benchmark aggregator unit checks"
+    "make test after combat benchmark harness: Godot import, gameplay smokes, asset/content validators and benchmark aggregator unit checks",
+    "Mosslight processing deterministic: SHA-256 e0b8508c0f2589643f7e6da9bec2dfb719a4f005b4c94b687afcd112c91c0db1",
+    "Godot import and exploration-background-smoke passed",
+    "Asset provenance validator passed including Mosslight background",
+    "OpenGL capture inspected; portal marker aligns with image portal"
   ],
   "tests_failed": [
     "Transient GDScript type inference errors, canonical fusion-name key mismatch, evolution level mismatch and autoload identifier resolution in --script were corrected; all final make test checks passed.",
@@ -475,20 +485,12 @@
     ".agent/evidence/ai-style-matrix-v1.md",
     ".agent/checkpoints/0024-combat-agent-styles.md",
     ".agent/checkpoints/0025-combat-agent-styles-v2.md",
-    ".agent/evidence/ai-style-matrix-v1.md",
-    ".agent/evidence/ai-style-matrix-v1.json",
     ".agent/logs/ai-style-matrix.log",
     ".agent/logs/ai-only-smoke.log",
     ".agent/checkpoints/0027-combat-agent-fusion-lab.md",
     ".agent/evidence/progression-xp-curve-v1.md",
     ".agent/checkpoints/0029-long-range-projectile-lab.md",
-    ".agent/evidence/ai-style-matrix-v1.md",
     ".agent/evidence/team-support-agent-v1.md",
-    ".agent/evidence/ai-style-matrix-v1.md",
-    ".agent/evidence/ai-style-matrix-v1.md",
-    ".agent/evidence/ai-team-nearest-target-trace-v1.md",
-    ".agent/evidence/ai-team-nearest-target-trace-v1.json",
-    ".agent/evidence/ai-style-matrix-v1.md",
     ".agent/evidence/ai-team-nearest-target-trace-v1.md",
     ".agent/evidence/ai-team-nearest-target-trace-v1.json",
     ".agent/evidence/progression-pvp-isolation-v1.md",
@@ -501,7 +503,6 @@
     ".agent/evidence/competitive-class-capacity-v1.json",
     ".agent/evidence/ai-style-matrix-v9.json",
     ".agent/evidence/ai-style-matrix-v9.md",
-    ".agent/evidence/ai-style-matrix-v8.md",
     ".agent/checkpoints/0037-class-capacity-normalizer.md",
     ".agent/evidence/competitive-dps-invulnerability-capacity-v1.md",
     ".agent/evidence/competitive-dps-invulnerability-capacity-v1.json",
@@ -556,7 +557,10 @@
     ".agent/checkpoints/0050-combat-matrix-baseline-v22.md",
     ".agent/evidence/ai-combat-benchmark-smoke.md",
     ".agent/evidence/ai-combat-benchmark-smoke.json",
-    ".agent/checkpoints/0051-combat-benchmark-runner.md"
+    ".agent/checkpoints/0051-combat-benchmark-runner.md",
+    ".agent/evidence/mosslight-backdrop-v1.md",
+    ".agent/logs/exploration-background-smoke.log",
+    ".agent/logs/editor-import.log"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -592,7 +596,11 @@
     "Local borrowed-loadout trial currently permits only base class/element configurations; class/element fusions, equipment/progression capacity sources, casual/free/online client modes, 100,000-match diagnostic scale and competitive balance approval remain pending.",
     "Casual/Free are local AI modes only and do not yet use persistent equipment; inventory/economy/PvE acquisition are pending. Combat growth coefficients are provisional and not balance-verified. No gate approved.",
     "Combat lab remains far below the mandatory 100,000 complete fights. The current 432-match fixed-seed matrix has red-side advantage and 31/144 mirror divergences; repeating the same seed proves determinism only, not independent balance evidence.",
-    "Mandatory 100,000 complete combat diagnostic has not yet run. Two-seed smoke shows red-side advantage (492–372, descriptive Wilson 0.536–0.602), highly divergent style rates, and sparse per-fusion exposure. No balance gate approved."
+    "Mandatory 100,000 complete combat diagnostic has not yet run. Two-seed smoke shows red-side advantage (492–372, descriptive Wilson 0.536–0.602), highly divergent style rates, and sparse per-fusion exposure. No balance gate approved.",
+    "Mosslight background redistribution license awaits the project-wide open-source license decision; the provenance includes the official OpenAI Terms of Use reviewed 2026-12-04.",
+    "This visual unit does not satisfy full biome, environmental animation or art acceptance criteria.",
+    "Casual/Free modes still lack persistent equipment integration.",
+    "100,000-match combat balance lab is still running; no balance gate is approved."
   ],
   "blockers": [],
   "content_version": "0.1.0",
@@ -609,7 +617,7 @@
     "assets/creatures/bramblefort.png": "654ebebeabe9e9702f32762a3287fe44c6e615d211160552640f87678dd01eda",
     ".agent/evidence/arena-cindercrest-1280x720.png": "dd20e550df68c080e0214b889337b31332b56704e30f55894ed294cc31121495",
     ".agent/evidence/arena-bramblefort-1280x720.png": "ae385191c6e3784a48bf3c909f79e967cf5a7e1092bdfa97a29c27a8532d37b8",
-    ".agent/evidence/exploration-mosslight-1280x720.png": "6b94e9004c217879ceb61798e8a0f9202decba5d5c72a73db5d4ba8d4949d19f",
+    ".agent/evidence/exploration-mosslight-1280x720.png": "b7511cd1ec0b76e4798857c0cd55699fb465948cb2c21f39248c8a2fb34e8835",
     "assets/art/animation_sources/ember-fox-idle-strip.png": "00fbf59732e8e4e451aa506e70fa97347bb37a31eb8f4b6245887f9610aa6ff5",
     ".agent/evidence/arena-fox-idle-1280x720.png": "5ec78232245a51904f96e675262fcbeec8b350c784c6fd8d856b0fd73e985f13",
     "assets/art/animation_sources/moss-badger-idle-strip.png": "cbd9e7fbd1145b0d0c8fe574983157ea6fd4b22e3e1a6d149ba462e0623c4774",
@@ -767,7 +775,9 @@
     ".agent/evidence/competitive-borrowed-loadout-local-v1.json": "4d9320c3787de223266d06d9e267392bcec489ea12fd95bed5820fd1b7905986",
     ".agent/evidence/arena-competitive-loadout-1280x720.png": "ffce9d6a91ea483c678042a6bd5ce327c1a4f811336a6c9bd3b66fafce5396dc",
     "content/arena_matchmaking_rules.json": "b8cfbfc1b2b58c6949789c146c25a5b2ba3c15a778f211fe26985c484993e572",
-    ".agent/evidence/ai-style-matrix-v22.json": "fad1b408318c216155f487e1d6788102213225bcfe0ee7dbdaef55ed69b50859"
+    ".agent/evidence/ai-style-matrix-v22.json": "fad1b408318c216155f487e1d6788102213225bcfe0ee7dbdaef55ed69b50859",
+    "assets/backgrounds/mosslight-grove-source.png": "26bcabb12486a3e84fcde56c1786f03d41f31a35a450633345f20923534e91e8",
+    "assets/backgrounds/mosslight-grove-background.png": "e0b8508c0f2589643f7e6da9bec2dfb719a4f005b4c94b687afcd112c91c0db1"
   },
   "last_implementation_commit": "b396175",
   "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",
@@ -796,10 +806,10 @@
   "active_execution": {
     "kind": "resumable_combat_lab_100k",
     "command": "make benchmark-combat-100k",
-    "session_id": 28807,
+    "session_id": 45099,
     "manifest": ".agent/evidence/ai-combat-benchmark-progress.json",
     "target_matches": 100000,
-    "last_observed_completed_matches": 2160,
-    "last_observed_utc": "2026-12-04 20:29:57 UTC"
+    "last_observed_completed_matches": 9504,
+    "last_observed_utc": "2026-12-04 20:42:07 UTC"
   }
 }

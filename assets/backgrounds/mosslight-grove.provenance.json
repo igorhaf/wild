@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "asset": "mosslight-grove-background",
+  "generation": {
+    "tool": "OpenAI image generation tool available in Codex",
+    "generated_utc": "2026-12-04",
+    "prompt_summary": "Original 2D pixel-art-inspired Mosslight forest clearing for game exploration: an empty warm dirt path through dense woodland, small animal burrow, distant stone arena portal, layered foliage, no characters, no text, no UI, no 3D.",
+    "exact_prompt_preserved": false,
+    "rights_note": "OpenAI Terms of Use accessed 2026-12-04 state that, as between user and OpenAI and to the extent permitted by applicable law, the user owns Output; the terms also say outputs may not be unique and the user is responsible for legal compliance. No third-party source image was supplied. This project has not yet selected an asset redistribution license.",
+    "terms_url": "https://openai.com/policies/terms-of-use/",
+    "terms_reviewed_utc": "2026-12-04"
+  },
+  "source_file": "assets/backgrounds/mosslight-grove-source.png",
+  "source_sha256": "26bcabb12486a3e84fcde56c1786f03d41f31a35a450633345f20923534e91e8",
+  "source_dimensions": [
+    1672,
+    941
+  ],
+  "generator_file": "tools/process_mosslight_background.py",
+  "generator_sha256": "3f50289cd2d8d261eddce10458d8e7fa21a98926ddc29e1e77f9018e82f8bb0e",
+  "processing": "Pillow Lanczos resize to 640x360, MEDIANCUT palette reduction to at most 96 colors with Floyd-Steinberg dithering; saved as RGB PNG.",
+  "output_file": "assets/backgrounds/mosslight-grove-background.png",
+  "output_sha256": "e0b8508c0f2589643f7e6da9bec2dfb719a4f005b4c94b687afcd112c91c0db1",
+  "dimensions": [
+    640,
+    360
+  ],
+  "palette_colors": 96,
+  "actual_unique_colors": 96,
+  "license": "Project redistribution license not yet assigned; assess under the project-wide open-source license when selected."
+}

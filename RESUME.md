@@ -6,3 +6,4 @@
 - Sinal desfavorável mantido: 492 vitórias vermelhas/372 azuis; IC Wilson vermelho 53,6–60,2%. Isto não comprova equilíbrio nem aprova gate.
 - Próximo passo: executar `make benchmark-combat-100k` (100.224 lutas, estimativa ~2 h). O manifesto padrão é `.agent/evidence/ai-combat-benchmark-progress.json`; retomar com o mesmo comando. Não alterar fontes hashadas durante a execução.
 - Casual/Free continua incompleto por não integrar equipamento persistente. Consulte `.agent/tasks.json`, `.agent/state.json`, `ROADMAP.md` e `PROJECT_SPEC.md`.
+- Unidade visual paralela recém-concluída: cenário Mosslight reproduzível em `assets/backgrounds/`, integrado à exploração e inspecionado em `.agent/evidence/exploration-mosslight-1280x720.png`; checkpoint `0052-mosslight-backdrop.md`. `make import`, smoke focal e `tools/validate_assets.py` passaram. Licença de redistribuição da arte aguarda definição da licença open source do projeto. Não altere entradas hashadas do benchmark.

@@ -1,7 +1,7 @@
 GODOT ?= godot
 PYTHON ?= python3
 
-.PHONY: run import test benchmark-mirror benchmark-styles benchmark-combat-smoke benchmark-combat-100k analyze-competitive-sources trace-team-target regenerate-art regenerate-audio regenerate-evolution-art regenerate-content verify-assets
+.PHONY: run import test benchmark-mirror benchmark-styles benchmark-combat-smoke benchmark-combat-100k analyze-competitive-sources trace-team-target regenerate-art regenerate-audio regenerate-evolution-art regenerate-background regenerate-content verify-assets
 
 run:
 	$(GODOT) --path .
@@ -57,6 +57,9 @@ regenerate-audio:
 
 regenerate-evolution-art:
 	$(PYTHON) tools/process_evolution_art.py
+
+regenerate-background:
+	$(PYTHON) tools/process_mosslight_background.py
 
 regenerate-content:
 	$(PYTHON) tools/generate_fusions.py

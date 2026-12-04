@@ -1196,6 +1196,24 @@
       "files": [],
       "acceptance": "Implement persistent animal-compatible equipment ownership, acquisition/reward sources, currency sinks/trading rules and equipment selection for PvE; wire owned equipment into non-competitive gameplay while Competitive continues to borrow and normalize; verify inventory save/load, deterministic item identity, duplicate prevention, validator bounds and profile isolation.",
       "evidence": "pending"
+    },
+    {
+      "id": "exploration.mosslight_backdrop_v1",
+      "status": "complete",
+      "depends_on": [
+        "exploration.grove_slice"
+      ],
+      "files": [
+        "assets/backgrounds/mosslight-grove-source.png",
+        "assets/backgrounds/mosslight-grove-background.png",
+        "assets/backgrounds/mosslight-grove.provenance.json",
+        "tools/process_mosslight_background.py",
+        "tools/validate_assets.py",
+        "scripts/exploration.gd",
+        "tests/exploration_smoke.gd",
+        "Makefile"
+      ],
+      "acceptance": "Use a reproducibly processed, provenance-recorded 2D forest backdrop in the exploration scene; preserve deterministic procedural world outside the illustrated plate; align portal interaction; assert scene integration and verify rendered capture."
     }
   ]
 }

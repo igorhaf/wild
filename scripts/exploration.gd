@@ -3,7 +3,9 @@ extends Node2D
 const ProfileStoreScript = preload("res://scripts/profile_store.gd")
 const TILE_SIZE := 32.0
 const WORLD_SEED := 48317
-const ARENA_GATE := Vector2(260.0, 0.0)
+const BACKGROUND_PATH := "res://assets/backgrounds/mosslight-grove-background.png"
+const BACKGROUND_HALF_SIZE := Vector2(320.0, 180.0)
+const ARENA_GATE := Vector2(232.0, -100.0)
 const ROSTER_PATH := "res://content/arena_roster.json"
 
 var roster: Array = []
@@ -36,11 +38,22 @@ func _ready() -> void:
 		if game_state != null and str(roster[index].id) == game_state.selected_creature_id:
 			player_index = index
 			break
+	_create_background()
 	_create_player()
 	_create_npc()
 	_create_hud()
 	_update_creature()
 	queue_redraw()
+
+
+func _create_background() -> void:
+	var background := Sprite2D.new()
+	background.name = "MosslightGroveBackground"
+	background.texture = load(BACKGROUND_PATH)
+	background.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	background.position = Vector2.ZERO
+	background.z_index = -1
+	add_child(background)
 
 
 func _create_player() -> void:
@@ -196,13 +209,17 @@ func _draw() -> void:
 	var center_tile := Vector2i(floori(player.position.x / TILE_SIZE), floori(player.position.y / TILE_SIZE))
 	for y in range(center_tile.y - 8, center_tile.y + 9):
 		for x in range(center_tile.x - 12, center_tile.x + 13):
+			var tile_position := Vector2(x, y) * TILE_SIZE
+			var tile_rect := Rect2(tile_position, Vector2.ONE * TILE_SIZE)
+			var background_rect := Rect2(-BACKGROUND_HALF_SIZE, BACKGROUND_HALF_SIZE * 2.0)
+			if tile_rect.intersects(background_rect):
+				continue
 			var kind := _tile_kind(x, y)
 			var color := Color("#355741")
 			if kind == 100:
 				color = Color("#887957")
 			else:
 				color = color.lerp(color.lightened(0.22), float(kind % 19) / 60.0)
-			var tile_position := Vector2(x, y) * TILE_SIZE
 			draw_rect(Rect2(tile_position, Vector2.ONE * TILE_SIZE), color)
 			if kind == 100:
 				draw_line(tile_position + Vector2(0, 16), tile_position + Vector2(TILE_SIZE, 16), Color("#b7a078"), 1.0)
@@ -227,10 +244,6 @@ func _draw_tree(base: Vector2, variety: int) -> void:
 
 func _draw_arena_gate() -> void:
 	draw_set_transform(ARENA_GATE, 0.0, Vector2.ONE)
-	draw_circle(Vector2.ZERO, 52.0, Color(0.37, 0.76, 0.66, 0.12))
-	draw_rect(Rect2(Vector2(-30, -46), Vector2(14, 92)), Color("#8c8570"))
-	draw_rect(Rect2(Vector2(16, -46), Vector2(14, 92)), Color("#8c8570"))
-	draw_arc(Vector2(0, -42), 23.0, PI, TAU, 14, Color("#a89d78"), 9.0, true)
-	draw_circle(Vector2(0, -5), 14.0 + sin(world_clock * 2.0) * 1.5, Color(0.39, 0.83, 0.71, 0.72))
-	draw_circle(Vector2.ZERO, 7.0, Color("#d7e9a5"))
-	draw_string(ThemeDB.fallback_font, Vector2(-32, 66), "ARENA", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("#f0db9f"))
+	draw_circle(Vector2(0, 1), 25.0 + sin(world_clock * 2.0) * 2.0, Color(0.42, 0.93, 0.73, 0.10))
+	draw_circle(Vector2(0, 1), 15.0 + sin(world_clock * 2.0) * 1.2, Color(0.66, 0.98, 0.78, 0.08))
+	draw_string(ThemeDB.fallback_font, Vector2(-25, 45), "ARENA", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#f0db9f"))

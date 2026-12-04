@@ -65,7 +65,15 @@ def main() -> None:
         assert animation_image.getchannel("A").getbbox(), f"{entry['asset']} is fully transparent"
         assert entry["layout"] == {"columns": 4, "rows": 1, "frame_width": 543, "frame_height": 724, "animation": "idle breathing loop"}
         assert sha256(ROOT / entry["source_reference"]) == entry["source_reference_sha256"]
-    print(f"validate_assets: PASS ({len(data['derivatives'])} base, {len(evolution['assets'])} evolved, {len(animation['assets'])} animated creature assets, {len(bosses['assets'])} original bosses, {len(audio['assets'])} audio assets, provenance hashes)")
+    background = json.loads((ROOT / "assets/backgrounds/mosslight-grove.provenance.json").read_text())
+    assert sha256(ROOT / background["source_file"]) == background["source_sha256"]
+    assert sha256(ROOT / background["generator_file"]) == background["generator_sha256"]
+    background_path = ROOT / background["output_file"]
+    background_image = Image.open(background_path)
+    assert background_image.mode == "RGB" and list(background_image.size) == background["dimensions"]
+    assert len(background_image.getcolors(maxcolors=257) or []) <= background["palette_colors"]
+    assert sha256(background_path) == background["output_sha256"]
+    print(f"validate_assets: PASS ({len(data['derivatives'])} base, {len(evolution['assets'])} evolved, {len(animation['assets'])} animated creature assets, {len(bosses['assets'])} original bosses, {len(audio['assets'])} audio assets, Mosslight background, provenance hashes)")
 
 
 if __name__ == "__main__":

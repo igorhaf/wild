@@ -1,5 +1,13 @@
 # Implementação
 
+## Bosque Mosslight — cenário artístico v1
+
+- Substituí o campo visual primitivo dentro do primeiro quadro explorável por uma ilustração original de bosque, mantendo as tiles determinísticas apenas onde ficam fora do quadro de 640×360. Um sprite com filtro nearest desenha a placa e os atores permanecem acima dela.
+- O portal de arena e sua interação foram alinhados ao arco visível (`ARENA_GATE = (232, -100)`). O rótulo agora aparece junto ao vão do portal.
+- O pipeline `tools/process_mosslight_background.py` reduz a fonte a 640×360 e 96 cores; duas execuções produziram o mesmo SHA-256 `e0b8508c0f2589643f7e6da9bec2dfb719a4f005b4c94b687afcd112c91c0db1`. A proveniência registra fonte, processamento, hashes e ressalva de licença para redistribuição.
+- Verificações focadas: importação Godot 4.6.1, `exploration_smoke`, `validate_assets.py` e captura OpenGL 1280×720 revisada. Captura `.agent/evidence/exploration-mosslight-1280x720.png` SHA-256 `b7511cd1ec0b76e4798857c0cd55699fb465948cb2c21f39248c8a2fb34e8835`; log `.agent/logs/exploration-background-smoke.log`.
+- Esta alteração visual não aprova o gate artístico global: outros biomas, transições, animação ambiental e inspeção ampla ainda estão pendentes. A atribuição de licença de redistribuição segue pendente da definição da licença open source do projeto; a proveniência registra os Termos de Uso consultados e seus limites.
+
 ## Fatia inicial — arena local
 
 - Godot 4.6.1; projeto 2D com viewport virtual 640×360.
