@@ -82,7 +82,8 @@
     "make test after first original Crowned Rootback boss, three phases, telegraphs, vulnerability, synthesized boss audio, XP reward and deterministic 90-tick replay",
     "make test after free training passive dummy, no-damage loop, recovery timer, damage/combo HUD, Enter reset and deterministic 90-tick replay",
     "make test after first local cooperative Rootback boss (one human + AI), including nearest-target boss telegraphs and replay determinism",
-    "make test after adding public versioned tournament rules, deterministic four-entrant elimination bracket, record verifier and persistence smoke"
+    "make test after adding public versioned tournament rules, deterministic four-entrant elimination bracket, record verifier and persistence smoke",
+    "focused tournament_bracket_smoke and complete make test rerun after rejecting scores above the published first-to target"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
