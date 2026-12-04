@@ -64,7 +64,8 @@
     "arena.creature_profile_capacity_v1",
     "arena.energy_economy_v1",
     "arena.creature_health_capacity_v1",
-    "arena.creature_recovery_combo_capacity_v1"
+    "arena.creature_recovery_combo_capacity_v1",
+    "arena.creature_dps_invulnerability_capacity_v1"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -79,8 +80,8 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0041-recovery-combo-capacity.md",
-  "next_action": "Unify class, creature and energy pools into a single explicit capacity budget covering all fifteen PROJECT_SPEC.md dimensions. Add mapped runtime ratings/costs for strength, DPS, invulnerability, healing, synergy and passive effects, implement normalized competitive mode with borrowed loadouts, stratify progression/equipment/fusions, and expand the deterministic lab toward 100,000 complete matches. No balance or full-capacity gate approved.",
+  "last_checkpoint": "0042-dps-invulnerability-capacity.md",
+  "next_action": "Design and implement a single capacity projection across all 15 PROJECT_SPEC.md dimensions without double counting existing class/creature effects; include energy, healing, synergies and passives with explicit runtime mappings/costs, then connect normalized borrowed loadouts to the client competitive mode and stratify progression/equipment/fusions before scaling the deterministic laboratory toward 100,000 complete matches. No balance or full-capacity gate approved.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -154,7 +155,11 @@
     "class_mechanics_smoke after recovery/combo capacity projection: exact 21-point sum, bounds, determinism, and active recovery-duration/follow-up-scaling changes passed",
     "make test after recovery/combo capacity integration: import, twelve gameplay smokes, asset/provenance and content validators passed",
     "make benchmark-styles twice with recovery/combo included and hashed: 432/432 complete, zero timeout, byte-identical JSON SHA-256 1b83db4c868601083653c4858c5e562f71d663cca08748da2b469549e3597c97",
-    "final make test after recovery/combo capacity fallback and evidence updates: all twelve gameplay smokes, asset/provenance and content validators passed"
+    "final make test after recovery/combo capacity fallback and evidence updates: all twelve gameplay smokes, asset/provenance and content validators passed",
+    "Focused python3 tools/validate_content.py after DPS/invulnerability capacity changes",
+    "Focused class_mechanics_smoke after DPS/invulnerability capacity changes",
+    "make test after DPS/invulnerability capacity changes",
+    "make benchmark-styles twice after DPS/invulnerability capacity changes; byte-identical JSON"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -267,7 +272,11 @@
     "make test after class-stat runtime: import, all twelve gameplay smokes, asset/provenance and content validation passed",
     "competitive class budget smoke: bounded water-filling preserves exact 15-point sum with every rating in [1,5]",
     "AI matrix class-budget metadata in state hash; base/fused/support loadouts normalized; 432/432 complete twice, SHA-256 9ec17d755b0945055e6e12dbe9ecdcba7a8b1320cd8eb870753dd9f5428b54dc",
-    "make test after class-only budget runner integration: all twelve gameplay smokes and both validators passed"
+    "make test after class-only budget runner integration: all twelve gameplay smokes and both validators passed",
+    "validate_content: PASS; nine creature-capacity dimensions and runtime-effect schema validated",
+    "class_mechanics_smoke: PASS; 27-point sum, ratings bounds, deterministic profile and active recovery/combo/DPS/invulnerability effects",
+    "make test: PASS; Godot import, 12 smokes, asset validator and content validator",
+    "make benchmark-styles: PASS twice; 432/432 complete, 0 unresolved, identical SHA-256 4e024e0d72321f46dee7b220d6df925f8a72c5765fd9c60e7516392ff7f57af0"
   ],
   "tests_failed": [
     "Transient GDScript type inference errors, canonical fusion-name key mismatch, evolution level mismatch and autoload identifier resolution in --script were corrected; all final make test checks passed.",
@@ -422,7 +431,12 @@
     ".agent/evidence/ai-style-matrix-v9.json",
     ".agent/evidence/ai-style-matrix-v9.md",
     ".agent/evidence/ai-style-matrix-v8.md",
-    ".agent/checkpoints/0037-class-capacity-normalizer.md"
+    ".agent/checkpoints/0037-class-capacity-normalizer.md",
+    ".agent/evidence/competitive-dps-invulnerability-capacity-v1.md",
+    ".agent/evidence/competitive-dps-invulnerability-capacity-v1.json",
+    ".agent/evidence/ai-style-matrix-v14.md",
+    ".agent/evidence/ai-style-matrix-v14.json",
+    ".agent/checkpoints/0042-dps-invulnerability-capacity.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -510,7 +524,7 @@
     ".agent/evidence/arena-boss-crowned-rootback-phase-1-1280x720.png": "e99e99bb0e97d4d08f83591fa69b7638741dbbb41d7e222ff3e567c5792d3aca",
     ".agent/evidence/arena-free-training-1280x720.png": "0d09a84770ae3ece1336598b9c9a9d1eb4b7645f47233f9d2dffc7997649e98b",
     ".agent/evidence/arena-coop-boss-1280x720.png": "35b51b97934f4cdf844418ceb3feedfd67957956478134c116411a05e24748d3",
-    "scripts/arena.gd": "c3fe204d9c0c2f9e5e3a281d6e486f5b7df8ba2e39cdb9a42f3e0e840d2742af",
+    "scripts/arena.gd": "a9169496a7ee596fa4627ba944e338d302edd210a425fe078fba1046d5abffea",
     "tests/team_arena_smoke.gd": "225ee33217a3393cc03a87bf6e765da0e5ee217697ca4265cd89ea1c5714c317",
     ".agent/evidence/cooperative-rootback-boss.md": "573184d7c13c02f4ff9bf09401ae5a75712b0f0ae16bcc53cf8e5f312c3ea2d5",
     "content/tournament_rules.json": "03db558c179896f884250b557f63127c48636ec07c7408c50d8693292a130af4",
@@ -536,14 +550,14 @@
     ".agent/checkpoints/0022-ai-mirror-tick-snapshots.md": "0a5170d1c8bc546c066f9f21adabcaab3e684810e46a6e5208de935c22e140f9",
     ".agent/checkpoints/0023-ai-attack-event-trace.md": "2b16ab49fefab404c6ff0a0f148700ba978758dc889e1fff179ba308987f7ec8",
     "scripts/combat_agent.gd": "ee264bf42253a66ebbac82f506c1852efec4c175b597b37f51abf0070f830014",
-    "tools/run_ai_style_matrix.gd": "d01187d6356124319bd0451a9d6a4a9d4f37ce6e8531c5a2e7d4a8712aa5776e",
-    ".agent/evidence/ai-style-matrix-v1.json": "1b83db4c868601083653c4858c5e562f71d663cca08748da2b469549e3597c97",
-    ".agent/evidence/ai-style-matrix-v1.md": "6cedca626029c0daf2b1d1dc861f3c13741895dedd3a90d187447d28dc6ef9ec",
+    "tools/run_ai_style_matrix.gd": "2ec67e3b702c9d68a89ee11baae349e113e1a634d2d8771aa034ec131bf217b8",
+    ".agent/evidence/ai-style-matrix-v1.json": "4e024e0d72321f46dee7b220d6df925f8a72c5765fd9c60e7516392ff7f57af0",
+    ".agent/evidence/ai-style-matrix-v1.md": "c69ad9573142581562bca8e3580b08428afab6f83b7a98b6de9617fd492c3fcb",
     ".agent/checkpoints/0024-combat-agent-styles.md": "39fa8f5c6d7ef7e711f468a0ec5a9cbb8923bf6b91c9a83c33ae423bb679790b",
-    "IMPLEMENTATION.md": "c1186cf2ae1a42e03bbcc55ce0df1637d4dfcb16e46a5c6d1369a4894a20d33d",
-    "PROGRESS.md": "e873772c444f86dd59716af50e22167108b91b33108b1cc90d43c16a9fddb7bc",
-    "RESUME.md": "7c3d575bd6e145b2a326811a3c97745514731643cf38efb0770d54283e850bef",
-    ".agent/tasks.json": "4a90f87373aca6afeb681f81401f4e31f782a7b45b0dce737c8188ae806ee367",
+    "IMPLEMENTATION.md": "804823a3da18c189830a2bd7ccb32145665ac23756ceaa7c434e06f438095cd4",
+    "PROGRESS.md": "1f2a104f4e8a708ca3d1dfe23b48b2c16195bf2c7794d4f5d75365fd4f820153",
+    "RESUME.md": "ccdb35b7cd8221a7adaf877b724ddd18f0e4e07954ff2170e06b8a07ecf2f052",
+    ".agent/tasks.json": "cec1203d7bca347d9795b739028ee0e6a6fc4418c25d3d76dc3ab10795d04010",
     ".agent/checkpoints/0025-combat-agent-styles-v2.md": "06b349a0a5d0709a28a8760b5073629ae8e2a9a92db8cd31b50a79f4df8c907c",
     ".agent/logs/ai-style-matrix.log": "27cb291b0dafa16f263a9d374a517c9c36f0b8765a33276a057cace064a921e7",
     ".agent/checkpoints/0026-combat-agent-class-element-lab.md": "38a8a50a08439edff38b8918993c7dba8646ecdab5cd94e30401dc7807645d01",
@@ -551,8 +565,8 @@
     "content/progression_rules.json": "cfad57c81e64471f7ce7aa96e39f29f981300ac7454caafc8681c9a1c99e8ded",
     "scripts/profile_store.gd": "3578648a52e227da056febaf372e1794b1c2f9a6c15a34670cff1b8a3d1cdb6f",
     "tests/arena_smoke.gd": "df0e76ca9d7b300b2b71de2cf8c8584bb8d2947c6c670dc02a1868a65c881ea6",
-    "tools/validate_content.py": "10ed161a54d5b5ba982372b6951a87ceaec15f2078cec7f164e0aa0057f25615",
-    "BALANCE_SPEC.md": "c192b30eb009695efe90ab035e36d663a9d15f544f099e8d52f0b204d28d60e9",
+    "tools/validate_content.py": "3c6fc6a557c12812bb512b3acab75113319cf4feab05f65f952e0c0c410d268a",
+    "BALANCE_SPEC.md": "cee01ca18cf1562e37ce1d963772f7930da0f31ea7ca11dcac9e3306d7d545b9",
     ".agent/evidence/progression-xp-curve-v1.md": "1a78ec20521c4d304dd3376e4ea04061d705f5764d68987fad3416537380ac46",
     ".agent/checkpoints/0028-progression-xp-curve.md": "1258b24f26e7cd115db8134b4aaab2936ee33136676bc517722ae548a30847fe",
     ".agent/checkpoints/0029-long-range-projectile-lab.md": "e8cf8812fd37a8b76c6f9ac5980959989062b2ba0672c8767dc4a74543ae9bd5",
@@ -565,8 +579,8 @@
     ".agent/logs/progression-pvp-isolation-smoke.log": "1994a49ed03e1f31392c702c00d19dfebb1798d94257517ca3b95cc5f5b4f9f4",
     ".agent/checkpoints/0035-progression-pvp-level-isolation.md": "fa12ac370a27d3cb7f298d80dd179ff3fa1067aa4bffb86175df829bc70892cf",
     "tests/progression_pvp_isolation_smoke.gd.uid": "c2a539ec6e1c128b738874d1eb25e0caf872004c8346d3f1e8dbf96cb21ec29f",
-    "content/combat_tuning.json": "3e46394bb8136c3d146c8ef1edcc45bb539cb3eca752c1176bf61f2538e3fa06",
-    "tests/class_mechanics_smoke.gd": "1ef8bdd7a11193a1b22a7f521b8d6d4ad9275390d266229f5b0f03eec1d77672",
+    "content/combat_tuning.json": "deb072911c1d6c925889a09c1702146cd061f522097e617f5aab564ab4f9d77f",
+    "tests/class_mechanics_smoke.gd": "e9790a9e5cb3674895634e6ed9a999b2af4ea720dbba40b41ccd5fb51c5714c0",
     "tests/impact_state_smoke.gd": "b9dee8876793ae987c6b4dde86bd0d69ee79b7bcb56cf8620dc6139b2cee7602",
     ".agent/evidence/class-stat-runtime-v1.md": "600577a07962e739f1edc75828fd4a4d296bf898193e06a04678ffb55957e2e0",
     ".agent/evidence/ai-style-matrix-v8.md": "62a9f71ca21c7b636aece930c0f39b7ee971c65a8b2f0a83faef49396891b513",
@@ -580,7 +594,7 @@
     ".agent/evidence/ai-style-matrix-v9.json": "51d0b16e8d81bcda8bfdd97ed6af8f882a7457051d41abb745e586b11f0fcb76",
     ".agent/evidence/ai-style-matrix-v9.md": "db7e18750edff64e67c06814f9f7b05f41bd769a2b0dd310858f232809b56b8f",
     ".agent/checkpoints/0037-class-capacity-normalizer.md": "d01e71d62e9fc27ab11942d2a975f02d5481793ce2998ab36e2f287ebb9e03bd",
-    "DECISIONS.md": "f126dfa60f508e8d00e630ccfa2a7dd8ff40069b43924de38e678284a20ac75f",
+    "DECISIONS.md": "b1d8e3f6db3e152a9a8b25cda969f01dee8c31635a8e97d1868a397d80f3acf6",
     ".agent/evidence/competitive-creature-profile-capacity-v1.json": "d71c67b2725b9d958abcb39e0411dd72023ad6aaff812ca1478cfde930a7fd95",
     ".agent/evidence/competitive-creature-profile-capacity-v1.md": "d5a4becd1383293ec6b93b10808f59b601030a28ba9bcdd3af0a5ee3f8c309f3",
     ".agent/evidence/ai-style-matrix-v10.json": "9ec17d755b0945055e6e12dbe9ecdcba7a8b1320cd8eb870753dd9f5428b54dc",
@@ -601,7 +615,12 @@
     ".agent/evidence/competitive-recovery-combo-capacity-v1.json": "a5f85fbd58ff046ace96a0170baef26eac01e293e2914687f883c8aadbc4b951",
     ".agent/evidence/ai-style-matrix-v13.md": "e5f1fc9fa5d3592e6aa9a35d8f86004fd7ac1c1a0085f328bc07bf8bfc40fc18",
     ".agent/evidence/ai-style-matrix-v13.json": "b571fe1ef32f61da12cda1d3899a7aaeefc47fdc1c80a0c69b9c5fb7bfe70994",
-    ".agent/checkpoints/0041-recovery-combo-capacity.md": "4d40b6ca620e8886a2599efdfd2fce60b8f0afae4b19ef00f02a86e15366ced9"
+    ".agent/checkpoints/0041-recovery-combo-capacity.md": "4d40b6ca620e8886a2599efdfd2fce60b8f0afae4b19ef00f02a86e15366ced9",
+    ".agent/evidence/competitive-dps-invulnerability-capacity-v1.md": "1aef42a5fa52ac2fbee001ed1dd6399246ba0f8de7a3f557f2634d136d86fdf6",
+    ".agent/evidence/competitive-dps-invulnerability-capacity-v1.json": "be690b8a33f0a369ec7424441902d420effa320b8a549fb10c6f123aa3a154b5",
+    ".agent/evidence/ai-style-matrix-v14.md": "6cedca626029c0daf2b1d1dc861f3c13741895dedd3a90d187447d28dc6ef9ec",
+    ".agent/evidence/ai-style-matrix-v14.json": "1b83db4c868601083653c4858c5e562f71d663cca08748da2b469549e3597c97",
+    ".agent/checkpoints/0042-dps-invulnerability-capacity.md": "fa7ec3689c15d224a7712e19306f045b6ed43c5f74dc0237a1e234e8c0d0f46f"
   },
-  "last_implementation_commit": "3a85918"
+  "last_implementation_commit": "5eebc25"
 }

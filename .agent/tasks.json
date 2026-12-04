@@ -1024,6 +1024,29 @@
       ],
       "acceptance": "Add recovery and combo potential as the sixth/seventh creature profile ratings in a 21-point bounded-water-filling budget; validate source metrics and direction, map ratings to real attack duration/follow-up scaling, hash those combat fields, and test sum/bounds/runtime effect. Run make test and repeated 432-match matrix. Keep remaining capacity dimensions and competitive mode pending.",
       "evidence": ".agent/evidence/competitive-recovery-combo-capacity-v1.md/json; .agent/evidence/ai-style-matrix-v1.md/json; make test"
+    },
+    {
+      "id": "arena.creature_dps_invulnerability_capacity_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.creature_recovery_combo_capacity_v1",
+        "arena.energy_economy_v1",
+        "arena.combat_agent_styles_v3"
+      ],
+      "files": [
+        "content/combat_tuning.json",
+        "scripts/arena.gd",
+        "tools/run_ai_style_matrix.gd",
+        "tools/validate_content.py",
+        "tests/class_mechanics_smoke.gd",
+        ".agent/evidence/competitive-dps-invulnerability-capacity-v1.md",
+        ".agent/evidence/competitive-dps-invulnerability-capacity-v1.json",
+        ".agent/evidence/ai-style-matrix-v1.md",
+        ".agent/evidence/ai-style-matrix-v1.json",
+        ".agent/checkpoints/0042-dps-invulnerability-capacity.md"
+      ],
+      "acceptance": "Extend the AI-only creature capacity lab to nine dimensions and 27 points, apply bounded DPS and invulnerability effects to both sides, include effective ratings and runtime values in deterministic state, validate and smoke-test sums/bounds/effects, run full suite and repeated 432-match matrix. Keep unified capacity and final gates pending.",
+      "evidence": ".agent/evidence/competitive-dps-invulnerability-capacity-v1.md/json; ai-style-matrix v15; make test"
     }
   ]
 }
