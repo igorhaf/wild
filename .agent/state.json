@@ -47,7 +47,7 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "8e47a43",
+  "last_checkpoint": "478be4b",
   "next_action": "Continue arena.multifighter_modes: move remaining primary-only combat logic toward the team/combatant abstraction and define/test the next required local mode; keep multiplayer/community and every later specification phase open.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
