@@ -237,7 +237,8 @@
     "Decision trace repeated byte-identically after ranged disengage correction: SHA-256 e2ca274c0b417af9ef7443eed999de4f5fd1e1b3249dabb0d18f5b36d00cc13a",
     "make test after ranged AI disengage fix: Godot import, eleven gameplay smokes, asset/provenance and content validators",
     "progression_pvp_isolation_smoke: level-1 replay and level-100 profile match produced identical telemetry and final hash c3e68200b6512acb7e0f0753fc75ae06f985c5588fa8b33d4bf812e3f50261f4",
-    "make test on 2026-12-04: Godot import, all twelve gameplay smokes, asset/provenance and content validators passed"
+    "make test on 2026-12-04: Godot import, all twelve gameplay smokes, asset/provenance and content validators passed",
+    "Focused progression_pvp_isolation_smoke and full make test rerun after resource cleanup: pass without the earlier ObjectDB exit warning"
   ],
   "tests_failed": [
     "Transient GDScript type inference errors, canonical fusion-name key mismatch, evolution level mismatch and autoload identifier resolution in --script were corrected; all final make test checks passed.",
@@ -515,13 +516,13 @@
     ".agent/checkpoints/0029-long-range-projectile-lab.md": "e8cf8812fd37a8b76c6f9ac5980959989062b2ba0672c8767dc4a74543ae9bd5",
     "tools/trace_ai_team_target.gd": "df6db251f3ad65630fb80d8bfec90c916527be793a6d3a2b299f5ce548f1d770",
     ".agent/evidence/ai-team-nearest-target-trace-v1.json": "e2ca274c0b417af9ef7443eed999de4f5fd1e1b3249dabb0d18f5b36d00cc13a",
-    "tests/progression_pvp_isolation_smoke.gd": "81e335eb5db58a1cd2fe16861714c0f9acd5f69c14c3c22772b7127bd4cd688c",
+    "tests/progression_pvp_isolation_smoke.gd": "144b5cca94a3896ec3519d673e1777f8027f8481fe47f99b2b080abfcb8f85b1",
     "Makefile": "3421b6e4a443b035e2f64990030a723f84f44681d2fab413497b6082209a06a9",
     ".agent/evidence/progression-pvp-isolation-v1.json": "52908af3c9ffc59ad8874db000de19dfed052379daafd1aff142f3f827ae3e19",
     ".agent/evidence/progression-pvp-isolation-v1.md": "3ae274c3311ceef5e453915a30255fea4c52670b7326344cca971d871c55f832",
-    ".agent/logs/progression-pvp-isolation-smoke.log": "587562f66dd697e2980ac3d00fe7bd14612d910600bf9ed761fb5068ac54188a",
+    ".agent/logs/progression-pvp-isolation-smoke.log": "44ebd76f9c5965d71e17affcc111b9b194fe3fb7fdc501a2fd07001d22bbcdc5",
     ".agent/checkpoints/0035-progression-pvp-level-isolation.md": "ea0fb37eed682d018685bb2bb06de1aa85dfa7b7714af7756316e599af4fe021",
     "tests/progression_pvp_isolation_smoke.gd.uid": "c2a539ec6e1c128b738874d1eb25e0caf872004c8346d3f1e8dbf96cb21ec29f"
   },
-  "last_implementation_commit": "eeae7c6"
+  "last_implementation_commit": "f81b48a"
 }
