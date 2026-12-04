@@ -54,7 +54,7 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "34a7524",
+  "last_checkpoint": "cbfd3d8",
   "next_action": "Integrate the public tournament rules and bracket engine into a playable arena UI and actual match flow; then implement and verify competitive normalization, casual power bands, and warned free-play rules. Keep the current bracket explicitly unranked and the parent arena.multifighter_modes open. Continue the full mode matrix, balance/telemetry, remaining bosses, multiplayer, RPG/world phases and all gates.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
@@ -142,7 +142,8 @@
     "make test after local cooperative Rootback boss: Godot import, gameplay smokes, asset/provenance and content validators passed",
     "tournament_bracket_smoke: identical seed/order yields reproducible seeding; legal four-entrant bracket advances only verified semifinal winners and stores/reloads champion record",
     "validate_content: versioned public tournament schema and legal roster references pass",
-    "make test after tournament rules/bracket unit: Godot import, nine gameplay smokes, asset/provenance and content validators passed"
+    "make test after tournament rules/bracket unit: Godot import, nine gameplay smokes, asset/provenance and content validators passed",
+    "tournament_bracket_smoke: first-to score ceiling is enforced both when recording a match and when validating stored results"
   ],
   "tests_failed": [
     "Transient GDScript type inference errors, canonical fusion-name key mismatch, evolution level mismatch and autoload identifier resolution in --script were corrected; all final make test checks passed.",
@@ -314,8 +315,8 @@
     "tests/team_arena_smoke.gd": "6eeb53efd47b4a36a6a8e598544be21df69a576a52dd7eedb36fc91082f2ac8b",
     ".agent/evidence/cooperative-rootback-boss.md": "573184d7c13c02f4ff9bf09401ae5a75712b0f0ae16bcc53cf8e5f312c3ea2d5",
     "content/tournament_rules.json": "c64b2d59f09f9e78a5bb605d5f6771a399f046aac8a234d4fff52d375552c252",
-    "scripts/tournament_bracket.gd": "7981fd4aa7f92b6c222f1ba70a9e1e5eb3109e0c6d06c78da38be03f5a543e96",
-    "tests/tournament_bracket_smoke.gd": "a0bb4fa49a8359312e4ecae3e650f7391eda3bd5f2c63a6d4bc8725a0e980049",
-    ".agent/evidence/tournament-bracket-v1.md": "09b0f92d59d06e08af9658239713c6d373653c1e8924f36e18dee7a723689b22"
+    "scripts/tournament_bracket.gd": "e1834a2dad367e88611c90de4e7717ec0c2ec52e19eb9452067d1ad0155675a0",
+    "tests/tournament_bracket_smoke.gd": "d95072f659a2ceeb216ecc2bae456c7a74d5b9a205e34b882d490a405de3e898",
+    ".agent/evidence/tournament-bracket-v1.md": "43091a4b482227bb2a0c08a5786d5426877e2a0c4b25fff1f88e1c76cd356c0f"
   }
 }

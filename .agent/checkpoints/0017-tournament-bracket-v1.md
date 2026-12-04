@@ -5,10 +5,10 @@ Date: 2026-12-04
 ## Delivered
 
 - Published `content/tournament_rules.json` version 1.0.0 as an explicitly unranked local exhibition ruleset.
-- Added deterministic SHA-256 seeding, a four-entrant single-elimination bracket, locked final, score/winner checks, champion progression and local JSON result records pinned to the exact rules hash.
+- Added deterministic SHA-256 seeding, a four-entrant single-elimination bracket, locked final, score/winner checks including first-to caps, champion progression and local JSON result records pinned to the exact rules hash.
 - Added content validation and a Godot smoke covering legal and tampered records.
 
-Implementation commit: `34a7524` (`feat(tournament): add versioned local elimination bracket`).
+Implementation commits: `34a7524` (`feat(tournament): add versioned local elimination bracket`), `cbfd3d8` (`fix(tournament): enforce first-to score cap`).
 
 ## Verification
 
