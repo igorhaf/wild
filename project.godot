@@ -9,6 +9,7 @@ config/description="Original animal-creature action RPG"
 
 [autoload]
 GameState="*res://scripts/game_state.gd"
+ControlSettings="*res://scripts/control_settings.gd"
 
 [display]
 window/size/viewport_width=640

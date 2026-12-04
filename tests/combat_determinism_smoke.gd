@@ -37,16 +37,19 @@ func _run_scenario(suffix: String, render_at_144_hz: bool) -> Dictionary:
 		if tick == 0 or tick == 18 or tick == 35:
 			var attack_key := InputEventKey.new()
 			attack_key.keycode = KEY_SPACE
+			attack_key.physical_keycode = KEY_SPACE
 			attack_key.pressed = true
 			arena._unhandled_input(attack_key)
 		elif tick == 66:
 			var dash_key := InputEventKey.new()
 			dash_key.keycode = KEY_SHIFT
+			dash_key.physical_keycode = KEY_SHIFT
 			dash_key.pressed = true
 			arena._unhandled_input(dash_key)
 		elif tick == 80:
 			var special_key := InputEventKey.new()
 			special_key.keycode = KEY_E
+			special_key.physical_keycode = KEY_E
 			special_key.pressed = true
 			arena._unhandled_input(special_key)
 		var movement := Vector2.RIGHT if tick >= 70 and tick < 75 else Vector2.ZERO

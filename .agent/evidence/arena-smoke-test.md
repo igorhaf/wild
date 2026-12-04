@@ -150,3 +150,12 @@ As imagens confirmam legibilidade do HUD e silhuetas distintas nos três tamanho
 - `arena_smoke` verifica sequência de três impactos, dano progressivo, interrupção do rival, tentativa inválida de hit 4, whiff, hitstun do jogador e HUD com a contagem/escala. `make test` passou integralmente.
 - Capturas OpenGL 1280×720: hit 2 (`arena-fox-combo-two-1280x720.png`, SHA-256 `8a41c15cdc4792950c8dbc54b381f6b28d05a455e47037fead3275140ff4aa51`); hit 3 (`arena-fox-combo-three-1280x720.png`, `8ee196b8aa7eb8bc4015332f1e4c73cbe5487ce36c455bb117fe9d958cd3cddd`). HUD mostra a escala reduzida.
 - O motor ainda usa delta variável e não produz replay/hash determinístico; o próximo item prioriza tick fixo de 60 Hz.
+
+## Complemento — controles remapeáveis para teclado e gamepad (2026-12-04)
+
+- `ControlSettings` registra 15 ações de jogo, com defaults de teclado e gamepad (D-pad, analógico esquerdo, botões, shoulder e triggers). Movimento combina os quatro eixos nomeados em um snapshot fixo por tick. A arena despacha ataques, esquiva, guarda, troca de criatura/fusões/evolução, exploração e revanche pelas ações nomeadas.
+- O painel CONTROLS permite selecionar uma ação, capturar tecla/botão/eixo, rejeita conflito com outras ações, preserva o conjunto do outro dispositivo e salva bindings no `user://anima_wilds_controls.cfg`. Há restauração dos padrões. Enquanto está aberto, os ticks de combate pausam.
+- `control_settings_smoke` verifica os 15 defaults, combinação de movimento, substituição e persistência independentes de teclado/gamepad, conflito, captura pelo painel, pausa e entrada remapeada chegando à fila de comandos.
+- `make test`: PASS — arena, determinismo de 60 Hz, controles, classes, exploração, fluxo de cenas, proveniência e catálogos.
+- Captura OpenGL 1280×720 do painel revisada: `.agent/evidence/arena-controls-panel-1280x720.png` (SHA-256 `83b672274953cd5430709c54f406f34414556ca2b55f96fa6e2a6a6b580e3ef3`). O painel é rolável para o conjunto completo de ações; os rótulos exibem teclas, eixos e botões compactamente.
+- Cobertura verifica mapa de entradas e captura sintetizada; ainda não foi feita validação com hardware físico de diferentes modelos de controle, nem validação competitiva/UX de conflito entre layouts.

@@ -12,6 +12,7 @@ func _run() -> void:
 	await process_frame
 	var switch_key := InputEventKey.new()
 	switch_key.keycode = KEY_T
+	switch_key.physical_keycode = KEY_T
 	switch_key.pressed = true
 	arena._unhandled_input(switch_key)
 	await process_frame
@@ -20,6 +21,7 @@ func _run() -> void:
 	assert(grove != null and grove.name == "MosslightGrove", "T should switch the arena to exploration")
 	var select_key := InputEventKey.new()
 	select_key.keycode = KEY_Q
+	select_key.physical_keycode = KEY_Q
 	select_key.pressed = true
 	grove._unhandled_input(select_key)
 	assert(root.get_node("GameState").selected_creature_id == "moss_badger", "creature selection should survive exploration input")

@@ -42,6 +42,7 @@ func _run() -> void:
 	assert(arena.rival_animation_state == 1, "a pursuing rival should use locomotion")
 	var select_key := InputEventKey.new()
 	select_key.keycode = KEY_Q
+	select_key.physical_keycode = KEY_Q
 	select_key.pressed = true
 	arena._unhandled_input(select_key)
 	arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move": Vector2.ZERO, "guard": false})
@@ -50,6 +51,7 @@ func _run() -> void:
 	assert(root.get_node("GameState").selected_creature_id == "moss_badger", "selected creature should be shared with the exploration scene")
 	var evolution_key := InputEventKey.new()
 	evolution_key.keycode = KEY_V
+	evolution_key.physical_keycode = KEY_V
 	evolution_key.pressed = true
 	arena._unhandled_input(evolution_key)
 	arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move": Vector2.ZERO, "guard": false})
@@ -259,10 +261,12 @@ func _run() -> void:
 	arena.element_fused = false
 	var fuse_class := InputEventKey.new()
 	fuse_class.keycode = KEY_F
+	fuse_class.physical_keycode = KEY_F
 	fuse_class.pressed = true
 	arena._unhandled_input(fuse_class)
 	var fuse_element := InputEventKey.new()
 	fuse_element.keycode = KEY_G
+	fuse_element.physical_keycode = KEY_G
 	fuse_element.pressed = true
 	arena._unhandled_input(fuse_element)
 	arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move": Vector2.ZERO, "guard": false})

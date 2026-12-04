@@ -90,6 +90,10 @@ var elapsed := 0.0
 var ended := false
 var particles: Array[Dictionary] = []
 var ui: CanvasLayer
+var controls_settings: Node
+var controls_panel: PanelContainer
+var controls_rows: VBoxContainer
+var remap_action_pending := ""
 var player_bar: ColorRect
 var rival_bar: ColorRect
 var player_hp_label: Label
@@ -105,6 +109,7 @@ var impact_player: AudioStreamPlayer
 
 
 func _ready() -> void:
+	controls_settings = get_node("/root/ControlSettings")
 	profile_store = ProfileStoreScript.new(profile_path)
 	_load_combat_content()
 	_create_fighters()
@@ -355,6 +360,8 @@ func _apply_class_mechanic(mechanic: Dictionary, target_hit: bool) -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	if controls_panel != null and controls_panel.visible:
+		return
 	_simulate_tick(COMBAT_TICK_DELTA, _capture_input_snapshot())
 
 
@@ -407,16 +414,8 @@ func _simulate_tick(delta: float, input_snapshot: Dictionary) -> void:
 
 
 func _capture_input_snapshot() -> Dictionary:
-	var direction := Vector2.ZERO
-	if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT):
-		direction.x -= 1.0
-	if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT):
-		direction.x += 1.0
-	if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP):
-		direction.y -= 1.0
-	if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN):
-		direction.y += 1.0
-	return {"move": direction.normalized() if direction.length_squared() > 1.0 else direction, "guard": guard_input_held or Input.is_key_pressed(KEY_CTRL)}
+	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	return {"move": direction, "guard": Input.is_action_pressed("guard")}
 
 
 func _queue_combat_command(command: Dictionary) -> void:
@@ -488,31 +487,31 @@ func _status_signature(statuses: Dictionary) -> Array:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.keycode == KEY_CTRL:
-		guard_input_held = event.pressed and not event.echo
-	if event is InputEventKey and event.pressed and not event.echo:
-		match event.keycode:
-			KEY_SPACE:
-				_queue_combat_command({"action": "light", "vertical": _read_attack_vertical_direction()})
-			KEY_ALT:
-				_queue_combat_command({"action": "heavy", "vertical": _read_attack_vertical_direction()})
-			KEY_E:
-				_queue_combat_command({"action": "special"})
-			KEY_SHIFT:
-				_queue_combat_command({"action": "dash"})
-			KEY_Q:
-				_queue_combat_command({"action": "cycle_creature"})
-			KEY_F:
-				_queue_combat_command({"action": "toggle_class_fusion"})
-			KEY_G:
-				_queue_combat_command({"action": "toggle_element_fusion"})
-			KEY_V:
-				_queue_combat_command({"action": "toggle_evolution"})
-			KEY_T:
-				get_tree().change_scene_to_file("res://scenes/exploration.tscn")
-			KEY_ENTER, KEY_KP_ENTER:
-				if ended:
-					_queue_combat_command({"action": "rematch"})
+	if controls_panel != null and controls_panel.visible:
+		if event.is_action_pressed("ui_cancel"):
+			_toggle_controls_panel()
+			get_viewport().set_input_as_handled()
+		return
+	if event.is_action_pressed("light", false, false):
+		_queue_combat_command({"action": "light", "vertical": _read_attack_vertical_direction()})
+	elif event.is_action_pressed("heavy", false, false):
+		_queue_combat_command({"action": "heavy", "vertical": _read_attack_vertical_direction()})
+	elif event.is_action_pressed("special", false, false):
+		_queue_combat_command({"action": "special"})
+	elif event.is_action_pressed("dash", false, false):
+		_queue_combat_command({"action": "dash"})
+	elif event.is_action_pressed("cycle_creature", false, false):
+		_queue_combat_command({"action": "cycle_creature"})
+	elif event.is_action_pressed("toggle_class_fusion", false, false):
+		_queue_combat_command({"action": "toggle_class_fusion"})
+	elif event.is_action_pressed("toggle_element_fusion", false, false):
+		_queue_combat_command({"action": "toggle_element_fusion"})
+	elif event.is_action_pressed("toggle_evolution", false, false):
+		_queue_combat_command({"action": "toggle_evolution"})
+	elif event.is_action_pressed("exploration", false, false) and not ended:
+		get_tree().change_scene_to_file("res://scenes/exploration.tscn")
+	elif event.is_action_pressed("rematch", false, false) and ended:
+		_queue_combat_command({"action": "rematch"})
 
 
 func _create_fighters() -> void:
@@ -577,6 +576,13 @@ func _create_hud() -> void:
 	style.set_corner_radius_all(8)
 	top.add_theme_stylebox_override("panel", style)
 	ui.add_child(top)
+	var controls_button := Button.new()
+	controls_button.text = "CONTROLS"
+	controls_button.position = Vector2(536.0, 82.0)
+	controls_button.size = Vector2(88.0, 22.0)
+	controls_button.add_theme_font_size_override("font_size", 9)
+	controls_button.pressed.connect(_toggle_controls_panel)
+	ui.add_child(controls_button)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
 	top.add_child(row)
@@ -593,7 +599,7 @@ func _create_hud() -> void:
 	row.add_child(rival_stack)
 
 	var controls := Label.new()
-	controls.text = "MOVE WASD / ARROWS   STRIKE SPACE+UP/DOWN   HEAVY ALT   GUARD CTRL   DASH SHIFT\nELEMENT BURST E   CREATURE Q   FUSIONS F/G   EVOLUTION V"
+	controls.text = "WASD / ARROWS OR GAMEPAD   ·   OPEN CONTROLS TO REMAP KEYBOARD / GAMEPAD"
 	controls.position = Vector2(25.0, 325.0)
 	controls.size = Vector2(590.0, 30.0)
 	controls.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -640,6 +646,106 @@ func _create_hud() -> void:
 	progress_label.add_theme_color_override("font_color", Color("#e5d6a3"))
 	progress_label.add_theme_font_size_override("font_size", 10)
 	ui.add_child(progress_label)
+	_create_controls_panel()
+
+
+func _create_controls_panel() -> void:
+	controls_panel = PanelContainer.new()
+	controls_panel.position = Vector2(105.0, 31.0)
+	controls_panel.size = Vector2(430.0, 300.0)
+	var panel_style := StyleBoxFlat.new()
+	panel_style.bg_color = Color(0.055, 0.085, 0.135, 0.98)
+	panel_style.border_color = Color("8ca6b8")
+	panel_style.set_border_width_all(2)
+	panel_style.set_corner_radius_all(8)
+	controls_panel.add_theme_stylebox_override("panel", panel_style)
+	controls_panel.visible = false
+	ui.add_child(controls_panel)
+	var layout := VBoxContainer.new()
+	layout.add_theme_constant_override("separation", 4)
+	controls_panel.add_child(layout)
+	var heading := Label.new()
+	heading.text = "CONTROLS  ·  KEYBOARD + GAMEPAD"
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	heading.add_theme_color_override("font_color", Color("#e6d9ab"))
+	layout.add_child(heading)
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(400.0, 224.0)
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	layout.add_child(scroll)
+	controls_rows = VBoxContainer.new()
+	controls_rows.custom_minimum_size = Vector2(388.0, 0.0)
+	controls_rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(controls_rows)
+	var footer := HBoxContainer.new()
+	footer.alignment = BoxContainer.ALIGNMENT_CENTER
+	layout.add_child(footer)
+	var reset_button := Button.new()
+	reset_button.text = "RESET DEFAULTS"
+	reset_button.pressed.connect(_reset_controls)
+	footer.add_child(reset_button)
+	var close_button := Button.new()
+	close_button.text = "CLOSE"
+	close_button.pressed.connect(_toggle_controls_panel)
+	footer.add_child(close_button)
+	_refresh_controls_panel()
+
+
+func _refresh_controls_panel() -> void:
+	if controls_rows == null:
+		return
+	for child in controls_rows.get_children():
+		child.queue_free()
+	for action in controls_settings.all_actions():
+		var row := HBoxContainer.new()
+		var title := Label.new()
+		title.text = controls_settings.label_for(action)
+		title.custom_minimum_size = Vector2(112.0, 0.0)
+		title.add_theme_font_size_override("font_size", 9)
+		row.add_child(title)
+		var binding := Button.new()
+		binding.text = "PRESS INPUT" if remap_action_pending == action else controls_settings.binding_summary(action)
+		binding.custom_minimum_size = Vector2(252.0, 21.0)
+		binding.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		binding.add_theme_font_size_override("font_size", 8)
+		binding.pressed.connect(_begin_remap.bind(action))
+		row.add_child(binding)
+		controls_rows.add_child(row)
+
+
+func _toggle_controls_panel() -> void:
+	controls_panel.visible = not controls_panel.visible
+	remap_action_pending = ""
+	_refresh_controls_panel()
+
+
+func _begin_remap(action: String) -> void:
+	remap_action_pending = action
+	_refresh_controls_panel()
+
+
+func _reset_controls() -> void:
+	controls_settings.reset_defaults()
+	remap_action_pending = ""
+	_refresh_controls_panel()
+
+
+func _input(event: InputEvent) -> void:
+	if remap_action_pending.is_empty():
+		return
+	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
+		remap_action_pending = ""
+		_refresh_controls_panel()
+		get_viewport().set_input_as_handled()
+		return
+	var axis_input := event is InputEventJoypadMotion and absf(event.axis_value) >= 0.65
+	if not ((event is InputEventKey and event.pressed and not event.echo) or (event is InputEventJoypadButton and event.pressed) or axis_input):
+		return
+	if controls_settings.remap_action(remap_action_pending, event):
+		remap_action_pending = ""
+		_refresh_controls_panel()
+		get_viewport().set_input_as_handled()
 
 
 func _make_health_stack(title: String, accent: Color, is_player: bool) -> VBoxContainer:
@@ -721,8 +827,8 @@ func _update_rival(delta: float) -> void:
 
 
 func _read_attack_vertical_direction() -> int:
-	var up_pressed := Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP)
-	var down_pressed := Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN)
+	var up_pressed := Input.is_action_pressed("move_up")
+	var down_pressed := Input.is_action_pressed("move_down")
 	if up_pressed == down_pressed:
 		return 0
 	return -1 if up_pressed else 1
