@@ -137,3 +137,10 @@ Integrados seis amuletos emprestados e quatro estratos de nível real ao vetor c
 ## 2026-12-04 — Repetição da linha de base do laboratório
 
 `make benchmark-styles` executado duas vezes após a alteração de hash: 432/432 combates completos em cada execução, JSON byte-idêntico SHA-256 `fad1b408318c216155f487e1d6788102213225bcfe0ee7dbdaef55ed69b50859`. Cobertura inclui doze estilos, classes e elementos, 66 fusões de cada tipo e fontes emprestadas normalizadas. Persistem 31/144 divergências de lado e vantagem vermelha (duelos 165–123; equipes 91–53). Mesmo seed nas duas execuções: determinismo somente, nenhum incremento de amostra independente. Sem gate aprovado; laboratório de 100.000 combates ainda não existe.
+
+
+## 2026-12-04 — Smoke do runner de laboratório retomável
+
+- Novo runner sem rede, com seeds variáveis, amostragem cruzada de estilos e rotação de classe/elemento/fusão/fontes; limite 180 s, validação de 432 jogos completos por lote e salvamento atômico para retomada. Os hashes de scripts e dados combatíveis ficam no manifesto para evitar mistura de versões.
+- Smoke em dois processos: 864/864 completas, 576 duelos, 288 equipes, nenhum timeout; 132 pares direcionados de estilos; 12 classes e elementos; 66 fusões por catálogo; 28 combinações de equipamento/faixa. O segundo processo retomou o primeiro sem duplicar contagens. Unit test e suíte `make test` passaram.
+- Resultado desfavorável: vermelho 492, azul 372; Wilson 95% para vermelho 53,6–60,2%. Grande disparidade entre estilos; fusions n=8–12. Sem gate aprovado. Próxima execução: 100.224 lutas por `make benchmark-combat-100k`, estimativa atual ~2 h; progresso salvo a cada lote.

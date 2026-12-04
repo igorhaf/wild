@@ -1,7 +1,7 @@
 GODOT ?= godot
 PYTHON ?= python3
 
-.PHONY: run import test benchmark-mirror benchmark-styles analyze-competitive-sources trace-team-target regenerate-art regenerate-audio regenerate-evolution-art regenerate-content verify-assets
+.PHONY: run import test benchmark-mirror benchmark-styles benchmark-combat-smoke benchmark-combat-100k analyze-competitive-sources trace-team-target regenerate-art regenerate-audio regenerate-evolution-art regenerate-content verify-assets
 
 run:
 	$(GODOT) --path .
@@ -28,12 +28,20 @@ test: import
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/scene-flow-smoke.log --headless --path . --script res://tests/scene_flow_smoke.gd
 	$(PYTHON) tools/validate_assets.py
 	$(PYTHON) tools/validate_content.py
+	$(PYTHON) tests/ai_combat_benchmark_unit.py
 
 benchmark-mirror: import
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/ai-mirror-matrix.log --headless --path . --script res://tools/run_ai_mirror_matrix.gd
 
 benchmark-styles: import
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/ai-style-matrix.log --headless --path . --script res://tools/run_ai_style_matrix.gd
+
+benchmark-combat-smoke: import
+	$(PYTHON) tools/run_ai_combat_benchmark.py --target-matches 864 --batch-limit 1 --manifest .agent/evidence/ai-combat-benchmark-smoke.json --reset
+	$(PYTHON) tools/run_ai_combat_benchmark.py --target-matches 864 --batch-limit 1 --manifest .agent/evidence/ai-combat-benchmark-smoke.json
+
+benchmark-combat-100k: import
+	$(PYTHON) tools/run_ai_combat_benchmark.py --target-matches 100000
 
 analyze-competitive-sources: benchmark-styles
 	$(PYTHON) tools/analyze_competitive_sources.py

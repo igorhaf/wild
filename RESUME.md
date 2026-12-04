@@ -1,7 +1,8 @@
 # Retomada — Goal único Anima Wilds 1.0
 
-- Goal nativo `01a23e5c-67fe-7a61-b23f-4db0c543bf17` ativo; projeto independente de Orbit. Preserve o arquivo preexistente `goal` e não o inclua em commits.
-- Estado autoritativo: `.agent/state.json`; tarefa atual `arena.combat_lab`. Último checkpoint 0050.
-- Linha de base: `make benchmark-styles` repetido duas vezes, 432 combates completos por run, zero timeout, JSON idêntico SHA-256 `fad1b408318c216155f487e1d6788102213225bcfe0ee7dbdaef55ed69b50859`. A mesma seed prova determinismo, não independência estatística. Viés vermelho 165–123 duelos, 91–53 equipes; 31/144 espelhos divergiram. Nenhum gate aprovado.
-- Próxima ação: implementar runner de alta escala com seed por combate, estratificação reprodutível, agregação streaming, timeouts/propriedades e intervalos de confiança; ampliar até 100.000 lutas completas. Só então voltar à unidade Casual/Free ainda incompleta por falta de equipamento persistente.
-- Consulte também `.agent/tasks.json`, `ROADMAP.md` e `PROJECT_SPEC.md`. Não publicar nem distribuir sem autorização explícita.
+- Goal nativo `01a23e5c-67fe-7a61-b23f-4db0c543bf17` ativo; projeto separado de Orbit. Preserve o arquivo preexistente `goal` e não o inclua em commits.
+- Tarefa atual: `arena.combat_lab`; checkpoint 0051. O runner `tools/run_ai_combat_benchmark.py` é resumível, usa seeds e estilos cruzados, agrega métricas/ICs/anomalias e impede mistura de versões por hashes.
+- Smoke validado: 864/864 em seeds 2026 e 2027, zero timeout, 132 pares de estilo orientados, 12 classes/elementos, 66+66 fusões e 28 combinações equipamento/faixa. Retomada entre dois processos comprovada. `make test` passou. Evidência `.agent/evidence/ai-combat-benchmark-smoke.md/json`.
+- Sinal desfavorável mantido: 492 vitórias vermelhas/372 azuis; IC Wilson vermelho 53,6–60,2%. Isto não comprova equilíbrio nem aprova gate.
+- Próximo passo: executar `make benchmark-combat-100k` (100.224 lutas, estimativa ~2 h). O manifesto padrão é `.agent/evidence/ai-combat-benchmark-progress.json`; retomar com o mesmo comando. Não alterar fontes hashadas durante a execução.
+- Casual/Free continua incompleto por não integrar equipamento persistente. Consulte `.agent/tasks.json`, `.agent/state.json`, `ROADMAP.md` e `PROJECT_SPEC.md`.

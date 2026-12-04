@@ -6,6 +6,7 @@ const CombatAgentScript = preload("res://scripts/combat_agent.gd")
 var records: Array[Dictionary] = []
 var team_records: Array[Dictionary] = []
 var loadout_source_coverage: Dictionary = {}
+var agent_seed := 2026
 
 
 func _initialize() -> void:
@@ -13,6 +14,9 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+	var seed_override := OS.get_environment("AI_STYLE_MATRIX_SEED")
+	if not seed_override.is_empty():
+		agent_seed = maxi(1, int(seed_override))
 	var roster_data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://content/arena_roster.json"))
 	var roster: Array = roster_data.get("fighters", [])
 	var class_data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://content/classes.json"))
@@ -43,29 +47,35 @@ func _run() -> void:
 	available_equipment_ids.sort()
 	equipment_ids.append_array(available_equipment_ids)
 	var progression_levels: Array[int] = [1, 11, 31, 61]
+	var batch_offset := maxi(0, agent_seed - 2026)
 	for style_index in CombatAgentScript.SUPPORTED_STYLES.size():
-		var style_id: String = CombatAgentScript.SUPPORTED_STYLES[style_index]
+		var style_a: String = CombatAgentScript.SUPPORTED_STYLES[style_index]
 		var matchup_index := 0
 		for first_index in roster.size():
 			for second_index in range(first_index + 1, roster.size()):
 				var slot := style_index * 6 + matchup_index
-				var equipment_id := str(equipment_ids[posmod(slot, equipment_ids.size())])
-				var progression_level: int = progression_levels[posmod(floori(float(slot) / float(equipment_ids.size())), progression_levels.size())]
+				var sample_slot := slot + batch_offset
+				var style_b: String = CombatAgentScript.SUPPORTED_STYLES[posmod(style_index + matchup_index + 1 + batch_offset, CombatAgentScript.SUPPORTED_STYLES.size())]
+				var equipment_id := str(equipment_ids[posmod(sample_slot, equipment_ids.size())])
+				var progression_level: int = progression_levels[posmod(floori(float(sample_slot) / float(equipment_ids.size())), progression_levels.size())]
 				var source_stratum: Dictionary = arena._progression_capacity_stratum(progression_level)
 				var source_key := "%s|%s" % ["none" if equipment_id.is_empty() else equipment_id, str(source_stratum.id)]
 				loadout_source_coverage[source_key] = int(loadout_source_coverage.get(source_key, 0)) + 1
-				var class_a: String = class_ids[posmod(slot, class_ids.size())]
-				var class_b: String = class_ids[posmod(slot + 6, class_ids.size())]
-				var element_slot := posmod(slot * 5 + style_index * 3 + matchup_index * 2 + 1, element_ids.size())
+				var class_a: String = class_ids[posmod(sample_slot, class_ids.size())]
+				var class_b: String = class_ids[posmod(sample_slot + 6, class_ids.size())]
+				var element_slot := posmod(slot * 5 + style_index * 3 + matchup_index * 2 + 1 + batch_offset * 7, element_ids.size())
 				var element_a: String = element_ids[element_slot]
 				var element_b: String = element_ids[posmod(element_slot + 6, element_ids.size())]
-				var forward: Dictionary = _play_match(arena, roster, first_index, second_index, style_id, class_a, class_b, element_a, element_b, {}, {}, {}, {}, 1, equipment_id, progression_level)
-				var reverse: Dictionary = _play_match(arena, roster, second_index, first_index, style_id, class_b, class_a, element_b, element_a, {}, {}, {}, {}, 1, equipment_id, progression_level)
+				var forward: Dictionary = _play_match(arena, roster, first_index, second_index, style_a, style_b, class_a, class_b, element_a, element_b, {}, {}, {}, {}, 1, equipment_id, progression_level, agent_seed)
+				var reverse: Dictionary = _play_match(arena, roster, second_index, first_index, style_b, style_a, class_b, class_a, element_b, element_a, {}, {}, {}, {}, 1, equipment_id, progression_level, agent_seed)
 				arena.particles.clear()
 				var forward_winner := _winner_creature(forward)
 				var reverse_winner := _winner_creature(reverse)
 				records.append({
-					"style_id": style_id,
+					"style_id": style_a,
+					"style_a": style_a,
+					"style_b": style_b,
+					"style_pair_id": "%s|%s" % [style_a, style_b],
 					"loadout_kind": "base",
 					"creature_a": str(roster[first_index].id),
 					"creature_b": str(roster[second_index].id),
@@ -81,18 +91,21 @@ func _run() -> void:
 					"winner_creature_side_invariant": not forward_winner.is_empty() and forward_winner == reverse_winner,
 					"winner_side_flipped": str(forward.winner) != str(reverse.winner)
 				})
-				var fusion_slot := posmod(slot, class_fusions.size())
+				var fusion_slot := posmod(slot + batch_offset * 5, class_fusions.size())
 				var class_fusion_a: Dictionary = class_fusions[fusion_slot]
 				var class_fusion_b: Dictionary = class_fusions[posmod(fusion_slot + 33, class_fusions.size())]
 				var element_fusion_a: Dictionary = element_fusions[posmod(fusion_slot * 5 + 7, element_fusions.size())]
 				var element_fusion_b: Dictionary = element_fusions[posmod(fusion_slot * 5 + 40, element_fusions.size())]
-				var fused_forward: Dictionary = _play_match(arena, roster, first_index, second_index, style_id, str(class_fusion_a.components[0]), str(class_fusion_b.components[0]), str(element_fusion_a.components[0]), str(element_fusion_b.components[0]), class_fusion_a, class_fusion_b, element_fusion_a, element_fusion_b, 1, equipment_id, progression_level)
-				var fused_reverse: Dictionary = _play_match(arena, roster, second_index, first_index, style_id, str(class_fusion_b.components[0]), str(class_fusion_a.components[0]), str(element_fusion_b.components[0]), str(element_fusion_a.components[0]), class_fusion_b, class_fusion_a, element_fusion_b, element_fusion_a, 1, equipment_id, progression_level)
+				var fused_forward: Dictionary = _play_match(arena, roster, first_index, second_index, style_a, style_b, str(class_fusion_a.components[0]), str(class_fusion_b.components[0]), str(element_fusion_a.components[0]), str(element_fusion_b.components[0]), class_fusion_a, class_fusion_b, element_fusion_a, element_fusion_b, 1, equipment_id, progression_level, agent_seed)
+				var fused_reverse: Dictionary = _play_match(arena, roster, second_index, first_index, style_b, style_a, str(class_fusion_b.components[0]), str(class_fusion_a.components[0]), str(element_fusion_b.components[0]), str(element_fusion_a.components[0]), class_fusion_b, class_fusion_a, element_fusion_b, element_fusion_a, 1, equipment_id, progression_level, agent_seed)
 				arena.particles.clear()
 				var fused_winner := _winner_creature(fused_forward)
 				var fused_reverse_winner := _winner_creature(fused_reverse)
 				records.append({
-					"style_id": style_id,
+					"style_id": style_a,
+					"style_a": style_a,
+					"style_b": style_b,
+					"style_pair_id": "%s|%s" % [style_a, style_b],
 					"loadout_kind": "fused_class_and_element",
 					"creature_a": str(roster[first_index].id),
 					"creature_b": str(roster[second_index].id),
@@ -112,11 +125,14 @@ func _run() -> void:
 					"winner_creature_side_invariant": not fused_winner.is_empty() and fused_winner == fused_reverse_winner,
 					"winner_side_flipped": str(fused_forward.winner) != str(fused_reverse.winner)
 				})
-				var team_forward: Dictionary = _play_match(arena, roster, first_index, second_index, style_id, class_a, class_b, element_a, element_b, {}, {}, {}, {}, 2, equipment_id, progression_level)
-				var team_reverse: Dictionary = _play_match(arena, roster, second_index, first_index, style_id, class_b, class_a, element_b, element_a, {}, {}, {}, {}, 2, equipment_id, progression_level)
+				var team_forward: Dictionary = _play_match(arena, roster, first_index, second_index, style_a, style_b, class_a, class_b, element_a, element_b, {}, {}, {}, {}, 2, equipment_id, progression_level, agent_seed)
+				var team_reverse: Dictionary = _play_match(arena, roster, second_index, first_index, style_b, style_a, class_b, class_a, element_b, element_a, {}, {}, {}, {}, 2, equipment_id, progression_level, agent_seed)
 				arena.particles.clear()
 				team_records.append({
-					"style_id": style_id,
+					"style_id": style_a,
+					"style_a": style_a,
+					"style_b": style_b,
+					"style_pair_id": "%s|%s" % [style_a, style_b],
 					"creature_a": str(roster[first_index].id),
 					"creature_b": str(roster[second_index].id),
 					"class_a": class_a,
@@ -139,6 +155,7 @@ func _run() -> void:
 	var element_fusion_summary := _summarize_loadout_dimension("element_fusion")
 	var anomaly_report := _build_anomaly_report({"class":class_summary, "element":element_summary, "class_element":class_element_summary, "class_fusion":class_fusion_summary, "element_fusion":element_fusion_summary})
 	assert(loadout_source_coverage.size() == equipment_ids.size() * progression_levels.size(), "stratified matrix should cover every borrowed equipment/progression pairing")
+	assert(_count_style_pairs() == 72, "matrix should cover twelve styles against six seeded cyclic opponents each")
 	var unified_capacity_rule: Dictionary = arena.combat_tuning.unified_competitive_capacity.duplicate(true)
 	unified_capacity_rule["runtime_integrated"] = true
 	unified_capacity_rule["status"] = "active_in_ai_only_matrix; borrowed_equipment_and_progression_strata_sampled"
@@ -161,9 +178,10 @@ func _run() -> void:
 	var report := {
 		"schema_version": 1,
 		"simulation": "fixed_60_hz",
-		"agent_seed": 2026,
+		"agent_seed": agent_seed,
 		"styles": CombatAgentScript.SUPPORTED_STYLES,
-		"loadout_sampling": "base_and_cyclic_class_element_fusions; team_support_base_loadouts; deterministic_borrowed_equipment_and_progression_strata; unified_15_dimension_45_point_loadout_capacity",
+		"style_pair_coverage": _count_style_pairs(),
+		"loadout_sampling": "seed_rotated_cross_style_pairings; base_and_cyclic_class_element_fusions; team_support_base_loadouts; deterministic_borrowed_equipment_and_progression_strata; unified_15_dimension_45_point_loadout_capacity",
 		"class_capacity_rule": {
 			"total_points": float(arena.combat_tuning.class_attribute_capacity.total_points),
 			"minimum_rating": float(arena.combat_tuning.class_attribute_capacity.minimum_rating),
@@ -220,16 +238,22 @@ func _run() -> void:
 		"records": records,
 		"team_records": team_records
 	}
-	var output := FileAccess.open("res://.agent/evidence/ai-style-matrix-v1.json", FileAccess.WRITE)
+	var output_path := OS.get_environment("AI_STYLE_MATRIX_OUTPUT")
+	if output_path.is_empty():
+		output_path = "res://.agent/evidence/ai-style-matrix-v1.json"
+	var output := FileAccess.open(output_path, FileAccess.WRITE)
 	assert(output != null, "could not write the reproducible AI style matrix")
 	output.store_string(JSON.stringify(report, "\t") + "\n")
 	output.close()
-	print("ai_style_matrix: COMPLETED diagnostic report %s" % JSON.stringify(report))
+	if OS.get_environment("AI_STYLE_MATRIX_QUIET") == "1":
+		print("ai_style_matrix: COMPLETED seed=%d matches=%d completed=%d unresolved=%d" % [agent_seed, int(report.match_count), int(report.completed_match_count), int(report.unresolved_match_count)])
+	else:
+		print("ai_style_matrix: COMPLETED diagnostic report %s" % JSON.stringify(report))
 	arena.queue_free()
 	quit(0)
 
 
-func _play_match(arena, roster: Array, blue_index: int, red_index: int, style_id: String, blue_class_id: String, red_class_id: String, blue_element_id: String, red_element_id: String, blue_class_fusion: Dictionary = {}, red_class_fusion: Dictionary = {}, blue_element_fusion: Dictionary = {}, red_element_fusion: Dictionary = {}, team_size: int = 1, equipment_id: String = "", progression_level: int = 1) -> Dictionary:
+func _play_match(arena, roster: Array, blue_index: int, red_index: int, blue_style_id: String, red_style_id: String, blue_class_id: String, red_class_id: String, blue_element_id: String, red_element_id: String, blue_class_fusion: Dictionary = {}, red_class_fusion: Dictionary = {}, blue_element_fusion: Dictionary = {}, red_element_fusion: Dictionary = {}, team_size: int = 1, equipment_id: String = "", progression_level: int = 1, match_seed: int = 2026) -> Dictionary:
 	var blue_fighter: Dictionary = arena.arena_roster[blue_index]
 	blue_fighter.class_id = blue_class_id
 	if not blue_class_fusion.is_empty():
@@ -249,7 +273,7 @@ func _play_match(arena, roster: Array, blue_index: int, red_index: int, style_id
 	arena.class_fused = false
 	arena.element_fused = false
 	arena._prepare_unified_capacity_roster(blue_index, red_index, blue_class_id, red_class_id, blue_element_id, red_element_id, blue_class_fusion, red_class_fusion, blue_element_fusion, red_element_fusion, equipment_id, progression_level, progression_level)
-	arena._set_ai_only_mode(blue_index, red_index, style_id, style_id, 2026, team_size)
+	arena._set_ai_only_mode(blue_index, red_index, blue_style_id, red_style_id, match_seed, team_size)
 	var unified_rules: Dictionary = arena.combat_tuning.unified_competitive_capacity
 	for fighter_index in [blue_index, red_index]:
 		var fighter: Dictionary = arena.arena_roster[fighter_index]
@@ -294,6 +318,7 @@ func _play_match(arena, roster: Array, blue_index: int, red_index: int, style_id
 		"red_element_fusion_id": str(red_element_fusion.get("id", "")),
 		"equipment_id": equipment_id,
 		"progression_level": progression_level,
+		"seed": match_seed,
 		"progression_stratum": str(arena._progression_capacity_stratum(progression_level).id),
 		"winner": winner,
 		"ticks": int(arena.match_telemetry.ticks),
@@ -359,6 +384,13 @@ func _count_invariant_pairs() -> int:
 	return count
 
 
+func _count_style_pairs() -> int:
+	var pairs := {}
+	for record in records:
+		pairs[str(record.style_pair_id)] = true
+	return pairs.size()
+
+
 func _count_class_element_pairs() -> int:
 	var pairs := {}
 	for record in records:
@@ -372,46 +404,45 @@ func _count_class_element_pairs() -> int:
 func _summarize_styles() -> Dictionary:
 	var summary: Dictionary = {}
 	for style_id in CombatAgentScript.SUPPORTED_STYLES:
-		var style_records: Array = records.filter(func(record: Dictionary) -> bool: return str(record.style_id) == style_id)
-		var wins: Dictionary = {}
-		var durations: Array[float] = []
-		var total_damage := 0.0
-		var total_hits := 0
-		var projectile_starts := 0
-		var projectile_hits := 0
-		var special_starts := 0
-		var special_hits := 0
-		var completed := 0
-		for record in style_records:
+		var stats := {"matches":0,"completed":0,"timeouts":0,"wins":0,"losses":0,"damage_dealt":0.0,"duration_ticks":0,"hits":0,"projectile_starts":0,"projectile_hits":0,"special_starts":0,"special_hits":0}
+		for record in records:
 			for field in ["a_blue", "b_blue"]:
+				var blue_style := str(record.style_a) if field == "a_blue" else str(record.style_b)
+				var red_style := str(record.style_b) if field == "a_blue" else str(record.style_a)
 				var match_record: Dictionary = record[field]
-				if str(match_record.winner) == "timeout":
-					continue
-				completed += 1
-				var winner := _winner_creature(match_record)
-				wins[winner] = int(wins.get(winner, 0)) + 1
-				durations.append(float(match_record.metrics.ticks) / 60.0)
-				total_damage += float(match_record.metrics.blue_damage) + float(match_record.metrics.red_damage)
-				total_hits += int(match_record.metrics.blue_hits) + int(match_record.metrics.red_hits) + int(match_record.metrics.blue_projectile_hits) + int(match_record.metrics.red_projectile_hits)
-				projectile_starts += int(match_record.metrics.blue_projectile_starts) + int(match_record.metrics.red_projectile_starts)
-				projectile_hits += int(match_record.metrics.blue_projectile_hits) + int(match_record.metrics.red_projectile_hits)
-				special_starts += int(match_record.metrics.blue_special_starts) + int(match_record.metrics.red_special_starts)
-				special_hits += int(match_record.metrics.blue_special_hits) + int(match_record.metrics.red_special_hits)
-		summary[style_id] = {
-			"match_count": style_records.size() * 2,
-			"completed_count": completed,
-			"timeout_count": style_records.size() * 2 - completed,
-			"creature_wins": wins,
-			"mean_duration_seconds": _mean(durations),
-			"mean_damage_per_match": total_damage / float(maxi(1, completed)),
-			"mean_geometric_hits_per_match": float(total_hits) / float(maxi(1, completed)),
-			"projectile_starts": projectile_starts,
-			"projectile_hits": projectile_hits,
-			"projectile_hit_rate": snappedf(float(projectile_hits) / float(maxi(1, projectile_starts)), 0.000001),
-			"special_starts": special_starts,
-			"special_hits": special_hits
-		}
+				if blue_style == style_id:
+					_accumulate_style_result(stats, match_record, "blue")
+				if red_style == style_id:
+					_accumulate_style_result(stats, match_record, "red")
+		var completed: int = int(stats.completed)
+		stats["win_rate"] = snappedf(float(stats.wins) / float(maxi(1, completed)), 0.000001)
+		stats["win_rate_95_wilson"] = _wilson_interval(int(stats.wins), maxi(1, completed))
+		stats["mean_duration_seconds"] = float(stats.duration_ticks) / float(maxi(1, completed)) / 60.0
+		stats["mean_damage_per_match"] = float(stats.damage_dealt) / float(maxi(1, completed))
+		stats["projectile_hit_rate"] = snappedf(float(stats.projectile_hits) / float(maxi(1, int(stats.projectile_starts))), 0.000001)
+		summary[style_id] = stats
 	return summary
+
+
+func _accumulate_style_result(stats: Dictionary, match_record: Dictionary, side: String) -> void:
+	stats.matches = int(stats.matches) + 1
+	var winner := str(match_record.get("winner", "timeout"))
+	if winner == "timeout":
+		stats.timeouts = int(stats.timeouts) + 1
+		return
+	stats.completed = int(stats.completed) + 1
+	var won := winner == side
+	stats.wins = int(stats.wins) + int(won)
+	stats.losses = int(stats.losses) + int(not won)
+	var prefix := "blue" if side == "blue" else "red"
+	var metrics: Dictionary = match_record.metrics
+	stats.duration_ticks = int(stats.duration_ticks) + int(metrics.ticks)
+	stats.damage_dealt = float(stats.damage_dealt) + float(metrics["%s_damage" % prefix])
+	stats.hits = int(stats.hits) + int(metrics["%s_hits" % prefix]) + int(metrics["%s_projectile_hits" % prefix])
+	stats.projectile_starts = int(stats.projectile_starts) + int(metrics["%s_projectile_starts" % prefix])
+	stats.projectile_hits = int(stats.projectile_hits) + int(metrics["%s_projectile_hits" % prefix])
+	stats.special_starts = int(stats.special_starts) + int(metrics["%s_special_starts" % prefix])
+	stats.special_hits = int(stats.special_hits) + int(metrics["%s_special_hits" % prefix])
 
 
 func _summarize_loadout_dimension(dimension: String) -> Dictionary:
@@ -498,7 +529,7 @@ func _build_anomaly_report(summaries: Dictionary) -> Dictionary:
 	var summary := {"side_mirror_divergences":0, "unresolved_matches":0, "loadout_win_rate_ci_excludes_50pct":0}
 	for pair_record in records:
 		if not bool(pair_record.winner_creature_side_invariant):
-			anomalies.append({"kind":"side_mirror_divergence", "style_id":pair_record.style_id, "loadout_kind":pair_record.loadout_kind, "creature_a":pair_record.creature_a, "creature_b":pair_record.creature_b, "class_a":pair_record.class_a, "class_b":pair_record.class_b, "element_a":pair_record.element_a, "element_b":pair_record.element_b, "class_fusion_a":pair_record.get("class_fusion_a", ""), "class_fusion_b":pair_record.get("class_fusion_b", ""), "element_fusion_a":pair_record.get("element_fusion_a", ""), "element_fusion_b":pair_record.get("element_fusion_b", "")})
+			anomalies.append({"kind":"side_mirror_divergence", "style_a":pair_record.style_a, "style_b":pair_record.style_b, "loadout_kind":pair_record.loadout_kind, "creature_a":pair_record.creature_a, "creature_b":pair_record.creature_b, "class_a":pair_record.class_a, "class_b":pair_record.class_b, "element_a":pair_record.element_a, "element_b":pair_record.element_b, "class_fusion_a":pair_record.get("class_fusion_a", ""), "class_fusion_b":pair_record.get("class_fusion_b", ""), "element_fusion_a":pair_record.get("element_fusion_a", ""), "element_fusion_b":pair_record.get("element_fusion_b", "")})
 		for match_key in ["a_blue", "b_blue"]:
 			if str(pair_record[match_key].winner) == "timeout":
 				anomalies.append({"kind":"unresolved_match", "style_id":pair_record.style_id, "loadout_kind":pair_record.loadout_kind, "creature_a":pair_record.creature_a, "creature_b":pair_record.creature_b, "orientation":match_key})

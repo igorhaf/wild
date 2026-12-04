@@ -684,10 +684,16 @@
         ".agent/evidence/ai-style-matrix-v22.md",
         ".agent/evidence/ai-style-matrix-v22.json",
         ".agent/evidence/ai-style-matrix-v22-runs.json",
-        ".agent/checkpoints/0050-combat-matrix-baseline-v22.md"
+        ".agent/checkpoints/0050-combat-matrix-baseline-v22.md",
+        "tools/run_ai_combat_benchmark.py",
+        "tests/ai_combat_benchmark_unit.py",
+        ".agent/evidence/ai-combat-benchmark-smoke.md",
+        ".agent/evidence/ai-combat-benchmark-smoke.json",
+        ".agent/checkpoints/0051-combat-benchmark-runner.md",
+        "Makefile"
       ],
       "acceptance": "Implement the specified headless combat engine with stratified, reproducible style-diverse agents; test classes, elements and fusions without exhaustive enumeration; detect stalls and property violations; produce match matrices, win rates, damage/duration/ability metrics, confidence intervals where appropriate and anomaly reports; execute at least 100,000 complete combats. Current AI-only mirror tooling is preliminary diagnostic evidence only.",
-      "evidence": "PARTIAL: .agent/evidence/ai-style-matrix-v22.md/json and ai-style-matrix-v22-runs.json; 432/432 per run, repeated twice byte-identically (same seed), with class/element/fusion/source coverage. 100,000 independently seeded complete combats, confidence intervals for repeated outcomes and further anomaly analysis remain outstanding."
+      "evidence": "PARTIAL: .agent/evidence/ai-combat-benchmark-smoke.md/json verifies an 864-match, two-seed cross-style smoke and resumable aggregation. Mandatory 100,000 matches are not yet executed; side imbalance and sparse fusion exposure remain. No gate approved."
     },
     {
       "id": "arena.competitive_casual_free_modes",
