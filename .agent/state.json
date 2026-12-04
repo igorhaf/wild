@@ -721,7 +721,7 @@
     ".agent/evidence/competitive-borrowed-loadout-local-v1.json": "4d9320c3787de223266d06d9e267392bcec489ea12fd95bed5820fd1b7905986",
     ".agent/evidence/arena-competitive-loadout-1280x720.png": "ffce9d6a91ea483c678042a6bd5ce327c1a4f811336a6c9bd3b66fafce5396dc"
   },
-  "last_implementation_commit": "336c237",
+  "last_implementation_commit": "b181395",
   "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",
   "artifact_hashes": {
     "content/competitive_trial_rules.json": "ca68e57f0303464710a50935c2900f47a586f22ea58c15180a6349ec48b8d72a",
