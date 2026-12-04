@@ -31,13 +31,14 @@
     "attributes": ["attack", "defense", "mobility", "control", "support"]
   },
   "creature_profile_capacity": {
-    "total_points": 27.0,
+    "total_points": 30.0,
     "minimum_rating": 1.0,
     "maximum_rating": 5.0,
     "normalization": "bounded_water_filling",
-    "attributes": ["max_hp", "strength", "special_damage", "speed", "reach", "recovery", "combo_potential", "dps", "invulnerability"],
+    "attributes": ["max_hp", "energy", "strength", "special_damage", "speed", "reach", "recovery", "combo_potential", "dps", "invulnerability"],
     "input_ranges": {
       "max_hp": {"minimum": 80.0, "maximum": 120.0},
+      "energy": {"minimum": 80.0, "maximum": 120.0},
       "strength": {"minimum": 11.0, "maximum": 16.0},
       "special_damage": {"minimum": 19.0, "maximum": 27.0},
       "speed": {"minimum": 132.0, "maximum": 205.0},
@@ -48,12 +49,14 @@
       "invulnerability": {"minimum": 0.2, "maximum": 0.72}
     },
     "directions": {
+      "energy": "higher_is_better",
       "recovery": "lower_is_better",
       "combo_potential": "higher_is_better",
       "dps": "higher_is_better",
       "invulnerability": "higher_is_better"
     },
     "runtime_effects": {
+      "energy": {"neutral_rating": 3.0, "change_per_point": 0.05, "minimum_multiplier": 0.9, "maximum_multiplier": 1.1},
       "dps": {"neutral_rating": 3.0, "change_per_point": 0.04, "minimum_multiplier": 0.92, "maximum_multiplier": 1.08},
       "invulnerability": {"neutral_rating": 3.0, "change_per_point": 0.08, "minimum_multiplier": 0.84, "maximum_multiplier": 1.16}
     }

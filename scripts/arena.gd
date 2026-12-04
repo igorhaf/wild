@@ -366,6 +366,12 @@ func _normalize_creature_profile(profile: Dictionary) -> Dictionary:
 			normalized_input = 1.0 - normalized_input
 		var target_value := lerpf(float(attribute_range.minimum), float(attribute_range.maximum), normalized_input)
 		match attribute_id:
+			"energy":
+				adjusted.max_energy = target_value
+				var effects: Dictionary = capacity.get("runtime_effects", {})
+				var effect: Dictionary = effects.energy
+				var multiplier := 1.0 + (rating - float(effect.neutral_rating)) * float(effect.change_per_point)
+				adjusted.competitive_energy_multiplier = clampf(multiplier, float(effect.minimum_multiplier), float(effect.maximum_multiplier))
 			"strength":
 				adjusted.base_damage = target_value
 			"recovery":
@@ -401,6 +407,8 @@ func _normalize_creature_profile(profile: Dictionary) -> Dictionary:
 func _creature_capacity_source_value(profile: Dictionary, attribute_id: String) -> float:
 	if attribute_id == "strength":
 		return float(profile.base_damage)
+	if attribute_id == "energy":
+		return float(profile.get("max_energy", _energy_rules().get("maximum_energy", 100.0)))
 	if attribute_id == "recovery":
 		var attack_profile: Dictionary = profile.attack_profile
 		return maxf(0.0, float(attack_profile.duration) - float(attack_profile.windup) - float(attack_profile.impact))
@@ -508,8 +516,25 @@ func _energy_rules() -> Dictionary:
 	return combat_tuning.get("energy_system", {})
 
 
+func _fighter_for_energy_team(team: String) -> Dictionary:
+	if team == "blue":
+		return _current_fighter()
+	if ai_only_mode and not rival_team.is_empty():
+		return arena_roster[int(rival_team[0].fighter_index)]
+	return {}
+
+
+func _maximum_energy_for_team(team: String) -> float:
+	var fighter := _fighter_for_energy_team(team)
+	return float(fighter.get("max_energy", _energy_rules().get("maximum_energy", 100.0)))
+
+
+func _energy_economy_multiplier(team: String) -> float:
+	return float(_fighter_for_energy_team(team).get("competitive_energy_multiplier", 1.0))
+
+
 func _special_energy_cost(team: String) -> float:
-	var cost := float(_energy_rules().get("special_cost", 30.0))
+	var cost := float(_energy_rules().get("special_cost", 30.0)) / maxf(_energy_economy_multiplier(team), 0.000001)
 	if team == "red" and ai_only_mode and not rival_team.is_empty():
 		var fighter: Dictionary = arena_roster[int(rival_team[0].fighter_index)]
 		if rival_class_fused:
@@ -538,12 +563,10 @@ func _spend_special_energy(team: String) -> bool:
 
 func _tick_energy_resources(delta: float) -> void:
 	var rules := _energy_rules()
-	var maximum := float(rules.get("maximum_energy", 100.0))
-	var regeneration := float(rules.get("regeneration_per_second", 8.0)) * delta
 	if player_hp > 0.0:
-		player_energy = minf(maximum, player_energy + regeneration)
+		player_energy = minf(_maximum_energy_for_team("blue"), player_energy + float(rules.get("regeneration_per_second", 8.0)) * _energy_economy_multiplier("blue") * delta)
 	if rival_hp > 0.0 and ai_only_mode:
-		rival_energy = minf(maximum, rival_energy + regeneration)
+		rival_energy = minf(_maximum_energy_for_team("red"), rival_energy + float(rules.get("regeneration_per_second", 8.0)) * _energy_economy_multiplier("red") * delta)
 
 
 func _rival_class_stats_for_active_fighter() -> Dictionary:
@@ -898,12 +921,12 @@ func _simulation_state_hash() -> String:
 			"blue": [str(blue_fighter.class_id), str(blue_fighter.class_partner_id), str(blue_fighter.element_id), str(blue_fighter.element_partner_id), class_fused, element_fused],
 			"red": [str(red_fighter.get("class_id", "")), str(red_fighter.get("class_partner_id", "")), str(red_fighter.get("element_id", "")), str(red_fighter.get("element_partner_id", "")), rival_class_fused, rival_element_fused]
 		},
-		"capacity_rules": [class_capacity_normalization_enabled, float(class_capacity.get("total_points", 15.0)), float(creature_capacity.get("total_points", 27.0))],
-		"energy": [_quantize_sim_value(player_energy), _quantize_sim_value(rival_energy), float(energy_rules.get("maximum_energy", 100.0)), float(energy_rules.get("regeneration_per_second", 8.0)), float(energy_rules.get("special_cost", 30.0))],
+		"capacity_rules": [class_capacity_normalization_enabled, float(class_capacity.get("total_points", 15.0)), float(creature_capacity.get("total_points", 30.0))],
+		"energy": [_quantize_sim_value(player_energy), _quantize_sim_value(rival_energy), _maximum_energy_for_team("blue"), _maximum_energy_for_team("red"), float(energy_rules.get("regeneration_per_second", 8.0)), float(energy_rules.get("special_cost", 30.0))],
 		"dash_invulnerability_duration": float(combat_tuning.get("dash_invulnerability_duration", 0.22)),
 		"combat_profiles": [
-			[float(blue_fighter.get("max_hp", 0.0)), float(blue_fighter.get("base_damage", 0.0)), float(blue_fighter.get("special_damage", 0.0)), float(blue_fighter.get("speed", 0.0)), float(blue_fighter.get("reach", 0.0)), float(blue_fighter.get("attack_profile", {}).get("duration", 0.0)), blue_fighter.get("combo_profile", {}).get("damage_scaling", []), float(blue_fighter.get("competitive_dps_multiplier", 1.0)), float(blue_fighter.get("competitive_invulnerability_multiplier", 1.0)), blue_fighter.get("_competitive_capacity_ratings", {})],
-			[float(red_fighter.get("max_hp", 0.0)), float(red_fighter.get("base_damage", 0.0)), float(red_fighter.get("special_damage", 0.0)), float(red_fighter.get("speed", 0.0)), float(red_fighter.get("reach", 0.0)), float(red_fighter.get("attack_profile", {}).get("duration", 0.0)), red_fighter.get("combo_profile", {}).get("damage_scaling", []), float(red_fighter.get("competitive_dps_multiplier", 1.0)), float(red_fighter.get("competitive_invulnerability_multiplier", 1.0)), red_fighter.get("_competitive_capacity_ratings", {})]
+			[float(blue_fighter.get("max_hp", 0.0)), float(blue_fighter.get("max_energy", 0.0)), float(blue_fighter.get("competitive_energy_multiplier", 1.0)), float(blue_fighter.get("base_damage", 0.0)), float(blue_fighter.get("special_damage", 0.0)), float(blue_fighter.get("speed", 0.0)), float(blue_fighter.get("reach", 0.0)), float(blue_fighter.get("attack_profile", {}).get("duration", 0.0)), blue_fighter.get("combo_profile", {}).get("damage_scaling", []), float(blue_fighter.get("competitive_dps_multiplier", 1.0)), float(blue_fighter.get("competitive_invulnerability_multiplier", 1.0)), blue_fighter.get("_competitive_capacity_ratings", {})],
+			[float(red_fighter.get("max_hp", 0.0)), float(red_fighter.get("max_energy", 0.0)), float(red_fighter.get("competitive_energy_multiplier", 1.0)), float(red_fighter.get("base_damage", 0.0)), float(red_fighter.get("special_damage", 0.0)), float(red_fighter.get("speed", 0.0)), float(red_fighter.get("reach", 0.0)), float(red_fighter.get("attack_profile", {}).get("duration", 0.0)), red_fighter.get("combo_profile", {}).get("damage_scaling", []), float(red_fighter.get("competitive_dps_multiplier", 1.0)), float(red_fighter.get("competitive_invulnerability_multiplier", 1.0)), red_fighter.get("_competitive_capacity_ratings", {})]
 		],
 		"evolved": player_is_evolved,
 		"class_fused": class_fused,
@@ -3414,9 +3437,9 @@ func _reset_match() -> void:
 		"red_support_actions": 0
 	}
 	player_hp = float(player_team[0].max_hp)
-	player_energy = float(_energy_rules().get("maximum_energy", 100.0))
+	player_energy = _maximum_energy_for_team("blue")
 	rival_hp = float(rival_team[0].max_hp) if not rival_team.is_empty() else 100.0
-	rival_energy = float(_energy_rules().get("maximum_energy", 100.0))
+	rival_energy = _maximum_energy_for_team("red")
 	player_has_engaged = false
 	berserker_stacks = 0
 	rival_berserker_stacks = 0
@@ -3634,9 +3657,9 @@ func _update_hud() -> void:
 	if loadout_label != null:
 		loadout_label.text = fusion_text
 		loadout_label.add_theme_color_override("font_color", _active_element_color())
-	cooldown_label.text = "ENERGY %03d / %03d      DASH %s      ELEMENT BURST %s" % [int(player_energy), int(_energy_rules().get("maximum_energy", 100.0)), "READY" if dash_cd <= 0.0 else "%.1fs" % dash_cd, _special_hud_status()]
+		cooldown_label.text = "ENERGY %03d / %03d      DASH %s      ELEMENT BURST %s" % [int(player_energy), int(_maximum_energy_for_team("blue")), "READY" if dash_cd <= 0.0 else "%.1fs" % dash_cd, _special_hud_status()]
 	if dense_team_layout:
-		loadout_label.text = "%s  ·  ENERGY %d  ·  DASH %s  ·  BURST %s" % [fusion_text, int(player_energy), "READY" if dash_cd <= 0.0 else "%.1fs" % dash_cd, _special_hud_status()]
+		loadout_label.text = "%s  ·  ENERGY %d/%d  ·  DASH %s  ·  BURST %s" % [fusion_text, int(player_energy), int(_maximum_energy_for_team("blue")), "READY" if dash_cd <= 0.0 else "%.1fs" % dash_cd, _special_hud_status()]
 	var mode_button := ui.get_node_or_null("ArenaModeButton") as Button
 	if mode_button != null:
 		mode_button.text = _arena_mode_label()

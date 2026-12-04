@@ -68,6 +68,7 @@ def main() -> None:
     class_ids = {item["id"] for item in classes}
     element_ids = {item["id"] for item in elements}
     assert len(roster_data["fighters"]) == 4
+    assert all(80.0 <= float(fighter.get("max_energy", 0.0)) <= 120.0 for fighter in roster_data["fighters"]), "each roster fighter needs a bounded base energy reserve"
     evolution_ids = {evolution["id"] for evolution in roster_data["evolutions"]}
     assert len(evolution_ids) == len(roster_data["evolutions"]), "evolution ids must be unique"
     evolutions = {evolution["id"]: evolution for evolution in roster_data["evolutions"]}
@@ -140,7 +141,7 @@ def main() -> None:
     assert len(class_capacity["attributes"]) * class_capacity["minimum_rating"] <= class_capacity["total_points"] <= len(class_capacity["attributes"]) * class_capacity["maximum_rating"]
     assert 1.0 <= class_capacity["minimum_rating"] < class_capacity["maximum_rating"] <= 5.0
     creature_capacity = combat_tuning["creature_profile_capacity"]
-    creature_attributes = ["max_hp", "strength", "special_damage", "speed", "reach", "recovery", "combo_potential", "dps", "invulnerability"]
+    creature_attributes = ["max_hp", "energy", "strength", "special_damage", "speed", "reach", "recovery", "combo_potential", "dps", "invulnerability"]
     assert creature_capacity["normalization"] == "bounded_water_filling"
     assert creature_capacity["attributes"] == creature_attributes
     assert len(creature_attributes) * creature_capacity["minimum_rating"] <= creature_capacity["total_points"] <= len(creature_attributes) * creature_capacity["maximum_rating"]
@@ -149,6 +150,7 @@ def main() -> None:
     assert creature_capacity["directions"] == {
         "recovery": "lower_is_better",
         "combo_potential": "higher_is_better",
+        "energy": "higher_is_better",
         "dps": "higher_is_better",
         "invulnerability": "higher_is_better",
     }
@@ -158,6 +160,8 @@ def main() -> None:
         def source_value(fighter: dict) -> float:
             if attribute == "strength":
                 return float(fighter["base_damage"])
+            if attribute == "energy":
+                return float(fighter["max_energy"])
             if attribute == "recovery":
                 attack = fighter["attack_profile"]
                 return max(0.0, float(attack["duration"]) - float(attack["windup"]) - float(attack["impact"]))
@@ -174,7 +178,7 @@ def main() -> None:
         observed_values = [source_value(fighter) for fighter in roster_data["fighters"]]
         assert float(attribute_range["minimum"]) <= min(observed_values) + 1e-6, f"{attribute} capacity minimum must contain roster data"
         assert float(attribute_range["maximum"]) >= max(observed_values) - 1e-6, f"{attribute} capacity maximum must contain roster data"
-        if attribute not in ("max_hp", "invulnerability"):
+        if attribute not in ("max_hp", "energy", "invulnerability"):
             assert abs(float(attribute_range["minimum"]) - min(observed_values)) <= 1e-6, f"{attribute} capacity minimum must match roster data"
             assert abs(float(attribute_range["maximum"]) - max(observed_values)) <= 1e-6, f"{attribute} capacity maximum must match roster data"
         assert attribute_range["minimum"] < attribute_range["maximum"]
@@ -182,7 +186,7 @@ def main() -> None:
     assert 0.0 < energy_system["special_cost"] <= energy_system["maximum_energy"]
     assert 0.0 < energy_system["regeneration_per_second"] <= energy_system["maximum_energy"]
     runtime_effects = creature_capacity["runtime_effects"]
-    assert set(runtime_effects) == {"dps", "invulnerability"}
+    assert set(runtime_effects) == {"energy", "dps", "invulnerability"}
     for effect in runtime_effects.values():
         assert 0.5 <= effect["minimum_multiplier"] <= effect["maximum_multiplier"] <= 1.5
         assert effect["change_per_point"] >= 0.0

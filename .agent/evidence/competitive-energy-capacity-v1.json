@@ -1,0 +1,67 @@
+{
+  "task": "arena.creature_energy_capacity_v1",
+  "date": "2026-12-04",
+  "status": "implemented_and_verified_partial_capacity_lab_only",
+  "capacity": {
+    "creature_total_points": 30.0,
+    "creature_dimensions": [
+      "max_hp",
+      "energy",
+      "strength",
+      "special_damage",
+      "speed",
+      "reach",
+      "recovery",
+      "combo_potential",
+      "dps",
+      "invulnerability"
+    ],
+    "class_total_points": 15.0,
+    "pools_unified": false,
+    "minimum_rating": 1.0,
+    "maximum_rating": 5.0
+  },
+  "runtime_effects": {
+    "energy": "normalized maximum reserve; bounded multiplier changes regeneration and special cost",
+    "dps": "bounded outgoing-damage multiplier",
+    "invulnerability": "bounded dash/recovery protection multiplier"
+  },
+  "tests": {
+    "content_validator": "passed",
+    "class_mechanics_smoke": "passed",
+    "make_test": "passed",
+    "benchmark_styles_runs": 2,
+    "benchmark_json_byte_identical": true
+  },
+  "matrix": {
+    "matches": 432,
+    "unresolved": 0,
+    "duel_wins": {
+      "red": 168,
+      "blue": 120
+    },
+    "team_wins": {
+      "red": 85,
+      "blue": 59
+    },
+    "side_invariant_pairs": 108,
+    "side_divergences": 36,
+    "wilson_flags": 26,
+    "report_sha256": "e3a4e30af7ac29f31ffda879f11fa932fbffb51799ce78719104739ebdababf0"
+  },
+  "limitations": [
+    "class and creature pools remain separate",
+    "healing, synergies and passive effects remain unbudgeted",
+    "competitive borrowed-loadout mode not implemented",
+    "100000-match benchmark pending",
+    "no acceptance gate approved"
+  ],
+  "file_sha256": {
+    "content/arena_roster.json": "76242faa3c8148f0a2477d2cfc1f500d123031806b7f586a7310d33a0978238c",
+    "content/combat_tuning.json": "f62d930c26c8b7619e49e84ddfa6d6194b93eb52076eea3db66d75eb886940b5",
+    "scripts/arena.gd": "a8cd3533f5d6b501351d906179420a599fccdd425b9d64c3d9d9addcb502a0ed",
+    "tests/class_mechanics_smoke.gd": "dc919f972f8f74168a44234815653b5ceae6e8276bdd715fe7b468be8763d25d",
+    "tools/run_ai_style_matrix.gd": "1142ac5ac7e1de8a3692fa945e31262c3c51eea7bf0cee4c571e1c6151ffdefc",
+    "tools/validate_content.py": "edee810ddee6455eda774f7efe4cd6b5db74914e68997b0217c689e3b4777ca4"
+  }
+}

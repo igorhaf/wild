@@ -48,7 +48,8 @@
         "velocity": 348.0,
         "gravity": 920.0
       },
-      "max_hp": 100
+      "max_hp": 100,
+      "max_energy": 100
     },
     {
       "id": "moss_badger",
@@ -96,7 +97,8 @@
         "velocity": 310.0,
         "gravity": 860.0
       },
-      "max_hp": 100
+      "max_hp": 100,
+      "max_energy": 100
     },
     {
       "id": "river_otter",
@@ -144,7 +146,8 @@
         "velocity": 360.0,
         "gravity": 930.0
       },
-      "max_hp": 100
+      "max_hp": 100,
+      "max_energy": 100
     },
     {
       "id": "amber_beetle",
@@ -192,7 +195,8 @@
         "velocity": 300.0,
         "gravity": 820.0
       },
-      "max_hp": 100
+      "max_hp": 100,
+      "max_energy": 100
     }
   ],
   "evolutions": [

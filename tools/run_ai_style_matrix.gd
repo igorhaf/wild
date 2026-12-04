@@ -44,7 +44,7 @@ func _run() -> void:
 			assert(rating >= float(profile_capacity.minimum_rating) and rating <= float(profile_capacity.maximum_rating), "AI lab creature rating must respect schema bounds")
 			capacity_total += rating
 		assert(is_equal_approx(capacity_total, float(profile_capacity.total_points)), "AI lab must apply the exact creature profile budget to every roster entry")
-		for attribute_id in ["dps", "invulnerability"]:
+		for attribute_id in ["energy", "dps", "invulnerability"]:
 			var effect: Dictionary = profile_capacity.runtime_effects[attribute_id]
 			var multiplier := float(fighter["competitive_%s_multiplier" % attribute_id])
 			assert(multiplier >= float(effect.minimum_multiplier) and multiplier <= float(effect.maximum_multiplier), "AI lab runtime capacity effects must remain bounded")
@@ -150,7 +150,7 @@ func _run() -> void:
 		"simulation": "fixed_60_hz",
 		"agent_seed": 2026,
 		"styles": CombatAgentScript.SUPPORTED_STYLES,
-		"loadout_sampling": "base_and_cyclic_class_element_fusions; team_support_base_loadouts; class_attribute_budget_normalized; creature_profile_budget_normalized; runtime_energy_cost_and_regeneration; no_progression_or_remaining_capacity_budget",
+		"loadout_sampling": "base_and_cyclic_class_element_fusions; team_support_base_loadouts; separate_class_and_creature_capacity_budgets; creature_energy_reserve_and_economy_rated; no_progression_unified_capacity_healing_synergy_or_passive_budget",
 		"class_capacity_rule": {
 			"total_points": float(arena.combat_tuning.class_attribute_capacity.total_points),
 			"minimum_rating": float(arena.combat_tuning.class_attribute_capacity.minimum_rating),
@@ -165,13 +165,13 @@ func _run() -> void:
 			"maximum_rating": float(arena.combat_tuning.creature_profile_capacity.maximum_rating),
 			"normalization": str(arena.combat_tuning.creature_profile_capacity.normalization),
 			"attributes": arena.combat_tuning.creature_profile_capacity.attributes,
-			"scope": "partial_creature_combat_profile; includes_recovery_combo_dps_and_invulnerability; excludes_energy_from_total_healing_synergies_and_passives"
+			"scope": "partial_creature_combat_profile; includes_energy_recovery_combo_dps_and_invulnerability; excludes_energy_economy_from_total_healing_synergies_and_passives"
 		},
 		"energy_system": {
 			"maximum_energy": float(arena.combat_tuning.energy_system.maximum_energy),
 			"regeneration_per_second": float(arena.combat_tuning.energy_system.regeneration_per_second),
 			"special_cost": float(arena.combat_tuning.energy_system.special_cost),
-			"scope": "runtime_cost_and_regeneration; not_yet_part_of_total_capacity_budget"
+			"scope": "runtime_cost_and_regeneration; energy_rating_is_in_separate_creature_pool; not_unified_with_class_budget"
 		},
 		"class_element_pair_coverage": _count_class_element_pairs(),
 		"classes": class_ids,
@@ -230,6 +230,8 @@ func _play_match(arena, roster: Array, blue_index: int, red_index: int, style_id
 	arena._set_ai_only_mode(blue_index, red_index, style_id, style_id, 2026, team_size)
 	assert(is_equal_approx(arena.player_hp, float(arena.arena_roster[blue_index].max_hp)), "AI lab blue starting health must use normalized creature health")
 	assert(is_equal_approx(arena.rival_hp, float(arena.arena_roster[red_index].max_hp)), "AI lab red starting health must use normalized creature health")
+	assert(is_equal_approx(arena.player_energy, float(arena.arena_roster[blue_index].max_energy)), "AI lab blue starting energy must use normalized creature energy")
+	assert(is_equal_approx(arena.rival_energy, float(arena.arena_roster[red_index].max_energy)), "AI lab red starting energy must use normalized creature energy")
 	arena.class_fused = not blue_class_fusion.is_empty()
 	arena.element_fused = not blue_element_fusion.is_empty()
 	arena.rival_class_fused = not red_class_fusion.is_empty()

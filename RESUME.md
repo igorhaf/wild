@@ -1,7 +1,7 @@
-# Retomada — DPS e invulnerabilidade no orçamento parcial
+# Retomada — energia no orçamento parcial
 
-- Unidade mais recente `arena.creature_dps_invulnerability_capacity_v1`: perfil de criatura AI-only usa 27 pontos em nove ratings (HP, força, dano especial, velocidade, alcance, recuperação, combo, DPS e invulnerabilidade). Multiplicadores de DPS afetam dano player/rival; invulnerabilidade escala janelas de dash e recuperação. Hash, validator e smoke cobrem regras, ratings e efeitos runtime.
-- `make test` passou. `make benchmark-styles` repetido: 432/432 combates completos, JSON byte-idêntico SHA-256 `4e024e0d72321f46dee7b220d6df925f8a72c5765fd9c60e7516392ff7f57af0`. Duelos 167–121 e equipes 83–61 para vermelho; 35/144 divergências laterais e 24 alertas Wilson. Sem gate de equilíbrio.
-- Pools ainda são independentes: classe 15, criatura 27; energia runtime fora do total. Ainda faltam orçamento único nas 15 dimensões, custos e efeitos de energia/cura/sinergias/passivos, normalização competitiva no cliente com loadouts emprestados, estratos de progressão/equipamento/fusões e laboratório com 100.000 combates.
-- Próxima ação: especificar e implementar uma projeção única que preserve estes efeitos sem dupla contagem e inclua energia, cura, sinergias e passivos; então conectá-la ao modo competitivo e expandir o benchmark. Não aprovar gates enquanto os critérios integrais não estiverem comprovados.
-- Goal único ativo. Anima Wilds é separado do Orbit; preservar o arquivo preexistente `goal`; sem publicação/distribuição externa.
+- Unidade mais recente `arena.creature_energy_capacity_v1`: cada perfil declara `max_energy`; o pool AI-only de criatura agora tem 30 pontos/10 dimensões. Rating afeta reserva/teto inicial e multiplicador limitado de regeneração/custo do especial. HUD, runtime, hash, smoke, runner e validator foram atualizados.
+- `make test` passou. `make benchmark-styles` repetido: 432/432 completas, zero pendências, JSON idêntico SHA-256 `e3a4e30af7ac29f31ffda879f11fa932fbffb51799ce78719104739ebdababf0`. Duelos 168–120 e equipes 85–59 para vermelho; 36/144 divergências, 26 alertas Wilson. Sem gate.
+- O orçamento obrigatório ainda não é único: classe 15 e criatura 30 continuam em pools separados; energia está modelada parcialmente, mas cura, sinergias e passivos ainda não. Também faltam modo competitivo com loadouts emprestados, progressão/equipamento estratificados e 100.000 combates.
+- Próxima ação: fundir os 15 requisitos do `PROJECT_SPEC.md` num único vetor por loadout, reaproveitando estes efeitos e removendo dupla contagem; depois aplicar a normalização no cliente competitivo e ampliar o laboratório.
+- Goal único ativo. Anima Wilds é separado do Orbit; preservar `goal`; sem publicação/distribuição externa.

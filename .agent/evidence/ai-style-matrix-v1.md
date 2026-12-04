@@ -1,29 +1,29 @@
-# Matriz AI-only: capacidade parcial de criatura v15
+# Matriz AI-only: energia no perfil de capacidade v16
 
 Data: 2026-12-04
 
 Relatório: `ai-style-matrix-v1.json`
-SHA-256: `4e024e0d72321f46dee7b220d6df925f8a72c5765fd9c60e7516392ff7f57af0`
+SHA-256: `e3a4e30af7ac29f31ffda879f11fa932fbffb51799ce78719104739ebdababf0`
 
 ## Regras experimentais
 
-Orçamentos seguem separados: 15 ratings de classe e 27 ratings de criatura (nove dimensões, ratings 1–5), ambos com normalização bounded water-filling. O perfil inclui HP, força (`base_damage`), dano especial, velocidade, alcance, recuperação, potencial de combo, DPS e invulnerabilidade. Força e demais campos físicos são convertidos a partir dos ratings; recuperação altera duração de ataque, combo altera os hits posteriores, e DPS/invulnerabilidade alteram multiplicadores ativos no dano e nas janelas de proteção. As fórmulas de DPS e invulnerabilidade, efeitos, limites e ratings efetivos entram na validação e no hash da simulação.
+O pool parcial de criatura passou a 30 pontos em dez ratings: vida, energia, força, dano especial, velocidade, alcance, recuperação, potencial de combo, DPS e invulnerabilidade. Cada criatura mantém `max_energy` no roster. O rating normalizado afeta a reserva inicial e o teto de energia; também escala regeneração e custo de especiais com multiplicador limitado. Telemetria, HUD, hash da simulação e assertions do runner usam os valores normalizados.
 
-A energia permanece fora do orçamento: máximo 100, regeneração 5/s e custo-base de Element Burst 30. Cura, sinergias e passivos ainda não compõem o pool. A normalização continua restrita ao laboratório AI-only; o cliente ainda não oferece modo competitivo com loadouts emprestados.
+O orçamento da criatura ainda é separado do pool de classe (15 pontos); não há orçamento único. Cura, sinergias e passivos continuam sem ratings. A energia usa um rating neste pool, mas os demais custos de todas as dimensões ainda não estão unificados.
 
 ## Amostra e diagnóstico
 
-432/432 combates concluídos, sem partidas pendentes; 288 duelos e 144 partidas 2v2. A matriz repetida produziu JSON byte-idêntico: `4e024e0d72321f46dee7b220d6df925f8a72c5765fd9c60e7516392ff7f57af0`.
+432/432 combates completos, sem pendências: 288 duelos e 144 jogos 2v2. Duas execuções de `make benchmark-styles` geraram JSON byte-idêntico: `e3a4e30af7ac29f31ffda879f11fa932fbffb51799ce78719104739ebdababf0`.
 
-- Duelos: 167 vitórias vermelhas e 121 azuis; 109/144 pares laterais invariantes e 35 divergentes.
-- Equipes: 83 vitórias vermelhas e 61 azuis; 166 ações de suporte e 1931.901 HP curados.
-- Cobertura: 12 estilos, 12 classes, 12 elementos, 48 pares classe-elemento, 66 fusões de classe e 66 elementais.
-- Alertas não ajustados: 24 intervalos de Wilson não incluem 50%; 35 divergências laterais na matriz.
+- Duelos: 168 vitórias vermelhas e 120 azuis.
+- Equipes: 85 vitórias vermelhas e 59 azuis; 169 ações de suporte e 1971.544 HP curados.
+- Espelhos laterais: 108 invariantes e 36 divergentes em 144 pares.
+- Alertas: 26 intervalos de Wilson não ajustados sem 50%. Cobertura: 12 estilos, 12 classes, 12 elementos, 66 fusões de cada matriz.
 
-A amostra automatizada segue com viés por lado e não demonstra justiça entre jogadores. Ela é evidência diagnóstica, não tuning aprovado nem gate competitivo.
+A matriz automatizada mantém vantagem vermelha e não representa justiça entre jogadores humanos. Não é tuning aprovado nem gate de equilíbrio.
 
 ## Verificação e limites
 
-`make test` passou; `make benchmark-styles` foi executado duas vezes e gerou o mesmo JSON. `validate_content.py` confere os inputs calculados do roster, o schema e os limites dos efeitos; `class_mechanics_smoke` confere conservação dos 27 ratings e aplicação runtime de DPS/invulnerabilidade. Matriz anterior preservada em `ai-style-matrix-v14.md/json`.
+`make test`, `validate_content.py` e `class_mechanics_smoke` passaram. O smoke verifica soma de 30 ratings, bounds, determinismo, reserva normalizada e custo de especial; o runner confere a reserva inicial de ambos os lados e limites do modificador de energia. A matriz anterior está preservada em `ai-style-matrix-v15.md/json`.
 
-O pool ainda não é unificado com classe e energia; cura, sinergias, passivos, modo competitivo do cliente e as 100.000 lutas exigidas permanecem pendentes. Nenhum gate de aceitação foi aprovado.
+O pool de classe e o de criatura permanecem separados. Faltam orçamento único para as 15 dimensões, cura/sinergias/passivos, modo competitivo no cliente, estratificação completa e as 100.000 lutas exigidas. Nenhum gate foi aprovado.

@@ -35,6 +35,7 @@ func _run() -> void:
 	var combo_adjusted := false
 	var dps_adjusted := false
 	var invulnerability_adjusted := false
+	var energy_adjusted := false
 	for fighter in arena.arena_roster:
 		var normalized_profile: Dictionary = arena._normalize_creature_profile(fighter)
 		var profile_total := 0.0
@@ -49,20 +50,27 @@ func _run() -> void:
 		combo_adjusted = combo_adjusted or normalized_profile.combo_profile.damage_scaling != fighter.combo_profile.damage_scaling
 		var dps_effect: Dictionary = profile_capacity.runtime_effects.dps
 		var invulnerability_effect: Dictionary = profile_capacity.runtime_effects.invulnerability
+		var energy_effect: Dictionary = profile_capacity.runtime_effects.energy
+		assert(float(normalized_profile.max_energy) >= float(profile_capacity.input_ranges.energy.minimum) and float(normalized_profile.max_energy) <= float(profile_capacity.input_ranges.energy.maximum), "normalized energy reserve must remain within source bounds")
+		assert(float(normalized_profile.competitive_energy_multiplier) >= float(energy_effect.minimum_multiplier) and float(normalized_profile.competitive_energy_multiplier) <= float(energy_effect.maximum_multiplier), "energy runtime effect must remain bounded")
 		assert(float(normalized_profile.competitive_dps_multiplier) >= float(dps_effect.minimum_multiplier) and float(normalized_profile.competitive_dps_multiplier) <= float(dps_effect.maximum_multiplier), "DPS runtime effect must remain bounded")
 		assert(float(normalized_profile.competitive_invulnerability_multiplier) >= float(invulnerability_effect.minimum_multiplier) and float(normalized_profile.competitive_invulnerability_multiplier) <= float(invulnerability_effect.maximum_multiplier), "invulnerability runtime effect must remain bounded")
 		dps_adjusted = dps_adjusted or not is_equal_approx(float(normalized_profile.competitive_dps_multiplier), 1.0)
 		invulnerability_adjusted = invulnerability_adjusted or not is_equal_approx(float(normalized_profile.competitive_invulnerability_multiplier), 1.0)
+		energy_adjusted = energy_adjusted or not is_equal_approx(float(normalized_profile.competitive_energy_multiplier), 1.0) or not is_equal_approx(float(normalized_profile.max_energy), float(fighter.max_energy))
 	assert(recovery_adjusted, "creature capacity budget must apply its recovery rating to active attack duration")
 	assert(combo_adjusted, "creature capacity budget must apply combo potential to follow-up hit scaling")
 	assert(dps_adjusted, "creature capacity budget must apply DPS to combat damage")
 	assert(invulnerability_adjusted, "creature capacity budget must apply invulnerability to defensive windows")
+	assert(energy_adjusted, "creature capacity budget must apply energy reserve or economy to combat")
 	var normalized_active: Dictionary = arena._normalize_creature_profile(arena.arena_roster[arena.player_species_index])
 	var original_active: Dictionary = arena.arena_roster[arena.player_species_index]
 	arena.arena_roster[arena.player_species_index] = normalized_active
 	var active_class_attack := clampf(1.0 + (float(arena._current_class_stats().attack) - 3.0) * 0.035, 0.9, 1.1)
 	assert(is_equal_approx(arena._class_attack_multiplier(), active_class_attack * float(normalized_active.competitive_dps_multiplier)), "active creature DPS capacity must affect player attack output")
 	assert(is_equal_approx(arena._recovery_invulnerability_duration(normalized_active), float(arena.combat_tuning.knockdown.recovery_invulnerability) * float(normalized_active.competitive_invulnerability_multiplier)), "creature invulnerability capacity must affect recovery protection")
+	assert(is_equal_approx(arena._maximum_energy_for_team("blue"), float(normalized_active.max_energy)), "creature energy capacity must set the actual match reserve")
+	assert(is_equal_approx(arena._special_energy_cost("blue"), float(arena.combat_tuning.energy_system.special_cost) / float(normalized_active.competitive_energy_multiplier)), "creature energy economy capacity must modify special cost")
 	arena.arena_roster[arena.player_species_index] = original_active
 	arena.class_capacity_normalization_enabled = false
 	var active_fighter: Dictionary = arena.arena_roster[arena.player_species_index]

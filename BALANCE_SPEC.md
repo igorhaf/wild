@@ -31,3 +31,7 @@ O perfil de criatura chegou a sete dimensões/21 pontos, incluindo recuperação
 ## Atualização de capacidade (2026-12-04)
 
 O protótipo experimental de criatura AI-only agora projeta 27 pontos entre nove ratings: `max_hp`, `strength`, `special_damage`, `speed`, `reach`, `recovery`, `combo_potential`, `dps` e `invulnerability`. DPS é estimado com dano base/duração mais dano especial por ciclo de energia; invulnerabilidade combina duração de dash e proteção pós-recuperação. Multiplicadores limitados atuam no combate de ambos os lados. Este modelo ainda não é o orçamento único da especificação: ratings de classe somam outros 15 pontos, energia não está incluída, e cura, sinergias e passivos faltam. A matriz de 432 partidas deixou viés vermelho (duelos 167–121, equipes 83–61), com 35 pares laterais divergentes; nenhum gate de balanceamento foi aprovado. Evidência `.agent/evidence/competitive-dps-invulnerability-capacity-v1.md` e matriz v15.
+
+## Energia como rating parcial (2026-12-04)
+
+`max_energy` agora é dado por espécie e está no pool parcial de criatura (30 pontos/10 dimensões). O rating define a reserva e o teto efetivos, além de modular regeneração/custo do especial com limites. Na matriz reproduzida (432 partidas) houve viés vermelho: duelos 168–120, equipes 85–59 e 36/144 divergências laterais. Sem aprovação de balanceamento. Ainda não existe orçamento unificado; classe e criatura usam pools separados, com cura, sinergias e passivos faltando. Matriz v16 e evidência `.agent/evidence/competitive-energy-capacity-v1.md`.
