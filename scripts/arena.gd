@@ -13,6 +13,7 @@ const CombatAgentScript = preload("res://scripts/combat_agent.gd")
 const ARENA_RECT := Rect2(46.0, 136.0, 548.0, 196.0)
 const ENEMY_SPEED := 112.0
 const RIVAL_REACH := 88.0
+const AI_PROJECTILE_MIN_RANGE := 145.0
 const HURTBOX_SIZE := Vector2(56.0, 82.0)
 const COMBAT_TICK_RATE := 60
 const COMBAT_TICK_DELTA := 1.0 / float(COMBAT_TICK_RATE)
@@ -41,6 +42,8 @@ var cooperative_boss_mode := false
 var ai_only_mode := false
 var ai_blue_agent
 var ai_red_agent
+var ai_decision_trace_enabled := false
+var ai_decision_trace: Array = []
 var free_training_mode := false
 var tournament_active := false
 var tournament_record: Dictionary = {}
@@ -1103,6 +1106,23 @@ func _combat_agent_seed(creature_id: String, style_id: String, match_seed: int) 
 	return maxi(1, seed_value)
 
 
+func _record_ai_decision(side: String, phase: String, actor: Dictionary, target: Dictionary, distance: float, agent, decision: Dictionary) -> void:
+	if not ai_decision_trace_enabled:
+		return
+	var move: Vector2 = decision.get("move", Vector2.ZERO)
+	var toward_target := (_combatant_position(target) - _combatant_position(actor)).normalized() if not target.is_empty() else Vector2.ZERO
+	ai_decision_trace.append([
+		simulation_tick, side, phase, str(actor.get("id", "")), str(actor.get("team", side)),
+		str(target.get("id", "")), str(target.get("team", "")), snappedf(distance, 0.001),
+		int(agent.rng.state) if agent != null else 0,
+		[snappedf(move.x, 0.0001), snappedf(move.y, 0.0001)],
+		bool(decision.get("run", false)), bool(decision.get("attack", false)),
+		bool(decision.get("special", false)), bool(decision.get("ranged", false)),
+		bool(decision.get("guard", false)), bool(decision.get("support", false)),
+		[snappedf(toward_target.x, 0.0001), snappedf(toward_target.y, 0.0001)]
+	])
+
+
 func _capture_ai_only_input() -> Dictionary:
 	if player_knockdown_timer > 0.0:
 		return {"move":Vector2.ZERO, "run":false, "guard":false}
@@ -1116,6 +1136,7 @@ func _capture_ai_only_input() -> Dictionary:
 	var in_attack_range := attack_box.intersects(_make_hurtbox(target_position))
 	var observation := {"direction":offset, "distance":distance, "in_attack_range":in_attack_range, "attack_ready":player_attack_cd <= 0.0 and player_attack_flash <= 0.0, "opponent_attacking":rival_attack_flash > 0.0, "opponent_recovering":rival_hitstun_timer > 0.0 or rival_knockdown_timer > 0.0, "tick":simulation_tick}
 	var decision: Dictionary = ai_blue_agent.decide(observation)
+	_record_ai_decision("blue", "movement_input", _combatant_for_node(player), target, distance, ai_blue_agent, decision)
 	return {"move":decision.move, "run":decision.run, "guard":decision.guard}
 
 
@@ -1134,8 +1155,9 @@ func _queue_ai_only_command() -> void:
 	var target_position := ai_only_rival_snapshot_position if target.node == rival else _combatant_position(target)
 	var attack_box := _make_melee_hitbox(player.position, player_facing, float(_current_fighter().reach), 56.0)
 	var distance := player.position.distance_to(target_position)
-	var observation := {"direction":target_position - player.position, "distance":distance, "in_attack_range":attack_box.intersects(_make_hurtbox(target_position)), "attack_ready":(player_attack_cd <= 0.0 and player_attack_flash <= 0.0) or combo_ready, "combo_ready":combo_ready, "special_ready":special_cd <= 0.0 and special_flash <= 0.0, "in_special_range":distance <= _special_range(), "projectile_ready":player_projectile_cd <= 0.0, "in_projectile_range":distance >= 145.0 and distance <= 370.0, "opponent_attacking":rival_attack_flash > 0.0, "opponent_recovering":rival_hitstun_timer > 0.0 or rival_knockdown_timer > 0.0, "tick":simulation_tick}
+	var observation := {"direction":target_position - player.position, "distance":distance, "in_attack_range":attack_box.intersects(_make_hurtbox(target_position)), "attack_ready":(player_attack_cd <= 0.0 and player_attack_flash <= 0.0) or combo_ready, "combo_ready":combo_ready, "special_ready":special_cd <= 0.0 and special_flash <= 0.0, "in_special_range":distance <= _special_range(), "projectile_ready":player_projectile_cd <= 0.0, "in_projectile_range":distance >= AI_PROJECTILE_MIN_RANGE and distance <= 370.0, "opponent_attacking":rival_attack_flash > 0.0, "opponent_recovering":rival_hitstun_timer > 0.0 or rival_knockdown_timer > 0.0, "tick":simulation_tick}
 	var decision: Dictionary = ai_blue_agent.decide(observation)
+	_record_ai_decision("blue", "combat_action", _combatant_for_node(player), target, distance, ai_blue_agent, decision)
 	if bool(decision.ranged):
 		_queue_combat_command({"action":"ranged"})
 	elif bool(decision.special):
@@ -1176,8 +1198,9 @@ func _queue_ai_only_rival_command() -> void:
 	var distance := offset.length()
 	var target_attacking := player_attack_flash > 0.0 if bool(target.primary) else float(target.get("attack_windup", 0.0)) > 0.0
 	var target_recovering := player_hitstun_timer > 0.0 or player_knockdown_timer > 0.0 if bool(target.primary) else float(target.get("hitstun", 0.0)) > 0.0 or float(target.get("knockdown", 0.0)) > 0.0
-	var observation := {"direction":offset, "distance":distance, "in_attack_range":in_attack_range, "attack_ready":attack_available, "combo_ready":combo_ready, "special_ready":special_available, "in_special_range":distance <= _rival_special_range(fighter), "projectile_ready":projectile_available, "in_projectile_range":distance >= 145.0 and distance <= 370.0, "opponent_attacking":target_attacking, "opponent_recovering":target_recovering, "tick":simulation_tick}
+	var observation := {"direction":offset, "distance":distance, "in_attack_range":in_attack_range, "attack_ready":attack_available, "combo_ready":combo_ready, "special_ready":special_available, "in_special_range":distance <= _rival_special_range(fighter), "projectile_ready":projectile_available, "in_projectile_range":distance >= AI_PROJECTILE_MIN_RANGE and distance <= 370.0, "opponent_attacking":target_attacking, "opponent_recovering":target_recovering, "tick":simulation_tick}
 	var decision: Dictionary = ai_red_agent.decide(observation)
+	_record_ai_decision("red", "combat_action", _combatant_for_node(rival), target, distance, ai_red_agent, decision)
 	if bool(decision.ranged) and projectile_available:
 		_rival_ranged_attack()
 		return
@@ -1703,6 +1726,7 @@ func _update_team_combatants(delta: float) -> void:
 				"support_ready": support_ready,
 				"tick": simulation_tick
 			})
+			_record_ai_decision(str(combatant.team), "ally_support", combatant, ally, ally_distance, support_agent, support_decision)
 			if ally_distance > 135.0:
 				var support_speed := float(fighter_speed_for_combatant(combatant)) * 0.62
 				node.position += ally_offset.normalized() * support_speed * delta
@@ -2184,7 +2208,7 @@ func _update_rival(delta: float) -> void:
 		pass
 	elif (rival_status_timers.has("stagger") or rival_status_timers.has("interrupt") or rival_status_timers.has("root") or rival_status_timers.has("blind")):
 		pass
-	elif not can_strike and distance > 42.0:
+	elif distance > 42.0 and (not can_strike or ai_only_mode and ai_red_agent != null and str(ai_red_agent.style_id) == "long_range" and distance < AI_PROJECTILE_MIN_RANGE):
 		var enemy_speed := ENEMY_SPEED
 		var movement: Vector2 = offset.normalized()
 		if ai_only_mode:
@@ -2194,6 +2218,7 @@ func _update_rival(delta: float) -> void:
 				mobility_multiplier *= float(class_catalog[str(rival_fighter.class_id)].special_mechanic.speed_multiplier)
 			var movement_observation := {"direction":offset, "distance":distance, "in_attack_range":can_strike, "attack_ready":rival_attack_cd <= 0.0, "opponent_attacking":player_attack_flash > 0.0, "opponent_recovering":player_hitstun_timer > 0.0 or player_knockdown_timer > 0.0, "tick":simulation_tick}
 			var movement_decision: Dictionary = ai_red_agent.decide(movement_observation)
+			_record_ai_decision("red", "movement", _combatant_for_node(rival), target, distance, ai_red_agent, movement_decision)
 			var run_multiplier := float(rival_fighter.get("run_multiplier", 1.6)) if bool(movement_decision.run) else 1.0
 			enemy_speed = float(rival_fighter.speed) * mobility_multiplier * run_multiplier
 			enemy_speed *= 0.55 if rival_status_timers.has("slow") else 1.0

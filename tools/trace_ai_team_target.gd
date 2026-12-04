@@ -15,6 +15,7 @@ func _run() -> void:
 	var arena = load("res://scenes/arena.tscn").instantiate()
 	arena.telemetry_enabled = false
 	arena.combat_benchmark_fast_mode = true
+	arena.ai_decision_trace_enabled = true
 	arena.set_process(false)
 	arena.set_physics_process(false)
 	root.add_child(arena)
@@ -29,12 +30,12 @@ func _run() -> void:
 	]
 	for config in matchup:
 		matches.append(await _trace_match(arena, roster, config))
-	var report := {"schema_version":1, "simulation":"fixed_60_hz", "agent_seed":2026, "style":"long_range", "team_size":2, "max_ticks":MAX_TICKS, "matches":matches}
+	var report := {"schema_version":1, "simulation":"fixed_60_hz", "agent_seed":2026, "style":"long_range", "team_size":2, "max_ticks":MAX_TICKS, "decision_columns":["tick", "side", "phase", "actor_id", "actor_team", "target_id", "target_team", "distance", "rng_state", "move_xy", "run", "attack", "special", "ranged", "guard", "support", "toward_target_xy"], "matches":matches}
 	var output := FileAccess.open("res://.agent/evidence/ai-team-nearest-target-trace-v1.json", FileAccess.WRITE)
 	assert(output != null, "could not write team target trace")
 	output.store_string(JSON.stringify(report, "\t") + "\n")
 	output.close()
-	print("ai_team_target_trace: %s" % JSON.stringify(matches.map(func(item: Dictionary) -> Dictionary: return {"match":item.name, "winner":item.winner, "ticks":item.ticks, "blue":item.blue_totals, "red":item.red_totals, "event_count":item.events.size()})))
+	print("ai_team_target_trace: %s" % JSON.stringify(matches.map(func(item: Dictionary) -> Dictionary: return {"match":item.name, "winner":item.winner, "ticks":item.ticks, "blue":item.blue_totals, "red":item.red_totals, "close_range_disengages":item.close_range_disengages, "event_count":item.events.size()})))
 	arena.queue_free()
 	quit(0)
 
@@ -56,6 +57,7 @@ func _trace_match(arena, roster: Array, config: Dictionary) -> Dictionary:
 	arena.simulation_tick = 0
 	arena.command_log.clear()
 	arena.particles.clear()
+	arena.ai_decision_trace.clear()
 	var previous_metrics: Dictionary = arena.match_telemetry.duplicate(true)
 	var events: Array[Dictionary] = []
 	var snapshots: Array[Dictionary] = []
@@ -76,6 +78,15 @@ func _trace_match(arena, roster: Array, config: Dictionary) -> Dictionary:
 			snapshots.append(_snapshot(arena))
 	var blue_total: float = arena._team_total_health(arena.player_team)
 	var red_total: float = arena._team_total_health(arena.rival_team)
+	var close_range_disengages := 0
+	for decision in arena.ai_decision_trace:
+		if str(decision[1]) != "red" or str(decision[2]) != "movement" or float(decision[7]) >= 145.0:
+			continue
+		var intent := Vector2(float(decision[9][0]), float(decision[9][1]))
+		var toward := Vector2(float(decision[16][0]), float(decision[16][1]))
+		if intent.dot(toward) < -0.5:
+			close_range_disengages += 1
+	assert(close_range_disengages > 0, "red long-range leader should record at least one close-range disengagement")
 	return {
 		"name":str(config.name),
 		"blue_creature":str(roster[int(config.blue)].id),
@@ -87,6 +98,8 @@ func _trace_match(arena, roster: Array, config: Dictionary) -> Dictionary:
 		"blue_totals":{"team_hp":snappedf(blue_total, 0.001), "healing":snappedf(float(arena.match_telemetry.blue_healing), 0.001), "support_actions":int(arena.match_telemetry.blue_support_actions), "projectile_starts":int(arena.match_telemetry.blue_projectile_starts), "projectile_hits":int(arena.match_telemetry.blue_projectile_hits), "attack_starts":int(arena.match_telemetry.blue_attack_starts), "hits":int(arena.match_telemetry.blue_hits)},
 		"red_totals":{"team_hp":snappedf(red_total, 0.001), "healing":snappedf(float(arena.match_telemetry.red_healing), 0.001), "support_actions":int(arena.match_telemetry.red_support_actions), "projectile_starts":int(arena.match_telemetry.red_projectile_starts), "projectile_hits":int(arena.match_telemetry.red_projectile_hits), "attack_starts":int(arena.match_telemetry.red_attack_starts), "hits":int(arena.match_telemetry.red_hits)},
 		"final_hash":arena._simulation_state_hash(),
+		"close_range_disengages":close_range_disengages,
+		"agent_decisions":arena.ai_decision_trace.duplicate(true),
 		"events":events,
 		"snapshots":snapshots
 	}
