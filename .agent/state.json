@@ -22,7 +22,8 @@
     "exploration.grove_slice",
     "arena.class_signature_mechanics",
     "arena.authored_idle_animation",
-    "arena.dual_species_idle_animations"
+    "arena.dual_species_idle_animations",
+    "arena.four_species_idle_animations"
   ],
   "pending_tasks": [
     "arena.vertical_slice",
@@ -35,7 +36,7 @@
     "Pillow 10.2.0 for sprite separation"
   ],
   "last_checkpoint": "814111b",
-  "next_action": "Continue arena.vertical_slice: author species-specific locomotion/attack animations and improve combat anticipation/recovery and effects; then validate the whole art/audio slice against acceptance criteria.",
+  "next_action": "Continue arena.vertical_slice: author distinct species-specific locomotion and combat anticipation/impact/recovery states, then add effects/audio and compare the complete arena slice against the art-quality criteria.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -43,7 +44,8 @@
     "deterministic regeneration of class and elemental fusion catalogs (two runs, identical SHA-256)",
     "make test (Godot import; arena with authored idle frames, class mechanics, exploration and scene flow; asset and content validators)",
     "Godot/OpenGL capture of authored fox idle animation at 1280x720; visually inspected",
-    "make test after integrating fox and badger idle strips"
+    "make test after integrating fox and badger idle strips",
+    "Godot/OpenGL captures for all four animated roster creatures at 1280x720; individually inspected"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -56,7 +58,8 @@
     "arena_smoke: roster, combat/fusions/statuses, XP profile save-load, level-10 evolutions, AI, dash immunity, hitboxes, animation states and rematch",
     "class_mechanics_smoke: twelve unique class signatures, representative effects and combined Elementalist+Sharpshooter range/damage tradeoff",
     "arena_smoke additionally verifies all four authored idle frames, wraparound, single-frame fallback and evolved texture slicing",
-    "arena_smoke: fox four-frame loop and wrap; badger third idle frame; roster swaps between two animated and two static species; evolved textures stay single-frame"
+    "arena_smoke: fox four-frame loop and wrap; badger third idle frame; roster swaps between two animated and two static species; evolved textures stay single-frame",
+    "asset/provenance validation: four independent four-frame idle strips match base references and pass alpha/dimension/hash checks"
   ],
   "tests_failed": [
     "Transient GDScript type inference errors, canonical fusion-name key mismatch, evolution level mismatch and autoload identifier resolution in --script were corrected; all final make test checks passed.",
@@ -75,7 +78,12 @@
     ".agent/evidence/arena-fox-idle-1280x720.png",
     ".agent/checkpoints/0009-authored-fox-idle.md",
     ".agent/evidence/arena-dual-species-animation-1280x720.png",
-    ".agent/checkpoints/0010-dual-species-idle-animations.md"
+    ".agent/checkpoints/0010-dual-species-idle-animations.md",
+    ".agent/evidence/arena-ember_fox-idle-1280x720.png",
+    ".agent/evidence/arena-moss_badger-idle-1280x720.png",
+    ".agent/evidence/arena-river_otter-idle-1280x720.png",
+    ".agent/evidence/arena-amber_beetle-idle-1280x720.png",
+    ".agent/checkpoints/0011-four-species-idle-animations.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -84,7 +92,7 @@
     "Local profile data is versioned and written through a temporary file, but it is not encrypted or suitable for online authority; server persistence and integrity protections remain future work.",
     "Current XP rewards are fixed prototype values and have not been balanced against duration or opponent strength.",
     "Class signature effects are functional and covered by a dedicated smoke test, but their values have not been balanced; the 66 class-fusion and 66 elemental-fusion behaviors are not fully implemented or validated.",
-    "Only fox and badger have authored four-frame idle loops; otter and beetle remain static, and the other required family-specific states still use single sprites/procedural transforms."
+    "All four base roster creatures have authored four-frame idle loops, but locomotion and the other required combat/interaction states remain procedural; evolved forms still use individual static sprites."
   ],
   "blockers": [],
   "content_version": "0.1.0",
@@ -105,6 +113,12 @@
     "assets/art/animation_sources/ember-fox-idle-strip.png": "00fbf59732e8e4e451aa506e70fa97347bb37a31eb8f4b6245887f9610aa6ff5",
     ".agent/evidence/arena-fox-idle-1280x720.png": "5ec78232245a51904f96e675262fcbeec8b350c784c6fd8d856b0fd73e985f13",
     "assets/art/animation_sources/moss-badger-idle-strip.png": "cbd9e7fbd1145b0d0c8fe574983157ea6fd4b22e3e1a6d149ba462e0623c4774",
-    ".agent/evidence/arena-dual-species-animation-1280x720.png": "72cb1b6ff4a6eadd5b234363bf9c725305fdde8f49d1851235b5508eb7dcb0da"
+    ".agent/evidence/arena-dual-species-animation-1280x720.png": "72cb1b6ff4a6eadd5b234363bf9c725305fdde8f49d1851235b5508eb7dcb0da",
+    "assets/art/animation_sources/river-otter-idle-strip.png": "3e76a41a47f371c2afbfd9c1ee57ad198c3707abbc2caa5bbf1d5426993eab54",
+    "assets/art/animation_sources/amber-beetle-idle-strip.png": "3ab077411742dd439345a0d3afd4cb2fac27fff080eb4616123385ff46a1349d",
+    ".agent/evidence/arena-ember_fox-idle-1280x720.png": "e09e4d32f2e4f990397719741726886fd609ce50f786b3a3c5b4a0da3621bfce",
+    ".agent/evidence/arena-moss_badger-idle-1280x720.png": "fc0ab057cac8c1457a4cc552fa5378d8d2912d961fe65db175a8d0864128e6d4",
+    ".agent/evidence/arena-river_otter-idle-1280x720.png": "7cf179184e03c992dd8975adc95dd2f2fb90cfc0aaf4f40020027112718e9bc7",
+    ".agent/evidence/arena-amber_beetle-idle-1280x720.png": "a19e7d54853bdbd8d769c75ae7caa71be9d7c5cc2744e0bf990210c05f4bcc57"
   }
 }

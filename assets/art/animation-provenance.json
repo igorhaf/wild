@@ -46,6 +46,52 @@
         "transparent_background": true,
         "integrated": true
       }
+    },
+    {
+      "asset_id": "river_otter_idle_breathing_v1",
+      "asset": "assets/art/animation_sources/river-otter-idle-strip.png",
+      "asset_sha256": "3e76a41a47f371c2afbfd9c1ee57ad198c3707abbc2caa5bbf1d5426993eab54",
+      "source_reference": "assets/creatures/river_otter.png",
+      "source_reference_sha256": "927d9d7ded16d82d3dc5e3c180d9053527e383355d27822f8c37dece6709a3f6",
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-03",
+      "prompt": "Create a production sprite strip for the exact river otter creature in the reference. Use the reference for character identity and polished pixel-art style. One horizontal row of exactly four equal square cells, transparent RGBA background, no borders, labels, panel dividers or ground/background. Show the complete same low quadruped otter in a right-facing three-quarter side view in every cell, centered consistently, with all paws on one shared baseline. Preserve the slate-blue and pale-cream fur, round blue eye, whiskers, broad webbed feet, sweeping finned tail, and swept-back translucent blue-lilac aquatic crest; keep animal anatomy, no upright humanoid pose, no extra limbs. Four-frame quiet idle breathing loop: neutral, gentle inhale in the ribcage, breath peak with subtle fin and tail drift, exhale close to neutral. Keep the body silhouette, markings and face consistent; only very small changes to chest, fin and tail. High-definition premium pixel art with crisp clusters, selective outlines, luminous cool highlights and coherent colors, readable as a small game sprite. Full transparent alpha outside the character.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "idle breathing loop"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true
+      }
+    },
+    {
+      "asset_id": "amber_beetle_idle_breathing_v1",
+      "asset": "assets/art/animation_sources/amber-beetle-idle-strip.png",
+      "asset_sha256": "3ab077411742dd439345a0d3afd4cb2fac27fff080eb4616123385ff46a1349d",
+      "source_reference": "assets/creatures/amber_beetle.png",
+      "source_reference_sha256": "8566b647bd95bcc4a94982bc628d587cf8e0e72a455af22c7433777111b3f0e2",
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-03",
+      "prompt": "Create a production sprite strip for the exact amber beetle creature shown in the reference image. Use the reference for its identity and polished pixel-art style. One horizontal row of exactly 4 equal square cells, genuinely transparent RGBA outside the beetle, no borders, labels, panel dividers or background. Show the complete same low six-legged animal in every cell, in the same right-facing three-quarter side view, consistently centered and grounded with all six feet on a shared baseline. Preserve the large faceted amber-gold carapace, dark brown underbody, broad low beetle anatomy, paired crystal horns and small pale highlights; no humanoid posture, no extra limbs, no new wings or mandibles. Four-frame subtle idle breathing loop: neutral stance, slight rise through the thorax, tiny relaxed peak with crystal horns catching a small glint, exhale returning near neutral. Keep silhouette and panel geometry consistent; no locomotion, only subtle breathing and specular changes. High-definition premium pixel art, hand-crafted clusters, clean selective outlines, rich amber palette, readable at small game scale, matching the reference's detailed finish. Full alpha transparency beyond the creature.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "idle breathing loop"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true
+      }
     }
   ]
 }

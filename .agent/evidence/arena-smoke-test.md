@@ -95,4 +95,11 @@ As imagens confirmam legibilidade do HUD e silhuetas distintas nos três tamanho
 - Brambleback agora usa sua própria tira de quatro quadros no rival da arena. Escala diferente preserva a silhueta larga; raposa e texugo alternam quadros independentemente conforme o próprio estado/tempo. Lontra e besouro continuam sem tiras e mantêm textura estática.
 - `arena_smoke` verifica o frame ocioso do texugo, os quadros de respiração da raposa, retorno ao frame 0 e troca entre os personagens animados e estáticos. `make test`: PASS.
 - Captura real Godot/OpenGL a 1280×720: `.agent/evidence/arena-dual-species-animation-1280x720.png`, SHA-256 `72cb1b6ff4f6eadd5b234363bf9c725305fdde8f49d1851235b5508eb7dcb0da`; inspeção confirma leitura das duas silhuetas e escala do texugo junto ao HUD.
-- Tiras ainda são somente idle e seus movimentos são sutis. Locomoção/ataque por espécie, duas espécies sem animação e os demais estados obrigatórios continuam pendentes.
+- Na primeira integração, as tiras cobriam somente raposa e texugo. O complemento mais recente abaixo cobre as quatro espécies durante Idle; locomoção/ataque por espécie e os demais estados obrigatórios continuam pendentes.
+
+## Complemento — Idle para as quatro espécies jogáveis (2026-12-03)
+
+- Foram acrescentadas tiras RGBA independentes para Rill (lontra) e Gilt (besouro); o registro de proveniência passou a validar os quatro recursos e seus sprites-base. Escala própria permanece para cada criatura, e `arena_smoke` seleciona as quatro folhas de animação sem afetar sprites de evolução.
+- `make test`: PASS (importação, quatro smoke tests, hash/alpha/dimensão/proveniência das quatro folhas, validação de conteúdo).
+- Capturas reais Godot/OpenGL 1280×720, revisadas por espécie: `arena-ember_fox-idle-1280x720.png` (`e09e4d32f2e4f990397719741726886fd609ce50f786b3a3c5b4a0da3621bfce`), `arena-moss_badger-idle-1280x720.png` (`fc0ab057cac8c1457a4cc552fa5378d8d2912d961fe65db175a8d0864128e6d4`), `arena-river_otter-idle-1280x720.png` (`7cf179184e03c992dd8975adc95dd2f2fb90cfc0aaf4f40020027112718e9bc7`) e `arena-amber_beetle-idle-1280x720.png` (`a19e7d54853bdbd8d769c75ae7caa71be9d7c5cc2744e0bf990210c05f4bcc57`).
+- A inspeção mostra o elenco inteiro integrado e reconhecível. Os quadros respiratórios continuam discretos e não há frames produzidos para corrida, ataque, defesa, esquiva ou outros estados requeridos.

@@ -62,8 +62,7 @@ func _run() -> void:
 	assert(not arena.player_is_evolved and arena.player_sprite.texture.resource_path.ends_with("moss-badger-idle-strip.png") and arena.player_sprite.hframes == 4, "V should return to the badger's animated base form")
 	for _index in range(3):
 		arena._cycle_player_creature()
-		var expected_frames := 4 if arena.player_species_index == 0 else 1
-		assert(arena.player_sprite.hframes == expected_frames, "roster selection should switch between authored and static textures")
+		assert(arena.player_sprite.hframes == 4, "all four base roster creatures should load their authored idle sheets")
 	assert(arena.player_species_index == 0, "roster should cycle through all four creatures")
 	assert(arena.player_sprite.hframes == 4, "cycling back to the fox should restore its animation sheet")
 	while arena.profile_store.level_for("ember_fox") < 10:

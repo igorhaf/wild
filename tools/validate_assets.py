@@ -49,7 +49,7 @@ def main() -> None:
         assert image.getchannel("A").getbbox(), f"{asset['path']} is fully transparent"
         assert (ROOT / asset["reference"]).is_file()
     animation = json.loads((ROOT / "assets/art/animation-provenance.json").read_text())
-    assert len(animation["assets"]) == 2
+    assert len(animation["assets"]) == 4
     for entry in animation["assets"]:
         animation_path = ROOT / entry["asset"]
         animation_image = Image.open(animation_path)
