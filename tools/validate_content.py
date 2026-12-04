@@ -35,6 +35,7 @@ def main() -> None:
     fusion_data = read("content/fusions.generated.json")
     combat_tuning = read("content/combat_tuning.json")
     tournament_rules = read("content/tournament_rules.json")
+    progression_rules = read("content/progression_rules.json")
     classes, elements = class_data["classes"], element_data["elements"]
     class_fusions, element_fusions = fusion_data["class_fusions"], fusion_data["element_fusions"]
     validate_unique_ids(classes, "class")
@@ -145,6 +146,14 @@ def main() -> None:
     assert not tournament_rules["progression"]["normalize_stats"]
     assert not tournament_rules["progression"]["ranked_rating_changes"]
     assert not tournament_rules["progression"]["xp_rewards"]
+    assert progression_rules["schema_version"] == 1 and progression_rules["max_level"] == 100
+    assert progression_rules["xp_curve"] == {
+        "base": 75,
+        "linear": 25,
+        "quadratic": 8,
+        "rounding": "nearest_integer",
+    }
+    assert progression_rules["formula"] == "round(base + linear * L + quadratic * L^2)"
     assert set(tournament_rules["result_record"]["required_fields"]) == {
         "rules_id", "rules_version", "rules_sha256", "seed", "participants", "matches", "champion_id"
     }

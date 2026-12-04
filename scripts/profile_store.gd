@@ -5,10 +5,12 @@ const MAX_LEVEL := 100
 
 var save_path := "user://anima_wilds_profile.json"
 var creatures: Dictionary = {}
+var xp_curve := {"base":75.0, "linear":25.0, "quadratic":8.0}
 
 
 func _init(path: String = "user://anima_wilds_profile.json") -> void:
 	save_path = path
+	_load_xp_curve()
 	_load()
 
 
@@ -25,7 +27,26 @@ func level_for(creature_id: String) -> int:
 func xp_to_next(level: int) -> int:
 	if level >= MAX_LEVEL:
 		return 0
-	return 30 + level * 5
+	var bounded_level := maxi(1, level)
+	var value := float(xp_curve.base) + float(xp_curve.linear) * float(bounded_level) + float(xp_curve.quadratic) * float(bounded_level * bounded_level)
+	return roundi(value)
+
+
+func _load_xp_curve() -> void:
+	var file := FileAccess.open("res://content/progression_rules.json", FileAccess.READ)
+	if file == null:
+		push_warning("Progression rules are unavailable; using the specification curve defaults.")
+		return
+	var parsed: Variant = JSON.parse_string(file.get_as_text())
+	if not parsed is Dictionary or int(parsed.get("schema_version", 0)) != 1 or not parsed.get("xp_curve", {}) is Dictionary:
+		push_warning("Progression rules are invalid; using the specification curve defaults.")
+		return
+	var candidate: Dictionary = parsed.xp_curve
+	for key in ["base", "linear", "quadratic"]:
+		if not candidate.has(key) or not is_finite(float(candidate.get(key, -1.0))) or float(candidate.get(key, -1.0)) < 0.0:
+			push_warning("Progression XP curve is invalid; using the specification curve defaults.")
+			return
+	xp_curve = {"base":float(candidate.base), "linear":float(candidate.linear), "quadratic":float(candidate.quadratic)}
 
 
 func grant_xp(creature_id: String, amount: int) -> Dictionary:
