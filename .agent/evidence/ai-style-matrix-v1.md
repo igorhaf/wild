@@ -1,29 +1,24 @@
-# Matriz AI-only: projeção comum e schema de 15 dimensões v17
+# Matriz AI-only: capacidade unificada por loadout v18
 
 Data: 2026-12-04
 
 Relatório: `ai-style-matrix-v1.json`
-SHA-256: `e6ac3f28e9e5d25de4a4997fa203fd038cc4a6dbe9fd4649b484b44963bfede3`
+SHA-256: `5dd3fb1656968b124fe8f4733ae6636d1f2b2e2391ea1f1609b0a351bbb2af0e`
 
-## Mudança técnica desta unidade
+## Integração exercitada
 
-Os normalizadores parciais de classe e criatura agora compartilham `CompetitiveCapacity.project`, uma projeção determinística bounded water-filling. Um schema experimental foi acrescentado para as 15 dimensões da especificação com 45 pontos (rating neutro 3 por dimensão), bindings de fonte, intervalos, direções e efeitos runtime previstos. O smoke verifica o vetor neutro, trades especializados, limites e conservação exata.
-
-O schema unificado **não está integrado ao runtime por loadout**. Esta matriz continua usando dois pools independentes: classe 15 pontos e criatura 30 pontos. A projeção comum refatorada preserva esse comportamento parcial; cura, sinergias e passivos não foram ativados no combate.
+A matriz AI-only agora projeta um vetor único de 15 dimensões e 45 pontos para cada lutador, com origem em espécie, classe, elemento e respectivas fusões. O vetor alimenta vida, energia e economia, força, velocidade, mobilidade, defesa, alcance, controle, recuperação, DPS, combo, invulnerabilidade, cura, sinergias e passivos. O orçamento legado de classe (15) e de criatura (30) fica desativado nesta matriz. O smoke focal testa os mapeamentos de runtime e ambos os lados. Equipamentos e progressão ainda não são fontes do vetor; o modo competitivo do cliente ainda não usa estes loadouts.
 
 ## Amostra e diagnóstico
 
-432/432 partidas completas, zero pendentes: 288 duelos e 144 partidas em equipe. Duas execuções geraram JSON idêntico, SHA-256 `e6ac3f28e9e5d25de4a4997fa203fd038cc4a6dbe9fd4649b484b44963bfede3`.
+- 432/432 partidas completas: 288 duelos e 144 lutas 2v2, sem timeout ou resultado pendente.
+- Duelos: 168 vitórias vermelhas, 120 azuis.
+- Equipes: 92 vitórias vermelhas, 52 azuis; 158 ações de suporte e 1825.656972 HP curados.
+- Espelhos laterais: 112 invariantes e 32 divergentes em 144 pares.
+- O placar e os espelhos são sinais diagnósticos; não aprovam equilíbrio nem gate competitivo.
 
-- Duelos: 168 vitórias vermelhas e 120 azuis.
-- Equipes: 85 vitórias vermelhas e 59 azuis; 169 ações de suporte, 1971.544 HP curados.
-- Espelhos laterais: 108 invariantes e 36 divergentes em 144 pares.
-- Alertas Wilson não ajustados: 26.
-
-O viés vermelho persiste; a matriz é diagnóstica, não prova de balanço ou gate.
+Duas execuções completas produziram JSON byte a byte idêntico, SHA-256 `5dd3fb1656968b124fe8f4733ae6636d1f2b2e2391ea1f1609b0a351bbb2af0e`. A matriz de schema/projeção v17 foi preservada em `ai-style-matrix-v17.md/json` (JSON SHA-256 `e6ac3f28e9e5d25de4a4997fa203fd038cc4a6dbe9fd4649b484b44963bfede3`).
 
 ## Verificação e limites
 
-`competitive_capacity_smoke`, `class_mechanics_smoke`, `validate_content.py` e `make test` passaram. O smoke dedicado confirma as 15 chaves exatas, rating neutro preservado, projeção 45 pontos, limites e determinismo. A matriz v16 foi preservada em `ai-style-matrix-v16.md/json`.
-
-Próximo: gerar fontes reais por combinação espécie/classe/elemento/fusão, aplicar o vetor unificado a ambos os lados e provar cada efeito no runtime; depois criar modo competitivo com loadouts emprestados. A especificação integral, 100.000 partidas e todos os gates continuam pendentes.
+`make test`, `competitive_capacity_smoke`, `unified_capacity_runtime_smoke`, `validate_assets.py`, `validate_content.py` e duas execuções de `make benchmark-styles` passaram. O smoke verifica ratings 1–5, soma exata de 45 por combatente, efeitos de fusões, combate, cura, energia e hash estável. A integração está limitada ao laboratório AI-only com o elenco atual. Ainda faltam sources de equipamento/progressão, loadouts emprestados nas modalidades competitivas do cliente, estratificação completa, 100.000 combates, aprovação de balanceamento e gates integrais da especificação.

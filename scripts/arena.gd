@@ -31,6 +31,7 @@ var player_species_index := 0
 var profile_path := "user://anima_wilds_profile.json"
 var profile_store
 var arena_roster: Array = []
+var _base_arena_roster: Array = []
 var player_team: Array[Dictionary] = []
 var rival_team: Array[Dictionary] = []
 var all_combatants: Array[Dictionary] = []
@@ -81,6 +82,7 @@ var element_fused := false
 var rival_class_fused := false
 var rival_element_fused := false
 var class_capacity_normalization_enabled := false
+var unified_capacity_normalization_enabled := false
 var player_is_evolved := false
 var player_facing := 1.0
 var player_is_moving := false
@@ -231,7 +233,8 @@ func _load_combat_content() -> void:
 	element_catalog = _index_content(element_data.get("elements", []))
 	class_fusion_catalog = _index_content(fusion_data.get("class_fusions", []))
 	element_fusion_catalog = _index_content(fusion_data.get("element_fusions", []))
-	if class_capacity_normalization_enabled:
+	_base_arena_roster = arena_roster.duplicate(true)
+	if class_capacity_normalization_enabled and not unified_capacity_normalization_enabled:
 		for index in arena_roster.size():
 			arena_roster[index] = _normalize_creature_profile(arena_roster[index])
 	var game_state := get_node_or_null("/root/GameState")
@@ -284,6 +287,8 @@ func _current_element_fusion() -> Dictionary:
 
 func _current_class_stats() -> Dictionary:
 	var fighter := _current_fighter()
+	if unified_capacity_normalization_enabled and fighter.has("_competitive_class_stats"):
+		return fighter._competitive_class_stats
 	if class_fused:
 		return _class_stats_with_capacity(_current_class_fusion().stats)
 	return _class_stats_with_capacity(class_catalog[fighter.class_id].stats)
@@ -311,6 +316,30 @@ func _class_stats_with_capacity(stats: Dictionary) -> Dictionary:
 	assert(is_equal_approx(float(projection.total), target_total), "class attribute budget must be exactly conserved")
 	class_capacity_cache[cache_key] = normalized
 	return normalized
+
+
+func _class_stats_for_fighter(fighter: Dictionary) -> Dictionary:
+	if unified_capacity_normalization_enabled and fighter.has("_competitive_class_stats"):
+		return fighter._competitive_class_stats
+	return _class_stats_with_capacity(class_catalog[str(fighter.class_id)].stats)
+
+
+func _capacity_output_value(dimension: String, rating: float, rules: Dictionary) -> float:
+	var effect: Dictionary = rules.runtime_effects[dimension]
+	var output_range: Dictionary = effect.get("output_range", rules.source_ranges[dimension])
+	var fraction := (rating - float(rules.minimum_rating)) / (float(rules.maximum_rating) - float(rules.minimum_rating))
+	if str(rules.directions.get(dimension, "higher_is_better")) == "lower_is_better":
+		fraction = 1.0 - fraction
+	return lerpf(float(output_range.minimum), float(output_range.maximum), fraction)
+
+
+func _capacity_runtime_multiplier(dimension: String, rating: float, rules: Dictionary) -> float:
+	var effect: Dictionary = rules.runtime_effects[dimension]
+	var change_per_point := float(effect.get("change_per_point", effect.get("economy_change_per_point", 0.0)))
+	var minimum_multiplier := float(effect.get("minimum_multiplier", effect.get("minimum_economy_multiplier", 1.0)))
+	var maximum_multiplier := float(effect.get("maximum_multiplier", effect.get("maximum_economy_multiplier", 1.0)))
+	var multiplier := 1.0 + (rating - float(rules.neutral_rating)) * change_per_point
+	return clampf(multiplier, minimum_multiplier, maximum_multiplier)
 
 
 func _normalize_creature_profile(profile: Dictionary) -> Dictionary:
@@ -415,6 +444,127 @@ func _creature_capacity_rating(profile: Dictionary, attribute_id: String) -> flo
 	return float(ratings.get(attribute_id, 0.0))
 
 
+func _prepare_unified_capacity_roster(blue_index: int, red_index: int, blue_class_id: String, red_class_id: String, blue_element_id: String, red_element_id: String, blue_class_fusion: Dictionary = {}, red_class_fusion: Dictionary = {}, blue_element_fusion: Dictionary = {}, red_element_fusion: Dictionary = {}) -> void:
+	assert(unified_capacity_normalization_enabled, "unified loadout preparation requires the unified capacity mode")
+	arena_roster = _base_arena_roster.duplicate(true)
+	for index in arena_roster.size():
+		var fighter: Dictionary = arena_roster[index]
+		var class_fusion: Dictionary = {}
+		var element_fusion: Dictionary = {}
+		if index == blue_index:
+			fighter.class_id = blue_class_id
+			fighter.element_id = blue_element_id
+			class_fusion = blue_class_fusion
+			element_fusion = blue_element_fusion
+		elif index == red_index:
+			fighter.class_id = red_class_id
+			fighter.element_id = red_element_id
+			class_fusion = red_class_fusion
+			element_fusion = red_element_fusion
+		if not class_fusion.is_empty():
+			fighter.class_partner_id = str(class_fusion.components[1])
+		if not element_fusion.is_empty():
+			fighter.element_partner_id = str(element_fusion.components[1])
+		arena_roster[index] = _normalize_unified_loadout(fighter, class_fusion, element_fusion)
+
+
+func _normalize_unified_loadout(profile: Dictionary, class_fusion: Dictionary = {}, element_fusion: Dictionary = {}) -> Dictionary:
+	var class_data: Dictionary = class_fusion if not class_fusion.is_empty() else class_catalog[str(profile.class_id)]
+	var element_data: Dictionary = element_fusion if not element_fusion.is_empty() else element_catalog[str(profile.element_id)]
+	var class_stats: Dictionary = class_data.stats.duplicate(true)
+	var mechanics: Array = class_fusion.special_mechanics if not class_fusion.is_empty() else [class_data.special_mechanic]
+	var statuses: Array = element_fusion.status_effects if not element_fusion.is_empty() else [str(element_data.status)]
+	var passive_ids: Array = combat_tuning.unified_competitive_capacity.get("passive_mechanic_ids", [])
+	var passive_score := 0.0
+	for mechanic in mechanics:
+		if str(mechanic.id) in passive_ids:
+			passive_score += 1.0
+	var attack_profile: Dictionary = profile.attack_profile
+	var combo_profile: Dictionary = profile.combo_profile
+	var special_cycle := float(_energy_rules().special_cost) / maxf(float(_energy_rules().regeneration_per_second), 0.000001)
+	var class_attack_source := float(class_stats.get("attack", 3.0))
+	var strength_source := float(profile.base_damage) + (class_attack_source - 3.0) * 0.5
+	var class_attack_multiplier := 1.0 + (class_attack_source - 3.0) * 0.035
+	var dps_source := float(profile.base_damage) * class_attack_multiplier / maxf(float(attack_profile.duration), 0.000001) + float(profile.special_damage) * class_attack_multiplier / maxf(special_cycle, 0.000001)
+	var synergy_score := float(maxi(1, mechanics.size()) * maxi(1, statuses.size()))
+	var source_values := {
+		"life":float(profile.max_hp),
+		"energy":float(profile.get("max_energy", _energy_rules().maximum_energy)),
+		"strength":strength_source,
+		"speed":float(profile.speed),
+		"mobility":float(class_stats.get("mobility", 3.0)),
+		"defense":float(class_stats.get("defense", 3.0)),
+		"reach":float(profile.reach),
+		"control":float(class_stats.get("control", 3.0)),
+		"recovery":_creature_capacity_source_value(profile, "recovery"),
+		"dps":dps_source,
+		"combo_potential":_creature_capacity_source_value(profile, "combo_potential"),
+		"invulnerability":_creature_capacity_source_value(profile, "invulnerability"),
+		"healing":float(class_stats.get("support", 3.0)),
+		"synergies":synergy_score,
+		"passives":passive_score
+	}
+	var rules: Dictionary = combat_tuning.unified_competitive_capacity
+	var raw_ratings: Dictionary = CompetitiveCapacityScript.source_ratings(source_values, rules)
+	var projection: Dictionary = CompetitiveCapacityScript.project(raw_ratings, rules)
+	var ratings: Dictionary = projection.ratings
+	var adjusted := profile.duplicate(true)
+	var unified_class_stats := class_stats.duplicate(true)
+	var effects: Dictionary = rules.runtime_effects
+	for dimension in rules.dimensions:
+		var key := str(dimension)
+		var rating := float(ratings[key])
+		var effect: Dictionary = effects[key]
+		var output_value := _capacity_output_value(key, rating, rules)
+		match key:
+			"life":
+				adjusted.max_hp = output_value
+			"energy":
+				adjusted.max_energy = output_value
+				var multiplier := 1.0 + (rating - float(rules.neutral_rating)) * float(effect.economy_change_per_point)
+				adjusted.competitive_unified_energy_multiplier = clampf(multiplier, float(effect.minimum_economy_multiplier), float(effect.maximum_economy_multiplier))
+			"strength":
+				adjusted.base_damage = output_value
+				unified_class_stats.attack = 3.0
+			"speed":
+				adjusted.speed = output_value
+			"mobility":
+				unified_class_stats.mobility = rating
+			"defense":
+				unified_class_stats.defense = rating
+			"reach":
+				adjusted.reach = output_value
+			"control":
+				unified_class_stats.control = rating
+			"recovery":
+				var adjusted_attack: Dictionary = adjusted.attack_profile.duplicate(true)
+				adjusted_attack.duration = float(adjusted_attack.windup) + float(adjusted_attack.impact) + output_value
+				adjusted.attack_profile = adjusted_attack
+			"dps", "invulnerability", "synergies", "passives":
+				adjusted["competitive_unified_%s_multiplier" % key] = _capacity_runtime_multiplier(key, rating, rules)
+			"combo_potential":
+				var adjusted_combo: Dictionary = adjusted.combo_profile.duplicate(true)
+				var damage_scaling: Array = adjusted_combo.damage_scaling.duplicate()
+				var first_hit_damage := float(damage_scaling[0])
+				var later_hit_damage := 0.0
+				for hit_index in range(1, damage_scaling.size()):
+					later_hit_damage += float(damage_scaling[hit_index])
+				var target_total := output_value / (1.0 + float(adjusted_combo.chain_window))
+				var later_multiplier := maxf(0.0, target_total - first_hit_damage) / maxf(later_hit_damage, 0.000001)
+				for hit_index in range(1, damage_scaling.size()):
+					damage_scaling[hit_index] = float(damage_scaling[hit_index]) * later_multiplier
+				adjusted_combo.damage_scaling = damage_scaling
+				adjusted.combo_profile = adjusted_combo
+			"healing":
+				unified_class_stats.support = rating
+	adjusted["_competitive_capacity_ratings"] = ratings.duplicate(true)
+	adjusted["_competitive_capacity_source_values"] = source_values
+	unified_class_stats["_capacity_passive_multiplier"] = float(adjusted.get("competitive_unified_passives_multiplier", 1.0))
+	adjusted["_competitive_class_stats"] = unified_class_stats
+	assert(is_equal_approx(float(projection.total), float(rules.total_points)), "unified loadout capacity must conserve the 15-dimension budget")
+	return adjusted
+
+
 func _active_class_mechanics() -> Array:
 	var component_ids: Array = []
 	if class_fused:
@@ -449,7 +599,8 @@ func _class_attack_multiplier() -> float:
 		for mechanic in _active_class_mechanics():
 			if str(mechanic.id) == "precision_mark":
 				multiplier *= float(mechanic.damage_multiplier)
-	return multiplier * float(_current_fighter().get("competitive_dps_multiplier", 1.0))
+	var fighter := _current_fighter()
+	return multiplier * float(fighter.get("competitive_dps_multiplier", 1.0)) * float(fighter.get("competitive_unified_dps_multiplier", 1.0)) * float(fighter.get("competitive_unified_synergies_multiplier", 1.0)) * float(fighter.get("competitive_unified_passives_multiplier", 1.0))
 
 
 func _class_movement_multiplier() -> float:
@@ -474,7 +625,7 @@ func _class_control_duration(duration: float, stats: Dictionary) -> float:
 	var neutral := float(tuning.get("neutral_rating", 3.0))
 	var per_point := float(tuning.get("control_duration_change_per_point", 0.05))
 	var multiplier := clampf(1.0 + (float(stats.get("control", neutral)) - neutral) * per_point, float(tuning.get("minimum_effect_multiplier", 0.8)), float(tuning.get("maximum_effect_multiplier", 1.2)))
-	return duration * multiplier
+	return duration * multiplier * float(stats.get("_capacity_passive_multiplier", 1.0))
 
 
 func _class_healing_amount(amount: float, stats: Dictionary) -> float:
@@ -482,11 +633,11 @@ func _class_healing_amount(amount: float, stats: Dictionary) -> float:
 	var neutral := float(tuning.get("neutral_rating", 3.0))
 	var per_point := float(tuning.get("support_healing_change_per_point", 0.05))
 	var multiplier := clampf(1.0 + (float(stats.get("support", neutral)) - neutral) * per_point, float(tuning.get("minimum_effect_multiplier", 0.8)), float(tuning.get("maximum_effect_multiplier", 1.2)))
-	return amount * multiplier
+	return amount * multiplier * float(stats.get("_capacity_passive_multiplier", 1.0))
 
 
 func _competitive_invulnerability_multiplier(fighter: Dictionary) -> float:
-	return float(fighter.get("competitive_invulnerability_multiplier", 1.0))
+	return float(fighter.get("competitive_invulnerability_multiplier", fighter.get("competitive_unified_invulnerability_multiplier", 1.0)))
 
 
 func _recovery_invulnerability_duration(fighter: Dictionary) -> float:
@@ -511,7 +662,8 @@ func _maximum_energy_for_team(team: String) -> float:
 
 
 func _energy_economy_multiplier(team: String) -> float:
-	return float(_fighter_for_energy_team(team).get("competitive_energy_multiplier", 1.0))
+	var fighter := _fighter_for_energy_team(team)
+	return float(fighter.get("competitive_energy_multiplier", fighter.get("competitive_unified_energy_multiplier", 1.0)))
 
 
 func _special_energy_cost(team: String) -> float:
@@ -692,39 +844,39 @@ func _apply_class_mechanic(mechanic: Dictionary, target_hit: bool, target: Dicti
 	var target_actor := target if not target.is_empty() else _combatant_for_node(rival)
 	var target_statuses := _status_timers_for_combatant(target_actor)
 	match str(mechanic.id):
-			"impact_surge":
-				if target_hit:
-					_damage_combatant(target_actor, float(mechanic.bonus_damage), float(mechanic.knockback_bonus) / 18.0, 0.16, "heavy", player.position)
-			"guard_pulse":
-				player_status_timers["armor"] = float(mechanic.duration)
-			"precision_mark":
-				if target_hit:
-					target_statuses["reveal"] = _class_control_duration(float(mechanic.reveal_duration), _current_class_stats())
-			"attunement":
-				player_status_timers["attuned"] = float(mechanic.duration)
-				special_cd = maxf(0.0, special_cd - float(mechanic.cooldown_refund))
-			"renewal_pulse":
-				var previous_player_hp := player_hp
-				player_hp = minf(float(player_team[0].max_hp), player_hp + _class_healing_amount(float(mechanic.heal), _current_class_stats()))
-				_telemetry_add("blue_healing", player_hp - previous_player_hp)
-				player_status_timers.erase("burn")
-				player_status_timers.erase("slow")
-			"companion_echo":
-				if target_hit:
-					_damage_combatant(target_actor, float(mechanic.echo_damage), 0.5, 0.12, "light", player.position)
-					_spawn_burst(_combatant_position(target_actor) + Vector2(0.0, -30.0), Color("#d6e49a"), 7)
-			"momentum_rush":
-				if target_hit:
-					berserker_stacks = mini(int(mechanic.max_stacks), berserker_stacks + 1)
-			"feint_step":
-				if target_hit:
-					player.position.x = clampf(_combatant_position(target_actor).x + player_facing * float(mechanic.reposition_distance), ARENA_RECT.position.x + 25.0, ARENA_RECT.end.x - 25.0)
-					dash_invulnerability_timer = maxf(dash_invulnerability_timer, float(mechanic.invulnerability))
-			"zone_shift":
-				if target_hit:
-					target_statuses["root"] = _class_control_duration(float(mechanic.root_duration), _current_class_stats())
-			"adaptive_hide":
-				player_status_timers["adaptive"] = float(mechanic.duration)
+		"impact_surge":
+			if target_hit:
+				_damage_combatant(target_actor, float(mechanic.bonus_damage) * float(_current_fighter().get("competitive_unified_passives_multiplier", 1.0)), float(mechanic.knockback_bonus) / 18.0, 0.16, "heavy", player.position)
+		"guard_pulse":
+			player_status_timers["armor"] = float(mechanic.duration)
+		"precision_mark":
+			if target_hit:
+				target_statuses["reveal"] = _class_control_duration(float(mechanic.reveal_duration), _current_class_stats())
+		"attunement":
+			player_status_timers["attuned"] = float(mechanic.duration)
+			special_cd = maxf(0.0, special_cd - float(mechanic.cooldown_refund))
+		"renewal_pulse":
+			var previous_player_hp := player_hp
+			player_hp = minf(float(player_team[0].max_hp), player_hp + _class_healing_amount(float(mechanic.heal), _current_class_stats()))
+			_telemetry_add("blue_healing", player_hp - previous_player_hp)
+			player_status_timers.erase("burn")
+			player_status_timers.erase("slow")
+		"companion_echo":
+			if target_hit:
+				_damage_combatant(target_actor, float(mechanic.echo_damage) * float(_current_fighter().get("competitive_unified_passives_multiplier", 1.0)), 0.5, 0.12, "light", player.position)
+				_spawn_burst(_combatant_position(target_actor) + Vector2(0.0, -30.0), Color("#d6e49a"), 7)
+		"momentum_rush":
+			if target_hit:
+				berserker_stacks = mini(int(mechanic.max_stacks), berserker_stacks + 1)
+		"feint_step":
+			if target_hit:
+				player.position.x = clampf(_combatant_position(target_actor).x + player_facing * float(mechanic.reposition_distance), ARENA_RECT.position.x + 25.0, ARENA_RECT.end.x - 25.0)
+				dash_invulnerability_timer = maxf(dash_invulnerability_timer, float(mechanic.invulnerability) * _competitive_invulnerability_multiplier(_current_fighter()))
+		"zone_shift":
+			if target_hit:
+				target_statuses["root"] = _class_control_duration(float(mechanic.root_duration), _current_class_stats())
+		"adaptive_hide":
+			player_status_timers["adaptive"] = float(mechanic.duration)
 
 
 func _status_timers_for_combatant(combatant: Dictionary) -> Dictionary:
@@ -902,12 +1054,14 @@ func _simulation_state_hash() -> String:
 			"blue": [str(blue_fighter.class_id), str(blue_fighter.class_partner_id), str(blue_fighter.element_id), str(blue_fighter.element_partner_id), class_fused, element_fused],
 			"red": [str(red_fighter.get("class_id", "")), str(red_fighter.get("class_partner_id", "")), str(red_fighter.get("element_id", "")), str(red_fighter.get("element_partner_id", "")), rival_class_fused, rival_element_fused]
 		},
-		"capacity_rules": [class_capacity_normalization_enabled, float(class_capacity.get("total_points", 15.0)), float(creature_capacity.get("total_points", 30.0))],
+		"capacity_rules": [class_capacity_normalization_enabled, unified_capacity_normalization_enabled, float(class_capacity.get("total_points", 15.0)), float(creature_capacity.get("total_points", 30.0)), float(combat_tuning.get("unified_competitive_capacity", {}).get("total_points", 45.0))],
+		"unified_capacity_rules": combat_tuning.get("unified_competitive_capacity", {}) if unified_capacity_normalization_enabled else {},
+		"capacity_profiles": arena_roster.map(func(profile: Dictionary) -> Array: return [str(profile.get("id", "")), str(profile.get("class_id", "")), str(profile.get("class_partner_id", "")), str(profile.get("element_id", "")), str(profile.get("element_partner_id", "")), profile.get("_competitive_capacity_ratings", {}), profile.get("_competitive_capacity_source_values", {}), profile.get("_competitive_class_stats", {}), float(profile.get("competitive_unified_energy_multiplier", 1.0)), float(profile.get("competitive_unified_dps_multiplier", 1.0)), float(profile.get("competitive_unified_invulnerability_multiplier", 1.0)), float(profile.get("competitive_unified_synergies_multiplier", 1.0)), float(profile.get("competitive_unified_passives_multiplier", 1.0))] if unified_capacity_normalization_enabled else []),
 		"energy": [_quantize_sim_value(player_energy), _quantize_sim_value(rival_energy), _maximum_energy_for_team("blue"), _maximum_energy_for_team("red"), float(energy_rules.get("regeneration_per_second", 8.0)), float(energy_rules.get("special_cost", 30.0))],
 		"dash_invulnerability_duration": float(combat_tuning.get("dash_invulnerability_duration", 0.22)),
 		"combat_profiles": [
-			[float(blue_fighter.get("max_hp", 0.0)), float(blue_fighter.get("max_energy", 0.0)), float(blue_fighter.get("competitive_energy_multiplier", 1.0)), float(blue_fighter.get("base_damage", 0.0)), float(blue_fighter.get("special_damage", 0.0)), float(blue_fighter.get("speed", 0.0)), float(blue_fighter.get("reach", 0.0)), float(blue_fighter.get("attack_profile", {}).get("duration", 0.0)), blue_fighter.get("combo_profile", {}).get("damage_scaling", []), float(blue_fighter.get("competitive_dps_multiplier", 1.0)), float(blue_fighter.get("competitive_invulnerability_multiplier", 1.0)), blue_fighter.get("_competitive_capacity_ratings", {})],
-			[float(red_fighter.get("max_hp", 0.0)), float(red_fighter.get("max_energy", 0.0)), float(red_fighter.get("competitive_energy_multiplier", 1.0)), float(red_fighter.get("base_damage", 0.0)), float(red_fighter.get("special_damage", 0.0)), float(red_fighter.get("speed", 0.0)), float(red_fighter.get("reach", 0.0)), float(red_fighter.get("attack_profile", {}).get("duration", 0.0)), red_fighter.get("combo_profile", {}).get("damage_scaling", []), float(red_fighter.get("competitive_dps_multiplier", 1.0)), float(red_fighter.get("competitive_invulnerability_multiplier", 1.0)), red_fighter.get("_competitive_capacity_ratings", {})]
+			[float(blue_fighter.get("max_hp", 0.0)), float(blue_fighter.get("max_energy", 0.0)), float(blue_fighter.get("competitive_energy_multiplier", 1.0)), float(blue_fighter.get("base_damage", 0.0)), float(blue_fighter.get("special_damage", 0.0)), float(blue_fighter.get("speed", 0.0)), float(blue_fighter.get("reach", 0.0)), float(blue_fighter.get("attack_profile", {}).get("duration", 0.0)), blue_fighter.get("combo_profile", {}).get("damage_scaling", []), float(blue_fighter.get("competitive_dps_multiplier", 1.0)), float(blue_fighter.get("competitive_invulnerability_multiplier", 1.0)), blue_fighter.get("_competitive_capacity_ratings", {}), blue_fighter.get("_competitive_class_stats", {})],
+			[float(red_fighter.get("max_hp", 0.0)), float(red_fighter.get("max_energy", 0.0)), float(red_fighter.get("competitive_energy_multiplier", 1.0)), float(red_fighter.get("base_damage", 0.0)), float(red_fighter.get("special_damage", 0.0)), float(red_fighter.get("speed", 0.0)), float(red_fighter.get("reach", 0.0)), float(red_fighter.get("attack_profile", {}).get("duration", 0.0)), red_fighter.get("combo_profile", {}).get("damage_scaling", []), float(red_fighter.get("competitive_dps_multiplier", 1.0)), float(red_fighter.get("competitive_invulnerability_multiplier", 1.0)), red_fighter.get("_competitive_capacity_ratings", {}), red_fighter.get("_competitive_class_stats", {})]
 		],
 		"evolved": player_is_evolved,
 		"class_fused": class_fused,
@@ -2051,7 +2205,7 @@ func _team_support_target(combatant: Dictionary) -> Dictionary:
 func _apply_team_support(provider: Dictionary, ally: Dictionary) -> void:
 	var previous_hp := _combatant_hp(ally)
 	var provider_fighter: Dictionary = arena_roster[int(provider.fighter_index)]
-	var provider_stats: Dictionary = _class_stats_with_capacity(class_catalog[str(provider_fighter.class_id)].stats)
+	var provider_stats: Dictionary = _class_stats_for_fighter(provider_fighter)
 	var healed_hp := minf(float(ally.max_hp) - previous_hp, _class_healing_amount(10.0, provider_stats))
 	if bool(ally.primary):
 		if ally.node == player:
@@ -2083,7 +2237,7 @@ func _damage_combatant(combatant: Dictionary, amount: float, knockback: float, h
 	if float(combatant.knockdown) > 0.0 or float(combatant.recovery_invulnerability) > 0.0:
 		return
 	var defender: Dictionary = arena_roster[int(combatant.fighter_index)]
-	amount *= _class_defense_multiplier(class_catalog[str(defender.class_id)].stats)
+	amount *= _class_defense_multiplier(_class_stats_for_fighter(defender))
 	combatant.hp = maxf(0.0, float(combatant.hp) - amount)
 	combatant.hitstun = hitstun
 	_apply_hitstop(impact_kind)
@@ -2932,7 +3086,7 @@ func _apply_rival_element_status(status: String) -> void:
 func _apply_rival_class_special(mechanic: Dictionary) -> void:
 	match str(mechanic.id):
 		"impact_surge":
-			_damage_player(float(mechanic.bonus_damage), rival.position, float(mechanic.knockback_bonus) / 18.0)
+			_damage_player(float(mechanic.bonus_damage) * float(arena_roster[int(rival_team[0].fighter_index)].get("competitive_unified_passives_multiplier", 1.0)), rival.position, float(mechanic.knockback_bonus) / 18.0)
 		"guard_pulse":
 			rival_status_timers["armor"] = float(mechanic.duration)
 		"precision_mark":
@@ -2947,7 +3101,7 @@ func _apply_rival_class_special(mechanic: Dictionary) -> void:
 			rival_status_timers.erase("burn")
 			rival_status_timers.erase("slow")
 		"companion_echo":
-			_damage_player(float(mechanic.echo_damage), rival.position, 0.5, 0.12)
+			_damage_player(float(mechanic.echo_damage) * float(arena_roster[int(rival_team[0].fighter_index)].get("competitive_unified_passives_multiplier", 1.0)), rival.position, 0.5, 0.12)
 		"momentum_rush":
 			rival_berserker_stacks = mini(int(mechanic.max_stacks), rival_berserker_stacks + 1)
 		"feint_step":
@@ -2969,7 +3123,7 @@ func _class_attack_multiplier_for_fighter(fighter: Dictionary) -> float:
 			multiplier *= float(mechanic.damage_multiplier)
 		if str(mechanic.id) == "precision_mark" and player_status_timers.has("reveal"):
 			multiplier *= float(mechanic.damage_multiplier)
-	return multiplier * float(fighter.get("competitive_dps_multiplier", 1.0))
+	return multiplier * float(fighter.get("competitive_dps_multiplier", 1.0)) * float(fighter.get("competitive_unified_dps_multiplier", 1.0)) * float(fighter.get("competitive_unified_synergies_multiplier", 1.0)) * float(fighter.get("competitive_unified_passives_multiplier", 1.0))
 
 
 func _rival_class_fusion(fighter: Dictionary) -> Dictionary:
@@ -2977,6 +3131,8 @@ func _rival_class_fusion(fighter: Dictionary) -> Dictionary:
 
 
 func _rival_class_stats(fighter: Dictionary) -> Dictionary:
+	if unified_capacity_normalization_enabled and fighter.has("_competitive_class_stats"):
+		return fighter._competitive_class_stats
 	if rival_class_fused:
 		return _class_stats_with_capacity(_rival_class_fusion(fighter).stats)
 	return _class_stats_with_capacity(class_catalog[str(fighter.class_id)].stats)

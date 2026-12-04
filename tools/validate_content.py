@@ -202,6 +202,8 @@ def main() -> None:
     assert set(unified_capacity["source_bindings"]) == set(unified_dimensions)
     assert set(unified_capacity["runtime_effects"]) == set(unified_dimensions)
     assert unified_capacity["directions"] == {"recovery": "lower_is_better"}
+    passive_mechanic_ids = set(unified_capacity["passive_mechanic_ids"])
+    assert passive_mechanic_ids and passive_mechanic_ids <= set(mechanic_ids), "unified passive source IDs must exist in the class mechanic catalog"
     for dimension in unified_dimensions:
         source_range = unified_capacity["source_ranges"][dimension]
         assert float(source_range["minimum"]) < float(source_range["maximum"]), f"unified {dimension} source range must have positive width"
@@ -212,6 +214,9 @@ def main() -> None:
         if "change_per_point" in effect:
             assert effect["change_per_point"] >= 0.0
             assert 0.5 <= effect["minimum_multiplier"] <= effect["maximum_multiplier"] <= 1.5
+        if "economy_change_per_point" in effect:
+            assert effect["economy_change_per_point"] >= 0.0
+            assert 0.5 <= effect["minimum_economy_multiplier"] <= effect["maximum_economy_multiplier"] <= 1.5
 
     assert tournament_rules["schema_version"] == 1 and tournament_rules["rules_version"]
     assert tournament_rules["publication"] == "public_repository"

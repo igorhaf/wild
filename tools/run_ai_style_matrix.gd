@@ -26,7 +26,8 @@ func _run() -> void:
 	var arena = load("res://scenes/arena.tscn").instantiate()
 	arena.telemetry_enabled = false
 	arena.combat_benchmark_fast_mode = true
-	arena.class_capacity_normalization_enabled = true
+	arena.class_capacity_normalization_enabled = false
+	arena.unified_capacity_normalization_enabled = true
 	arena.set_process(false)
 	arena.set_physics_process(false)
 	root.add_child(arena)
@@ -35,19 +36,7 @@ func _run() -> void:
 	arena.set_physics_process(false)
 	arena.ambience_player.stop()
 	arena.impact_player.stop()
-	var profile_capacity: Dictionary = arena.combat_tuning.creature_profile_capacity
-	for fighter in arena.arena_roster:
-		var capacity_total := 0.0
-		for attribute in profile_capacity.attributes:
-			var attribute_id := str(attribute)
-			var rating: float = arena._creature_capacity_rating(fighter, attribute_id)
-			assert(rating >= float(profile_capacity.minimum_rating) and rating <= float(profile_capacity.maximum_rating), "AI lab creature rating must respect schema bounds")
-			capacity_total += rating
-		assert(is_equal_approx(capacity_total, float(profile_capacity.total_points)), "AI lab must apply the exact creature profile budget to every roster entry")
-		for attribute_id in ["energy", "dps", "invulnerability"]:
-			var effect: Dictionary = profile_capacity.runtime_effects[attribute_id]
-			var multiplier := float(fighter["competitive_%s_multiplier" % attribute_id])
-			assert(multiplier >= float(effect.minimum_multiplier) and multiplier <= float(effect.maximum_multiplier), "AI lab runtime capacity effects must remain bounded")
+	assert(is_equal_approx(float(arena.combat_tuning.unified_competitive_capacity.total_points), 45.0), "AI lab must use the single 15-dimension budget")
 	for style_index in CombatAgentScript.SUPPORTED_STYLES.size():
 		var style_id: String = CombatAgentScript.SUPPORTED_STYLES[style_index]
 		var matchup_index := 0
@@ -129,9 +118,9 @@ func _run() -> void:
 	var class_fusion_summary := _summarize_loadout_dimension("class_fusion")
 	var element_fusion_summary := _summarize_loadout_dimension("element_fusion")
 	var anomaly_report := _build_anomaly_report({"class":class_summary, "element":element_summary, "class_element":class_element_summary, "class_fusion":class_fusion_summary, "element_fusion":element_fusion_summary})
-	var unified_capacity_preview: Dictionary = arena.combat_tuning.unified_competitive_capacity.duplicate(true)
-	unified_capacity_preview["runtime_integrated"] = false
-	unified_capacity_preview["status"] = "schema_and_projection_ready; per_loadout_runtime_mapping_pending"
+	var unified_capacity_rule: Dictionary = arena.combat_tuning.unified_competitive_capacity.duplicate(true)
+	unified_capacity_rule["runtime_integrated"] = true
+	unified_capacity_rule["status"] = "active_in_ai_only_matrix; equipment_and_progression_sources_pending"
 	for class_id in class_ids:
 		assert(int(class_summary[class_id].matches) == 24, "stratification should give each base class 24 agent bouts")
 	for element_id in element_ids:
@@ -153,14 +142,14 @@ func _run() -> void:
 		"simulation": "fixed_60_hz",
 		"agent_seed": 2026,
 		"styles": CombatAgentScript.SUPPORTED_STYLES,
-		"loadout_sampling": "base_and_cyclic_class_element_fusions; team_support_base_loadouts; separate_class_and_creature_capacity_budgets; creature_energy_reserve_and_economy_rated; no_progression_unified_capacity_healing_synergy_or_passive_budget",
+		"loadout_sampling": "base_and_cyclic_class_element_fusions; team_support_base_loadouts; unified_15_dimension_45_point_loadout_capacity; no_progression_or_equipment_strata",
 		"class_capacity_rule": {
 			"total_points": float(arena.combat_tuning.class_attribute_capacity.total_points),
 			"minimum_rating": float(arena.combat_tuning.class_attribute_capacity.minimum_rating),
 			"maximum_rating": float(arena.combat_tuning.class_attribute_capacity.maximum_rating),
 			"normalization": str(arena.combat_tuning.class_attribute_capacity.normalization),
 			"attributes": arena.combat_tuning.class_attribute_capacity.attributes,
-			"scope": "partial_class_attributes; excludes_energy_recovery_combos_invulnerability_passives_and_synergy_cost"
+			"scope": "legacy_partial_pool; disabled_in_unified_ai_matrix"
 		},
 		"creature_profile_capacity_rule": {
 			"total_points": float(arena.combat_tuning.creature_profile_capacity.total_points),
@@ -168,14 +157,14 @@ func _run() -> void:
 			"maximum_rating": float(arena.combat_tuning.creature_profile_capacity.maximum_rating),
 			"normalization": str(arena.combat_tuning.creature_profile_capacity.normalization),
 			"attributes": arena.combat_tuning.creature_profile_capacity.attributes,
-			"scope": "partial_creature_combat_profile; includes_energy_recovery_combo_dps_and_invulnerability; excludes_energy_economy_from_total_healing_synergies_and_passives"
+			"scope": "legacy_partial_pool; disabled_in_unified_ai_matrix"
 		},
-		"unified_capacity_preview": unified_capacity_preview,
+		"unified_capacity_rule": unified_capacity_rule,
 		"energy_system": {
 			"maximum_energy": float(arena.combat_tuning.energy_system.maximum_energy),
 			"regeneration_per_second": float(arena.combat_tuning.energy_system.regeneration_per_second),
 			"special_cost": float(arena.combat_tuning.energy_system.special_cost),
-			"scope": "runtime_cost_and_regeneration; energy_rating_is_in_separate_creature_pool; not_unified_with_class_budget"
+			"scope": "runtime_cost_and_regeneration; energy_rating_and_economy_multiplier_are_in_unified_loadout_budget"
 		},
 		"class_element_pair_coverage": _count_class_element_pairs(),
 		"classes": class_ids,
@@ -231,7 +220,18 @@ func _play_match(arena, roster: Array, blue_index: int, red_index: int, style_id
 	arena.arena_roster[red_index] = red_fighter
 	arena.class_fused = false
 	arena.element_fused = false
+	arena._prepare_unified_capacity_roster(blue_index, red_index, blue_class_id, red_class_id, blue_element_id, red_element_id, blue_class_fusion, red_class_fusion, blue_element_fusion, red_element_fusion)
 	arena._set_ai_only_mode(blue_index, red_index, style_id, style_id, 2026, team_size)
+	var unified_rules: Dictionary = arena.combat_tuning.unified_competitive_capacity
+	for fighter_index in [blue_index, red_index]:
+		var fighter: Dictionary = arena.arena_roster[fighter_index]
+		var ratings: Dictionary = fighter._competitive_capacity_ratings
+		var rating_total := 0.0
+		for dimension in unified_rules.dimensions:
+			var rating := float(ratings[str(dimension)])
+			assert(rating >= float(unified_rules.minimum_rating) and rating <= float(unified_rules.maximum_rating), "unified loadout ratings must respect bounds")
+			rating_total += rating
+		assert(is_equal_approx(rating_total, float(unified_rules.total_points)), "both active AI loadouts must conserve the single capacity budget")
 	assert(is_equal_approx(arena.player_hp, float(arena.arena_roster[blue_index].max_hp)), "AI lab blue starting health must use normalized creature health")
 	assert(is_equal_approx(arena.rival_hp, float(arena.arena_roster[red_index].max_hp)), "AI lab red starting health must use normalized creature health")
 	assert(is_equal_approx(arena.player_energy, float(arena.arena_roster[blue_index].max_energy)), "AI lab blue starting energy must use normalized creature energy")

@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "task": "arena.unified_capacity_runtime_v1",
+  "status": "implemented_and_verified_in_ai_only_lab",
+  "unified_dimensions": [
+    "life",
+    "energy",
+    "strength",
+    "speed",
+    "mobility",
+    "defense",
+    "reach",
+    "control",
+    "recovery",
+    "dps",
+    "combo_potential",
+    "invulnerability",
+    "healing",
+    "synergies",
+    "passives"
+  ],
+  "budget": {
+    "points": 45,
+    "minimum_rating": 1,
+    "maximum_rating": 5,
+    "neutral_rating": 3
+  },
+  "source_scope": [
+    "creature_species",
+    "class",
+    "element",
+    "class_fusion",
+    "element_fusion"
+  ],
+  "runtime_scope": [
+    "life",
+    "energy_reserve_and_economy",
+    "strength",
+    "speed",
+    "mobility",
+    "defense",
+    "reach",
+    "control",
+    "recovery",
+    "dps",
+    "combo_potential",
+    "invulnerability",
+    "healing",
+    "synergies",
+    "passives"
+  ],
+  "excluded_sources": [
+    "equipment",
+    "progression"
+  ],
+  "legacy_partial_pools_disabled_in_matrix": true,
+  "matrix": {
+    "matches": 432,
+    "completed": 432,
+    "unresolved": 0,
+    "duel_matches": 288,
+    "team_matches": 144,
+    "reproducible_sha256": "5dd3fb1656968b124fe8f4733ae6636d1f2b2e2391ea1f1609b0a351bbb2af0e",
+    "repeat_byte_identical": true,
+    "previous_projection_matrix_sha256": "e6ac3f28e9e5d25de4a4997fa203fd038cc4a6dbe9fd4649b484b44963bfede3",
+    "red_blue_duel_wins": [
+      168,
+      120
+    ],
+    "red_blue_team_wins": [
+      92,
+      52
+    ],
+    "mirror_invariant_pairs": 112,
+    "mirror_divergent_pairs": 32
+  },
+  "verification": [
+    "make test",
+    "competitive_capacity_smoke",
+    "unified_capacity_runtime_smoke",
+    "validate_assets.py",
+    "validate_content.py",
+    "make benchmark-styles twice"
+  ],
+  "gates_approved": [],
+  "limitations": [
+    "AI-only laboratory only",
+    "equipment and progression are not mapped",
+    "client competitive loadouts are not integrated",
+    "balance not approved",
+    "100000-match acceptance target pending",
+    "full PROJECT_SPEC gates remain pending"
+  ]
+}

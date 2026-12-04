@@ -2,6 +2,27 @@ extends RefCounted
 class_name CompetitiveCapacity
 
 
+static func source_ratings(source_values: Dictionary, rules: Dictionary) -> Dictionary:
+	var dimensions: Array = rules.get("dimensions", [])
+	var ranges: Dictionary = rules.get("source_ranges", {})
+	var directions: Dictionary = rules.get("directions", {})
+	var minimum := float(rules.get("minimum_rating", 1.0))
+	var maximum := float(rules.get("maximum_rating", 5.0))
+	var ratings: Dictionary = {}
+	for dimension in dimensions:
+		var key := str(dimension)
+		assert(source_values.has(key), "capacity source value is missing dimension %s" % key)
+		var source_range: Dictionary = ranges.get(key, {})
+		var source_minimum := float(source_range.get("minimum", 0.0))
+		var source_maximum := float(source_range.get("maximum", 1.0))
+		assert(source_minimum < source_maximum, "capacity source range for %s must have positive width" % key)
+		var input := clampf((float(source_values[key]) - source_minimum) / (source_maximum - source_minimum), 0.0, 1.0)
+		if str(directions.get(key, "higher_is_better")) == "lower_is_better":
+			input = 1.0 - input
+		ratings[key] = lerpf(minimum, maximum, input)
+	return ratings
+
+
 static func project(source_ratings: Dictionary, rules: Dictionary) -> Dictionary:
 	var dimensions: Array = rules.get("dimensions", [])
 	var minimum := float(rules.get("minimum_rating", 1.0))

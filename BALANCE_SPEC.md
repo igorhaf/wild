@@ -39,3 +39,8 @@ O protótipo experimental de criatura AI-only agora projeta 27 pontos entre nove
 ## Projeção unificada — schema ainda sem runtime
 
 Foi definido um schema experimental com exatamente as 15 dimensões do §24, intervalos/bindings/efeitos e orçamento 45, derivado de rating neutro 3 × 15 dimensões. O mesmo projetor bounded water-filling agora serve aos dois normalizadores existentes. O schema de 15 dimensões ainda não está integrado aos loadouts; os pools parciais classe 15 e criatura 30 continuam sendo os usados pela matriz. Nenhum valor é aprovado para PvP: 432 partidas diagnósticas seguem enviesadas para vermelho. Evidência `.agent/evidence/unified-capacity-projection-v1.md/json`.
+
+
+## Capacidade unificada ligada ao laboratório (2026-12-04)
+
+O laboratório AI-only passou a usar um único vetor de 45 pontos nas 15 dimensões configuradas; espécie, classe, elemento e fusões alimentam as fontes. Cura, sinergias, passivos, energia/economia e os demais efeitos entram no runtime. Os antigos pools separados estão desativados nesse laboratório. A matriz repetida terminou 432/432, com SHA-256 `5dd3fb1656968b124fe8f4733ae6636d1f2b2e2391ea1f1609b0a351bbb2af0e`; duelos 168–120 e equipe 92–52 para vermelho, com 32/144 espelhos divergentes. Continua evidência diagnóstica: nenhum valor competitivo nem gate foi aprovado. Fontes de equipamentos/progressão, estratificação ampla, análise estatística exigida e 100.000 combates ainda faltam.
