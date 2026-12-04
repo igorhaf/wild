@@ -1,9 +1,9 @@
 # Retomada
 
-1. Ler `.agent/state.json` e `.agent/tasks.json`.
-2. Verificar `git status` e preservar alterações existentes, em especial o arquivo `goal` preexistente.
-3. Subunidade concluída mais recente: primeiro encontro cooperativo local com Crowned Rootback; um jogador humano acompanhado por IA. Evidência `.agent/evidence/cooperative-rootback-boss.md`; `make test` passou.
-4. Continuar `arena.multifighter_modes`: regras de torneio versionadas, variantes competitivas/casuais/livres, IA-only, equipes mistas, bots para vagas e refatoração do núcleo ainda faltam. O encontro cooperativo implementado não supre dois jogadores humanos nem rede. A especificação ainda exige pelo menos 16 chefes originais, chefes de exploração e cooperação mais ampla.
-5. Seguir as fases e gates restantes da especificação integral; atualizar implementação, progresso, estado, evidências e checkpoint após cada unidade.
+1. Ler `.agent/state.json` e `.agent/tasks.json`; verificar `git status` e preservar o `goal` preexistente.
+2. Última subunidade: regras públicas v1 e motor de chave eliminatória determinística para quatro participantes. Evidência `.agent/evidence/tournament-bracket-v1.md`; `make test` passou.
+3. Continuar `arena.multifighter_modes` integrando torneios com interface/partidas de arena e desenvolver variantes casual, competitiva normalizada e livre com telemetria/balanceamento. O motor atual é protótipo local não ranqueado e não está conectado à arena.
+4. Continuam obrigatórios IA-only, equipes mistas e vagas preenchidas por bots, cooperação entre humanos, multiplayer online, demais chefes (ao menos 15 além de Rootback), chefes de exploração, replay completo, fases 2–10 e todos os gates de `PROJECT_SPEC.md`.
+5. Atualizar progresso, estado, evidências e checkpoint por unidade. Não aprovar gates sem a evidência integral requerida; não publicar/distribuir externamente.
 
-O Goal nativo permanece ativo. Não declarar gates aprovados sem evidência integral. Não publicar nem distribuir externamente.
+O Goal nativo permanece ativo.

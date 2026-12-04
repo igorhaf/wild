@@ -40,7 +40,8 @@
     "arena.survival_waves",
     "arena.crowned_rootback_boss_slice",
     "arena.free_training",
-    "arena.cooperative_rootback_boss_slice"
+    "arena.cooperative_rootback_boss_slice",
+    "arena.tournament_rules_and_bracket_engine"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -53,8 +54,8 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "5742d76",
-  "next_action": "Continue arena.multifighter_modes with versioned tournament rules and competitive/casual/free rule variants. This co-op slice is one human plus AI against the first boss; human co-op/network play, AI-only, mixed teams, vacancy bots and full rules remain. The specification still requires at least 16 original bosses (15 more), exploration bosses, broad co-op encounters, then every remaining phase and gate.",
+  "last_checkpoint": "34a7524",
+  "next_action": "Integrate the public tournament rules and bracket engine into a playable arena UI and actual match flow; then implement and verify competitive normalization, casual power bands, and warned free-play rules. Keep the current bracket explicitly unranked and the parent arena.multifighter_modes open. Continue the full mode matrix, balance/telemetry, remaining bosses, multiplayer, RPG/world phases and all gates.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -80,7 +81,8 @@
     "make test after survival waves, carry-over health, scaling enemies, wave-one rematch, and deterministic 90-tick replay coverage",
     "make test after first original Crowned Rootback boss, three phases, telegraphs, vulnerability, synthesized boss audio, XP reward and deterministic 90-tick replay",
     "make test after free training passive dummy, no-damage loop, recovery timer, damage/combo HUD, Enter reset and deterministic 90-tick replay",
-    "make test after first local cooperative Rootback boss (one human + AI), including nearest-target boss telegraphs and replay determinism"
+    "make test after first local cooperative Rootback boss (one human + AI), including nearest-target boss telegraphs and replay determinism",
+    "make test after adding public versioned tournament rules, deterministic four-entrant elimination bracket, record verifier and persistence smoke"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -137,7 +139,10 @@
     "make test after free training: all gameplay smokes, Godot import, asset/provenance and content validators passed",
     "team_arena_smoke: co-op boss setup, teammate offense, boss target selection/hit on ally, nonterminal ally knockout, rematch and mode exit",
     "combat_determinism_smoke: two identical 90-tick cooperative boss replays produced equal per-tick logs and final hashes",
-    "make test after local cooperative Rootback boss: Godot import, gameplay smokes, asset/provenance and content validators passed"
+    "make test after local cooperative Rootback boss: Godot import, gameplay smokes, asset/provenance and content validators passed",
+    "tournament_bracket_smoke: identical seed/order yields reproducible seeding; legal four-entrant bracket advances only verified semifinal winners and stores/reloads champion record",
+    "validate_content: versioned public tournament schema and legal roster references pass",
+    "make test after tournament rules/bracket unit: Godot import, nine gameplay smokes, asset/provenance and content validators passed"
   ],
   "tests_failed": [
     "Transient GDScript type inference errors, canonical fusion-name key mismatch, evolution level mismatch and autoload identifier resolution in --script were corrected; all final make test checks passed.",
@@ -153,7 +158,8 @@
     "The new boss PNG was not yet imported when the first direct script smoke ran; Godot import was executed before the focused/full suite, after which boss load and test passed.",
     "Visual review found the first boss sweep overlay facing away from the player and FFA counting the player as a rival; overlay direction and count were corrected, screenshot reviewed, and focused/full tests passed.",
     "A focused training recovery check exposed floating-point residual around the one-second timer; recovery now clamps at 0.001 s and the focused/full suite passed.",
-    "Initial cooperative determinism fixture could inherit a frame before controlled simulation; the fixture now disables processing before/after tree insertion and runs fixed ticks without render callbacks. Repeated standalone replay and full make test then passed."
+    "Initial cooperative determinism fixture could inherit a frame before controlled simulation; the fixture now disables processing before/after tree insertion and runs fixed ticks without render callbacks. Repeated standalone replay and full make test then passed.",
+    "Tournament engine first parse identified the reserved GDScript keyword `match`; renamed the local variable and the bracket smoke/full suite then passed. The score-verification fixture initially named the participant on the wrong side of its score, corrected before the passing run."
   ],
   "evidence": [
     ".agent/evidence/arena-smoke-test.md",
@@ -230,7 +236,9 @@
     ".agent/evidence/arena-free-training-1280x720.png",
     ".agent/checkpoints/0015-free-training.md",
     ".agent/evidence/cooperative-rootback-boss.md",
-    ".agent/checkpoints/0016-cooperative-rootback-boss.md"
+    ".agent/checkpoints/0016-cooperative-rootback-boss.md",
+    ".agent/evidence/tournament-bracket-v1.md",
+    ".agent/checkpoints/0017-tournament-bracket-v1.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -304,6 +312,10 @@
     ".agent/evidence/arena-coop-boss-1280x720.png": "35b51b97934f4cdf844418ceb3feedfd67957956478134c116411a05e24748d3",
     "scripts/arena.gd": "2c834dae794804c6af88d977f60a0f65849b0c7dea1b7080ce5c8b2faf184448",
     "tests/team_arena_smoke.gd": "6eeb53efd47b4a36a6a8e598544be21df69a576a52dd7eedb36fc91082f2ac8b",
-    ".agent/evidence/cooperative-rootback-boss.md": "573184d7c13c02f4ff9bf09401ae5a75712b0f0ae16bcc53cf8e5f312c3ea2d5"
+    ".agent/evidence/cooperative-rootback-boss.md": "573184d7c13c02f4ff9bf09401ae5a75712b0f0ae16bcc53cf8e5f312c3ea2d5",
+    "content/tournament_rules.json": "c64b2d59f09f9e78a5bb605d5f6771a399f046aac8a234d4fff52d375552c252",
+    "scripts/tournament_bracket.gd": "7981fd4aa7f92b6c222f1ba70a9e1e5eb3109e0c6d06c78da38be03f5a543e96",
+    "tests/tournament_bracket_smoke.gd": "a0bb4fa49a8359312e4ecae3e650f7391eda3bd5f2c63a6d4bc8725a0e980049",
+    ".agent/evidence/tournament-bracket-v1.md": "09b0f92d59d06e08af9658239713c6d373653c1e8924f36e18dee7a723689b22"
   }
 }
