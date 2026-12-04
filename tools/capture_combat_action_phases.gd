@@ -25,13 +25,16 @@ func _capture() -> void:
 		{"name":"dash-burst", "elapsed":0.08, "kind":"dash"},
 		{"name":"hit-recoil", "elapsed":0.0, "kind":"hit"},
 		{"name":"heavy-impact", "elapsed":float(attack_profile.windup) + 0.12, "kind":"heavy"},
-		{"name":"guard", "elapsed":0.0, "kind":"guard"}
+		{"name":"guard", "elapsed":0.0, "kind":"guard"},
+		{"name":"strike-up", "elapsed":float(attack_profile.windup), "kind":"directional", "vertical":-1},
+		{"name":"strike-down", "elapsed":float(attack_profile.windup), "kind":"directional", "vertical":1}
 	]
 	for phase in phases:
 		arena.player_attack_flash = 0.0
 		arena.player_dash_animation_timer = 0.0
 		arena.player_hit_flash = 0.0
 		arena.player_attack_heavy = false
+		arena.player_attack_vertical_direction = 0
 		arena.player_guarding = false
 		match phase.kind:
 			"attack":
@@ -62,6 +65,13 @@ func _capture() -> void:
 				arena.player_attack_flash = arena.player_attack_duration - arena.player_attack_elapsed
 			"guard":
 				arena.player_guarding = true
+			"directional":
+				arena.player_attack_vertical_direction = int(phase.vertical)
+				arena.player_attack_windup = float(attack_profile.windup)
+				arena.player_attack_impact = float(attack_profile.impact)
+				arena.player_attack_duration = float(attack_profile.duration)
+				arena.player_attack_elapsed = phase.elapsed
+				arena.player_attack_flash = arena.player_attack_duration - arena.player_attack_elapsed
 		arena._update_fighter_animation(arena.player, arena.player_sprite, 0.0, 0.0)
 		arena.queue_redraw()
 		await process_frame

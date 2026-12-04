@@ -54,6 +54,7 @@ var player_attack_resolved := false
 var player_attack_heavy := false
 var player_attack_windup := 0.0
 var player_attack_impact := 0.0
+var player_attack_vertical_direction := 0
 var player_guarding := false
 var rival_attack_elapsed := 0.0
 var rival_attack_duration := 0.0
@@ -367,9 +368,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
 			KEY_SPACE:
-				_player_attack()
+				_player_attack(false, _read_attack_vertical_direction())
 			KEY_ALT:
-				_player_attack(true)
+				_player_attack(true, _read_attack_vertical_direction())
 			KEY_E:
 				_player_special()
 			KEY_SHIFT:
@@ -469,7 +470,7 @@ func _create_hud() -> void:
 	row.add_child(rival_stack)
 
 	var controls := Label.new()
-	controls.text = "MOVE WASD / ARROWS   STRIKE SPACE   HEAVY ALT   GUARD CTRL   DASH SHIFT\nELEMENT BURST E   CREATURE Q   FUSIONS F/G   EVOLUTION V"
+	controls.text = "MOVE WASD / ARROWS   STRIKE SPACE+UP/DOWN   HEAVY ALT   GUARD CTRL   DASH SHIFT\nELEMENT BURST E   CREATURE Q   FUSIONS F/G   EVOLUTION V"
 	controls.position = Vector2(25.0, 325.0)
 	controls.size = Vector2(590.0, 30.0)
 	controls.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -594,6 +595,14 @@ func _update_rival(delta: float) -> void:
 	)
 
 
+func _read_attack_vertical_direction() -> int:
+	var up_pressed := Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP)
+	var down_pressed := Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN)
+	if up_pressed == down_pressed:
+		return 0
+	return -1 if up_pressed else 1
+
+
 func _update_fighter_animation(fighter: Node2D, sprite: Sprite2D, delta: float, phase: float) -> void:
 	var is_player := fighter == player
 	var moving := false
@@ -660,14 +669,16 @@ func _update_fighter_animation(fighter: Node2D, sprite: Sprite2D, delta: float, 
 			var impact_end := windup + impact_duration
 			if attack_elapsed < windup:
 				var anticipation := smoothstep(0.0, windup, attack_elapsed)
-				sprite.position = Vector2(-facing * float(attack_profile.anticipation) * 1.35 * anticipation, base_y + 3.5 * anticipation)
+				var attack_y := float(player_attack_vertical_direction) * 12.0 if is_player else 0.0
+				sprite.position = Vector2(-facing * float(attack_profile.anticipation) * 1.35 * anticipation, base_y + 3.5 * anticipation + attack_y * anticipation)
 				sprite.scale += Vector2(0.02, -0.03) * anticipation
 				sprite.rotation = -facing * float(attack_profile.impact_tilt) * 0.9 * anticipation
 			elif attack_elapsed < impact_end:
 				var impact_progress := clampf((attack_elapsed - windup) / maxf(impact_duration, 0.001), 0.0, 1.0)
 				var strike := 1.0 - impact_progress * 0.35
 				var lunge := float(attack_profile.lunge) * (1.4 if is_player and player_attack_heavy else 1.0)
-				sprite.position = Vector2(facing * lunge * strike, base_y - float(attack_profile.recovery_bounce) * impact_progress)
+				var directional_reach := float(player_attack_vertical_direction) * 30.0 if is_player else 0.0
+				sprite.position = Vector2(facing * lunge * strike, base_y - float(attack_profile.recovery_bounce) * impact_progress + directional_reach * strike)
 				sprite.scale += Vector2(0.035, -0.03) * strike * (1.2 if is_player and player_attack_heavy else 1.0)
 				sprite.rotation = facing * float(attack_profile.impact_tilt) * strike
 			else:
@@ -711,13 +722,14 @@ func _update_fighter_animation(fighter: Node2D, sprite: Sprite2D, delta: float, 
 			sprite.rotation = -facing * 1.1
 
 
-func _player_attack(heavy: bool = false) -> void:
+func _player_attack(heavy: bool = false, vertical_direction: int = 0) -> void:
 	if ended or player_attack_cd > 0.0 or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or player_guarding:
 		return
 	player_has_engaged = true
 	var recovery_multiplier := float(_current_class_fusion().recovery_multiplier) if class_fused else 1.0
 	var attack_profile: Dictionary = _current_fighter().attack_profile
 	player_attack_heavy = heavy
+	player_attack_vertical_direction = clampi(vertical_direction, -1, 1)
 	player_attack_windup = float(attack_profile.windup) + (0.12 if heavy else 0.0)
 	player_attack_impact = float(attack_profile.impact) + (0.03 if heavy else 0.0)
 	player_attack_duration = maxf(float(attack_profile.duration) * (1.4 if heavy else 1.0), player_attack_windup + player_attack_impact + 0.08) * recovery_multiplier
@@ -745,7 +757,7 @@ func _tick_player_attack_animation(delta: float) -> void:
 
 
 func _resolve_player_melee_impact() -> void:
-	var attack_box := _make_melee_hitbox(player.position, player_facing, float(_current_fighter().reach) + (18.0 if player_attack_heavy else 0.0), 56.0)
+	var attack_box := _make_melee_hitbox(player.position, player_facing, float(_current_fighter().reach) + (18.0 if player_attack_heavy else 0.0), 56.0, player_attack_vertical_direction)
 	if attack_box.intersects(_make_hurtbox(rival.position)):
 		_damage_rival(float(_current_fighter().base_damage) * _class_attack_multiplier() * (1.7 if player_attack_heavy else 1.0), 1.35 if player_attack_heavy else 1.0)
 		if _has_class_mechanic("momentum_rush"):
@@ -783,10 +795,15 @@ func _resolve_rival_melee_impact() -> void:
 		_damage_player(8.0)
 
 
-func _make_melee_hitbox(position: Vector2, facing: float, reach: float, height: float) -> Rect2:
+func _make_melee_hitbox(position: Vector2, facing: float, reach: float, height: float, vertical_direction: int = 0) -> Rect2:
 	var direction := -1.0 if facing < 0.0 else 1.0
 	var left := position.x + 8.0 if direction > 0.0 else position.x - reach - 8.0
-	return Rect2(left, position.y - 82.0, reach, height)
+	var top_offset := -82.0
+	if vertical_direction < 0:
+		top_offset = -126.0
+	elif vertical_direction > 0:
+		top_offset = -28.0
+	return Rect2(left, position.y + top_offset, reach, height)
 
 
 func _make_hurtbox(position: Vector2) -> Rect2:
@@ -987,6 +1004,7 @@ func _reset_match() -> void:
 	player_attack_heavy = false
 	player_attack_windup = 0.0
 	player_attack_impact = 0.0
+	player_attack_vertical_direction = 0
 	player_guarding = false
 	rival_attack_resolved = false
 	player_hit_flash = 0.0
@@ -1059,7 +1077,15 @@ func _draw() -> void:
 		var player_attack_profile: Dictionary = _current_fighter().attack_profile
 		if player_attack_flash > 0.0 and player_attack_elapsed >= (player_attack_windup if player_attack_heavy else float(player_attack_profile.windup)) and player_attack_elapsed <= ((player_attack_windup + player_attack_impact) if player_attack_heavy else float(player_attack_profile.windup + player_attack_profile.impact)):
 			var direction := player_facing
-			draw_arc(player.position + Vector2(direction * 39.0, -60.0), 42.0 if not player_attack_heavy else 50.0, -1.05, 1.05, 16, Color("#ffe0a6") if not player_attack_heavy else Color("#fff0be"), 4.0 if not player_attack_heavy else 6.0, true)
+			var arc_start := -1.05
+			var arc_end := 1.05
+			if player_attack_vertical_direction < 0:
+				arc_start = -1.9
+				arc_end = -0.2
+			elif player_attack_vertical_direction > 0:
+				arc_start = 0.2
+				arc_end = 1.9
+			draw_arc(player.position + Vector2(direction * 39.0, -60.0 + player_attack_vertical_direction * 24.0), 42.0 if not player_attack_heavy else 50.0, arc_start, arc_end, 16, Color("#ffe0a6") if not player_attack_heavy else Color("#fff0be"), 4.0 if not player_attack_heavy else 6.0, true)
 		if player_guarding:
 			draw_arc(player.position + Vector2(player_facing * 22.0, -58.0), 46.0, -0.95 if player_facing > 0.0 else 2.2, 0.95 if player_facing > 0.0 else 4.1, 16, Color("#bde9a5"), 4.0, true)
 		var rival_attack_profile: Dictionary = arena_roster[1].attack_profile

@@ -200,6 +200,27 @@ func _run() -> void:
 	assert(arena.rival_hp < 80.0, "heavy strike should resolve with increased damage")
 	assert(arena.player_attack_flash > 0.0, "heavy strike should remain committed through recovery")
 	arena._tick_player_attack_animation(1.0)
+	arena.player.position = Vector2(300.0, 210.0)
+	arena.rival.position = Vector2(365.0, 130.0)
+	arena.player_facing = 1.0
+	arena.rival_hp = 100.0
+	arena.player_attack_cd = 0.0
+	arena._player_attack(false, -1)
+	arena._tick_player_attack_animation(arena.player_attack_windup)
+	assert(arena.rival_hp < 100.0, "upward attack should hit an opponent on the upper lane")
+	arena._tick_player_attack_animation(1.0)
+	arena.rival.position.y = 290.0
+	arena.rival_hp = 100.0
+	arena.player_attack_cd = 0.0
+	arena._player_attack()
+	arena._tick_player_attack_animation(arena.player_attack_windup)
+	assert(arena.rival_hp == 100.0, "neutral attack should miss the lower lane")
+	arena._tick_player_attack_animation(1.0)
+	arena.player_attack_cd = 0.0
+	arena._player_attack(false, 1)
+	arena._tick_player_attack_animation(arena.player_attack_windup)
+	assert(arena.rival_hp < 100.0, "downward attack should hit the lower lane")
+	arena._tick_player_attack_animation(1.0)
 
 	# Element Burst deals roster damage with class and element modifiers.
 	var hp_before_special: float = arena.rival_hp
