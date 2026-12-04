@@ -10,7 +10,7 @@
 | Comando/atividade | Resultado |
 | --- | --- |
 | `godot --headless --editor --path . --quit` | PASS — projeto e recursos importados sem erros. |
-| `godot --headless --path . --script res://tests/arena_smoke.gd` | PASS — combatentes, aproximação da IA, esquiva, ataque fora de alcance, golpe, habilidade, fim da rodada e revanche. Encerramento limpo. |
+| `godot --headless --path . --script res://tests/arena_smoke.gd` | PASS — seleção entre quatro criaturas, aproximação da IA, esquiva, ataque fora de alcance, golpe, habilidade, fim da rodada e revanche. Encerramento limpo. |
 | `python3 tools/validate_assets.py` | PASS — hashes do PNG-fonte, pipeline, quatro sprites e dois recursos de áudio. |
 | `make test` | PASS — importação, smoke test e auditoria de recursos; exit code 0. |
 | Regerar arte e áudio localmente | PASS — nove fontes/derivações/manifests verificados novamente; todos permaneceram byte a byte iguais. |
@@ -20,9 +20,9 @@
 
 | Resolução | Arquivo | SHA-256 |
 | --- | --- | --- |
-| 960×540 | `arena-960x540.png` | `fcbc16a061c7113555091490221f697b995f6e60c9b50dc0d6f888974f34ff50` |
-| 1280×720 | `arena-1280x720.png` | `7e331987f56abf1dcdf99fd5299d11d4657edb0f809b2ec24a47a61bf1685329` |
-| 1920×1080 | `arena-1920x1080.png` | `2ea970a05ca7396e822f2ac89bb0d0c34aaa9d23b9013360e08e2af0fdf303f7` |
+| 960×540 | `arena-960x540.png` | `62578df7bf07969f2631f8160311e152a5834138f8922b79f2dd3257cf62c50a` |
+| 1280×720 | `arena-1280x720.png` | `22eb1fbec95a7699c90c7d6dde4852da27b73890d98661a781e41371683324ee` |
+| 1920×1080 | `arena-1920x1080.png` | `6bfc397de00da6b2dc01e90476243ce086322e9ded1b83234492549894b9e037` |
 
 As imagens confirmam legibilidade do HUD e silhuetas distintas nos três tamanhos testados. A arena e animações ainda são uma fatia inicial, não o acabamento final requerido.
 
@@ -37,5 +37,6 @@ As imagens confirmam legibilidade do HUD e silhuetas distintas nos três tamanho
 
 - Nenhum benchmark de 60 FPS, memória de sessão prolongada, capacidade de servidor ou multiplayer foi executado.
 - O encerramento imediato usado pelo modo de captura de vídeo escreve um aviso de stream de áudio ainda referenciado. O smoke test, que libera os players e aguarda a mistura de áudio, encerra limpo; o aviso da captura não é tratado como prova de limpeza de shutdown normal.
+- Um erro transitório de sintaxe ocorreu ao inserir o atalho de seleção; após correção, `make test` passou integralmente.
 - Combate ainda sem sistema de hitboxes/colisões dedicado, animações por estado, progressão, classes, evoluções ou fusões integradas.
 - Gate 01 continua em progresso até validar builds reproduzíveis num ambiente limpo; Gate 02 está em progresso. Nenhum outro gate foi aprovado.

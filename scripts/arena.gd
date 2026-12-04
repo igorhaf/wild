@@ -2,8 +2,17 @@ extends Node2D
 
 const FOX_TEXTURE: Texture2D = preload("res://assets/creatures/ember_fox.png")
 const BADGER_TEXTURE: Texture2D = preload("res://assets/creatures/moss_badger.png")
+const OTTER_TEXTURE: Texture2D = preload("res://assets/creatures/river_otter.png")
+const BEETLE_TEXTURE: Texture2D = preload("res://assets/creatures/amber_beetle.png")
 const AMBIENCE_AUDIO: AudioStreamWAV = preload("res://assets/audio/arena_ambience.wav")
 const IMPACT_AUDIO: AudioStreamWAV = preload("res://assets/audio/creature_impact.wav")
+
+const PLAYER_TEXTURES: Array[Texture2D] = [FOX_TEXTURE, BADGER_TEXTURE, OTTER_TEXTURE, BEETLE_TEXTURE]
+const PLAYER_TITLES = ["CINDERPAW  ·  EMBER FOX", "BRAMBLEBACK  ·  MOSS BADGER", "RILL  ·  RIVER OTTER", "GILT  ·  AMBER BEETLE"]
+const PLAYER_COLORS: Array[Color] = [Color("#ff9a50"), Color("#a8c879"), Color("#7ed7ec"), Color("#ffcb58")]
+const PLAYER_MELEE_DAMAGE: Array[float] = [13.0, 14.0, 11.0, 16.0]
+const PLAYER_SPECIAL_DAMAGE: Array[float] = [24.0, 22.0, 19.0, 27.0]
+const PLAYER_SPEEDS: Array[float] = [170.0, 145.0, 205.0, 132.0]
 
 const ARENA_RECT := Rect2(46.0, 136.0, 548.0, 196.0)
 const PLAYER_SPEED := 170.0
@@ -16,6 +25,7 @@ var player_sprite: Sprite2D
 var rival_sprite: Sprite2D
 var player_hp := 100.0
 var rival_hp := 100.0
+var player_species_index := 0
 var player_facing := 1.0
 var player_attack_cd := 0.0
 var rival_attack_cd := 0.0
@@ -31,6 +41,7 @@ var ui: CanvasLayer
 var player_bar: ColorRect
 var rival_bar: ColorRect
 var player_hp_label: Label
+var player_title_label: Label
 var rival_hp_label: Label
 var message_label: Label
 var cooldown_label: Label
@@ -82,6 +93,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				_player_special()
 			KEY_SHIFT:
 				_player_dash()
+			KEY_Q:
+				_cycle_player_creature()
 			KEY_ENTER, KEY_KP_ENTER:
 				if ended:
 					_reset_match()
@@ -93,7 +106,7 @@ func _create_fighters() -> void:
 	player.position = Vector2(190.0, 270.0)
 	add_child(player)
 	player_sprite = Sprite2D.new()
-	player_sprite.texture = FOX_TEXTURE
+	player_sprite.texture = PLAYER_TEXTURES[player_species_index]
 	player_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	player_sprite.scale = Vector2(0.24, 0.24)
 	player_sprite.position = Vector2(0.0, -54.0)
@@ -146,7 +159,7 @@ func _create_hud() -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
 	top.add_child(row)
-	var player_stack := _make_health_stack("CINDERPAW  ·  EMBER FOX", Color("ff9a50"), true)
+	var player_stack := _make_health_stack(PLAYER_TITLES[player_species_index], PLAYER_COLORS[player_species_index], true)
 	row.add_child(player_stack)
 	var center := Label.new()
 	center.text = "VS"
@@ -159,12 +172,12 @@ func _create_hud() -> void:
 	row.add_child(rival_stack)
 
 	var controls := Label.new()
-	controls.text = "MOVE  WASD / ARROWS      STRIKE  SPACE      DASH  SHIFT      SOLAR BURST  E"
+	controls.text = "MOVE  WASD / ARROWS    STRIKE  SPACE    DASH  SHIFT    SOLAR BURST  E    CREATURE  Q"
 	controls.position = Vector2(25.0, 327.0)
 	controls.size = Vector2(590.0, 18.0)
 	controls.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	controls.add_theme_color_override("font_color", Color("d5dce2"))
-	controls.add_theme_font_size_override("font_size", 10)
+	controls.add_theme_font_size_override("font_size", 9)
 	ui.add_child(controls)
 
 	message_label = Label.new()
@@ -209,6 +222,7 @@ func _make_health_stack(title: String, accent: Color, is_player: bool) -> VBoxCo
 	if is_player:
 		player_bar = bar
 		player_hp_label = hp_label
+		player_title_label = title_label
 	else:
 		rival_bar = bar
 		rival_hp_label = hp_label
@@ -229,7 +243,7 @@ func _update_player(delta: float) -> void:
 		direction = direction.normalized()
 		if absf(direction.x) > 0.05:
 			player_facing = signf(direction.x)
-	player.position += direction * PLAYER_SPEED * delta
+	player.position += direction * PLAYER_SPEEDS[player_species_index] * delta
 	player.position = Vector2(
 		clampf(player.position.x, ARENA_RECT.position.x + 25.0, ARENA_RECT.end.x - 25.0),
 		clampf(player.position.y, ARENA_RECT.position.y + 32.0, ARENA_RECT.end.y - 5.0)
@@ -276,7 +290,7 @@ func _player_attack() -> void:
 	player_attack_flash = 0.21
 	var offset: Vector2 = rival.position - player.position
 	if absf(offset.x) < MELEE_RANGE and absf(offset.y) < 44.0 and signf(offset.x) == player_facing:
-		_damage_rival(13.0, 1)
+		_damage_rival(PLAYER_MELEE_DAMAGE[player_species_index], 1)
 		_spawn_burst(rival.position + Vector2(-player_facing * 20.0, -56.0), Color("#ffd08a"), 9)
 
 
@@ -285,10 +299,11 @@ func _player_special() -> void:
 		return
 	special_cd = 4.0
 	special_flash = 0.42
-	_spawn_burst(player.position + Vector2(player_facing * 55.0, -58.0), Color("#ff7847"), 22)
+	var special_color: Color = PLAYER_COLORS[player_species_index]
+	_spawn_burst(player.position + Vector2(player_facing * 55.0, -58.0), special_color, 22)
 	if player.position.distance_to(rival.position) < 160.0:
-		_damage_rival(24.0, 1)
-		_spawn_burst(rival.position + Vector2(0.0, -60.0), Color("#ffbd54"), 17)
+		_damage_rival(PLAYER_SPECIAL_DAMAGE[player_species_index], 1)
+		_spawn_burst(rival.position + Vector2(0.0, -60.0), special_color.lightened(0.16), 17)
 
 
 func _player_dash() -> void:
@@ -303,6 +318,15 @@ func _player_dash() -> void:
 	player.position += direction.normalized() * 72.0
 	player.position = Vector2(clampf(player.position.x, ARENA_RECT.position.x + 25.0, ARENA_RECT.end.x - 25.0), clampf(player.position.y, ARENA_RECT.position.y + 32.0, ARENA_RECT.end.y - 5.0))
 	_spawn_burst(player.position + Vector2(0.0, -34.0), Color("#f4b080"), 7)
+
+
+func _cycle_player_creature() -> void:
+	if ended:
+		return
+	player_species_index = (player_species_index + 1) % PLAYER_TEXTURES.size()
+	player_sprite.texture = PLAYER_TEXTURES[player_species_index]
+	player_title_label.text = PLAYER_TITLES[player_species_index]
+	player_title_label.add_theme_color_override("font_color", PLAYER_COLORS[player_species_index])
 
 
 func _damage_rival(amount: float, knockback: float) -> void:

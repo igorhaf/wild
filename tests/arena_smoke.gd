@@ -11,6 +11,14 @@ func _run() -> void:
 	await process_frame
 	assert(arena.player != null and arena.rival != null, "fighters should initialize")
 	assert(arena.player_hp == 100.0 and arena.rival_hp == 100.0, "fighters should start at full health")
+	var select_key := InputEventKey.new()
+	select_key.keycode = KEY_Q
+	select_key.pressed = true
+	arena._unhandled_input(select_key)
+	assert(arena.player_species_index == 1 and arena.player_title_label.text == arena.PLAYER_TITLES[1], "Q should select the next creature and update HUD")
+	for _index in range(3):
+		arena._cycle_player_creature()
+	assert(arena.player_species_index == 0, "roster should cycle through all four creatures")
 	arena._player_attack()
 	assert(arena.rival_hp == 100.0, "melee strike should not hit outside its range")
 	arena.player_attack_cd = 0.0
@@ -39,7 +47,7 @@ func _run() -> void:
 	assert(arena.ended and arena.message_label.visible, "match end should show result")
 	arena._reset_match()
 	assert(not arena.ended and arena.player_hp == 100.0 and arena.rival_hp == 100.0, "rematch should restore the arena")
-	print("arena_smoke: PASS (fighter setup, melee, special, result, rematch)")
+	print("arena_smoke: PASS (setup, four-creature selection, AI, dash, melee, special, result, rematch)")
 	arena.queue_free()
 	await process_frame
 	await create_timer(0.25).timeout

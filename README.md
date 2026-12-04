@@ -4,13 +4,13 @@ RPG original de criaturas animais, exclusivamente 2D. O escopo obrigatório est�
 
 ## Estado atual
 
-A primeira arena local está jogável. Esta ainda é uma fatia inicial, não a versão 1.0; o Goal único permanece ativo.
+A primeira arena local está jogável, com quatro criaturas iniciais selecionáveis. Esta ainda é uma fatia inicial, não a versão 1.0; o Goal único permanece ativo.
 
 ## Executar
 
 Com Godot 4.6.1 instalado, execute `godot --path .` ou `make run`. A primeira execução importa os recursos.
 
-Controles: WASD/setas para mover, Espaço para golpear, Shift para esquivar, E para Solar Burst e Enter para revanche.
+Controles: WASD/setas para mover, Espaço para golpear, Shift para esquivar, E para Solar Burst, Q para alternar entre as quatro criaturas iniciais e Enter para revanche.
 
 ## Desenvolvimento e validação
 

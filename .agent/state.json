@@ -10,11 +10,11 @@
   "completed_tasks": ["specification.persisted", "native_goal.activated", "foundation.docs.created", "environment.godot_capabilities", "foundation.git_checkpoint", "foundation.godot_bootstrap"],
   "pending_tasks": ["arena.vertical_slice", "phase2.art_direction_validation", "phase3.progression"],
   "dependencies": ["Godot 4.6.1 stable runtime", "local Git", "Pillow 10.2.0 for sprite separation"],
-  "last_checkpoint": "8cda5e1",
+  "last_checkpoint": "af6a815",
   "next_action": "Continue phase 1 by strengthening arena combat, animation states and feedback, then repeat visual and runtime validation.",
   "tests_executed": ["make test", "deterministic regeneration of source/derivative/audio files", "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080"],
-  "tests_passed": ["arena_smoke: fighter setup, AI approach, dash, melee out-of-range validation, melee hit, special, result, rematch", "Godot editor resource import", "asset/provenance validation", "9 art/audio files remained byte-identical after regeneration", "visual capture and inspection at three resolutions"],
-  "tests_failed": [],
+  "tests_passed": ["arena_smoke: setup, four-creature selection, AI approach, dash, melee range validation and hit, special, result, rematch", "Godot editor resource import", "asset/provenance validation", "9 art/audio files remained byte-identical after regeneration", "visual capture and inspection at three resolutions"],
+  "tests_failed": ["Transient GDScript parse error while adding the Q roster shortcut; corrected and followed by a clean make test pass."],
   "evidence": [".agent/evidence/arena-smoke-test.md", ".agent/evidence/arena-960x540.png", ".agent/evidence/arena-1280x720.png", ".agent/evidence/arena-1920x1080.png"],
   "known_issues": ["Arena background and animation are early slice quality, not final production art.", "Combat still needs explicit hitbox treatment, varied animation states, progression and broader balance validation."],
   "blockers": [],
@@ -24,6 +24,6 @@
   "relevant_hashes": {
     "PROJECT_SPEC.md": "9735540430b82d34cca8588da594d162914739f03b1c25d7393812a7bfa331b6",
     "assets/art/concepts/creature-quartet-source.png": "2021d9950545b112fdc5aa5bff2829653cd97482e89ce22d0a0711251856e3e9",
-    ".agent/evidence/arena-1280x720.png": "7e331987f56abf1dcdf99fd5299d11d4657edb0f809b2ec24a47a61bf1685329"
+    ".agent/evidence/arena-1280x720.png": "22eb1fbec95a7699c90c7d6dde4852da27b73890d98661a781e41371683324ee"
   }
 }

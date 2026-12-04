@@ -7,10 +7,10 @@ run:
 	$(GODOT) --path .
 
 import:
-	$(GODOT) --headless --editor --path . --quit
+	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/editor-import.log --headless --editor --path . --quit
 
 test: import
-	$(GODOT) --headless --path . --script res://tests/arena_smoke.gd
+	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/arena-smoke.log --headless --path . --script res://tests/arena_smoke.gd
 	$(PYTHON) tools/validate_assets.py
 
 regenerate-art:
