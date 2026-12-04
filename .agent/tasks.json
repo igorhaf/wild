@@ -624,6 +624,20 @@
       "evidence": ".agent/evidence/ai-mirror-matrix-v1.md; .agent/evidence/ai-mirror-matrix-v1.json"
     },
     {
+      "id": "arena.ai_attack_event_trace",
+      "status": "complete",
+      "depends_on": [
+        "arena.ai_mirror_matrix_diagnostic"
+      ],
+      "files": [
+        "scripts/arena.gd",
+        "tools/run_ai_mirror_matrix.gd",
+        ".agent/evidence/ai-mirror-matrix-v1.json"
+      ],
+      "acceptance": "Record reproducible per-tick attack-start/hit/position/HP/hitstun trace for the known mirrored mismatch and use one shared tick-start intent schedule for both AI-only sides. Preserve unresolved mismatches explicitly; this is diagnostic, not a balance pass.",
+      "evidence": ".agent/evidence/ai-mirror-matrix-v1.md; .agent/evidence/ai-mirror-matrix-v1.json"
+    },
+    {
       "id": "arena.local_team_sizes",
       "status": "complete",
       "depends_on": [

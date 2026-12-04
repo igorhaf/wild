@@ -45,7 +45,8 @@
     "arena.ai_only_duel",
     "arena.tournament_playable_local_flow",
     "arena.ai_side_symmetry_telemetry",
-    "arena.ai_mirror_matrix_diagnostic"
+    "arena.ai_mirror_matrix_diagnostic",
+    "arena.ai_attack_event_trace"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -60,7 +61,7 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "9de3bff",
+  "last_checkpoint": "pending-0023",
   "next_action": "Investigate and remove the Ember Fox vs Amber Beetle side-mirror mismatch using per-tick telemetry; then expand stratified agent styles/classes/elements/fusions and build the headless combat lab with reproducible 100,000 complete combats, duration guards and anomaly reports. Use that evidence to design the casual power bands, competitive capacity budget/normalization and warned free mode. Keep tournament unranked until validated; all other full-game arena, RPG, multiplayer, world, community, gates and PC builds remain required.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
@@ -95,7 +96,8 @@
     "make test after schema-versioned local match telemetry and mirrored autonomous 1v1 baseline; exact replay repetition and Ember/Moss side swap inspected",
     "make benchmark-mirror: all six unordered base-roster pairs on both sides (12 complete real AI-only bouts, 7,200 tick guard); repeated twice and compared byte-for-byte",
     "make test after symmetric AI baseline, mirrored spawn positions and matrix runner",
-    "make benchmark-mirror twice after making both AI decisions use tick-start positions; full make test after tick-snapshot change"
+    "make benchmark-mirror twice after making both AI decisions use tick-start positions; full make test after tick-snapshot change",
+    "make benchmark-mirror twice after shared tick-start attack intent and per-event trace; make test after the AI command-queue change"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -170,7 +172,9 @@
     "make benchmark-mirror: 12/12 bouts completed, zero timeouts; report SHA-256 was identical across independent reruns",
     "Mirror diagnostic: five of six species pairs preserved winner species and flipped winning side when swapped; Ember Fox vs Amber Beetle failed and was recorded as unresolved evidence, not hidden",
     "make test: Godot import, eleven gameplay smokes, asset/provenance and content validators passed after AI matrix integration",
-    "AI mirror rerun after tick-start snapshots: 12/12 bouts end and JSON repeats exactly; five of six mirror pairs invariant; the Ember Fox/Amber Beetle mismatch remains reported openly"
+    "AI mirror rerun after tick-start snapshots: 12/12 bouts end and JSON repeats exactly; five of six mirror pairs invariant; the Ember Fox/Amber Beetle mismatch remains reported openly",
+    "AI attack-event trace: mirror runner produced the same report byte-for-byte across reruns, with the Ember/Amber startup and hit events exposed by tick",
+    "make test after shared AI attack queue: Godot import, eleven gameplay smokes, asset/provenance and content validators passed"
   ],
   "tests_failed": [
     "Transient GDScript type inference errors, canonical fusion-name key mismatch, evolution level mismatch and autoload identifier resolution in --script were corrected; all final make test checks passed.",
@@ -192,7 +196,8 @@
     "Tournament UI first editor parse found input-handling logic inserted into the simulation scope; moved the handler to _unhandled_input and verified the complete tournament flow and full make test.",
     "First symmetry tuning stopped both AIs outside geometric melee range and produced no-hit draws; both controllers now approach by hitbox intersection and the mirrored/full suite passes. An exact mirrored damage equality assertion was removed after evidence showed the same Ember species won on either side but timings differed; aggregate balance remains unproven.",
     "First mirror runner execution exposed an inferred-Variant parse error and then shutdown resource leaks; explicit JSON typing and standard audio/resource cleanup resolved both. Matrix evidence still contains one actual Ember Fox/Amber Beetle mirror mismatch, intentionally left open for investigation.",
-    "Using tick-start snapshots for both AI controllers did not remove the Ember Fox/Amber Beetle red-side mismatch; current matrix remains diagnostic and the root cause is open."
+    "Using tick-start snapshots for both AI controllers did not remove the Ember Fox/Amber Beetle red-side mismatch; current matrix remains diagnostic and the root cause is open.",
+    "A shared tick-start attack-intent queue plus per-event trace did not remove the Ember/Amber mirror mismatch. The cause remains under investigation; no combat balance values were changed to force the expected result."
   ],
   "evidence": [
     ".agent/evidence/arena-smoke-test.md",
@@ -282,7 +287,8 @@
     ".agent/evidence/ai-mirror-matrix-v1.md",
     ".agent/evidence/ai-mirror-matrix-v1.json",
     ".agent/checkpoints/0021-ai-mirror-matrix.md",
-    ".agent/checkpoints/0022-ai-mirror-tick-snapshots.md"
+    ".agent/checkpoints/0022-ai-mirror-tick-snapshots.md",
+    ".agent/checkpoints/0023-ai-attack-event-trace.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -301,7 +307,8 @@
     "Local tournament v1.1 remains an unranked single-human/three-bot exhibition without normalization, ratings, matchmaking or human multiplayer.",
     "AI-only baseline matrix has only six base-creature pairs and one mirror mismatch (Ember Fox vs Amber Beetle); sample wins are Ember 5, Amber 5, River Otter 2, Moss Badger 0. It has no classes/loadout/fusion-style matrix, confidence intervals or large-sample evidence, and does not satisfy the combat-lab or 100,000-match requirement.",
     "AI-only mirror matrix disables special/guard equally and is only a diagnostic. Its 12 bouts are not evidence of ranked or overall game balance.",
-    "A tick-start position snapshot removed sequential target movement from the AI decision comparison but did not change the one remaining Ember Fox/Amber Beetle mirror mismatch; actor attack/damage scheduling needs deeper tracing."
+    "A tick-start position snapshot removed sequential target movement from the AI decision comparison but did not change the one remaining Ember Fox/Amber Beetle mirror mismatch; actor attack/damage scheduling needs deeper tracing.",
+    "The shared AI-only attack queue and tick trace did not remove the Ember Fox/Amber Beetle mirror mismatch; startup, interruption, cooldown and KO ordering need deeper combat-resolution analysis."
   ],
   "blockers": [],
   "content_version": "0.1.0",
@@ -358,7 +365,7 @@
     ".agent/evidence/arena-boss-crowned-rootback-phase-1-1280x720.png": "e99e99bb0e97d4d08f83591fa69b7638741dbbb41d7e222ff3e567c5792d3aca",
     ".agent/evidence/arena-free-training-1280x720.png": "0d09a84770ae3ece1336598b9c9a9d1eb4b7645f47233f9d2dffc7997649e98b",
     ".agent/evidence/arena-coop-boss-1280x720.png": "35b51b97934f4cdf844418ceb3feedfd67957956478134c116411a05e24748d3",
-    "scripts/arena.gd": "21dff5cffb235530233d76128297bf160ed277a2439165bd4810c51cd59898a3",
+    "scripts/arena.gd": "fa6929661c45d71a13fe2cec7c80eb2445ea03829641fb78c4f6ff09fcb86f15",
     "tests/team_arena_smoke.gd": "e18aa31d56e9ac0779fa1169b11270d0d727b28cfd7eb8adcd6c157a5faf158f",
     ".agent/evidence/cooperative-rootback-boss.md": "573184d7c13c02f4ff9bf09401ae5a75712b0f0ae16bcc53cf8e5f312c3ea2d5",
     "content/tournament_rules.json": "03db558c179896f884250b557f63127c48636ec07c7408c50d8693292a130af4",
@@ -376,12 +383,13 @@
     ".agent/evidence/ai-side-symmetry-telemetry.md": "586f4cb6a396e9abd75b14863c175975c546685d88bae9ba5f04e42286d6c97b",
     ".agent/checkpoints/0020-ai-side-symmetry-telemetry.md": "55f0299671cefcf31318f65f1f2cb216660b0ec2db176db4b4e6490aa807ce56",
     ".agent/logs/ai-only-smoke.log": "49bc855ef7c868d072b6242a2a01a47b2d299d2adc2b07d2713ec387870b2e8b",
-    "tools/run_ai_mirror_matrix.gd": "087c23df183004d70af739fc0d2fcb84c96a5153bb88a6119a8109d2b6e4f66c",
-    ".agent/evidence/ai-mirror-matrix-v1.json": "5e278c8b5db7f9da4e9251cca3a860f0a0ba12d3f412e80a529ed3410abb1ea1",
-    ".agent/evidence/ai-mirror-matrix-v1.md": "70b677f129485c8f48b9adb14725c0d7aea76b44d21b880f118cd8b76f488a7a",
+    "tools/run_ai_mirror_matrix.gd": "9089e5e6c8af836c7aea5d0506eb566571448a7fbcb1573b504188c3c1942801",
+    ".agent/evidence/ai-mirror-matrix-v1.json": "dd675782898d0c2bec201a2385a4ed6abf70d1e96aed13314fb7000a550f2b30",
+    ".agent/evidence/ai-mirror-matrix-v1.md": "235b031ca49d149247cb3b56e45f2e3299476ddba944dc7179337d4990b76fca",
     ".agent/checkpoints/0021-ai-mirror-matrix.md": "ef1592851ca754ffb690be9f21346bacb8ad4a4be9619d0cebb2ea6749ad7e8e",
-    ".agent/logs/ai-mirror-matrix.log": "9c9f91f9d0c5ff76b892c6788861f9a3bc8a1a8a1dada0397a31feb25c429202",
-    ".agent/checkpoints/0022-ai-mirror-tick-snapshots.md": "0a5170d1c8bc546c066f9f21adabcaab3e684810e46a6e5208de935c22e140f9"
+    ".agent/logs/ai-mirror-matrix.log": "33d1485305911c6b7f7aac8d3d5061bae4a47a00041dd858bf7c15ea2229746b",
+    ".agent/checkpoints/0022-ai-mirror-tick-snapshots.md": "0a5170d1c8bc546c066f9f21adabcaab3e684810e46a6e5208de935c22e140f9",
+    ".agent/checkpoints/0023-ai-attack-event-trace.md": "2b16ab49fefab404c6ff0a0f148700ba978758dc889e1fff179ba308987f7ec8"
   },
-  "last_implementation_commit": "330003f"
+  "last_implementation_commit": "100c857"
 }
