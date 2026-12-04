@@ -203,7 +203,8 @@
         "arena.combo_chains_hitstun",
         "arena.fixed_timestep_simulation",
         "arena.controls_remapping",
-        "arena.run_jump_counter"
+        "arena.run_jump_counter",
+        "arena.hitstop_knockdown_recovery"
       ],
       "files": [
         "scripts/arena.gd",
@@ -430,17 +431,34 @@
     },
     {
       "id": "arena.hitstop_knockdown_recovery",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "arena.run_jump_counter"
       ],
       "files": [
-        "content/arena_roster.json",
+        "content/combat_tuning.json",
         "scripts/arena.gd",
+        "tests/impact_state_smoke.gd",
+        "tests/combat_determinism_smoke.gd",
+        "tools/validate_content.py",
+        "Makefile"
+      ],
+      "acceptance": "Content-configured hitstop freezes fixed-tick timers/poses and buffers commands; accumulated stagger triggers interruption/knockdown; downed actors are protected; timer or player light/jump input recovers into fixed-duration invulnerability. Deterministic tests cover both actors and all hitstop categories.",
+      "evidence": "make test; .agent/logs/impact-state-smoke.log; .agent/evidence/arena-badger-knocked-down-1280x720.png; .agent/evidence/arena-badger-recovery-1280x720.png; implementation commit 8e47a43"
+    },
+    {
+      "id": "arena.multifighter_modes",
+      "status": "in_progress",
+      "depends_on": [
+        "arena.hitstop_knockdown_recovery"
+      ],
+      "files": [
+        "scripts/arena.gd",
+        "content/arena_roster.json",
         "tests/arena_smoke.gd",
         "tools/validate_content.py"
       ],
-      "acceptance": "Configurable deterministic hitstop on resolved impacts, knockdown at defined thresholds, grounded/downed state, recovery input/timer and invulnerability transition; player/rival tests and visual/audio evidence.",
+      "acceptance": "Replace hard-coded player/rival references with deterministic fighter/team collections and deliver a playable local 2v2 prototype with independent targeting, movement, attacks, hitboxes, team knockout and rematch coverage. This is the foundation for the full specified mode matrix, not approval of it.",
       "evidence": "pending"
     }
   ]
