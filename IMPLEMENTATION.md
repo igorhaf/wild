@@ -159,3 +159,10 @@ Limites explícitos: matchmaking é local contra IA e usa apenas nível e poder 
 ## Runner estratificado e retomável do laboratório de combate
 
 `tools/run_ai_combat_benchmark.py` orquestra lotes completos de 432 confrontos usando Godot headless, varia uma seed por lote, aplica limite de 180 s e valida contagens/timeouts antes de persistir agregados atômicos. O manifesto contém fontes/regras hashadas, métricas e distribuições de duração/dano, sumários por estilo/classe/elemento/fusão/equipamento/faixa, ICs Wilson e anomalias. É retomável após interrupção e recusa misturar manifestos com mudanças de regra/fonte. A matriz agora cruza 12 estilos: seis adversários por estilo/lote, pareados em orientação inversa; as seeds rotacionam classe, elemento, fusão e fontes. Smoke de dois lotes em processos distintos completou 864/864 e provou retomada; `make test` passou. Nesse smoke, vermelho venceu 492–372 (IC Wilson 0,536–0,602); equilíbrio está reprovado para investigação e nenhum gate é aprovado. O ensaio obrigatório de 100.000 ainda está pendente; `make benchmark-combat-100k` buscará 100.224 jogos.
+
+
+## Trilha original do Bosque Mosslight
+
+- `tools/generate_audio.py` produz loop local determinístico de 16 s para exploração, registrado em `assets/audio/manifest.json`; duas gerações deram o mesmo SHA-256 `963319655988ac0a7762273e8ce9e730471991ae0683651ba6901fe2e1122542`. O validador confere duração, canal e sample rate.
+- A cena toca o loop em execução com janela. O primeiro teste encontrou `AudioStreamPlaybackWAV` órfão porque `OS.has_feature("headless")` não identifica este backend; a cena agora consulta `DisplayServer.get_name()` e não carrega som em headless. O smoke adicional em Xvfb confirmou `playing=true` e loop no runtime gráfico; os smokes headless de bosque, loja e fluxo de cenas e os validadores passaram sem vazamento de áudio. Xvfb emitiu avisos de driver X11/V-Sync.
+- Evidência `.agent/evidence/mosslight-audio-v1.md`, checkpoint `0056-mosslight-audio.md`. Revisão auditiva subjetiva, controle de volume e mixagem entre biomas seguem pendentes; nenhum gate aprovado.

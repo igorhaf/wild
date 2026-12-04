@@ -1,8 +1,8 @@
 {
   "generator": "tools/generate_audio.py",
-  "generator_sha256": "9fee97df32095582a2ad25e658e8c8072a1af207a45dc4816af37a1c3f5ffe55",
+  "generator_sha256": "d8a3f25ac3cd2cce7e8100bc118d69ee453c241b20b7d14f321775c60f1c2aa0",
   "version": "1.0",
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "sample_rate_hz": 22050,
   "channels": 1,
   "format": "PCM signed 16-bit WAV",
@@ -34,6 +34,14 @@
       "sha256": "91aa1eb2a62bb093f2a795db965e2d6dee7a0a2614177c55f122b7a07d1ddba1",
       "size_bytes": 18566,
       "source": "deterministic local synthesis; no external sample"
+    },
+    {
+      "path": "assets/audio/mosslight_theme.wav",
+      "role": "looping Mosslight Grove exploration music",
+      "sha256": "963319655988ac0a7762273e8ce9e730471991ae0683651ba6901fe2e1122542",
+      "size_bytes": 705644,
+      "source": "deterministic local synthesis; no external sample",
+      "loop_seconds": 16.0
     }
   ]
 }

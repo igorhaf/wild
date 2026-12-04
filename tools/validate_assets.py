@@ -4,6 +4,7 @@
 import hashlib
 import json
 from pathlib import Path
+import wave
 
 from PIL import Image
 
@@ -37,6 +38,11 @@ def main() -> None:
     for asset in audio["assets"]:
         path = ROOT / asset["path"]
         assert sha256(path) == asset["sha256"], f"{asset['path']} hash differs from manifest"
+        if "loop_seconds" in asset:
+            with wave.open(str(path), "rb") as stream:
+                assert stream.getnchannels() == audio["channels"]
+                assert stream.getframerate() == audio["sample_rate_hz"]
+                assert abs(stream.getnframes() / stream.getframerate() - float(asset["loop_seconds"])) < 0.001
     bosses = json.loads((ROOT / "assets/bosses/provenance.json").read_text())
     for asset in bosses["assets"]:
         path = ROOT / asset["path"]
@@ -73,7 +79,7 @@ def main() -> None:
     assert background_image.mode == "RGB" and list(background_image.size) == background["dimensions"]
     assert len(background_image.getcolors(maxcolors=257) or []) <= background["palette_colors"]
     assert sha256(background_path) == background["output_sha256"]
-    print(f"validate_assets: PASS ({len(data['derivatives'])} base, {len(evolution['assets'])} evolved, {len(animation['assets'])} animated creature assets, {len(bosses['assets'])} original bosses, {len(audio['assets'])} audio assets, Mosslight background, provenance hashes)")
+    print(f"validate_assets: PASS ({len(data['derivatives'])} base, {len(evolution['assets'])} evolved, {len(animation['assets'])} animated creature assets, {len(bosses['assets'])} original bosses, {len(audio['assets'])} audio assets including loop-duration validation, Mosslight background, provenance hashes)")
 
 
 if __name__ == "__main__":

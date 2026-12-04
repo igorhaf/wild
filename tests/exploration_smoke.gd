@@ -18,6 +18,11 @@ func _run() -> void:
 	var backdrop: Sprite2D = scene.get_node("MosslightGroveBackground")
 	assert(backdrop.texture.resource_path.ends_with("mosslight-grove-background.png"), "Mosslight should use its authored 2D backdrop")
 	assert(backdrop.texture_filter == CanvasItem.TEXTURE_FILTER_NEAREST, "the backdrop should use nearest-neighbor sampling")
+	if DisplayServer.get_name() == "headless":
+		assert(scene.grove_music == null, "headless checks should not create an audio playback resource")
+	else:
+		assert(scene.grove_music.stream is AudioStreamWAV, "Mosslight exploration should load its original music loop")
+		assert((scene.grove_music.stream as AudioStreamWAV).loop_mode == AudioStreamWAV.LOOP_FORWARD, "the exploration music should loop")
 	assert(scene._tile_kind(0, 0) == 100, "the deterministic grove trail should pass through the arena gate")
 	var twin = load("res://scenes/exploration.tscn").instantiate()
 	assert(scene._tile_kind(19, 7) == twin._tile_kind(19, 7), "world tile generation should be deterministic at fixed coordinates")

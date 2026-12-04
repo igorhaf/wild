@@ -22,6 +22,7 @@ var npc_wander_timer := 2.0
 var ui: CanvasLayer
 var hint_label: Label
 var creature_label: Label
+var grove_music: AudioStreamPlayer
 var profile_store
 var equipment_inventory
 var profile_path := "user://anima_wilds_profile.json"
@@ -53,9 +54,16 @@ func _ready() -> void:
 	_create_player()
 	_create_npc()
 	_create_hud()
+	_create_grove_music()
 	_update_creature()
 	_update_shop_panel()
 	queue_redraw()
+
+
+func _exit_tree() -> void:
+	if is_instance_valid(grove_music):
+		grove_music.stop()
+		grove_music.stream = null
 
 
 func _create_background() -> void:
@@ -66,6 +74,19 @@ func _create_background() -> void:
 	background.position = Vector2.ZERO
 	background.z_index = -1
 	add_child(background)
+
+
+func _create_grove_music() -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	var music: AudioStreamWAV = load("res://assets/audio/mosslight_theme.wav") as AudioStreamWAV
+	music.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	grove_music = AudioStreamPlayer.new()
+	grove_music.name = "MosslightGroveMusic"
+	grove_music.stream = music
+	grove_music.volume_db = -17.0
+	add_child(grove_music)
+	grove_music.play()
 
 
 func _create_player() -> void:

@@ -9,7 +9,7 @@
 ## Execução longa
 
 - Comando `make benchmark-combat-100k`, sessão `44408`, PID observado no sistema durante a retomada. Manifesto `.agent/evidence/ai-combat-benchmark-progress.json`.
-- Última observação: 31.968/100.000 lutas completas, 74 lotes, seed 2099, zero timeouts (2026-12-04 21:13:14 UTC). Progresso é resumível e todos os lotes registrados têm hashes distintos.
+- Última observação: 38.448/100.000 lutas completas, 89 lotes, seed 2114, zero timeouts (2026-12-04 21:13:14 UTC). Progresso é resumível e todos os lotes registrados têm hashes distintos.
 - Não editar durante a execução as entradas hashadas pelo runner: `tools/run_ai_style_matrix.gd`, `tools/run_ai_combat_benchmark.py`, `scripts/arena.gd`, `scripts/combat_agent.gd`, `scripts/competitive_capacity.gd`, `content/combat_tuning.json`, `content/competitive_loadout_sources.json`, `content/classes.json`, `content/elements.json`, `content/fusions.generated.json`, `content/arena_roster.json`.
 - Próxima ação: monitorar a mesma sessão/manifesto; ao concluir, auditar cobertura, resultados, anomalias e desequilíbrio antes de calibrar. O desbalanceamento vermelho/azul observado em amostras anteriores segue sem resolução; nenhum gate aprovado.
 
@@ -21,6 +21,7 @@
 - O equipamento ainda não altera atributos no combate PvE. A recompensa do comerciante é a única fonte de tokens integrada; modos Casual/Free ainda precisam de equipamento em seus estratos e matching.
 - Captura da loja: `.agent/evidence/exploration-shop-1280x720.png`, hash `d09639ce812640d8a81c8f53014c9e8f9fb0d6362192dbf582eb417731f88a41`. Relatório: `.agent/evidence/equipment-exploration-shop-v1.md`.
 
+- `0056-mosslight-audio.md`: trilha original de 16 s no bosque, loop declarado e checado; runtime toca com janela e ignora recurso em backend headless para encerrar smokes sem vazamento. Evidência `.agent/evidence/mosslight-audio-v1.md`; revisão auditiva pendente.
 - Snapshot dos gates em `.agent/evidence/gate-progress-audit-v1.md`: 15 `IN_PROGRESS`, 6 `NOT_STARTED`, zero `VERIFIED`. É apenas acompanhamento; os 21 gates ainda precisam de pacotes de aceitação integrais.
 
 ## Próximos trabalhos após o laboratório

@@ -75,7 +75,8 @@
     "exploration.mosslight_backdrop_v1",
     "equipment.inventory_store_v1",
     "equipment.exploration_shop_ui_v1",
-    "quality.gate_progress_snapshot_v1"
+    "quality.gate_progress_snapshot_v1",
+    "audio.mosslight_exploration_theme_v1"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -92,8 +93,8 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0055-gate-progress-audit.md",
-  "next_action": "Continue session 44408 to 100,000 completed combat matches; then audit anomalies, exposure coverage and balance before tuning. After the lab, connect persistent charms to PvE combat and equipment-aware Casual/Free. Full multiplayer, strategic 4x4, 12 minigames, community tools and verified PC packages remain unstarted.",
+  "last_checkpoint": "0056-mosslight-audio.md",
+  "next_action": "Continue the resumable 100,000-match combat benchmark in session 44408; audit coverage, anomalies and balance after completion. Then connect persistent charms to PvE and equipment-aware Casual/Free. Full multiplayer, strategic 4x4, 12 minigames, community tools, verified PC packages and remaining acceptance gates remain in scope.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -211,7 +212,11 @@
     "exploration_smoke, scene_flow_smoke and equipment_inventory_smoke after shop integration",
     "tools/validate_content.py and tools/validate_assets.py after shop integration",
     "OpenGL 1280x720 shop capture, visually inspected",
-    "Canonical GATE-01..21 status audit against PROJECT_SPEC, task graph, implementation evidence and current worktree"
+    "Canonical GATE-01..21 status audit against PROJECT_SPEC, task graph, implementation evidence and current worktree",
+    "Mosslight exploration music loop generated twice deterministically; SHA-256 963319655988ac0a7762273e8ce9e730471991ae0683651ba6901fe2e1122542",
+    "exploration_smoke, exploration_shop_smoke and scene_flow_smoke passed without resource leak warnings after headless audio guard",
+    "tools/validate_assets.py and tools/validate_content.py passed after Mosslight loop addition",
+    "Xvfb windowed exploration audio smoke confirmed player, loop and playback started; clean audio shutdown"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -585,7 +590,8 @@
     ".agent/evidence/exploration-shop-1280x720.png",
     ".agent/logs/exploration-shop-smoke.log",
     ".agent/logs/exploration-shop-capture.log",
-    ".agent/evidence/gate-progress-audit-v1.md"
+    ".agent/evidence/gate-progress-audit-v1.md",
+    ".agent/evidence/mosslight-audio-v1.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -838,7 +844,7 @@
     "session_id": 44408,
     "manifest": ".agent/evidence/ai-combat-benchmark-progress.json",
     "target_matches": 100000,
-    "last_observed_completed_matches": 31968,
-    "last_observed_utc": "2026-12-04 21:13:14 UTC"
+    "last_observed_completed_matches": 41040,
+    "last_observed_utc": "2026-12-04 21:24:18 UTC"
   }
 }

@@ -29,21 +29,25 @@ def update_manifest():
         (ROOT / "assets/audio/creature_impact.wav", "combat impact sound"),
         (ROOT / "assets/audio/rootback_warning.wav", "Crowned Rootback attack telegraph call"),
         (ROOT / "assets/audio/rootback_impact.wav", "Crowned Rootback root sweep and ground impact"),
+        (ROOT / "assets/audio/mosslight_theme.wav", "looping Mosslight Grove exploration music"),
     )
     assets = []
     for path, role in paths:
-        assets.append({
+        entry = {
             "path": str(path.relative_to(ROOT)),
             "role": role,
             "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
             "size_bytes": path.stat().st_size,
             "source": "deterministic local synthesis; no external sample",
-        })
+        }
+        if path.name == "mosslight_theme.wav":
+            entry["loop_seconds"] = 16.0
+        assets.append(entry)
     manifest = {
         "generator": "tools/generate_audio.py",
         "generator_sha256": hashlib.sha256(Path(__file__).resolve().read_bytes()).hexdigest(),
         "version": "1.0",
-        "date": "2026-12-03",
+        "date": "2026-12-04",
         "sample_rate_hz": RATE,
         "channels": 1,
         "format": "PCM signed 16-bit WAV",
@@ -68,6 +72,52 @@ def ambience():
             value += 0.035 * math.sin(phase * 2.0) / (j + 1)
         value += 0.045 * math.sin(2 * math.pi * 440.0 * t) ** 5 * max(0.0, math.sin(2 * math.pi * 0.25 * t))
         samples.append(value * max(0.0, fade))
+    return samples
+
+
+def mosslight_theme():
+    """Quiet, loopable original music for the first exploration grove."""
+    duration = 16.0
+    chords = (
+        (146.83, 174.61, 220.0, 261.63),
+        (116.54, 146.83, 174.61, 220.0),
+        (130.81, 164.81, 196.0, 293.66),
+        (130.81, 146.83, 196.0, 261.63),
+    )
+    melody = (
+        (0.55, 440.00), (1.80, 587.33), (3.10, 523.25),
+        (4.45, 349.23), (6.00, 440.00), (7.35, 523.25),
+        (8.55, 392.00), (10.10, 523.25), (11.45, 659.25),
+        (12.65, 523.25), (14.10, 440.00), (15.20, 392.00),
+    )
+    frame_count = int(RATE * duration)
+    fade_frames = int(RATE * 0.08)
+    samples = []
+    for i in range(frame_count):
+        t = i / RATE
+        chord = chords[int(t // 4.0) % len(chords)]
+        value = 0.0
+        slow_breath = 0.88 + 0.12 * math.sin(2.0 * math.pi * 0.11 * t)
+        for index, frequency in enumerate(chord):
+            phase = 2.0 * math.pi * frequency * t
+            detune = 2.0 * math.pi * (frequency * 1.003) * t
+            value += (0.075 / (index + 1)) * math.sin(phase + 0.018 * math.sin(2.0 * math.pi * 0.07 * t))
+            value += (0.018 / (index + 1)) * math.sin(detune)
+        value += 0.027 * math.sin(2.0 * math.pi * (chord[0] * 0.5) * t)
+        value += 0.010 * math.sin(2.0 * math.pi * 31.0 * t + 0.4 * math.sin(2.0 * math.pi * 0.09 * t))
+        for start, frequency in melody:
+            age = t - start
+            if 0.0 <= age < 1.45:
+                envelope = min(1.0, age * 42.0) * math.exp(-2.7 * age)
+                bell = math.sin(2.0 * math.pi * frequency * age)
+                bell += 0.31 * math.sin(2.0 * math.pi * frequency * 2.01 * age)
+                bell += 0.11 * math.sin(2.0 * math.pi * frequency * 3.97 * age)
+                value += 0.105 * bell * envelope
+        edge = min(1.0, i / fade_frames, (frame_count - 1 - i) / fade_frames)
+        samples.append(value * slow_breath * max(0.0, edge))
+    peak = max(abs(sample) for sample in samples)
+    if peak > 0.0:
+        samples = [sample * (0.72 / peak) for sample in samples]
     return samples
 
 
@@ -114,6 +164,7 @@ def rootback_impact():
 
 if __name__ == "__main__":
     write_wav(ROOT / "assets/audio/arena_ambience.wav", ambience())
+    write_wav(ROOT / "assets/audio/mosslight_theme.wav", mosslight_theme())
     write_wav(ROOT / "assets/audio/creature_impact.wav", impact())
     write_wav(ROOT / "assets/audio/rootback_warning.wav", rootback_warning())
     write_wav(ROOT / "assets/audio/rootback_impact.wav", rootback_impact())

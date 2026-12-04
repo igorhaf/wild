@@ -1264,6 +1264,23 @@
         "Makefile"
       ],
       "acceptance": "Use a reproducibly processed, provenance-recorded 2D forest backdrop in the exploration scene; preserve deterministic procedural world outside the illustrated plate; align portal interaction; assert scene integration and verify rendered capture."
+    },
+    {
+      "id": "audio.mosslight_exploration_theme_v1",
+      "status": "complete",
+      "depends_on": [
+        "exploration.grove_slice"
+      ],
+      "files": [
+        "tools/generate_audio.py",
+        "tools/validate_assets.py",
+        "assets/audio/manifest.json",
+        "scripts/exploration.gd",
+        "tests/exploration_smoke.gd",
+        "tests/exploration_audio_runtime_smoke.gd"
+      ],
+      "acceptance": "Generate an original deterministic 16-second Mosslight exploration loop, validate its audio format and duration, verify windowed runtime playback starts, and ensure headless scene checks exit without audio resource leaks.",
+      "evidence": ".agent/evidence/mosslight-audio-v1.md"
     }
   ]
 }

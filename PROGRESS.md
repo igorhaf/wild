@@ -160,3 +160,10 @@ Integrados seis amuletos emprestados e quatro estratos de nível real ao vetor c
 ## 2026-12-04 — Snapshot dos gates
 
 - Reconciliados os 21 gates canônicos com estado, tarefas e evidências: 15 em progresso, 6 não iniciados, nenhum verificado. O relatório nomeia lacunas por gate sem reduzir escopo. Evidência `.agent/evidence/gate-progress-audit-v1.md`; checkpoint `0055-gate-progress-audit.md`.
+
+
+## 2026-12-04 — Trilha de exploração Mosslight
+
+- Trilha original de 16 s sintetizada localmente, com loop e manifesto verificados. Runtime com janela reproduz a música; backend headless não carrega o recurso para evitar playback órfão.
+- Smoke Xvfb confirmou playback iniciado e loop; smokes headless de exploração, loja e fluxo passaram sem vazamento de áudio; validadores de assets e conteúdo passaram; duas regenerações produziram SHA-256 idêntico.
+- Não houve revisão auditiva; licença de redistribuição do projeto permanece pendente. Evidência `.agent/evidence/mosslight-audio-v1.md`; checkpoint 0056. Nenhum gate aprovado.
