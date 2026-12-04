@@ -35,7 +35,8 @@
     "arena.run_jump_counter",
     "arena.hitstop_knockdown_recovery",
     "arena.multifighter_2v2_slice",
-    "arena.local_team_sizes"
+    "arena.local_team_sizes",
+    "arena.free_for_all_eight"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -49,7 +50,7 @@
     "Pillow 10.2.0 for sprite separation"
   ],
   "last_checkpoint": "00f79f1",
-  "next_action": "Continue arena.multifighter_modes with free-for-all up to eight participants; generalize targeting, match termination, deterministic state and HUD beyond two teams. Follow with the remaining arena modes, bots, cooperation and network requirements.",
+  "next_action": "Continue arena.multifighter_modes with survival waves, then boss challenge and free training; implement each mode as executable rules with isolated deterministic tests and evidence. Preserve unimplemented tournament, cooperative, competitive/casual/free, bot-fill and multiplayer requirements.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -70,7 +71,8 @@
     "make test after species-specific run/jump profiles, aerial collision and guard-timed counterattack",
     "make test after configurable hitstop ticks, stagger meter, knockdown/recovery invulnerability and buffered get-up input",
     "make test after first local 2v2 team prototype, teammate AI/hitboxes, team elimination and deterministic team-state hashing",
-    "make test after selectable local 1v1, 2v2, 3v3 and 4v4 team sizes, dynamic rebuild/reset and HUD scaling"
+    "make test after selectable local 1v1, 2v2, 3v3 and 4v4 team sizes, dynamic rebuild/reset and HUD scaling",
+    "make test after adding eight-participant free-for-all, individual targets/knockouts, generic special effects, survivor victory and deterministic FFA replay"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -111,7 +113,9 @@
     "make test after impact states: all seven Godot smokes, editor import, asset provenance and content validation passed",
     "team_arena_smoke: four combatants, independent teammate attack/damage pool, partial KO, team elimination and rematch",
     "combat_determinism_smoke: 90-tick replay equality at 60/144 Hz including team combatant positions/timers",
-    "team_arena_smoke: startup/reset coverage for 1v1–4v4, dynamic 2v2→4v4→1v1 switching, independent support hits and team knockout"
+    "team_arena_smoke: startup/reset coverage for 1v1–4v4, dynamic 2v2→4v4→1v1 switching, independent support hits and team knockout",
+    "team_arena_smoke: eight individual participants, seven opponents, nearest-enemy special hit, nonterminal elimination, last-survivor win and mode return",
+    "combat_determinism_smoke: two identical 90-tick eight-participant FFA replays produced identical per-tick and final hashes"
   ],
   "tests_failed": [
     "Transient GDScript type inference errors, canonical fusion-name key mismatch, evolution level mismatch and autoload identifier resolution in --script were corrected; all final make test checks passed.",
@@ -121,7 +125,8 @@
     "New determinism smoke initially failed GDScript type inference for render_delta; explicit float/int annotations fixed it and the subsequent complete make test passed.",
     "The first control migration run used keycode-only synthetic events while defaults are physical-key mapped; tests were updated to mimic real physical key events, and full make test passed.",
     "Run test initially expected the fox multiplier while the selected creature was the badger; assertion now uses the active species profile. Counter test fixture also needed to clear a previous attack lock; adjusted fixture passed.",
-    "The broad arena smoke accumulated stagger across independent direct-call fixtures and consumed commands were delayed by new hitstop; isolated its legacy fixtures and moved production impact validation to impact_state_smoke. Determinism test now checks buffered jump at its actual post-hitstop tick."
+    "The broad arena smoke accumulated stagger across independent direct-call fixtures and consumed commands were delayed by new hitstop; isolated its legacy fixtures and moved production impact validation to impact_state_smoke. Determinism test now checks buffered jump at its actual post-hitstop tick.",
+    "FFA smoke initially needed an explicit float annotation for inferred target HP; the type was annotated, focused team/replay tests passed, then the full make test passed."
   ],
   "evidence": [
     ".agent/evidence/arena-smoke-test.md",
@@ -184,7 +189,9 @@
     ".agent/evidence/team-arena-smoke.md",
     ".agent/evidence/arena-team-2v2-1280x720.png",
     ".agent/evidence/local-team-sizes.md",
-    ".agent/evidence/arena-team-4v4-1280x720.png"
+    ".agent/evidence/arena-team-4v4-1280x720.png",
+    ".agent/evidence/free-for-all-smoke.md",
+    ".agent/evidence/arena-free-for-all-1280x720.png"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -244,6 +251,7 @@
     ".agent/evidence/arena-fox-combo-three-1280x720.png": "8ee196b8aa7eb8bc4015332f1e4c73cbe5487ce36c455bb117fe9d958cd3cddd",
     ".agent/evidence/arena-fox-combo-two-1280x720.png": "8a41c15cdc4792950c8dbc54b381f6b28d05a455e47037fead3275140ff4aa51",
     ".agent/evidence/arena-team-2v2-1280x720.png": "1351ab4561d19559c3f68e5a6e2f69afe265fa739739cecd2bf72ded4e687187",
-    ".agent/evidence/arena-team-4v4-1280x720.png": "0ddc48adca847b173701b88728e4e1ab98f8086e5c40411d48ff4300760f4e65"
+    ".agent/evidence/arena-team-4v4-1280x720.png": "0ddc48adca847b173701b88728e4e1ab98f8086e5c40411d48ff4300760f4e65",
+    ".agent/evidence/arena-free-for-all-1280x720.png": "7ffccfe02df30535eb42ce0b6129c44072a542d46f7a0726197e68cd929fc5e8"
   }
 }

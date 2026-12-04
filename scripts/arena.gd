@@ -25,7 +25,9 @@ var profile_store
 var arena_roster: Array = []
 var player_team: Array[Dictionary] = []
 var rival_team: Array[Dictionary] = []
+var all_combatants: Array[Dictionary] = []
 var arena_team_size := 2
+var free_for_all_mode := false
 var evolution_catalog: Dictionary = {}
 var class_catalog: Dictionary = {}
 var element_catalog: Dictionary = {}
@@ -295,7 +297,7 @@ func _tick_statuses(delta: float) -> void:
 			rival_burn_tick -= 1.0
 			rival_hp = maxf(0.0, rival_hp - 2.0)
 			if rival_hp <= 0.0:
-				_finish_match(true)
+				_evaluate_match_end()
 	else:
 		rival_burn_tick = 0.0
 	for status in player_status_timers.keys():
@@ -324,6 +326,32 @@ func _apply_element_status(target: String, status: String) -> void:
 			player_status_timers[status] = 4.0
 
 
+func _apply_element_status_to_combatant(combatant: Dictionary, status: String) -> void:
+	if combatant.node == player:
+		_apply_element_status("player", status)
+		return
+	if combatant.node == rival:
+		_apply_element_status("rival", status)
+		return
+	var statuses: Dictionary = combatant.status_timers
+	match status:
+		"burn":
+			statuses[status] = 3.0
+			combatant.burn_tick = 0.0
+		"slow", "stagger", "interrupt", "root", "blind", "reveal":
+			statuses[status] = 2.0
+		"push":
+			var support: Node2D = combatant.node
+			support.position.x = clampf(support.position.x + player_facing * 30.0, ARENA_RECT.position.x + 25.0, ARENA_RECT.end.x - 25.0)
+		"pull":
+			var pulled: Node2D = combatant.node
+			pulled.position = pulled.position.move_toward(player.position, 34.0)
+		"renew":
+			player_hp = minf(100.0, player_hp + 8.0)
+		"armor":
+			player_status_timers[status] = 4.0
+
+
 func _active_element_statuses() -> Array:
 	if element_fused:
 		return _current_element_fusion().status_effects
@@ -342,21 +370,23 @@ func _special_range() -> float:
 	return 160.0 * multiplier
 
 
-func _apply_class_specials(target_hit: bool) -> void:
+func _apply_class_specials(target_hit: bool, target: Dictionary = {}) -> void:
 	for mechanic in _active_class_mechanics():
-		_apply_class_mechanic(mechanic, target_hit)
+		_apply_class_mechanic(mechanic, target_hit, target)
 
 
-func _apply_class_mechanic(mechanic: Dictionary, target_hit: bool) -> void:
+func _apply_class_mechanic(mechanic: Dictionary, target_hit: bool, target: Dictionary = {}) -> void:
+	var target_actor := target if not target.is_empty() else _combatant_for_node(rival)
+	var target_statuses := _status_timers_for_combatant(target_actor)
 	match str(mechanic.id):
 			"impact_surge":
 				if target_hit:
-					_damage_rival(float(mechanic.bonus_damage), float(mechanic.knockback_bonus) / 18.0)
+					_damage_combatant(target_actor, float(mechanic.bonus_damage), float(mechanic.knockback_bonus) / 18.0, 0.16, "heavy", player.position)
 			"guard_pulse":
 				player_status_timers["armor"] = float(mechanic.duration)
 			"precision_mark":
 				if target_hit:
-					rival_status_timers["reveal"] = float(mechanic.reveal_duration)
+					target_statuses["reveal"] = float(mechanic.reveal_duration)
 			"attunement":
 				player_status_timers["attuned"] = float(mechanic.duration)
 				special_cd = maxf(0.0, special_cd - float(mechanic.cooldown_refund))
@@ -366,20 +396,30 @@ func _apply_class_mechanic(mechanic: Dictionary, target_hit: bool) -> void:
 				player_status_timers.erase("slow")
 			"companion_echo":
 				if target_hit:
-					_damage_rival(float(mechanic.echo_damage), 0.5)
-					_spawn_burst(rival.position + Vector2(0.0, -30.0), Color("#d6e49a"), 7)
+					_damage_combatant(target_actor, float(mechanic.echo_damage), 0.5, 0.12, "light", player.position)
+					_spawn_burst(_combatant_position(target_actor) + Vector2(0.0, -30.0), Color("#d6e49a"), 7)
 			"momentum_rush":
 				if target_hit:
 					berserker_stacks = mini(int(mechanic.max_stacks), berserker_stacks + 1)
 			"feint_step":
 				if target_hit:
-					player.position.x = clampf(rival.position.x + player_facing * float(mechanic.reposition_distance), ARENA_RECT.position.x + 25.0, ARENA_RECT.end.x - 25.0)
+					player.position.x = clampf(_combatant_position(target_actor).x + player_facing * float(mechanic.reposition_distance), ARENA_RECT.position.x + 25.0, ARENA_RECT.end.x - 25.0)
 					dash_invulnerability_timer = maxf(dash_invulnerability_timer, float(mechanic.invulnerability))
 			"zone_shift":
 				if target_hit:
-					rival_status_timers["root"] = float(mechanic.root_duration)
+					target_statuses["root"] = float(mechanic.root_duration)
 			"adaptive_hide":
 				player_status_timers["adaptive"] = float(mechanic.duration)
+
+
+func _status_timers_for_combatant(combatant: Dictionary) -> Dictionary:
+	if combatant.is_empty():
+		return {}
+	if combatant.node == player:
+		return player_status_timers
+	if combatant.node == rival:
+		return rival_status_timers
+	return combatant.status_timers
 
 
 func _physics_process(_delta: float) -> void:
@@ -514,6 +554,7 @@ func _simulation_state_hash() -> String:
 		"player": [_quantize_sim_value(player.position.x), _quantize_sim_value(player.position.y), _quantize_sim_value(player_hp)],
 		"rival": [_quantize_sim_value(rival.position.x), _quantize_sim_value(rival.position.y), _quantize_sim_value(rival_hp)],
 		"team_combatants": [_team_state_signature(player_team), _team_state_signature(rival_team)],
+		"free_for_all": free_for_all_mode,
 		"cooldowns": [_quantize_sim_value(player_attack_cd), _quantize_sim_value(rival_attack_cd), _quantize_sim_value(dash_cd), _quantize_sim_value(special_cd)],
 		"hitstun": [_quantize_sim_value(player_hitstun_timer), _quantize_sim_value(rival_hitstun_timer)],
 		"combo": [player_combo_step, player_attack_connected, _quantize_sim_value(player_attack_damage_scale)],
@@ -533,13 +574,15 @@ func _team_state_signature(team: Array[Dictionary]) -> Array:
 	for combatant in team:
 		var position := _combatant_position(combatant)
 		signature.append([
-			str(combatant.id), _quantize_sim_value(position.x), _quantize_sim_value(position.y),
+			str(combatant.id), str(combatant.team), int(combatant.fighter_index), _quantize_sim_value(position.x), _quantize_sim_value(position.y),
 			_quantize_sim_value(_combatant_hp(combatant)),
 			_quantize_sim_value(float(combatant.attack_cooldown)),
 			_quantize_sim_value(float(combatant.attack_windup)),
 			_quantize_sim_value(float(combatant.hitstun)),
 			_quantize_sim_value(float(combatant.knockdown)),
-			_quantize_sim_value(float(combatant.recovery_invulnerability))
+			_quantize_sim_value(float(combatant.recovery_invulnerability)),
+			_status_signature(_status_timers_for_combatant(combatant)),
+			_quantize_sim_value(float(combatant.get("burn_tick", 0.0)))
 		])
 	return signature
 
@@ -678,6 +721,7 @@ func _create_fighters() -> void:
 	player_team = [_make_primary_combatant(player, player_sprite, "blue", player_species_index)]
 	rival_team = [_make_primary_combatant(rival, rival_sprite, "red", 1)]
 	_populate_team_supports()
+	_refresh_combatant_registry()
 
 
 func _populate_team_supports() -> void:
@@ -696,7 +740,7 @@ func _populate_team_supports() -> void:
 
 func _set_arena_team_size(requested_size: int) -> void:
 	var new_size := clampi(requested_size, 1, 4)
-	if new_size == arena_team_size:
+	if new_size == arena_team_size and not free_for_all_mode:
 		return
 	_reset_match()
 	for team in [player_team, rival_team]:
@@ -704,32 +748,78 @@ func _set_arena_team_size(requested_size: int) -> void:
 			var support: Dictionary = team[index]
 			(support.node as Node2D).queue_free()
 		team.resize(1)
+	free_for_all_mode = false
 	arena_team_size = new_size
+	player_team[0].team = "blue"
+	rival_team[0].team = "red"
 	_populate_team_supports()
+	_refresh_combatant_registry()
 	_reset_match()
 	_update_hud()
 	queue_redraw()
 	var mode_button := ui.get_node_or_null("ArenaModeButton") as Button
 	if mode_button != null:
-		mode_button.text = "MODE %dv%d" % [arena_team_size, arena_team_size]
+		mode_button.text = _arena_mode_label()
 	if is_instance_valid(controls_hint_label):
-		controls_hint_label.visible = arena_team_size <= 2
+		controls_hint_label.visible = arena_team_size <= 2 and not free_for_all_mode
+
+
+func _set_free_for_all() -> void:
+	_reset_match()
+	for team in [player_team, rival_team]:
+		for index in range(1, team.size()):
+			var support: Dictionary = team[index]
+			(support.node as Node2D).queue_free()
+		team.resize(1)
+	free_for_all_mode = true
+	arena_team_size = 1
+	player_team[0].team = "ffa_0"
+	rival_team[0].team = "ffa_1"
+	var spawn_points: Array[Vector2] = [Vector2(90.0, 245.0), Vector2(100.0, 315.0), Vector2(250.0, 245.0), Vector2(390.0, 315.0), Vector2(540.0, 245.0), Vector2(530.0, 315.0)]
+	for participant_index in range(6):
+		var fighter_index := participant_index % arena_roster.size()
+		var spawn := spawn_points[participant_index]
+		rival_team.append(_create_support_combatant(fighter_index, "ffa_%d" % (participant_index + 2), spawn, spawn.x > 320.0))
+	_refresh_combatant_registry()
+	_reset_match()
+	_update_hud()
+	queue_redraw()
+	var mode_button := ui.get_node_or_null("ArenaModeButton") as Button
+	if mode_button != null:
+		mode_button.text = _arena_mode_label()
+	if is_instance_valid(controls_hint_label):
+		controls_hint_label.visible = false
 
 
 func _cycle_arena_team_size(button: Button) -> void:
-	_set_arena_team_size(1 if arena_team_size >= 4 else arena_team_size + 1)
-	button.text = "MODE %dv%d" % [arena_team_size, arena_team_size]
+	if free_for_all_mode:
+		_set_arena_team_size(1)
+	elif arena_team_size >= 4:
+		_set_free_for_all()
+	else:
+		_set_arena_team_size(arena_team_size + 1)
+	button.text = _arena_mode_label()
+
+
+func _arena_mode_label() -> String:
+	return "MODE FFA" if free_for_all_mode else "MODE %dv%d" % [arena_team_size, arena_team_size]
+
+
+func _refresh_combatant_registry() -> void:
+	all_combatants.clear()
+	all_combatants.append_array(player_team)
+	all_combatants.append_array(rival_team)
 
 
 func _make_primary_combatant(node: Node2D, sprite: Sprite2D, team_id: String, fighter_index: int) -> Dictionary:
 	var facing := 1.0 if team_id == "blue" else -1.0
-	return {"id":str(arena_roster[fighter_index].id), "team":team_id, "fighter_index":fighter_index, "node":node, "sprite":sprite, "primary":true, "hp":100.0, "max_hp":100.0, "spawn_position":node.position, "attack_cooldown":0.0, "attack_windup":0.0, "hitstun":0.0, "knockdown":0.0, "recovery_invulnerability":0.0, "facing":facing}
+	return {"id":str(arena_roster[fighter_index].id), "team":team_id, "fighter_index":fighter_index, "node":node, "sprite":sprite, "primary":true, "hp":100.0, "max_hp":100.0, "spawn_position":node.position, "initial_facing":facing, "attack_cooldown":0.0, "attack_windup":0.0, "hitstun":0.0, "knockdown":0.0, "recovery_invulnerability":0.0, "facing":facing}
 
 
 func _create_support_combatant(fighter_index: int, team_id: String, spawn: Vector2, faces_left: bool) -> Dictionary:
 	var fighter: Dictionary = arena_roster[fighter_index]
 	var node := Node2D.new()
-	node.name = "%s_Teammate" % str(fighter.id)
+	node.name = "Fighter_%s_%02d" % [str(fighter.id), get_child_count()]
 	node.position = spawn
 	add_child(node)
 	var sprite := Sprite2D.new()
@@ -741,12 +831,16 @@ func _create_support_combatant(fighter_index: int, team_id: String, spawn: Vecto
 	sprite.position = Vector2(0.0, -52.0)
 	sprite.flip_h = faces_left
 	node.add_child(sprite)
-	return {"id":str(fighter.id), "team":team_id, "fighter_index":fighter_index, "node":node, "sprite":sprite, "primary":false, "hp":100.0, "max_hp":100.0, "spawn_position":spawn, "attack_cooldown":0.6, "attack_windup":0.0, "hitstun":0.0, "facing":-1.0 if faces_left else 1.0, "animation_time":0.0, "knockdown":0.0, "recovery_invulnerability":0.0}
+	var initial_facing := -1.0 if faces_left else 1.0
+	return {"id":str(fighter.id), "team":team_id, "fighter_index":fighter_index, "node":node, "sprite":sprite, "primary":false, "hp":100.0, "max_hp":100.0, "spawn_position":spawn, "initial_facing":initial_facing, "attack_cooldown":0.6, "attack_windup":0.0, "hitstun":0.0, "facing":initial_facing, "animation_time":0.0, "knockdown":0.0, "recovery_invulnerability":0.0, "status_timers":{}, "burn_tick":0.0}
 
 
 func _combatant_hp(combatant: Dictionary) -> float:
 	if bool(combatant.primary):
-		return player_hp if str(combatant.team) == "blue" else rival_hp
+		if combatant.node == player:
+			return player_hp
+		if combatant.node == rival:
+			return rival_hp
 	return float(combatant.hp)
 
 
@@ -775,6 +869,33 @@ func _nearest_combatant(team: Array[Dictionary], origin: Vector2) -> Dictionary:
 	return nearest
 
 
+func _combatant_for_node(actor: Node2D) -> Dictionary:
+	for combatant in all_combatants:
+		if combatant.node == actor:
+			return combatant
+	return {}
+
+
+func _active_enemy_combatants(attacker: Dictionary) -> Array[Dictionary]:
+	var enemies: Array[Dictionary] = []
+	for combatant in all_combatants:
+		if _combatant_hp(combatant) <= 0.0 or str(combatant.team) == str(attacker.team):
+			continue
+		enemies.append(combatant)
+	return enemies
+
+
+func _nearest_enemy_combatant(attacker: Dictionary, origin: Vector2) -> Dictionary:
+	var nearest: Dictionary = {}
+	var best_distance := INF
+	for combatant in _active_enemy_combatants(attacker):
+		var distance := origin.distance_squared_to(_combatant_position(combatant))
+		if distance < best_distance:
+			best_distance = distance
+			nearest = combatant
+	return nearest
+
+
 func _team_total_health(team: Array[Dictionary]) -> float:
 	var total := 0.0
 	for combatant in team:
@@ -789,6 +910,20 @@ func _team_max_health(team: Array[Dictionary]) -> float:
 	return total
 
 
+func _evaluate_match_end() -> void:
+	if ended:
+		return
+	if free_for_all_mode:
+		var survivors := _active_combatants(all_combatants)
+		if survivors.size() <= 1:
+			_finish_match(survivors.size() == 1 and survivors[0].node == player)
+		return
+	if _team_total_health(player_team) <= 0.0:
+		_finish_match(false)
+	elif _team_total_health(rival_team) <= 0.0:
+		_finish_match(true)
+
+
 func _team_title(team: Array[Dictionary]) -> String:
 	var names: Array[String] = []
 	for combatant in team:
@@ -799,69 +934,83 @@ func _team_title(team: Array[Dictionary]) -> String:
 
 
 func _update_team_combatants(delta: float) -> void:
-	for team in [player_team, rival_team]:
-		var enemy_team: Array[Dictionary] = rival_team if team == player_team else player_team
-		for combatant in team:
-			if bool(combatant.primary):
-				continue
-			var sprite: Sprite2D = combatant.sprite
-			var node: Node2D = combatant.node
-			if float(combatant.hp) <= 0.0:
-				sprite.modulate = Color("#76787c")
-				continue
-			combatant.attack_cooldown = maxf(0.0, float(combatant.attack_cooldown) - delta)
-			combatant.hitstun = maxf(0.0, float(combatant.hitstun) - delta)
-			combatant.knockdown = maxf(0.0, float(combatant.knockdown) - delta)
-			combatant.recovery_invulnerability = maxf(0.0, float(combatant.recovery_invulnerability) - delta)
-			if float(combatant.knockdown) > 0.0 or float(combatant.hitstun) > 0.0:
-				continue
-			var target := _nearest_combatant(enemy_team, node.position)
-			if target.is_empty():
-				continue
-			var target_position := _combatant_position(target)
-			var offset := target_position - node.position
-			var fighter: Dictionary = arena_roster[int(combatant.fighter_index)]
-			var attack_profile: Dictionary = fighter.attack_profile
-			if float(combatant.attack_windup) > 0.0:
-				combatant.attack_windup = maxf(0.0, float(combatant.attack_windup) - delta)
-				if float(combatant.attack_windup) == 0.0:
-					var strike_box := _make_melee_hitbox(node.position, float(combatant.facing), float(fighter.reach), 54.0)
-					if _combatant_hp(target) > 0.0 and strike_box.intersects(_make_hurtbox(target_position)):
-						_damage_combatant(target, 7.0, 0.75, 0.18, "light", node.position)
-				combatant.animation_time = float(combatant.animation_time) + delta * 1.6
-				sprite.position = Vector2(6.0 * float(combatant.facing), -52.0)
-				sprite.rotation = 0.06 * float(combatant.facing)
-			elif offset.length() > float(fighter.reach) * 0.58:
-				var direction := offset.normalized()
-				var speed := float(fighter.speed) * 0.62
-				node.position += direction * speed * delta
-				combatant.facing = signf(offset.x) if absf(offset.x) > 1.0 else float(combatant.facing)
-				sprite.flip_h = float(combatant.facing) < 0.0
-				combatant.animation_time = float(combatant.animation_time) + delta * 1.7
-				var bob := sin(float(combatant.animation_time) * float(fighter.movement_profile.step_rate))
-				sprite.position = Vector2(0.0, -52.0 + bob * float(fighter.movement_profile.body_bob))
-				sprite.rotation = bob * float(fighter.movement_profile.lean)
+	for combatant in all_combatants:
+		if bool(combatant.primary):
+			continue
+		var sprite: Sprite2D = combatant.sprite
+		var node: Node2D = combatant.node
+		if _combatant_hp(combatant) <= 0.0:
+			sprite.modulate = Color("#76787c")
+			continue
+		combatant.attack_cooldown = maxf(0.0, float(combatant.attack_cooldown) - delta)
+		combatant.hitstun = maxf(0.0, float(combatant.hitstun) - delta)
+		combatant.knockdown = maxf(0.0, float(combatant.knockdown) - delta)
+		combatant.recovery_invulnerability = maxf(0.0, float(combatant.recovery_invulnerability) - delta)
+		var status_timers: Dictionary = combatant.status_timers
+		for status in status_timers.keys():
+			status_timers[status] = maxf(0.0, float(status_timers[status]) - delta)
+			if status_timers[status] <= 0.0:
+				status_timers.erase(status)
+		if status_timers.has("burn"):
+			combatant.burn_tick = float(combatant.burn_tick) + delta
+			if float(combatant.burn_tick) >= 1.0:
+				combatant.burn_tick = 0.0
+				combatant.hp = maxf(0.0, float(combatant.hp) - 2.0)
+				if float(combatant.hp) <= 0.0:
+					sprite.modulate = Color("#76787c")
+					_evaluate_match_end()
+					continue
+		else:
+			combatant.burn_tick = 0.0
+		if float(combatant.knockdown) > 0.0 or float(combatant.hitstun) > 0.0 or status_timers.has("root") or status_timers.has("stagger") or status_timers.has("interrupt"):
+			continue
+		var target := _nearest_enemy_combatant(combatant, node.position)
+		if target.is_empty():
+			continue
+		var target_position := _combatant_position(target)
+		var offset := target_position - node.position
+		var fighter: Dictionary = arena_roster[int(combatant.fighter_index)]
+		var attack_profile: Dictionary = fighter.attack_profile
+		if float(combatant.attack_windup) > 0.0:
+			combatant.attack_windup = maxf(0.0, float(combatant.attack_windup) - delta)
+			if float(combatant.attack_windup) == 0.0:
+				var strike_box := _make_melee_hitbox(node.position, float(combatant.facing), float(fighter.reach), 54.0)
+				if _combatant_hp(target) > 0.0 and strike_box.intersects(_make_hurtbox(target_position)):
+					_damage_combatant(target, 7.0, 0.75, 0.18, "light", node.position)
+			combatant.animation_time = float(combatant.animation_time) + delta * 1.6
+			sprite.position = Vector2(6.0 * float(combatant.facing), -52.0)
+			sprite.rotation = 0.06 * float(combatant.facing)
+		elif offset.length() > float(fighter.reach) * 0.58:
+			var direction := offset.normalized()
+			var speed := float(fighter.speed) * 0.62 * (0.55 if status_timers.has("slow") else 1.0)
+			node.position += direction * speed * delta
+			combatant.facing = signf(offset.x) if absf(offset.x) > 1.0 else float(combatant.facing)
+			sprite.flip_h = float(combatant.facing) < 0.0
+			combatant.animation_time = float(combatant.animation_time) + delta * 1.7
+			var bob := sin(float(combatant.animation_time) * float(fighter.movement_profile.step_rate))
+			sprite.position = Vector2(0.0, -52.0 + bob * float(fighter.movement_profile.body_bob))
+			sprite.rotation = bob * float(fighter.movement_profile.lean)
+		else:
+			combatant.facing = signf(offset.x) if absf(offset.x) > 1.0 else float(combatant.facing)
+			sprite.flip_h = float(combatant.facing) < 0.0
+			if float(combatant.attack_cooldown) <= 0.0:
+				combatant.attack_windup = float(attack_profile.windup)
+				combatant.attack_cooldown = 1.35
+				sprite.modulate = Color("#fff0d0")
 			else:
-				combatant.facing = signf(offset.x) if absf(offset.x) > 1.0 else float(combatant.facing)
-				sprite.flip_h = float(combatant.facing) < 0.0
-				if float(combatant.attack_cooldown) <= 0.0:
-					combatant.attack_windup = float(attack_profile.windup)
-					combatant.attack_cooldown = 1.35
-					sprite.modulate = Color("#fff0d0")
-				else:
-					sprite.modulate = Color.WHITE
-			var clamped := Vector2(
-				clampf(node.position.x, ARENA_RECT.position.x + 25.0, ARENA_RECT.end.x - 25.0),
-				clampf(node.position.y, ARENA_RECT.position.y + 32.0, ARENA_RECT.end.y - 5.0)
-			)
-			node.position = clamped
+				sprite.modulate = Color.WHITE
+		var clamped := Vector2(
+			clampf(node.position.x, ARENA_RECT.position.x + 25.0, ARENA_RECT.end.x - 25.0),
+			clampf(node.position.y, ARENA_RECT.position.y + 32.0, ARENA_RECT.end.y - 5.0)
+		)
+		node.position = clamped
 
 
 func _damage_combatant(combatant: Dictionary, amount: float, knockback: float, hitstun: float, impact_kind: String, source_position: Vector2 = Vector2.INF) -> void:
 	if _combatant_hp(combatant) <= 0.0:
 		return
 	if bool(combatant.primary):
-		if str(combatant.team) == "blue":
+		if combatant.node == player:
 			_damage_player(amount, source_position, knockback, hitstun)
 		else:
 			_damage_rival(amount, knockback, hitstun, impact_kind)
@@ -878,10 +1027,7 @@ func _damage_combatant(combatant: Dictionary, amount: float, knockback: float, h
 	node.position.x = clampf(node.position.x + push_direction * knockback * 12.0, ARENA_RECT.position.x + 25.0, ARENA_RECT.end.x - 25.0)
 	if float(combatant.hp) <= 0.0:
 		sprite.modulate = Color("#76787c")
-		if str(combatant.team) == "blue" and _team_total_health(player_team) <= 0.0:
-			_finish_match(false)
-		elif str(combatant.team) == "red" and _team_total_health(rival_team) <= 0.0:
-			_finish_match(true)
+		_evaluate_match_end()
 
 
 func _create_audio() -> void:
@@ -1187,7 +1333,7 @@ func _tick_player_jump(delta: float) -> void:
 func _update_rival(delta: float) -> void:
 	if rival_hp <= 0.0:
 		return
-	var target := _nearest_combatant(player_team, rival.position)
+	var target := _nearest_enemy_combatant(_combatant_for_node(rival), rival.position)
 	if target.is_empty():
 		return
 	var target_position := _combatant_position(target)
@@ -1457,7 +1603,7 @@ func _resolve_player_melee_impact() -> void:
 	var attack_box := _make_melee_hitbox(player.position, player_facing, float(_current_fighter().reach) + (18.0 if player_attack_heavy else 0.0), 56.0, player_attack_vertical_direction, player_air_height, is_aerial)
 	var target: Dictionary = {}
 	var best_distance := INF
-	for combatant in _active_combatants(rival_team):
+	for combatant in _active_enemy_combatants(_combatant_for_node(player)):
 		var target_position := _combatant_position(combatant)
 		if not attack_box.intersects(_make_hurtbox(target_position)):
 			continue
@@ -1505,7 +1651,7 @@ func _tick_rival_attack_animation(delta: float) -> void:
 func _resolve_rival_melee_impact() -> void:
 	var facing := -1.0 if rival_sprite.flip_h else 1.0
 	var attack_box := _make_melee_hitbox(rival.position, facing, RIVAL_REACH, 58.0)
-	var target := _nearest_combatant(player_team, rival.position)
+	var target := _nearest_enemy_combatant(_combatant_for_node(rival), rival.position)
 	if target.is_empty():
 		return
 	var target_position := _combatant_position(target)
@@ -1530,7 +1676,7 @@ func _perform_counterattack(target: Dictionary = {}) -> void:
 	rival_attack_pending = false
 	rival_attack_flash = 0.0
 	if target.is_empty():
-		target = _nearest_combatant(rival_team, player.position)
+		target = _nearest_enemy_combatant(_combatant_for_node(player), player.position)
 	if not target.is_empty():
 		_damage_combatant(target, 13.0, 1.15, 0.32, "counter", player.position)
 		_spawn_burst(_combatant_position(target) + Vector2(-player_facing * 24.0, -57.0), Color("#a9e8ff"), 12)
@@ -1585,15 +1731,17 @@ func _resolve_player_special_impact() -> void:
 		return
 	var special_color := _active_element_color()
 	_spawn_burst(player.position + Vector2(player_facing * 55.0, -58.0), special_color, 22)
-	var target_hit := rival_knockdown_timer <= 0.0 and rival_recovery_invulnerability_timer <= 0.0 and player.position.distance_to(rival.position) < _special_range()
+	var target := _nearest_enemy_combatant(_combatant_for_node(player), player.position)
+	var target_hit := not target.is_empty() and player.position.distance_to(_combatant_position(target)) < _special_range()
 	if target_hit:
 		var class_data: Dictionary = _current_class_fusion() if class_fused else class_catalog[_current_fighter().class_id]
 		var cost_multiplier := float(class_data.resource_cost_multiplier) if class_fused else 1.0
-		_damage_rival(float(_current_fighter().special_damage) * _class_attack_multiplier() * _active_element_power_multiplier() * _special_damage_multiplier() / cost_multiplier, 1, 0.16, "special")
+		var special_damage := float(_current_fighter().special_damage) * _class_attack_multiplier() * _active_element_power_multiplier() * _special_damage_multiplier() / cost_multiplier
+		_damage_combatant(target, special_damage, 1.0, 0.16, "special", player.position)
 		for status in _active_element_statuses():
-			_apply_element_status("rival", str(status))
-		_spawn_burst(rival.position + Vector2(0.0, -60.0), special_color.lightened(0.16), 17)
-	_apply_class_specials(target_hit)
+			_apply_element_status_to_combatant(target, str(status))
+		_spawn_burst(_combatant_position(target) + Vector2(0.0, -60.0), special_color.lightened(0.16), 17)
+	_apply_class_specials(target_hit, target)
 
 
 func _special_damage_multiplier() -> float:
@@ -1706,8 +1854,7 @@ func _damage_rival(amount: float, knockback: float, hitstun: float = 0.16, impac
 		rival_attack_flash = 0.0
 	_play_impact()
 	rival.position.x = clampf(rival.position.x + player_facing * 18.0 * knockback, ARENA_RECT.position.x + 25.0, ARENA_RECT.end.x - 25.0)
-	if _team_total_health(rival_team) <= 0.0:
-		_finish_match(true)
+	_evaluate_match_end()
 
 
 func _damage_player(amount: float, source_position: Vector2 = Vector2.INF, knockback: float = 0.0, source_hitstun: float = -1.0) -> void:
@@ -1754,8 +1901,7 @@ func _damage_player(amount: float, source_position: Vector2 = Vector2.INF, knock
 	if source_position != Vector2.INF and knockback > 0.0:
 		player.position.x = clampf(player.position.x + signf(player.position.x - source_position.x) * knockback * 18.0, ARENA_RECT.position.x + 25.0, ARENA_RECT.end.x - 25.0)
 	_spawn_burst(player.position + Vector2(0.0, -50.0), Color("#f18b83"), 5)
-	if _team_total_health(player_team) <= 0.0:
-		_finish_match(false)
+	_evaluate_match_end()
 
 
 func _play_impact() -> void:
@@ -1765,7 +1911,8 @@ func _play_impact() -> void:
 func _finish_match(won: bool) -> void:
 	ended = true
 	var result: Dictionary = profile_store.record_match(str(_current_fighter().id), won, player_has_engaged)
-	message_label.text = ("EMBER WINS THE BOUT" if won else "BRAMBLEBACK TAKES THE ROUND") + "  ·  +%d XP\nPress ENTER to rematch" % int(result.earned)
+	var result_title := ("YOU WIN" if won else "ELIMINATED") if free_for_all_mode else ("EMBER WINS THE BOUT" if won else "BRAMBLEBACK TAKES THE ROUND")
+	message_label.text = result_title + "  ·  +%d XP\nPress ENTER to rematch" % int(result.earned)
 	message_label.visible = true
 
 
@@ -1790,11 +1937,13 @@ func _reset_match() -> void:
 		combatant.knockdown = 0.0
 		combatant.recovery_invulnerability = 0.0
 		combatant.animation_time = 0.0
+		combatant.status_timers.clear()
+		combatant.burn_tick = 0.0
 		var sprite: Sprite2D = combatant.sprite
-		var side := str(combatant.team)
 		sprite.position = Vector2(0.0, -52.0)
 		sprite.rotation = 0.0
-		sprite.flip_h = side == "red"
+		combatant.facing = float(combatant.initial_facing)
+		sprite.flip_h = float(combatant.facing) < 0.0
 		sprite.modulate = Color.WHITE
 	player_attack_cd = 0.0
 	rival_attack_cd = 0.0
@@ -1887,9 +2036,9 @@ func _update_hud() -> void:
 	rival_bar.size.x = 260.0 * rival_team_hp / maxf(1.0, _team_max_health(rival_team))
 	player_hp_label.text = "%03d / %03d" % [int(player_team_hp), int(_team_max_health(player_team))]
 	rival_hp_label.text = "%03d / %03d" % [int(rival_team_hp), int(_team_max_health(rival_team))]
-	player_title_label.text = _team_title(player_team)
-	rival_team_label.text = _team_title(rival_team)
-	var dense_team_layout := arena_team_size > 2
+	player_title_label.text = "YOU" if free_for_all_mode else _team_title(player_team)
+	rival_team_label.text = "RIVALS · %d / 7" % _active_combatants(rival_team).size() if free_for_all_mode else _team_title(rival_team)
+	var dense_team_layout := arena_team_size > 2 or free_for_all_mode
 	loadout_label.position.y = 90.0 if dense_team_layout else 279.0
 	cooldown_label.position.y = 300.0
 	cooldown_label.visible = not dense_team_layout
@@ -1922,6 +2071,10 @@ func _draw() -> void:
 		draw_set_transform(rival.position + Vector2(0.0, -1.0), 0.0, Vector2(1.5, 0.33))
 		draw_circle(Vector2.ZERO, 27.0, Color(0.0, 0.02, 0.04, 0.35))
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		if free_for_all_mode:
+			draw_set_transform(player.position + Vector2(0.0, -2.0), 0.0, Vector2(1.45, 0.42))
+			draw_arc(Vector2.ZERO, 30.0, 0.0, TAU, 32, Color("#8deaff", 0.9), 2.5, true)
+			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		var player_attack_profile: Dictionary = _current_fighter().attack_profile
 		if player_attack_flash > 0.0 and player_attack_elapsed >= (player_attack_windup if player_attack_heavy else float(player_attack_profile.windup)) and player_attack_elapsed <= ((player_attack_windup + player_attack_impact) if player_attack_heavy else float(player_attack_profile.windup + player_attack_profile.impact)):
 			var direction := player_facing

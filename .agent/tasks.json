@@ -459,7 +459,23 @@
         "tools/validate_content.py"
       ],
       "acceptance": "Replace hard-coded player/rival references with deterministic fighter/team collections and deliver a playable local 2v2 prototype with independent targeting, movement, attacks, hitboxes, team knockout and rematch coverage. This is the foundation for the full specified mode matrix, not approval of it.",
-      "evidence": ".agent/evidence/team-arena-smoke.md (local 2v2 prototype verified; broader acceptance remains open)"
+      "evidence": ".agent/evidence/team-arena-smoke.md; .agent/evidence/local-team-sizes.md; .agent/evidence/free-for-all-smoke.md (verified subunits; full mode matrix remains open)"
+    },
+    {
+      "id": "arena.free_for_all_eight",
+      "status": "complete",
+      "depends_on": [
+        "arena.local_team_sizes"
+      ],
+      "files": [
+        "scripts/arena.gd",
+        "tests/team_arena_smoke.gd",
+        "tests/combat_determinism_smoke.gd",
+        "tools/capture_team_arena.gd",
+        "Makefile"
+      ],
+      "acceptance": "Playable local FFA provides eight individual participants, nearest-enemy selection and attacks, continues through eliminations until at most one survives, cycles into/out of the mode, and has deterministic smoke and inspected visual evidence.",
+      "evidence": ".agent/evidence/free-for-all-smoke.md"
     },
     {
       "id": "arena.local_team_sizes",
