@@ -129,6 +129,9 @@ func _run() -> void:
 	var class_fusion_summary := _summarize_loadout_dimension("class_fusion")
 	var element_fusion_summary := _summarize_loadout_dimension("element_fusion")
 	var anomaly_report := _build_anomaly_report({"class":class_summary, "element":element_summary, "class_element":class_element_summary, "class_fusion":class_fusion_summary, "element_fusion":element_fusion_summary})
+	var unified_capacity_preview: Dictionary = arena.combat_tuning.unified_competitive_capacity.duplicate(true)
+	unified_capacity_preview["runtime_integrated"] = false
+	unified_capacity_preview["status"] = "schema_and_projection_ready; per_loadout_runtime_mapping_pending"
 	for class_id in class_ids:
 		assert(int(class_summary[class_id].matches) == 24, "stratification should give each base class 24 agent bouts")
 	for element_id in element_ids:
@@ -167,6 +170,7 @@ func _run() -> void:
 			"attributes": arena.combat_tuning.creature_profile_capacity.attributes,
 			"scope": "partial_creature_combat_profile; includes_energy_recovery_combo_dps_and_invulnerability; excludes_energy_economy_from_total_healing_synergies_and_passives"
 		},
+		"unified_capacity_preview": unified_capacity_preview,
 		"energy_system": {
 			"maximum_energy": float(arena.combat_tuning.energy_system.maximum_energy),
 			"regeneration_per_second": float(arena.combat_tuning.energy_system.regeneration_per_second),

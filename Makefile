@@ -20,6 +20,7 @@ test: import
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/progression-pvp-isolation-smoke.log --headless --path . --script res://tests/progression_pvp_isolation_smoke.gd
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/control-settings-smoke.log --headless --path . --script res://tests/control_settings_smoke.gd
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/class-mechanics-smoke.log --headless --path . --script res://tests/class_mechanics_smoke.gd
+	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/competitive-capacity-smoke.log --headless --path . --script res://tests/competitive_capacity_smoke.gd
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/exploration-smoke.log --headless --path . --script res://tests/exploration_smoke.gd
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/scene-flow-smoke.log --headless --path . --script res://tests/scene_flow_smoke.gd
 	$(PYTHON) tools/validate_assets.py

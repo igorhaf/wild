@@ -1,0 +1,61 @@
+{
+  "task": "arena.unified_capacity_projection_v1",
+  "date": "2026-12-04",
+  "status": "common_projector_implemented; unified_schema_not_runtime_integrated",
+  "unified_schema": {
+    "dimensions": [
+      "life",
+      "energy",
+      "strength",
+      "speed",
+      "mobility",
+      "defense",
+      "reach",
+      "control",
+      "recovery",
+      "dps",
+      "combo_potential",
+      "invulnerability",
+      "healing",
+      "synergies",
+      "passives"
+    ],
+    "total_points": 45.0,
+    "neutral_rating": 3.0,
+    "normalization": "bounded_water_filling",
+    "runtime_integrated": false,
+    "status": "schema_and_projection_ready; per_loadout_runtime_mapping_pending"
+  },
+  "implementation": "Existing partial class and creature bounded-water-filling projections now call shared CompetitiveCapacity.project; their separate budgets and current runtime application remain.",
+  "verification": {
+    "unified_capacity_smoke": "passed",
+    "class_mechanics_smoke": "passed",
+    "content_validator": "passed",
+    "make_test": "passed",
+    "matrix_json_byte_identical": true,
+    "benchmark_styles_runs": 2
+  },
+  "matrix": {
+    "matches": 432,
+    "unresolved": 0,
+    "duel_wins": {
+      "red": 168,
+      "blue": 120
+    },
+    "team_wins": {
+      "red": 85,
+      "blue": 59
+    },
+    "side_invariant_pairs": 108,
+    "side_divergences": 36,
+    "wilson_flags": 26,
+    "report_sha256": "e6ac3f28e9e5d25de4a4997fa203fd038cc4a6dbe9fd4649b484b44963bfede3"
+  },
+  "limitations": [
+    "unified 15-dimension schema is configuration only, not runtime integrated",
+    "class and creature budgets remain separate",
+    "healing, synergy and passive outputs not active in capacity runtime",
+    "competitive borrowed-loadout client mode absent",
+    "100000-match benchmark and acceptance gates pending"
+  ]
+}

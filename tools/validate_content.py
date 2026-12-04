@@ -190,6 +190,28 @@ def main() -> None:
     for effect in runtime_effects.values():
         assert 0.5 <= effect["minimum_multiplier"] <= effect["maximum_multiplier"] <= 1.5
         assert effect["change_per_point"] >= 0.0
+    unified_capacity = combat_tuning["unified_competitive_capacity"]
+    unified_dimensions = ["life", "energy", "strength", "speed", "mobility", "defense", "reach", "control", "recovery", "dps", "combo_potential", "invulnerability", "healing", "synergies", "passives"]
+    assert unified_capacity["model_version"] == 1
+    assert unified_capacity["normalization"] == "bounded_water_filling"
+    assert unified_capacity["dimensions"] == unified_dimensions
+    assert unified_capacity["minimum_rating"] == 1.0 and unified_capacity["maximum_rating"] == 5.0
+    assert unified_capacity["neutral_rating"] == 3.0
+    assert unified_capacity["total_points"] == len(unified_dimensions) * unified_capacity["neutral_rating"] == 45.0
+    assert set(unified_capacity["source_ranges"]) == set(unified_dimensions)
+    assert set(unified_capacity["source_bindings"]) == set(unified_dimensions)
+    assert set(unified_capacity["runtime_effects"]) == set(unified_dimensions)
+    assert unified_capacity["directions"] == {"recovery": "lower_is_better"}
+    for dimension in unified_dimensions:
+        source_range = unified_capacity["source_ranges"][dimension]
+        assert float(source_range["minimum"]) < float(source_range["maximum"]), f"unified {dimension} source range must have positive width"
+        assert unified_capacity["source_bindings"][dimension], f"unified {dimension} requires an explicit source binding"
+        effect = unified_capacity["runtime_effects"][dimension]
+        if "output_range" in effect:
+            assert float(effect["output_range"]["minimum"]) < float(effect["output_range"]["maximum"])
+        if "change_per_point" in effect:
+            assert effect["change_per_point"] >= 0.0
+            assert 0.5 <= effect["minimum_multiplier"] <= effect["maximum_multiplier"] <= 1.5
 
     assert tournament_rules["schema_version"] == 1 and tournament_rules["rules_version"]
     assert tournament_rules["publication"] == "public_repository"

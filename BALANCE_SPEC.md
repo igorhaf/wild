@@ -35,3 +35,7 @@ O protótipo experimental de criatura AI-only agora projeta 27 pontos entre nove
 ## Energia como rating parcial (2026-12-04)
 
 `max_energy` agora é dado por espécie e está no pool parcial de criatura (30 pontos/10 dimensões). O rating define a reserva e o teto efetivos, além de modular regeneração/custo do especial com limites. Na matriz reproduzida (432 partidas) houve viés vermelho: duelos 168–120, equipes 85–59 e 36/144 divergências laterais. Sem aprovação de balanceamento. Ainda não existe orçamento unificado; classe e criatura usam pools separados, com cura, sinergias e passivos faltando. Matriz v16 e evidência `.agent/evidence/competitive-energy-capacity-v1.md`.
+
+## Projeção unificada — schema ainda sem runtime
+
+Foi definido um schema experimental com exatamente as 15 dimensões do §24, intervalos/bindings/efeitos e orçamento 45, derivado de rating neutro 3 × 15 dimensões. O mesmo projetor bounded water-filling agora serve aos dois normalizadores existentes. O schema de 15 dimensões ainda não está integrado aos loadouts; os pools parciais classe 15 e criatura 30 continuam sendo os usados pela matriz. Nenhum valor é aprovado para PvP: 432 partidas diagnósticas seguem enviesadas para vermelho. Evidência `.agent/evidence/unified-capacity-projection-v1.md/json`.

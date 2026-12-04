@@ -1,29 +1,29 @@
-# Matriz AI-only: energia no perfil de capacidade v16
+# Matriz AI-only: projeção comum e schema de 15 dimensões v17
 
 Data: 2026-12-04
 
 Relatório: `ai-style-matrix-v1.json`
-SHA-256: `e3a4e30af7ac29f31ffda879f11fa932fbffb51799ce78719104739ebdababf0`
+SHA-256: `e6ac3f28e9e5d25de4a4997fa203fd038cc4a6dbe9fd4649b484b44963bfede3`
 
-## Regras experimentais
+## Mudança técnica desta unidade
 
-O pool parcial de criatura passou a 30 pontos em dez ratings: vida, energia, força, dano especial, velocidade, alcance, recuperação, potencial de combo, DPS e invulnerabilidade. Cada criatura mantém `max_energy` no roster. O rating normalizado afeta a reserva inicial e o teto de energia; também escala regeneração e custo de especiais com multiplicador limitado. Telemetria, HUD, hash da simulação e assertions do runner usam os valores normalizados.
+Os normalizadores parciais de classe e criatura agora compartilham `CompetitiveCapacity.project`, uma projeção determinística bounded water-filling. Um schema experimental foi acrescentado para as 15 dimensões da especificação com 45 pontos (rating neutro 3 por dimensão), bindings de fonte, intervalos, direções e efeitos runtime previstos. O smoke verifica o vetor neutro, trades especializados, limites e conservação exata.
 
-O orçamento da criatura ainda é separado do pool de classe (15 pontos); não há orçamento único. Cura, sinergias e passivos continuam sem ratings. A energia usa um rating neste pool, mas os demais custos de todas as dimensões ainda não estão unificados.
+O schema unificado **não está integrado ao runtime por loadout**. Esta matriz continua usando dois pools independentes: classe 15 pontos e criatura 30 pontos. A projeção comum refatorada preserva esse comportamento parcial; cura, sinergias e passivos não foram ativados no combate.
 
 ## Amostra e diagnóstico
 
-432/432 combates completos, sem pendências: 288 duelos e 144 jogos 2v2. Duas execuções de `make benchmark-styles` geraram JSON byte-idêntico: `e3a4e30af7ac29f31ffda879f11fa932fbffb51799ce78719104739ebdababf0`.
+432/432 partidas completas, zero pendentes: 288 duelos e 144 partidas em equipe. Duas execuções geraram JSON idêntico, SHA-256 `e6ac3f28e9e5d25de4a4997fa203fd038cc4a6dbe9fd4649b484b44963bfede3`.
 
 - Duelos: 168 vitórias vermelhas e 120 azuis.
-- Equipes: 85 vitórias vermelhas e 59 azuis; 169 ações de suporte e 1971.544 HP curados.
+- Equipes: 85 vitórias vermelhas e 59 azuis; 169 ações de suporte, 1971.544 HP curados.
 - Espelhos laterais: 108 invariantes e 36 divergentes em 144 pares.
-- Alertas: 26 intervalos de Wilson não ajustados sem 50%. Cobertura: 12 estilos, 12 classes, 12 elementos, 66 fusões de cada matriz.
+- Alertas Wilson não ajustados: 26.
 
-A matriz automatizada mantém vantagem vermelha e não representa justiça entre jogadores humanos. Não é tuning aprovado nem gate de equilíbrio.
+O viés vermelho persiste; a matriz é diagnóstica, não prova de balanço ou gate.
 
 ## Verificação e limites
 
-`make test`, `validate_content.py` e `class_mechanics_smoke` passaram. O smoke verifica soma de 30 ratings, bounds, determinismo, reserva normalizada e custo de especial; o runner confere a reserva inicial de ambos os lados e limites do modificador de energia. A matriz anterior está preservada em `ai-style-matrix-v15.md/json`.
+`competitive_capacity_smoke`, `class_mechanics_smoke`, `validate_content.py` e `make test` passaram. O smoke dedicado confirma as 15 chaves exatas, rating neutro preservado, projeção 45 pontos, limites e determinismo. A matriz v16 foi preservada em `ai-style-matrix-v16.md/json`.
 
-O pool de classe e o de criatura permanecem separados. Faltam orçamento único para as 15 dimensões, cura/sinergias/passivos, modo competitivo no cliente, estratificação completa e as 100.000 lutas exigidas. Nenhum gate foi aprovado.
+Próximo: gerar fontes reais por combinação espécie/classe/elemento/fusão, aplicar o vetor unificado a ambos os lados e provar cada efeito no runtime; depois criar modo competitivo com loadouts emprestados. A especificação integral, 100.000 partidas e todos os gates continuam pendentes.

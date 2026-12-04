@@ -9,6 +9,7 @@ const ROOTBACK_IMPACT_AUDIO: AudioStreamWAV = preload("res://assets/audio/rootba
 const ProfileStoreScript = preload("res://scripts/profile_store.gd")
 const TournamentBracketScript = preload("res://scripts/tournament_bracket.gd")
 const CombatAgentScript = preload("res://scripts/combat_agent.gd")
+const CompetitiveCapacityScript = preload("res://scripts/competitive_capacity.gd")
 
 const ARENA_RECT := Rect2(46.0, 136.0, 548.0, 196.0)
 const ENEMY_SPEED := 112.0
@@ -299,25 +300,15 @@ func _class_stats_with_capacity(stats: Dictionary) -> Dictionary:
 	var cache_key := JSON.stringify(stats)
 	if class_capacity_cache.has(cache_key):
 		return class_capacity_cache[cache_key]
-	var lower_shift := -10.0
-	var upper_shift := 10.0
-	for _iteration in 48:
-		var shift := (lower_shift + upper_shift) * 0.5
-		var total := 0.0
-		for attribute in attributes:
-			total += clampf(float(stats.get(str(attribute), minimum)) + shift, minimum, maximum)
-		if total > target_total:
-			upper_shift = shift
-		else:
-			lower_shift = shift
+	var projection_rules: Dictionary = capacity.duplicate(true)
+	projection_rules["dimensions"] = attributes
+	var projection: Dictionary = CompetitiveCapacityScript.project(stats, projection_rules)
 	var normalized := stats.duplicate(true)
-	var final_total := 0.0
+	var projected_ratings: Dictionary = projection.ratings
 	for attribute in attributes:
 		var attribute_id := str(attribute)
-		var rating := clampf(float(stats.get(attribute_id, minimum)) + (lower_shift + upper_shift) * 0.5, minimum, maximum)
-		normalized[attribute_id] = rating
-		final_total += rating
-	assert(is_equal_approx(final_total, target_total), "class attribute budget must be exactly conserved")
+		normalized[attribute_id] = float(projected_ratings[attribute_id])
+	assert(is_equal_approx(float(projection.total), target_total), "class attribute budget must be exactly conserved")
 	class_capacity_cache[cache_key] = normalized
 	return normalized
 
@@ -342,24 +333,15 @@ func _normalize_creature_profile(profile: Dictionary) -> Dictionary:
 		if str(capacity.get("directions", {}).get(attribute_id, "higher_is_better")) == "lower_is_better":
 			normalized_input = 1.0 - normalized_input
 		ratings[attribute_id] = lerpf(minimum, maximum, normalized_input)
-	var lower_shift := -10.0
-	var upper_shift := 10.0
-	for _iteration in 48:
-		var shift := (lower_shift + upper_shift) * 0.5
-		var total := 0.0
-		for attribute in attributes:
-			total += clampf(float(ratings[str(attribute)]) + shift, minimum, maximum)
-		if total > target_total:
-			upper_shift = shift
-		else:
-			lower_shift = shift
+	var projection_rules: Dictionary = capacity.duplicate(true)
+	projection_rules["dimensions"] = attributes
+	var projection: Dictionary = CompetitiveCapacityScript.project(ratings, projection_rules)
 	var adjusted: Dictionary = profile.duplicate(true)
-	var final_total := 0.0
 	var effective_ratings: Dictionary = {}
 	for attribute in attributes:
 		var attribute_id := str(attribute)
 		var attribute_range: Dictionary = ranges[attribute_id]
-		var rating := clampf(float(ratings[attribute_id]) + (lower_shift + upper_shift) * 0.5, minimum, maximum)
+		var rating: float = projection.ratings[attribute_id]
 		effective_ratings[attribute_id] = rating
 		var normalized_input := (rating - minimum) / (maximum - minimum)
 		if str(capacity.get("directions", {}).get(attribute_id, "higher_is_better")) == "lower_is_better":
@@ -398,8 +380,7 @@ func _normalize_creature_profile(profile: Dictionary) -> Dictionary:
 				adjusted["competitive_%s_multiplier" % attribute_id] = clampf(multiplier, float(effect.minimum_multiplier), float(effect.maximum_multiplier))
 			_:
 				adjusted[attribute_id] = target_value
-		final_total += rating
-	assert(is_equal_approx(final_total, target_total), "creature profile attribute budget must be exactly conserved")
+	assert(is_equal_approx(float(projection.total), target_total), "creature profile attribute budget must be exactly conserved")
 	adjusted["_competitive_capacity_ratings"] = effective_ratings
 	return adjusted
 
