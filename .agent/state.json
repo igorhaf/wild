@@ -68,7 +68,7 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "20f270b",
+  "last_checkpoint": "21dcc8b",
   "next_action": "Integrate actual team scenarios into the deterministic combat lab across agent styles; stratify progression without unbounded competitive stat growth; investigate the 29/144 mirrored divergences and the 98.1% long-range projectile hit rate (n=24) with larger samples; then scale to at least 100,000 complete reproducible matches. No balance gate is approved. Casual/competitive/free modes and all remaining spec criteria remain mandatory.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
