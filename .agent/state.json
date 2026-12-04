@@ -27,7 +27,8 @@
     "arena.species_locomotion_profiles",
     "arena.combat_action_phases",
     "arena.heavy_attack_and_guard",
-    "arena.directional_lane_attacks"
+    "arena.directional_lane_attacks",
+    "arena.special_cast_phases"
   ],
   "pending_tasks": [
     "arena.vertical_slice",
@@ -39,8 +40,8 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "88e8a0f",
-  "next_action": "Continuar arena.vertical_slice: animar habilidades especiais e golpes de todas as espécies, revisar efeitos/áudio e alcançar os critérios de qualidade visual; depois avançar balanceamento, mundo, progressão, multiplayer, minigames e ferramentas conforme PROJECT_SPEC.md.",
+  "last_checkpoint": "0ac2f44",
+  "next_action": "Continuar arena.vertical_slice: implementar combos limitados com hitstun/interrupção e dados explícitos de golpe; depois corrida/salto/gamepad, som e feedback, variação de IA e revisão de qualidade visual antes dos gates seguintes.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -53,7 +54,8 @@
     "Godot/OpenGL captures for MOVE animation of all four species at 1280x720; individually inspected",
     "make test after implementing timed melee, dash phases and hit recoil; six Godot/OpenGL action-phase captures at 1280x720 visually inspected",
     "make test after adding heavy melee and directional guard; two additional OpenGL action-state captures at 1280x720 reviewed",
-    "make test after directional strike hitboxes; OpenGL up/down strike captures inspected at 1280x720"
+    "make test after directional strike hitboxes; OpenGL up/down strike captures inspected at 1280x720",
+    "make test after staged Element Burst casting, impact and recovery; three OpenGL channel-phase captures at 1280x720 visually inspected"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -75,11 +77,14 @@
     "arena_smoke: heavy attack has extended commitment and increased impact damage; guard reduces damage from the front but not from behind",
     "Godot/OpenGL captures reviewed for heavy impact and guard feedback",
     "arena_smoke: up-lane hit, neutral-lane miss and down-lane hit verified with independent 2D melee rectangles",
-    "OpenGL direction-specific attack arcs and poses reviewed for up and down attacks"
+    "OpenGL direction-specific attack arcs and poses reviewed for up and down attacks",
+    "arena_smoke: Element Burst deals no early damage, resolves on the active frame, applies fusion status at impact, enters channel state and is interrupted by incoming damage",
+    "make test: all arena/class/exploration/scene flow smoke checks and asset/content validators pass after special-cast timing"
   ],
   "tests_failed": [
     "Transient GDScript type inference errors, canonical fusion-name key mismatch, evolution level mismatch and autoload identifier resolution in --script were corrected; all final make test checks passed.",
-    "The capture helper once referenced the arena after freeing it; the profile path now remains in a local variable. Synthetic key injection did not switch animation state in headless mode; tests control simulated movement state instead."
+    "The capture helper once referenced the arena after freeing it; the profile path now remains in a local variable. Synthetic key injection did not switch animation state in headless mode; tests control simulated movement state instead.",
+    "Initial Element Burst timing assertion inherited a burn timer from a prior scenario; the smoke fixture now clears status before checking the new cast, and a full make test rerun passed."
   ],
   "evidence": [
     ".agent/evidence/arena-smoke-test.md",
@@ -117,7 +122,11 @@
     ".agent/checkpoints/00014-heavy-attack-and-guard.md",
     ".agent/evidence/arena-fox-strike-up-1280x720.png",
     ".agent/evidence/arena-fox-strike-down-1280x720.png",
-    ".agent/checkpoints/00015-directional-lane-attacks.md"
+    ".agent/checkpoints/00015-directional-lane-attacks.md",
+    ".agent/evidence/arena-fox-special-charge-1280x720.png",
+    ".agent/evidence/arena-fox-special-impact-1280x720.png",
+    ".agent/evidence/arena-fox-special-recovery-1280x720.png",
+    ".agent/checkpoints/00016-special-cast-phases.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -162,11 +171,14 @@
     ".agent/evidence/arena-fox-impact-1280x720.png": "29229ae2f8708dc0c70f56617016a837b49d655fa75e837a44187c63ec4357c4",
     ".agent/evidence/arena-fox-recovery-1280x720.png": "eb1940bc44df2d0c8119a62404414ce20016825f1a1a3ae97419712988242c19",
     ".agent/evidence/arena-fox-dash-load-1280x720.png": "c8ca97cc59ade56fe06aa59822421b928999bb6c64ba067a30e63c827e9c7718",
-    ".agent/evidence/arena-fox-dash-burst-1280x720.png": "5a58132308f1869077b9b87e64dcbce6f55d9fc3fa4a9eeb162b9a64c50bd248",
-    ".agent/evidence/arena-fox-hit-recoil-1280x720.png": "899c2a4bb01758d15b6ea346e55e4157a58a6eb6736e98e72217b015fa78f91f",
-    ".agent/evidence/arena-fox-heavy-impact-1280x720.png": "593ad4555c95bc0f70c407c56db003a12491e8198b521abf5365f7e48f0cf983",
-    ".agent/evidence/arena-fox-guard-1280x720.png": "b9c344087944129cbf233e4e662a1199ba8cf9863161578b6945c4621719f667",
-    ".agent/evidence/arena-fox-strike-up-1280x720.png": "4f799f3b886ff56a63bc05a2077950351a6b2ffd44be83356c8411d1113962d1",
-    ".agent/evidence/arena-fox-strike-down-1280x720.png": "38a90c399a022c2ab98df1542cb6bad28540e2694c96591a79fbfad16dae9986"
+    ".agent/evidence/arena-fox-dash-burst-1280x720.png": "878d761300e94843bc87bf7a5be47f659151df716e4e67b593e534662f9fd2e5",
+    ".agent/evidence/arena-fox-hit-recoil-1280x720.png": "265f5d8b4bdb50e0d7c3c005955aef411f071e195d4a5916d79dcfa821886d7d",
+    ".agent/evidence/arena-fox-heavy-impact-1280x720.png": "403c6d51a38974c8738ffbba08a40d211c29eb0489651d99114c1d9de8c1eb7d",
+    ".agent/evidence/arena-fox-guard-1280x720.png": "8a70a0cb67f500a6ec355c0c916de794b132b604d3aa90f174e7d7f27a52543b",
+    ".agent/evidence/arena-fox-strike-up-1280x720.png": "b931d50b76a62f8e208cc33d0c55694064d44f1f42b97d2a6a155cb398088be9",
+    ".agent/evidence/arena-fox-strike-down-1280x720.png": "04bfc26d6324227952c4d22ae5f4142ccf458d462808f61747148f4971f20883",
+    ".agent/evidence/arena-fox-special-charge-1280x720.png": "d45d0c598732fa4c8f1af4378a633a9c0190af957ae5c072649b2cba8c24c1ec",
+    ".agent/evidence/arena-fox-special-impact-1280x720.png": "cc4898913dacf7c6475af0b380847f3cf2790e984dba41d87fcfee103edc6217",
+    ".agent/evidence/arena-fox-special-recovery-1280x720.png": "7b0c17ff21587bef30cd8abe2ecd295402560290107d99f0e3fa56f93b4e7f30"
   }
 }

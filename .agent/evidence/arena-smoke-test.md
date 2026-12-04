@@ -133,3 +133,11 @@ As imagens confirmam legibilidade do HUD e silhuetas distintas nos três tamanho
 - `arena_smoke` verifica alvo na pista superior atingido, alvo na pista inferior fora do golpe neutro, e acerto com golpe para baixo. `make test` passou integralmente após alterar colisão e pose.
 - Capturas OpenGL 1280×720 revisadas: golpe para cima (`arena-fox-strike-up-1280x720.png`, SHA-256 `4f799f3b886ff56a63bc05a2077950351a6b2ffd44be83356c8411d1113962d1`) e golpe para baixo (`arena-fox-strike-down-1280x720.png`, `38a90c399a022c2ab98df1542cb6bad28540e2694c96591a79fbfad16dae9986`).
 - A direção dos golpes básicos está implementada; ataques pesados direcionais reutilizam as hitboxes. O jogo ainda não possui corrida/salto, comandos remapeáveis, gamepad, combos ou contra-ataques.
+
+
+## Complemento — canalização temporizada da habilidade (2026-12-03)
+
+- Element Burst começa ao pressionar E, prende a criatura e aguarda 0,24 s antes de resolver dano/status em uma janela ativa de 0,09 s. O estado visual persiste até 0,76 s e passa pela recuperação. Um acerto recebido durante a canalização interrompe a execução pendente.
+- `arena_smoke` verifica que o rival não perde vida antes do ativo, que dano/status de classe e elementos são aplicados no impacto, que o jogador entra em `CHANNELING` e que dano pode interromper o cast. O fixture limpa status herdado; `make test` passou integralmente.
+- Capturas reais Godot/OpenGL, 1280×720, inspecionadas: canalização (`arena-fox-special-charge-1280x720.png`, SHA-256 `d45d0c598732fa4c8f1af4378a633a9c0190af957ae5c072649b2cba8c24c1ec`); impacto sem preenchimento que esconda a raposa (`arena-fox-special-impact-1280x720.png`, `cc4898913dacf7c6475af0b380847f3cf2790e984dba41d87fcfee103edc6217`); recuperação (`arena-fox-special-recovery-1280x720.png`, `7b0c17ff21587bef30cd8abe2ecd295402560290107d99f0e3fa56f93b4e7f30`).
+- Limites: duração fixa para todas as criaturas, sem custo de energia, ultimate ou variações por classe; recarga é consumida mesmo se o cast for interrompido.

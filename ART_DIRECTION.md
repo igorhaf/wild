@@ -31,3 +31,7 @@ A guarda usa uma pose compacta e um arco direcional verde; dano vindo da frente 
 ## Golpes por pista da arena
 
 W/↑+Espaço e S/↓+Espaço produzem golpes com arcos e poses para a pista superior ou inferior. As hitboxes são deslocadas no eixo vertical e não dependem da dimensão do sprite. Capturas distintas foram revisadas; a diferença visual agora acompanha a pista onde o golpe pode acertar.
+
+## Canalização de habilidade elemental
+
+Element Burst agora tem carga com anéis que crescem, impacto com dois anéis elementais e afterglow em expansão na recuperação. A criatura mantém silhueta identificável durante o efeito. A habilidade prende a criatura em canalização e pode ser interrompida por dano antes do quadro ativo. As três poses foram capturadas em OpenGL e revisadas.
