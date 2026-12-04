@@ -6,7 +6,7 @@
   "spec_sha256": "9735540430b82d34cca8588da594d162914739f03b1c25d7393812a7bfa331b6",
   "overall_status": "in_progress",
   "phase": 1,
-  "current_task": "arena.competitive_loadout_equipment_progression_sources_v1",
+  "current_task": "arena.competitive_casual_free_modes",
   "completed_tasks": [
     "specification.persisted",
     "native_goal.activated",
@@ -70,7 +70,8 @@
     "arena.unified_capacity_projection_v1",
     "arena.unified_capacity_runtime_v1",
     "arena.competitive_borrowed_loadout_local_v1",
-    "arena.competitive_loadout_fusions_v1"
+    "arena.competitive_loadout_fusions_v1",
+    "arena.competitive_loadout_equipment_progression_sources_v1"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -79,16 +80,16 @@
     "phase3.progression_full",
     "arena.combat_lab",
     "arena.competitive_casual_free_modes",
-    "arena.competitive_loadout_equipment_progression_sources_v1",
-    "arena.combat_lab_100k"
+    "arena.combat_lab_100k",
+    "equipment.pve_inventory_economy_v1"
   ],
   "dependencies": [
     "Godot 4.6.1 stable runtime",
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0047-competitive-borrowed-fusions.md",
-  "next_action": "Map equipment and progression strata into the existing 15-dimension 45-point competitive loadout vector with deterministic validation, runtime effects, state hashes and profile-isolation smokes; then integrate casual/free/online modes, scale the deterministic lab toward 100,000 completed matches, analyze balance without gate shortcuts, and continue every remaining PROJECT_SPEC phase and packaging.",
+  "last_checkpoint": "0048-competitive-loadout-sources.md",
+  "next_action": "Implement Arena Casual with verified power/experience bands and Arena Free with true unnormalized progression and an explicit warning; add mode-rule and privacy smokes. Preserve the pending PvE equipment inventory/economy work, then continue all remaining PROJECT_SPEC phases, 100,000-combat lab, balance gates and packaging.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -183,7 +184,13 @@
     "make test after local borrowed competitive loadout UI and human-vs-AI path (Godot import, gameplay smokes, content and asset validators)",
     "competitive_borrowed_loadout_smoke: all draft choices, mirrored AI configuration, both 45-point normalized sides, actual attacks, profile/progression isolation and state restoration",
     "OpenGL 1280x720 capture of the borrowed-loadout panel, visually inspected",
-    "make benchmark-styles twice after adding the versioned local competitive trial rules hash: 432/432 matches each, exact JSON SHA-256 787b0d54f74eb3ed7065563b64c54d241ba37b5d2df95b62e5827cfc0a8a4b2e"
+    "make benchmark-styles twice after adding the versioned local competitive trial rules hash: 432/432 matches each, exact JSON SHA-256 787b0d54f74eb3ed7065563b64c54d241ba37b5d2df95b62e5827cfc0a8a4b2e",
+    "competitive_borrowed_loadout_smoke: isolated level-25 profile, mirrored charm and progression modifiers, all four stratum boundaries, exact 45-point budgets and no profile mutation",
+    "make test after equipment/progression source integration",
+    "make benchmark-styles twice with deterministic gear×stratum stratification: 432/432 completed each, byte-identical SHA-256 6327a081164d3f65778b91d25fb62bbb5e1b9e498f41ff05a4d768e621fe028c",
+    "analyze_competitive_sources.py twice: identical 28-pairing source report",
+    "visual inspection of six-item competitive trial panel at 1280x720",
+    "final make test after matrix equipment/progression stratification; full gameplay, determinism, progression isolation, competitive capacity/source, asset and content checks"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -320,7 +327,13 @@
     "Rerun make test after fixing competitive-trial exit ordering; competitive_borrowed_loadout_smoke and full suite passed with pre-trial fusion state restored after _reset_match",
     "competitive_borrowed_loadout_smoke: 66 class and 66 element fusion choices, mirrored fused profiles, 45-point bounds on both sides, human-vs-AI combat and progression isolation",
     "make test after enabling borrowed class/element fusions in local competitive draft",
-    "make benchmark-styles twice after fusion-enabled client rules; 432/432 complete each, byte-identical SHA-256 5cb8156f1412c036413d869c6e1b2997e8b07d2677fdc2074e0706d3e718b29c"
+    "make benchmark-styles twice after fusion-enabled client rules; 432/432 complete each, byte-identical SHA-256 5cb8156f1412c036413d869c6e1b2997e8b07d2677fdc2074e0706d3e718b29c",
+    "competitive_borrowed_loadout_smoke: equipment source changes projection, mirrored item/stratum, every progression boundary preserves bounds/budget, XP/profile untouched",
+    "make test: all arena, determinism, progression isolation, controls, tournament, team, competitive capacity, borrowed-source and exploration smokes; asset and content validators",
+    "validate_content.py: equipment modifier bounds, six item IDs, contiguous level strata through level 100, rules policy",
+    "make benchmark-styles twice: all 432 bouts complete; all 28 borrowed equipment/progression pairings sampled; exact JSON repeat SHA-256 6327a081164d3f65778b91d25fb62bbb5e1b9e498f41ff05a4d768e621fe028c",
+    "analyze_competitive_sources.py repeated twice byte-identically across 28 source pairings",
+    "final make test after matrix equipment/progression stratification: all Godot smokes and asset/content validators passed"
   ],
   "tests_failed": [
     "Transient GDScript type inference errors, canonical fusion-name key mismatch, evolution level mismatch and autoload identifier resolution in --script were corrected; all final make test checks passed.",
@@ -513,7 +526,14 @@
     ".agent/evidence/competitive-borrowed-loadout-fusions-v1.json",
     ".agent/evidence/ai-style-matrix-v20.md",
     ".agent/evidence/ai-style-matrix-v20.json",
-    ".agent/checkpoints/0047-competitive-borrowed-fusions.md"
+    ".agent/checkpoints/0047-competitive-borrowed-fusions.md",
+    "content/competitive_loadout_sources.json",
+    ".agent/evidence/competitive-loadout-equipment-progression-v1.md",
+    ".agent/evidence/competitive-loadout-equipment-progression-v1.json",
+    ".agent/evidence/ai-style-matrix-v21.md",
+    ".agent/evidence/ai-style-matrix-v21.json",
+    ".agent/evidence/competitive-loadout-source-analysis-v1.json",
+    ".agent/checkpoints/0048-competitive-loadout-sources.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -721,11 +741,14 @@
     ".agent/evidence/competitive-borrowed-loadout-local-v1.json": "4d9320c3787de223266d06d9e267392bcec489ea12fd95bed5820fd1b7905986",
     ".agent/evidence/arena-competitive-loadout-1280x720.png": "ffce9d6a91ea483c678042a6bd5ce327c1a4f811336a6c9bd3b66fafce5396dc"
   },
-  "last_implementation_commit": "b181395",
+  "last_implementation_commit": "b1dcd19",
   "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",
   "artifact_hashes": {
-    "content/competitive_trial_rules.json": "ca68e57f0303464710a50935c2900f47a586f22ea58c15180a6349ec48b8d72a",
+    "content/competitive_trial_rules.json": "9d92e13ce765109330a5d3742e8d47e14a5918964e8773df66c6a319cdf06a60",
     ".agent/evidence/ai-style-matrix-v20.json": "5cb8156f1412c036413d869c6e1b2997e8b07d2677fdc2074e0706d3e718b29c",
-    ".agent/evidence/arena-competitive-loadout-1280x720.png": "2b4bbd85129af5d66baa0433891dd406ed32f9c9ace23ad1e25b023fcb5070db"
+    ".agent/evidence/arena-competitive-loadout-1280x720.png": "b87d27289280566065b33a85493db80d4c00a2d5d9bd7789902bfba68f600cc3",
+    "content/competitive_loadout_sources.json": "a54bbfb57bf24469513a0aedfc696dfddd0794c39f628604784d89b87b730fc8",
+    ".agent/evidence/ai-style-matrix-v21.json": "6327a081164d3f65778b91d25fb62bbb5e1b9e498f41ff05a4d768e621fe028c",
+    ".agent/evidence/competitive-loadout-source-analysis-v1.json": "b700d44d4f8cb8ef0f112d1f4cb45de64c101e5e72d59aa227cd57054eb4c312"
   }
 }
