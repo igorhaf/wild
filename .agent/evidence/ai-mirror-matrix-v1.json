@@ -7,7 +7,7 @@
 			"a_blue": {
 				"blue_creature": "ember_fox",
 				"blue_hp": 72.98,
-				"final_hash": "72f126b2a959e7dfdecb5e18edbee4476df8b48974765a9444fb8fc5e131e920",
+				"final_hash": "6967f0335d365ac2585555fb7dc83a2f5252d426a061f71c9b7b04196f7b9975",
 				"metrics": {
 					"blue_attack_starts": 12,
 					"blue_damage": 100.0,
@@ -20,11 +20,11 @@
 					"red_hits": 2,
 					"red_special_hits": 0,
 					"red_special_starts": 0,
-					"ticks": 356
+					"ticks": 355
 				},
 				"red_creature": "moss_badger",
 				"red_hp": 0.0,
-				"ticks": 356,
+				"ticks": 355,
 				"winner": "blue"
 			},
 			"b_blue": {
@@ -58,48 +58,48 @@
 		{
 			"a_blue": {
 				"blue_creature": "ember_fox",
-				"blue_hp": 34.0,
-				"final_hash": "46072547eac24b1b89b06fb3c3c3ecacf122ee53c0938e8581c6b789d052521f",
+				"blue_hp": 45.0,
+				"final_hash": "41f4c53c1109a29acae532710aeeaf8e0565b37e71c36fd98b28d782cf57e755",
 				"metrics": {
-					"blue_attack_starts": 16,
+					"blue_attack_starts": 15,
 					"blue_damage": 100.0,
 					"blue_guard_ticks": 0,
 					"blue_hits": 10,
 					"blue_special_hits": 0,
 					"blue_special_starts": 0,
-					"red_attack_starts": 14,
-					"red_damage": 66,
-					"red_hits": 6,
+					"red_attack_starts": 13,
+					"red_damage": 55,
+					"red_hits": 5,
 					"red_special_hits": 0,
 					"red_special_starts": 0,
-					"ticks": 489
+					"ticks": 458
 				},
 				"red_creature": "river_otter",
 				"red_hp": 0.0,
-				"ticks": 489,
+				"ticks": 458,
 				"winner": "blue"
 			},
 			"b_blue": {
 				"blue_creature": "river_otter",
 				"blue_hp": 0.0,
-				"final_hash": "9535cc8b5e54b5bebb31deec6d6bc88da5fa22ec31ba168917234112cce1e12d",
+				"final_hash": "b9cc9af901773a906ba45e49554599c769e7dc362d0e5baa5e01066b25304be7",
 				"metrics": {
-					"blue_attack_starts": 12,
-					"blue_damage": 55,
+					"blue_attack_starts": 10,
+					"blue_damage": 44,
 					"blue_guard_ticks": 0,
-					"blue_hits": 6,
+					"blue_hits": 5,
 					"blue_special_hits": 0,
 					"blue_special_starts": 0,
-					"red_attack_starts": 13,
+					"red_attack_starts": 11,
 					"red_damage": 100.0,
 					"red_hits": 8,
 					"red_special_hits": 0,
 					"red_special_starts": 0,
-					"ticks": 403
+					"ticks": 363
 				},
 				"red_creature": "ember_fox",
-				"red_hp": 45.0,
-				"ticks": 403,
+				"red_hp": 56.0,
+				"ticks": 363,
 				"winner": "red"
 			},
 			"creature_a": "ember_fox",
@@ -215,7 +215,7 @@
 			"a_blue": {
 				"blue_creature": "moss_badger",
 				"blue_hp": 0.0,
-				"final_hash": "00c199317226d8f70dcdef8f85264f0a2c383f545b209be3c509773de4d7362b",
+				"final_hash": "7aeeabf1a5047aa822691b96ccfff8c10d08a27c0b89636254a84fe43b385690",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 13.51,
@@ -238,7 +238,7 @@
 			"b_blue": {
 				"blue_creature": "amber_beetle",
 				"blue_hp": 72.98,
-				"final_hash": "aa03209d37e2a2fda49e689e1082b6e242e6d10b892e946a741d2f37fadf9c3c",
+				"final_hash": "42763135368a8a9bd5c93ca76b3be53044017d00b16f886ebf200679d6046fa3",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 100.0,
@@ -251,11 +251,11 @@
 					"red_hits": 2,
 					"red_special_hits": 0,
 					"red_special_starts": 0,
-					"ticks": 326
+					"ticks": 327
 				},
 				"red_creature": "moss_badger",
 				"red_hp": 0.0,
-				"ticks": 326,
+				"ticks": 327,
 				"winner": "blue"
 			},
 			"creature_a": "moss_badger",
@@ -267,7 +267,7 @@
 			"a_blue": {
 				"blue_creature": "river_otter",
 				"blue_hp": 0.0,
-				"final_hash": "3801eca0a0a7a4f185dd830a05552c8d8e2de7aac4458cc1e5a2b94137c817c1",
+				"final_hash": "b70612ee21b8d9742475af191f8de332ee8370f7871931ec9aee3b823fd647de",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 33,
@@ -290,7 +290,7 @@
 			"b_blue": {
 				"blue_creature": "amber_beetle",
 				"blue_hp": 34.0,
-				"final_hash": "952c5855b9a7576a46fc4e71c38605d481f841095bdb3da422598bf9ccc94673",
+				"final_hash": "6d30d972f083a3042ecb0543e65a0344c0790efddef012bfcdefb7e98a22b047",
 				"metrics": {
 					"blue_attack_starts": 15,
 					"blue_damage": 100.0,
@@ -303,11 +303,11 @@
 					"red_hits": 6,
 					"red_special_hits": 0,
 					"red_special_starts": 0,
-					"ticks": 457
+					"ticks": 456
 				},
 				"red_creature": "river_otter",
 				"red_hp": 0.0,
-				"ticks": 457,
+				"ticks": 456,
 				"winner": "blue"
 			},
 			"creature_a": "river_otter",

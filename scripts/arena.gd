@@ -95,6 +95,8 @@ var player_status_timers: Dictionary = {}
 var rival_burn_tick := 0.0
 var berserker_stacks := 0
 var rival_berserker_stacks := 0
+var ai_only_player_snapshot_position := Vector2.ZERO
+var ai_only_rival_snapshot_position := Vector2.ZERO
 var player_attack_cd := 0.0
 var rival_attack_cd := 0.0
 var dash_cd := 0.0
@@ -481,6 +483,8 @@ func _simulate_tick(delta: float, input_snapshot: Dictionary) -> void:
 	simulation_tick += 1
 	_telemetry_add("ticks", 1)
 	if ai_only_mode:
+		ai_only_player_snapshot_position = player.position
+		ai_only_rival_snapshot_position = rival.position
 		input_snapshot = _capture_ai_only_input()
 	if free_training_mode:
 		_update_training_dummy(delta)
@@ -1014,10 +1018,10 @@ func _capture_ai_only_input() -> Dictionary:
 	var target := _nearest_enemy_combatant(_combatant_for_node(player), player.position)
 	if target.is_empty():
 		return {"move":Vector2.ZERO, "run":false, "guard":false}
-	var offset := _combatant_position(target) - player.position
+	var offset := ai_only_rival_snapshot_position - player.position
 	var distance := offset.length()
 	var attack_box := _make_melee_hitbox(player.position, player_facing, float(_current_fighter().reach), 56.0)
-	var in_attack_range := attack_box.intersects(_make_hurtbox(_combatant_position(target)))
+	var in_attack_range := attack_box.intersects(_make_hurtbox(ai_only_rival_snapshot_position))
 	return {"move":offset.normalized() if not in_attack_range else Vector2.ZERO, "run":distance > 170.0, "guard":false}
 
 
@@ -1032,9 +1036,8 @@ func _queue_ai_only_command() -> void:
 	var target := _nearest_enemy_combatant(_combatant_for_node(player), player.position)
 	if target.is_empty():
 		return
-	var distance := player.position.distance_to(_combatant_position(target))
 	var attack_box := _make_melee_hitbox(player.position, player_facing, float(_current_fighter().reach), 56.0)
-	if player_attack_cd <= 0.0 and attack_box.intersects(_make_hurtbox(_combatant_position(target))):
+	if player_attack_cd <= 0.0 and attack_box.intersects(_make_hurtbox(ai_only_rival_snapshot_position)):
 		_queue_combat_command({"action":"light", "vertical":0})
 
 
@@ -1914,7 +1917,7 @@ func _update_rival(delta: float) -> void:
 	var target := _nearest_enemy_combatant(_combatant_for_node(rival), rival.position)
 	if target.is_empty():
 		return
-	var target_position := _combatant_position(target)
+	var target_position := ai_only_player_snapshot_position if ai_only_mode and bool(target.primary) else _combatant_position(target)
 	var offset: Vector2 = target_position - rival.position
 	var distance := offset.length()
 	var rival_facing := signf(offset.x) if not is_zero_approx(offset.x) else (-1.0 if rival_sprite.flip_h else 1.0)
