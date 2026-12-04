@@ -67,7 +67,8 @@
     "arena.creature_recovery_combo_capacity_v1",
     "arena.creature_dps_invulnerability_capacity_v1",
     "arena.creature_energy_capacity_v1",
-    "arena.unified_capacity_projection_v1"
+    "arena.unified_capacity_projection_v1",
+    "arena.unified_capacity_runtime_v1"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -82,8 +83,8 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0044-unified-capacity-projection.md",
-  "next_action": "Integrate the schema into actual per-side loadouts: collect the fifteen source values from creature, class, element/class/element fusions, equipment and progression; project one vector per combatant; apply each resulting rating to runtime values/effects (including healing, synergies and passives); remove the separate 15-point class and 30-point creature pools from competitive mode only after parity tests prove all fifteen effects are covered. Then add borrowed loadouts to the client competitive modes, stratify progression/equipment/fusions and scale the deterministic lab toward 100,000 complete matches. No balance or acceptance gate approved.",
+  "last_checkpoint": "0045-unified-loadout-capacity-runtime.md",
+  "next_action": "Integrate borrowed competitive loadouts into client tournament/casual/free modes; define and collect equipment and progression sources in the same 15-dimension per-combatant 45-point vector, with deterministic strata and runtime/hash smokes. Then expand the AI lab to at least 100,000 complete matches, analyze balance without pre-approving gates, and continue all remaining PROJECT_SPEC phases and packaging.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -170,7 +171,11 @@
     "Focused validate_content.py after unified projection/schema changes",
     "Focused class_mechanics_smoke after shared projector refactor",
     "make test after unified projection/schema changes",
-    "make benchmark-styles twice after shared projector refactor; byte-identical JSON"
+    "make benchmark-styles twice after shared projector refactor; byte-identical JSON",
+    "make test after unified per-loadout runtime integration (Godot import, gameplay smokes including unified_capacity_runtime_smoke, asset and content validators)",
+    "unified_capacity_runtime_smoke: 15 dimensions, both sides, class/element fusions, 45-point bounds/conservation, runtime mappings for combat/healing/energy and deterministic hash",
+    "make benchmark-styles twice: 432/432 complete each, 288 duels and 144 team bouts, zero unresolved; exact JSON SHA-256 5dd3fb1656968b124fe8f4733ae6636d1f2b2e2391ea1f1609b0a351bbb2af0e",
+    "preserved the preceding AI-style report as matrix v17 before generating matrix v18"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -295,7 +300,11 @@
     "validate_content: PASS; unified schema dimensions/source bindings/ranges/runtime target mappings validated",
     "class_mechanics_smoke: PASS after refactoring partial class and creature projections to shared algorithm",
     "make test: PASS; import, 13 smokes, assets and content validators",
-    "make benchmark-styles: PASS twice; 432/432 complete, zero unresolved, identical SHA-256 e6ac3f28e9e5d25de4a4997fa203fd038cc4a6dbe9fd4649b484b44963bfede3"
+    "make benchmark-styles: PASS twice; 432/432 complete, zero unresolved, identical SHA-256 e6ac3f28e9e5d25de4a4997fa203fd038cc4a6dbe9fd4649b484b44963bfede3",
+    "make test after unified per-loadout capacity runtime integration",
+    "unified_capacity_runtime_smoke: all fifteen runtime dimensions and fusion mappings, both sides, healing, energy and deterministic state hash",
+    "make benchmark-styles twice: 432/432 complete, byte-identical SHA-256 5dd3fb1656968b124fe8f4733ae6636d1f2b2e2391ea1f1609b0a351bbb2af0e",
+    "validate_assets.py and validate_content.py after unified source schema validation"
   ],
   "tests_failed": [
     "Transient GDScript type inference errors, canonical fusion-name key mismatch, evolution level mismatch and autoload identifier resolution in --script were corrected; all final make test checks passed.",
@@ -327,7 +336,8 @@
     "Initial team target trace script could not infer types for aggregate health values; explicit float annotations fixed it before final deterministic trace runs.",
     "Decision trace compaction initially attempted to append packed arrays to a TypedArray[Dictionary], producing runtime type-validation errors; trace storage changed to an untyped Array and the final repeated trace runs passed.",
     "First full test pass after enabling class stats exposed raw-damage assumptions in arena, stagger and team KO fixtures; assertions were updated to include defender mitigation and one-shot fixture damage. Focused and subsequent full make test passed.",
-    "Initial class-stat runtime matrix exposed stale expected raw damage/stagger and KO fixture values; updated assertions to include defender mitigation, then focused/full suites passed. One control smoke fixture temporarily retained Controller on the defender; restored its class before subsequent impact checks."
+    "Initial class-stat runtime matrix exposed stale expected raw damage/stagger and KO fixture values; updated assertions to include defender mitigation, then focused/full suites passed. One control smoke fixture temporarily retained Controller on the defender; restored its class before subsequent impact checks.",
+    "Initial focused smoke exposed missing generic handling for energy economy multipliers and the matrix runner had mixed indentation; both were corrected, then focused smoke, make test and repeated matrix passed."
   ],
   "evidence": [
     ".agent/evidence/arena-smoke-test.md",
@@ -465,7 +475,14 @@
     ".agent/evidence/unified-capacity-projection-v1.json",
     ".agent/evidence/ai-style-matrix-v16.md",
     ".agent/evidence/ai-style-matrix-v16.json",
-    ".agent/checkpoints/0044-unified-capacity-projection.md"
+    ".agent/checkpoints/0044-unified-capacity-projection.md",
+    ".agent/evidence/unified-loadout-capacity-runtime-v1.md",
+    ".agent/evidence/unified-loadout-capacity-runtime-v1.json",
+    ".agent/evidence/ai-style-matrix-v18.md",
+    ".agent/evidence/ai-style-matrix-v18.json",
+    ".agent/checkpoints/0045-unified-loadout-capacity-runtime.md",
+    ".agent/logs/unified-capacity-runtime-smoke.log",
+    ".agent/logs/ai-style-matrix-repeat.log"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -496,7 +513,8 @@
     "After fixing long-range red-side close-range disengagement, the full 2v2 AI matrix still shows a strong red-side win advantage (96–48); no cause or balance approval established.",
     "Competitive capacity exists only as separate class and creature pools in the AI lab. Energy now has a per-species reserve and runtime rating; there is still no unified 15-dimension model, borrowed-loadout client mode or evidence for human PvP fairness across progression/equipment/fusions/teams.",
     "Class effects changed the matrix materially but did not resolve the side advantage: current diagnostic duels have 168 red/120 blue wins; teams 92 red/52 blue. Coefficients are provisional and no normalization or balance gate is approved.",
-    "The partial class 15-point and creature 30-point lab pools still do not implement the specification capacity model or production competitive mode. Current diagnostic duels favor red 168–120 and teams red 85–59; no balance gate approved."
+    "The partial class 15-point and creature 30-point lab pools still do not implement the specification capacity model or production competitive mode. Current diagnostic duels favor red 168–120 and teams red 85–59; no balance gate approved.",
+    "Unified 45-point capacity is integrated only in the AI-only combat lab with species/class/element/fusion sources; equipment, progression, client competitive borrowed loadouts, 100,000-match sampling, balance approval and final packaging remain pending."
   ],
   "blockers": [],
   "content_version": "0.1.0",
@@ -553,7 +571,7 @@
     ".agent/evidence/arena-boss-crowned-rootback-phase-1-1280x720.png": "e99e99bb0e97d4d08f83591fa69b7638741dbbb41d7e222ff3e567c5792d3aca",
     ".agent/evidence/arena-free-training-1280x720.png": "0d09a84770ae3ece1336598b9c9a9d1eb4b7645f47233f9d2dffc7997649e98b",
     ".agent/evidence/arena-coop-boss-1280x720.png": "35b51b97934f4cdf844418ceb3feedfd67957956478134c116411a05e24748d3",
-    "scripts/arena.gd": "cbfe2a3f459005b5d6cdd481e1d07841623413f1d21e6fc0af82376f77b28b47",
+    "scripts/arena.gd": "4bbd64be51cb6237fea48201d2d2d9e0a55caaffe71d815717d99e32735724cd",
     "tests/team_arena_smoke.gd": "225ee33217a3393cc03a87bf6e765da0e5ee217697ca4265cd89ea1c5714c317",
     ".agent/evidence/cooperative-rootback-boss.md": "573184d7c13c02f4ff9bf09401ae5a75712b0f0ae16bcc53cf8e5f312c3ea2d5",
     "content/tournament_rules.json": "03db558c179896f884250b557f63127c48636ec07c7408c50d8693292a130af4",
@@ -655,7 +673,7 @@
     ".agent/evidence/ai-style-matrix-v15.md": "c69ad9573142581562bca8e3580b08428afab6f83b7a98b6de9617fd492c3fcb",
     ".agent/evidence/ai-style-matrix-v15.json": "4e024e0d72321f46dee7b220d6df925f8a72c5765fd9c60e7516392ff7f57af0",
     ".agent/checkpoints/0043-energy-capacity.md": "94eacc5f37c919401bf51c77071862020e103af676b9900096bde2d0c2274517",
-    "scripts/competitive_capacity.gd": "3a6b40518aa71995cdde83afaffd6e2cdc18cceeb031dd657789cd414d937bde",
+    "scripts/competitive_capacity.gd": "8f2d79a64af11a24c5c6efd818e2f4d59b6c16ad2a43a57f774f80f8d06c0192",
     "scripts/competitive_capacity.gd.uid": "51929df68344a7d448f97de4c48c20116059ca19768c1639b7b47d778f284bc2",
     "tests/competitive_capacity_smoke.gd": "ae4d731cbb1e82097f1368b1f0bc5a85d1dbdafbacabaa08f7b1fb825093e1f5",
     "tests/competitive_capacity_smoke.gd.uid": "e8d263d4f07433dff8525bc95de6f042f94cc5d854c40c49a715499744854a11",
@@ -663,7 +681,9 @@
     ".agent/evidence/unified-capacity-projection-v1.json": "934742f8419ac15d4aed6b881590d0732ef25f2b768bcc2471259e5302688093",
     ".agent/evidence/ai-style-matrix-v16.md": "43328708a0db0cb0376603b67a9758286e0d119c6291a296609331864fa2585d",
     ".agent/evidence/ai-style-matrix-v16.json": "e3a4e30af7ac29f31ffda879f11fa932fbffb51799ce78719104739ebdababf0",
-    ".agent/checkpoints/0044-unified-capacity-projection.md": "0728b613ed7b507e5ba6a8325407596a8c61aa2dd808bd51332c88e6720aa459"
+    ".agent/checkpoints/0044-unified-capacity-projection.md": "0728b613ed7b507e5ba6a8325407596a8c61aa2dd808bd51332c88e6720aa459",
+    ".agent/evidence/ai-style-matrix-v18.json": "5dd3fb1656968b124fe8f4733ae6636d1f2b2e2391ea1f1609b0a351bbb2af0e",
+    ".agent/evidence/unified-loadout-capacity-runtime-v1.json": "96585e56d64727ccd91a9bab84d800e8485c004381d79833187c194d2f5ff547"
   },
-  "last_implementation_commit": "046ba50"
+  "last_implementation_commit": "27875f1"
 }
