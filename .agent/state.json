@@ -49,7 +49,7 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "00f79f1",
+  "last_checkpoint": "29135a3",
   "next_action": "Continue arena.multifighter_modes with survival waves, then boss challenge and free training; implement each mode as executable rules with isolated deterministic tests and evidence. Preserve unimplemented tournament, cooperative, competitive/casual/free, bot-fill and multiplayer requirements.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
