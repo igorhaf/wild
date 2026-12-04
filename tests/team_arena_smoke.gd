@@ -54,6 +54,37 @@ func _run() -> void:
 		arena._update_team_combatants(arena.COMBAT_TICK_DELTA)
 	assert(red_support.hp < 100.0, "a teammate should independently wind up and land its own hitbox")
 	assert(arena.rival_hp == 100.0, "support damage should stay on the struck teammate's health pool")
+	assert(blue_support.support_agent.style_id == "support", "autonomous teammates should use a deterministic support policy")
+	arena.player.position = Vector2(205.0, 250.0)
+	arena.rival.position = Vector2(575.0, 145.0)
+	blue_support.node.position = Vector2(265.0, 250.0)
+	arena.player_hp = 60.0
+	blue_support.support_cooldown = 0.0
+	blue_support.attack_windup = 0.0
+	arena._update_team_combatants(arena.COMBAT_TICK_DELTA)
+	assert(arena.player_hp > 60.0 and arena.player_hp <= 80.0, "blue teammate support should heal its injured primary fighter")
+	assert(arena.player_status_timers.has("armor") and arena.player_status_timers["armor"] == 3.0, "team support should grant temporary armor to the healed ally")
+	assert(int(arena.match_telemetry["blue_support_actions"]) == 1 and float(arena.match_telemetry["blue_healing"]) > 0.0, "team support healing should be represented in blue telemetry")
+	var support_state_hash: String = arena._simulation_state_hash()
+	assert(arena._simulation_state_hash() == support_state_hash, "support state should hash reproducibly within a simulation tick")
+	blue_support.support_cooldown = 4.0
+	assert(arena._simulation_state_hash() != support_state_hash, "support cooldown should participate in deterministic team state")
+	blue_support.support_cooldown = 0.0
+	arena.rival.position = Vector2(420.0, 250.0)
+	red_support.node.position = Vector2(475.0, 250.0)
+	arena.rival_hp = 62.0
+	red_support.support_cooldown = 0.0
+	arena._update_team_combatants(arena.COMBAT_TICK_DELTA)
+	assert(arena.rival_hp > 62.0 and arena.rival_status_timers.has("armor"), "red teammate support should heal and protect its injured primary fighter")
+	assert(int(arena.match_telemetry["red_support_actions"]) == 1 and float(arena.match_telemetry["red_healing"]) > 0.0, "team support healing should be represented in red telemetry")
+	var healed_player_hp: float = arena.player_hp
+	blue_support.support_cooldown = 5.0
+	arena._update_team_combatants(arena.COMBAT_TICK_DELTA)
+	assert(arena.player_hp == healed_player_hp, "support cooldown should prevent consecutive heals")
+	arena.player_hp = 100.0
+	arena.rival_hp = 100.0
+	arena.player_status_timers.clear()
+	arena.rival_status_timers.clear()
 
 	red_support.hp = 0.0
 	assert(not arena.ended, "one teammate knockout should not end a team fight")

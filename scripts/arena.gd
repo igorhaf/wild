@@ -195,6 +195,7 @@ func _ready() -> void:
 	_create_fighters()
 	_create_hud()
 	_create_audio()
+	_reset_match()
 	queue_redraw()
 
 
@@ -707,7 +708,9 @@ func _team_state_signature(team: Array[Dictionary]) -> Array:
 			_quantize_sim_value(float(combatant.knockdown)),
 			_quantize_sim_value(float(combatant.recovery_invulnerability)),
 			_status_signature(_status_timers_for_combatant(combatant)),
-			_quantize_sim_value(float(combatant.get("burn_tick", 0.0)))
+			_quantize_sim_value(float(combatant.get("burn_tick", 0.0))),
+			_quantize_sim_value(float(combatant.get("support_cooldown", 0.0))),
+			int(combatant.support_agent.rng.state) if combatant.get("support_agent") != null else 0
 		])
 	return signature
 
@@ -1525,7 +1528,8 @@ func _create_support_combatant(fighter_index: int, team_id: String, spawn: Vecto
 	sprite.flip_h = faces_left
 	node.add_child(sprite)
 	var initial_facing := -1.0 if faces_left else 1.0
-	return {"id":str(fighter.id), "team":team_id, "fighter_index":fighter_index, "node":node, "sprite":sprite, "primary":false, "hp":100.0, "max_hp":100.0, "spawn_position":spawn, "initial_facing":initial_facing, "attack_cooldown":0.6, "attack_windup":0.0, "attack_damage":7.0, "hitstun":0.0, "facing":initial_facing, "animation_time":0.0, "knockdown":0.0, "recovery_invulnerability":0.0, "status_timers":{}, "burn_tick":0.0}
+	var support_agent = CombatAgentScript.new("support", _combat_agent_seed(str(fighter.id), "support_%s" % team_id, fighter_index + 1))
+	return {"id":str(fighter.id), "team":team_id, "fighter_index":fighter_index, "node":node, "sprite":sprite, "primary":false, "hp":100.0, "max_hp":100.0, "spawn_position":spawn, "initial_facing":initial_facing, "attack_cooldown":0.6, "attack_windup":0.0, "attack_damage":7.0, "hitstun":0.0, "facing":initial_facing, "animation_time":0.0, "knockdown":0.0, "recovery_invulnerability":0.0, "status_timers":{}, "burn_tick":0.0, "support_agent":support_agent, "support_cooldown":0.0}
 
 
 func _combatant_hp(combatant: Dictionary) -> float:
@@ -1647,6 +1651,7 @@ func _update_team_combatants(delta: float) -> void:
 		combatant.hitstun = maxf(0.0, float(combatant.hitstun) - delta)
 		combatant.knockdown = maxf(0.0, float(combatant.knockdown) - delta)
 		combatant.recovery_invulnerability = maxf(0.0, float(combatant.recovery_invulnerability) - delta)
+		combatant.support_cooldown = maxf(0.0, float(combatant.get("support_cooldown", 0.0)) - delta)
 		var status_timers: Dictionary = combatant.status_timers
 		for status in status_timers.keys():
 			status_timers[status] = maxf(0.0, float(status_timers[status]) - delta)
@@ -1665,6 +1670,37 @@ func _update_team_combatants(delta: float) -> void:
 			combatant.burn_tick = 0.0
 		if float(combatant.knockdown) > 0.0 or float(combatant.hitstun) > 0.0 or status_timers.has("root") or status_timers.has("stagger") or status_timers.has("interrupt"):
 			continue
+		var ally := _team_support_target(combatant)
+		if not ally.is_empty():
+			var ally_position := _combatant_position(ally)
+			var ally_offset := ally_position - node.position
+			var ally_distance := ally_offset.length()
+			var ally_statuses := _status_timers_for_combatant(ally)
+			var support_agent = combatant.get("support_agent")
+			var support_ready := float(combatant.support_cooldown) <= 0.0
+			var support_decision: Dictionary = support_agent.decide({
+				"distance": ally_distance,
+				"direction": ally_offset,
+				"in_range": ally_distance <= 135.0,
+				"in_special_range": ally_distance <= 135.0,
+				"attack_ready": float(combatant.attack_cooldown) <= 0.0,
+				"special_ready": false,
+				"ally_needs_support": true,
+				"support_ready": support_ready,
+				"tick": simulation_tick
+			})
+			if ally_distance > 135.0:
+				var support_speed := float(fighter_speed_for_combatant(combatant)) * 0.62
+				node.position += ally_offset.normalized() * support_speed * delta
+				combatant.facing = signf(ally_offset.x) if absf(ally_offset.x) > 1.0 else float(combatant.facing)
+				sprite.flip_h = float(combatant.facing) < 0.0
+				sprite.modulate = Color.WHITE
+				var support_clamped := Vector2(clampf(node.position.x, ARENA_RECT.position.x + 25.0, ARENA_RECT.end.x - 25.0), clampf(node.position.y, ARENA_RECT.position.y + 32.0, ARENA_RECT.end.y - 5.0))
+				node.position = support_clamped
+				continue
+			if bool(support_decision.get("support", false)):
+				_apply_team_support(combatant, ally)
+				continue
 		var target := _nearest_enemy_combatant(combatant, node.position)
 		if target.is_empty():
 			continue
@@ -1705,6 +1741,47 @@ func _update_team_combatants(delta: float) -> void:
 			clampf(node.position.y, ARENA_RECT.position.y + 32.0, ARENA_RECT.end.y - 5.0)
 		)
 		node.position = clamped
+
+
+func fighter_speed_for_combatant(combatant: Dictionary) -> float:
+	return float(arena_roster[int(combatant.fighter_index)].speed)
+
+
+func _team_support_target(combatant: Dictionary) -> Dictionary:
+	var team: Array[Dictionary] = player_team if str(combatant.team) == "blue" else rival_team
+	var best: Dictionary = {}
+	var best_ratio := 1.0
+	for ally in team:
+		if ally == combatant or str(ally.team) != str(combatant.team) or _combatant_hp(ally) <= 0.0:
+			continue
+		var ratio := _combatant_hp(ally) / maxf(1.0, float(ally.max_hp))
+		var statuses := _status_timers_for_combatant(ally)
+		var needs_support := ratio <= 0.78 or statuses.has("burn") or statuses.has("slow") or statuses.has("root") or statuses.has("stagger") or statuses.has("interrupt")
+		if needs_support and (best.is_empty() or ratio < best_ratio):
+			best = ally
+			best_ratio = ratio
+	return best
+
+
+func _apply_team_support(provider: Dictionary, ally: Dictionary) -> void:
+	var previous_hp := _combatant_hp(ally)
+	var healed_hp := minf(float(ally.max_hp) - previous_hp, 8.0 + float(arena_roster[int(provider.fighter_index)].get("support", 1.0)) * 2.0)
+	if bool(ally.primary):
+		if ally.node == player:
+			player_hp = minf(float(ally.max_hp), player_hp + maxf(0.0, healed_hp))
+		else:
+			rival_hp = minf(float(ally.max_hp), rival_hp + maxf(0.0, healed_hp))
+	else:
+		ally.hp = minf(float(ally.max_hp), float(ally.hp) + maxf(0.0, healed_hp))
+	var statuses := _status_timers_for_combatant(ally)
+	statuses.erase("burn")
+	statuses.erase("slow")
+	statuses["armor"] = 3.0
+	provider.support_cooldown = 5.0
+	var is_blue := str(provider.team) == "blue"
+	_telemetry_add("blue_support_actions" if is_blue else "red_support_actions", 1.0)
+	_telemetry_add("blue_healing" if is_blue else "red_healing", _combatant_hp(ally) - previous_hp)
+	_spawn_burst(_combatant_position(ally) + Vector2(0.0, -34.0), Color("#9ce8c8") if is_blue else Color("#f0b7e3"), 9)
 
 
 func _damage_combatant(combatant: Dictionary, amount: float, knockback: float, hitstun: float, impact_kind: String, source_position: Vector2 = Vector2.INF) -> void:
@@ -3025,6 +3102,7 @@ func _reset_match() -> void:
 		"blue_projectile_hits": 0,
 		"blue_damage": 0.0,
 		"blue_healing": 0.0,
+		"blue_support_actions": 0,
 		"red_attack_starts": 0,
 		"red_hits": 0,
 		"red_special_starts": 0,
@@ -3033,7 +3111,8 @@ func _reset_match() -> void:
 		"red_projectile_starts": 0,
 		"red_projectile_hits": 0,
 		"red_damage": 0.0,
-		"red_healing": 0.0
+		"red_healing": 0.0,
+		"red_support_actions": 0
 	}
 	player_hp = 100.0
 	rival_hp = float(rival_team[0].max_hp) if boss_challenge_mode and not rival_team.is_empty() else 100.0
