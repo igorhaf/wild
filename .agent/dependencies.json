@@ -1,0 +1,10 @@
+{
+  "nodes": [
+    {"id":"specification.persisted","depends_on":[]},
+    {"id":"foundation.docs.created","depends_on":["specification.persisted"]},
+    {"id":"environment.godot_capabilities","depends_on":["foundation.docs.created"]},
+    {"id":"foundation.git_checkpoint","depends_on":["foundation.docs.created"]},
+    {"id":"foundation.godot_bootstrap","depends_on":["environment.godot_capabilities","foundation.git_checkpoint"]},
+    {"id":"arena.vertical_slice","depends_on":["foundation.godot_bootstrap"]}
+  ]
+}

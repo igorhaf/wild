@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "tasks": [
+    {"id":"specification.persisted","status":"complete","depends_on":[],"files":["PROJECT_SPEC.md"],"acceptance":"Byte-for-byte copy of supplied specification with recorded SHA-256.","evidence":"PROGRESS.md"},
+    {"id":"native_goal.activated","status":"complete","depends_on":["specification.persisted"],"files":[],"acceptance":"One active native Codex Goal referencing the full specification."},
+    {"id":"foundation.docs.created","status":"complete","depends_on":["specification.persisted"],"files":["AGENTS.md","GOALS.md","GAME_DESIGN.md","ARCHITECTURE.md","ART_DIRECTION.md","AUDIO_DIRECTION.md","CONTENT_SPEC.md","BALANCE_SPEC.md","NETWORK_SPEC.md","SECURITY.md","ACCEPTANCE_CRITERIA.md","ROADMAP.md","IMPLEMENTATION.md","PROGRESS.md","DECISIONS.md","BLOCKERS.md","RESUME.md","CHANGELOG.md","README.md",".agent/state.json"],"acceptance":"Required persistent context files exist with honest initial status."},
+    {"id":"environment.godot_capabilities","status":"pending","depends_on":["foundation.docs.created"],"files":[],"acceptance":"Record engine version and available local export/runtime capabilities."},
+    {"id":"foundation.git_checkpoint","status":"pending","depends_on":["foundation.docs.created"],"files":[],"acceptance":"Initialize local repository and preserve a recoverable foundation checkpoint."},
+    {"id":"foundation.godot_bootstrap","status":"pending","depends_on":["environment.godot_capabilities","foundation.git_checkpoint"],"files":[],"acceptance":"Reproducible Godot 4 2D project opens and runs headlessly."},
+    {"id":"arena.vertical_slice","status":"pending","depends_on":["foundation.godot_bootstrap"],"files":[],"acceptance":"Playable 2D arena slice with creature movement, combat loop, AI and inspectable audiovisual evidence."}
+  ]
+}
