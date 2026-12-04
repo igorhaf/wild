@@ -1281,6 +1281,39 @@
       ],
       "acceptance": "Generate an original deterministic 16-second Mosslight exploration loop, validate its audio format and duration, verify windowed runtime playback starts, and ensure headless scene checks exit without audio resource leaks.",
       "evidence": ".agent/evidence/mosslight-audio-v1.md"
+    },
+    {
+      "id": "minigames.ground_race_v1",
+      "status": "complete",
+      "depends_on": [
+        "exploration.grove_slice",
+        "equipment.inventory_store_v1"
+      ],
+      "files": [
+        "scenes/minigames/ground_race.tscn",
+        "scripts/minigames/ground_race.gd",
+        "scripts/exploration.gd",
+        "tests/ground_race_smoke.gd",
+        "tests/scene_flow_smoke.gd",
+        "tools/capture_ground_race.gd",
+        "tools/generate_audio.py",
+        "assets/audio/ground_race_start.wav"
+      ],
+      "acceptance": "Deliver an accessible terrestrial race minigame with tutorial, adjustable difficulty, animal rival, obstacles, score, win/loss, replay, persistent record and idempotent progression rewards; integrate exploration entry/return and verify simulation plus rendered runtime.",
+      "evidence": ".agent/evidence/ground-race-minigame-v1.md"
+    },
+    {
+      "id": "minigames.full_catalog",
+      "status": "in_progress",
+      "depends_on": [
+        "minigames.ground_race_v1"
+      ],
+      "files": [
+        "PROJECT_SPEC.md",
+        "scenes/minigames/"
+      ],
+      "acceptance": "Implement and validate all 12 complete minigames named in PROJECT_SPEC.md, with rules, tutorial, win conditions, scoring, progression rewards, UI, audio, artwork, appropriate bots, adjustable difficulty and quick replay; verify anatomical advantages and competitive normalization.",
+      "evidence": ".agent/evidence/gate-progress-audit-v2.md"
     }
   ]
 }

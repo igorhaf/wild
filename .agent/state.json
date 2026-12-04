@@ -76,7 +76,8 @@
     "equipment.inventory_store_v1",
     "equipment.exploration_shop_ui_v1",
     "quality.gate_progress_snapshot_v1",
-    "audio.mosslight_exploration_theme_v1"
+    "audio.mosslight_exploration_theme_v1",
+    "minigames.ground_race_v1"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -86,15 +87,16 @@
     "arena.combat_lab",
     "arena.competitive_casual_free_modes",
     "arena.combat_lab_100k",
-    "equipment.pve_inventory_economy_v1"
+    "equipment.pve_inventory_economy_v1",
+    "minigames.full_catalog"
   ],
   "dependencies": [
     "Godot 4.6.1 stable runtime",
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0056-mosslight-audio.md",
-  "next_action": "Continue the resumable 100,000-match combat benchmark in session 44408; audit coverage, anomalies and balance after completion. Then connect persistent charms to PvE and equipment-aware Casual/Free. Full multiplayer, strategic 4x4, 12 minigames, community tools, verified PC packages and remaining acceptance gates remain in scope.",
+  "last_checkpoint": "0057-ground-race-minigame.md",
+  "next_action": "Continue make benchmark-combat-100k in session 44408 until completion, then audit coverage/anomalies and tune without weakening PROJECT_SPEC. Next connect equipment to PvE and Casual/Free, and implement the remaining 11 minigames. Multiplayer, strategic 4x4, community tooling, full audio/UI/accessibility, performance, verified PC packages and all remaining gates stay in scope.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -216,7 +218,13 @@
     "Mosslight exploration music loop generated twice deterministically; SHA-256 963319655988ac0a7762273e8ce9e730471991ae0683651ba6901fe2e1122542",
     "exploration_smoke, exploration_shop_smoke and scene_flow_smoke passed without resource leak warnings after headless audio guard",
     "tools/validate_assets.py and tools/validate_content.py passed after Mosslight loop addition",
-    "Xvfb windowed exploration audio smoke confirmed player, loop and playback started; clean audio shutdown"
+    "Xvfb windowed exploration audio smoke confirmed player, loop and playback started; clean audio shutdown",
+    "ground_race_smoke passed: deterministic terrestrial race, win/loss completion, record, replay and idempotent daily XP/currency reward",
+    "scene_flow_smoke passed through arena -> exploration -> minigame -> exploration -> arena with creature selection preserved",
+    "exploration_smoke and exploration_shop_smoke passed after minigame entry integration",
+    "Xvfb ground race capture confirmed original start-signal playback and exited without audio resource leaks",
+    "ground race and Mosslight original audio regenerated twice with identical hashes; validate_assets.py and validate_content.py passed",
+    "GATE-14 progress delta audited: 1 of 12 minigames delivered; overall status remains partial"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -412,7 +420,8 @@
     "Initial focused smoke exposed missing generic handling for energy economy multipliers and the matrix runner had mixed indentation; both were corrected, then focused smoke, make test and repeated matrix passed.",
     "Initial draft smoke used a stale PopupPanel child path; it now calls the named start button reference. Initial visual capture showed excess background bleed; an opaque framed panel and dim backdrop were added, recaptured and visually reviewed.",
     "The first focused arena_ruleset_smoke parse exposed inferred integer and FileAccess hash API errors; explicit types and static get_sha256(path) fixed them, and the focused smoke plus full make test passed.",
-    "First aggregator smoke counted each orientation twice; exact-count invariant caught it. Aggregation now consumes a_blue/b_blue once each; two-process smoke and resume assertions passed."
+    "First aggregator smoke counted each orientation twice; exact-count invariant caught it. Aggregation now consumes a_blue/b_blue once each; two-process smoke and resume assertions passed.",
+    "Initial graphical ground-race capture exposed an audio playback leak at immediate process exit; waiting for the short start signal to drain resolved it, and the Xvfb check now exits without leaked resources."
   ],
   "evidence": [
     ".agent/evidence/arena-smoke-test.md",
@@ -591,7 +600,9 @@
     ".agent/logs/exploration-shop-smoke.log",
     ".agent/logs/exploration-shop-capture.log",
     ".agent/evidence/gate-progress-audit-v1.md",
-    ".agent/evidence/mosslight-audio-v1.md"
+    ".agent/evidence/mosslight-audio-v1.md",
+    ".agent/evidence/ground-race-minigame-v1.md",
+    ".agent/evidence/gate-progress-audit-v2.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -812,7 +823,13 @@
     "assets/backgrounds/mosslight-grove.provenance.json": "8d827431821a69e5ebaa6e4bd4bfd0834439ba55514a3810e1b837815a3bac4c",
     "tools/process_mosslight_background.py": "3f50289cd2d8d261eddce10458d8e7fa21a98926ddc29e1e77f9018e82f8bb0e",
     ".agent/evidence/exploration-shop-1280x720.png": "d09639ce812640d8a81c8f53014c9e8f9fb0d6362192dbf582eb417731f88a41",
-    ".agent/evidence/gate-progress-audit-v1.md": "a5b2da00470cc99e5538f52513039fd38f3fdbb43f59b83530cf81c838a60a2d"
+    ".agent/evidence/gate-progress-audit-v1.md": "a5b2da00470cc99e5538f52513039fd38f3fdbb43f59b83530cf81c838a60a2d",
+    "scripts/minigames/ground_race.gd": "8ca0af0b0deeed32f0300a11e60849a482bbf838523d75c0c6e2c3cd3a57b36b",
+    "tests/ground_race_smoke.gd": "ca5fa2f1e8026761483b40da0bdacb492c7e79adfdf4158bc4a2dc793d412262",
+    "tools/capture_ground_race.gd": "aa5742acacfd70d3925c0c2c98475472393f38e254c790c393c608ee4af429ec",
+    "assets/audio/ground_race_start.wav": "908f2289aaf793b360f0e1b90f09b0d0ee388449d044cb9bc68473b9777cc030",
+    ".agent/evidence/ground-race-1280x720.png": "bc608a3deebe5b3dd0b65ce3d10e0f007c36dcf0608b6ff349e28b1edcb0c67a",
+    ".agent/evidence/ground-race-minigame-v1.md": "cb389cb3ff60eb191c7709f7e8e62d9d5c00718a6767fdf19920d6e563dd86ff"
   },
   "last_implementation_commit": "2a8c34d",
   "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",
@@ -836,7 +853,13 @@
     "tools/run_ai_combat_benchmark.py": "8ce42def1e9ed0e62caf0128858ff3e8a308835ce0192b653f356910f92ba3f7",
     "tools/run_ai_style_matrix.gd": "eb56721abcbeb71571ead078901dbdb47a7a2cd43cfd15bf389318abebd7fa97",
     "tests/ai_combat_benchmark_unit.py": "d770d5720a6da44e67002e43395d66e4cd583eeff681f81416c02a2673da8ad4",
-    ".agent/evidence/ai-combat-benchmark-smoke.json": "b6538dac7d63fa44f9b408e5197e000669483a8ab06cf254fd1567bfd0000e74"
+    ".agent/evidence/ai-combat-benchmark-smoke.json": "b6538dac7d63fa44f9b408e5197e000669483a8ab06cf254fd1567bfd0000e74",
+    "scripts/minigames/ground_race.gd": "8ca0af0b0deeed32f0300a11e60849a482bbf838523d75c0c6e2c3cd3a57b36b",
+    "tests/ground_race_smoke.gd": "ca5fa2f1e8026761483b40da0bdacb492c7e79adfdf4158bc4a2dc793d412262",
+    "tools/capture_ground_race.gd": "aa5742acacfd70d3925c0c2c98475472393f38e254c790c393c608ee4af429ec",
+    "assets/audio/ground_race_start.wav": "908f2289aaf793b360f0e1b90f09b0d0ee388449d044cb9bc68473b9777cc030",
+    ".agent/evidence/ground-race-1280x720.png": "bc608a3deebe5b3dd0b65ce3d10e0f007c36dcf0608b6ff349e28b1edcb0c67a",
+    ".agent/evidence/ground-race-minigame-v1.md": "cb389cb3ff60eb191c7709f7e8e62d9d5c00718a6767fdf19920d6e563dd86ff"
   },
   "active_execution": {
     "kind": "resumable_combat_lab_100k",
@@ -844,7 +867,7 @@
     "session_id": 44408,
     "manifest": ".agent/evidence/ai-combat-benchmark-progress.json",
     "target_matches": 100000,
-    "last_observed_completed_matches": 41040,
-    "last_observed_utc": "2026-12-04 21:24:18 UTC"
+    "last_observed_completed_matches": 54432,
+    "last_observed_utc": "2026-12-04 21:40:20 UTC"
   }
 }

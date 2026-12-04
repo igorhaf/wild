@@ -1,6 +1,6 @@
 {
   "generator": "tools/generate_audio.py",
-  "generator_sha256": "d8a3f25ac3cd2cce7e8100bc118d69ee453c241b20b7d14f321775c60f1c2aa0",
+  "generator_sha256": "0e332d7e5a9e7b5bf6c67ad27f2a035c390bbc2123af8535008741d00b687f7b",
   "version": "1.0",
   "date": "2026-12-04",
   "sample_rate_hz": 22050,
@@ -42,6 +42,13 @@
       "size_bytes": 705644,
       "source": "deterministic local synthesis; no external sample",
       "loop_seconds": 16.0
+    },
+    {
+      "path": "assets/audio/ground_race_start.wav",
+      "role": "original melodic ground-race start signal",
+      "sha256": "908f2289aaf793b360f0e1b90f09b0d0ee388449d044cb9bc68473b9777cc030",
+      "size_bytes": 46348,
+      "source": "deterministic local synthesis; no external sample"
     }
   ]
 }

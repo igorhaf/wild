@@ -167,3 +167,10 @@ Integrados seis amuletos emprestados e quatro estratos de nível real ao vetor c
 - Trilha original de 16 s sintetizada localmente, com loop e manifesto verificados. Runtime com janela reproduz a música; backend headless não carrega o recurso para evitar playback órfão.
 - Smoke Xvfb confirmou playback iniciado e loop; smokes headless de exploração, loja e fluxo passaram sem vazamento de áudio; validadores de assets e conteúdo passaram; duas regenerações produziram SHA-256 idêntico.
 - Não houve revisão auditiva; licença de redistribuição do projeto permanece pendente. Evidência `.agent/evidence/mosslight-audio-v1.md`; checkpoint 0056. Nenhum gate aprovado.
+
+
+## 2026-12-04 — Minigame 1/12: corrida terrestre
+
+- Corrida animal acessível pelo bosque, com trilhas de três níveis, manejo de fôlego, esquiva, obstáculos, coleta, placar, vitória/derrota, replay, recorde local e recompensas diárias idempotentes de XP/Grove Tokens.
+- Sinal original de largada reproduzível; geração duas vezes com hash idêntico. Testes de regras e fluxo, smokes adjacentes, validadores e captura OpenGL passaram.
+- `.agent/evidence/ground-race-minigame-v1.md`; checkpoint 0057. GATE-14 mudou conservadoramente para `IN_PROGRESS` (1/12); atualização do snapshot `.agent/evidence/gate-progress-audit-v2.md`. Zero gates aprovados.

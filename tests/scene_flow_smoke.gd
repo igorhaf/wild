@@ -25,13 +25,31 @@ func _run() -> void:
 	select_key.pressed = true
 	grove._unhandled_input(select_key)
 	assert(root.get_node("GameState").selected_creature_id == "moss_badger", "creature selection should survive exploration input")
+	var race_key := InputEventKey.new()
+	race_key.keycode = KEY_M
+	race_key.physical_keycode = KEY_M
+	race_key.pressed = true
+	grove._unhandled_input(race_key)
+	await process_frame
+	await process_frame
+	var race = current_scene
+	assert(race != null and race.name == "SeedSprint", "M should enter the terrestrial race minigame")
+	var escape_key := InputEventKey.new()
+	escape_key.keycode = KEY_ESCAPE
+	escape_key.physical_keycode = KEY_ESCAPE
+	escape_key.pressed = true
+	race._unhandled_key_input(escape_key)
+	await process_frame
+	await process_frame
+	grove = current_scene
+	assert(grove != null and grove.name == "MosslightGrove", "Escape should return from the minigame to exploration")
 	grove.player.position = grove.ARENA_GATE
 	assert(grove._try_enter_arena(), "the nearby arena portal should change scenes")
 	await process_frame
 	await process_frame
 	arena = current_scene
 	assert(arena != null and arena.player_species_index == 1, "arena should restore the creature selected in exploration")
-	print("scene_flow_smoke: PASS (arena to exploration to arena with creature selection shared)")
+	print("scene_flow_smoke: PASS (arena, exploration, minigame return, shared selection and arena portal)")
 	arena.ambience_player.stop()
 	arena.impact_player.stop()
 	arena.queue_free()

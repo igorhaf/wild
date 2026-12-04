@@ -30,6 +30,7 @@ def update_manifest():
         (ROOT / "assets/audio/rootback_warning.wav", "Crowned Rootback attack telegraph call"),
         (ROOT / "assets/audio/rootback_impact.wav", "Crowned Rootback root sweep and ground impact"),
         (ROOT / "assets/audio/mosslight_theme.wav", "looping Mosslight Grove exploration music"),
+        (ROOT / "assets/audio/ground_race_start.wav", "original melodic ground-race start signal"),
     )
     assets = []
     for path, role in paths:
@@ -121,6 +122,29 @@ def mosslight_theme():
     return samples
 
 
+def ground_race_start():
+    """Short ascending four-note bell signal for the animal race start."""
+    duration = 1.05
+    notes = ((0.00, 523.25), (0.26, 659.25), (0.52, 783.99), (0.78, 1046.50))
+    samples = []
+    for i in range(int(RATE * duration)):
+        t = i / RATE
+        value = 0.0
+        for start, frequency in notes:
+            age = t - start
+            if 0.0 <= age < 0.42:
+                envelope = min(1.0, age * 100.0) * math.exp(-7.0 * age)
+                value += 0.19 * envelope * (
+                    math.sin(2.0 * math.pi * frequency * age)
+                    + 0.24 * math.sin(2.0 * math.pi * frequency * 2.73 * age)
+                )
+        samples.append(value)
+    peak = max(abs(sample) for sample in samples)
+    if peak > 0.0:
+        samples = [sample * (0.72 / peak) for sample in samples]
+    return samples
+
+
 def impact():
     rng = random.Random(4107)
     duration = 0.28
@@ -165,6 +189,7 @@ def rootback_impact():
 if __name__ == "__main__":
     write_wav(ROOT / "assets/audio/arena_ambience.wav", ambience())
     write_wav(ROOT / "assets/audio/mosslight_theme.wav", mosslight_theme())
+    write_wav(ROOT / "assets/audio/ground_race_start.wav", ground_race_start())
     write_wav(ROOT / "assets/audio/creature_impact.wav", impact())
     write_wav(ROOT / "assets/audio/rootback_warning.wav", rootback_warning())
     write_wav(ROOT / "assets/audio/rootback_impact.wav", rootback_impact())

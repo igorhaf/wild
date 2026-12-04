@@ -166,3 +166,10 @@ Limites explícitos: matchmaking é local contra IA e usa apenas nível e poder 
 - `tools/generate_audio.py` produz loop local determinístico de 16 s para exploração, registrado em `assets/audio/manifest.json`; duas gerações deram o mesmo SHA-256 `963319655988ac0a7762273e8ce9e730471991ae0683651ba6901fe2e1122542`. O validador confere duração, canal e sample rate.
 - A cena toca o loop em execução com janela. O primeiro teste encontrou `AudioStreamPlaybackWAV` órfão porque `OS.has_feature("headless")` não identifica este backend; a cena agora consulta `DisplayServer.get_name()` e não carrega som em headless. O smoke adicional em Xvfb confirmou `playing=true` e loop no runtime gráfico; os smokes headless de bosque, loja e fluxo de cenas e os validadores passaram sem vazamento de áudio. Xvfb emitiu avisos de driver X11/V-Sync.
 - Evidência `.agent/evidence/mosslight-audio-v1.md`, checkpoint `0056-mosslight-audio.md`. Revisão auditiva subjetiva, controle de volume e mixagem entre biomas seguem pendentes; nenhum gate aprovado.
+
+
+## Minigame 1/12 — Corrida terrestre
+
+- `M` no bosque abre Sementes no Vento. A corrida 2D tem três faixas, colecionáveis, troncos/raízes, sprint com fôlego, esquiva, rival texugo, três dificuldades, tutorial, placar, fim, recorde local, replay e retorno por Escape. Vitória e participação concedem XP/moeda uma vez por dia por criatura/dificuldade, guardados pela chave idempotente da bolsa.
+- Sprites animais reais e sinal de largada musical original sintetizado. Smokes de corrida, bosque, loja e fluxo completo de cenas passaram; captura 1280×720 inspecionada; validadores passaram. Evidência `.agent/evidence/ground-race-minigame-v1.md`, checkpoint 0057.
+- GATE-14 está `IN_PROGRESS` (1/12); outras onze modalidades, suas artes/sons e a validação integral permanecem obrigatórias. Nenhum gate aprovado.
