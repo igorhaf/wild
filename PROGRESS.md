@@ -8,6 +8,10 @@
 
 - Adicionada uma bolsa local separada do perfil XP, com seis charms animais, compra, venda, recompensa de moeda e equipamento por criatura; a chave de origem torna os prêmios repetidos idempotentes e cópias extras viram moeda. Smoke e validação de catálogos passaram. Evidência `.agent/evidence/equipment-inventory-v1.md`; checkpoint `0053-equipment-inventory-store.md`. A unidade maior de economia PvE permanece em progresso porque falta ligar recompensas, loja/UI e runtime.
 
+## 2026-12-04 — Comerciante Moss Badger, fluxo local v1
+
+- Conectei a bolsa ao texugo comerciante na exploração: presente de amizade único, compra de seis charms, escolha de criatura e equipamento individual persistente. Os smokes de loja, bosque, fluxo entre cenas e inventário passaram; validadores e captura OpenGL 1280×720 também passaram/revisada. Evidência `.agent/evidence/equipment-exploration-shop-v1.md`; checkpoint `0054-equipment-exploration-shop.md`. Os atributos ainda não entram no combate PvE e outras fontes de tokens/UI permanecem pendentes.
+
 ## 2026-12-04 — Regras locais de Casual e Free
 
 - Added arenas locais Casual/Free em estado de implementação parcial: seleção determinística por experiência/poder usando nível persistido; crescimento de combate por nível; Free com aviso de confirmação e recompensas locais normais; retorno a Exhibition restaura roster-base.

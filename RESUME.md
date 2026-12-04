@@ -1,14 +1,30 @@
 # Retomada — Goal único Anima Wilds 1.0
 
-- Goal nativo `01a23e5c-67fe-7a61-b23f-4db0c543bf17` ativo; projeto separado de Orbit. Preserve o arquivo preexistente `goal` e não o inclua em commits.
-- Tarefa atual: `arena.combat_lab`; checkpoint 0051. O runner `tools/run_ai_combat_benchmark.py` é resumível, usa seeds e estilos cruzados, agrega métricas/ICs/anomalias e impede mistura de versões por hashes.
-- Smoke validado: 864/864 em seeds 2026 e 2027, zero timeout, 132 pares de estilo orientados, 12 classes/elementos, 66+66 fusões e 28 combinações equipamento/faixa. Retomada entre dois processos comprovada. `make test` passou. Evidência `.agent/evidence/ai-combat-benchmark-smoke.md/json`.
-- Sinal desfavorável mantido: 492 vitórias vermelhas/372 azuis; IC Wilson vermelho 53,6–60,2%. Isto não comprova equilíbrio nem aprova gate.
-- Próximo passo: executar `make benchmark-combat-100k` (100.224 lutas, estimativa ~2 h). O manifesto padrão é `.agent/evidence/ai-combat-benchmark-progress.json`; retomar com o mesmo comando. Não alterar fontes hashadas durante a execução.
-- Casual/Free continua incompleto por não integrar equipamento persistente. Consulte `.agent/tasks.json`, `.agent/state.json`, `ROADMAP.md` e `PROJECT_SPEC.md`.
-- Unidade visual paralela recém-concluída: cenário Mosslight reproduzível em `assets/backgrounds/`, integrado à exploração e inspecionado em `.agent/evidence/exploration-mosslight-1280x720.png`; checkpoint `0052-mosslight-backdrop.md`. `make import`, smoke focal e `tools/validate_assets.py` passaram. Licença de redistribuição da arte aguarda definição da licença open source do projeto. Não altere entradas hashadas do benchmark.
+## Estado
 
-- Benchmark retomado na sessão `45099`; manifesto em `in_progress`, 11.232/100.000 partidas completas em 26 lotes, último seed 2051 (observado 2026-12-04 20:43:52 UTC). Execução continua pelo mesmo comando e preserva hashes de entrada.
-- Unidade independente de inventário concluída: `equipment_inventory.gd` e catálogo econômico persistem bolsa/moeda e equipamento por criatura; smoke focal e `validate_content.py` passaram. Checkpoint `0053-equipment-inventory-store.md`. Integração com prêmio PvE, loja/interface e runtime ainda falta; Competitive continua isolado.
+- Goal nativo `01a23e5c-67fe-7a61-b23f-4db0c543bf17` permanece ativo. Anima Wilds é um projeto separado; não aplicar instruções de Orbit.
+- Escopo integral e requisitos: `PROJECT_SPEC.md` (SHA-256 `9735540430b82d34cca8588da594d162914739f03b1c25d7393812a7bfa331b6`). Não declarar gates globais sem evidência.
+- Tarefa principal: `arena.combat_lab`, checkpoint `0054-equipment-exploration-shop.md`.
 
-- Benchmark observado em 17.280/100.000 lutas, 40 lotes, seed 2065 (2026-12-04 20:51:01 UTC); sessão 45099 continua ativa. Não editar os arquivos hashados.
+## Execução longa
+
+- Comando `make benchmark-combat-100k`, sessão `44408`, PID observado no sistema durante a retomada. Manifesto `.agent/evidence/ai-combat-benchmark-progress.json`.
+- Última observação: 24.192/100.000 lutas completas, 56 lotes, seed 2081, zero timeouts (2026-12-04 21:03:19 UTC). Progresso é resumível e todos os lotes registrados têm hashes distintos.
+- Não editar durante a execução as entradas hashadas pelo runner: `tools/run_ai_style_matrix.gd`, `tools/run_ai_combat_benchmark.py`, `scripts/arena.gd`, `scripts/combat_agent.gd`, `scripts/competitive_capacity.gd`, `content/combat_tuning.json`, `content/competitive_loadout_sources.json`, `content/classes.json`, `content/elements.json`, `content/fusions.generated.json`, `content/arena_roster.json`.
+- Próxima ação: monitorar a mesma sessão/manifesto; ao concluir, auditar cobertura, resultados, anomalias e desequilíbrio antes de calibrar. O desbalanceamento vermelho/azul observado em amostras anteriores segue sem resolução; nenhum gate aprovado.
+
+## Unidades recentes
+
+- `0052-mosslight-backdrop.md`: imagem 2D original 640×360, pipeline determinístico e portal alinhado; import, smoke, validador e captura OpenGL revisada. A licença global de redistribuição aguarda definição do projeto.
+- `0053-equipment-inventory-store.md`: bolsa persistente separada do XP, seis charms animais, moedas, compra/venda, claims idempotentes e equipamento por criatura; smoke e validador passaram.
+- `0054-equipment-exploration-shop.md`: comerciante animal na exploração. B abre por proximidade; G dá uma única recompensa de 100 tokens; 1–6 compra, Q escolhe criatura, `[`/`]` escolhe item e E equipa; câmera centraliza durante a loja. Smokes de loja, bosque, fluxo de cenas e inventário, validadores e captura OpenGL passaram.
+- O equipamento ainda não altera atributos no combate PvE. A recompensa do comerciante é a única fonte de tokens integrada; modos Casual/Free ainda precisam de equipamento em seus estratos e matching.
+- Captura da loja: `.agent/evidence/exploration-shop-1280x720.png`, hash `d09639ce812640d8a81c8f53014c9e8f9fb0d6362192dbf582eb417731f88a41`. Relatório: `.agent/evidence/equipment-exploration-shop-v1.md`.
+
+## Próximos trabalhos após o laboratório
+
+1. Aplicar equipamento PvE e recompensas de atividade ao runtime sem afetar Competitive normalizado.
+2. Usar equipamento/progressão persistentes no matching Casual e no modo Free com aviso.
+3. Continuar os gates integrais de combate, conteúdo, arte, mundo, multiplayer, minigames, desempenho, segurança, regressão e exports PC segundo `ROADMAP.md` e `ACCEPTANCE_CRITERIA.md`.
+
+Preservar o arquivo preexistente e não versionado `goal` e o manifesto mutável do benchmark. Não publicar nem distribuir externamente.

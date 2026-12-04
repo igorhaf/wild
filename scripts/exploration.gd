@@ -1,6 +1,7 @@
 extends Node2D
 
 const ProfileStoreScript = preload("res://scripts/profile_store.gd")
+const EquipmentInventoryScript = preload("res://scripts/equipment_inventory.gd")
 const TILE_SIZE := 32.0
 const WORLD_SEED := 48317
 const BACKGROUND_PATH := "res://assets/backgrounds/mosslight-grove-background.png"
@@ -22,12 +23,20 @@ var ui: CanvasLayer
 var hint_label: Label
 var creature_label: Label
 var profile_store
+var equipment_inventory
 var profile_path := "user://anima_wilds_profile.json"
+var inventory_path := "user://anima_wilds_inventory.json"
 var world_clock := 0.0
+var shop_panel: PanelContainer
+var shop_label: Label
+var shop_open := false
+var shop_selection := 0
+var shop_message := ""
 
 
 func _ready() -> void:
 	profile_store = ProfileStoreScript.new(profile_path)
+	equipment_inventory = EquipmentInventoryScript.new(inventory_path)
 	var file := FileAccess.open(ROSTER_PATH, FileAccess.READ)
 	var data: Dictionary = JSON.parse_string(file.get_as_text())
 	roster = data.get("fighters", [])
@@ -43,6 +52,7 @@ func _ready() -> void:
 	_create_npc()
 	_create_hud()
 	_update_creature()
+	_update_shop_panel()
 	queue_redraw()
 
 
@@ -110,18 +120,45 @@ func _create_hud() -> void:
 	hint_label.add_theme_color_override("font_color", Color("#d7e5d2"))
 	hint_label.add_theme_font_size_override("font_size", 9)
 	stack.add_child(hint_label)
+	shop_panel = PanelContainer.new()
+	shop_panel.name = "AnimalCharmShop"
+	shop_panel.position = Vector2(18.0, 180.0)
+	shop_panel.size = Vector2(385.0, 140.0)
+	shop_panel.visible = false
+	shop_panel.add_theme_stylebox_override("panel", style)
+	ui.add_child(shop_panel)
+	shop_label = Label.new()
+	shop_label.add_theme_color_override("font_color", Color("#f0e5c5"))
+	shop_label.add_theme_font_size_override("font_size", 10)
+	shop_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	shop_panel.add_child(shop_label)
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
 			KEY_Q:
-				player_index = (player_index + 1) % roster.size()
-				_update_creature()
+				_cycle_creature_selection()
 			KEY_ENTER, KEY_KP_ENTER:
-				_try_enter_arena()
+				if not shop_open:
+					_try_enter_arena()
 			KEY_T:
-				_enter_arena()
+				if not shop_open:
+					_enter_arena()
+			KEY_B:
+				_toggle_shop()
+			KEY_G:
+				_claim_merchant_greeting()
+			KEY_BRACKETLEFT:
+				_cycle_shop_selection(-1)
+			KEY_BRACKETRIGHT:
+				_cycle_shop_selection(1)
+			KEY_E:
+				if shop_open:
+					_equip_selected_shop_item()
+			KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6:
+				if shop_open:
+					_purchase_shop_item(int(event.keycode) - int(KEY_1))
 
 
 func _process(delta: float) -> void:
@@ -130,12 +167,18 @@ func _process(delta: float) -> void:
 		float(Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT)) - float(Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT)),
 		float(Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN)) - float(Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP))
 	)
-	_move_player(direction, delta)
+	if not shop_open:
+		_move_player(direction, delta)
 	_update_npc(delta)
-	if _near_gate():
+	if shop_open:
+		hint_label.text = "B close  |  Q creature  |  1–6 buy  |  [ ] choose charm  |  E equip"
+	elif _near_merchant():
+		hint_label.text = "B trade with the Moss Badger  |  G greet for a one-time friendship gift  |  Q creature"
+	elif _near_gate():
 		hint_label.text = "WASD move  |  Q creature  |  ENTER enter arena  |  T quick arena"
 	else:
-		hint_label.text = "WASD move  |  Q creature  |  ENTER gate  |  T quick arena"
+		hint_label.text = "WASD move  |  Q creature  |  B animal trader  |  ENTER gate  |  T quick arena"
+	_update_shop_panel()
 	queue_redraw()
 
 
@@ -148,6 +191,13 @@ func _move_player(direction: Vector2, delta: float) -> void:
 		player_sprite.position.y = -14.0 + sin(world_clock * 12.0) * 1.5
 	else:
 		player_sprite.position.y = -14.0 + sin(world_clock * 3.2) * 1.0
+
+
+func _cycle_creature_selection() -> void:
+	player_index = (player_index + 1) % roster.size()
+	_update_creature()
+	if shop_open:
+		_update_shop_panel()
 
 
 func _update_npc(delta: float) -> void:
@@ -197,6 +247,105 @@ func _try_enter_arena() -> bool:
 
 func _near_gate() -> bool:
 	return player.global_position.distance_to(ARENA_GATE) < 78.0
+
+
+func _near_merchant() -> bool:
+	return player.global_position.distance_to(npc.global_position) < 88.0
+
+
+func _toggle_shop() -> void:
+	if shop_open:
+		shop_open = false
+		shop_panel.visible = false
+		shop_message = ""
+		camera.position = Vector2.ZERO
+		return
+	if not _near_merchant():
+		hint_label.text = "Move closer to the wandering badger to trade."
+		return
+	shop_open = true
+	shop_panel.visible = true
+	camera.position = -player.position
+	_update_shop_panel()
+
+
+func _claim_merchant_greeting() -> void:
+	if not _near_merchant():
+		hint_label.text = "Move closer to greet the wandering badger."
+		return
+	var result: Dictionary = equipment_inventory.grant_currency(100, "moss_badger:first_greeting")
+	shop_message = "The Moss Badger offers 100 Grove Tokens." if result.ok else "The Moss Badger already gave you its friendship gift."
+	_update_shop_panel()
+
+
+func _purchase_shop_item(index: int) -> void:
+	var items: Array = equipment_inventory.equipment_catalog.keys()
+	items.sort()
+	if index < 0 or index >= items.size():
+		return
+	var equipment_id := str(items[index])
+	var result: Dictionary = equipment_inventory.purchase_equipment(equipment_id)
+	var item: Dictionary = equipment_inventory.equipment_catalog[equipment_id]
+	shop_message = "%s adquirido." % str(equipment_id) if result.ok else _purchase_failure_text(str(result.get("reason", "purchase_failed")), item)
+	_update_shop_panel()
+
+
+func _purchase_failure_text(reason: String, item: Dictionary) -> String:
+	if reason == "already_owned":
+		return "You already own this charm."
+	if reason == "insufficient_currency":
+		return "Not enough tokens for %s (%d)." % [str(item.get("id", "charm")), int(item.get("purchase_price", 0))]
+	return "The purchase could not be completed."
+
+
+func _cycle_shop_selection(direction: int) -> void:
+	if not shop_open:
+		return
+	var owned: Array = equipment_inventory.owned_equipment()
+	if owned.is_empty():
+		shop_selection = 0
+	else:
+		shop_selection = posmod(shop_selection + direction, owned.size())
+	_update_shop_panel()
+
+
+func _equip_selected_shop_item() -> void:
+	var owned: Array = equipment_inventory.owned_equipment()
+	if owned.is_empty():
+		shop_message = "Your bag is empty."
+		_update_shop_panel()
+		return
+	shop_selection = posmod(shop_selection, owned.size())
+	var fighter: Dictionary = roster[player_index]
+	var item: Dictionary = owned[shop_selection]
+	var result: Dictionary = equipment_inventory.equip_for_creature(str(item.instance_id), str(fighter.id))
+	shop_message = "%s equipped for %s." % [str(item.equipment_id), str(fighter.title)] if result.ok else "That charm cannot be equipped."
+	_update_shop_panel()
+
+
+func _update_shop_panel() -> void:
+	if shop_label == null:
+		return
+	var lines := ["MOSS BADGER · CHARMS · %d TOKENS" % equipment_inventory.balance()]
+	var ids: Array = equipment_inventory.equipment_catalog.keys()
+	ids.sort()
+	for index in ids.size():
+		var equipment_id := str(ids[index])
+		var item: Dictionary = equipment_inventory.equipment_catalog[equipment_id]
+		var marker := "✓" if equipment_inventory.has_equipment(equipment_id) else ""
+		lines.append("%d  %s  %d tokens  %s" % [index + 1, equipment_id.replace("_", " ").capitalize(), int(item.purchase_price), marker])
+	var owned: Array = equipment_inventory.owned_equipment()
+	if not owned.is_empty():
+		shop_selection = posmod(shop_selection, owned.size())
+		var item: Dictionary = owned[shop_selection]
+		var fighter: Dictionary = roster[player_index]
+		lines.append("Bag %d/%d: %s · %s" % [shop_selection + 1, owned.size(), str(item.equipment_id), str(fighter.title)])
+		var equipped: Dictionary = equipment_inventory.equipment_for(str(fighter.id))
+		if not equipped.is_empty():
+			lines.append("Equipped: %s" % str(equipped.equipment_id))
+	if not shop_message.is_empty():
+		lines.append(shop_message)
+	shop_label.text = "\n".join(lines)
 
 
 func _enter_arena() -> void:

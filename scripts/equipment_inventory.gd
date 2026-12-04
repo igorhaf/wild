@@ -25,6 +25,10 @@ func owned_equipment() -> Array:
 	return state.get("items", []).duplicate(true)
 
 
+func has_equipment(equipment_id: String) -> bool:
+	return not _find_item(equipment_id).is_empty()
+
+
 func equipment_for(creature_id: String) -> Dictionary:
 	var instance_id := str(state.get("equipped_by_creature", {}).get(creature_id, ""))
 	for item in state.get("items", []):

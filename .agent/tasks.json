@@ -2,6 +2,23 @@
   "schema_version": 1,
   "tasks": [
     {
+      "id": "equipment.exploration_shop_ui_v1",
+      "status": "complete",
+      "depends_on": [
+        "equipment.inventory_store_v1",
+        "exploration.grove_slice"
+      ],
+      "files": [
+        "scripts/exploration.gd",
+        "scripts/equipment_inventory.gd",
+        "tests/exploration_shop_smoke.gd",
+        "tools/capture_exploration_shop.gd",
+        "Makefile"
+      ],
+      "acceptance": "Expose nearby animal trader, one-time deterministic friendship currency reward, catalog purchases, creature switching and per-creature equipment in a legible exploration UI; verify range, profile persistence and camera restoration with smoke and inspected OpenGL capture.",
+      "evidence": ".agent/evidence/equipment-exploration-shop-v1.md"
+    },
+    {
       "id": "equipment.inventory_store_v1",
       "status": "complete",
       "depends_on": [
@@ -1209,7 +1226,8 @@
       "depends_on": [
         "arena.competitive_loadout_equipment_progression_sources_v1",
         "progression.local_xp_levels",
-        "equipment.inventory_store_v1"
+        "equipment.inventory_store_v1",
+        "equipment.exploration_shop_ui_v1"
       ],
       "files": [],
       "acceptance": "Implement persistent animal-compatible equipment ownership, acquisition/reward sources, currency sinks/trading rules and equipment selection for PvE; wire owned equipment into non-competitive gameplay while Competitive continues to borrow and normalize; verify inventory save/load, deterministic item identity, duplicate prevention, validator bounds and profile isolation.",
