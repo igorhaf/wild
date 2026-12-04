@@ -139,6 +139,19 @@ func _run() -> void:
 	arena.player_hp = 100.0
 	arena.player_hit_flash = 0.0
 	arena.player_hit_elapsed = 0.0
+	arena.player.position = Vector2(300.0, 270.0)
+	arena.rival.position = Vector2(350.0, 270.0)
+	arena.player_facing = 1.0
+	arena.player_guarding = true
+	arena._damage_player(8.0)
+	assert(is_equal_approx(arena.player_hp, 98.0) and arena.player_hit_flash == 0.0, "front-facing guard should reduce damage and show a guard response")
+	arena.player_hp = 100.0
+	arena.rival.position.x = 250.0
+	arena._damage_player(8.0)
+	assert(arena.player_hp == 92.0, "guard should not protect the player's back")
+	arena.player_guarding = false
+	arena.player_hit_flash = 0.0
+	arena.player_hit_elapsed = 0.0
 
 	# Rectangular hitboxes respect facing, range and arena depth.
 	arena.player.position = Vector2(300.0, 270.0)
@@ -173,6 +186,20 @@ func _run() -> void:
 	arena._tick_player_attack_animation(0.4)
 	arena._update_fighter_animation(arena.rival, arena.rival_sprite, 0.016, 1.7)
 	assert(arena.rival_animation_state == 4, "rival should enter its hit state")
+	arena.player.position = Vector2(300.0, 270.0)
+	arena.rival.position = Vector2(365.0, 270.0)
+	arena.player_facing = 1.0
+	arena.rival_hp = 100.0
+	arena.player_attack_cd = 0.0
+	arena._player_attack(true)
+	var heavy_duration: float = arena.player_attack_duration
+	assert(arena.player_attack_heavy and heavy_duration > 0.5, "heavy attack should have a longer committed sequence")
+	arena._tick_player_attack_animation(0.2)
+	assert(arena.rival_hp == 100.0, "heavy strike should retain its longer anticipation")
+	arena._tick_player_attack_animation(0.2)
+	assert(arena.rival_hp < 80.0, "heavy strike should resolve with increased damage")
+	assert(arena.player_attack_flash > 0.0, "heavy strike should remain committed through recovery")
+	arena._tick_player_attack_animation(1.0)
 
 	# Element Burst deals roster damage with class and element modifiers.
 	var hp_before_special: float = arena.rival_hp

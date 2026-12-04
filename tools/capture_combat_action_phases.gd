@@ -23,12 +23,16 @@ func _capture() -> void:
 		{"name":"recovery", "elapsed":impact_end + (float(attack_profile.duration) - impact_end) * 0.48, "kind":"attack"},
 		{"name":"dash-load", "elapsed":0.02, "kind":"dash"},
 		{"name":"dash-burst", "elapsed":0.08, "kind":"dash"},
-		{"name":"hit-recoil", "elapsed":0.0, "kind":"hit"}
+		{"name":"hit-recoil", "elapsed":0.0, "kind":"hit"},
+		{"name":"heavy-impact", "elapsed":float(attack_profile.windup) + 0.12, "kind":"heavy"},
+		{"name":"guard", "elapsed":0.0, "kind":"guard"}
 	]
 	for phase in phases:
 		arena.player_attack_flash = 0.0
 		arena.player_dash_animation_timer = 0.0
 		arena.player_hit_flash = 0.0
+		arena.player_attack_heavy = false
+		arena.player_guarding = false
 		match phase.kind:
 			"attack":
 				arena.player_attack_duration = float(attack_profile.duration)
@@ -49,6 +53,15 @@ func _capture() -> void:
 			"hit":
 				arena.player_hit_flash = 0.18
 				arena.player_hit_elapsed = 0.0
+			"heavy":
+				arena.player_attack_heavy = true
+				arena.player_attack_windup = float(attack_profile.windup) + 0.12
+				arena.player_attack_impact = float(attack_profile.impact) + 0.03
+				arena.player_attack_duration = maxf(float(attack_profile.duration) * 1.4, arena.player_attack_windup + arena.player_attack_impact + 0.08)
+				arena.player_attack_elapsed = phase.elapsed
+				arena.player_attack_flash = arena.player_attack_duration - arena.player_attack_elapsed
+			"guard":
+				arena.player_guarding = true
 		arena._update_fighter_animation(arena.player, arena.player_sprite, 0.0, 0.0)
 		arena.queue_redraw()
 		await process_frame

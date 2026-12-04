@@ -1,6 +1,6 @@
 extends Node2D
 
-enum FighterAnim { IDLE, MOVE, ATTACK, DASH, HIT, KNOCKOUT }
+enum FighterAnim { IDLE, MOVE, ATTACK, DASH, HIT, KNOCKOUT, GUARD }
 
 const AMBIENCE_AUDIO: AudioStreamWAV = preload("res://assets/audio/arena_ambience.wav")
 const IMPACT_AUDIO: AudioStreamWAV = preload("res://assets/audio/creature_impact.wav")
@@ -51,6 +51,10 @@ var player_attack_elapsed := 0.0
 var player_attack_duration := 0.0
 var player_attack_pending := false
 var player_attack_resolved := false
+var player_attack_heavy := false
+var player_attack_windup := 0.0
+var player_attack_impact := 0.0
+var player_guarding := false
 var rival_attack_elapsed := 0.0
 var rival_attack_duration := 0.0
 var rival_attack_pending := false
@@ -358,10 +362,14 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.keycode == KEY_CTRL:
+		player_guarding = event.pressed and not event.echo and not ended and player_attack_flash <= 0.0 and player_dash_animation_timer <= 0.0
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
 			KEY_SPACE:
 				_player_attack()
+			KEY_ALT:
+				_player_attack(true)
 			KEY_E:
 				_player_special()
 			KEY_SHIFT:
@@ -369,10 +377,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_Q:
 				_cycle_player_creature()
 			KEY_F:
-				if not ended and player_attack_flash <= 0.0 and player_dash_animation_timer <= 0.0:
+				if not ended and player_attack_flash <= 0.0 and player_dash_animation_timer <= 0.0 and not player_guarding:
 					class_fused = not class_fused
 			KEY_G:
-				if not ended and player_attack_flash <= 0.0 and player_dash_animation_timer <= 0.0:
+				if not ended and player_attack_flash <= 0.0 and player_dash_animation_timer <= 0.0 and not player_guarding:
 					element_fused = not element_fused
 			KEY_V:
 				_toggle_evolution_form()
@@ -461,7 +469,7 @@ func _create_hud() -> void:
 	row.add_child(rival_stack)
 
 	var controls := Label.new()
-	controls.text = "MOVE WASD / ARROWS   STRIKE SPACE   DASH SHIFT   ELEMENT BURST E\nCREATURE Q   CLASS FUSION F   ELEMENT FUSION G   EVOLUTION FORM V"
+	controls.text = "MOVE WASD / ARROWS   STRIKE SPACE   HEAVY ALT   GUARD CTRL   DASH SHIFT\nELEMENT BURST E   CREATURE Q   FUSIONS F/G   EVOLUTION V"
 	controls.position = Vector2(25.0, 325.0)
 	controls.size = Vector2(590.0, 30.0)
 	controls.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -543,7 +551,7 @@ func _update_player(delta: float) -> void:
 		direction.y -= 1.0
 	if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN):
 		direction.y += 1.0
-	if player_attack_flash > 0.0 or player_dash_animation_timer > 0.0:
+	if player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or player_guarding:
 		direction = Vector2.ZERO
 	if direction.length_squared() > 0.0:
 		player_has_engaged = true
@@ -606,6 +614,8 @@ func _update_fighter_animation(fighter: Node2D, sprite: Sprite2D, delta: float, 
 		next_state = FighterAnim.DASH
 	elif attack_time > 0.0:
 		next_state = FighterAnim.ATTACK
+	elif is_player and player_guarding:
+		next_state = FighterAnim.GUARD
 	elif moving:
 		next_state = FighterAnim.MOVE
 	var state: FighterAnim = player_animation_state if is_player else rival_animation_state
@@ -645,24 +655,27 @@ func _update_fighter_animation(fighter: Node2D, sprite: Sprite2D, delta: float, 
 		FighterAnim.ATTACK:
 			var attack_elapsed := player_attack_elapsed if is_player else rival_attack_elapsed
 			var attack_duration := player_attack_duration if is_player else rival_attack_duration
-			var windup := float(attack_profile.windup)
-			var impact_end := windup + float(attack_profile.impact)
+			var windup := player_attack_windup if is_player else float(attack_profile.windup)
+			var impact_duration := player_attack_impact if is_player else float(attack_profile.impact)
+			var impact_end := windup + impact_duration
 			if attack_elapsed < windup:
 				var anticipation := smoothstep(0.0, windup, attack_elapsed)
 				sprite.position = Vector2(-facing * float(attack_profile.anticipation) * 1.35 * anticipation, base_y + 3.5 * anticipation)
 				sprite.scale += Vector2(0.02, -0.03) * anticipation
 				sprite.rotation = -facing * float(attack_profile.impact_tilt) * 0.9 * anticipation
 			elif attack_elapsed < impact_end:
-				var impact_progress := clampf((attack_elapsed - windup) / maxf(float(attack_profile.impact), 0.001), 0.0, 1.0)
+				var impact_progress := clampf((attack_elapsed - windup) / maxf(impact_duration, 0.001), 0.0, 1.0)
 				var strike := 1.0 - impact_progress * 0.35
-				sprite.position = Vector2(facing * float(attack_profile.lunge) * strike, base_y - float(attack_profile.recovery_bounce) * impact_progress)
-				sprite.scale += Vector2(0.035, -0.03) * strike
+				var lunge := float(attack_profile.lunge) * (1.4 if is_player and player_attack_heavy else 1.0)
+				sprite.position = Vector2(facing * lunge * strike, base_y - float(attack_profile.recovery_bounce) * impact_progress)
+				sprite.scale += Vector2(0.035, -0.03) * strike * (1.2 if is_player and player_attack_heavy else 1.0)
 				sprite.rotation = facing * float(attack_profile.impact_tilt) * strike
 			else:
 				var recovery_duration := maxf(attack_duration - impact_end, 0.001)
 				var recovery := clampf((attack_elapsed - impact_end) / recovery_duration, 0.0, 1.0)
 				var settle := 1.0 - smoothstep(0.0, 1.0, recovery)
-				sprite.position = Vector2(facing * float(attack_profile.lunge) * 0.65 * settle, base_y - sin(recovery * PI) * float(attack_profile.recovery_bounce))
+				var recovery_lunge := float(attack_profile.lunge) * (1.4 if is_player and player_attack_heavy else 1.0)
+				sprite.position = Vector2(facing * recovery_lunge * 0.65 * settle, base_y - sin(recovery * PI) * float(attack_profile.recovery_bounce))
 				sprite.scale += Vector2(0.012, -0.012) * settle
 				sprite.rotation = facing * float(attack_profile.impact_tilt) * 0.45 * settle
 		FighterAnim.DASH:
@@ -688,19 +701,26 @@ func _update_fighter_animation(fighter: Node2D, sprite: Sprite2D, delta: float, 
 			sprite.scale += Vector2(-0.025, 0.015) * strength
 			sprite.rotation = -facing * 0.08 * strength
 			sprite.modulate = Color(1.0, 1.0 - 0.48 * strength, 1.0 - 0.54 * strength, 1.0)
+		FighterAnim.GUARD:
+			sprite.position = Vector2(-facing * 2.0, base_y + 4.0)
+			sprite.scale += Vector2(-0.012, 0.018)
+			sprite.modulate = Color("#d3f0d1")
 		FighterAnim.KNOCKOUT:
 			sprite.position = Vector2(0.0, base_y + 30.0)
 			sprite.scale.y = 0.19
 			sprite.rotation = -facing * 1.1
 
 
-func _player_attack() -> void:
-	if ended or player_attack_cd > 0.0 or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0:
+func _player_attack(heavy: bool = false) -> void:
+	if ended or player_attack_cd > 0.0 or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or player_guarding:
 		return
 	player_has_engaged = true
 	var recovery_multiplier := float(_current_class_fusion().recovery_multiplier) if class_fused else 1.0
 	var attack_profile: Dictionary = _current_fighter().attack_profile
-	player_attack_duration = float(attack_profile.duration) * recovery_multiplier
+	player_attack_heavy = heavy
+	player_attack_windup = float(attack_profile.windup) + (0.12 if heavy else 0.0)
+	player_attack_impact = float(attack_profile.impact) + (0.03 if heavy else 0.0)
+	player_attack_duration = maxf(float(attack_profile.duration) * (1.4 if heavy else 1.0), player_attack_windup + player_attack_impact + 0.08) * recovery_multiplier
 	player_attack_elapsed = 0.0
 	player_attack_cd = player_attack_duration
 	player_attack_flash = player_attack_duration
@@ -711,10 +731,9 @@ func _player_attack() -> void:
 func _tick_player_attack_animation(delta: float) -> void:
 	if player_attack_flash <= 0.0:
 		return
-	var profile: Dictionary = _current_fighter().attack_profile
 	var previous_elapsed := player_attack_elapsed
 	player_attack_elapsed = minf(player_attack_duration, player_attack_elapsed + delta)
-	if player_attack_pending and not player_attack_resolved and previous_elapsed < float(profile.windup) and player_attack_elapsed >= float(profile.windup):
+	if player_attack_pending and not player_attack_resolved and previous_elapsed < player_attack_windup and player_attack_elapsed >= player_attack_windup:
 		player_attack_resolved = true
 		player_attack_pending = false
 		_resolve_player_melee_impact()
@@ -726,9 +745,9 @@ func _tick_player_attack_animation(delta: float) -> void:
 
 
 func _resolve_player_melee_impact() -> void:
-	var attack_box := _make_melee_hitbox(player.position, player_facing, float(_current_fighter().reach), 56.0)
+	var attack_box := _make_melee_hitbox(player.position, player_facing, float(_current_fighter().reach) + (18.0 if player_attack_heavy else 0.0), 56.0)
 	if attack_box.intersects(_make_hurtbox(rival.position)):
-		_damage_rival(float(_current_fighter().base_damage) * _class_attack_multiplier(), 1)
+		_damage_rival(float(_current_fighter().base_damage) * _class_attack_multiplier() * (1.7 if player_attack_heavy else 1.0), 1.35 if player_attack_heavy else 1.0)
 		if _has_class_mechanic("momentum_rush"):
 			for mechanic in _active_class_mechanics():
 				if str(mechanic.id) == "momentum_rush":
@@ -775,7 +794,7 @@ func _make_hurtbox(position: Vector2) -> Rect2:
 
 
 func _player_special() -> void:
-	if ended or special_cd > 0.0 or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0:
+	if ended or special_cd > 0.0 or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or player_guarding:
 		return
 	player_has_engaged = true
 	special_cd = 4.0 * (float(_current_class_fusion().recovery_multiplier) if class_fused else 1.0)
@@ -802,7 +821,7 @@ func _special_damage_multiplier() -> float:
 
 
 func _player_dash() -> void:
-	if ended or dash_cd > 0.0 or player_attack_flash > 0.0:
+	if ended or dash_cd > 0.0 or player_attack_flash > 0.0 or player_guarding:
 		return
 	player_has_engaged = true
 	dash_cd = 1.0
@@ -903,6 +922,9 @@ func _damage_rival(amount: float, knockback: float) -> void:
 func _damage_player(amount: float) -> void:
 	if dash_invulnerability_timer > 0.0:
 		return
+	var rival_on_guarded_side := signf(rival.position.x - player.position.x) == player_facing and absf(rival.position.x - player.position.x) <= RIVAL_REACH * 1.5
+	if player_guarding and rival_on_guarded_side:
+		amount *= 0.25
 	if player_status_timers.has("armor"):
 		amount *= 0.55
 	if player_status_timers.has("adaptive"):
@@ -914,6 +936,10 @@ func _damage_player(amount: float) -> void:
 	player_hp = maxf(0.0, player_hp - amount)
 	player_hit_flash = 0.18
 	player_hit_elapsed = 0.0
+	if player_guarding and rival_on_guarded_side:
+		player_hit_flash = 0.0
+		player_animation_state = FighterAnim.GUARD
+		_spawn_burst(player.position + Vector2(player_facing * 25.0, -55.0), Color("#bde9a5"), 4)
 	if player_attack_pending:
 		player_attack_pending = false
 		player_attack_flash = 0.0
@@ -958,6 +984,10 @@ func _reset_match() -> void:
 	player_attack_pending = false
 	rival_attack_pending = false
 	player_attack_resolved = false
+	player_attack_heavy = false
+	player_attack_windup = 0.0
+	player_attack_impact = 0.0
+	player_guarding = false
 	rival_attack_resolved = false
 	player_hit_flash = 0.0
 	rival_hit_flash = 0.0
@@ -1027,9 +1057,11 @@ func _draw() -> void:
 		draw_circle(Vector2.ZERO, 27.0, Color(0.0, 0.02, 0.04, 0.35))
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		var player_attack_profile: Dictionary = _current_fighter().attack_profile
-		if player_attack_flash > 0.0 and player_attack_elapsed >= float(player_attack_profile.windup) and player_attack_elapsed <= float(player_attack_profile.windup + player_attack_profile.impact):
+		if player_attack_flash > 0.0 and player_attack_elapsed >= (player_attack_windup if player_attack_heavy else float(player_attack_profile.windup)) and player_attack_elapsed <= ((player_attack_windup + player_attack_impact) if player_attack_heavy else float(player_attack_profile.windup + player_attack_profile.impact)):
 			var direction := player_facing
-			draw_arc(player.position + Vector2(direction * 39.0, -60.0), 42.0, -1.05, 1.05, 16, Color("#ffe0a6"), 4.0, true)
+			draw_arc(player.position + Vector2(direction * 39.0, -60.0), 42.0 if not player_attack_heavy else 50.0, -1.05, 1.05, 16, Color("#ffe0a6") if not player_attack_heavy else Color("#fff0be"), 4.0 if not player_attack_heavy else 6.0, true)
+		if player_guarding:
+			draw_arc(player.position + Vector2(player_facing * 22.0, -58.0), 46.0, -0.95 if player_facing > 0.0 else 2.2, 0.95 if player_facing > 0.0 else 4.1, 16, Color("#bde9a5"), 4.0, true)
 		var rival_attack_profile: Dictionary = arena_roster[1].attack_profile
 		if rival_attack_flash > 0.0 and rival_attack_elapsed >= float(rival_attack_profile.windup) and rival_attack_elapsed <= float(rival_attack_profile.windup + rival_attack_profile.impact):
 			draw_arc(rival.position + Vector2(-15.0, -60.0), 35.0, 1.5, 4.6, 14, Color("#a4d78c"), 3.0, true)
