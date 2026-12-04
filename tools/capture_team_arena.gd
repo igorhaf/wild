@@ -65,6 +65,14 @@ func _capture() -> void:
 	await process_frame
 	var cooperative_path := ProjectSettings.globalize_path("res://.agent/evidence/arena-coop-boss-1280x720.png")
 	assert(root.get_texture().get_image().save_png(cooperative_path) == OK, "could not save cooperative boss capture")
+	arena._set_ai_only_mode()
+	arena.player.position = Vector2(225.0, 285.0)
+	arena.rival.position = Vector2(415.0, 285.0)
+	arena._update_hud()
+	arena.queue_redraw()
+	await process_frame
+	var ai_only_path := ProjectSettings.globalize_path("res://.agent/evidence/arena-ai-only-1280x720.png")
+	assert(root.get_texture().get_image().save_png(ai_only_path) == OK, "could not save AI-only arena capture")
 	arena.ambience_player.stop()
 	arena.impact_player.stop()
 	arena.queue_free()

@@ -36,6 +36,7 @@ var survival_damage_multiplier := 1.0
 var survival_wave_pending := false
 var boss_challenge_mode := false
 var cooperative_boss_mode := false
+var ai_only_mode := false
 var free_training_mode := false
 var training_dummy_recovery_timer := 0.0
 var training_damage_total := 0.0
@@ -463,6 +464,8 @@ func _process(delta: float) -> void:
 
 func _simulate_tick(delta: float, input_snapshot: Dictionary) -> void:
 	simulation_tick += 1
+	if ai_only_mode:
+		input_snapshot = _capture_ai_only_input()
 	if free_training_mode:
 		_update_training_dummy(delta)
 	if survival_wave_pending and not ended:
@@ -478,6 +481,8 @@ func _simulate_tick(delta: float, input_snapshot: Dictionary) -> void:
 		hitstop_ticks_remaining -= 1
 		_record_combat_tick(player_input_direction, player_run_requested, guard_requested, [])
 		return
+	if ai_only_mode:
+		_queue_ai_only_command()
 	_tick_impact_states(delta)
 	player_attack_cd = maxf(0.0, player_attack_cd - delta)
 	rival_attack_cd = maxf(0.0, rival_attack_cd - delta)
@@ -589,6 +594,7 @@ func _simulation_state_hash() -> String:
         "survival": [survival_mode, survival_wave_index, _quantize_sim_value(survival_damage_multiplier), survival_wave_pending],
 		"boss": [boss_challenge_mode, boss_phase, boss_attack_cycle, _quantize_sim_value(boss_attack_cooldown), _quantize_sim_value(boss_telegraph_remaining), boss_telegraph_pattern, _quantize_sim_value(boss_vulnerable_timer)],
 		"cooperative_boss": cooperative_boss_mode,
+		"ai_only": ai_only_mode,
 		"training": [free_training_mode, _quantize_sim_value(training_dummy_recovery_timer), _quantize_sim_value(training_damage_total), training_best_combo],
 		"cooldowns": [_quantize_sim_value(player_attack_cd), _quantize_sim_value(rival_attack_cd), _quantize_sim_value(dash_cd), _quantize_sim_value(special_cd)],
 		"hitstun": [_quantize_sim_value(player_hitstun_timer), _quantize_sim_value(rival_hitstun_timer)],
@@ -699,6 +705,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			_toggle_controls_panel()
 			get_viewport().set_input_as_handled()
 		return
+	if ai_only_mode:
+		return
 	if event.is_action_pressed("light", false, false):
 		_queue_combat_command({"action": "light", "vertical": _read_attack_vertical_direction()})
 	elif event.is_action_pressed("heavy", false, false):
@@ -775,7 +783,7 @@ func _populate_team_supports() -> void:
 
 func _set_arena_team_size(requested_size: int) -> void:
 	var new_size := clampi(requested_size, 1, 4)
-	if new_size == arena_team_size and not free_for_all_mode and not survival_mode and not boss_challenge_mode and not free_training_mode:
+	if new_size == arena_team_size and not free_for_all_mode and not survival_mode and not boss_challenge_mode and not ai_only_mode and not free_training_mode:
 		return
 	_reset_match()
 	for team in [player_team, rival_team]:
@@ -787,8 +795,10 @@ func _set_arena_team_size(requested_size: int) -> void:
 	survival_mode = false
 	boss_challenge_mode = false
 	cooperative_boss_mode = false
+	ai_only_mode = false
 	free_training_mode = false
 	rival_team[0].id = str(arena_roster[1].id)
+	rival_team[0].fighter_index = 1
 	rival_team[0].max_hp = 100.0
 	rival.name = "Brambleback"
 	rival_sprite.texture = load(str(arena_roster[1].get("idle_animation", arena_roster[1].texture)))
@@ -822,6 +832,7 @@ func _set_free_for_all() -> void:
 	survival_mode = false
 	boss_challenge_mode = false
 	cooperative_boss_mode = false
+	ai_only_mode = false
 	free_training_mode = false
 	arena_team_size = 1
 	player_team[0].team = "ffa_0"
@@ -853,6 +864,7 @@ func _set_survival_mode() -> void:
 	survival_mode = true
 	boss_challenge_mode = false
 	cooperative_boss_mode = false
+	ai_only_mode = false
 	free_training_mode = false
 	arena_team_size = 1
 	player_team[0].team = "blue"
@@ -885,6 +897,7 @@ func _set_boss_challenge_mode(cooperative: bool = false) -> void:
 	survival_mode = false
 	boss_challenge_mode = true
 	cooperative_boss_mode = cooperative
+	ai_only_mode = false
 	free_training_mode = false
 	arena_team_size = 2 if cooperative else 1
 	player_team[0].team = "blue"
@@ -930,6 +943,69 @@ func _set_free_training_mode() -> void:
 		mode_button.text = _arena_mode_label()
 	if is_instance_valid(controls_hint_label):
 		controls_hint_label.visible = false
+
+
+func _set_ai_only_mode() -> void:
+	_set_arena_team_size(1)
+	free_for_all_mode = false
+	survival_mode = false
+	boss_challenge_mode = false
+	cooperative_boss_mode = false
+	ai_only_mode = true
+	free_training_mode = false
+	var rival_fighter_index := (player_species_index + 1) % arena_roster.size()
+	rival_team[0].fighter_index = rival_fighter_index
+	rival_team[0].id = str(arena_roster[rival_fighter_index].id)
+	rival_team[0].max_hp = 100.0
+	rival.name = str(arena_roster[rival_fighter_index].id)
+	rival_sprite.texture = load(str(arena_roster[rival_fighter_index].get("idle_animation", arena_roster[rival_fighter_index].texture)))
+	rival_sprite.hframes = 4 if arena_roster[rival_fighter_index].has("idle_animation") else 1
+	rival_sprite.scale = Vector2(float(arena_roster[rival_fighter_index].get("idle_scale", 0.24)), float(arena_roster[rival_fighter_index].get("idle_scale", 0.24)))
+	rival_sprite.position = Vector2(0.0, -52.0)
+	rival_sprite.flip_h = true
+	_refresh_combatant_registry()
+	_reset_match()
+	_update_hud()
+	queue_redraw()
+	var mode_button := ui.get_node_or_null("ArenaModeButton") as Button
+	if mode_button != null:
+		mode_button.text = _arena_mode_label()
+	if is_instance_valid(controls_hint_label):
+		controls_hint_label.visible = false
+
+
+func _capture_ai_only_input() -> Dictionary:
+	if player_knockdown_timer > 0.0:
+		return {"move":Vector2.ZERO, "run":false, "guard":false}
+	var target := _nearest_enemy_combatant(_combatant_for_node(player), player.position)
+	if target.is_empty():
+		return {"move":Vector2.ZERO, "run":false, "guard":false}
+	var offset := _combatant_position(target) - player.position
+	var distance := offset.length()
+	var rival_fighter: Dictionary = arena_roster[int(rival_team[0].fighter_index)]
+	var incoming_telegraph := rival_attack_pending and rival_attack_elapsed + 0.05 >= float(rival_fighter.attack_profile.windup) and distance <= float(rival_fighter.reach) + 75.0
+	if incoming_telegraph:
+		return {"move":Vector2.ZERO, "run":false, "guard":true}
+	var attack_range := float(_current_fighter().reach) + 58.0
+	return {"move":offset.normalized() if distance > attack_range else Vector2.ZERO, "run":distance > 170.0, "guard":false}
+
+
+func _queue_ai_only_command() -> void:
+	if ended or player_hp <= 0.0:
+		return
+	if player_knockdown_timer > 0.0:
+		_queue_combat_command({"action":"jump"})
+		return
+	if player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding or player_hitstun_timer > 0.0:
+		return
+	var target := _nearest_enemy_combatant(_combatant_for_node(player), player.position)
+	if target.is_empty():
+		return
+	var distance := player.position.distance_to(_combatant_position(target))
+	if special_cd <= 0.0 and distance <= _special_range():
+		_queue_combat_command({"action":"special"})
+	elif player_attack_cd <= 0.0 and distance <= float(_current_fighter().reach) + 70.0:
+		_queue_combat_command({"action":"light", "vertical":0})
 
 
 func _update_training_dummy(delta: float) -> void:
@@ -1013,6 +1089,8 @@ func _cycle_arena_team_size(button: Button) -> void:
 	if free_training_mode:
 		_set_boss_challenge_mode(true)
 	elif cooperative_boss_mode:
+		_set_ai_only_mode()
+	elif ai_only_mode:
 		_set_arena_team_size(1)
 	elif boss_challenge_mode:
 		_set_free_training_mode()
@@ -1032,6 +1110,8 @@ func _arena_mode_label() -> String:
 		return "TRAINING"
 	if cooperative_boss_mode:
 		return "CO-OP BOSS"
+	if ai_only_mode:
+		return "AI ONLY"
 	if boss_challenge_mode:
 		return "BOSS · P%d" % boss_phase
 	if survival_mode:
@@ -1598,6 +1678,7 @@ func _update_rival(delta: float) -> void:
 		return
 	if rival_hp <= 0.0:
 		return
+	var rival_fighter: Dictionary = arena_roster[int(rival_team[0].fighter_index)]
 	var target := _nearest_enemy_combatant(_combatant_for_node(rival), rival.position)
 	if target.is_empty():
 		return
@@ -1605,7 +1686,8 @@ func _update_rival(delta: float) -> void:
 	var offset: Vector2 = target_position - rival.position
 	var distance := offset.length()
 	var rival_facing := signf(offset.x) if not is_zero_approx(offset.x) else (-1.0 if rival_sprite.flip_h else 1.0)
-	var attack_box := _make_melee_hitbox(rival.position, rival_facing, RIVAL_REACH, 58.0)
+	var rival_reach := float(rival_fighter.reach) if ai_only_mode else RIVAL_REACH
+	var attack_box := _make_melee_hitbox(rival.position, rival_facing, rival_reach, 58.0)
 	var target_box := _make_hurtbox(target_position)
 	var can_strike := attack_box.intersects(target_box)
 	if rival_knockdown_timer > 0.0 or rival_hitstun_timer > 0.0:
@@ -1613,12 +1695,13 @@ func _update_rival(delta: float) -> void:
 	elif (rival_status_timers.has("stagger") or rival_status_timers.has("interrupt") or rival_status_timers.has("root") or rival_status_timers.has("blind")):
 		pass
 	elif not can_strike and distance > 42.0:
-		var enemy_speed := ENEMY_SPEED * (0.55 if rival_status_timers.has("slow") else 1.0)
+		var enemy_base_speed := float(rival_fighter.speed) * 0.62 if ai_only_mode else ENEMY_SPEED
+		var enemy_speed := enemy_base_speed * (0.55 if rival_status_timers.has("slow") else 1.0)
 		rival.position += offset.normalized() * enemy_speed * delta
 	elif can_strike and rival_attack_cd <= 0.0:
-		rival_attack_cd = 1.25
+		rival_attack_cd = float(rival_fighter.attack_profile.duration) * 1.15 if ai_only_mode else 1.25
 		rival_attack_elapsed = 0.0
-		rival_attack_duration = float(arena_roster[1].attack_profile.duration)
+		rival_attack_duration = float(rival_fighter.attack_profile.duration)
 		rival_attack_flash = rival_attack_duration
 		rival_attack_pending = true
 		rival_attack_resolved = false
@@ -1951,7 +2034,7 @@ func _tick_rival_attack_animation(delta: float) -> void:
 		rival_attack_pending = false
 		rival_attack_flash = 0.0
 		return
-	var profile: Dictionary = arena_roster[1].attack_profile
+	var profile: Dictionary = arena_roster[int(rival_team[0].fighter_index)].attack_profile
 	var previous_elapsed := rival_attack_elapsed
 	rival_attack_elapsed = minf(rival_attack_duration, rival_attack_elapsed + delta)
 	if rival_attack_pending and not rival_attack_resolved and previous_elapsed < float(profile.windup) and rival_attack_elapsed >= float(profile.windup):
@@ -1967,7 +2050,9 @@ func _tick_rival_attack_animation(delta: float) -> void:
 
 func _resolve_rival_melee_impact() -> void:
 	var facing := -1.0 if rival_sprite.flip_h else 1.0
-	var attack_box := _make_melee_hitbox(rival.position, facing, RIVAL_REACH, 58.0)
+	var rival_fighter: Dictionary = arena_roster[int(rival_team[0].fighter_index)]
+	var rival_reach := float(rival_fighter.reach) if ai_only_mode else RIVAL_REACH
+	var attack_box := _make_melee_hitbox(rival.position, facing, rival_reach, 58.0)
 	var target := _nearest_enemy_combatant(_combatant_for_node(rival), rival.position)
 	if target.is_empty():
 		return
@@ -1979,11 +2064,14 @@ func _resolve_rival_melee_impact() -> void:
 	if bool(target.primary) and player_guarding and counter_window_timer > 0.0 and _is_rival_on_guarded_side():
 		_perform_counterattack(_make_primary_combatant(rival, rival_sprite, "red", 1))
 		return
-	_damage_combatant(target, 8.0 * survival_damage_multiplier, 1.0, 0.18, "light", rival.position)
+	var damage := float(rival_fighter.base_damage) * 0.68 if ai_only_mode else 8.0
+	var hitstun := float(rival_fighter.combo_profile.hitstun) if ai_only_mode else 0.18
+	_damage_combatant(target, damage * survival_damage_multiplier, 1.0, hitstun, "light", rival.position)
 
 
 func _is_rival_on_guarded_side() -> bool:
-	return signf(rival.position.x - player.position.x) == player_facing and absf(rival.position.x - player.position.x) <= RIVAL_REACH * 1.5
+	var rival_reach := float(arena_roster[int(rival_team[0].fighter_index)].reach) if ai_only_mode else RIVAL_REACH
+	return signf(rival.position.x - player.position.x) == player_facing and absf(rival.position.x - player.position.x) <= rival_reach * 1.5
 
 
 func _perform_counterattack(target: Dictionary = {}) -> void:
@@ -2248,13 +2336,25 @@ func _play_impact() -> void:
 
 func _finish_match(won: bool) -> void:
 	ended = true
-	var result: Dictionary = profile_store.record_match(str(_current_fighter().id), won, player_has_engaged)
+	var result: Dictionary = {"earned":0}
+	if not ai_only_mode:
+		result = profile_store.record_match(str(_current_fighter().id), won, player_has_engaged)
 	if boss_challenge_mode and won:
 		var boss_reward_amount := 350 if cooperative_boss_mode else 250
 		var boss_reward: Dictionary = profile_store.grant_xp(str(_current_fighter().id), boss_reward_amount)
 		result.earned = int(result.earned) + int(boss_reward.earned)
-	var result_title := "CROWNED ROOTBACK DEFEATED" if boss_challenge_mode and won else ("ROOTBACK WINS" if boss_challenge_mode else ("SURVIVED %d WAVES" % maxi(0, survival_wave_index - 1) if survival_mode else (("YOU WIN" if won else "ELIMINATED") if free_for_all_mode else ("EMBER WINS THE BOUT" if won else "BRAMBLEBACK TAKES THE ROUND"))))
-	message_label.text = result_title + "  ·  +%d XP\nPress ENTER to rematch" % int(result.earned)
+	var result_title := ""
+	if ai_only_mode:
+		result_title = "BLUE AI WINS" if won else "RED AI WINS"
+	elif boss_challenge_mode:
+		result_title = "CROWNED ROOTBACK DEFEATED" if won else "ROOTBACK WINS"
+	elif survival_mode:
+		result_title = "SURVIVED %d WAVES" % maxi(0, survival_wave_index - 1)
+	elif free_for_all_mode:
+		result_title = "YOU WIN" if won else "ELIMINATED"
+	else:
+		result_title = "EMBER WINS THE BOUT" if won else "BRAMBLEBACK TAKES THE ROUND"
+	message_label.text = result_title + ("\nAI exhibition · no profile rewards" if ai_only_mode else "  ·  +%d XP\nPress ENTER to rematch" % int(result.earned))
 	message_label.visible = true
 
 
@@ -2387,9 +2487,9 @@ func _update_hud() -> void:
 	rival_bar.size.x = 260.0 * rival_team_hp / maxf(1.0, _team_max_health(rival_team))
 	player_hp_label.text = "%03d / %03d" % [int(player_team_hp), int(_team_max_health(player_team))]
 	rival_hp_label.text = "%03d / %03d" % [int(rival_team_hp), int(_team_max_health(rival_team))]
-	player_title_label.text = "SURVIVOR" if survival_mode else ("YOU + AI" if cooperative_boss_mode else ("YOU" if free_for_all_mode or boss_challenge_mode or free_training_mode else _team_title(player_team)))
+	player_title_label.text = "BLUE AI" if ai_only_mode else ("SURVIVOR" if survival_mode else ("YOU + AI" if cooperative_boss_mode else ("YOU" if free_for_all_mode or boss_challenge_mode or free_training_mode else _team_title(player_team))))
 	rival_team_label.text = "TRAINING DUMMY" if free_training_mode else ("CROWNED ROOTBACK · PHASE %d" % boss_phase if boss_challenge_mode else ("WAVE %02d · %d ENEMIES" % [survival_wave_index, _active_combatants(rival_team).size()] if survival_mode else ("RIVALS · %d / 7" % maxi(0, _active_combatants(all_combatants).size() - 1) if free_for_all_mode else _team_title(rival_team))))
-	var dense_team_layout := arena_team_size > 2 or free_for_all_mode or survival_mode or boss_challenge_mode or free_training_mode
+	var dense_team_layout := arena_team_size > 2 or free_for_all_mode or survival_mode or boss_challenge_mode or free_training_mode or ai_only_mode
 	loadout_label.position.y = 90.0 if dense_team_layout else 279.0
 	loadout_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if dense_team_layout else HORIZONTAL_ALIGNMENT_CENTER
 	cooldown_label.position.y = 300.0
