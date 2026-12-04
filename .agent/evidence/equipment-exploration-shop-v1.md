@@ -11,7 +11,7 @@ Date: 2026-12-04. This checkpoint connects the persistent inventory foundation t
 
 ## Verification
 
-- `exploration_shop_smoke` passed: distance gate, unique greeting reward, shop access, 100-token purchase/debit, switching to the Moss Badger while the panel is open, creature-specific equipment, UI text and camera restoration.
+- `exploration_shop_smoke` passed: distance gate, unique greeting reward, visible range/gift notices, shop access, 100-token purchase/debit, switching to the Moss Badger while the panel is open, creature-specific equipment, UI text and camera restoration.
 - `exploration_smoke`, `scene_flow_smoke`, `equipment_inventory_smoke`, `validate_content.py` and `validate_assets.py` all passed after the integration.
 - Real OpenGL 1280×720 capture `.agent/evidence/exploration-shop-1280x720.png` was inspected. The shop list and selected charm fit the panel; both animal creatures and the portal remain visible. SHA-256: `d09639ce812640d8a81c8f53014c9e8f9fb0d6362192dbf582eb417731f88a41`.
 - `git diff --check` passed. The full `make test` suite was not run while the combat matrix was active to avoid affecting batch timing.

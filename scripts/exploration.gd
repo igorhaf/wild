@@ -32,6 +32,8 @@ var shop_label: Label
 var shop_open := false
 var shop_selection := 0
 var shop_message := ""
+var exploration_notice := ""
+var exploration_notice_timer := 0.0
 
 
 func _ready() -> void:
@@ -172,6 +174,9 @@ func _process(delta: float) -> void:
 	_update_npc(delta)
 	if shop_open:
 		hint_label.text = "B close  |  Q creature  |  1–6 buy  |  [ ] choose charm  |  E equip"
+	elif exploration_notice_timer > 0.0:
+		hint_label.text = exploration_notice
+		exploration_notice_timer = maxf(0.0, exploration_notice_timer - delta)
 	elif _near_merchant():
 		hint_label.text = "B trade with the Moss Badger  |  G greet for a one-time friendship gift  |  Q creature"
 	elif _near_gate():
@@ -261,21 +266,30 @@ func _toggle_shop() -> void:
 		camera.position = Vector2.ZERO
 		return
 	if not _near_merchant():
-		hint_label.text = "Move closer to the wandering badger to trade."
+		_set_exploration_notice("Move closer to the wandering badger to trade.")
 		return
 	shop_open = true
 	shop_panel.visible = true
 	camera.position = -player.position
+	exploration_notice_timer = 0.0
 	_update_shop_panel()
 
 
 func _claim_merchant_greeting() -> void:
 	if not _near_merchant():
-		hint_label.text = "Move closer to greet the wandering badger."
+		_set_exploration_notice("Move closer to greet the wandering badger.")
 		return
 	var result: Dictionary = equipment_inventory.grant_currency(100, "moss_badger:first_greeting")
 	shop_message = "The Moss Badger offers 100 Grove Tokens." if result.ok else "The Moss Badger already gave you its friendship gift."
 	_update_shop_panel()
+	if not shop_open:
+		_set_exploration_notice(shop_message)
+
+
+func _set_exploration_notice(message: String) -> void:
+	exploration_notice = message
+	exploration_notice_timer = 2.8
+	hint_label.text = message
 
 
 func _purchase_shop_item(index: int) -> void:

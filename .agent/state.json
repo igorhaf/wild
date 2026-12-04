@@ -367,7 +367,8 @@
     "exploration_shop_smoke passed including out-of-range access rejection and creature-specific charm selection",
     "exploration_smoke and scene_flow_smoke passed",
     "equipment_inventory_smoke and content/assets validators passed",
-    "OpenGL shop capture visually inspected"
+    "OpenGL shop capture visually inspected",
+    "Exploration HUD now visibly reports merchant distance denial and one-time friendship reward"
   ],
   "tests_failed": [
     "Transient GDScript type inference errors, canonical fusion-name key mismatch, evolution level mismatch and autoload identifier resolution in --script were corrected; all final make test checks passed.",
@@ -832,7 +833,7 @@
     "session_id": 44408,
     "manifest": ".agent/evidence/ai-combat-benchmark-progress.json",
     "target_matches": 100000,
-    "last_observed_completed_matches": 25056,
-    "last_observed_utc": "2026-12-04 21:04:18 UTC"
+    "last_observed_completed_matches": 26784,
+    "last_observed_utc": "2026-12-04 21:06:38 UTC"
   }
 }

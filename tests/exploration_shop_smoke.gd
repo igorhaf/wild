@@ -19,10 +19,12 @@ func _run() -> void:
 	scene._toggle_shop()
 	scene._claim_merchant_greeting()
 	assert(not scene.shop_open and scene.equipment_inventory.balance() == 0, "shop and friendship gift should require proximity")
+	assert(scene.hint_label.text.contains("Move closer"), "rejected interaction should explain the range requirement")
 	scene.player.position = scene.npc.position
 	assert(scene._near_merchant(), "player should be able to approach the animal trader")
 	scene._claim_merchant_greeting()
 	assert(scene.equipment_inventory.balance() == 100, "first greeting should fund a starter charm")
+	assert(scene.hint_label.text.contains("100 Grove Tokens"), "friendship reward should be visible in the HUD")
 	scene._claim_merchant_greeting()
 	assert(scene.equipment_inventory.balance() == 100, "friendship reward should be one-time")
 	scene._toggle_shop()

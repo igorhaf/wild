@@ -9,7 +9,7 @@
 ## Execução longa
 
 - Comando `make benchmark-combat-100k`, sessão `44408`, PID observado no sistema durante a retomada. Manifesto `.agent/evidence/ai-combat-benchmark-progress.json`.
-- Última observação: 24.192/100.000 lutas completas, 56 lotes, seed 2081, zero timeouts (2026-12-04 21:03:19 UTC). Progresso é resumível e todos os lotes registrados têm hashes distintos.
+- Última observação: 26.784/100.000 lutas completas, 62 lotes, seed 2087, zero timeouts (2026-12-04 21:06:38 UTC). Progresso é resumível e todos os lotes registrados têm hashes distintos.
 - Não editar durante a execução as entradas hashadas pelo runner: `tools/run_ai_style_matrix.gd`, `tools/run_ai_combat_benchmark.py`, `scripts/arena.gd`, `scripts/combat_agent.gd`, `scripts/competitive_capacity.gd`, `content/combat_tuning.json`, `content/competitive_loadout_sources.json`, `content/classes.json`, `content/elements.json`, `content/fusions.generated.json`, `content/arena_roster.json`.
 - Próxima ação: monitorar a mesma sessão/manifesto; ao concluir, auditar cobertura, resultados, anomalias e desequilíbrio antes de calibrar. O desbalanceamento vermelho/azul observado em amostras anteriores segue sem resolução; nenhum gate aprovado.
 
