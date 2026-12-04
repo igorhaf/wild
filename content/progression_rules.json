@@ -7,5 +7,12 @@
     "quadratic": 8,
     "rounding": "nearest_integer"
   },
-  "formula": "round(base + linear * L + quadratic * L^2)"
+  "formula": "round(base + linear * L + quadratic * L^2)",
+  "combat_growth_per_level": {
+    "maximum_hp": 1.25,
+    "base_damage": 0.08,
+    "special_damage": 0.1,
+    "speed": 0.2,
+    "reach": 0.05
+  }
 }

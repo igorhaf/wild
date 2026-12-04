@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "rules_version": "0.1.0",
+  "scope": "local_ai_casual_prototype",
+  "casual": {
+    "experience_band_size": 10,
+    "maximum_power_difference_fraction": 0.25,
+    "fallback": "nearest_available_candidate",
+    "candidate_order": "experience_band_then_power_difference_then_creature_id"
+  },
+  "free": {
+    "normalization": "none",
+    "requires_warning_confirmation": true,
+    "warning_id": "free_arena_unnormalized_progression"
+  }
+}

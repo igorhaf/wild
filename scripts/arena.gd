@@ -49,6 +49,14 @@ var ai_red_agent
 var ai_decision_trace_enabled := false
 var ai_decision_trace: Array = []
 var free_training_mode := false
+var casual_arena_mode := false
+var free_arena_mode := false
+var active_arena_ruleset := "exhibition"
+var arena_matchmaking_rules: Dictionary = {}
+var progression_combat_growth: Dictionary = {}
+var arena_ruleset_option: OptionButton
+var free_arena_warning: ConfirmationDialog
+var arena_mode_button_ref: Button
 var tournament_active := false
 var tournament_record: Dictionary = {}
 var tournament_current_match_id := ""
@@ -222,9 +230,11 @@ var boss_audio_player: AudioStreamPlayer
 func _ready() -> void:
 	tournament_bracket = TournamentBracketScript.new()
 	competitive_trial_rules = _read_content_json("res://content/competitive_trial_rules.json")
+	arena_matchmaking_rules = _read_content_json("res://content/arena_matchmaking_rules.json")
 	controls_settings = get_node("/root/ControlSettings")
 	profile_store = ProfileStoreScript.new(profile_path)
 	_load_combat_content()
+	progression_combat_growth = _read_content_json("res://content/progression_rules.json").get("combat_growth_per_level", {})
 	_create_fighters()
 	_create_hud()
 	_create_audio()
@@ -1122,6 +1132,7 @@ func _simulation_state_hash() -> String:
 		"unified_capacity_rules": combat_tuning.get("unified_competitive_capacity", {}) if unified_capacity_normalization_enabled else {},
 		"loadout_source_rules": competitive_loadout_source_rules if unified_capacity_normalization_enabled else {},
 		"competitive_trial": [competitive_trial_active, competitive_trial_rules],
+		"arena_ruleset": [active_arena_ruleset, casual_arena_mode, free_arena_mode, arena_matchmaking_rules, progression_combat_growth, arena_roster.map(func(profile: Dictionary) -> Array: return [str(profile.get("id", "")), int(profile.get("_arena_progression_level", 1)), float(profile.get("max_hp", 0.0)), float(profile.get("base_damage", 0.0)), float(profile.get("special_damage", 0.0)), float(profile.get("speed", 0.0)), float(profile.get("reach", 0.0))]) if casual_arena_mode or free_arena_mode else []],
 		"capacity_profiles": arena_roster.map(func(profile: Dictionary) -> Array: return [str(profile.get("id", "")), str(profile.get("class_id", "")), str(profile.get("class_partner_id", "")), str(profile.get("element_id", "")), str(profile.get("element_partner_id", "")), profile.get("_competitive_capacity_ratings", {}), profile.get("_competitive_capacity_source_values", {}), profile.get("_competitive_loadout_sources", {}), profile.get("_competitive_class_stats", {}), float(profile.get("competitive_unified_energy_multiplier", 1.0)), float(profile.get("competitive_unified_dps_multiplier", 1.0)), float(profile.get("competitive_unified_invulnerability_multiplier", 1.0)), float(profile.get("competitive_unified_synergies_multiplier", 1.0)), float(profile.get("competitive_unified_passives_multiplier", 1.0))] if unified_capacity_normalization_enabled else []),
 		"energy": [_quantize_sim_value(player_energy), _quantize_sim_value(rival_energy), _maximum_energy_for_team("blue"), _maximum_energy_for_team("red"), float(energy_rules.get("regeneration_per_second", 8.0)), float(energy_rules.get("special_cost", 30.0))],
 		"dash_invulnerability_duration": float(combat_tuning.get("dash_invulnerability_duration", 0.22)),
@@ -1790,7 +1801,7 @@ func _spawn_survival_wave(wave_number: int) -> void:
 
 
 func _cycle_arena_team_size(button: Button) -> void:
-	if tournament_active:
+	if tournament_active or casual_arena_mode or free_arena_mode:
 		return
 	if free_training_mode:
 		_set_boss_challenge_mode(true)
@@ -1812,6 +1823,10 @@ func _cycle_arena_team_size(button: Button) -> void:
 
 
 func _arena_mode_label() -> String:
+	if casual_arena_mode:
+		return "ARENA CASUAL"
+	if free_arena_mode:
+		return "ARENA FREE · UNNORMALIZED"
 	if free_training_mode:
 		return "TRAINING"
 	if cooperative_boss_mode:
@@ -1827,7 +1842,172 @@ func _arena_mode_label() -> String:
 	return "MODE %dv%d" % [arena_team_size, arena_team_size]
 
 
+func _on_arena_ruleset_selected(option_index: int) -> void:
+	if tournament_active or competitive_trial_active or ai_only_mode or boss_challenge_mode or survival_mode or free_for_all_mode or free_training_mode:
+		_restore_arena_ruleset_selection()
+		return
+	var selected_ruleset := str(arena_ruleset_option.get_item_metadata(option_index))
+	match selected_ruleset:
+		"exhibition":
+			_restore_exhibition_arena()
+		"casual":
+			if not _start_arena_ruleset("casual"):
+				_restore_arena_ruleset_selection()
+		"free":
+			free_arena_warning.popup_centered()
+		_:
+			_restore_arena_ruleset_selection()
+
+
+func _restore_arena_ruleset_selection() -> void:
+	if not is_instance_valid(arena_ruleset_option):
+		return
+	for index in arena_ruleset_option.item_count:
+		if str(arena_ruleset_option.get_item_metadata(index)) == active_arena_ruleset:
+			arena_ruleset_option.select(index)
+			return
+
+
+func _confirm_free_arena() -> void:
+	if not _start_arena_ruleset("free"):
+		_restore_arena_ruleset_selection()
+
+
+func _cancel_free_arena_warning() -> void:
+	_restore_arena_ruleset_selection()
+
+
+func _restore_exhibition_arena() -> void:
+	if active_arena_ruleset == "exhibition" and not casual_arena_mode and not free_arena_mode:
+		return
+	arena_roster = _base_arena_roster.duplicate(true)
+	casual_arena_mode = false
+	free_arena_mode = false
+	active_arena_ruleset = "exhibition"
+	unified_capacity_normalization_enabled = false
+	if is_instance_valid(arena_mode_button_ref):
+		arena_mode_button_ref.disabled = false
+	if is_instance_valid(competitive_trial_button):
+		competitive_trial_button.disabled = false
+	if is_instance_valid(tournament_button):
+		tournament_button.disabled = false
+	if is_instance_valid(tournament_status_label):
+		tournament_status_label.text = ""
+	if arena_team_size != 1 or free_for_all_mode or survival_mode or boss_challenge_mode or ai_only_mode or free_training_mode:
+		_set_arena_team_size(1)
+	player_team[0].fighter_index = player_species_index
+	player_team[0].id = str(arena_roster[player_species_index].id)
+	player_team[0].max_hp = float(arena_roster[player_species_index].max_hp)
+	_configure_rival_roster_fighter(1 if player_species_index != 1 else 0)
+	_reset_match()
+	_update_player_appearance()
+	_update_hud()
+	_restore_arena_ruleset_selection()
+	queue_redraw()
+
+
+func _growth_adjusted_fighter(profile: Dictionary, level: int) -> Dictionary:
+	var adjusted := profile.duplicate(true)
+	var levels := float(clampi(level, 1, ProfileStoreScript.MAX_LEVEL) - 1)
+	adjusted.max_hp = float(profile.max_hp) + float(progression_combat_growth.get("maximum_hp", 0.0)) * levels
+	adjusted.base_damage = float(profile.base_damage) + float(progression_combat_growth.get("base_damage", 0.0)) * levels
+	adjusted.special_damage = float(profile.special_damage) + float(progression_combat_growth.get("special_damage", 0.0)) * levels
+	adjusted.speed = float(profile.speed) + float(progression_combat_growth.get("speed", 0.0)) * levels
+	adjusted.reach = float(profile.reach) + float(progression_combat_growth.get("reach", 0.0)) * levels
+	adjusted["_arena_progression_level"] = int(level)
+	adjusted["_arena_growth_applied"] = levels > 0.0
+	return adjusted
+
+
+func _arena_power_index(profile: Dictionary) -> float:
+	var fighter_class: Dictionary = class_catalog.get(str(profile.class_id), {"stats":{"attack":3.0,"defense":3.0,"mobility":3.0,"control":3.0,"support":3.0}})
+	var stats: Dictionary = fighter_class.get("stats", {})
+	return float(profile.max_hp) * 0.35 + float(profile.base_damage) * 2.5 + float(profile.special_damage) * 1.1 + float(profile.speed) * 0.15 + float(profile.reach) * 0.12 + float(stats.get("attack", 3.0)) * 4.0 + float(stats.get("defense", 3.0)) * 3.0
+
+
+func _casual_rival_for(player_index: int) -> int:
+	var casual_rules: Dictionary = arena_matchmaking_rules.get("casual", {})
+	var band_size := maxi(1, int(casual_rules.get("experience_band_size", 10)))
+	var maximum_power_delta := float(casual_rules.get("maximum_power_difference_fraction", 0.25))
+	var player_level: int = profile_store.level_for(str(arena_roster[player_index].id))
+	var player_band := floori(float(player_level - 1) / float(band_size))
+	var player_power := _arena_power_index(arena_roster[player_index])
+	var best_index := -1
+	var best_band_delta := 2147483647
+	var best_power_outside_band := true
+	var best_power_delta := INF
+	for candidate_index in arena_roster.size():
+		if candidate_index == player_index:
+			continue
+		var candidate: Dictionary = arena_roster[candidate_index]
+		var candidate_level: int = profile_store.level_for(str(candidate.id))
+		var candidate_band := floori(float(candidate_level - 1) / float(band_size))
+		var band_delta := absi(candidate_band - player_band)
+		var power_delta := absf(_arena_power_index(candidate) - player_power) / maxf(player_power, 0.001)
+		var power_outside_band := power_delta > maximum_power_delta
+		var is_better := band_delta < best_band_delta or (band_delta == best_band_delta and int(power_outside_band) < int(best_power_outside_band)) or (band_delta == best_band_delta and power_outside_band == best_power_outside_band and power_delta < best_power_delta) or (band_delta == best_band_delta and power_outside_band == best_power_outside_band and is_equal_approx(power_delta, best_power_delta) and str(candidate.id) < str(arena_roster[best_index].id))
+		if is_better:
+			best_index = candidate_index
+			best_band_delta = band_delta
+			best_power_outside_band = power_outside_band
+			best_power_delta = power_delta
+	assert(best_index >= 0, "casual local matchmaking needs another roster creature")
+	return best_index
+
+
+func _start_arena_ruleset(ruleset_id: String) -> bool:
+	if ruleset_id not in ["casual", "free"] or tournament_active or competitive_trial_active or ai_only_mode or boss_challenge_mode or survival_mode or free_for_all_mode or free_training_mode:
+		return false
+	if _base_arena_roster.size() < 2:
+		return false
+	arena_roster = _base_arena_roster.duplicate(true)
+	casual_arena_mode = false
+	free_arena_mode = false
+	if arena_team_size != 1:
+		_set_arena_team_size(1)
+	else:
+		_reset_match()
+	for fighter_index in arena_roster.size():
+		var fighter: Dictionary = arena_roster[fighter_index]
+		arena_roster[fighter_index] = _growth_adjusted_fighter(fighter, profile_store.level_for(str(fighter.id)))
+	casual_arena_mode = ruleset_id == "casual"
+	free_arena_mode = ruleset_id == "free"
+	active_arena_ruleset = ruleset_id
+	var rival_index := _casual_rival_for(player_species_index) if casual_arena_mode else (1 if player_species_index != 1 else 0)
+	player_team[0].fighter_index = player_species_index
+	player_team[0].id = str(arena_roster[player_species_index].id)
+	player_team[0].max_hp = float(arena_roster[player_species_index].max_hp)
+	_configure_rival_roster_fighter(rival_index)
+	ai_red_agent = null
+	ai_blue_agent = null
+	_reset_match()
+	player.position = Vector2(190.0, 270.0)
+	rival.position = Vector2(450.0, 270.0)
+	var player_level := int(arena_roster[player_species_index]._arena_progression_level)
+	var rival_level := int(arena_roster[rival_index]._arena_progression_level)
+	var band_size := maxi(1, int(arena_matchmaking_rules.get("casual", {}).get("experience_band_size", 10)))
+	var player_band := floori(float(player_level - 1) / float(band_size))
+	tournament_status_label.text = "CASUAL LOCAL AI · EXPERIENCE BAND %02d · %s LEVEL %d" % [player_band + 1, str(arena_roster[rival_index].id).replace("_", " ").to_upper(), rival_level] if casual_arena_mode else "FREE ARENA · UNNORMALIZED LEVEL %d VS %d" % [player_level, rival_level]
+	tournament_status_label.visible = true
+	if is_instance_valid(arena_ruleset_option):
+		arena_ruleset_option.disabled = true
+	if is_instance_valid(arena_mode_button_ref):
+		arena_mode_button_ref.disabled = true
+	if is_instance_valid(competitive_trial_button):
+		competitive_trial_button.disabled = true
+	if is_instance_valid(tournament_button):
+		tournament_button.disabled = true
+	if is_instance_valid(free_arena_warning):
+		free_arena_warning.hide()
+	_update_player_appearance()
+	_update_hud()
+	queue_redraw()
+	return true
+
+
 func _on_tournament_button_pressed() -> void:
+	if active_arena_ruleset != "exhibition" or casual_arena_mode or free_arena_mode:
+		return
 	if tournament_active:
 		if ended:
 			_advance_tournament()
@@ -1958,7 +2138,7 @@ func _on_competitive_trial_button_pressed() -> void:
 	if competitive_trial_active:
 		_end_competitive_trial()
 		return
-	if tournament_active or ai_only_mode or boss_challenge_mode or survival_mode or free_for_all_mode:
+	if tournament_active or ai_only_mode or boss_challenge_mode or survival_mode or free_for_all_mode or casual_arena_mode or free_arena_mode:
 		return
 	competitive_loadout_backdrop.visible = true
 	competitive_loadout_popup.popup_centered(Vector2i(400, 348))
@@ -2038,6 +2218,8 @@ func _start_competitive_trial() -> void:
 	competitive_trial_button.text = "EXIT TRIAL"
 	competitive_trial_button.disabled = false
 	tournament_button.disabled = true
+	if is_instance_valid(arena_ruleset_option):
+		arena_ruleset_option.disabled = true
 	var mode_button := ui.get_node_or_null("ArenaModeButton") as Button
 	if mode_button != null:
 		mode_button.disabled = true
@@ -2064,6 +2246,8 @@ func _end_competitive_trial() -> void:
 	competitive_trial_button.text = "COMPETE"
 	competitive_trial_button.disabled = false
 	tournament_button.disabled = false
+	if is_instance_valid(arena_ruleset_option):
+		arena_ruleset_option.disabled = false
 	var mode_button := ui.get_node_or_null("ArenaModeButton") as Button
 	if mode_button != null:
 		mode_button.disabled = false
@@ -2084,6 +2268,8 @@ func _end_competitive_trial() -> void:
 
 
 func _start_local_tournament() -> void:
+	if active_arena_ruleset != "exhibition" or casual_arena_mode or free_arena_mode:
+		return
 	var human_creature_id := str(_current_fighter().id)
 	var entrants: Array[Dictionary] = [{"participant_id":tournament_player_id, "creature_id":human_creature_id, "kind":"human"}]
 	for fighter_index in arena_roster.size():
@@ -2613,6 +2799,26 @@ func _create_hud() -> void:
 	controls_button.add_theme_font_size_override("font_size", 9)
 	controls_button.pressed.connect(_toggle_controls_panel)
 	ui.add_child(controls_button)
+	arena_ruleset_option = OptionButton.new()
+	arena_ruleset_option.name = "ArenaRulesetOption"
+	arena_ruleset_option.position = Vector2(17.0, 82.0)
+	arena_ruleset_option.size = Vector2(184.0, 22.0)
+	arena_ruleset_option.add_theme_font_size_override("font_size", 9)
+	for entry in [{"id":"exhibition","label":"ARENA: EXHIBITION"},{"id":"casual","label":"ARENA: CASUAL"},{"id":"free","label":"ARENA: FREE"}]:
+		arena_ruleset_option.add_item(str(entry.label))
+		arena_ruleset_option.set_item_metadata(arena_ruleset_option.item_count - 1, str(entry.id))
+	arena_ruleset_option.select(0)
+	arena_ruleset_option.item_selected.connect(_on_arena_ruleset_selected)
+	ui.add_child(arena_ruleset_option)
+	free_arena_warning = ConfirmationDialog.new()
+	free_arena_warning.name = "FreeArenaUnnormalizedWarning"
+	free_arena_warning.title = "UNNORMALIZED FREE ARENA"
+	free_arena_warning.dialog_text = "Creature levels change combat stats in this mode. A much higher-level opponent can be difficult. The match records normal progression. Continue?"
+	free_arena_warning.get_ok_button().text = "CONTINUE FREE ARENA"
+	free_arena_warning.get_cancel_button().text = "STAY IN EXHIBITION"
+	free_arena_warning.confirmed.connect(_confirm_free_arena)
+	free_arena_warning.canceled.connect(_cancel_free_arena_warning)
+	ui.add_child(free_arena_warning)
 	var mode_button := Button.new()
 	mode_button.name = "ArenaModeButton"
 	mode_button.text = "MODE %dv%d" % [arena_team_size, arena_team_size]
@@ -2620,6 +2826,7 @@ func _create_hud() -> void:
 	mode_button.size = Vector2(96.0, 22.0)
 	mode_button.add_theme_font_size_override("font_size", 9)
 	mode_button.pressed.connect(_cycle_arena_team_size.bind(mode_button))
+	arena_mode_button_ref = mode_button
 	ui.add_child(mode_button)
 	tournament_button = Button.new()
 	tournament_button.name = "TournamentButton"
@@ -3865,6 +4072,10 @@ func _finish_match(won: bool) -> void:
 		result_title = "SURVIVED %d WAVES" % maxi(0, survival_wave_index - 1)
 	elif free_for_all_mode:
 		result_title = "YOU WIN" if won else "ELIMINATED"
+	elif casual_arena_mode:
+		result_title = "CASUAL MATCH WON" if won else "CASUAL MATCH LOST"
+	elif free_arena_mode:
+		result_title = "FREE ARENA WON" if won else "FREE ARENA LOST"
 	else:
 		result_title = "EMBER WINS THE BOUT" if won else "BRAMBLEBACK TAKES THE ROUND"
 	if tournament_active:
@@ -3878,6 +4089,8 @@ func _finish_match(won: bool) -> void:
 	else:
 		message_label.text = result_title + "  ·  +%d XP\nPress ENTER to rematch" % int(result.earned)
 	message_label.visible = true
+	if is_instance_valid(arena_ruleset_option):
+		arena_ruleset_option.disabled = tournament_active or competitive_trial_active
 
 
 func _reset_match() -> void:

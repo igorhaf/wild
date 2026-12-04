@@ -38,6 +38,7 @@ def main() -> None:
     competitive_loadout_sources = read("content/competitive_loadout_sources.json")
     tournament_rules = read("content/tournament_rules.json")
     progression_rules = read("content/progression_rules.json")
+    arena_matchmaking = read("content/arena_matchmaking_rules.json")
     classes, elements = class_data["classes"], element_data["elements"]
     class_fusions, element_fusions = fusion_data["class_fusions"], fusion_data["element_fusions"]
     validate_unique_ids(classes, "class")
@@ -290,6 +291,18 @@ def main() -> None:
         "rounding": "nearest_integer",
     }
     assert progression_rules["formula"] == "round(base + linear * L + quadratic * L^2)"
+    combat_growth = progression_rules["combat_growth_per_level"]
+    assert set(combat_growth) == {"maximum_hp", "base_damage", "special_damage", "speed", "reach"}
+    assert all(0.0 <= float(value) <= 5.0 for value in combat_growth.values()), "per-level combat growth must be finite, nonnegative and bounded"
+    assert arena_matchmaking["schema_version"] == 1 and arena_matchmaking["rules_version"]
+    casual_rules = arena_matchmaking["casual"]
+    assert int(casual_rules["experience_band_size"]) >= 1
+    assert 0.0 <= float(casual_rules["maximum_power_difference_fraction"]) <= 1.0
+    assert casual_rules["fallback"] == "nearest_available_candidate"
+    assert casual_rules["candidate_order"] == "experience_band_then_power_difference_then_creature_id"
+    assert arena_matchmaking["free"]["normalization"] == "none"
+    assert arena_matchmaking["free"]["requires_warning_confirmation"] is True
+    assert arena_matchmaking["free"]["warning_id"] == "free_arena_unnormalized_progression"
     assert set(tournament_rules["result_record"]["required_fields"]) == {
         "rules_id", "rules_version", "rules_sha256", "seed", "participants", "matches", "champion_id"
     }

@@ -1,0 +1,9 @@
+# Checkpoint 0049 — Regras locais de Casual e Free (parcial)
+
+- **Goal:** Anima Wilds 1.0, Goal nativo `01a23e5c-67fe-7a61-b23f-4db0c543bf17`, ativo. O projeto é separado de Orbit. O arquivo preexistente `goal` não foi alterado nem será incluído.
+- **Unidade:** `arena.competitive_casual_free_modes`; status permanece `in_progress`, pois a aceitação também exige estratos de equipamento persistente ainda indisponíveis.
+- **Implementado:** seletor Exhibition/Casual/Free; Casual escolhe rival local por faixa de nível, proximidade de poder e ID; crescimento por nível aplica a vida, danos, velocidade e alcance sem normalização; Free mostra confirmação explícita antes de entrar e conserva recompensas normais locais; estado hash diferencia os modos; saída restaura roster-base e normalização fica desligada. COMPETE e torneio têm guardas de transição.
+- **Verificado:** `tests/arena_ruleset_smoke.gd` passou; `make test` passou (importação, todos os smokes, validadores de assets e conteúdo). Hashes Exhibition/Casual/Free: `096e153700f495b9f221b0e8089261fcd9799186cf48eff4d1f6c2b57f2fd4dc`, `37fab6526bc10c05f5a39be4664cca0109ca6371b9707b85f4d19acc19cf1115`, `64d95a8a5366ff28f35ba2e7a0e99e758db894f324c884f1f5392478ff66e433`.
+- **Limites:** sistema local contra IA, sem matchmaking online; ainda não considera equipamento em Casual/Free; coeficientes de crescimento são provisórios e não balanceados. Sem gate aprovado.
+- **Evidências:** `.agent/evidence/arena-rulesets-local-v1.md/json`, `.agent/logs/arena-ruleset-smoke.log`, `.agent/logs/editor-import.log`, logs da suíte em `.agent/logs/`.
+- **Próxima ação:** implementar equipamento persistente e sua aquisição dentro da economia PvE, depois considerar equipamento real no índice de poder Casual e no combate Free; calibrar growth via laboratório. Continuar demais tarefas e gates do PROJECT_SPEC.md.

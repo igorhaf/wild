@@ -1,0 +1,21 @@
+{
+	"casual_rival": "moss_badger",
+	"equipment_matching": "pending; no persistent equipment inventory is implemented",
+	"free_progression_persisted": true,
+	"hashes_distinct": {
+		"casual_free": true,
+		"exhibition_casual": true
+	},
+	"normalization_enabled": false,
+	"profile_levels": {
+		"amber_beetle": 61,
+		"ember_fox": 8,
+		"moss_badger": 10,
+		"river_otter": 31
+	},
+	"rules_sha256": "b8cfbfc1b2b58c6949789c146c25a5b2ba3c15a778f211fe26985c484993e572",
+	"schema_version": 1,
+	"scope": "local AI prototype; no network matchmaking",
+	"status": "implementation_verified_local_smoke",
+	"warning_visible_and_cancelable": true
+}

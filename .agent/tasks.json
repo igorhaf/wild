@@ -687,18 +687,24 @@
     },
     {
       "id": "arena.competitive_casual_free_modes",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "arena.combat_lab"
       ],
       "files": [
-        "content/competitive_trial_rules.json",
+        "content/arena_matchmaking_rules.json",
+        "content/progression_rules.json",
         "scripts/arena.gd",
-        "tests/competitive_borrowed_loadout_smoke.gd",
-        "tools/validate_content.py"
+        "tools/validate_content.py",
+        "tests/arena_ruleset_smoke.gd",
+        "Makefile",
+        "IMPLEMENTATION.md",
+        "PROGRESS.md",
+        "RESUME.md",
+        ".agent/checkpoints/0049-casual-free-local-rulesets.md"
       ],
       "acceptance": "Implement a distinct Arena Casual that uses actual level/equipment strata to form reproducible power/experience bands and a distinct Arena Free that uses unnormalized persisted progression/equipment and presents a clear warning before entry. Keep Competitive fully normalized; preserve the public tournament; verify legal transitions, correct inputs/no rewards, visible warning, profile persistence policy and mode-specific state hashes with focused smokes and full regression suite.",
-      "evidence": "Pending"
+      "evidence": "PARTIAL: .agent/evidence/arena-rulesets-local-v1.md/json and tests/arena_ruleset_smoke.gd verify local level-based Casual/Free behavior; equipment strata and balance-lab verification remain pending, so status stays in_progress."
     },
     {
       "id": "arena.combat_agent_styles_v1",

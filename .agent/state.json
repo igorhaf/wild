@@ -88,8 +88,8 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0048-competitive-loadout-sources.md",
-  "next_action": "Implement Arena Casual with verified power/experience bands and Arena Free with true unnormalized progression and an explicit warning; add mode-rule and privacy smokes. Preserve the pending PvE equipment inventory/economy work, then continue all remaining PROJECT_SPEC phases, 100,000-combat lab, balance gates and packaging.",
+  "last_checkpoint": "0049-casual-free-local-rulesets.md",
+  "next_action": "Complete prerequisite arena.combat_lab for reproducible power diagnostics, then resume the still-open Casual/Free task by implementing persistent equipment acquisition/ownership and integrating actual equipment into Casual matching and Free combat.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -190,7 +190,9 @@
     "make benchmark-styles twice with deterministic gear×stratum stratification: 432/432 completed each, byte-identical SHA-256 6327a081164d3f65778b91d25fb62bbb5e1b9e498f41ff05a4d768e621fe028c",
     "analyze_competitive_sources.py twice: identical 28-pairing source report",
     "visual inspection of six-item competitive trial panel at 1280x720",
-    "final make test after matrix equipment/progression stratification; full gameplay, determinism, progression isolation, competitive capacity/source, asset and content checks"
+    "final make test after matrix equipment/progression stratification; full gameplay, determinism, progression isolation, competitive capacity/source, asset and content checks",
+    "focused arena_ruleset_smoke after local Exhibition/Casual/Free modes; deterministic mode hashes, warning/cancel, progression persistence and Exhibition restoration",
+    "make test after local Casual/Free modes (Godot import, gameplay smokes, asset/content validators)"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -333,7 +335,9 @@
     "validate_content.py: equipment modifier bounds, six item IDs, contiguous level strata through level 100, rules policy",
     "make benchmark-styles twice: all 432 bouts complete; all 28 borrowed equipment/progression pairings sampled; exact JSON repeat SHA-256 6327a081164d3f65778b91d25fb62bbb5e1b9e498f41ff05a4d768e621fe028c",
     "analyze_competitive_sources.py repeated twice byte-identically across 28 source pairings",
-    "final make test after matrix equipment/progression stratification: all Godot smokes and asset/content validators passed"
+    "final make test after matrix equipment/progression stratification: all Godot smokes and asset/content validators passed",
+    "arena_ruleset_smoke.gd (Exhibition/Casual/Free state hashes, level growth, local rival selection, visible/cancelable Free warning, saved match reward, persistence reload and Exhibition restoration)",
+    "make test after local Casual/Free rulesets; Godot import, all gameplay smokes, asset and content validators"
   ],
   "tests_failed": [
     "Transient GDScript type inference errors, canonical fusion-name key mismatch, evolution level mismatch and autoload identifier resolution in --script were corrected; all final make test checks passed.",
@@ -367,7 +371,8 @@
     "First full test pass after enabling class stats exposed raw-damage assumptions in arena, stagger and team KO fixtures; assertions were updated to include defender mitigation and one-shot fixture damage. Focused and subsequent full make test passed.",
     "Initial class-stat runtime matrix exposed stale expected raw damage/stagger and KO fixture values; updated assertions to include defender mitigation, then focused/full suites passed. One control smoke fixture temporarily retained Controller on the defender; restored its class before subsequent impact checks.",
     "Initial focused smoke exposed missing generic handling for energy economy multipliers and the matrix runner had mixed indentation; both were corrected, then focused smoke, make test and repeated matrix passed.",
-    "Initial draft smoke used a stale PopupPanel child path; it now calls the named start button reference. Initial visual capture showed excess background bleed; an opaque framed panel and dim backdrop were added, recaptured and visually reviewed."
+    "Initial draft smoke used a stale PopupPanel child path; it now calls the named start button reference. Initial visual capture showed excess background bleed; an opaque framed panel and dim backdrop were added, recaptured and visually reviewed.",
+    "The first focused arena_ruleset_smoke parse exposed inferred integer and FileAccess hash API errors; explicit types and static get_sha256(path) fixed them, and the focused smoke plus full make test passed."
   ],
   "evidence": [
     ".agent/evidence/arena-smoke-test.md",
@@ -533,7 +538,11 @@
     ".agent/evidence/ai-style-matrix-v21.md",
     ".agent/evidence/ai-style-matrix-v21.json",
     ".agent/evidence/competitive-loadout-source-analysis-v1.json",
-    ".agent/checkpoints/0048-competitive-loadout-sources.md"
+    ".agent/checkpoints/0048-competitive-loadout-sources.md",
+    ".agent/evidence/arena-rulesets-local-v1.json",
+    ".agent/evidence/arena-rulesets-local-v1.md",
+    ".agent/logs/arena-ruleset-smoke.log",
+    ".agent/checkpoints/0049-casual-free-local-rulesets.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -566,7 +575,8 @@
     "Class effects changed the matrix materially but did not resolve the side advantage: current diagnostic duels have 168 red/120 blue wins; teams 92 red/52 blue. Coefficients are provisional and no normalization or balance gate is approved.",
     "The partial class 15-point and creature 30-point lab pools still do not implement the specification capacity model or production competitive mode. Current diagnostic duels favor red 168–120 and teams red 85–59; no balance gate approved.",
     "Unified 45-point capacity is integrated only in the AI-only combat lab with species/class/element/fusion sources; equipment, progression, client competitive borrowed loadouts, 100,000-match sampling, balance approval and final packaging remain pending.",
-    "Local borrowed-loadout trial currently permits only base class/element configurations; class/element fusions, equipment/progression capacity sources, casual/free/online client modes, 100,000-match diagnostic scale and competitive balance approval remain pending."
+    "Local borrowed-loadout trial currently permits only base class/element configurations; class/element fusions, equipment/progression capacity sources, casual/free/online client modes, 100,000-match diagnostic scale and competitive balance approval remain pending.",
+    "Casual/Free are local AI modes only and do not yet use persistent equipment; inventory/economy/PvE acquisition are pending. Combat growth coefficients are provisional and not balance-verified. No gate approved."
   ],
   "blockers": [],
   "content_version": "0.1.0",
@@ -661,7 +671,7 @@
     ".agent/logs/ai-style-matrix.log": "27cb291b0dafa16f263a9d374a517c9c36f0b8765a33276a057cace064a921e7",
     ".agent/checkpoints/0026-combat-agent-class-element-lab.md": "38a8a50a08439edff38b8918993c7dba8646ecdab5cd94e30401dc7807645d01",
     ".agent/checkpoints/0027-combat-agent-fusion-lab.md": "50b1d87eb6cc52818cb03f9aab24a26fd30388b21ce0ca94d7584a22e6d099be",
-    "content/progression_rules.json": "cfad57c81e64471f7ce7aa96e39f29f981300ac7454caafc8681c9a1c99e8ded",
+    "content/progression_rules.json": "17254ffebd5dbfc0416e81249c4a383ca1cd48d1a3707f3bb303f5e542b63073",
     "scripts/profile_store.gd": "3578648a52e227da056febaf372e1794b1c2f9a6c15a34670cff1b8a3d1cdb6f",
     "tests/arena_smoke.gd": "df0e76ca9d7b300b2b71de2cf8c8584bb8d2947c6c670dc02a1868a65c881ea6",
     "tools/validate_content.py": "632bd7e435a6760c661fc1abfb9b2ba07bfad263c1bbf143040f3578b21e2b15",
@@ -739,7 +749,8 @@
     "content/competitive_trial_rules.json": "5ef6ef5d6413ae52b25e07a49c0fb72af334c63f9d3a0efb7cef7b9ddeca5b7e",
     ".agent/evidence/ai-style-matrix-v19.json": "787b0d54f74eb3ed7065563b64c54d241ba37b5d2df95b62e5827cfc0a8a4b2e",
     ".agent/evidence/competitive-borrowed-loadout-local-v1.json": "4d9320c3787de223266d06d9e267392bcec489ea12fd95bed5820fd1b7905986",
-    ".agent/evidence/arena-competitive-loadout-1280x720.png": "ffce9d6a91ea483c678042a6bd5ce327c1a4f811336a6c9bd3b66fafce5396dc"
+    ".agent/evidence/arena-competitive-loadout-1280x720.png": "ffce9d6a91ea483c678042a6bd5ce327c1a4f811336a6c9bd3b66fafce5396dc",
+    "content/arena_matchmaking_rules.json": "b8cfbfc1b2b58c6949789c146c25a5b2ba3c15a778f211fe26985c484993e572"
   },
   "last_implementation_commit": "b1dcd19",
   "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",
@@ -749,6 +760,13 @@
     ".agent/evidence/arena-competitive-loadout-1280x720.png": "b87d27289280566065b33a85493db80d4c00a2d5d9bd7789902bfba68f600cc3",
     "content/competitive_loadout_sources.json": "a54bbfb57bf24469513a0aedfc696dfddd0794c39f628604784d89b87b730fc8",
     ".agent/evidence/ai-style-matrix-v21.json": "6327a081164d3f65778b91d25fb62bbb5e1b9e498f41ff05a4d768e621fe028c",
-    ".agent/evidence/competitive-loadout-source-analysis-v1.json": "b700d44d4f8cb8ef0f112d1f4cb45de64c101e5e72d59aa227cd57054eb4c312"
+    ".agent/evidence/competitive-loadout-source-analysis-v1.json": "b700d44d4f8cb8ef0f112d1f4cb45de64c101e5e72d59aa227cd57054eb4c312",
+    "content/arena_matchmaking_rules.json": "b8cfbfc1b2b58c6949789c146c25a5b2ba3c15a778f211fe26985c484993e572",
+    "content/progression_rules.json": "17254ffebd5dbfc0416e81249c4a383ca1cd48d1a3707f3bb303f5e542b63073",
+    "scripts/arena.gd": "8e62bd42a2a9554eac5ee9394a85aeed524a4bfeeb5ee5d54a5a45312dd5acb5",
+    "tests/arena_ruleset_smoke.gd": "eede1e9b175bf0608307f343452080e7b3af52a26489ad8eca3ccd9dc78f2c90",
+    "tools/validate_content.py": "61418d03406510f07b3820cf3e7d70e47875a404d79c8de1043052a2a77e2bad",
+    "Makefile": "62aadd90701c5567b1f088fb88a0bd20656d211e678f911cc184b24340b8f36b",
+    ".agent/evidence/arena-rulesets-local-v1.json": "47f386926a21100ea10e4ef7887ea7fbe2e9dca6bf9e54a1a203a6bc6b35f920"
   }
 }

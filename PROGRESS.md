@@ -1,5 +1,11 @@
 # Progresso
 
+## 2026-12-04 — Regras locais de Casual e Free
+
+- Added arenas locais Casual/Free em estado de implementação parcial: seleção determinística por experiência/poder usando nível persistido; crescimento de combate por nível; Free com aviso de confirmação e recompensas locais normais; retorno a Exhibition restaura roster-base.
+- Smoke direcionado e `make test` passaram. Hashes de Exhibition/Casual/Free foram distintos (`096e1537…`, `37fab652…`, `64d95a8a…`). Evidência: `.agent/evidence/arena-rulesets-local-v1.{md,json}`.
+- A unidade permanece aberta: o matcher ainda não recebe equipamento por criatura, porque inventário/equipamento persistente não está implementado. Sem aprovação de gate; coefficients de crescimento provisórios. Próxima ação: persistência/obtenção/equipamento e integração desse poder real ao matchmaking; depois expandir o laboratório de balanceamento.
+
 ## 2026-12-03
 
 - Goal único nativo criado e ativo.
