@@ -1,6 +1,6 @@
 {
 	"casual_rival": "moss_badger",
-	"equipment_matching": "pending; no persistent equipment inventory is implemented",
+	"equipment_matching": "inventory and shop persist per-creature charms; Casual/Free matcher and PvE combat do not yet consume equipment",
 	"free_progression_persisted": true,
 	"hashes_distinct": {
 		"casual_free": true,

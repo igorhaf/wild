@@ -74,7 +74,8 @@
     "arena.competitive_loadout_equipment_progression_sources_v1",
     "exploration.mosslight_backdrop_v1",
     "equipment.inventory_store_v1",
-    "equipment.exploration_shop_ui_v1"
+    "equipment.exploration_shop_ui_v1",
+    "quality.gate_progress_snapshot_v1"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -91,8 +92,8 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0054-equipment-exploration-shop.md",
-  "next_action": "Continue monitoring session 44408 and the resumable manifest to 100,000 completed fights. Keep all runner hash inputs unchanged; after completion, audit side/style/loadout anomalies, then wire persistent equipment into non-competitive combat and resume full regression testing.",
+  "last_checkpoint": "0055-gate-progress-audit.md",
+  "next_action": "Continue session 44408 to 100,000 completed combat matches; then audit anomalies, exposure coverage and balance before tuning. After the lab, connect persistent charms to PvE combat and equipment-aware Casual/Free. Full multiplayer, strategic 4x4, 12 minigames, community tools and verified PC packages remain unstarted.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -209,7 +210,8 @@
     "exploration_shop_smoke: merchant range, one-time reward, purchase, creature selection/equipment and camera restore",
     "exploration_smoke, scene_flow_smoke and equipment_inventory_smoke after shop integration",
     "tools/validate_content.py and tools/validate_assets.py after shop integration",
-    "OpenGL 1280x720 shop capture, visually inspected"
+    "OpenGL 1280x720 shop capture, visually inspected",
+    "Canonical GATE-01..21 status audit against PROJECT_SPEC, task graph, implementation evidence and current worktree"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -368,7 +370,8 @@
     "exploration_smoke and scene_flow_smoke passed",
     "equipment_inventory_smoke and content/assets validators passed",
     "OpenGL shop capture visually inspected",
-    "Exploration HUD now visibly reports merchant distance denial and one-time friendship reward"
+    "Exploration HUD now visibly reports merchant distance denial and one-time friendship reward",
+    "Gate status snapshot records no VERIFIED gates and identifies 6 NOT_STARTED areas with evidence-based limitations"
   ],
   "tests_failed": [
     "Transient GDScript type inference errors, canonical fusion-name key mismatch, evolution level mismatch and autoload identifier resolution in --script were corrected; all final make test checks passed.",
@@ -581,7 +584,8 @@
     ".agent/evidence/equipment-exploration-shop-v1.md",
     ".agent/evidence/exploration-shop-1280x720.png",
     ".agent/logs/exploration-shop-smoke.log",
-    ".agent/logs/exploration-shop-capture.log"
+    ".agent/logs/exploration-shop-capture.log",
+    ".agent/evidence/gate-progress-audit-v1.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -801,7 +805,8 @@
     "assets/backgrounds/mosslight-grove-background.png": "e0b8508c0f2589643f7e6da9bec2dfb719a4f005b4c94b687afcd112c91c0db1",
     "assets/backgrounds/mosslight-grove.provenance.json": "8d827431821a69e5ebaa6e4bd4bfd0834439ba55514a3810e1b837815a3bac4c",
     "tools/process_mosslight_background.py": "3f50289cd2d8d261eddce10458d8e7fa21a98926ddc29e1e77f9018e82f8bb0e",
-    ".agent/evidence/exploration-shop-1280x720.png": "d09639ce812640d8a81c8f53014c9e8f9fb0d6362192dbf582eb417731f88a41"
+    ".agent/evidence/exploration-shop-1280x720.png": "d09639ce812640d8a81c8f53014c9e8f9fb0d6362192dbf582eb417731f88a41",
+    ".agent/evidence/gate-progress-audit-v1.md": "a5b2da00470cc99e5538f52513039fd38f3fdbb43f59b83530cf81c838a60a2d"
   },
   "last_implementation_commit": "2a8c34d",
   "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",
@@ -833,7 +838,7 @@
     "session_id": 44408,
     "manifest": ".agent/evidence/ai-combat-benchmark-progress.json",
     "target_matches": 100000,
-    "last_observed_completed_matches": 26784,
-    "last_observed_utc": "2026-12-04 21:06:38 UTC"
+    "last_observed_completed_matches": 31968,
+    "last_observed_utc": "2026-12-04 21:13:14 UTC"
   }
 }

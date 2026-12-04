@@ -65,7 +65,7 @@ func _run() -> void:
 	var persisted := ProfileStoreScript.new(profile_path)
 	assert(persisted.level_for("ember_fox") == 8 and int(persisted.get_progress("ember_fox").matches) == matches_before + 1, "mode transitions and match reward policy must survive profile reload")
 	var rules_hash := _sha256("res://content/arena_matchmaking_rules.json")
-	var evidence := {"schema_version": 1, "status": "implementation_verified_local_smoke", "scope": "local AI prototype; no network matchmaking", "rules_sha256": rules_hash, "profile_levels": {"ember_fox": 8, "moss_badger": 10, "river_otter": 31, "amber_beetle": 61}, "casual_rival": str(arena.arena_roster[1].id), "hashes_distinct": {"exhibition_casual": exhibition_hash != casual_hash, "casual_free": casual_hash != free_hash}, "warning_visible_and_cancelable": true, "free_progression_persisted": true, "normalization_enabled": false, "equipment_matching": "pending; no persistent equipment inventory is implemented"}
+	var evidence := {"schema_version": 1, "status": "implementation_verified_local_smoke", "scope": "local AI prototype; no network matchmaking", "rules_sha256": rules_hash, "profile_levels": {"ember_fox": 8, "moss_badger": 10, "river_otter": 31, "amber_beetle": 61}, "casual_rival": str(arena.arena_roster[1].id), "hashes_distinct": {"exhibition_casual": exhibition_hash != casual_hash, "casual_free": casual_hash != free_hash}, "warning_visible_and_cancelable": true, "free_progression_persisted": true, "normalization_enabled": false, "equipment_matching": "inventory and shop persist per-creature charms; Casual/Free matcher and PvE combat do not yet consume equipment"}
 	var evidence_file := FileAccess.open("res://.agent/evidence/arena-rulesets-local-v1.json", FileAccess.WRITE)
 	assert(evidence_file != null, "could not write ruleset smoke evidence")
 	evidence_file.store_string(JSON.stringify(evidence, "\t") + "\n")
@@ -79,7 +79,7 @@ func _run() -> void:
 - Free displays a cancelable unnormalized progression warning, uses the same persisted growth, and records ordinary local XP and match history.
 - Exhibition restores the canonical roster; mode transitions leave stored levels intact. Mode hashes differ.
 - Competitive normalization remains separately controlled by the COMPETE flow.
-- Limitation: persistent equipment and PvE acquisition do not exist yet, so Casual/Free equipment strata are not implemented. No online matchmaking is provided by this local AI prototype.
+- Limitation: persistent equipment and a local shop now exist, but Casual/Free matchmaking does not yet use equipment strata, charms do not affect PvE combat, and online matchmaking is not provided by this local AI prototype.
 - Rules hash: `%s`.
 - Machine evidence: `arena-rulesets-local-v1.json`.
 """ % rules_hash)

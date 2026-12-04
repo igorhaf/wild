@@ -2,6 +2,20 @@
   "schema_version": 1,
   "tasks": [
     {
+      "id": "quality.gate_progress_snapshot_v1",
+      "status": "complete",
+      "depends_on": [
+        "specification.persisted"
+      ],
+      "files": [
+        "ACCEPTANCE_CRITERIA.md",
+        ".agent/evidence/gate-progress-audit-v1.md",
+        ".agent/tasks.json"
+      ],
+      "acceptance": "Audit each of 21 canonical gates against actual worktree evidence, assign only conservative allowed statuses, record specific gaps, and make no unsupported VERIFIED claims.",
+      "evidence": ".agent/evidence/gate-progress-audit-v1.md"
+    },
+    {
       "id": "equipment.exploration_shop_ui_v1",
       "status": "complete",
       "depends_on": [

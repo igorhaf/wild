@@ -15,8 +15,8 @@
 ## 2026-12-04 — Regras locais de Casual e Free
 
 - Added arenas locais Casual/Free em estado de implementação parcial: seleção determinística por experiência/poder usando nível persistido; crescimento de combate por nível; Free com aviso de confirmação e recompensas locais normais; retorno a Exhibition restaura roster-base.
-- Smoke direcionado e `make test` passaram. Hashes de Exhibition/Casual/Free foram distintos (`096e1537…`, `37fab652…`, `64d95a8a…`). Evidência: `.agent/evidence/arena-rulesets-local-v1.{md,json}`.
-- A unidade permanece aberta: o matcher ainda não recebe equipamento por criatura, porque inventário/equipamento persistente não está implementado. Sem aprovação de gate; coefficients de crescimento provisórios. Próxima ação: persistência/obtenção/equipamento e integração desse poder real ao matchmaking; depois expandir o laboratório de balanceamento.
+- Smoke direcionado repetido passou; os hashes Exhibition/Casual/Free permanecem distintos (`8c26224d…`, `0043d95a…`, `81ad0297…`). Um `make test` integral havia passado em checkpoint anterior; a suíte integral ainda não foi repetida após o inventário/loja. Evidência atualizada: `.agent/evidence/arena-rulesets-local-v1.{md,json}`.
+- A unidade permanece aberta: inventário e loja persistentes já existem, mas o matcher ainda não consome os equipamentos por criatura e os charms ainda não alteram combate PvE. Sem aprovação de gate; coeficientes de crescimento provisórios. Próxima ação: conectar loadout/equipamento ao runtime, usar estratos reais no matchmaking e expandir o laboratório de balanceamento.
 
 ## 2026-12-03
 
@@ -156,3 +156,7 @@ Integrados seis amuletos emprestados e quatro estratos de nível real ao vetor c
 - Novo runner sem rede, com seeds variáveis, amostragem cruzada de estilos e rotação de classe/elemento/fusão/fontes; limite 180 s, validação de 432 jogos completos por lote e salvamento atômico para retomada. Os hashes de scripts e dados combatíveis ficam no manifesto para evitar mistura de versões.
 - Smoke em dois processos: 864/864 completas, 576 duelos, 288 equipes, nenhum timeout; 132 pares direcionados de estilos; 12 classes e elementos; 66 fusões por catálogo; 28 combinações de equipamento/faixa. O segundo processo retomou o primeiro sem duplicar contagens. Unit test e suíte `make test` passaram.
 - Resultado desfavorável: vermelho 492, azul 372; Wilson 95% para vermelho 53,6–60,2%. Grande disparidade entre estilos; fusions n=8–12. Sem gate aprovado. Próxima execução: 100.224 lutas por `make benchmark-combat-100k`, estimativa atual ~2 h; progresso salvo a cada lote.
+
+## 2026-12-04 — Snapshot dos gates
+
+- Reconciliados os 21 gates canônicos com estado, tarefas e evidências: 15 em progresso, 6 não iniciados, nenhum verificado. O relatório nomeia lacunas por gate sem reduzir escopo. Evidência `.agent/evidence/gate-progress-audit-v1.md`; checkpoint `0055-gate-progress-audit.md`.

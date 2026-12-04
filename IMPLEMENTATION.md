@@ -17,6 +17,10 @@
 - A exploração agora liga a bolsa ao NPC animal Moss Badger: B abre o comércio apenas por proximidade; G recebe uma única vez 100 Grove Tokens como presente de amizade; 1–6 compra, Q troca a criatura, `[`/`]` escolhe um charm guardado e E equipa o animal selecionado. Movimento é pausado e a câmera centraliza a placa durante a loja. A captura `.agent/evidence/exploration-shop-1280x720.png` foi revisada e o smoke cobre alcance, presente único, débito, equipamento por criatura e retorno do enquadramento.
 - A loja e a seleção persistente existem, mas ainda não aplicam os modificadores do charm no combate PvE e não têm recompensas por partidas/atividades. O presente do NPC é a única fonte de tokens integrada até agora; o sistema completo segue parcial.
 
+## Auditoria conservadora dos gates
+
+- Reconciliados os 21 gates do spec com arquivos, testes, manifesto e evidências atuais. Snapshot em `.agent/evidence/gate-progress-audit-v1.md`: 15 `IN_PROGRESS`, 6 `NOT_STARTED`, nenhum `VERIFIED`. A tabela não substitui o pacote completo exigido para aceitação; as ausências explícitas (rede, RPG 4×4, minigames, comunidade, distribuições, auditoria integral) seguem no escopo. Checkpoint `0055-gate-progress-audit.md`.
+
 ## Fatia inicial — arena local
 
 - Godot 4.6.1; projeto 2D com viewport virtual 640×360.
