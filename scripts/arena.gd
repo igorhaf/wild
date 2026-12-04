@@ -505,6 +505,7 @@ func _simulate_tick(delta: float, input_snapshot: Dictionary) -> void:
 		return
 	if ai_only_mode:
 		_queue_ai_only_command()
+		_queue_ai_only_rival_command()
 	_tick_impact_states(delta)
 	player_attack_cd = maxf(0.0, player_attack_cd - delta)
 	rival_attack_cd = maxf(0.0, rival_attack_cd - delta)
@@ -1039,6 +1040,25 @@ func _queue_ai_only_command() -> void:
 	var attack_box := _make_melee_hitbox(player.position, player_facing, float(_current_fighter().reach), 56.0)
 	if player_attack_cd <= 0.0 and attack_box.intersects(_make_hurtbox(ai_only_rival_snapshot_position)):
 		_queue_combat_command({"action":"light", "vertical":0})
+
+
+func _queue_ai_only_rival_command() -> void:
+	if ended or rival_hp <= 0.0 or rival_hitstun_timer > 0.0 or rival_knockdown_timer > 0.0 or rival_attack_flash > 0.0 or rival_attack_cd > 0.0:
+		return
+	var fighter: Dictionary = arena_roster[int(rival_team[0].fighter_index)]
+	var offset := ai_only_player_snapshot_position - ai_only_rival_snapshot_position
+	var facing := signf(offset.x) if not is_zero_approx(offset.x) else (-1.0 if rival_sprite.flip_h else 1.0)
+	var attack_box := _make_melee_hitbox(ai_only_rival_snapshot_position, facing, float(fighter.reach), 56.0)
+	if not attack_box.intersects(_make_hurtbox(ai_only_player_snapshot_position)):
+		return
+	rival_sprite.flip_h = facing < 0.0
+	_telemetry_add("red_attack_starts", 1)
+	rival_attack_cd = float(fighter.attack_profile.duration)
+	rival_attack_elapsed = 0.0
+	rival_attack_duration = float(fighter.attack_profile.duration)
+	rival_attack_flash = rival_attack_duration
+	rival_attack_pending = true
+	rival_attack_resolved = false
 
 
 func _update_training_dummy(delta: float) -> void:
@@ -1938,7 +1958,7 @@ func _update_rival(delta: float) -> void:
 			enemy_speed = float(rival_fighter.speed) * mobility_multiplier * run_multiplier
 			enemy_speed *= 0.55 if rival_status_timers.has("slow") else 1.0
 		rival.position += offset.normalized() * enemy_speed * delta
-	elif can_strike and rival_attack_cd <= 0.0:
+	elif can_strike and rival_attack_cd <= 0.0 and not ai_only_mode:
 		rival_attack_cd = float(rival_fighter.attack_profile.duration) if ai_only_mode else 1.25
 		_telemetry_add("red_attack_starts", 1)
 		rival_attack_elapsed = 0.0

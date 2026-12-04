@@ -62,10 +62,32 @@ func _play_match(roster: Array, blue_index: int, red_index: int) -> Dictionary:
 	arena._set_ai_only_mode(blue_index, red_index)
 	arena.simulation_tick = 0
 	arena.command_log.clear()
+	var anomaly_trace: Array[Dictionary] = []
+	var blue_id := str(roster[blue_index].id)
+	var red_id := str(roster[red_index].id)
+	var trace_pair := (blue_id == "ember_fox" and red_id == "amber_beetle") or (blue_id == "amber_beetle" and red_id == "ember_fox")
 	for _tick in MAX_TICKS:
 		if arena.ended:
 			break
+		var metrics_before: Dictionary = arena.match_telemetry.duplicate(true)
 		arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move":Vector2.ZERO, "run":false, "guard":false})
+		if trace_pair:
+			for side in ["blue", "red"]:
+				for event_name in ["attack_starts", "hits"]:
+					var metric := "%s_%s" % [side, event_name]
+					if int(arena.match_telemetry.get(metric, 0)) > int(metrics_before.get(metric, 0)):
+						anomaly_trace.append({
+							"tick": arena.simulation_tick,
+							"event": "%s_%s" % [side, event_name],
+							"blue_position": [snappedf(arena.player.position.x, 0.001), snappedf(arena.player.position.y, 0.001)],
+							"red_position": [snappedf(arena.rival.position.x, 0.001), snappedf(arena.rival.position.y, 0.001)],
+							"blue_hp": snappedf(arena.player_hp, 0.001),
+							"red_hp": snappedf(arena.rival_hp, 0.001),
+							"blue_attack_elapsed": snappedf(arena.player_attack_elapsed, 0.001),
+							"red_attack_elapsed": snappedf(arena.rival_attack_elapsed, 0.001),
+							"blue_hitstun": snappedf(arena.player_hitstun_timer, 0.001),
+							"red_hitstun": snappedf(arena.rival_hitstun_timer, 0.001)
+						})
 	var winner := "blue" if arena.ended and arena.player_hp > 0.0 else ("red" if arena.ended else "timeout")
 	var result := {
 		"blue_creature": str(roster[blue_index].id),
@@ -77,6 +99,8 @@ func _play_match(roster: Array, blue_index: int, red_index: int) -> Dictionary:
 		"metrics": arena.match_telemetry.duplicate(true),
 		"final_hash": arena._simulation_state_hash()
 	}
+	if trace_pair:
+		result["anomaly_trace"] = anomaly_trace
 	var profile_path := str(arena.profile_path)
 	var telemetry_path := str(arena.telemetry_path)
 	arena.ambience_player.stop()
