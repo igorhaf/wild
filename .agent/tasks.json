@@ -1310,23 +1310,29 @@
       ],
       "files": [
         ".agent/checkpoints/0067-knockout-arena-minigame.md",
-        ".agent/evidence/gate-progress-audit-v12.md",
+        ".agent/checkpoints/0068-cooperative-expedition-minigame.md",
+        ".agent/evidence/cooperative-expedition-minigame-v1.md",
+        ".agent/evidence/gate-progress-audit-v13.md",
         ".agent/evidence/knockout-arena-minigame-v1.md",
         "PROJECT_SPEC.md",
         "assets/audio/knockout_hit.wav",
         "assets/audio/knockout_start.wav",
         "assets/audio/ring_out.wav",
         "scenes/minigames/",
+        "scenes/minigames/cooperative_expedition.tscn",
         "scenes/minigames/knockout_arena.tscn",
         "scripts/minigames/",
+        "scripts/minigames/cooperative_expedition.gd",
         "scripts/minigames/knockout_arena.gd",
+        "tests/cooperative_expedition_smoke.gd",
         "tests/knockout_arena_smoke.gd",
         "tests/scene_flow_smoke.gd",
+        "tools/capture_cooperative_expedition.gd",
         "tools/capture_knockout_arena.gd",
         "tools/generate_audio.py"
       ],
       "acceptance": "Implement and validate all 12 complete minigames named in PROJECT_SPEC.md, with rules, tutorial, win conditions, scoring, progression rewards, UI, audio, artwork, appropriate bots, adjustable difficulty and quick replay; verify anatomical advantages and competitive normalization.",
-      "evidence": "PARTIAL (11/12): .agent/evidence/gate-progress-audit-v12.md; falta a Expedição Cooperativa Temporizada e a aceitação integral de GATE-14."
+      "evidence": "12/12 feature slices have focused smoke/evidence and are covered by make test; GATE-14 remains IN_PROGRESS pending its cross-catalog quality, competitive-normalization and balance audit. See .agent/evidence/gate-progress-audit-v13.md."
     },
     {
       "id": "minigames.treasure_hunt_v1",
@@ -1591,6 +1597,33 @@
       ],
       "acceptance": "Deliver an animal-led local 2D ring-out minigame with tutorial, four animal fighters, three difficulty levels, strike damage/knockback, dash, last-creature-standing victory, lowest-damage timeout result, defeat, record, replay and idempotent daily XP/currency. Integrate exploration entry/return, original deterministic audio, anatomical advantages, OpenGL capture and scene smoke; verify focused rules, complete regression, assets and content. Keep GATE-14 partial until the 12th minigame and full gate criteria pass.",
       "evidence": ".agent/evidence/knockout-arena-minigame-v1.md; .agent/evidence/knockout-arena-1280x720.png; smoke, scene flow, full test suite and validators"
+    },
+    {
+      "id": "minigames.cooperative_expedition_v1",
+      "status": "complete",
+      "depends_on": [
+        "exploration.grove_slice",
+        "equipment.inventory_store_v1",
+        "minigames.knockout_arena_v1"
+      ],
+      "files": [
+        "scenes/minigames/cooperative_expedition.tscn",
+        "scripts/minigames/cooperative_expedition.gd",
+        "scripts/exploration.gd",
+        "tests/cooperative_expedition_smoke.gd",
+        "tests/scene_flow_smoke.gd",
+        "tools/capture_cooperative_expedition.gd",
+        "tools/generate_audio.py",
+        "assets/audio/expedition_start.wav",
+        "assets/audio/expedition_pulse.wav",
+        "assets/audio/expedition_clear.wav",
+        "assets/audio/manifest.json",
+        "Makefile",
+        ".agent/evidence/cooperative-expedition-minigame-v1.md",
+        ".agent/checkpoints/0068-cooperative-expedition-minigame.md"
+      ],
+      "acceptance": "Deliver a timed daily animal co-op expedition through three shrines, with a local AI companion and optional local two-player input, three difficulties, deterministic routes, cooperative progress, scoring, win/timeout, best record, quick replay and idempotent daily progression rewards. Integrate entry/return, Mosslight art, original deterministic audio, capture and scene smoke; run all twelve minigame smokes, full regression and content/asset validators. Keep GATE-14 in progress pending cross-catalog quality, competitive normalization where applicable, and balance evidence.",
+      "evidence": ".agent/evidence/cooperative-expedition-minigame-v1.md; .agent/evidence/cooperative-expedition-1280x720.png; focused smoke, scene flow, full test suite and validators"
     }
   ]
 }

@@ -15,3 +15,8 @@ Ordem obrigatória resumida de `PROJECT_SPEC.md`:
 13–15. Polimento, validação integral e distribuição.
 
 Fases não encerram nem substituem o Goal persistente.
+
+## Snapshot de execução
+
+- GATE-14 tem 12/12 minigames funcionais com evidência individual, smokes na suíte `make test` e integração de cena. Estado segue `IN_PROGRESS` até a revisão transversal de qualidade, competitividade e balanceamento (`.agent/evidence/gate-progress-audit-v13.md`).
+- As demais fases e gates da especificação integral permanecem ativos; executáveis e aceitação final ainda não estão concluídos.

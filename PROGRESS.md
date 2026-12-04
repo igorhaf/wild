@@ -246,3 +246,10 @@ Integrados seis amuletos emprestados e quatro estratos de nível real ao vetor c
 - Smoke verificou tutorial, ataque/dano/impulso, ring-out, vitória, derrota, empate, recorde, recompensa diária idempotente e replay. Captura OpenGL repetida duas vezes, SHA-256 idêntico, revisada visualmente; áudio original regenerado duas vezes com hashes idênticos.
 - `make test` passou com exit code 0, incluindo onze minigames no fluxo de cenas e validadores. `.agent/evidence/knockout-arena-minigame-v1.md`; checkpoint 0067.
 - GATE-14 parcial 11/12; falta Expedição Cooperativa Temporizada e a aceitação integral. Nenhum gate foi aprovado.
+
+## 2026-12-04 — Minigame 12/12: Expedição Cooperativa Cronometrada
+
+- Rota diária no Bosque Mosslight com três santuários para restaurar em tempo. Jogador pode levar o Moss Badger autônomo ou habilitar coop local de 2 jogadores; presença do parceiro acelera a interação. Três dificuldades, score, recorde, vitória/timeout, replay e recompensas diárias idempotentes.
+- Smoke focal cobriu seed diário, modo assistido, P1/P2, vitória, timeout, recorde e não duplicação de bônus. Entrada `J`, retorno Escape; fluxo de cena cobre doze minigames.
+- `make test` passou com os smokes dos doze minigames, regressão geral e validadores. Captura OpenGL repetida duas vezes, SHA-256 idêntico e revisada; três sons regenerados duas vezes com hashes idênticos. Evidência `.agent/evidence/cooperative-expedition-minigame-v1.md`; checkpoint 0068.
+- GATE-14 agora tem cobertura individual de 12/12, mas segue `IN_PROGRESS` até auditar requisitos transversais de competitividade, qualidade e balanceamento. Nenhum gate foi aprovado.

@@ -254,3 +254,10 @@ A execução AI-only de 100.224 jogos continua válida como baseline de sua pró
 - Tutorial, HUD, vitória/derrota/empate, recorde por criatura/dificuldade, replay, XP e tokens diários idempotentes, entrada `K` e retorno Escape. Três efeitos sonoros originais.
 - Import e áudio determinístico, smoke focal, fluxo das onze modalidades, captura OpenGL 1280×720 repetível e inspecionada, `make test` e validadores passaram. `.agent/evidence/knockout-arena-minigame-v1.md`; checkpoint 0067.
 - GATE-14 continua parcial em 11/12. Falta Expedição Cooperativa Temporizada e a validação global; nenhum gate aprovado.
+
+## 2026-12-04 — Minigame 12/12: Expedição Cooperativa Cronometrada
+
+- Rota diária determinística de Mosslight com três santuários sequenciais, quatro tipos de objetivo, barra de trabalho conjunto, tempo limite e pontuação. O companion Moss Badger acompanha a criatura selecionada e acelera a cooperação quando está perto.
+- Incluídos modo solo com parceiro IA e modo local para dois jogadores (P1 WASD/E; P2 setas/Enter), três dificuldades, vitória/retirada, recorde, replay e recompensas diárias idempotentes. Entrada `J`, retorno Escape, fundo Mosslight e três sons originais.
+- Corrigida a suíte de regressão para executar os 12 smokes de minigame. `make test` passou com fluxo de doze cenas, validadores de conteúdo/assets e unit tests; captura OpenGL repetível e revisada. `.agent/evidence/cooperative-expedition-minigame-v1.md`; checkpoint 0068.
+- GATE-14 agora tem 12/12 fatias com evidência. Permanece `IN_PROGRESS` até a revisão transversal de qualidade, competitividade e balanceamento; nenhum gate aprovado.

@@ -47,6 +47,9 @@ def update_manifest():
         (ROOT / "assets/audio/knockout_start.wav", "original energetic call for the animal ring-out arena"),
         (ROOT / "assets/audio/knockout_hit.wav", "original soft woody impact for a non-graphic animal strike"),
         (ROOT / "assets/audio/ring_out.wav", "original low descending cue for an animal leaving the ring"),
+        (ROOT / "assets/audio/expedition_start.wav", "original woodland chord for a cooperative animal expedition launch"),
+        (ROOT / "assets/audio/expedition_pulse.wav", "original gentle pulse while animals cooperate at a shrine"),
+        (ROOT / "assets/audio/expedition_clear.wav", "original bright seed chime for clearing a cooperative expedition shrine"),
         (ROOT / "assets/audio/treasure_found.wav", "soft original chime for discovered seed caches"),
         (ROOT / "assets/audio/precision_hit.wav", "short original ping for a seed target hit"),
     )
@@ -487,6 +490,54 @@ def ring_out():
     return [sample * (0.62 / peak) for sample in samples] if peak > 0.0 else samples
 
 
+def expedition_start():
+    """Warm layered woodland chord to begin a cooperative route."""
+    duration = 1.05
+    notes = ((0.0, 261.63), (0.18, 329.63), (0.36, 392.0), (0.6, 523.25))
+    samples = []
+    for i in range(int(RATE * duration)):
+        t = i / RATE
+        value = 0.0
+        for start, frequency in notes:
+            age = t - start
+            if 0.0 <= age < 0.55:
+                envelope = min(1.0, age * 48.0) * math.exp(-3.7 * age)
+                value += 0.15 * envelope * math.sin(2.0 * math.pi * frequency * age)
+        samples.append(value)
+    peak = max(abs(sample) for sample in samples)
+    return [sample * (0.62 / peak) for sample in samples] if peak > 0.0 else samples
+
+
+def expedition_pulse():
+    """Soft paired plucks that mark the partners working in sync."""
+    duration = 0.22
+    samples = []
+    for i in range(int(RATE * duration)):
+        t = i / RATE
+        envelope = math.exp(-15.0 * t)
+        tone = math.sin(2.0 * math.pi * 659.25 * t) + 0.45 * math.sin(2.0 * math.pi * 987.77 * t)
+        samples.append(0.18 * envelope * tone)
+    return samples
+
+
+def expedition_clear():
+    """Three rising bell tones for restoring a grove shrine."""
+    duration = 0.9
+    notes = ((0.0, 523.25), (0.18, 659.25), (0.38, 783.99))
+    samples = []
+    for i in range(int(RATE * duration)):
+        t = i / RATE
+        value = 0.0
+        for start, frequency in notes:
+            age = t - start
+            if 0.0 <= age < 0.48:
+                envelope = min(1.0, age * 90.0) * math.exp(-4.4 * age)
+                value += 0.17 * envelope * math.sin(2.0 * math.pi * frequency * age)
+        samples.append(value)
+    peak = max(abs(sample) for sample in samples)
+    return [sample * (0.6 / peak) for sample in samples] if peak > 0.0 else samples
+
+
 def treasure_found():
     """Soft, short bell chord for a successfully discovered grove cache."""
     duration = 0.82
@@ -594,6 +645,9 @@ if __name__ == "__main__":
     write_wav(ROOT / "assets/audio/knockout_start.wav", knockout_start())
     write_wav(ROOT / "assets/audio/knockout_hit.wav", knockout_hit())
     write_wav(ROOT / "assets/audio/ring_out.wav", ring_out())
+    write_wav(ROOT / "assets/audio/expedition_start.wav", expedition_start())
+    write_wav(ROOT / "assets/audio/expedition_pulse.wav", expedition_pulse())
+    write_wav(ROOT / "assets/audio/expedition_clear.wav", expedition_clear())
     write_wav(ROOT / "assets/audio/treasure_found.wav", treasure_found())
     write_wav(ROOT / "assets/audio/precision_hit.wav", precision_hit())
     write_wav(ROOT / "assets/audio/creature_impact.wav", impact())

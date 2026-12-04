@@ -1,6 +1,6 @@
 {
   "generator": "tools/generate_audio.py",
-  "generator_sha256": "3d39b89386e6ed00520b81fb0e2db2a7cb64b96308aadd58e161b4b9086bd23b",
+  "generator_sha256": "816b829ea074744b9a462c75fd9ec89b625d7191704b2e1d42d782f238bf758d",
   "version": "1.0",
   "date": "2026-12-04",
   "sample_rate_hz": 22050,
@@ -160,6 +160,27 @@
       "role": "original low descending cue for an animal leaving the ring",
       "sha256": "631e15b903af18ee0fe7280e053399c3fd766ff43e713bcf5851c6c492d11864",
       "size_bytes": 21212,
+      "source": "deterministic local synthesis; no external sample"
+    },
+    {
+      "path": "assets/audio/expedition_start.wav",
+      "role": "original woodland chord for a cooperative animal expedition launch",
+      "sha256": "ed4e34fcb22e982d9d5d2091829cf20992702cfd69c576171b9f07c48ba64ba1",
+      "size_bytes": 46348,
+      "source": "deterministic local synthesis; no external sample"
+    },
+    {
+      "path": "assets/audio/expedition_pulse.wav",
+      "role": "original gentle pulse while animals cooperate at a shrine",
+      "sha256": "062949904160c0cbfc0495d04c259b4ecbd7cc220a47b714d83d26473e3b3763",
+      "size_bytes": 9746,
+      "source": "deterministic local synthesis; no external sample"
+    },
+    {
+      "path": "assets/audio/expedition_clear.wav",
+      "role": "original bright seed chime for clearing a cooperative expedition shrine",
+      "sha256": "51dd991eae22850488b39fc0c4e215162b18fc67d56f26b62dfd321df03e2f58",
+      "size_bytes": 39734,
       "source": "deterministic local synthesis; no external sample"
     },
     {

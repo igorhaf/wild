@@ -170,6 +170,20 @@ func _run() -> void:
 	await process_frame
 	grove = current_scene
 	assert(grove != null and grove.name == "MosslightGrove", "Escape should return from ring-out to exploration")
+	var expedition_key := InputEventKey.new()
+	expedition_key.keycode = KEY_J
+	expedition_key.physical_keycode = KEY_J
+	expedition_key.pressed = true
+	grove._unhandled_input(expedition_key)
+	await process_frame
+	await process_frame
+	var expedition = current_scene
+	assert(expedition != null and expedition.name == "WildseedCooperativeExpedition" and expedition.tutorial_panel.visible, "J should enter the timed cooperative expedition tutorial")
+	expedition._unhandled_key_input(escape_key)
+	await process_frame
+	await process_frame
+	grove = current_scene
+	assert(grove != null and grove.name == "MosslightGrove", "Escape should return from the cooperative expedition")
 	var memory_key := InputEventKey.new()
 	memory_key.keycode = KEY_L
 	memory_key.physical_keycode = KEY_L
@@ -190,7 +204,7 @@ func _run() -> void:
 	await process_frame
 	arena = current_scene
 	assert(arena != null and arena.player_species_index == 1, "arena should restore the creature selected in exploration")
-	print("scene_flow_smoke: PASS (arena, exploration, eleven minigames, shared selection and arena portal)")
+	print("scene_flow_smoke: PASS (arena, exploration, twelve minigames, shared selection and arena portal)")
 	arena.ambience_player.stop()
 	arena.impact_player.stop()
 	arena.queue_free()

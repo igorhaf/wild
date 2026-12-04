@@ -27,6 +27,7 @@
     {"id":"arena.combat_lab_100k","depends_on":["arena.combat_lab"]},
     {"id":"minigames.survival_waves_v1","depends_on":["arena.survival_waves","exploration.grove_slice","equipment.inventory_store_v1"]},
     {"id":"minigames.creature_football_v1","depends_on":["exploration.grove_slice","equipment.inventory_store_v1","minigames.flag_capture_v1"]},
-    {"id":"minigames.knockout_arena_v1","depends_on":["exploration.grove_slice","equipment.inventory_store_v1","minigames.creature_football_v1"]}
+    {"id":"minigames.knockout_arena_v1","depends_on":["exploration.grove_slice","equipment.inventory_store_v1","minigames.creature_football_v1"]},
+    {"id":"minigames.cooperative_expedition_v1","depends_on":["exploration.grove_slice","equipment.inventory_store_v1","minigames.knockout_arena_v1"]}
   ]
 }
