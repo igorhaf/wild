@@ -24,6 +24,8 @@ var player_sprite: Sprite2D
 var rival_sprite: Sprite2D
 var player_hp := 100.0
 var rival_hp := 100.0
+var player_energy := 100.0
+var rival_energy := 100.0
 var player_species_index := 0
 var profile_path := "user://anima_wilds_profile.json"
 var profile_store
@@ -431,6 +433,48 @@ func _class_healing_amount(amount: float, stats: Dictionary) -> float:
 	return amount * multiplier
 
 
+func _energy_rules() -> Dictionary:
+	return combat_tuning.get("energy_system", {})
+
+
+func _special_energy_cost(team: String) -> float:
+	var cost := float(_energy_rules().get("special_cost", 30.0))
+	if team == "red" and ai_only_mode and not rival_team.is_empty():
+		var fighter: Dictionary = arena_roster[int(rival_team[0].fighter_index)]
+		if rival_class_fused:
+			cost *= float(_rival_class_fusion(fighter).get("resource_cost_multiplier", 1.0))
+	elif team == "blue" and class_fused:
+		cost *= float(_current_class_fusion().get("resource_cost_multiplier", 1.0))
+	return cost
+
+
+func _can_afford_special(team: String) -> bool:
+	return (player_energy if team == "blue" else rival_energy) + 0.000001 >= _special_energy_cost(team)
+
+
+func _spend_special_energy(team: String) -> bool:
+	if not _can_afford_special(team):
+		return false
+	var cost := _special_energy_cost(team)
+	if team == "blue":
+		player_energy = maxf(0.0, player_energy - cost)
+		_telemetry_add("blue_special_energy_spent", cost)
+	else:
+		rival_energy = maxf(0.0, rival_energy - cost)
+		_telemetry_add("red_special_energy_spent", cost)
+	return true
+
+
+func _tick_energy_resources(delta: float) -> void:
+	var rules := _energy_rules()
+	var maximum := float(rules.get("maximum_energy", 100.0))
+	var regeneration := float(rules.get("regeneration_per_second", 8.0)) * delta
+	if player_hp > 0.0:
+		player_energy = minf(maximum, player_energy + regeneration)
+	if rival_hp > 0.0 and ai_only_mode:
+		rival_energy = minf(maximum, rival_energy + regeneration)
+
+
 func _rival_class_stats_for_active_fighter() -> Dictionary:
 	var fighter: Dictionary = arena_roster[int(rival_team[0].fighter_index)]
 	return _rival_class_stats(fighter)
@@ -671,6 +715,7 @@ func _simulate_tick(delta: float, input_snapshot: Dictionary) -> void:
 	counter_window_timer = maxf(0.0, counter_window_timer - delta)
 	counter_attack_flash = maxf(0.0, counter_attack_flash - delta)
 	player_landing_timer = maxf(0.0, player_landing_timer - delta)
+	_tick_energy_resources(delta)
 	if guard_just_pressed and not ended and player_hp > 0.0 and player_hitstun_timer <= 0.0:
 		counter_window_timer = 0.14
 	_tick_player_jump(delta)
@@ -774,6 +819,7 @@ func _simulation_state_hash() -> String:
 	var red_fighter: Dictionary = arena_roster[int(rival_team[0].fighter_index)] if not rival_team.is_empty() else {}
 	var class_capacity: Dictionary = combat_tuning.get("class_attribute_capacity", {})
 	var creature_capacity: Dictionary = combat_tuning.get("creature_profile_capacity", {})
+	var energy_rules: Dictionary = _energy_rules()
 	var snapshot := {
 		"tick": simulation_tick,
 		"fighter": str(_current_fighter().id),
@@ -782,6 +828,7 @@ func _simulation_state_hash() -> String:
 			"red": [str(red_fighter.get("class_id", "")), str(red_fighter.get("class_partner_id", "")), str(red_fighter.get("element_id", "")), str(red_fighter.get("element_partner_id", "")), rival_class_fused, rival_element_fused]
 		},
 		"capacity_rules": [class_capacity_normalization_enabled, float(class_capacity.get("total_points", 15.0)), float(creature_capacity.get("total_points", 12.0))],
+		"energy": [_quantize_sim_value(player_energy), _quantize_sim_value(rival_energy), float(energy_rules.get("maximum_energy", 100.0)), float(energy_rules.get("regeneration_per_second", 8.0)), float(energy_rules.get("special_cost", 30.0))],
 		"combat_profiles": [
 			[float(blue_fighter.get("base_damage", 0.0)), float(blue_fighter.get("special_damage", 0.0)), float(blue_fighter.get("speed", 0.0)), float(blue_fighter.get("reach", 0.0))],
 			[float(red_fighter.get("base_damage", 0.0)), float(red_fighter.get("special_damage", 0.0)), float(red_fighter.get("speed", 0.0)), float(red_fighter.get("reach", 0.0))]
@@ -1271,7 +1318,7 @@ func _queue_ai_only_command() -> void:
 	var target_position := ai_only_rival_snapshot_position if target.node == rival else _combatant_position(target)
 	var attack_box := _make_melee_hitbox(player.position, player_facing, float(_current_fighter().reach), 56.0)
 	var distance := player.position.distance_to(target_position)
-	var observation := {"direction":target_position - player.position, "distance":distance, "in_attack_range":attack_box.intersects(_make_hurtbox(target_position)), "attack_ready":(player_attack_cd <= 0.0 and player_attack_flash <= 0.0) or combo_ready, "combo_ready":combo_ready, "special_ready":special_cd <= 0.0 and special_flash <= 0.0, "in_special_range":distance <= _special_range(), "projectile_ready":player_projectile_cd <= 0.0, "in_projectile_range":distance >= AI_PROJECTILE_MIN_RANGE and distance <= 370.0, "opponent_attacking":rival_attack_flash > 0.0, "opponent_recovering":rival_hitstun_timer > 0.0 or rival_knockdown_timer > 0.0, "tick":simulation_tick}
+	var observation := {"direction":target_position - player.position, "distance":distance, "in_attack_range":attack_box.intersects(_make_hurtbox(target_position)), "attack_ready":(player_attack_cd <= 0.0 and player_attack_flash <= 0.0) or combo_ready, "combo_ready":combo_ready, "special_ready":special_cd <= 0.0 and special_flash <= 0.0 and _can_afford_special("blue"), "in_special_range":distance <= _special_range(), "projectile_ready":player_projectile_cd <= 0.0, "in_projectile_range":distance >= AI_PROJECTILE_MIN_RANGE and distance <= 370.0, "opponent_attacking":rival_attack_flash > 0.0, "opponent_recovering":rival_hitstun_timer > 0.0 or rival_knockdown_timer > 0.0, "tick":simulation_tick}
 	var decision: Dictionary = ai_blue_agent.decide(observation)
 	_record_ai_decision("blue", "combat_action", _combatant_for_node(player), target, distance, ai_blue_agent, decision)
 	if bool(decision.ranged):
@@ -1298,7 +1345,7 @@ func _queue_ai_only_rival_command() -> void:
 		return
 	var combo_ready := _ai_rival_combo_ready()
 	var attack_available := (rival_attack_cd <= 0.0 and rival_attack_flash <= 0.0) or combo_ready
-	var special_available := rival_special_cd <= 0.0 and rival_attack_flash <= 0.0
+	var special_available := rival_special_cd <= 0.0 and rival_attack_flash <= 0.0 and _can_afford_special("red")
 	var projectile_available := rival_projectile_cd <= 0.0
 	if not attack_available and not special_available and not projectile_available:
 		return
@@ -1321,6 +1368,8 @@ func _queue_ai_only_rival_command() -> void:
 		_rival_ranged_attack()
 		return
 	if bool(decision.special) and special_available:
+		if not _spend_special_energy("red"):
+			return
 		var recovery_multiplier := float(_rival_class_fusion(fighter).recovery_multiplier) if rival_class_fused else 1.0
 		rival_special_cd = 4.0 * recovery_multiplier
 		rival_special_elapsed = 0.0
@@ -2902,7 +2951,9 @@ func _make_hurtbox(position: Vector2) -> Rect2:
 
 
 func _player_special() -> void:
-	if ended or player_hp <= 0.0 or player_hitstun_timer > 0.0 or special_cd > 0.0 or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding or counter_attack_flash > 0.0 or player_knockdown_timer > 0.0 or player_status_timers.has("stagger") or player_status_timers.has("interrupt") or player_status_timers.has("root") or player_status_timers.has("blind"):
+	if ended or player_hp <= 0.0 or not _can_afford_special("blue") or player_hitstun_timer > 0.0 or special_cd > 0.0 or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding or counter_attack_flash > 0.0 or player_knockdown_timer > 0.0 or player_status_timers.has("stagger") or player_status_timers.has("interrupt") or player_status_timers.has("root") or player_status_timers.has("blind"):
+		return
+	if not _spend_special_energy("blue"):
 		return
 	player_has_engaged = true
 	_telemetry_add("blue_special_starts", 1)
@@ -3261,6 +3312,7 @@ func _reset_match() -> void:
 		"blue_special_starts": 0,
 		"blue_special_hits": 0,
 		"blue_special_interruptions": 0,
+		"blue_special_energy_spent": 0.0,
 		"blue_projectile_starts": 0,
 		"blue_projectile_hits": 0,
 		"blue_damage": 0.0,
@@ -3271,6 +3323,7 @@ func _reset_match() -> void:
 		"red_special_starts": 0,
 		"red_special_hits": 0,
 		"red_special_interruptions": 0,
+		"red_special_energy_spent": 0.0,
 		"red_projectile_starts": 0,
 		"red_projectile_hits": 0,
 		"red_damage": 0.0,
@@ -3278,7 +3331,9 @@ func _reset_match() -> void:
 		"red_support_actions": 0
 	}
 	player_hp = 100.0
+	player_energy = float(_energy_rules().get("maximum_energy", 100.0))
 	rival_hp = float(rival_team[0].max_hp) if boss_challenge_mode and not rival_team.is_empty() else 100.0
+	rival_energy = float(_energy_rules().get("maximum_energy", 100.0))
 	player_has_engaged = false
 	berserker_stacks = 0
 	rival_berserker_stacks = 0
@@ -3461,6 +3516,12 @@ func _update_particles(delta: float) -> void:
 			particles[i] = particle
 
 
+func _special_hud_status() -> String:
+	if not _can_afford_special("blue"):
+		return "NEED ENERGY"
+	return "READY" if special_cd <= 0.0 else "%.1fs" % special_cd
+
+
 func _update_hud() -> void:
 	if combat_benchmark_fast_mode:
 		return
@@ -3490,9 +3551,9 @@ func _update_hud() -> void:
 	if loadout_label != null:
 		loadout_label.text = fusion_text
 		loadout_label.add_theme_color_override("font_color", _active_element_color())
-	cooldown_label.text = "DASH %s      ELEMENT BURST %s" % ["READY" if dash_cd <= 0.0 else "%.1fs" % dash_cd, "READY" if special_cd <= 0.0 else "%.1fs" % special_cd]
+	cooldown_label.text = "ENERGY %03d / %03d      DASH %s      ELEMENT BURST %s" % [int(player_energy), int(_energy_rules().get("maximum_energy", 100.0)), "READY" if dash_cd <= 0.0 else "%.1fs" % dash_cd, _special_hud_status()]
 	if dense_team_layout:
-		loadout_label.text = "%s  ·  DASH %s  ·  BURST %s" % [fusion_text, "READY" if dash_cd <= 0.0 else "%.1fs" % dash_cd, "READY" if special_cd <= 0.0 else "%.1fs" % special_cd]
+		loadout_label.text = "%s  ·  ENERGY %d  ·  DASH %s  ·  BURST %s" % [fusion_text, int(player_energy), "READY" if dash_cd <= 0.0 else "%.1fs" % dash_cd, _special_hud_status()]
 	var mode_button := ui.get_node_or_null("ArenaModeButton") as Button
 	if mode_button != null:
 		mode_button.text = _arena_mode_label()

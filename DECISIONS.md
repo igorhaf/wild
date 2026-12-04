@@ -17,3 +17,5 @@
 - Decisão: experimentar no runner AI-only um orçamento fixo de 15 pontos para os cinco ratings de classe, projetados por `bounded_water_filling` em 1–5.
 - Motivo: criar uma normalização determinística testável enquanto o orçamento multidimensional da especificação é desenvolvido a partir do combate real.
 - Limites: apenas ratings de classe; exclui atributos da criatura, energia, combos, passivos, sinergias e demais capacidades. É diagnóstico do laboratório, não modo competitivo nem regra pública. Métricas ainda mostram forte viés vermelho; sem aprovação de equilíbrio.
+
+- 2026-12-04 — Energia inicial do Element Burst: máximo 100, custo-base 30, regeneração 5/s. A recarga de 8/s anterior foi elevada demais frente ao cooldown de 4 s (recarregava praticamente todo o custo antes da próxima janela); 5/s cria consumo líquido quando o especial é repetido no cooldown. Parâmetro segue provisório: na matriz de 432 partidas não alterou o placar observado, portanto não é gate de balanceamento. A energia runtime não se confunde com orçamento competitivo total.

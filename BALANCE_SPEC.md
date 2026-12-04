@@ -10,6 +10,12 @@ As 12 classes agora têm efeitos especiais funcionais, e fusões de classe ativa
 
 A curva configurável agora segue a referência integral da especificação em `content/progression_rules.json`: `round(75 + 25L + 8L²)`, até o nível 100. A fórmula e os limiares exatos são testados. Recompensas por atividade, ritmo de progressão, abusos e equilíbrio entre PvE/PvP continuam sem avaliação e sem aprovação. Evidência: `.agent/evidence/progression-xp-curve-v1.md`.
 
-## Orçamento parcial de classe — protótipo de laboratório
+## Orçamentos parciais de capacidade — protótipo de laboratório
 
-O laboratório AI-only possui um experimento versionado de 15 pontos totais para ataque, defesa, mobilidade, controle e suporte, com ratings em 1–5. A projeção é determinística e preserva a soma. Essa sub-regra não constitui o orçamento competitivo da especificação: não cobre perfil de espécie/HP/dano/alcance, energia, recuperação, combos, invulnerabilidade, passivos ou sinergias. A matriz segue desequilibrada (168–120 em duelos e 91–53 em equipe, lado vermelho); não aprovar ou publicar regras competitivas a partir dessa amostra.
+O laboratório AI-only possui um orçamento de 15 pontos para os cinco ratings de classe e outro de 12 para dano base/especial, velocidade e alcance do perfil de criatura. A projeção é determinística e preserva as somas. Element Burst também usa energia de runtime, mas não a contabiliza no orçamento. O sistema permanece experimental: HP configurável, orçamento integrado, recuperação, combos, invulnerabilidade, passivos e sinergias ainda faltam. A matriz atual segue desequilibrada (179–109 em duelos e 95–49 em equipe, lado vermelho); não aprovar ou publicar regras competitivas a partir dessa amostra.
+
+## Capacidade parcial e economia de energia (2026-12-04)
+
+O laboratório acrescentou orçamento parcial de 15 pontos para os ratings de classe e 12 pontos para dano base/especial, velocidade e alcance da criatura; ambos usam bounded water-filling e ainda são somente AI-only. Element Burst ganhou energia de runtime: 100 máximo, 5/s e custo-base 30, com multiplicador de fusão, gasto bilateral, bloqueio por saldo, HUD e hash. A energia ainda não faz parte do orçamento total competitivo.
+
+A matriz ampliada e repetida teve 432/432 partidas completas, zero timeout e SHA-256 idêntico `e379509a7190ced9cf2d77d27b902d5e33ce3c765943e128bf7a23e5b55f5e91`. O placar diagnóstico permaneceu 179–109 em duelos e 95–49 em equipe para o vermelho; 41/144 espelhos divergiram. É evidência de execução, não de equilíbrio. HP/orçamento de energia, recuperação, DPS/combo, invulnerabilidade, cura, passivos/sinergias, modo competitivo do cliente e 100.000 combates continuam pendentes. Não aprovar ou publicar regras competitivas a partir desta amostra.

@@ -137,7 +137,7 @@ func _run() -> void:
 		"simulation": "fixed_60_hz",
 		"agent_seed": 2026,
 		"styles": CombatAgentScript.SUPPORTED_STYLES,
-		"loadout_sampling": "base_and_cyclic_class_element_fusions; team_support_base_loadouts; class_attribute_budget_normalized; creature_profile_budget_normalized; no_progression_or_secondary_system_budget",
+		"loadout_sampling": "base_and_cyclic_class_element_fusions; team_support_base_loadouts; class_attribute_budget_normalized; creature_profile_budget_normalized; runtime_energy_cost_and_regeneration; no_progression_or_remaining_capacity_budget",
 		"class_capacity_rule": {
 			"total_points": float(arena.combat_tuning.class_attribute_capacity.total_points),
 			"minimum_rating": float(arena.combat_tuning.class_attribute_capacity.minimum_rating),
@@ -153,6 +153,12 @@ func _run() -> void:
 			"normalization": str(arena.combat_tuning.creature_profile_capacity.normalization),
 			"attributes": arena.combat_tuning.creature_profile_capacity.attributes,
 			"scope": "partial_creature_combat_profile; excludes_energy_recovery_combos_invulnerability_passives_and_synergy_cost"
+		},
+		"energy_system": {
+			"maximum_energy": float(arena.combat_tuning.energy_system.maximum_energy),
+			"regeneration_per_second": float(arena.combat_tuning.energy_system.regeneration_per_second),
+			"special_cost": float(arena.combat_tuning.energy_system.special_cost),
+			"scope": "runtime_cost_and_regeneration; not_yet_part_of_total_capacity_budget"
 		},
 		"class_element_pair_coverage": _count_class_element_pairs(),
 		"classes": class_ids,

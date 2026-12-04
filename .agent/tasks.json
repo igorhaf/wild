@@ -960,6 +960,27 @@
       ],
       "acceptance": "Normalize base_damage, special_damage, speed and reach under a 12-point bounded-water-filling budget in the AI-only lab; validate roster-anchored ranges, exact sum, bounds and determinism; hash normalized profiles; rerun 432-bout matrix twice byte-identically and run make test. Keep the model partial and client competitive mode pending.",
       "evidence": ".agent/evidence/competitive-creature-profile-capacity-v1.md/json; .agent/evidence/ai-style-matrix-v1.md/json; make test"
+    },
+    {
+      "id": "arena.energy_economy_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.class_stat_runtime_v1",
+        "arena.combat_agent_styles_v3"
+      ],
+      "files": [
+        "scripts/arena.gd",
+        "content/combat_tuning.json",
+        "tools/run_ai_style_matrix.gd",
+        "tools/validate_content.py",
+        "tests/class_mechanics_smoke.gd",
+        ".agent/evidence/energy-economy-v1.md",
+        ".agent/evidence/energy-economy-v1.json",
+        ".agent/evidence/ai-style-matrix-v1.md",
+        ".agent/evidence/ai-style-matrix-v1.json"
+      ],
+      "acceptance": "Add configured energy maximum, regeneration and Element Burst cost; charge both player and red AI, prevent casts without energy, apply class-fusion cost modifiers, expose HUD/telemetry/hash state, and validate resource bounds. Verify smoke, full make test and the 432-bout lab twice byte-identically. Treat tuning and balance as provisional.",
+      "evidence": ".agent/evidence/energy-economy-v1.md/json; .agent/evidence/ai-style-matrix-v1.md/json; make test"
     }
   ]
 }

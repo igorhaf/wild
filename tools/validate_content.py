@@ -151,6 +151,10 @@ def main() -> None:
         assert attribute_range["minimum"] == min(observed_values), f"{attribute} capacity minimum must match roster data"
         assert attribute_range["maximum"] == max(observed_values), f"{attribute} capacity maximum must match roster data"
         assert attribute_range["minimum"] < attribute_range["maximum"]
+    energy_system = combat_tuning["energy_system"]
+    assert energy_system["maximum_energy"] > 0.0
+    assert 0.0 < energy_system["special_cost"] <= energy_system["maximum_energy"]
+    assert 0.0 < energy_system["regeneration_per_second"] <= energy_system["maximum_energy"]
 
     assert tournament_rules["schema_version"] == 1 and tournament_rules["rules_version"]
     assert tournament_rules["publication"] == "public_repository"

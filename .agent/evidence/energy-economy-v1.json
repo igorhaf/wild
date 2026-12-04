@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-04",
+  "maximum_energy": 100.0,
+  "regeneration_per_second": 5.0,
+  "base_special_cost": 30.0,
+  "fusion_cost_multiplier": "class_fusion.resource_cost_multiplier",
+  "blue_and_red_ai_enabled": true,
+  "hashed_state": true,
+  "telemetry": ["blue_special_energy_spent", "red_special_energy_spent"],
+  "matrix_sha256": "e379509a7190ced9cf2d77d27b902d5e33ce3c765943e128bf7a23e5b55f5e91",
+  "matrix_matches": 432,
+  "completed": 432,
+  "timeouts": 0,
+  "verification": {
+    "smoke": "pass",
+    "make_test": "pass",
+    "content_validator": "pass",
+    "repeat_runs_byte_identical": true
+  },
+  "balance_gate": "not_approved"
+}

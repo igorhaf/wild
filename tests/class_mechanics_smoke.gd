@@ -113,6 +113,31 @@ func _run() -> void:
 	arena.class_fused = true
 	assert(arena._special_range() > 300.0, "Elementalist and Sharpshooter should combine area and ranged special reach")
 	assert(is_equal_approx(arena._special_damage_multiplier(), 0.9), "Sharpshooter range should carry its damage tradeoff")
+	arena.class_fused = false
+	arena.player_hp = 100.0
+	arena.player_hitstun_timer = 0.0
+	arena.player_attack_flash = 0.0
+	arena.player_dash_animation_timer = 0.0
+	arena.player_guarding = false
+	arena.counter_attack_flash = 0.0
+	arena.player_knockdown_timer = 0.0
+	arena.player_status_timers.clear()
+	arena.special_cd = 0.0
+	arena.player_energy = 100.0
+	arena._player_special()
+	assert(is_equal_approx(arena.player_energy, 70.0) and arena.player_special_pending, "player Element Burst should spend its configured energy cost on start")
+	arena.player_special_pending = false
+	arena.special_flash = 0.0
+	arena.player_energy = 20.0
+	arena._player_special()
+	assert(is_equal_approx(arena.player_energy, 20.0) and not arena.player_special_pending, "insufficient energy should reject Element Burst without spending energy")
+	arena._tick_energy_resources(5.0)
+	assert(is_equal_approx(arena.player_energy, 45.0), "energy should regenerate at the configured rate and remain capped")
+	arena.player_energy = 99.0
+	arena._tick_energy_resources(1.0)
+	assert(is_equal_approx(arena.player_energy, 100.0), "energy regeneration must not exceed the configured maximum")
+	arena.rival_energy = 100.0
+	assert(arena._spend_special_energy("red") and is_equal_approx(arena.rival_energy, 70.0), "red-side AI specials should spend the same base energy cost")
 	print("class_mechanics_smoke: PASS (12 unique signatures; Warrior, Guardian, Assassin, Elementalist, Mystic, Healer, Summoner, Berserker, Illusionist, Controller, Sharpshooter, Shapeshifter)")
 	arena.ambience_player.stop()
 	arena.impact_player.stop()
