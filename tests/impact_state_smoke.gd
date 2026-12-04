@@ -28,7 +28,8 @@ func _run() -> void:
 	arena.rival_hp = 100.0
 	arena._damage_rival(13.0, 1.0, 0.2, "light")
 	assert(arena.hitstop_ticks_remaining == 3, "light impact should freeze combat for its configured three ticks")
-	assert(is_equal_approx(arena.rival_stagger_meter, 13.0), "resolved hit should add damage to the stagger meter")
+	var expected_defended_damage: float = 13.0 * arena._class_defense_multiplier(arena._rival_class_stats_for_active_fighter())
+	assert(is_equal_approx(arena.rival_stagger_meter, expected_defended_damage), "resolved hit should add post-defense damage to the stagger meter")
 	var paused_rival_stun: float = arena.rival_hitstun_timer
 	var paused_rival_attack: float = arena.rival_attack_flash
 	var player_position: Vector2 = arena.player.position
@@ -46,7 +47,7 @@ func _run() -> void:
 	arena.hitstop_ticks_remaining = 0
 	arena.player_air_height = 0.0
 	arena.player_jump_velocity = 0.0
-	arena.rival_stagger_meter = 23.0
+	arena.rival_stagger_meter = 24.1
 	arena.rival_hitstun_timer = 0.0
 	arena.rival_knockdown_timer = 0.0
 	arena.rival_recovery_invulnerability_timer = 0.0

@@ -125,6 +125,19 @@ def main() -> None:
     assert 0.5 <= knockdown["stagger_decay_per_second"] <= 5.0
     assert 0.4 <= knockdown["duration"] <= 1.2
     assert 0.1 <= knockdown["recovery_invulnerability"] <= 0.5
+    class_effects = combat_tuning["class_attribute_effects"]
+    assert class_effects["neutral_rating"] == 3.0
+    assert 0.0 <= class_effects["defense_damage_change_per_point"] <= 0.1
+    assert 0.0 <= class_effects["control_duration_change_per_point"] <= 0.1
+    assert 0.0 <= class_effects["support_healing_change_per_point"] <= 0.1
+    assert 0.5 <= class_effects["minimum_effect_multiplier"] <= 1.0
+    assert 1.0 <= class_effects["maximum_effect_multiplier"] <= 1.5
+    class_capacity = combat_tuning["class_attribute_capacity"]
+    assert class_capacity["normalization"] == "bounded_water_filling"
+    assert class_capacity["attributes"] == ["attack", "defense", "mobility", "control", "support"]
+    assert len(class_capacity["attributes"]) == len(set(class_capacity["attributes"]))
+    assert len(class_capacity["attributes"]) * class_capacity["minimum_rating"] <= class_capacity["total_points"] <= len(class_capacity["attributes"]) * class_capacity["maximum_rating"]
+    assert 1.0 <= class_capacity["minimum_rating"] < class_capacity["maximum_rating"] <= 5.0
 
     assert tournament_rules["schema_version"] == 1 and tournament_rules["rules_version"]
     assert tournament_rules["publication"] == "public_repository"

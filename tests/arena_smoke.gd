@@ -209,8 +209,8 @@ func _run() -> void:
 	arena._player_attack()
 	assert(arena.rival_hp == 100.0, "melee impact should wait through its species-specific windup")
 	arena._tick_player_attack_animation(0.13)
-	var expected_melee: float = float(arena._current_fighter().base_damage) * arena._class_attack_multiplier()
-	assert(is_equal_approx(arena.rival_hp, 100.0 - expected_melee), "melee strike should use roster damage and class attack rating")
+	var expected_melee: float = float(arena._current_fighter().base_damage) * arena._class_attack_multiplier() * arena._class_defense_multiplier(arena._rival_class_stats_for_active_fighter())
+	assert(is_equal_approx(arena.rival_hp, 100.0 - expected_melee), "melee strike should use attacker damage/attack and defender class defense ratings")
 	assert(arena.player_attack_cd > 0.0, "melee strike should start cooldown")
 	assert(arena.rival_hit_flash > 0.0, "rival should show damage feedback")
 	arena._update_fighter_animation(arena.player, arena.player_sprite, 0.0, 0.0)
@@ -263,6 +263,7 @@ func _run() -> void:
 	for mechanic in arena._active_class_mechanics():
 		if mechanic.id == "impact_surge":
 			expected_special += float(mechanic.bonus_damage)
+	expected_special *= arena._class_defense_multiplier(arena._rival_class_stats_for_active_fighter())
 	arena._player_special()
 	assert(arena.rival_hp == hp_before_special, "Element Burst should telegraph its channel before dealing damage")
 	arena._tick_player_special(arena.player_special_windup - 0.02)
@@ -333,7 +334,7 @@ func _run() -> void:
 	arena.player_attack_cd = 0.0
 	arena.player_attack_flash = 0.0
 	arena._player_attack()
-	var first_combo_damage: float = float(arena._current_fighter().base_damage) * arena._class_attack_multiplier()
+	var first_combo_damage: float = float(arena._current_fighter().base_damage) * arena._class_attack_multiplier() * arena._class_defense_multiplier(arena._rival_class_stats_for_active_fighter())
 	arena._tick_player_attack_animation(arena.player_attack_windup)
 	assert(is_equal_approx(arena.rival_hp, 100.0 - first_combo_damage) and arena.rival_hitstun_timer > 0.0, "first combo hit should apply full damage and hitstun")
 	var stunned_rival_position: Vector2 = arena.rival.position

@@ -898,6 +898,47 @@
       ],
       "acceptance": "Compare the same unevolved base AI-only duel and seed with individual level-1 and level-100 profiles plus a level-1 replay; require completed matches, identical telemetry/final hash, and explicitly report that competitive capacity normalization is not implemented.",
       "evidence": ".agent/evidence/progression-pvp-isolation-v1.md/json; make test"
+    },
+    {
+      "id": "arena.class_stat_runtime_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.class_signature_mechanics",
+        "arena.team_support_agent_v1",
+        "arena.combat_agent_styles_v3"
+      ],
+      "files": [
+        "scripts/arena.gd",
+        "content/combat_tuning.json",
+        "tools/validate_content.py",
+        "tests/class_mechanics_smoke.gd",
+        "tests/arena_smoke.gd",
+        "tests/impact_state_smoke.gd",
+        "tests/team_arena_smoke.gd",
+        ".agent/evidence/class-stat-runtime-v1.md",
+        ".agent/evidence/ai-style-matrix-v1.json"
+      ],
+      "acceptance": "Wire all five class ratings into real combat (attack, mobility, defense, control, support) with explicit validated tuning and bounded formulas; cover both sides and team healing with smokes; rerun deterministic 432-bout lab twice and full make test. Record resulting asymmetry without asserting balance or normalization.",
+      "evidence": ".agent/evidence/class-stat-runtime-v1.md; .agent/evidence/ai-style-matrix-v1.md/json; two make benchmark-styles runs; make test"
+    },
+    {
+      "id": "arena.class_capacity_normalizer_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.class_stat_runtime_v1",
+        "arena.combat_fusion_matrix_v1"
+      ],
+      "files": [
+        "content/combat_tuning.json",
+        "scripts/arena.gd",
+        "tools/run_ai_style_matrix.gd",
+        "tools/validate_content.py",
+        "tests/class_mechanics_smoke.gd",
+        ".agent/evidence/competitive-class-capacity-v1.json",
+        ".agent/evidence/ai-style-matrix-v1.json"
+      ],
+      "acceptance": "Apply deterministic bounded-water-filling normalization to the five class ratings under an explicit 15-point lab budget; include base/fused/support loadouts, hash the rule, verify bounds and exact sum, and repeat the 432-bout matrix byte-identically before/after cache optimization plus full make test. Mark the model partial and the production competitive mode/spec dimensions pending.",
+      "evidence": ".agent/evidence/competitive-class-capacity-v1.md/json; .agent/evidence/ai-style-matrix-v1.md/json; make test"
     }
   ]
 }

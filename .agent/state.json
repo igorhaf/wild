@@ -58,7 +58,9 @@
     "arena.ai_team_nearest_target_v1",
     "arena.team_target_trace_v1",
     "arena.ai_ranged_disengage_v1",
-    "progression.pvp_level_isolation_v1"
+    "progression.pvp_level_isolation_v1",
+    "arena.class_stat_runtime_v1",
+    "arena.class_capacity_normalizer_v1"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -73,8 +75,8 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0035-progression-pvp-level-isolation.md",
-  "next_action": "Define and validate an explicit competitive capacity budget from measured real combat dimensions (HP, energy, strength, speed, mobility, defense, reach, control, recovery, DPS, combo, invulnerability, healing, synergies and passives); stratify lab by XP/level/evolution/equipment/fusions under that budget; expand 2v2 decision traces and projectile counterplay; scale to at least 100,000 complete reproducible bouts. No balance or normalization gate approved.",
+  "last_checkpoint": "0037-class-capacity-normalizer.md",
+  "next_action": "Extend the experimental class-only budget into a validated capacity model covering all specified dimensions; implement energy if required, total cost for passives/synergies and power interactions, and a usable normalized competitive mode with borrowed loadouts. Stratify by level/evolution/equipment/fusions, investigate remaining red-side bias, and scale the complete reproducible laboratory to at least 100,000 bouts. No balance or full-normalization gate approved.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -131,7 +133,11 @@
     "make trace-team-target after ranged AI close-range disengage correction; repeat and compare trace JSON hash",
     "make benchmark-styles twice after ranged AI disengage correction; compare full 432-bout matrix hash",
     "make test after AI disengage behavior and decision trace serialization changes",
-    "make test on 2026-12-04: Godot import, eleven existing gameplay smokes, progression PvP level-isolation smoke, asset/provenance validation and content validation"
+    "make test on 2026-12-04: Godot import, eleven existing gameplay smokes, progression PvP level-isolation smoke, asset/provenance validation and content validation",
+    "make benchmark-styles twice after activating class defense/control/support effects: 432 complete bouts per run, byte-identical JSON SHA-256 51d0b16e8d81bcda8bfdd97ed6af8f882a7457051d41abb745e586b11f0fcb76",
+    "make test after class defense/control/support runtime integration: Godot import, twelve gameplay smokes, asset/provenance and content validators passed",
+    "make benchmark-styles twice under 15-point class-stat normalization; byte-identical reports (SHA-256 9ec17d755b0945055e6e12dbe9ecdcba7a8b1320cd8eb870753dd9f5428b54dc); second run used cached projections",
+    "make test after class-capacity normalization and hash/cache integration: import, twelve gameplay smokes, asset/provenance and content validators passed"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -238,7 +244,13 @@
     "make test after ranged AI disengage fix: Godot import, eleven gameplay smokes, asset/provenance and content validators",
     "progression_pvp_isolation_smoke: level-1 replay and level-100 profile match produced identical telemetry and final hash c3e68200b6512acb7e0f0753fc75ae06f985c5588fa8b33d4bf812e3f50261f4",
     "make test on 2026-12-04: Godot import, all twelve gameplay smokes, asset/provenance and content validators passed",
-    "Focused progression_pvp_isolation_smoke and full make test rerun after resource cleanup: pass without the earlier ObjectDB exit warning"
+    "Focused progression_pvp_isolation_smoke and full make test rerun after resource cleanup: pass without the earlier ObjectDB exit warning",
+    "class_mechanics_smoke: real active defender mitigation, blue/red control-duration scaling, healer-class team support scaling, bounded attribute formulas and existing class signatures",
+    "AI combat matrix after class-stat runtime: 432/432 complete, zero timeouts; duels red 168–120, teams red 92–52; repeated report SHA-256 51d0b16e8d81bcda8bfdd97ed6af8f882a7457051d41abb745e586b11f0fcb76; diagnostic only",
+    "make test after class-stat runtime: import, all twelve gameplay smokes, asset/provenance and content validation passed",
+    "competitive class budget smoke: bounded water-filling preserves exact 15-point sum with every rating in [1,5]",
+    "AI matrix class-budget metadata in state hash; base/fused/support loadouts normalized; 432/432 complete twice, SHA-256 9ec17d755b0945055e6e12dbe9ecdcba7a8b1320cd8eb870753dd9f5428b54dc",
+    "make test after class-only budget runner integration: all twelve gameplay smokes and both validators passed"
   ],
   "tests_failed": [
     "Transient GDScript type inference errors, canonical fusion-name key mismatch, evolution level mismatch and autoload identifier resolution in --script were corrected; all final make test checks passed.",
@@ -268,7 +280,9 @@
     "First expanded fusion matrix run failed its base class-element sample-count assertion because fusion records entered the base-pair ID set; scoped that set to base rows and reran successfully. Earlier test suite and final benchmark both pass.",
     "Initial team-support verification found that first-load matches had empty telemetry; initialized telemetry in arena startup. A later smoke extension hit GDScript type inference on a hash local; annotated String explicitly. Final focused smoke and full make test passed.",
     "Initial team target trace script could not infer types for aggregate health values; explicit float annotations fixed it before final deterministic trace runs.",
-    "Decision trace compaction initially attempted to append packed arrays to a TypedArray[Dictionary], producing runtime type-validation errors; trace storage changed to an untyped Array and the final repeated trace runs passed."
+    "Decision trace compaction initially attempted to append packed arrays to a TypedArray[Dictionary], producing runtime type-validation errors; trace storage changed to an untyped Array and the final repeated trace runs passed.",
+    "First full test pass after enabling class stats exposed raw-damage assumptions in arena, stagger and team KO fixtures; assertions were updated to include defender mitigation and one-shot fixture damage. Focused and subsequent full make test passed.",
+    "Initial class-stat runtime matrix exposed stale expected raw damage/stagger and KO fixture values; updated assertions to include defender mitigation, then focused/full suites passed. One control smoke fixture temporarily retained Controller on the defender; restored its class before subsequent impact checks."
   ],
   "evidence": [
     ".agent/evidence/arena-smoke-test.md",
@@ -382,7 +396,16 @@
     ".agent/evidence/ai-team-nearest-target-trace-v1.json",
     ".agent/evidence/progression-pvp-isolation-v1.md",
     ".agent/evidence/progression-pvp-isolation-v1.json",
-    ".agent/logs/progression-pvp-isolation-smoke.log"
+    ".agent/logs/progression-pvp-isolation-smoke.log",
+    ".agent/evidence/class-stat-runtime-v1.md",
+    ".agent/evidence/ai-style-matrix-v8.md",
+    ".agent/checkpoints/0036-class-stat-runtime.md",
+    ".agent/evidence/competitive-class-capacity-v1.md",
+    ".agent/evidence/competitive-class-capacity-v1.json",
+    ".agent/evidence/ai-style-matrix-v9.json",
+    ".agent/evidence/ai-style-matrix-v9.md",
+    ".agent/evidence/ai-style-matrix-v8.md",
+    ".agent/checkpoints/0037-class-capacity-normalizer.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -411,7 +434,9 @@
     "Long-range projectile has 411/419 hits in only 24 n=24 agent bouts; this high observed hit rate calls for counterplay and larger sampling. 29/144 mirror divergences remain; team-support behavior, progression-stratified team scenarios and 100,000 full bouts remain pending. No balance gate.",
     "The 2v2 AI diagnostic shifted from blue-side 102–42 wins to red-side 95–49 after red target selection began tracking the nearest active opponent; the underlying asymmetry is unresolved and no balance gate is approved.",
     "After fixing long-range red-side close-range disengagement, the full 2v2 AI matrix still shows a strong red-side win advantage (96–48); no cause or balance approval established.",
-    "Competitive capacity normalization remains undefined and unimplemented. Level-isolation evidence only covers an unevolved Ember Fox vs Moss Badger AI-only base duel; no conclusion for evolution, gear, fusions, teams or human PvP."
+    "Competitive capacity normalization remains undefined and unimplemented. Level-isolation evidence only covers an unevolved Ember Fox vs Moss Badger AI-only base duel; no conclusion for evolution, gear, fusions, teams or human PvP.",
+    "Class effects changed the matrix materially but did not resolve the side advantage: current diagnostic duels have 168 red/120 blue wins; teams 92 red/52 blue. Coefficients are provisional and no normalization or balance gate is approved.",
+    "Class-only 15-point lab normalization does not cover the specification capacity model or production competitive mode. Despite normalization, current AI duels favor red 168–120 and teams red 91–53; no balance gate approved."
   ],
   "blockers": [],
   "content_version": "0.1.0",
@@ -468,8 +493,8 @@
     ".agent/evidence/arena-boss-crowned-rootback-phase-1-1280x720.png": "e99e99bb0e97d4d08f83591fa69b7638741dbbb41d7e222ff3e567c5792d3aca",
     ".agent/evidence/arena-free-training-1280x720.png": "0d09a84770ae3ece1336598b9c9a9d1eb4b7645f47233f9d2dffc7997649e98b",
     ".agent/evidence/arena-coop-boss-1280x720.png": "35b51b97934f4cdf844418ceb3feedfd67957956478134c116411a05e24748d3",
-    "scripts/arena.gd": "03afc884022c412ef7ebb63b9d50d246fabfad16d8106d898c9ec2075e0b78b3",
-    "tests/team_arena_smoke.gd": "a21967e3cec7fb0c137791083ffe79fc6e1b5e5db84a60faeb8d23a47d817bdd",
+    "scripts/arena.gd": "2d6e43671dddfe9e293fd05e40fce26605de3e97aefe1cd69a1f62ebff21d5e2",
+    "tests/team_arena_smoke.gd": "225ee33217a3393cc03a87bf6e765da0e5ee217697ca4265cd89ea1c5714c317",
     ".agent/evidence/cooperative-rootback-boss.md": "573184d7c13c02f4ff9bf09401ae5a75712b0f0ae16bcc53cf8e5f312c3ea2d5",
     "content/tournament_rules.json": "03db558c179896f884250b557f63127c48636ec07c7408c50d8693292a130af4",
     "scripts/tournament_bracket.gd": "e1834a2dad367e88611c90de4e7717ec0c2ec52e19eb9452067d1ad0155675a0",
@@ -494,23 +519,23 @@
     ".agent/checkpoints/0022-ai-mirror-tick-snapshots.md": "0a5170d1c8bc546c066f9f21adabcaab3e684810e46a6e5208de935c22e140f9",
     ".agent/checkpoints/0023-ai-attack-event-trace.md": "2b16ab49fefab404c6ff0a0f148700ba978758dc889e1fff179ba308987f7ec8",
     "scripts/combat_agent.gd": "ee264bf42253a66ebbac82f506c1852efec4c175b597b37f51abf0070f830014",
-    "tools/run_ai_style_matrix.gd": "985886bcd980fccdd2bc3b64d9e2b1c6e2ef109561ec7e4cd288dd27b7772b4b",
-    ".agent/evidence/ai-style-matrix-v1.json": "bd173e66533b691fa18a07814fb0fec7d4b05b0785c140edcc279aed44928118",
-    ".agent/evidence/ai-style-matrix-v1.md": "6644ad41c65768d21023e77d96222d284245d3c3e6756bfa89886ace78801428",
+    "tools/run_ai_style_matrix.gd": "0e23d768c10df7f9019f5af0bfe14d6437f460f5be02adc029abfa0055d86488",
+    ".agent/evidence/ai-style-matrix-v1.json": "9ec17d755b0945055e6e12dbe9ecdcba7a8b1320cd8eb870753dd9f5428b54dc",
+    ".agent/evidence/ai-style-matrix-v1.md": "87cc92fd5d6eb2a0b077384647098b58ba457ca330e0a6fbfcaa50a5e6f01291",
     ".agent/checkpoints/0024-combat-agent-styles.md": "39fa8f5c6d7ef7e711f468a0ec5a9cbb8923bf6b91c9a83c33ae423bb679790b",
-    "IMPLEMENTATION.md": "77778c9f9817b4f5bba1bf08f659b9ba7cba1f1c3e93b8a88ac942742811989f",
-    "PROGRESS.md": "9688606744a2b45c1e1a57fadbf44a5a409f9ad9f38fddd628a77589c2f2a215",
-    "RESUME.md": "4ba7e69170f893452f97de26bd48dfe51173029dc9afda1523294faf853a0928",
-    ".agent/tasks.json": "6579a5cf54c3cf0631c42713f4ea50dd4939375cb2fa925bdd3e10fd9c9bb0a0",
+    "IMPLEMENTATION.md": "b10a0e819746f32eb71259f62a87556e9d31cad7baf5a981044cb72980c80f0e",
+    "PROGRESS.md": "401f595354e6eae855fce63d93ba4201f1db22250e1a7560c03657fa91eb87c2",
+    "RESUME.md": "598e233ffae61ad02d4474591adb06b5bf93e9d550189cc7c82aaee39ddb10e3",
+    ".agent/tasks.json": "6a49082dd4029d7add23961a2d67ce5e4d86cd72ad5403d7c4305ff5482eb89c",
     ".agent/checkpoints/0025-combat-agent-styles-v2.md": "06b349a0a5d0709a28a8760b5073629ae8e2a9a92db8cd31b50a79f4df8c907c",
-    ".agent/logs/ai-style-matrix.log": "1ddf29cd03b6b62f25961910ba667f6edea8d200aedbbc10c42ced77e9c0c6f0",
+    ".agent/logs/ai-style-matrix.log": "eee0df4ead27c4d96a13e9018111db7c666f21b8a10625c3b387bc618873569e",
     ".agent/checkpoints/0026-combat-agent-class-element-lab.md": "38a8a50a08439edff38b8918993c7dba8646ecdab5cd94e30401dc7807645d01",
     ".agent/checkpoints/0027-combat-agent-fusion-lab.md": "50b1d87eb6cc52818cb03f9aab24a26fd30388b21ce0ca94d7584a22e6d099be",
     "content/progression_rules.json": "cfad57c81e64471f7ce7aa96e39f29f981300ac7454caafc8681c9a1c99e8ded",
     "scripts/profile_store.gd": "3578648a52e227da056febaf372e1794b1c2f9a6c15a34670cff1b8a3d1cdb6f",
-    "tests/arena_smoke.gd": "bcb56e8d9541efe9ea712e400ebdd1361698a598515c8e8cc180656ef55512a5",
-    "tools/validate_content.py": "835ba3a11dd6a87a3343d43b67e317e7fa141701aff10a8d70018fae5828bb7c",
-    "BALANCE_SPEC.md": "e00e96bc853f7242d145fb275d86fe22be5e9f765f96a180cea1ad9e1b7d9bf4",
+    "tests/arena_smoke.gd": "df0e76ca9d7b300b2b71de2cf8c8584bb8d2947c6c670dc02a1868a65c881ea6",
+    "tools/validate_content.py": "a881001cbffcde150d7d53f15f5dab5700d9c8bb7f6f7a7573f09b86895abc73",
+    "BALANCE_SPEC.md": "3e5951c16e7e368211cf4f22897ef88834e1588056d8f2d4274984731805e4f6",
     ".agent/evidence/progression-xp-curve-v1.md": "1a78ec20521c4d304dd3376e4ea04061d705f5764d68987fad3416537380ac46",
     ".agent/checkpoints/0028-progression-xp-curve.md": "1258b24f26e7cd115db8134b4aaab2936ee33136676bc517722ae548a30847fe",
     ".agent/checkpoints/0029-long-range-projectile-lab.md": "e8cf8812fd37a8b76c6f9ac5980959989062b2ba0672c8767dc4a74543ae9bd5",
@@ -518,11 +543,27 @@
     ".agent/evidence/ai-team-nearest-target-trace-v1.json": "e2ca274c0b417af9ef7443eed999de4f5fd1e1b3249dabb0d18f5b36d00cc13a",
     "tests/progression_pvp_isolation_smoke.gd": "144b5cca94a3896ec3519d673e1777f8027f8481fe47f99b2b080abfcb8f85b1",
     "Makefile": "3421b6e4a443b035e2f64990030a723f84f44681d2fab413497b6082209a06a9",
-    ".agent/evidence/progression-pvp-isolation-v1.json": "52908af3c9ffc59ad8874db000de19dfed052379daafd1aff142f3f827ae3e19",
+    ".agent/evidence/progression-pvp-isolation-v1.json": "d56b25292571363e6fb879599447963dff102cbb996fdc1d8f87ee9286b81d56",
     ".agent/evidence/progression-pvp-isolation-v1.md": "3ae274c3311ceef5e453915a30255fea4c52670b7326344cca971d871c55f832",
-    ".agent/logs/progression-pvp-isolation-smoke.log": "44ebd76f9c5965d71e17affcc111b9b194fe3fb7fdc501a2fd07001d22bbcdc5",
-    ".agent/checkpoints/0035-progression-pvp-level-isolation.md": "ea0fb37eed682d018685bb2bb06de1aa85dfa7b7714af7756316e599af4fe021",
-    "tests/progression_pvp_isolation_smoke.gd.uid": "c2a539ec6e1c128b738874d1eb25e0caf872004c8346d3f1e8dbf96cb21ec29f"
+    ".agent/logs/progression-pvp-isolation-smoke.log": "52ea768135117e20d92a37760953bb8e9b9b275d17eae64b4f5ef00f6ccdf914",
+    ".agent/checkpoints/0035-progression-pvp-level-isolation.md": "fa12ac370a27d3cb7f298d80dd179ff3fa1067aa4bffb86175df829bc70892cf",
+    "tests/progression_pvp_isolation_smoke.gd.uid": "c2a539ec6e1c128b738874d1eb25e0caf872004c8346d3f1e8dbf96cb21ec29f",
+    "content/combat_tuning.json": "9b6f5ebae0e8e931154c3ffa763474bbcfaa5722f284e5ad5bb74283a7137dc5",
+    "tests/class_mechanics_smoke.gd": "84e940b47d7d9ed4be57ef5befc4f19b1ed595aa856d4800005df7dde4553443",
+    "tests/impact_state_smoke.gd": "b9dee8876793ae987c6b4dde86bd0d69ee79b7bcb56cf8620dc6139b2cee7602",
+    ".agent/evidence/class-stat-runtime-v1.md": "600577a07962e739f1edc75828fd4a4d296bf898193e06a04678ffb55957e2e0",
+    ".agent/evidence/ai-style-matrix-v8.md": "62a9f71ca21c7b636aece930c0f39b7ee971c65a8b2f0a83faef49396891b513",
+    ".agent/checkpoints/0036-class-stat-runtime.md": "99c1ec796945dbe62d7df896c85cd78f2f241e8373c3b2569b3d9d50a36156d7",
+    ".agent/logs/arena-smoke.log": "e11b9987f9f80eb27525a250a76cf6ebf4ca3d424a3d78c080c55d3331f0bdf9",
+    ".agent/logs/impact-state-smoke.log": "24329bb733be194cf72bfd14e9faa8146584fee074ee2f9664a3b6ba99af1380",
+    ".agent/logs/team-arena-smoke.log": "a94cd6c7083c419d3e2ea20dcec4e79a8c9a3a34d93120827f00871d8d0ec47f",
+    ".agent/logs/class-mechanics-smoke.log": "380e0d9b20b8027d8b38ae5c3e27f0743766a38009208e41d6b627e84532cb52",
+    ".agent/evidence/competitive-class-capacity-v1.json": "29e6adaf26fdff153ca0894a6f11891b9a159f280bb6125d36b90b58139fde27",
+    ".agent/evidence/competitive-class-capacity-v1.md": "12c8d860d05a9b60dbfc8b87e5ad7bd2c87060357b3761b14dfe06c8d48854aa",
+    ".agent/evidence/ai-style-matrix-v9.json": "51d0b16e8d81bcda8bfdd97ed6af8f882a7457051d41abb745e586b11f0fcb76",
+    ".agent/evidence/ai-style-matrix-v9.md": "db7e18750edff64e67c06814f9f7b05f41bd769a2b0dd310858f232809b56b8f",
+    ".agent/checkpoints/0037-class-capacity-normalizer.md": "d01e71d62e9fc27ab11942d2a975f02d5481793ce2998ab36e2f287ebb9e03bd",
+    "DECISIONS.md": "e625ae87bd724fe0b454c8b237b2058901c59ea5d6e6ca336318af7ff7560503"
   },
   "last_implementation_commit": "f81b48a"
 }

@@ -13,5 +13,20 @@
     "stagger_decay_per_second": 2.0,
     "duration": 0.72,
     "recovery_invulnerability": 0.24
+  },
+  "class_attribute_effects": {
+    "neutral_rating": 3.0,
+    "defense_damage_change_per_point": 0.04,
+    "control_duration_change_per_point": 0.05,
+    "support_healing_change_per_point": 0.05,
+    "minimum_effect_multiplier": 0.8,
+    "maximum_effect_multiplier": 1.2
+  },
+  "class_attribute_capacity": {
+    "total_points": 15.0,
+    "minimum_rating": 1.0,
+    "maximum_rating": 5.0,
+    "normalization": "bounded_water_filling",
+    "attributes": ["attack", "defense", "mobility", "control", "support"]
   }
 }

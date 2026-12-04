@@ -1,33 +1,29 @@
-# Laboratório AI-only com fusões, equipes e recuo de longa distância v8
+# Matriz AI-only com orçamento parcial de classe v10
 
 Data: 2026-12-04
-Implementação: `1e9884d`
 Relatório: `ai-style-matrix-v1.json`
-SHA-256: `bd173e66533b691fa18a07814fb0fec7d4b05b0785c140edcc279aed44928118`
+SHA-256: `9ec17d755b0945055e6e12dbe9ecdcba7a8b1320cd8eb870753dd9f5428b54dc`
 
-## Carga verificada
+## Orçamento aplicado no laboratório
 
-Matriz determinística em 60 Hz com 12 estilos. Duelos 1v1 de loadouts-base/fundidos: 288 combates; equipes AI-only 2v2 com suporte: 144 combates (12 estilos × 6 pares × 2 orientações). Total: **432/432 completos, zero timeout**. A matriz de equipe inclui todas as 12 classes e 12 elementos. Duas execuções foram byte-idênticas.
+O runner aplica projeção determinística `bounded_water_filling` aos atributos `attack`, `defense`, `mobility`, `control` e `support`: soma exata de 15 pontos, rating mínimo 1 e máximo 5. O mesmo caminho normaliza classes-base, fusões e provedores de suporte. A regra e o limite entram no hash do estado. Smoke e validator verificam soma, limites e esquema.
 
-## Resultado e alertas
+Este orçamento é parcial. Não normaliza HP/perfil de espécie, energia (que ainda não existe), força/dano base, alcance, recuperação, potencial de combo, invulnerabilidade, passivos, sinergias ou custo total de poderes. Não está ligado a um modo competitivo do cliente nem às regras públicas do torneio.
 
-- Duelos: 115/144 pares espelhados invariantes, 29 divergentes.
-- Equipes: 44/72 resultados espelhados trocaram vencedor de lado; 28/72 mantiveram o lado vencedor.
-- Vitórias 2v2: 48 azuis, 96 vermelhas — vantagem vermelha forte e não explicada.
-- Telemetria 2v2: 167 ações de suporte, 1.990,415184 HP curados.
-- Projéteis long range no recorte n=24 anterior: 419 disparos/411 acertos (98,1%); diagnóstico insuficiente para tuning.
+## Amostra e resultado diagnóstico
 
-## Correção observada
+Matriz a 60 Hz com 12 estilos: 288 duelos base/fundidos e 144 lutas 2v2, total **432/432 concluídas e zero timeout**. Inclui 66 fusões de classe e 66 elementais.
 
-Trace por decisão revelou que o líder vermelho só consultava movimento quando a hitbox corpo a corpo não alcançava o alvo. A política `long_range` portanto não recuava quando o alvo entrava abaixo de 145 unidades, se a hitbox melee já intersectava. Agora o líder vermelho executa o recuo da política nesta faixa; limite mínimo usa `AI_PROJECTILE_MIN_RANGE`. A telemetria de decisão está desligada por padrão e habilitada apenas pelo runner de trace.
+- Duelo: 168 vitórias vermelhas / 120 azuis; 112/144 pares laterais invariantes, 32 divergentes.
+- Equipe: 91 vitórias vermelhas / 53 azuis; 48/72 espelhos mudaram o lado vencedor.
+- Suporte: 177 ações e 2.046,621754 HP curados.
+- Long range nas 24 lutas amostradas: 419/432 projéteis acertaram (96,99%).
+- Detector: 26 intervalos marginais de classe fora de 50%; 32 divergências laterais. Amostras pequenas, bots e um orçamento incompleto não demonstram equilíbrio humano.
 
-No trace do par espelhado Ember/River Otter, azul ainda venceu ambas. O vermelho passou de 2 para 6 disparos no primeiro confronto após a correção, e registrou 89/67 decisões de recuo nos dois lados espelhados; no segundo o vermelho continuou com 7 disparos. Em toda a matriz 2v2, o agregado passou de 49–95 para 48–96, variação pequena e sem explicação da vantagem geral. Isso valida comportamento de recuo em dois cenários; não prova equilíbrio.
+Duas execuções, antes/depois do cache de normalização, produziram JSON byte-idêntico e SHA-256 igual. O cache não alterou resultados. A vantagem vermelha permanece forte; nenhum ajuste foi feito para forçar paridade.
 
-## Testes e evidências
+## Verificação e limites
 
-- `make benchmark-styles` duas vezes: 432/432 completos, saída idêntica com SHA-256 acima.
-- `make trace-team-target` duas vezes: trace idêntico, SHA-256 `e2ca274c0b417af9ef7443eed999de4f5fd1e1b3249dabb0d18f5b36d00cc13a`. Ambos os confrontos completam; trace registra decisão real, alvo, direção, run, ação e estado RNG.
-- `make test`: PASS — import Godot, onze smokes de gameplay, validadores de assets/proveniência e conteúdo.
-- Trace: `.agent/evidence/ai-team-nearest-target-trace-v1.json` e `.md`.
+`make benchmark-styles` repetido: 432/432, saída idêntica. `make test`: PASS — import Godot, 12 smokes de gameplay, validação de assets/proveniência e conteúdo. Nenhum gate de normalização total, equilíbrio, multiplayer ou distribuição aprovado.
 
-As 100.000 lutas, progressão estratificada, explicação da vantagem vermelha, validação humana e todos os gates seguem pendentes. Nenhum gate de equilíbrio foi aprovado.
+O relatório de efeitos de classe sem orçamento foi preservado em `ai-style-matrix-v9.md/json`; a versão pré-efeitos permanece em `ai-style-matrix-v8.md`.

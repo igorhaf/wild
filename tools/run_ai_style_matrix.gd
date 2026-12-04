@@ -26,6 +26,7 @@ func _run() -> void:
 	var arena = load("res://scenes/arena.tscn").instantiate()
 	arena.telemetry_enabled = false
 	arena.combat_benchmark_fast_mode = true
+	arena.class_capacity_normalization_enabled = true
 	arena.set_process(false)
 	arena.set_physics_process(false)
 	root.add_child(arena)
@@ -136,7 +137,15 @@ func _run() -> void:
 		"simulation": "fixed_60_hz",
 		"agent_seed": 2026,
 		"styles": CombatAgentScript.SUPPORTED_STYLES,
-		"loadout_sampling": "base_and_cyclic_class_element_fusions; team_support_base_loadouts; no_progression",
+		"loadout_sampling": "base_and_cyclic_class_element_fusions; team_support_base_loadouts; class_attribute_budget_normalized; no_progression_or_creature_stat_budget",
+		"class_capacity_rule": {
+			"total_points": float(arena.combat_tuning.class_attribute_capacity.total_points),
+			"minimum_rating": float(arena.combat_tuning.class_attribute_capacity.minimum_rating),
+			"maximum_rating": float(arena.combat_tuning.class_attribute_capacity.maximum_rating),
+			"normalization": str(arena.combat_tuning.class_attribute_capacity.normalization),
+			"attributes": arena.combat_tuning.class_attribute_capacity.attributes,
+			"scope": "partial_class_attributes_only; excludes_creature_combat_profile_energy_passives_and_synergy_cost"
+		},
 		"class_element_pair_coverage": _count_class_element_pairs(),
 		"classes": class_ids,
 		"elements": element_ids,

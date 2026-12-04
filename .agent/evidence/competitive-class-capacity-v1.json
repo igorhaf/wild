@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "status": "partial_lab_normalization_only",
+  "rule": {
+    "attributes": [
+      "attack",
+      "defense",
+      "mobility",
+      "control",
+      "support"
+    ],
+    "maximum_rating": 5.0,
+    "minimum_rating": 1.0,
+    "normalization": "bounded_water_filling",
+    "scope": "partial_class_attributes_only; excludes_creature_combat_profile_energy_passives_and_synergy_cost",
+    "total_points": 15.0
+  },
+  "matrix_sha256": "9ec17d755b0945055e6e12dbe9ecdcba7a8b1320cd8eb870753dd9f5428b54dc",
+  "bouts": {
+    "total": 432,
+    "completed": 432,
+    "unresolved": 0,
+    "duels": 288,
+    "teams": 144
+  },
+  "duel_win_counts": {
+    "red": 168,
+    "blue": 120
+  },
+  "team_win_counts": {
+    "red": 91,
+    "blue": 53
+  },
+  "team_support": {
+    "blue_wins": 53,
+    "completed": 144,
+    "healing": 2046.6217540128,
+    "matches": 144,
+    "red_wins": 91,
+    "support_actions": 177,
+    "timeouts": 0
+  },
+  "duel_side_mirrors": {
+    "invariant": 112,
+    "divergent": 32
+  },
+  "team_mirror_side_flip_count": 47,
+  "class_fusion_coverage": 66,
+  "element_fusion_coverage": 66,
+  "full_spec_dimensions_missing": [
+    "creature HP/profile",
+    "energy",
+    "base damage/strength",
+    "reach",
+    "recovery",
+    "combo potential",
+    "invulnerability",
+    "passives",
+    "synergies and total power costs"
+  ],
+  "competitive_client_mode": "not implemented",
+  "balance_gate": "not approved"
+}

@@ -89,7 +89,7 @@ func _run() -> void:
 	red_support.hp = 0.0
 	assert(not arena.ended, "one teammate knockout should not end a team fight")
 	red_support.hp = 100.0
-	arena._damage_rival(100.0, 1.0)
+	arena._damage_rival(110.0, 1.0)
 	assert(arena.rival_hp == 0.0 and not arena.ended, "the primary fighter knockout should leave the surviving teammate in the match")
 	arena._damage_combatant(red_support, 100.0, 1.0, 0.0, "light")
 	assert(arena.ended, "eliminating the final teammate should end the match")
@@ -121,12 +121,12 @@ func _run() -> void:
 	arena._resolve_player_special_impact()
 	assert(arena._combatant_hp(ffa_target) < ffa_target_hp, "the player's special should hit its nearest FFA opponent, including an AI participant")
 	var first_eliminated: Dictionary = arena.rival_team[1]
-	arena._damage_combatant(first_eliminated, 100.0, 0.0, 0.0, "light")
+	arena._damage_combatant(first_eliminated, 110.0, 0.0, 0.0, "light")
 	assert(not arena.ended and arena._active_combatants(arena.all_combatants).size() == 7, "one FFA elimination should leave the match running")
 	for opponent_index in range(2, arena.rival_team.size()):
-		arena._damage_combatant(arena.rival_team[opponent_index], 100.0, 0.0, 0.0, "light")
+		arena._damage_combatant(arena.rival_team[opponent_index], 110.0, 0.0, 0.0, "light")
 	assert(not arena.ended, "FFA should continue while two participants remain")
-	arena._damage_rival(100.0, 0.0)
+	arena._damage_rival(110.0, 0.0)
 	assert(arena.ended and "YOU WIN" in arena.message_label.text, "the final surviving participant should win the FFA")
 	arena.ui.get_node("ArenaModeButton").pressed.emit()
 	assert(arena.survival_mode and arena.survival_wave_index == 1, "cycling from FFA should begin survival at wave one")

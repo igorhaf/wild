@@ -9,3 +9,7 @@ As 12 classes agora têm efeitos especiais funcionais, e fusões de classe ativa
 
 
 A curva configurável agora segue a referência integral da especificação em `content/progression_rules.json`: `round(75 + 25L + 8L²)`, até o nível 100. A fórmula e os limiares exatos são testados. Recompensas por atividade, ritmo de progressão, abusos e equilíbrio entre PvE/PvP continuam sem avaliação e sem aprovação. Evidência: `.agent/evidence/progression-xp-curve-v1.md`.
+
+## Orçamento parcial de classe — protótipo de laboratório
+
+O laboratório AI-only possui um experimento versionado de 15 pontos totais para ataque, defesa, mobilidade, controle e suporte, com ratings em 1–5. A projeção é determinística e preserva a soma. Essa sub-regra não constitui o orçamento competitivo da especificação: não cobre perfil de espécie/HP/dano/alcance, energia, recuperação, combos, invulnerabilidade, passivos ou sinergias. A matriz segue desequilibrada (168–120 em duelos e 91–53 em equipe, lado vermelho); não aprovar ou publicar regras competitivas a partir dessa amostra.

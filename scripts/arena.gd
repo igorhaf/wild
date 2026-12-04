@@ -71,11 +71,13 @@ var class_catalog: Dictionary = {}
 var element_catalog: Dictionary = {}
 var class_fusion_catalog: Dictionary = {}
 var element_fusion_catalog: Dictionary = {}
+var class_capacity_cache: Dictionary = {}
 var combat_tuning: Dictionary = {}
 var class_fused := false
 var element_fused := false
 var rival_class_fused := false
 var rival_element_fused := false
+var class_capacity_normalization_enabled := false
 var player_is_evolved := false
 var player_facing := 1.0
 var player_is_moving := false
@@ -277,8 +279,42 @@ func _current_element_fusion() -> Dictionary:
 func _current_class_stats() -> Dictionary:
 	var fighter := _current_fighter()
 	if class_fused:
-		return _current_class_fusion().stats
-	return class_catalog[fighter.class_id].stats
+		return _class_stats_with_capacity(_current_class_fusion().stats)
+	return _class_stats_with_capacity(class_catalog[fighter.class_id].stats)
+
+
+func _class_stats_with_capacity(stats: Dictionary) -> Dictionary:
+	if not class_capacity_normalization_enabled:
+		return stats
+	var capacity: Dictionary = combat_tuning.get("class_attribute_capacity", {})
+	var attributes: Array = capacity.get("attributes", [])
+	var target_total := float(capacity.get("total_points", 15.0))
+	var minimum := float(capacity.get("minimum_rating", 1.0))
+	var maximum := float(capacity.get("maximum_rating", 5.0))
+	var cache_key := JSON.stringify(stats)
+	if class_capacity_cache.has(cache_key):
+		return class_capacity_cache[cache_key]
+	var lower_shift := -10.0
+	var upper_shift := 10.0
+	for _iteration in 48:
+		var shift := (lower_shift + upper_shift) * 0.5
+		var total := 0.0
+		for attribute in attributes:
+			total += clampf(float(stats.get(str(attribute), minimum)) + shift, minimum, maximum)
+		if total > target_total:
+			upper_shift = shift
+		else:
+			lower_shift = shift
+	var normalized := stats.duplicate(true)
+	var final_total := 0.0
+	for attribute in attributes:
+		var attribute_id := str(attribute)
+		var rating := clampf(float(stats.get(attribute_id, minimum)) + (lower_shift + upper_shift) * 0.5, minimum, maximum)
+		normalized[attribute_id] = rating
+		final_total += rating
+	assert(is_equal_approx(final_total, target_total), "class attribute budget must be exactly conserved")
+	class_capacity_cache[cache_key] = normalized
+	return normalized
 
 
 func _active_class_mechanics() -> Array:
@@ -326,6 +362,34 @@ func _class_movement_multiplier() -> float:
 			if str(mechanic.id) == "adaptive_hide":
 				multiplier *= float(mechanic.speed_multiplier)
 	return multiplier
+
+
+func _class_defense_multiplier(stats: Dictionary) -> float:
+	var tuning: Dictionary = combat_tuning.get("class_attribute_effects", {})
+	var neutral := float(tuning.get("neutral_rating", 3.0))
+	var per_point := float(tuning.get("defense_damage_change_per_point", 0.04))
+	return clampf(1.0 - (float(stats.get("defense", neutral)) - neutral) * per_point, float(tuning.get("minimum_effect_multiplier", 0.8)), float(tuning.get("maximum_effect_multiplier", 1.2)))
+
+
+func _class_control_duration(duration: float, stats: Dictionary) -> float:
+	var tuning: Dictionary = combat_tuning.get("class_attribute_effects", {})
+	var neutral := float(tuning.get("neutral_rating", 3.0))
+	var per_point := float(tuning.get("control_duration_change_per_point", 0.05))
+	var multiplier := clampf(1.0 + (float(stats.get("control", neutral)) - neutral) * per_point, float(tuning.get("minimum_effect_multiplier", 0.8)), float(tuning.get("maximum_effect_multiplier", 1.2)))
+	return duration * multiplier
+
+
+func _class_healing_amount(amount: float, stats: Dictionary) -> float:
+	var tuning: Dictionary = combat_tuning.get("class_attribute_effects", {})
+	var neutral := float(tuning.get("neutral_rating", 3.0))
+	var per_point := float(tuning.get("support_healing_change_per_point", 0.05))
+	var multiplier := clampf(1.0 + (float(stats.get("support", neutral)) - neutral) * per_point, float(tuning.get("minimum_effect_multiplier", 0.8)), float(tuning.get("maximum_effect_multiplier", 1.2)))
+	return amount * multiplier
+
+
+func _rival_class_stats_for_active_fighter() -> Dictionary:
+	var fighter: Dictionary = arena_roster[int(rival_team[0].fighter_index)]
+	return _rival_class_stats(fighter)
 
 
 func _active_element_data() -> Dictionary:
@@ -388,15 +452,16 @@ func _tick_statuses(delta: float) -> void:
 
 func _apply_element_status(target: String, status: String) -> void:
 	var opposing := rival_status_timers if target == "rival" else player_status_timers
+	var status_duration := _class_control_duration(3.0 if status == "burn" else 2.0, _current_class_stats())
 	match status:
 		"burn":
-			opposing[status] = 3.0
+			opposing[status] = status_duration
 			if target == "rival":
 				rival_burn_tick = 0.0
 			else:
 				player_burn_tick = 0.0
 		"slow", "stagger", "interrupt", "root", "blind", "reveal":
-			opposing[status] = 2.0
+			opposing[status] = status_duration
 		"push":
 			if target == "rival":
 				rival.position.x = clampf(rival.position.x + player_facing * 30.0, ARENA_RECT.position.x + 25.0, ARENA_RECT.end.x - 25.0)
@@ -405,7 +470,7 @@ func _apply_element_status(target: String, status: String) -> void:
 				rival.position = rival.position.move_toward(player.position, 34.0)
 		"renew":
 			var previous_player_hp := player_hp
-			player_hp = minf(100.0, player_hp + 8.0)
+			player_hp = minf(100.0, player_hp + _class_healing_amount(8.0, _current_class_stats()))
 			_telemetry_add("blue_healing", player_hp - previous_player_hp)
 		"armor":
 			player_status_timers[status] = 4.0
@@ -432,7 +497,7 @@ func _apply_element_status_to_combatant(combatant: Dictionary, status: String) -
 			var pulled: Node2D = combatant.node
 			pulled.position = pulled.position.move_toward(player.position, 34.0)
 		"renew":
-			player_hp = minf(100.0, player_hp + 8.0)
+			player_hp = minf(100.0, player_hp + _class_healing_amount(8.0, _current_class_stats()))
 		"armor":
 			player_status_timers[status] = 4.0
 
@@ -471,13 +536,13 @@ func _apply_class_mechanic(mechanic: Dictionary, target_hit: bool, target: Dicti
 				player_status_timers["armor"] = float(mechanic.duration)
 			"precision_mark":
 				if target_hit:
-					target_statuses["reveal"] = float(mechanic.reveal_duration)
+					target_statuses["reveal"] = _class_control_duration(float(mechanic.reveal_duration), _current_class_stats())
 			"attunement":
 				player_status_timers["attuned"] = float(mechanic.duration)
 				special_cd = maxf(0.0, special_cd - float(mechanic.cooldown_refund))
 			"renewal_pulse":
 				var previous_player_hp := player_hp
-				player_hp = minf(100.0, player_hp + float(mechanic.heal))
+				player_hp = minf(100.0, player_hp + _class_healing_amount(float(mechanic.heal), _current_class_stats()))
 				_telemetry_add("blue_healing", player_hp - previous_player_hp)
 				player_status_timers.erase("burn")
 				player_status_timers.erase("slow")
@@ -494,7 +559,7 @@ func _apply_class_mechanic(mechanic: Dictionary, target_hit: bool, target: Dicti
 					dash_invulnerability_timer = maxf(dash_invulnerability_timer, float(mechanic.invulnerability))
 			"zone_shift":
 				if target_hit:
-					target_statuses["root"] = float(mechanic.root_duration)
+					target_statuses["root"] = _class_control_duration(float(mechanic.root_duration), _current_class_stats())
 			"adaptive_hide":
 				player_status_timers["adaptive"] = float(mechanic.duration)
 
@@ -663,6 +728,7 @@ func _consume_combat_commands() -> Array[Dictionary]:
 func _simulation_state_hash() -> String:
 	var blue_fighter: Dictionary = _current_fighter()
 	var red_fighter: Dictionary = arena_roster[int(rival_team[0].fighter_index)] if not rival_team.is_empty() else {}
+	var class_capacity: Dictionary = combat_tuning.get("class_attribute_capacity", {})
 	var snapshot := {
 		"tick": simulation_tick,
 		"fighter": str(_current_fighter().id),
@@ -670,6 +736,7 @@ func _simulation_state_hash() -> String:
 			"blue": [str(blue_fighter.class_id), str(blue_fighter.class_partner_id), str(blue_fighter.element_id), str(blue_fighter.element_partner_id), class_fused, element_fused],
 			"red": [str(red_fighter.get("class_id", "")), str(red_fighter.get("class_partner_id", "")), str(red_fighter.get("element_id", "")), str(red_fighter.get("element_partner_id", "")), rival_class_fused, rival_element_fused]
 		},
+		"class_capacity": [class_capacity_normalization_enabled, float(class_capacity.get("total_points", 15.0))],
 		"evolved": player_is_evolved,
 		"class_fused": class_fused,
 		"element_fused": element_fused,
@@ -1803,7 +1870,9 @@ func _team_support_target(combatant: Dictionary) -> Dictionary:
 
 func _apply_team_support(provider: Dictionary, ally: Dictionary) -> void:
 	var previous_hp := _combatant_hp(ally)
-	var healed_hp := minf(float(ally.max_hp) - previous_hp, 8.0 + float(arena_roster[int(provider.fighter_index)].get("support", 1.0)) * 2.0)
+	var provider_fighter: Dictionary = arena_roster[int(provider.fighter_index)]
+	var provider_stats: Dictionary = _class_stats_with_capacity(class_catalog[str(provider_fighter.class_id)].stats)
+	var healed_hp := minf(float(ally.max_hp) - previous_hp, _class_healing_amount(10.0, provider_stats))
 	if bool(ally.primary):
 		if ally.node == player:
 			player_hp = minf(float(ally.max_hp), player_hp + maxf(0.0, healed_hp))
@@ -1833,6 +1902,8 @@ func _damage_combatant(combatant: Dictionary, amount: float, knockback: float, h
 		return
 	if float(combatant.knockdown) > 0.0 or float(combatant.recovery_invulnerability) > 0.0:
 		return
+	var defender: Dictionary = arena_roster[int(combatant.fighter_index)]
+	amount *= _class_defense_multiplier(class_catalog[str(defender.class_id)].stats)
 	combatant.hp = maxf(0.0, float(combatant.hp) - amount)
 	combatant.hitstun = hitstun
 	_apply_hitstop(impact_kind)
@@ -2212,7 +2283,7 @@ func _update_rival(delta: float) -> void:
 		var enemy_speed := ENEMY_SPEED
 		var movement: Vector2 = offset.normalized()
 		if ai_only_mode:
-			var class_stats: Dictionary = class_catalog[str(rival_fighter.class_id)].stats
+			var class_stats: Dictionary = _rival_class_stats(rival_fighter)
 			var mobility_multiplier := clampf(1.0 + (float(class_stats.mobility) - 3.0) * 0.018, 0.94, 1.06)
 			if rival_status_timers.has("adaptive") and str(class_catalog[str(rival_fighter.class_id)].special_mechanic.id) == "adaptive_hide":
 				mobility_multiplier *= float(class_catalog[str(rival_fighter.class_id)].special_mechanic.speed_multiplier)
@@ -2660,9 +2731,10 @@ func _resolve_rival_special_impact() -> void:
 
 
 func _apply_rival_element_status(status: String) -> void:
+	var status_duration := _class_control_duration(3.0 if status == "burn" else 2.0, _rival_class_stats_for_active_fighter())
 	match status:
 		"burn", "slow", "stagger", "interrupt", "root", "blind", "reveal":
-			player_status_timers[status] = 3.0 if status == "burn" else 2.0
+			player_status_timers[status] = status_duration
 			if status == "burn":
 				player_burn_tick = 0.0
 		"push":
@@ -2671,7 +2743,7 @@ func _apply_rival_element_status(status: String) -> void:
 			player.position = player.position.move_toward(rival.position, 34.0)
 		"renew":
 			var previous_rival_hp := rival_hp
-			rival_hp = minf(float(rival_team[0].max_hp), rival_hp + 8.0)
+			rival_hp = minf(float(rival_team[0].max_hp), rival_hp + _class_healing_amount(8.0, _rival_class_stats_for_active_fighter()))
 			_telemetry_add("red_healing", rival_hp - previous_rival_hp)
 		"armor":
 			rival_status_timers[status] = 4.0
@@ -2684,13 +2756,13 @@ func _apply_rival_class_special(mechanic: Dictionary) -> void:
 		"guard_pulse":
 			rival_status_timers["armor"] = float(mechanic.duration)
 		"precision_mark":
-			player_status_timers["reveal"] = float(mechanic.reveal_duration)
+			player_status_timers["reveal"] = _class_control_duration(float(mechanic.reveal_duration), _rival_class_stats_for_active_fighter())
 		"attunement":
 			rival_status_timers["attuned"] = float(mechanic.duration)
 			rival_special_cd = maxf(0.0, rival_special_cd - float(mechanic.cooldown_refund))
 		"renewal_pulse":
 			var previous_rival_hp := rival_hp
-			rival_hp = minf(float(rival_team[0].max_hp), rival_hp + float(mechanic.heal))
+			rival_hp = minf(float(rival_team[0].max_hp), rival_hp + _class_healing_amount(float(mechanic.heal), _rival_class_stats_for_active_fighter()))
 			_telemetry_add("red_healing", rival_hp - previous_rival_hp)
 			rival_status_timers.erase("burn")
 			rival_status_timers.erase("slow")
@@ -2702,7 +2774,7 @@ func _apply_rival_class_special(mechanic: Dictionary) -> void:
 			rival.position.x = clampf(rival.position.x - signf(player.position.x - rival.position.x) * float(mechanic.reposition_distance), ARENA_RECT.position.x + 25.0, ARENA_RECT.end.x - 25.0)
 			rival_recovery_invulnerability_timer = float(mechanic.invulnerability)
 		"zone_shift":
-			player_status_timers["root"] = float(mechanic.root_duration)
+			player_status_timers["root"] = _class_control_duration(float(mechanic.root_duration), _rival_class_stats_for_active_fighter())
 		"adaptive_hide":
 			rival_status_timers["adaptive"] = float(mechanic.duration)
 
@@ -2726,8 +2798,8 @@ func _rival_class_fusion(fighter: Dictionary) -> Dictionary:
 
 func _rival_class_stats(fighter: Dictionary) -> Dictionary:
 	if rival_class_fused:
-		return _rival_class_fusion(fighter).stats
-	return class_catalog[str(fighter.class_id)].stats
+		return _class_stats_with_capacity(_rival_class_fusion(fighter).stats)
+	return _class_stats_with_capacity(class_catalog[str(fighter.class_id)].stats)
 
 
 func _rival_class_mechanics(fighter: Dictionary) -> Array:
@@ -2933,6 +3005,8 @@ func _damage_rival(amount: float, knockback: float, hitstun: float = 0.16, impac
 		return
 	if rival_knockdown_timer > 0.0 or rival_recovery_invulnerability_timer > 0.0:
 		return
+	if not boss_challenge_mode and not free_training_mode:
+		amount *= _class_defense_multiplier(_rival_class_stats_for_active_fighter())
 	if boss_challenge_mode:
 		amount *= 1.8 if boss_vulnerable_timer > 0.0 else 0.55
 		if boss_telegraph_remaining > 0.0:
@@ -3045,6 +3119,7 @@ func _damage_player(amount: float, source_position: Vector2 = Vector2.INF, knock
 		return
 	if dash_invulnerability_timer > 0.0 or player_knockdown_timer > 0.0 or player_recovery_invulnerability_timer > 0.0:
 		return
+	amount *= _class_defense_multiplier(_current_class_stats())
 	if player_special_pending:
 		_telemetry_add("blue_special_interruptions", 1)
 		player_special_pending = false
