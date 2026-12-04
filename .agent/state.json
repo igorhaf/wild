@@ -67,7 +67,7 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "9bfb55a",
+  "last_checkpoint": "20f270b",
   "next_action": "Implement real team-combat lab scenarios and ally-context support behavior including healing/protection, and stratify progression without unbounded competitive stat growth. Investigate the 29/144 side-mirror divergences and the observed 98.1% long-range projectile hit rate in its n=24 diagnostic without tuning from undersampled data. Then scale the deterministic workload to at least 100,000 complete matches across agents, creatures, classes, fusions and powers. No balance gate is approved; casual/competitive/free modes and all remaining spec requirements and PC builds remain mandatory.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
