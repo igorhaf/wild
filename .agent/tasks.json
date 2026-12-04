@@ -802,6 +802,22 @@
       ],
       "acceptance": "Disponibilizar ataque de projétil com movimento e colisão determinísticos ao agente long_range em combate AI-only, simetricamente nos dois lados; registrar tentativas/acertos, estado no hash e validar replay e fast-mode parity; regenerar matriz e registrar taxas/limites sem declarar equilíbrio.",
       "evidence": ".agent/evidence/ai-style-matrix-v1.md; make test; duas execuções make benchmark-styles byte-idênticas"
+    },
+    {
+      "id": "arena.team_support_agent_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.local_team_sizes",
+        "arena.combat_agent_styles_v3"
+      ],
+      "files": [
+        "scripts/arena.gd",
+        "scripts/combat_agent.gd",
+        "tests/team_arena_smoke.gd",
+        "Makefile"
+      ],
+      "acceptance": "Give autonomous local team agents deterministic ally triage and approach, healing/protection/cleanse on a cooldown, per-side healing/action telemetry and state-hash coverage. Validate both sides and cooldown with team smoke plus full make test. Does not complete team-lab stratification, balance or the 100,000-combat requirement.",
+      "evidence": ".agent/evidence/team-support-agent-v1.md; make test"
     }
   ]
 }

@@ -1,3 +1,9 @@
+# Retomada — unidade atual
+
+- Última unidade: agente autônomo de suporte 2v2 (`arena.team_support_agent_v1`), commit `55d3eda`. Cura/protege aliado ferido ou afetado, procura o aliado, aplica cooldown; telemetria/hashes incluem ações de suporte. `make test` passou; evidência `.agent/evidence/team-support-agent-v1.md`.
+- Próximo: ligar cenários reais de equipes ao laboratório AI, estratificar progressão sem crescimento competitivo ilimitado, investigar as 29 divergências de espelho e a taxa diagnóstica de 98,1% do projétil, depois executar ≥100.000 combates completos reproduzíveis. Nenhum gate de equilíbrio está aprovado.
+- O Goal nativo permanece ativo e separado de Orbit. Preservar o arquivo `goal` preexistente; não publicar/distribuir.
+
 # Retomada
 
 1. Ler `.agent/state.json` e `.agent/tasks.json`; verificar `git status` e preservar o arquivo `goal` preexistente.
