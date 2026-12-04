@@ -57,7 +57,7 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "pending-0020",
+  "last_checkpoint": "cbb284e",
   "next_action": "Expand mirrored measurements across the full four-creature roster and multiple AI styles; build the reproducible headless combat lab and stratified batch runner required by PROJECT_SPEC.md, then implement casual power bands, a measured competitive capacity budget and normalized arena, and warned unnormalized free mode. Tournament stays unranked until this evidence supports public rules. Continue all remaining arena, RPG, world, NPC, multiplayer, community and PC-build requirements.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
@@ -355,8 +355,8 @@
     "tools/capture_tournament_flow.gd": "0060ddbb29c1ee6f1fa5a12ce778105f0d10dfe4360befa90ecdb0a15ab3da36",
     ".agent/evidence/arena-tournament-semifinal-1280x720.png": "13684333715eae261e1917240e554fbedaac5e46ed5e9a35d6a48ab9460877b9",
     ".agent/evidence/tournament-flow-v1_1.md": "76ac56d6d49e601b6fbe94856bb355d2614344d8474f6220967aa624b0abc84c",
-    ".agent/evidence/ai-side-symmetry-telemetry.md": "4f764f77af78627dd9afb748cb1eb63702927670c8d35b55b30eacfbd87dd785",
-    ".agent/checkpoints/0020-ai-side-symmetry-telemetry.md": "6b9ae117757076d0262bfcbe21de126befeeb23419f2af4254f74e22d8ddabf7",
+    ".agent/evidence/ai-side-symmetry-telemetry.md": "586f4cb6a396e9abd75b14863c175975c546685d88bae9ba5f04e42286d6c97b",
+    ".agent/checkpoints/0020-ai-side-symmetry-telemetry.md": "55f0299671cefcf31318f65f1f2cb216660b0ec2db176db4b4e6490aa807ce56",
     ".agent/logs/ai-only-smoke.log": "49bc855ef7c868d072b6242a2a01a47b2d299d2adc2b07d2713ec387870b2e8b"
   },
   "last_implementation_commit": "90ffbb3"
