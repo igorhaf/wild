@@ -741,7 +741,7 @@
         "Makefile"
       ],
       "acceptance": "Implement the specified headless combat engine with stratified, reproducible style-diverse agents; test classes, elements and fusions without exhaustive enumeration; detect stalls and property violations; produce match matrices, win rates, damage/duration/ability metrics, confidence intervals where appropriate and anomaly reports; execute at least 100,000 complete combats. Current AI-only mirror tooling is preliminary diagnostic evidence only.",
-      "evidence": "PARTIAL: .agent/evidence/ai-combat-benchmark-smoke.md/json verifies an 864-match, two-seed cross-style smoke and resumable aggregation. Mandatory 100,000 matches are not yet executed; side imbalance and sparse fusion exposure remain. No gate approved."
+      "evidence": "PARTIAL: 100,224-match AI-only diagnostic is documented in .agent/evidence/ai-combat-benchmark-100k-v1.md/json. Red-side imbalance and match-up outliers remain; causal analysis, calibration, independent reruns, and all broader arena acceptance criteria are pending."
     },
     {
       "id": "arena.competitive_casual_free_modes",
@@ -1313,10 +1313,10 @@
         "scenes/minigames/",
         "scripts/minigames/",
         "tests/scene_flow_smoke.gd",
-        ".agent/evidence/gate-progress-audit-v8.md"
+        ".agent/evidence/gate-progress-audit-v9.md"
       ],
       "acceptance": "Implement and validate all 12 complete minigames named in PROJECT_SPEC.md, with rules, tutorial, win conditions, scoring, progression rewards, UI, audio, artwork, appropriate bots, adjustable difficulty and quick replay; verify anatomical advantages and competitive normalization.",
-      "evidence": ".agent/evidence/gate-progress-audit-v8.md"
+      "evidence": "PARTIAL (8/12): .agent/evidence/gate-progress-audit-v9.md; four dedicated minigames and gate-wide criteria remain."
     },
     {
       "id": "minigames.treasure_hunt_v1",
@@ -1460,6 +1460,46 @@
       ],
       "acceptance": "Deliver an animal-led deterministic 2D obstacle course with tutorial, lane changes, sprint/stamina, jump, duck/roll, logs/gaps/branches/boulders/collectibles, difficulty-scaled animal rival, anatomy-specific capabilities, scoring, win/loss, record, quick replay and idempotent progression rewards. Integrate entry/return; verify simulation, scene flow, deterministic original audio, rendered runtime and asset/content validators. Keep GATE-14 partial until all twelve minigames pass gate-wide acceptance.",
       "evidence": ".agent/evidence/obstacle-course-minigame-v1.md; obstacle-course-1280x720.png; focused smoke, scene flow, validators"
+    },
+    {
+      "id": "minigames.flag_capture_v1",
+      "status": "complete",
+      "depends_on": [
+        "exploration.grove_slice",
+        "equipment.inventory_store_v1",
+        "minigames.obstacle_course_v1"
+      ],
+      "files": [
+        "scenes/minigames/flag_capture.tscn",
+        "scripts/minigames/flag_capture.gd",
+        "scripts/exploration.gd",
+        "tests/flag_capture_smoke.gd",
+        "tests/scene_flow_smoke.gd",
+        "tools/capture_flag_capture.gd",
+        "tools/generate_audio.py",
+        "assets/audio/flag_capture_start.wav",
+        "assets/audio/flag_score.wav",
+        "assets/audio/manifest.json",
+        "Makefile",
+        ".agent/evidence/flag-capture-minigame-v1.md",
+        ".agent/checkpoints/0064-flag-capture-minigame.md"
+      ],
+      "acceptance": "Deliver an animal-led local 2v2 flag capture with autonomous runner/defender behavior, dash, flag theft/recovery, best-of-three scoring, draw, selectable difficulty, tutorial/UI, records, replay and idempotent progression rewards; integrate exploration entry/return and verify simulation, rendered audio, deterministic original sounds, validators and eight-minigame scene flow. Keep GATE-14 partial until all twelve games and gate-wide criteria pass.",
+      "evidence": ".agent/evidence/flag-capture-minigame-v1.md; .agent/evidence/flag-capture-1280x720.png; focused smoke, full suite and validators"
+    },
+    {
+      "id": "arena.combat_lab_100k",
+      "status": "complete",
+      "depends_on": [
+        "arena.combat_lab"
+      ],
+      "files": [
+        "tools/run_ai_combat_benchmark.py",
+        ".agent/evidence/ai-combat-benchmark-100k-v1.md",
+        ".agent/evidence/ai-combat-benchmark-100k-v1.json"
+      ],
+      "acceptance": "Complete at least 100,000 deterministic, resumable AI-only combat matches without timeouts, preserve the mutable progress manifest, audit matchup/loadout dimensions and anomalies, and produce a curated immutable report. This subtask records experiment completion only; combat balance and GATE-07 remain pending.",
+      "evidence": ".agent/evidence/ai-combat-benchmark-100k-v1.md/json"
     }
   ]
 }

@@ -216,3 +216,14 @@ Integrados seis amuletos emprestados e quatro estratos de nível real ao vetor c
 - Trilha animal 2D com três faixas, troncos/vãos para saltar, galhos para abaixar, rochas para evitar e frutas para coletar. Sprint gasta fôlego, corrida comum recupera; três dificuldades escalam o texugo rival. River Otter salta mais longe e Moss Badger reduz impacto por romper obstáculos.
 - Tutorial, score, vitória/derrota, recorde local, replay e prêmio diário idempotente de XP/moeda; entrada O e retorno Escape. Sons originais sintetizados de largada e frutos.
 - Import, smoke de mecânicas, fluxo de sete minigames, geração de áudio reprodutível, captura OpenGL repetida/inspecionada e validadores passaram. Evidência `.agent/evidence/obstacle-course-minigame-v1.md`; checkpoint 0063. GATE-14 parcial, 7/12.
+
+
+## 2026-12-04 — Minigame 8/12: Captura da Bandeira
+
+- Captura local 2×2 com espécies animais, IA runner/defender, roubo e recuperação de bandeira, dash, placar, recorde, replay e recompensas idempotentes. Entrada `C`; captura OpenGL com áudio original.
+- `make test`, smokes, fluxo das oito cenas e validadores passaram. Evidência `.agent/evidence/flag-capture-minigame-v1.md`; checkpoint 0064. GATE-14 parcial 8/12, quatro minigames restantes.
+
+## 2026-12-04 — Execução 100k concluída; equilíbrio pendente
+
+- Foram concluídas 100.224 partidas AI-only (232 seeds, zero timeout). Vermelho venceu 56.611 contra 43.613 do Azul. O relatório auditado registra classes, elementos, estilos, fusões, equipamento e alertas: `.agent/evidence/ai-combat-benchmark-100k-v1.md/json`.
+- O viés estatístico e a dispersão por matchup impedem aprovar balanceamento. Investigar orientação/lado e repetir amostras independentes antes da calibração; nenhum gate foi promovido.

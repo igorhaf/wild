@@ -1,0 +1,447 @@
+{
+  "schema_version": 1,
+  "report": "ai-combat-benchmark-100k-v1",
+  "status": "complete_diagnostic_no_balance_approval",
+  "manifest_path": ".agent/evidence/ai-combat-benchmark-progress.json",
+  "manifest_sha256": "69aa2fb5740af7e01a671994e8a3ea152798d341243f78516bd71541da60af72",
+  "target_matches": 100000,
+  "completed_matches": 100224,
+  "completed_seed_count": 232,
+  "seed_range": [
+    2026,
+    2257
+  ],
+  "matrix_script_sha256": "eb56721abcbeb71571ead078901dbdb47a7a2cd43cfd15bf389318abebd7fa97",
+  "rules_sha256": {
+    "content/combat_tuning.json": "9569965d58fe49f75d01d7e6fbe9dd74f403dc4a92848931c83ab0730b750f12",
+    "content/competitive_loadout_sources.json": "a54bbfb57bf24469513a0aedfc696dfddd0794c39f628604784d89b87b730fc8",
+    "content/classes.json": "79184803e73d92d4e219d1ad6b3353e1a519350c30f1f5b67fc246053d2d9d1a",
+    "content/elements.json": "2632467cde0f1143281e733b466dbdfbaeecfa53155f30d63a9b8632f7be5d7a",
+    "content/fusions.generated.json": "d115c51c31cfde9b8119b0256a672c8f719a70545fd5496cea3dc706c62f984a",
+    "content/arena_roster.json": "76242faa3c8148f0a2477d2cfc1f500d123031806b7f586a7310d33a0978238c",
+    "tools/run_ai_style_matrix.gd": "eb56721abcbeb71571ead078901dbdb47a7a2cd43cfd15bf389318abebd7fa97",
+    "scripts/arena.gd": "8e62bd42a2a9554eac5ee9394a85aeed524a4bfeeb5ee5d54a5a45312dd5acb5",
+    "scripts/combat_agent.gd": "ee264bf42253a66ebbac82f506c1852efec4c175b597b37f51abf0070f830014",
+    "scripts/competitive_capacity.gd": "8f2d79a64af11a24c5c6efd818e2f4d59b6c16ad2a43a57f774f80f8d06c0192",
+    "tools/run_ai_combat_benchmark.py": "8ce42def1e9ed0e62caf0128858ff3e8a308835ce0192b653f356910f92ba3f7"
+  },
+  "aggregate": {
+    "matches": {
+      "blue_wins": 43613,
+      "red_wins": 56611,
+      "blue_rate": 0.43515525223499363,
+      "red_rate": 0.5648447477650064,
+      "red_wilson_95": [
+        0.5617729527779679,
+        0.5679115721086657
+      ],
+      "timeouts": 0,
+      "duration_mean_seconds": 9.357189562047681,
+      "duration_ticks_min": 139,
+      "duration_ticks_max": 3186,
+      "total_damage_mean": 134.7491077255032
+    },
+    "duels": {
+      "matches": 66816,
+      "blue_wins": 29715,
+      "red_wins": 37101,
+      "blue_rate": 0.44472880747126436,
+      "timeouts": 0,
+      "mean_duration_seconds": 8.040967981720945
+    },
+    "teams": {
+      "matches": 33408,
+      "blue_wins": 13898,
+      "red_wins": 19510,
+      "blue_rate": 0.4160081417624521,
+      "timeouts": 0,
+      "mean_duration_seconds": 11.989632722701149
+    },
+    "style": {
+      "count": 12,
+      "bottom_3": [
+        {
+          "id": "support",
+          "wins": 2528,
+          "exposures": 16704,
+          "rate": 0.15134099616858238,
+          "wilson_95": {
+            "lower": 0.14598640339579838,
+            "upper": 0.1568559159601478
+          }
+        },
+        {
+          "id": "control",
+          "wins": 3618,
+          "exposures": 16704,
+          "rate": 0.2165948275862069,
+          "wilson_95": {
+            "lower": 0.21041360212191068,
+            "upper": 0.22290637381061834
+          }
+        },
+        {
+          "id": "adaptive",
+          "wins": 5912,
+          "exposures": 16704,
+          "rate": 0.3539272030651341,
+          "wilson_95": {
+            "lower": 0.34670991541573226,
+            "upper": 0.36121166068806376
+          }
+        }
+      ],
+      "top_3": [
+        {
+          "id": "melee",
+          "wins": 11353,
+          "exposures": 16704,
+          "rate": 0.6796575670498084,
+          "wilson_95": {
+            "lower": 0.6725409150840327,
+            "upper": 0.6866916054538803
+          }
+        },
+        {
+          "id": "random_controlled",
+          "wins": 11853,
+          "exposures": 16704,
+          "rate": 0.7095905172413793,
+          "wilson_95": {
+            "lower": 0.7026588513972303,
+            "upper": 0.7164258051849868
+          }
+        },
+        {
+          "id": "aggressive",
+          "wins": 12498,
+          "exposures": 16704,
+          "rate": 0.7482040229885057,
+          "wilson_95": {
+            "lower": 0.7415652473446894,
+            "upper": 0.7547286647346798
+          }
+        }
+      ]
+    },
+    "class": {
+      "count": 12,
+      "bottom_3": [
+        {
+          "id": "elementalist",
+          "wins": 2130,
+          "exposures": 5568,
+          "rate": 0.38254310344827586,
+          "wilson_95": {
+            "lower": 0.36986260525600817,
+            "upper": 0.39538556096212324
+          }
+        },
+        {
+          "id": "sharpshooter",
+          "wins": 2449,
+          "exposures": 5568,
+          "rate": 0.43983477011494254,
+          "wilson_95": {
+            "lower": 0.4268429692272913,
+            "upper": 0.45290953181716437
+          }
+        },
+        {
+          "id": "warrior",
+          "wins": 2609,
+          "exposures": 5568,
+          "rate": 0.46857040229885055,
+          "wilson_95": {
+            "lower": 0.4554894071407956,
+            "upper": 0.4816947351958603
+          }
+        }
+      ],
+      "top_3": [
+        {
+          "id": "summoner",
+          "wins": 2959,
+          "exposures": 5568,
+          "rate": 0.5314295977011494,
+          "wilson_95": {
+            "lower": 0.5183052648041396,
+            "upper": 0.5445105928592043
+          }
+        },
+        {
+          "id": "mystic",
+          "wins": 3119,
+          "exposures": 5568,
+          "rate": 0.5601652298850575,
+          "wilson_95": {
+            "lower": 0.5470904681828356,
+            "upper": 0.5731570307727086
+          }
+        },
+        {
+          "id": "controller",
+          "wins": 3438,
+          "exposures": 5568,
+          "rate": 0.6174568965517241,
+          "wilson_95": {
+            "lower": 0.6046144390378768,
+            "upper": 0.6301373947439918
+          }
+        }
+      ]
+    },
+    "element": {
+      "count": 12,
+      "bottom_3": [
+        {
+          "id": "gravity",
+          "wins": 2354,
+          "exposures": 5568,
+          "rate": 0.4227729885057471,
+          "wilson_95": {
+            "lower": 0.4098550571706502,
+            "upper": 0.43579740685656154
+          }
+        },
+        {
+          "id": "nature",
+          "wins": 2441,
+          "exposures": 5568,
+          "rate": 0.4383979885057471,
+          "wilson_95": {
+            "lower": 0.4254118032024182,
+            "upper": 0.45146911577742743
+          }
+        },
+        {
+          "id": "spirit",
+          "wins": 2514,
+          "exposures": 5568,
+          "rate": 0.4515086206896552,
+          "wilson_95": {
+            "lower": 0.43847528816788967,
+            "upper": 0.4646088171515224
+          }
+        }
+      ],
+      "top_3": [
+        {
+          "id": "ice",
+          "wins": 3054,
+          "exposures": 5568,
+          "rate": 0.5484913793103449,
+          "wilson_95": {
+            "lower": 0.5353911828484776,
+            "upper": 0.5615247118321105
+          }
+        },
+        {
+          "id": "earth",
+          "wins": 3127,
+          "exposures": 5568,
+          "rate": 0.5616020114942529,
+          "wilson_95": {
+            "lower": 0.5485308842225726,
+            "upper": 0.5745881967975818
+          }
+        },
+        {
+          "id": "electricity",
+          "wins": 3214,
+          "exposures": 5568,
+          "rate": 0.5772270114942529,
+          "wilson_95": {
+            "lower": 0.5642025931434385,
+            "upper": 0.5901449428293499
+          }
+        }
+      ]
+    },
+    "class_fusion": {
+      "count": 66,
+      "bottom_3": [
+        {
+          "id": "healer__illusionist",
+          "wins": 372,
+          "exposures": 1012,
+          "rate": 0.3675889328063241,
+          "wilson_95": {
+            "lower": 0.33843601367090653,
+            "upper": 0.3977432910100371
+          }
+        },
+        {
+          "id": "elementalist__sharpshooter",
+          "wins": 375,
+          "exposures": 1014,
+          "rate": 0.3698224852071006,
+          "wilson_95": {
+            "lower": 0.34065211327579425,
+            "upper": 0.39997546903365566
+          }
+        },
+        {
+          "id": "elementalist__healer",
+          "wins": 385,
+          "exposures": 1012,
+          "rate": 0.3804347826086957,
+          "wilson_95": {
+            "lower": 0.3510283864226341,
+            "upper": 0.41074546332657624
+          }
+        }
+      ],
+      "top_3": [
+        {
+          "id": "controller__shapeshifter",
+          "wins": 627,
+          "exposures": 1012,
+          "rate": 0.6195652173913043,
+          "wilson_95": {
+            "lower": 0.5892545366734238,
+            "upper": 0.6489716135773659
+          }
+        },
+        {
+          "id": "mystic__warrior",
+          "wins": 639,
+          "exposures": 1014,
+          "rate": 0.6301775147928994,
+          "wilson_95": {
+            "lower": 0.6000245309663443,
+            "upper": 0.6593478867242057
+          }
+        },
+        {
+          "id": "guardian__healer",
+          "wins": 640,
+          "exposures": 1012,
+          "rate": 0.6324110671936759,
+          "wilson_95": {
+            "lower": 0.6022567089899629,
+            "upper": 0.6615639863290934
+          }
+        }
+      ]
+    },
+    "element_fusion": {
+      "count": 66,
+      "bottom_3": [
+        {
+          "id": "gravity__ice",
+          "wins": 372,
+          "exposures": 1012,
+          "rate": 0.3675889328063241,
+          "wilson_95": {
+            "lower": 0.33843601367090653,
+            "upper": 0.3977432910100371
+          }
+        },
+        {
+          "id": "gravity__light",
+          "wins": 375,
+          "exposures": 1014,
+          "rate": 0.3698224852071006,
+          "wilson_95": {
+            "lower": 0.34065211327579425,
+            "upper": 0.39997546903365566
+          }
+        },
+        {
+          "id": "ice__wind",
+          "wins": 385,
+          "exposures": 1012,
+          "rate": 0.3804347826086957,
+          "wilson_95": {
+            "lower": 0.3510283864226341,
+            "upper": 0.41074546332657624
+          }
+        }
+      ],
+      "top_3": [
+        {
+          "id": "metal__spirit",
+          "wins": 627,
+          "exposures": 1012,
+          "rate": 0.6195652173913043,
+          "wilson_95": {
+            "lower": 0.5892545366734238,
+            "upper": 0.6489716135773659
+          }
+        },
+        {
+          "id": "earth__ice",
+          "wins": 639,
+          "exposures": 1014,
+          "rate": 0.6301775147928994,
+          "wilson_95": {
+            "lower": 0.6000245309663443,
+            "upper": 0.6593478867242057
+          }
+        },
+        {
+          "id": "earth__water",
+          "wins": 640,
+          "exposures": 1012,
+          "rate": 0.6324110671936759,
+          "wilson_95": {
+            "lower": 0.6022567089899629,
+            "upper": 0.6615639863290934
+          }
+        }
+      ]
+    },
+    "equipment_strata": {
+      "count": 28,
+      "min_matches": 3552,
+      "max_matches": 3600,
+      "lowest_blue_rate": {
+        "id": "moon_shell|sprout",
+        "matches": 3582,
+        "blue_wins": 1434,
+        "red_wins": 2148,
+        "blue_rate": 0.40033500837520936
+      },
+      "highest_blue_rate": {
+        "id": "deepwater_pearl|elder",
+        "matches": 3558,
+        "blue_wins": 1725,
+        "red_wins": 1833,
+        "blue_rate": 0.484822934232715
+      }
+    },
+    "style_pairs": {
+      "count": 144,
+      "blue_rate_below_40_percent": 68,
+      "blue_rate_above_60_percent": 37,
+      "lowest": {
+        "pair": "support|aggressive",
+        "blue_wins": 0,
+        "matches": 708,
+        "blue_rate": 0.0
+      },
+      "highest": {
+        "pair": "defensive|adaptive",
+        "blue_wins": 696,
+        "matches": 696,
+        "blue_rate": 1.0
+      }
+    },
+    "anomalies": {
+      "count": 41,
+      "by_kind": {
+        "class_outside_initial_target": 2,
+        "element_outside_initial_target": 2,
+        "class_fusion_outside_initial_target": 18,
+        "element_fusion_outside_initial_target": 18,
+        "red_side_advantage_ci": 1
+      }
+    }
+  },
+  "runner_interpretation": "AI self-play diagnostic only; Wilson intervals summarize sampled exposures and do not establish human competitive balance.",
+  "recommendations": [
+    "Review outlying class/element/fusion interactions with larger independent-seed samples; do not auto-tune from this report."
+  ],
+  "assessment": "O viés global da posição vermelha, os extremos de estilos e os pares orientados não aprovam equilíbrio. Amostras por fusão e estrato não isolam causalidade. Não ajustar automaticamente com base neste relatório; manter lab/calibração e reexecuções independentes pendentes."
+}

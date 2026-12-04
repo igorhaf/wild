@@ -113,6 +113,20 @@ func _run() -> void:
 	await process_frame
 	grove = current_scene
 	assert(grove != null and grove.name == "MosslightGrove", "Escape should return from obstacle course to exploration")
+	var flag_key := InputEventKey.new()
+	flag_key.keycode = KEY_C
+	flag_key.physical_keycode = KEY_C
+	flag_key.pressed = true
+	grove._unhandled_input(flag_key)
+	await process_frame
+	await process_frame
+	var flags = current_scene
+	assert(flags != null and flags.name == "WildseedFlagCapture", "C should enter the flag capture minigame")
+	flags._unhandled_key_input(escape_key)
+	await process_frame
+	await process_frame
+	grove = current_scene
+	assert(grove != null and grove.name == "MosslightGrove", "Escape should return from flag capture to exploration")
 	var memory_key := InputEventKey.new()
 	memory_key.keycode = KEY_L
 	memory_key.physical_keycode = KEY_L
@@ -133,7 +147,7 @@ func _run() -> void:
 	await process_frame
 	arena = current_scene
 	assert(arena != null and arena.player_species_index == 1, "arena should restore the creature selected in exploration")
-	print("scene_flow_smoke: PASS (arena, exploration, seven minigames, shared selection and arena portal)")
+	print("scene_flow_smoke: PASS (arena, exploration, eight minigames, shared selection and arena portal)")
 	arena.ambience_player.stop()
 	arena.impact_player.stop()
 	arena.queue_free()

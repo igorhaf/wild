@@ -83,7 +83,9 @@
     "minigames.elemental_memory_v1",
     "minigames.aquatic_race_v1",
     "minigames.aerial_circuit_v1",
-    "minigames.obstacle_course_v1"
+    "minigames.obstacle_course_v1",
+    "minigames.flag_capture_v1",
+    "arena.combat_lab_100k"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -92,7 +94,6 @@
     "phase3.progression_full",
     "arena.combat_lab",
     "arena.competitive_casual_free_modes",
-    "arena.combat_lab_100k",
     "equipment.pve_inventory_economy_v1",
     "minigames.full_catalog"
   ],
@@ -101,8 +102,8 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0063-obstacle-course-minigame.md",
-  "next_action": "Implementar o oitavo minigame obrigatório, Sobrevivência por Ondas, como modo 2D de arena integrado ao perfil/progressão. Continuar retomando make benchmark-combat-100k até 100.000 lutas, analisar viés/anomalias e calibrar sem reduzir critérios; seguir pelos sistemas e gates restantes.",
+  "last_checkpoint": "0064-flag-capture-minigame.md",
+  "next_action": "Implementar o minigame dedicado Sobrevivência por Ondas integrado ao runtime real da arena; manter balanceamento como pendente após auditar 100.224 lutas, revisar viés de lado e projetar experimentos independentes antes de calibrar. Em seguida, prosseguir pelos minigames restantes e todos os gates da especificação.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -264,7 +265,13 @@
     "make import após os WAVs originais de Trilha de Obstáculos",
     "gerador de áudio executado duas vezes com WAVs/manifesto determinísticos",
     "captura OpenGL/Xvfb 1280x720 duas vezes e inspeção visual",
-    "validate_assets.py (14 WAVs), validate_content.py e git diff --check"
+    "validate_assets.py (14 WAVs), validate_content.py e git diff --check",
+    "make test",
+    "python3 tools/validate_assets.py",
+    "python3 tools/validate_content.py",
+    "git diff --check",
+    "flag_capture_smoke",
+    "scene_flow_smoke"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -447,7 +454,13 @@
     "make import: PASS",
     "geração duplicada de obstacle_course_start.wav/obstacle_clear.wav: hashes idênticos",
     "capturas idênticas SHA-256 8a2687b3cbdcca156fde816127859bbe83b755c08ec58b93b397ca76f6163105; inspeção visual PASS",
-    "validate_assets.py (14 WAVs): PASS; validate_content.py: PASS; git diff --check: PASS"
+    "validate_assets.py (14 WAVs): PASS; validate_content.py: PASS; git diff --check: PASS",
+    "make test (Godot import, 21 smoke suites, scene flow com oito minigames, asset/content validators, benchmark unit)",
+    "python3 tools/validate_assets.py",
+    "python3 tools/validate_content.py",
+    "git diff --check",
+    "flag_capture_smoke",
+    "scene_flow_smoke"
   ],
   "tests_failed": [
     "Transient GDScript type inference errors, canonical fusion-name key mismatch, evolution level mismatch and autoload identifier resolution in --script were corrected; all final make test checks passed.",
@@ -671,7 +684,12 @@
     ".agent/evidence/treasure-hunt-minigame-v1.md",
     ".agent/evidence/gate-progress-audit-v3.md",
     ".agent/evidence/precision-trial-minigame-v1.md",
-    ".agent/evidence/gate-progress-audit-v4.md"
+    ".agent/evidence/gate-progress-audit-v4.md",
+    ".agent/evidence/flag-capture-minigame-v1.md",
+    ".agent/evidence/flag-capture-1280x720.png",
+    ".agent/evidence/ai-combat-benchmark-100k-v1.md",
+    ".agent/evidence/ai-combat-benchmark-100k-v1.json",
+    ".agent/evidence/gate-progress-audit-v9.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -712,7 +730,10 @@
     "This visual unit does not satisfy full biome, environmental animation or art acceptance criteria.",
     "Inventory, trader UI and creature-specific selection now persist, but charms do not yet affect PvE combat stats; Casual/Free equipment-aware matchmaking remains incomplete.",
     "100,000-match combat balance lab is still running; no balance gate is approved.",
-    "GATE-14 contém sete dos doze minigames; cinco e validação integral seguem pendentes. Dificuldade, recompensas e acessibilidade ampla desta trilha ainda não foram balanceadas ou aceitas."
+    "GATE-14 contém sete dos doze minigames; cinco e validação integral seguem pendentes. Dificuldade, recompensas e acessibilidade ampla desta trilha ainda não foram balanceadas ou aceitas.",
+    "GATE-14 tem 8/12 minigames; faltam Sobrevivência por Ondas dedicada, Futebol de Criaturas, Arena Knock-out e Expedição Cooperativa Temporizada.",
+    "Benchmark AI-only de 100.224 lutas confirma vantagem agregada do lado vermelho e grandes diferenças por estilo/matchup; resultado não demonstra equilíbrio humano nem sustenta tuning causal.",
+    "GATE-07 e demais gates globais continuam sem aprovação."
   ],
   "blockers": [],
   "content_version": "0.1.0",
@@ -927,7 +948,7 @@
     "scripts/arena.gd": "8e62bd42a2a9554eac5ee9394a85aeed524a4bfeeb5ee5d54a5a45312dd5acb5",
     "tests/arena_ruleset_smoke.gd": "eede1e9b175bf0608307f343452080e7b3af52a26489ad8eca3ccd9dc78f2c90",
     "tools/validate_content.py": "61418d03406510f07b3820cf3e7d70e47875a404d79c8de1043052a2a77e2bad",
-    "Makefile": "4f3763b3097c5e9ddc256809daed7884ada07c455287158d7a9e1c663f0a013f",
+    "Makefile": "e1dd11a75229771db94425fe78705aeb7c544e423c0911a70beef233c3b75a38",
     ".agent/evidence/arena-rulesets-local-v1.json": "47f386926a21100ea10e4ef7887ea7fbe2e9dca6bf9e54a1a203a6bc6b35f920",
     ".agent/evidence/ai-style-matrix-v1.json": "fad1b408318c216155f487e1d6788102213225bcfe0ee7dbdaef55ed69b50859",
     ".agent/evidence/ai-style-matrix-v22.json": "fad1b408318c216155f487e1d6788102213225bcfe0ee7dbdaef55ed69b50859",
@@ -957,10 +978,10 @@
     "scripts/minigames/elemental_memory.gd": "a4ff0f54b5df33f8dbb2df62aa39c2c008dd947a1ffa07a892132c6122a6cd5a",
     "scripts/minigames/elemental_memory.gd.uid": "10a25d0a9af05327436181dd7778affcbf15b630867f81799214f87783adee82",
     "scenes/minigames/elemental_memory.tscn": "e9121f7756a5b2feee9548e2395b6a373960ba9fdd32dd5e738292afcae51977",
-    "scripts/exploration.gd": "67852b870880e559c6b6d74ec5eb7a091908a3cfa0a42e2e09a8894a53586ecc",
+    "scripts/exploration.gd": "e0f38ffeea286defd0c30fd8853606f4400d95f9000964663500d5ddc78763dc",
     "tests/elemental_memory_smoke.gd": "84ef8280a8f0d4fd44f7fda86785300e9a364d02f155fd24d541684c1a2a5daf",
     "tests/elemental_memory_smoke.gd.uid": "09cb6436ee362f6875d5c5721ffe3e00d2d4753c42f6a43e9aeecae0b98bb607",
-    "tests/scene_flow_smoke.gd": "0369efbca76a9eb90c614278a13979079872d32bb28a441242bdcd83193d8c34",
+    "tests/scene_flow_smoke.gd": "5a1c0cac4d6ff1816af7f2e5459a11745abecbba95c5686792f101afc813b87d",
     "tools/capture_elemental_memory.gd": "662559d40c06e099280227d4dd51fcb4d239505b3cd05dcffcff2db51de7844e",
     "tools/capture_elemental_memory.gd.uid": "46cef85610c814b44802e2362105264a33267f08482a4bffbd3679215d7bcdba",
     ".agent/evidence/elemental-memory-1280x720.png": "9e55498c9dc48c479f83914e2bd235550e9c603ebcc2a7993d0ea8c1ac11f5ce",
@@ -971,8 +992,8 @@
     ".agent/logs/scene-flow-smoke.log": "4607489930502c068b591bfa6134bd6d6eaa0f01ca57da5d9075a91f61e802f8",
     ".agent/logs/elemental-memory-capture.log": "4e84b6ea97b5d73a6c11339daa21806c0d0d57c4e230cfc73e16fad113d03c42",
     ".agent/logs/editor-import.log": "a5b08306aa980f439c054ccd590f2d564695c1c61663c84f18333cea258cb86c",
-    "tools/generate_audio.py": "15db05e851c64985655f87771934b63cae8830acc88656ea4b19b288e9073e0b",
-    "assets/audio/manifest.json": "f57c1a8fd515f15362a5ac1463ab13b43ec5200747372837c14525105396f918",
+    "tools/generate_audio.py": "4d9b0757b2e20cf7b5fd13bf6dcf1b5545ed1ae3ead869765527405e150b6a0c",
+    "assets/audio/manifest.json": "bff547f52b0acb2d423e145abf4d3bf7edd91a2aaf1d76ad7bcecee3d2c3c60e",
     "assets/audio/aquatic_race_start.wav": "28e519e9fdf9858422b8fefbeda67ccacd31407c091111526320b2dff9782721",
     "assets/audio/aquatic_pearl.wav": "0a34b13356dc854d817a3a7c54a8b0fbec74105140bdccfe10459182233d8294",
     "scenes/minigames/aquatic_race.tscn": "701131f8a87ed73b21399f2ad93be7bedd6a208da54575e0bb548f68a0336a57",
@@ -988,7 +1009,7 @@
     ".agent/checkpoints/0061-aquatic-race-minigame.md": "4954f24dbdb0f84ac183bcaf584e050c56663c66f8d64f8b4a1617bfb2207581",
     ".agent/logs/aquatic-race-smoke.log": "68a6a5d071de9e4644f3b92b2748b258e406bbc8d6eb1680fdad4d202662625c",
     ".agent/logs/aquatic-race-capture.log": "aa3e21156748c55b1d9f00bc389c4ef961891abd623c6763323816fefd01b056",
-    "RESUME.md": "fd89fd49b5f0fbb656666d1d16bff87532ca8ced07f5ebee02067f5a45320c95",
+    "RESUME.md": "721fbeb3b2194da487d6acb7b29aaa095e1af7d8b9eeb394290dd4bbfca6c382",
     "assets/audio/aerial_circuit_start.wav": "c28e23616bd00dc1d2e99fd55a52f0a40bd6b6c9ea8b57c956ac67662e721a47",
     "assets/audio/aerial_circuit_start.wav.import": "6d1c68e8b76d85651551dae6a906ea43024331fbc811f19ba28516d35b538761",
     "assets/audio/aerial_ring.wav": "8308704f6a69ee21ddb0089293d91d526c949250d8f00d17d83dadcc208f9ad0",
@@ -1022,15 +1043,24 @@
     ".agent/evidence/gate-progress-audit-v8.md": "0b00401a8fca9b4a6e78b439a6a2f801f327cd09bb266ed2eb73718d13c2b9e8",
     ".agent/checkpoints/0063-obstacle-course-minigame.md": "5731c6fccc448a22f0aa63d8cf072c21c794cdac2d481c6798ab8af75cdb1187",
     ".agent/logs/obstacle-course-smoke.log": "c2ad7ee8136c8e213f6bac462ce4b64f23bbc2e15d4e84724130d949a276847f",
-    ".agent/logs/obstacle-course-capture.log": "b9dc380f74c229a96ed35e749f0192c43d365926b99a93f30c57070dec8ab65e"
+    ".agent/logs/obstacle-course-capture.log": "b9dc380f74c229a96ed35e749f0192c43d365926b99a93f30c57070dec8ab65e",
+    ".agent/evidence/flag-capture-minigame-v1.md": "59bb55e6a3d98ba566c2206106ffdf10627c37ce3562bd96830ea945d3c72128",
+    ".agent/evidence/flag-capture-1280x720.png": "768fea2f9bfc3599c094de01f0456bdc954b8a7fef115a446bd691ec5f65f80b",
+    ".agent/evidence/ai-combat-benchmark-100k-v1.md": "4e526d23a2b43c432ab0fa2a87b1db2b3738753e64f1ec7773346ec80efc1231",
+    ".agent/evidence/ai-combat-benchmark-100k-v1.json": "4fec0e9700a956c1f48f46dfb3bfa09595a5fe0908dc0b2581068241115cf0cb",
+    ".agent/evidence/gate-progress-audit-v9.md": "c32c2d279fb20636ca8e6ae2cc0915ab16e59b4390d113e50496a5afad712848",
+    ".agent/checkpoints/0064-flag-capture-minigame.md": "8c35570d227ec0dc142f8ad96ac9b77760b2ee2ce8c2f2e6724092c001c7a09b",
+    "ACCEPTANCE_CRITERIA.md": "6c0ce938a1224aeb893fe518f93b3547f9c3209d0c32d891fad8cb0a03a1ed71",
+    "IMPLEMENTATION.md": "523418ca79597efdc51fa6d85131489710da986453c437e03fac7872ad1e93a0",
+    "PROGRESS.md": "81cac0923e46b97ab21047e0359139d362b5976c1e2bfc153bf4a8075fda8124",
+    ".agent/tasks.json": "5045a4b4daecef472519c2e710679f1bd18eea93b834ef28fa5643d768ae9395",
+    ".agent/dependencies.json": "575dfc9c3fe67585b219f5f61237b213790e0d364228c4fb29477922b1c33ec8",
+    "assets/audio/flag_capture_start.wav": "fecb5c7d31a5e7f1f6cc21ea7ff2bd2621dfc035152a2b1a152830d65260759c",
+    "assets/audio/flag_score.wav": "cd34d8d15cc96bf8e875017351a2b803db1119c6fe0a0d8d8f18d53f38cd62e2",
+    "scenes/minigames/flag_capture.tscn": "ea9ced9f3f10ba8f0107c09fa1c8c360c6e917cabd60125b26073637a3720203",
+    "scripts/minigames/flag_capture.gd": "4f37eb34a77fc59eb3957d02c912c030603dde3b6580ca019519bb05ecb1274a",
+    "tests/flag_capture_smoke.gd": "68c42c9c0efa36e8d3de57ce39ef90dea53b58a3692eaa0b156a0b19b80c06dd",
+    "tools/capture_flag_capture.gd": "4563a15e01addd20a528aa71d846f312f2f2580ff81017d87befb75fe5c81442"
   },
-  "active_execution": {
-    "kind": "resumable_combat_lab_100k",
-    "command": "make benchmark-combat-100k",
-    "session_id": 14503,
-    "manifest": ".agent/evidence/ai-combat-benchmark-progress.json",
-    "target_matches": 100000,
-    "last_observed_completed_matches": 95904,
-    "last_observed_utc": "2026-12-04 22:37:02 UTC"
-  }
+  "active_execution": null
 }

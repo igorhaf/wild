@@ -1,6 +1,6 @@
 {
   "generator": "tools/generate_audio.py",
-  "generator_sha256": "15db05e851c64985655f87771934b63cae8830acc88656ea4b19b288e9073e0b",
+  "generator_sha256": "4d9b0757b2e20cf7b5fd13bf6dcf1b5545ed1ae3ead869765527405e150b6a0c",
   "version": "1.0",
   "date": "2026-12-04",
   "sample_rate_hz": 22050,
@@ -90,6 +90,20 @@
       "role": "original short pickup sound for course berries",
       "sha256": "ce8dc13c8bc1be2fb89ea143318a3ab5fdd457e8d7dc3ee3fbc3fa92cad830d2",
       "size_bytes": 18566,
+      "source": "deterministic local synthesis; no external sample"
+    },
+    {
+      "path": "assets/audio/flag_capture_start.wav",
+      "role": "original playful start signal for the animal flag match",
+      "sha256": "fecb5c7d31a5e7f1f6cc21ea7ff2bd2621dfc035152a2b1a152830d65260759c",
+      "size_bytes": 40616,
+      "source": "deterministic local synthesis; no external sample"
+    },
+    {
+      "path": "assets/audio/flag_score.wav",
+      "role": "original paired chime for a successful flag capture",
+      "sha256": "cd34d8d15cc96bf8e875017351a2b803db1119c6fe0a0d8d8f18d53f38cd62e2",
+      "size_bytes": 27386,
       "source": "deterministic local synthesis; no external sample"
     },
     {
