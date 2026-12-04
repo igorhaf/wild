@@ -85,8 +85,10 @@ func _play_at_profile_level(suffix: String, requested_level: int) -> Dictionary:
 	}
 	arena.ambience_player.stop()
 	arena.impact_player.stop()
+	arena.boss_audio_player.stop()
 	arena.queue_free()
 	await process_frame
+	await create_timer(0.25).timeout
 	for path in [profile_path, profile_path + ".tmp", telemetry_path]:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 	return result
