@@ -66,7 +66,7 @@ func record_match(record: Dictionary, match_id: String, winner_id: String, score
 	if str(tournament_match.status) != "pending":
 		return {"ok":false, "error":"match is not ready to resolve"}
 	var first_to := int(load_rules().format.series_first_to)
-	if score_a < 0 or score_b < 0 or (score_a >= first_to) == (score_b >= first_to):
+	if score_a < 0 or score_b < 0 or score_a > first_to or score_b > first_to or (score_a == first_to) == (score_b == first_to):
 		return {"ok":false, "error":"score must have exactly one participant reach the series win target"}
 	var expected_winner := str(tournament_match.participant_a) if score_a > score_b else str(tournament_match.participant_b)
 	if winner_id != expected_winner:
@@ -141,7 +141,7 @@ func validate_record(record: Dictionary) -> Dictionary:
 			var score_a := int(tournament_match.get("score_a", -1))
 			var score_b := int(tournament_match.get("score_b", -1))
 			var first_to := int(rules.format.series_first_to)
-			if score_a < 0 or score_b < 0 or (score_a >= first_to) == (score_b >= first_to):
+			if score_a < 0 or score_b < 0 or score_a > first_to or score_b > first_to or (score_a == first_to) == (score_b == first_to):
 				return {"ok":false, "error":"completed match score violates the published win target"}
 			var score_winner := str(tournament_match.participant_a) if score_a > score_b else str(tournament_match.participant_b)
 			if str(tournament_match.get("winner_id", "")) != score_winner:

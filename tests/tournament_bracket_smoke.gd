@@ -32,6 +32,8 @@ func _run() -> void:
 	assert(not early_final.ok, "final should not resolve before both semifinal winners exist")
 	var wrong_score: Dictionary = bracket.record_match(record, "R1-M1", str(record.matches[0].participant_a), 0, 0)
 	assert(not wrong_score.ok, "a completed match must have one winner according to the published series target")
+	var score_over_target: Dictionary = bracket.record_match(record, "R1-M1", str(record.matches[0].participant_a), 2, 0)
+	assert(not score_over_target.ok, "a match score cannot exceed the published first-to target")
 	var semi_a_winner := str(record.matches[0].participant_a)
 	var semi_b_winner := str(record.matches[1].participant_b)
 	assert(bracket.record_match(record, "R1-M1", semi_a_winner, 1, 0).ok, "first semifinal should accept a legal result")
