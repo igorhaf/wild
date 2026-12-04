@@ -69,7 +69,7 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "21dcc8b",
+  "last_checkpoint": "252d872",
   "next_action": "Add progression-level stratification under an explicit competitive stat cap; inspect replay traces for the 2v2 blue-side advantage (102–42), 30/72 team mirror outcomes and existing 30/144 duel divergences; improve projectile counterplay and run larger samples; then scale to at least 100,000 complete deterministic combats. No balance gate is approved. Casual/competitive/free modes and all remaining specification criteria remain mandatory.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
