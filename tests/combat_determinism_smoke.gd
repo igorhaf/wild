@@ -12,6 +12,7 @@ func _run() -> void:
 	assert(first_run.final_hash == second_run.final_hash, "final combat state should be reproducible")
 	assert(first_run.log.size() == 90, "combat log should contain one entry per simulation tick")
 	assert(first_run.log[0].commands.size() == 1 and first_run.log[0].commands[0].action == "light", "combat log should preserve the tick and action for replay")
+	assert(first_run.log[8].commands.size() == 1 and first_run.log[8].commands[0].action == "jump", "replay log should preserve the jump command tick")
 	assert(str(first_run.final_hash).length() == 64, "simulation state hash should be SHA-256")
 	print("combat_determinism_smoke: PASS (fixed 60 Hz, 90-tick replay equality, per-tick SHA-256)")
 	quit(0)
@@ -52,8 +53,15 @@ func _run_scenario(suffix: String, render_at_144_hz: bool) -> Dictionary:
 			special_key.physical_keycode = KEY_E
 			special_key.pressed = true
 			arena._unhandled_input(special_key)
-		var movement := Vector2.RIGHT if tick >= 70 and tick < 75 else Vector2.ZERO
-		arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move": movement, "guard": false})
+		elif tick == 8:
+			var jump_key := InputEventKey.new()
+			jump_key.keycode = KEY_C
+			jump_key.physical_keycode = KEY_C
+			jump_key.pressed = true
+			arena._unhandled_input(jump_key)
+		var movement := Vector2.RIGHT if (tick >= 10 and tick < 16) or (tick >= 70 and tick < 75) else Vector2.ZERO
+		var running := tick >= 10 and tick < 16
+		arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move": movement, "run": running, "guard": false})
 		var render_steps: int = (3 if tick % 5 == 2 or tick % 5 == 4 else 2) if render_at_144_hz else 1
 		var render_delta: float = (1.0 / 144.0) if render_at_144_hz else arena.COMBAT_TICK_DELTA
 		for _render_step in render_steps:

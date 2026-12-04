@@ -80,6 +80,12 @@ def main() -> None:
         if "idle_animation" in fighter:
             assert (ROOT / fighter["idle_animation"].removeprefix("res://")).is_file()
             assert 0.1 <= float(fighter["idle_scale"]) <= 0.4, "animated roster scale should stay within the presentation range"
+        assert 1.25 <= float(fighter["run_multiplier"]) <= 1.9, "run speed multiplier must remain bounded"
+        jump = fighter["jump_profile"]
+        assert set(jump) == {"velocity", "gravity"}
+        assert 260.0 <= float(jump["velocity"]) <= 420.0 and 700.0 <= float(jump["gravity"]) <= 1100.0
+        jump_height = float(jump["velocity"]) ** 2 / (2.0 * float(jump["gravity"]))
+        assert 45.0 <= jump_height <= 95.0, "virtual jump arc must remain visible and bounded"
         movement = fighter["movement_profile"]
         assert set(movement) == {"step_rate", "body_bob", "squash_x", "squash_y", "lean"}
         assert movement["step_rate"] > 0.0 and movement["body_bob"] >= 0.0
@@ -106,6 +112,9 @@ def main() -> None:
     assert len(attack_profiles) == len(set(attack_profiles)), "each arena species requires an individual attack profile"
     combo_profiles = [json.dumps(fighter["combo_profile"], sort_keys=True) for fighter in roster_data["fighters"]]
     assert len(combo_profiles) == len(set(combo_profiles)), "each arena species requires an individual combo profile"
+    assert len({fighter["run_multiplier"] for fighter in roster_data["fighters"]}) == 4, "each arena species requires a distinct run speed"
+    jump_profiles = [json.dumps(fighter["jump_profile"], sort_keys=True) for fighter in roster_data["fighters"]]
+    assert len(jump_profiles) == len(set(jump_profiles)) == 4, "each arena species requires a distinct jump profile"
 
     assert fusion_data["generator_sha256"] == sha256(ROOT / "tools/generate_fusions.py")
     assert fusion_data["sources"]["classes.json"] == sha256(ROOT / "content/classes.json")

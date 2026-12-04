@@ -344,6 +344,94 @@ func _run() -> void:
 	arena._player_attack()
 	assert(arena.player_combo_step == 2 and arena.player_attack_elapsed == final_combo_elapsed, "combo limit should reject a fourth consecutive strike")
 
+	# Run accelerates ground travel. Jump has a deterministic virtual-height arc,
+	# shortens the projected shadow, and enables an aerial strike into the plane.
+	arena.player_attack_flash = 0.0
+	arena.player_attack_cd = 0.0
+	arena.player_hitstun_timer = 0.0
+	arena.player.position = Vector2(250.0, 270.0)
+	arena.rival.position = Vector2(580.0, 170.0)
+	arena.player_input_direction = Vector2.RIGHT
+	arena.player_run_requested = false
+	arena._update_player(arena.COMBAT_TICK_DELTA)
+	var walk_distance: float = arena.player.position.x - 250.0
+	arena.player.position = Vector2(250.0, 270.0)
+	arena.player_run_requested = true
+	arena._update_player(arena.COMBAT_TICK_DELTA)
+	var run_distance: float = arena.player.position.x - 250.0
+	var species_run_multiplier := float(arena._current_fighter().run_multiplier)
+	assert(run_distance > walk_distance and is_equal_approx(run_distance, walk_distance * species_run_multiplier) and arena.player_is_running, "run should use the current species' validated speed multiplier")
+	arena.player_run_requested = false
+	arena.player.position = Vector2(300.0, 270.0)
+	arena.player_air_height = 0.0
+	arena.player_jump_velocity = 0.0
+	var jump_key := InputEventKey.new()
+	jump_key.keycode = KEY_C
+	jump_key.physical_keycode = KEY_C
+	jump_key.pressed = true
+	arena._unhandled_input(jump_key)
+	arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move": Vector2.ZERO, "run": false, "guard": false})
+	assert(arena.player_jump_velocity > 0.0, "jump command should leave the ground with upward velocity")
+	var jump_peak := 0.0
+	for _tick in 24:
+		arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move": Vector2.ZERO, "run": false, "guard": false})
+		jump_peak = maxf(jump_peak, arena.player_air_height)
+	assert(jump_peak > 55.0 and arena.player_air_height > 0.0, "fixed-tick jump should reach a visible virtual height")
+	arena._update_fighter_animation(arena.player, arena.player_sprite, 0.0, 0.0)
+	assert(arena.player_animation_state == 9 or arena.player_animation_state == 10, "airborne movement should use a jump/fall animation state")
+	for _tick in 60:
+		if arena.player_air_height > 0.0:
+			arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move": Vector2.ZERO, "run": false, "guard": false})
+	assert(arena.player_air_height == 0.0 and arena.player_landing_timer > 0.0, "jump arc should return to the ground and enter landing recovery")
+	arena._update_fighter_animation(arena.player, arena.player_sprite, 0.0, 0.0)
+	assert(arena.player_animation_state == 11, "touchdown should select the landing animation state")
+	arena.player_air_height = 64.0
+	arena.player_jump_velocity = 0.0
+	arena.player_landing_timer = 0.0
+	arena.player.position = Vector2(300.0, 270.0)
+	arena.rival.position = Vector2(365.0, 270.0)
+	arena.rival_hp = 100.0
+	arena.player_attack_cd = 0.0
+	arena.player_attack_flash = 0.0
+	arena._player_attack()
+	arena._tick_player_attack_animation(arena.player_attack_windup)
+	assert(arena.rival_hp < 100.0, "aerial light attack should hit the ground plane and deal damage")
+	arena.player_air_height = 40.0
+	arena.rival.position = Vector2(360.0, 270.0)
+	arena.rival_sprite.flip_h = true
+	arena.rival_attack_cd = 0.0
+	var airborne_hp: float = arena.player_hp
+	arena._resolve_rival_melee_impact()
+	assert(arena.player_hp == airborne_hp, "a grounded rival melee should pass below a sufficiently high jumper")
+
+	# Guard has a short rising-edge counter window that interrupts and punishes a
+	# front-facing active rival strike; ordinary held guard remains a block.
+	arena.player_air_height = 0.0
+	arena.player.position = Vector2(300.0, 270.0)
+	arena.rival.position = Vector2(360.0, 270.0)
+	arena.player_facing = 1.0
+	arena.rival_sprite.flip_h = true
+	arena.player_hp = 100.0
+	arena.rival_hp = 100.0
+	arena.player_guarding = false
+	arena.player_attack_flash = 0.0
+	arena.player_dash_animation_timer = 0.0
+	arena.special_flash = 0.0
+	arena.player_hitstun_timer = 0.0
+	arena.guard_input_held = false
+	arena.rival_attack_cd = 2.0
+	arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move": Vector2.ZERO, "run": false, "guard": true})
+	assert(arena.player_guarding and arena.counter_window_timer > 0.0, "new guard press should open a brief counter window")
+	arena._resolve_rival_melee_impact()
+	assert(arena.player_hp == 100.0 and arena.rival_hp < 100.0 and arena.rival_hitstun_timer > 0.0, "timed front counter should avoid damage, punish and interrupt the rival")
+	arena.player_guarding = true
+	arena.counter_window_timer = 0.0
+	arena.rival.position = Vector2(360.0, 270.0)
+	arena.player.position = Vector2(300.0, 270.0)
+	arena.player_hp = 100.0
+	arena._resolve_rival_melee_impact()
+	assert(arena.player_hp < 100.0 and arena.player_hp > 90.0, "late guard should block partially without granting a counter")
+
 	arena.rival_hp = 0.0
 	arena._update_fighter_animation(arena.rival, arena.rival_sprite, 0.016, 1.7)
 	assert(arena.rival_animation_state == 5, "a zero-health creature should enter knockout state")
@@ -358,7 +446,7 @@ func _run() -> void:
 	assert(not arena.ended and arena.player_hp == 100.0 and arena.rival_hp == 100.0, "rematch should restore the arena")
 	arena._update_fighter_animation(arena.rival, arena.rival_sprite, 0.016, 1.7)
 	assert(arena.rival_animation_state != 5, "rematch should restore an active animation state")
-	print("arena_smoke: PASS (roster, combat/fusions/statuses, XP profile save-load, level-10 evolutions, AI, dash immunity, hitboxes, animation states, rematch)")
+	print("arena_smoke: PASS (roster, combat/fusions/statuses, XP save-load, AI, run/jump/aerial hits, timed counters, hitboxes, animation states, rematch)")
 	arena.queue_free()
 	await process_frame
 	await create_timer(0.25).timeout

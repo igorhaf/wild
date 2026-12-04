@@ -2,12 +2,12 @@ extends Node
 
 const CONFIG_PATH := "user://anima_wilds_controls.cfg"
 const ACTIONS := [
-	"move_left", "move_right", "move_up", "move_down", "light", "heavy", "special", "dash", "guard",
+	"move_left", "move_right", "move_up", "move_down", "run", "jump", "light", "heavy", "special", "dash", "guard",
 	"cycle_creature", "toggle_class_fusion", "toggle_element_fusion", "toggle_evolution", "exploration", "rematch"
 ]
 const ACTION_LABELS := {
 	"move_left": "Move left", "move_right": "Move right", "move_up": "Move up", "move_down": "Move down",
-	"light": "Light attack", "heavy": "Heavy attack", "special": "Element Burst", "dash": "Dash / dodge",
+	"run": "Run", "jump": "Jump", "light": "Light attack", "heavy": "Heavy attack", "special": "Element Burst", "dash": "Dash / dodge",
 	"guard": "Guard", "cycle_creature": "Next creature", "toggle_class_fusion": "Class fusion",
 	"toggle_element_fusion": "Element fusion", "toggle_evolution": "Evolution", "exploration": "Exploration", "rematch": "Rematch"
 }
@@ -185,6 +185,8 @@ func _build_defaults() -> void:
 		"move_right": [_key(KEY_D), _key(KEY_RIGHT), _axis(JOY_AXIS_LEFT_X, 1.0), _button(JOY_BUTTON_DPAD_RIGHT)],
 		"move_up": [_key(KEY_W), _key(KEY_UP), _axis(JOY_AXIS_LEFT_Y, -1.0), _button(JOY_BUTTON_DPAD_UP)],
 		"move_down": [_key(KEY_S), _key(KEY_DOWN), _axis(JOY_AXIS_LEFT_Y, 1.0), _button(JOY_BUTTON_DPAD_DOWN)],
+		"run": [_key(KEY_Z), _axis(JOY_AXIS_TRIGGER_LEFT, 1.0)],
+		"jump": [_key(KEY_C), _axis(JOY_AXIS_TRIGGER_RIGHT, 1.0)],
 		"light": [_key(KEY_SPACE), _button(JOY_BUTTON_A)],
 		"heavy": [_key(KEY_ALT), _button(JOY_BUTTON_X)],
 		"special": [_key(KEY_E), _button(JOY_BUTTON_Y)],

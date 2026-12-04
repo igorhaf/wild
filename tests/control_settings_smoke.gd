@@ -7,7 +7,7 @@ func _initialize() -> void:
 
 func _run() -> void:
 	var settings: Node = root.get_node("ControlSettings")
-	assert(settings.all_actions().size() == 15, "all gameplay and scene actions should be registered for remapping")
+	assert(settings.all_actions().size() == 17, "all gameplay and scene actions should be registered for remapping")
 	for action in settings.all_actions():
 		assert(not InputMap.action_get_events(action).is_empty(), "%s should have keyboard or gamepad defaults" % action)
 	assert(_has_gamepad_event("light"), "light attack should have a gamepad default")
@@ -25,9 +25,8 @@ func _run() -> void:
 	var config := ConfigFile.new()
 	assert(config.load(settings.CONFIG_PATH) == OK, "remapped bindings should persist to the user configuration")
 	assert(config.has_section_key("bindings", "light"), "persistent controls file should contain action data")
-	var gamepad := InputEventJoypadMotion.new()
-	gamepad.axis = JOY_AXIS_TRIGGER_RIGHT
-	gamepad.axis_value = 1.0
+	var gamepad := InputEventJoypadButton.new()
+	gamepad.button_index = JOY_BUTTON_PADDLE1
 	gamepad.device = -1
 	assert(settings.remap_action("light", gamepad), "gamepad binding should be independently replaceable")
 	assert(settings.binding_summary("light").contains("P") and _has_gamepad_event("light"), "gamepad remap should preserve keyboard binding")
@@ -65,7 +64,7 @@ func _run() -> void:
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(profile_path + ".tmp"))
 	settings.reset_defaults()
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(settings.CONFIG_PATH))
-	print("control_settings_smoke: PASS (15 actions, keyboard/gamepad defaults, independent remap, persistence, paused UI and routed input)")
+	print("control_settings_smoke: PASS (17 actions, keyboard/gamepad defaults, independent remap, persistence, paused UI and routed input)")
 	quit(0)
 
 

@@ -1,6 +1,6 @@
 extends Node2D
 
-enum FighterAnim { IDLE, MOVE, ATTACK, DASH, HIT, KNOCKOUT, GUARD, CHANNELING }
+enum FighterAnim { IDLE, MOVE, ATTACK, DASH, HIT, KNOCKOUT, GUARD, CHANNELING, RUN, JUMP, FALL, LAND, COUNTER }
 
 const AMBIENCE_AUDIO: AudioStreamWAV = preload("res://assets/audio/arena_ambience.wav")
 const IMPACT_AUDIO: AudioStreamWAV = preload("res://assets/audio/creature_impact.wav")
@@ -35,6 +35,14 @@ var player_facing := 1.0
 var player_is_moving := false
 var player_has_engaged := false
 var player_input_direction := Vector2.ZERO
+var player_run_requested := false
+var player_is_running := false
+var player_air_height := 0.0
+var player_jump_velocity := 0.0
+var player_jump_gravity := 920.0
+var player_landing_timer := 0.0
+var counter_window_timer := 0.0
+var counter_attack_flash := 0.0
 var guard_input_held := false
 var simulation_tick := 0
 var combat_commands: Array[Dictionary] = []
@@ -380,10 +388,19 @@ func _simulate_tick(delta: float, input_snapshot: Dictionary) -> void:
 	if typeof(player_input_direction) != TYPE_VECTOR2:
 		player_input_direction = Vector2.ZERO
 	var guard_requested := bool(input_snapshot.get("guard", false))
+	var guard_just_pressed := guard_requested and not guard_input_held
+	guard_input_held = guard_requested
+	player_run_requested = bool(input_snapshot.get("run", false))
 	player_attack_cd = maxf(0.0, player_attack_cd - delta)
 	rival_attack_cd = maxf(0.0, rival_attack_cd - delta)
 	dash_cd = maxf(0.0, dash_cd - delta)
 	dash_invulnerability_timer = maxf(0.0, dash_invulnerability_timer - delta)
+	counter_window_timer = maxf(0.0, counter_window_timer - delta)
+	counter_attack_flash = maxf(0.0, counter_attack_flash - delta)
+	player_landing_timer = maxf(0.0, player_landing_timer - delta)
+	if guard_just_pressed and not ended and player_hitstun_timer <= 0.0:
+		counter_window_timer = 0.14
+	_tick_player_jump(delta)
 	_tick_player_dash_animation(delta)
 	special_cd = maxf(0.0, special_cd - delta)
 	player_hitstun_timer = maxf(0.0, player_hitstun_timer - delta)
@@ -407,6 +424,7 @@ func _simulate_tick(delta: float, input_snapshot: Dictionary) -> void:
 	command_log.append({
 		"tick": simulation_tick,
 		"move": [player_input_direction.x, player_input_direction.y],
+		"run": player_run_requested,
 		"guard": player_guarding,
 		"commands": consumed_commands,
 		"state_hash": _simulation_state_hash()
@@ -415,7 +433,7 @@ func _simulate_tick(delta: float, input_snapshot: Dictionary) -> void:
 
 func _capture_input_snapshot() -> Dictionary:
 	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	return {"move": direction, "guard": Input.is_action_pressed("guard")}
+	return {"move": direction, "run": Input.is_action_pressed("run"), "guard": Input.is_action_pressed("guard")}
 
 
 func _queue_combat_command(command: Dictionary) -> void:
@@ -446,6 +464,8 @@ func _consume_combat_commands() -> Array[Dictionary]:
 					element_fused = not element_fused
 			"toggle_evolution":
 				_toggle_evolution_form()
+			"jump":
+				_player_jump()
 			"rematch":
 				if ended:
 					_reset_match()
@@ -465,6 +485,7 @@ func _simulation_state_hash() -> String:
 		"hitstun": [_quantize_sim_value(player_hitstun_timer), _quantize_sim_value(rival_hitstun_timer)],
 		"combo": [player_combo_step, player_attack_connected, _quantize_sim_value(player_attack_damage_scale)],
 		"statuses": [_status_signature(player_status_timers), _status_signature(rival_status_timers)],
+		"movement": [_quantize_sim_value(player_air_height), _quantize_sim_value(player_jump_velocity), _quantize_sim_value(player_jump_gravity), player_is_running, _quantize_sim_value(player_landing_timer), _quantize_sim_value(counter_window_timer), _quantize_sim_value(counter_attack_flash)],
 		"ended": ended
 	}
 	var hashing := HashingContext.new()
@@ -508,6 +529,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		_queue_combat_command({"action": "toggle_element_fusion"})
 	elif event.is_action_pressed("toggle_evolution", false, false):
 		_queue_combat_command({"action": "toggle_evolution"})
+	elif event.is_action_pressed("jump", false, false):
+		_queue_combat_command({"action": "jump"})
 	elif event.is_action_pressed("exploration", false, false) and not ended:
 		get_tree().change_scene_to_file("res://scenes/exploration.tscn")
 	elif event.is_action_pressed("rematch", false, false) and ended:
@@ -781,7 +804,7 @@ func _make_health_stack(title: String, accent: Color, is_player: bool) -> VBoxCo
 
 func _update_player(delta: float) -> void:
 	var direction := player_input_direction
-	if player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding or player_hitstun_timer > 0.0:
+	if player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding or player_hitstun_timer > 0.0 or counter_attack_flash > 0.0:
 		direction = Vector2.ZERO
 	if direction.length_squared() > 0.0:
 		player_has_engaged = true
@@ -789,12 +812,36 @@ func _update_player(delta: float) -> void:
 		if absf(direction.x) > 0.05:
 			player_facing = signf(direction.x)
 	player_is_moving = not direction.is_zero_approx()
-	player.position += direction * float(_current_fighter().speed) * _class_movement_multiplier() * delta
+	player_is_running = player_is_moving and player_run_requested and player_air_height <= 0.0
+	var run_multiplier := float(_current_fighter().get("run_multiplier", 1.6)) if player_is_running else 1.0
+	player.position += direction * float(_current_fighter().speed) * _class_movement_multiplier() * run_multiplier * delta
 	player.position = Vector2(
 		clampf(player.position.x, ARENA_RECT.position.x + 25.0, ARENA_RECT.end.x - 25.0),
 		clampf(player.position.y, ARENA_RECT.position.y + 32.0, ARENA_RECT.end.y - 5.0)
 	)
 	player_sprite.flip_h = player_facing < 0.0
+
+
+func _player_jump() -> void:
+	if ended or player_air_height > 0.0 or player_landing_timer > 0.0 or player_hitstun_timer > 0.0 or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding or counter_attack_flash > 0.0:
+		return
+	var jump_profile: Dictionary = _current_fighter().jump_profile
+	player_jump_velocity = float(jump_profile.velocity)
+	player_jump_gravity = float(jump_profile.gravity)
+	player_landing_timer = 0.0
+	player_has_engaged = true
+
+
+func _tick_player_jump(delta: float) -> void:
+	if player_air_height <= 0.0 and player_jump_velocity <= 0.0:
+		player_air_height = 0.0
+		player_jump_velocity = 0.0
+		return
+	player_air_height = maxf(0.0, player_air_height + player_jump_velocity * delta)
+	player_jump_velocity -= player_jump_gravity * delta
+	if player_air_height <= 0.0:
+		player_jump_velocity = 0.0
+		player_landing_timer = 0.12
 
 
 func _update_rival(delta: float) -> void:
@@ -854,12 +901,18 @@ func _update_fighter_animation(fighter: Node2D, sprite: Sprite2D, delta: float, 
 		next_state = FighterAnim.DASH
 	elif attack_time > 0.0:
 		next_state = FighterAnim.ATTACK
+	elif is_player and counter_attack_flash > 0.0:
+		next_state = FighterAnim.COUNTER
 	elif is_player and player_guarding:
 		next_state = FighterAnim.GUARD
 	elif is_player and special_flash > 0.0:
 		next_state = FighterAnim.CHANNELING
+	elif is_player and player_air_height > 0.0:
+		next_state = FighterAnim.JUMP if player_jump_velocity > 0.0 else FighterAnim.FALL
+	elif is_player and player_landing_timer > 0.0:
+		next_state = FighterAnim.LAND
 	elif moving:
-		next_state = FighterAnim.MOVE
+		next_state = FighterAnim.RUN if is_player and player_is_running else FighterAnim.MOVE
 	var state: FighterAnim = player_animation_state if is_player else rival_animation_state
 	var state_time := player_animation_time if is_player else rival_animation_time
 	if state != next_state:
@@ -873,7 +926,7 @@ func _update_fighter_animation(fighter: Node2D, sprite: Sprite2D, delta: float, 
 	else:
 		rival_animation_state = state
 		rival_animation_time = state_time
-	var base_y := -63.0 if is_player else -52.0
+	var base_y := (-63.0 - player_air_height) if is_player else -52.0
 	var facing := player_facing if is_player else (-1.0 if rival_sprite.flip_h else 1.0)
 	sprite.position = Vector2.ZERO
 	sprite.rotation = 0.0
@@ -889,11 +942,12 @@ func _update_fighter_animation(fighter: Node2D, sprite: Sprite2D, delta: float, 
 		FighterAnim.IDLE:
 			sprite.position.y = base_y + sin(state_time * 3.6 + phase) * 1.5
 			sprite.scale.y += sin(state_time * 3.6 + phase) * 0.003
-		FighterAnim.MOVE:
-			var stride := sin(state_time * float(movement_profile.step_rate) + phase)
+		FighterAnim.MOVE, FighterAnim.RUN:
+			var run_rate := 1.38 if state == FighterAnim.RUN else 1.0
+			var stride := sin(state_time * float(movement_profile.step_rate) * run_rate + phase)
 			sprite.position = Vector2(facing * float(movement_profile.lean) * 6.0 * stride, base_y + stride * float(movement_profile.body_bob))
 			sprite.scale += Vector2(float(movement_profile.squash_x), float(movement_profile.squash_y)) * stride
-			sprite.rotation = facing * float(movement_profile.lean) * stride
+			sprite.rotation = facing * float(movement_profile.lean) * stride * (1.35 if state == FighterAnim.RUN else 1.0)
 		FighterAnim.ATTACK:
 			var attack_elapsed := player_attack_elapsed if is_player else rival_attack_elapsed
 			var attack_duration := player_attack_duration if is_player else rival_attack_duration
@@ -949,6 +1003,23 @@ func _update_fighter_animation(fighter: Node2D, sprite: Sprite2D, delta: float, 
 			sprite.position = Vector2(-facing * 2.0, base_y + 4.0)
 			sprite.scale += Vector2(-0.012, 0.018)
 			sprite.modulate = Color("#d3f0d1")
+		FighterAnim.JUMP:
+			sprite.position = Vector2(-facing * 2.0, base_y - 2.0)
+			sprite.scale += Vector2(-0.012, 0.02)
+			sprite.rotation = -facing * 0.035
+		FighterAnim.FALL:
+			sprite.position = Vector2(facing * 3.0, base_y + 2.0)
+			sprite.scale += Vector2(0.025, -0.025)
+			sprite.rotation = facing * 0.065
+		FighterAnim.LAND:
+			var land_strength := clampf(player_landing_timer / 0.12, 0.0, 1.0)
+			sprite.position = Vector2(0.0, base_y + 5.0 * land_strength)
+			sprite.scale += Vector2(0.035, -0.045) * land_strength
+		FighterAnim.COUNTER:
+			var counter_progress := 1.0 - clampf(counter_attack_flash / 0.24, 0.0, 1.0)
+			sprite.position = Vector2(facing * 15.0 * (1.0 - counter_progress), base_y - 3.0)
+			sprite.scale += Vector2(0.045, -0.025)
+			sprite.modulate = Color("#d5f2ff")
 		FighterAnim.CHANNELING:
 			var channel_windup_progress := clampf(player_special_elapsed / maxf(player_special_windup, 0.001), 0.0, 1.0)
 			var channel_recovery_progress := clampf((player_special_elapsed - player_special_windup - player_special_impact) / maxf(player_special_duration - player_special_windup - player_special_impact, 0.001), 0.0, 1.0)
@@ -972,7 +1043,7 @@ func _update_fighter_animation(fighter: Node2D, sprite: Sprite2D, delta: float, 
 
 
 func _player_attack(heavy: bool = false, vertical_direction: int = 0) -> void:
-	if ended or player_hitstun_timer > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding:
+	if ended or player_hitstun_timer > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding or counter_attack_flash > 0.0:
 		return
 	var combo_profile: Dictionary = _current_fighter().combo_profile
 	if player_attack_flash > 0.0:
@@ -1020,12 +1091,14 @@ func _tick_player_attack_animation(delta: float) -> void:
 
 
 func _resolve_player_melee_impact() -> void:
-	var attack_box := _make_melee_hitbox(player.position, player_facing, float(_current_fighter().reach) + (18.0 if player_attack_heavy else 0.0), 56.0, player_attack_vertical_direction)
+	var is_aerial := player_air_height > 0.0
+	var attack_box := _make_melee_hitbox(player.position, player_facing, float(_current_fighter().reach) + (18.0 if player_attack_heavy else 0.0), 56.0, player_attack_vertical_direction, player_air_height, is_aerial)
 	if attack_box.intersects(_make_hurtbox(rival.position)):
 		player_attack_connected = true
 		var combo_profile: Dictionary = _current_fighter().combo_profile
 		var hitstun := float(combo_profile.hitstun) * player_attack_damage_scale * (1.2 if player_attack_heavy else 1.0)
-		_damage_rival(float(_current_fighter().base_damage) * _class_attack_multiplier() * player_attack_damage_scale * (1.7 if player_attack_heavy else 1.0), 1.35 if player_attack_heavy else 1.0, hitstun)
+		var aerial_multiplier := 1.15 if is_aerial else 1.0
+		_damage_rival(float(_current_fighter().base_damage) * _class_attack_multiplier() * player_attack_damage_scale * (1.7 if player_attack_heavy else 1.0) * aerial_multiplier, 1.35 if player_attack_heavy else (1.12 if is_aerial else 1.0), hitstun)
 		if _has_class_mechanic("momentum_rush"):
 			for mechanic in _active_class_mechanics():
 				if str(mechanic.id) == "momentum_rush":
@@ -1057,11 +1130,30 @@ func _tick_rival_attack_animation(delta: float) -> void:
 func _resolve_rival_melee_impact() -> void:
 	var facing := -1.0 if rival_sprite.flip_h else 1.0
 	var attack_box := _make_melee_hitbox(rival.position, facing, RIVAL_REACH, 58.0)
+	if player_air_height >= 36.0:
+		return
 	if attack_box.intersects(_make_hurtbox(player.position)):
+		if player_guarding and counter_window_timer > 0.0 and _is_rival_on_guarded_side():
+			_perform_counterattack()
+			return
 		_damage_player(8.0)
 
 
-func _make_melee_hitbox(position: Vector2, facing: float, reach: float, height: float, vertical_direction: int = 0) -> Rect2:
+func _is_rival_on_guarded_side() -> bool:
+	return signf(rival.position.x - player.position.x) == player_facing and absf(rival.position.x - player.position.x) <= RIVAL_REACH * 1.5
+
+
+func _perform_counterattack() -> void:
+	counter_window_timer = 0.0
+	counter_attack_flash = 0.24
+	player_guarding = false
+	rival_attack_pending = false
+	rival_attack_flash = 0.0
+	_damage_rival(13.0, 1.15, 0.32)
+	_spawn_burst(rival.position + Vector2(-player_facing * 24.0, -57.0), Color("#a9e8ff"), 12)
+
+
+func _make_melee_hitbox(position: Vector2, facing: float, reach: float, height: float, vertical_direction: int = 0, source_air_height: float = 0.0, aerial_attack: bool = false) -> Rect2:
 	var direction := -1.0 if facing < 0.0 else 1.0
 	var left := position.x + 8.0 if direction > 0.0 else position.x - reach - 8.0
 	var top_offset := -82.0
@@ -1069,6 +1161,8 @@ func _make_melee_hitbox(position: Vector2, facing: float, reach: float, height: 
 		top_offset = -126.0
 	elif vertical_direction > 0:
 		top_offset = -28.0
+	if aerial_attack:
+		top_offset += 44.0 - source_air_height
 	return Rect2(left, position.y + top_offset, reach, height)
 
 
@@ -1077,7 +1171,7 @@ func _make_hurtbox(position: Vector2) -> Rect2:
 
 
 func _player_special() -> void:
-	if ended or player_hitstun_timer > 0.0 or special_cd > 0.0 or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding:
+	if ended or player_hitstun_timer > 0.0 or special_cd > 0.0 or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding or counter_attack_flash > 0.0:
 		return
 	player_has_engaged = true
 	special_cd = 4.0 * (float(_current_class_fusion().recovery_multiplier) if class_fused else 1.0)
@@ -1233,7 +1327,7 @@ func _damage_player(amount: float) -> void:
 	if player_special_pending:
 		player_special_pending = false
 		special_flash = 0.0
-	var rival_on_guarded_side := signf(rival.position.x - player.position.x) == player_facing and absf(rival.position.x - player.position.x) <= RIVAL_REACH * 1.5
+	var rival_on_guarded_side := _is_rival_on_guarded_side()
 	if player_guarding and rival_on_guarded_side:
 		amount *= 0.25
 	if player_status_timers.has("armor"):
@@ -1324,6 +1418,14 @@ func _reset_match() -> void:
 	player_dash_direction = Vector2.ZERO
 	player_dash_move_pending = false
 	player_input_direction = Vector2.ZERO
+	player_run_requested = false
+	player_is_running = false
+	player_air_height = 0.0
+	player_jump_velocity = 0.0
+	player_jump_gravity = 920.0
+	player_landing_timer = 0.0
+	counter_window_timer = 0.0
+	counter_attack_flash = 0.0
 	guard_input_held = false
 	combat_commands.clear()
 	special_cd = 0.0
@@ -1382,8 +1484,9 @@ func _update_hud() -> void:
 func _draw() -> void:
 	_draw_arena()
 	if player != null and rival != null:
-		draw_set_transform(player.position + Vector2(0.0, -1.0), 0.0, Vector2(1.45, 0.34))
-		draw_circle(Vector2.ZERO, 26.0, Color(0.0, 0.02, 0.04, 0.33))
+		var shadow_scale := clampf(1.0 - player_air_height / 190.0, 0.42, 1.0)
+		draw_set_transform(player.position + Vector2(0.0, -1.0), 0.0, Vector2(1.45 * shadow_scale, 0.34 * shadow_scale))
+		draw_circle(Vector2.ZERO, 26.0, Color(0.0, 0.02, 0.04, 0.33 * shadow_scale))
 		draw_set_transform(rival.position + Vector2(0.0, -1.0), 0.0, Vector2(1.5, 0.33))
 		draw_circle(Vector2.ZERO, 27.0, Color(0.0, 0.02, 0.04, 0.35))
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
@@ -1398,7 +1501,9 @@ func _draw() -> void:
 			elif player_attack_vertical_direction > 0:
 				arc_start = 0.2
 				arc_end = 1.9
-			draw_arc(player.position + Vector2(direction * 39.0, -60.0 + player_attack_vertical_direction * 24.0), 42.0 if not player_attack_heavy else 50.0, arc_start, arc_end, 16, Color("#ffe0a6") if not player_attack_heavy else Color("#fff0be"), 4.0 if not player_attack_heavy else 6.0, true)
+			draw_arc(player.position + Vector2(direction * 39.0, -60.0 - player_air_height + player_attack_vertical_direction * 24.0), 42.0 if not player_attack_heavy else 50.0, arc_start, arc_end, 16, Color("#ffe0a6") if not player_attack_heavy else Color("#fff0be"), 4.0 if not player_attack_heavy else 6.0, true)
+		if counter_attack_flash > 0.0:
+			draw_arc(player.position + Vector2(player_facing * 25.0, -57.0), 48.0, -1.0 if player_facing > 0.0 else 2.15, 1.0 if player_facing > 0.0 else 4.15, 20, Color("#a9e8ff"), 5.0, true)
 		if player_guarding:
 			draw_arc(player.position + Vector2(player_facing * 22.0, -58.0), 46.0, -0.95 if player_facing > 0.0 else 2.2, 0.95 if player_facing > 0.0 else 4.1, 16, Color("#bde9a5"), 4.0, true)
 		var rival_attack_profile: Dictionary = arena_roster[1].attack_profile
