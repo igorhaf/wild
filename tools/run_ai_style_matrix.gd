@@ -14,11 +14,23 @@ func _run() -> void:
 	var roster_data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://content/arena_roster.json"))
 	var roster: Array = roster_data.get("fighters", [])
 	assert(roster.size() == 4, "style matrix expects the current four-creature roster")
+	var arena = load("res://scenes/arena.tscn").instantiate()
+	arena.telemetry_enabled = false
+	arena.combat_benchmark_fast_mode = true
+	arena.set_process(false)
+	arena.set_physics_process(false)
+	root.add_child(arena)
+	await process_frame
+	arena.set_process(false)
+	arena.set_physics_process(false)
+	arena.ambience_player.stop()
+	arena.impact_player.stop()
 	for style_id in CombatAgentScript.SUPPORTED_STYLES:
 		for first_index in roster.size():
 			for second_index in range(first_index + 1, roster.size()):
-				var forward: Dictionary = await _play_match(roster, first_index, second_index, style_id)
-				var reverse: Dictionary = await _play_match(roster, second_index, first_index, style_id)
+				var forward: Dictionary = _play_match(arena, roster, first_index, second_index, style_id)
+				var reverse: Dictionary = _play_match(arena, roster, second_index, first_index, style_id)
+				arena.particles.clear()
 				var forward_winner := _winner_creature(forward)
 				var reverse_winner := _winner_creature(reverse)
 				records.append({
@@ -50,23 +62,11 @@ func _run() -> void:
 	output.store_string(JSON.stringify(report, "\t") + "\n")
 	output.close()
 	print("ai_style_matrix: COMPLETED diagnostic report %s" % JSON.stringify(report))
+	arena.queue_free()
 	quit(0)
 
 
-func _play_match(roster: Array, blue_index: int, red_index: int, style_id: String) -> Dictionary:
-	var arena = load("res://scenes/arena.tscn").instantiate()
-	var profile_path := "user://ai_style_%s_%d_%d_profile.json" % [style_id, blue_index, red_index]
-	var telemetry_path := "user://ai_style_%s_%d_%d_telemetry.jsonl" % [style_id, blue_index, red_index]
-	arena.profile_path = profile_path
-	arena.telemetry_path = telemetry_path
-	arena.set_process(false)
-	arena.set_physics_process(false)
-	root.add_child(arena)
-	arena.set_process(false)
-	arena.set_physics_process(false)
-	await process_frame
-	arena.set_process(false)
-	arena.set_physics_process(false)
+func _play_match(arena, roster: Array, blue_index: int, red_index: int, style_id: String) -> Dictionary:
 	arena._set_ai_only_mode(blue_index, red_index, style_id, style_id, 2026)
 	arena.simulation_tick = 0
 	arena.command_log.clear()
@@ -87,15 +87,7 @@ func _play_match(roster: Array, blue_index: int, red_index: int, style_id: Strin
 		"metrics": arena.match_telemetry.duplicate(true),
 		"final_hash": arena._simulation_state_hash()
 	}
-	arena.ambience_player.stop()
-	arena.impact_player.stop()
-	var stored_profile_path := str(arena.profile_path)
-	var stored_telemetry_path := str(arena.telemetry_path)
-	arena.queue_free()
-	await process_frame
-	await create_timer(0.25).timeout
-	for path in [stored_profile_path, stored_profile_path + ".tmp", stored_telemetry_path]:
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+	arena.particles.clear()
 	return result
 
 

@@ -51,6 +51,8 @@ var tournament_seed := 0
 var tournament_original_player_species_index := 0
 var tournament_bracket
 var telemetry_path := "user://telemetry/arena-matches.jsonl"
+var telemetry_enabled := true
+var combat_benchmark_fast_mode := false
 var match_telemetry: Dictionary = {}
 var training_dummy_recovery_timer := 0.0
 var training_damage_total := 0.0
@@ -134,6 +136,9 @@ var rival_attack_elapsed := 0.0
 var rival_attack_duration := 0.0
 var rival_attack_pending := false
 var rival_attack_resolved := false
+var rival_attack_connected := false
+var rival_attack_damage_scale := 1.0
+var rival_combo_step := 0
 var player_hit_flash := 0.0
 var rival_hit_flash := 0.0
 var player_hit_elapsed := 0.0
@@ -547,6 +552,8 @@ func _simulate_tick(delta: float, input_snapshot: Dictionary) -> void:
 
 
 func _record_combat_tick(move: Vector2, running: bool, guarding: bool, commands: Array) -> void:
+	if combat_benchmark_fast_mode:
+		return
 	command_log.append({
 		"tick": simulation_tick,
 		"move": [move.x, move.y],
@@ -626,7 +633,7 @@ func _simulation_state_hash() -> String:
 		"training": [free_training_mode, _quantize_sim_value(training_dummy_recovery_timer), _quantize_sim_value(training_damage_total), training_best_combo],
 		"cooldowns": [_quantize_sim_value(player_attack_cd), _quantize_sim_value(rival_attack_cd), _quantize_sim_value(dash_cd), _quantize_sim_value(special_cd)],
 		"hitstun": [_quantize_sim_value(player_hitstun_timer), _quantize_sim_value(rival_hitstun_timer)],
-		"combo": [player_combo_step, player_attack_connected, _quantize_sim_value(player_attack_damage_scale)],
+		"combo": [player_combo_step, player_attack_connected, _quantize_sim_value(player_attack_damage_scale), rival_combo_step, rival_attack_connected, _quantize_sim_value(rival_attack_damage_scale)],
 		"class_stacks": [berserker_stacks, rival_berserker_stacks],
 		"statuses": [_status_signature(player_status_timers), _status_signature(rival_status_timers)],
 		"movement": [_quantize_sim_value(player_air_height), _quantize_sim_value(player_jump_velocity), _quantize_sim_value(player_jump_gravity), player_is_running, _quantize_sim_value(player_landing_timer), _quantize_sim_value(counter_window_timer), _quantize_sim_value(counter_attack_flash)],
@@ -1051,30 +1058,50 @@ func _queue_ai_only_command() -> void:
 	if player_knockdown_timer > 0.0:
 		_queue_combat_command({"action":"jump"})
 		return
-	if player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding or player_hitstun_timer > 0.0:
+	var combo_ready := _ai_player_combo_ready()
+	if (player_attack_flash > 0.0 and not combo_ready) or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding or player_hitstun_timer > 0.0:
 		return
 	var target := _nearest_enemy_combatant(_combatant_for_node(player), player.position)
 	if target.is_empty():
 		return
 	var attack_box := _make_melee_hitbox(player.position, player_facing, float(_current_fighter().reach), 56.0)
-	var observation := {"direction":ai_only_rival_snapshot_position - player.position, "distance":player.position.distance_to(ai_only_rival_snapshot_position), "in_attack_range":attack_box.intersects(_make_hurtbox(ai_only_rival_snapshot_position)), "attack_ready":player_attack_cd <= 0.0 and player_attack_flash <= 0.0, "opponent_attacking":rival_attack_flash > 0.0, "opponent_recovering":rival_hitstun_timer > 0.0 or rival_knockdown_timer > 0.0, "tick":simulation_tick}
+	var observation := {"direction":ai_only_rival_snapshot_position - player.position, "distance":player.position.distance_to(ai_only_rival_snapshot_position), "in_attack_range":attack_box.intersects(_make_hurtbox(ai_only_rival_snapshot_position)), "attack_ready":(player_attack_cd <= 0.0 and player_attack_flash <= 0.0) or combo_ready, "combo_ready":combo_ready, "opponent_attacking":rival_attack_flash > 0.0, "opponent_recovering":rival_hitstun_timer > 0.0 or rival_knockdown_timer > 0.0, "tick":simulation_tick}
 	var decision: Dictionary = ai_blue_agent.decide(observation)
 	if bool(decision.attack):
 		_queue_combat_command({"action":"light", "vertical":0})
 
 
+func _ai_player_combo_ready() -> bool:
+	if not ai_only_mode or player_attack_flash <= 0.0 or not player_attack_resolved or not player_attack_connected or player_attack_heavy:
+		return false
+	var combo_profile: Dictionary = _current_fighter().combo_profile
+	var chain_start := player_attack_windup + player_attack_impact
+	var chain_end := chain_start + float(combo_profile.chain_window)
+	return player_attack_elapsed >= chain_start and player_attack_elapsed <= chain_end and player_combo_step < int(combo_profile.max_hits) - 1
+
+
 func _queue_ai_only_rival_command() -> void:
-	if ended or rival_hp <= 0.0 or rival_hitstun_timer > 0.0 or rival_knockdown_timer > 0.0 or rival_attack_flash > 0.0 or rival_attack_cd > 0.0:
+	if ended or rival_hp <= 0.0 or rival_hitstun_timer > 0.0 or rival_knockdown_timer > 0.0:
+		return
+	var combo_ready := _ai_rival_combo_ready()
+	if (rival_attack_flash > 0.0 and not combo_ready) or (rival_attack_cd > 0.0 and not combo_ready):
 		return
 	var fighter: Dictionary = arena_roster[int(rival_team[0].fighter_index)]
 	var offset := ai_only_player_snapshot_position - ai_only_rival_snapshot_position
 	var facing := signf(offset.x) if not is_zero_approx(offset.x) else (-1.0 if rival_sprite.flip_h else 1.0)
 	var attack_box := _make_melee_hitbox(ai_only_rival_snapshot_position, facing, float(fighter.reach), 56.0)
 	var in_attack_range := attack_box.intersects(_make_hurtbox(ai_only_player_snapshot_position))
-	var observation := {"direction":offset, "distance":offset.length(), "in_attack_range":in_attack_range, "attack_ready":rival_attack_cd <= 0.0 and rival_attack_flash <= 0.0, "opponent_attacking":player_attack_flash > 0.0, "opponent_recovering":player_hitstun_timer > 0.0 or player_knockdown_timer > 0.0, "tick":simulation_tick}
+	var observation := {"direction":offset, "distance":offset.length(), "in_attack_range":in_attack_range, "attack_ready":(rival_attack_cd <= 0.0 and rival_attack_flash <= 0.0) or combo_ready, "combo_ready":combo_ready, "opponent_attacking":player_attack_flash > 0.0, "opponent_recovering":player_hitstun_timer > 0.0 or player_knockdown_timer > 0.0, "tick":simulation_tick}
 	var decision: Dictionary = ai_red_agent.decide(observation)
 	if not bool(decision.attack):
 		return
+	var combo_profile: Dictionary = fighter.combo_profile
+	if combo_ready:
+		rival_combo_step += 1
+	else:
+		rival_combo_step = 0
+	var damage_scaling: Array = combo_profile.damage_scaling
+	rival_attack_damage_scale = float(damage_scaling[mini(rival_combo_step, damage_scaling.size() - 1)])
 	rival_sprite.flip_h = facing < 0.0
 	_telemetry_add("red_attack_starts", 1)
 	rival_attack_cd = float(fighter.attack_profile.duration)
@@ -1083,6 +1110,18 @@ func _queue_ai_only_rival_command() -> void:
 	rival_attack_flash = rival_attack_duration
 	rival_attack_pending = true
 	rival_attack_resolved = false
+	rival_attack_connected = false
+
+
+func _ai_rival_combo_ready() -> bool:
+	if not ai_only_mode or rival_attack_flash <= 0.0 or not rival_attack_resolved or not rival_attack_connected:
+		return false
+	var fighter: Dictionary = arena_roster[int(rival_team[0].fighter_index)]
+	var combo_profile: Dictionary = fighter.combo_profile
+	var attack_profile: Dictionary = fighter.attack_profile
+	var chain_start := float(attack_profile.windup) + float(attack_profile.impact)
+	var chain_end := chain_start + float(combo_profile.chain_window)
+	return rival_attack_elapsed >= chain_start and rival_attack_elapsed <= chain_end and rival_combo_step < int(combo_profile.max_hits) - 1
 
 
 func _update_training_dummy(delta: float) -> void:
@@ -2358,7 +2397,8 @@ func _resolve_rival_melee_impact() -> void:
 		return
 	var damage := float(rival_fighter.base_damage) * _class_attack_multiplier_for_fighter(rival_fighter) if ai_only_mode else 8.0
 	var hitstun := float(rival_fighter.combo_profile.hitstun) if ai_only_mode else 0.18
-	_damage_combatant(target, damage * survival_damage_multiplier, 1.0, hitstun, "light", rival.position)
+	_damage_combatant(target, damage * rival_attack_damage_scale * survival_damage_multiplier, 1.0, hitstun, "light", rival.position)
+	rival_attack_connected = true
 	if ai_only_mode and str(class_catalog[str(rival_fighter.class_id)].special_mechanic.id) == "momentum_rush":
 		rival_berserker_stacks = mini(int(class_catalog[str(rival_fighter.class_id)].special_mechanic.max_stacks), rival_berserker_stacks + 1)
 
@@ -2580,6 +2620,8 @@ func _damage_rival(amount: float, knockback: float, hitstun: float = 0.16, impac
 	if rival_attack_pending:
 		rival_attack_pending = false
 		rival_attack_flash = 0.0
+		rival_attack_connected = false
+		rival_combo_step = 0
 	_play_impact()
 	rival.position.x = clampf(rival.position.x + player_facing * 18.0 * knockback, ARENA_RECT.position.x + 25.0, ARENA_RECT.end.x - 25.0)
 	if free_training_mode and rival_hp <= 0.0:
@@ -2640,6 +2682,8 @@ func _damage_player(amount: float, source_position: Vector2 = Vector2.INF, knock
 
 
 func _play_impact() -> void:
+	if combat_benchmark_fast_mode:
+		return
 	impact_player.play()
 
 
@@ -2738,6 +2782,9 @@ func _reset_match() -> void:
 	player_attack_vertical_direction = 0
 	player_attack_damage_scale = 1.0
 	player_combo_step = 0
+	rival_attack_connected = false
+	rival_attack_damage_scale = 1.0
+	rival_combo_step = 0
 	player_guarding = false
 	hitstop_ticks_remaining = 0
 	player_stagger_meter = 0.0
@@ -2801,6 +2848,8 @@ func _telemetry_add(metric: String, amount: float) -> void:
 
 
 func _persist_match_telemetry(blue_won: bool) -> void:
+	if not telemetry_enabled:
+		return
 	var record := {
 		"schema_version": 1,
 		"simulation": "fixed_60_hz",
@@ -2829,6 +2878,8 @@ func _persist_match_telemetry(blue_won: bool) -> void:
 
 
 func _spawn_burst(origin: Vector2, color: Color, count: int) -> void:
+	if combat_benchmark_fast_mode:
+		return
 	for i in count:
 		var angle := TAU * float(i) / float(count) + randf_range(-0.2, 0.2)
 		var speed := randf_range(26.0, 95.0)
@@ -2848,6 +2899,8 @@ func _update_particles(delta: float) -> void:
 
 
 func _update_hud() -> void:
+	if combat_benchmark_fast_mode:
+		return
 	if not is_instance_valid(player_bar):
 		return
 	var player_team_hp := _team_total_health(player_team)

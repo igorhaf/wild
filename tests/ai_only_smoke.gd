@@ -6,17 +6,24 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+	const CombatAgentScript = preload("res://scripts/combat_agent.gd")
 	var first_run: Dictionary = await _run_ai_match("ai_only_first")
 	var second_run: Dictionary = await _run_ai_match("ai_only_second")
+	var fast_run: Dictionary = await _run_ai_match("ai_only_fast", 0, 1, "aggressive", "aggressive", true)
 	var mirrored_run: Dictionary = await _run_ai_match("ai_only_mirrored", 1, 0)
 	var style_run: Dictionary = await _run_ai_match("ai_only_styles_first", 0, 1, "beginner", "opportunistic")
 	var style_replay: Dictionary = await _run_ai_match("ai_only_styles_second", 0, 1, "beginner", "opportunistic")
 	var defensive_run: Dictionary = await _run_ai_match("ai_only_defensive", 0, 1, "defensive", "aggressive")
 	var random_run: Dictionary = await _run_ai_match("ai_only_random_first", 0, 1, "random_controlled", "aggressive")
 	var random_replay: Dictionary = await _run_ai_match("ai_only_random_second", 0, 1, "random_controlled", "aggressive")
+	var combo_red_run: Dictionary = await _run_ai_match("ai_only_combo_red", 0, 1, "aggressive", "combo_specialist")
+	var style_runs: Dictionary = {}
+	for style_id in CombatAgentScript.SUPPORTED_STYLES:
+		style_runs[style_id] = await _run_ai_match("ai_style_%s" % style_id, 0, 1, style_id, "aggressive")
 	assert(first_run.log.size() == second_run.log.size() and first_run.log == second_run.log, "same AI matchup should produce identical fixed-tick command logs")
 	assert(first_run.final_hash == second_run.final_hash and first_run.ended, "AI-only match should end reproducibly")
 	assert(first_run.telemetry == second_run.telemetry, "same AI-only replay should produce identical match telemetry")
+	assert(fast_run.telemetry == first_run.telemetry and fast_run.final_hash == first_run.final_hash, "benchmark fast mode must preserve the full combat result and final simulation hash")
 	assert(first_run.telemetry.winner != mirrored_run.telemetry.winner, "swapping the same matchup's sides should mirror the winner")
 	assert(_winner_creature(first_run.telemetry) == _winner_creature(mirrored_run.telemetry), "swapping sides should preserve the winning creature in this deterministic matchup")
 	assert(int(first_run.telemetry.metrics.blue_attack_starts) > 0 and int(first_run.telemetry.metrics.red_attack_starts) > 0, "telemetry should count both sides' attack attempts")
@@ -30,11 +37,17 @@ func _run() -> void:
 	assert(style_run.ended and defensive_run.ended and random_run.ended and random_replay.ended, "all implemented AI styles should complete this actual matchup")
 	assert(random_run.log == random_replay.log and random_run.final_hash == random_replay.final_hash, "controlled-random style should be reproducible from the same seed")
 	assert(random_run.log != first_run.log and defensive_run.log != first_run.log, "defensive and controlled-random styles should differ from aggressive play")
+	for style_id in CombatAgentScript.SUPPORTED_STYLES:
+		var style_record: Dictionary = style_runs[style_id]
+		assert(style_record.ended, "style %s should resolve the real AI-only matchup within its tick guard" % style_id)
+		assert(style_record.telemetry.blue_ai_style == style_id, "style %s should be retained in match telemetry" % style_id)
+	assert(int(style_runs.combo_specialist.max_combo) >= 1, "combo specialist should use a connected in-window chain in the real arena")
+	assert(int(combo_red_run.max_rival_combo) >= 1, "red-side combo specialist should use a connected in-window chain symmetrically")
 	print("ai_only_smoke: PASS (deterministic telemetry=%s; mirrored=%s; mixed styles=%s; no profile rewards)" % [JSON.stringify(first_run.telemetry), JSON.stringify(mirrored_run.telemetry), JSON.stringify(style_run.telemetry)])
 	quit(0)
 
 
-func _run_ai_match(suffix: String, blue_fighter_index: int = 0, red_fighter_index: int = 1, blue_style: String = "aggressive", red_style: String = "aggressive") -> Dictionary:
+func _run_ai_match(suffix: String, blue_fighter_index: int = 0, red_fighter_index: int = 1, blue_style: String = "aggressive", red_style: String = "aggressive", fast_mode: bool = false) -> Dictionary:
 	var arena = load("res://scenes/arena.tscn").instantiate()
 	var profile_path := "user://%s_profile.json" % suffix
 	var telemetry_path := "user://%s_telemetry.jsonl" % suffix
@@ -43,6 +56,7 @@ func _run_ai_match(suffix: String, blue_fighter_index: int = 0, red_fighter_inde
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(telemetry_path))
 	arena.profile_path = profile_path
 	arena.telemetry_path = telemetry_path
+	arena.combat_benchmark_fast_mode = fast_mode
 	arena.set_process(false)
 	arena.set_physics_process(false)
 	root.add_child(arena)
@@ -59,14 +73,20 @@ func _run_ai_match(suffix: String, blue_fighter_index: int = 0, red_fighter_inde
 	attack_input.pressed = true
 	arena._unhandled_input(attack_input)
 	assert(arena.combat_commands.is_empty(), "human combat input must be ignored in AI-only mode")
+	var max_combo := 0
+	var max_rival_combo := 0
 	for _tick in 3600:
 		if arena.ended:
 			break
 		arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move":Vector2.ZERO, "run":false, "guard":false})
+		max_combo = maxi(max_combo, arena.player_combo_step)
+		max_rival_combo = maxi(max_rival_combo, arena.rival_combo_step)
 	var result := {
 		"log":arena.command_log.duplicate(true),
 		"final_hash":arena._simulation_state_hash(),
 		"ended":arena.ended,
+		"max_combo":max_combo,
+		"max_rival_combo":max_rival_combo,
 		"result_text":arena.message_label.text,
 		"progress_before":progress_before,
 		"progress_after":arena.profile_store.get_progress(str(arena.arena_roster[arena.player_species_index].id)).duplicate(true),
