@@ -44,6 +44,7 @@ func _run() -> void:
 	select_key.keycode = KEY_Q
 	select_key.pressed = true
 	arena._unhandled_input(select_key)
+	arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move": Vector2.ZERO, "guard": false})
 	assert(arena.player_species_index == 1 and arena.player_title_label.text == arena.arena_roster[1].title, "Q should select the next creature and update HUD")
 	assert(arena.player_sprite.hframes == 4, "selecting the badger should load its authored idle sheet")
 	assert(root.get_node("GameState").selected_creature_id == "moss_badger", "selected creature should be shared with the exploration scene")
@@ -51,14 +52,17 @@ func _run() -> void:
 	evolution_key.keycode = KEY_V
 	evolution_key.pressed = true
 	arena._unhandled_input(evolution_key)
+	arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move": Vector2.ZERO, "guard": false})
 	assert(not arena.player_is_evolved, "evolution should remain locked before its required level")
 	while arena.profile_store.level_for("moss_badger") < 10:
 		var level_before: int = arena.profile_store.level_for("moss_badger")
 		arena.profile_store.grant_xp("moss_badger", arena.profile_store.xp_to_next(level_before))
 	arena._unhandled_input(evolution_key)
+	arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move": Vector2.ZERO, "guard": false})
 	assert(arena.player_is_evolved and arena.player_sprite.texture.resource_path.ends_with("bramblefort.png"), "V should preview the badger's evolved sprite")
 	assert("BRAMBLEFORT" in arena.player_title_label.text, "evolved name should appear in the fighter HUD")
 	arena._unhandled_input(evolution_key)
+	arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move": Vector2.ZERO, "guard": false})
 	assert(not arena.player_is_evolved and arena.player_sprite.texture.resource_path.ends_with("moss-badger-idle-strip.png") and arena.player_sprite.hframes == 4, "V should return to the badger's animated base form")
 	for _index in range(3):
 		arena._cycle_player_creature()
@@ -83,9 +87,11 @@ func _run() -> void:
 		var fox_level: int = arena.profile_store.level_for("ember_fox")
 		arena.profile_store.grant_xp("ember_fox", arena.profile_store.xp_to_next(fox_level))
 	arena._unhandled_input(evolution_key)
+	arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move": Vector2.ZERO, "guard": false})
 	assert(arena.player_is_evolved and arena.player_sprite.texture.resource_path.ends_with("cindercrest.png"), "V should preview the fox's evolved sprite")
 	assert(arena.player_sprite.hframes == 1, "evolution portrait should not inherit the base idle sheet slicing")
 	arena._unhandled_input(evolution_key)
+	arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move": Vector2.ZERO, "guard": false})
 	arena._player_attack()
 	assert(arena.rival_hp == 100.0, "melee strike should not hit outside its range")
 	arena._tick_player_attack_animation(0.06)
@@ -259,6 +265,7 @@ func _run() -> void:
 	fuse_element.keycode = KEY_G
 	fuse_element.pressed = true
 	arena._unhandled_input(fuse_element)
+	arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move": Vector2.ZERO, "guard": false})
 	assert(arena.class_fused and arena.element_fused, "F and G should activate class and element fusions")
 	assert("Vanguarda" in arena._active_class_name() and arena._active_element_name() == "Magma", "Fox fusion names should match generated content")
 	arena.rival_hp = 100.0

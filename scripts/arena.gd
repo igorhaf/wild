@@ -10,6 +10,8 @@ const ARENA_RECT := Rect2(46.0, 136.0, 548.0, 196.0)
 const ENEMY_SPEED := 112.0
 const RIVAL_REACH := 88.0
 const HURTBOX_SIZE := Vector2(56.0, 82.0)
+const COMBAT_TICK_RATE := 60
+const COMBAT_TICK_DELTA := 1.0 / float(COMBAT_TICK_RATE)
 
 var player: Node2D
 var rival: Node2D
@@ -32,6 +34,11 @@ var player_is_evolved := false
 var player_facing := 1.0
 var player_is_moving := false
 var player_has_engaged := false
+var player_input_direction := Vector2.ZERO
+var guard_input_held := false
+var simulation_tick := 0
+var combat_commands: Array[Dictionary] = []
+var command_log: Array[Dictionary] = []
 var rival_status_timers: Dictionary = {}
 var player_status_timers: Dictionary = {}
 var rival_burn_tick := 0.0
@@ -347,8 +354,25 @@ func _apply_class_mechanic(mechanic: Dictionary, target_hit: bool) -> void:
 				player_status_timers["adaptive"] = float(mechanic.duration)
 
 
+func _physics_process(_delta: float) -> void:
+	_simulate_tick(COMBAT_TICK_DELTA, _capture_input_snapshot())
+
+
 func _process(delta: float) -> void:
 	elapsed += delta
+	_update_particles(delta)
+	_update_fighter_animation(player, player_sprite, delta, 0.0)
+	_update_fighter_animation(rival, rival_sprite, delta, 1.7)
+	_update_hud()
+	queue_redraw()
+
+
+func _simulate_tick(delta: float, input_snapshot: Dictionary) -> void:
+	simulation_tick += 1
+	player_input_direction = input_snapshot.get("move", Vector2.ZERO)
+	if typeof(player_input_direction) != TYPE_VECTOR2:
+		player_input_direction = Vector2.ZERO
+	var guard_requested := bool(input_snapshot.get("guard", false))
 	player_attack_cd = maxf(0.0, player_attack_cd - delta)
 	rival_attack_cd = maxf(0.0, rival_attack_cd - delta)
 	dash_cd = maxf(0.0, dash_cd - delta)
@@ -360,6 +384,8 @@ func _process(delta: float) -> void:
 	if player_attack_flash <= 0.0 and player_attack_cd <= 0.0:
 		player_combo_step = 0
 		player_attack_connected = false
+	player_guarding = guard_requested and not ended and player_hitstun_timer <= 0.0 and player_attack_flash <= 0.0 and player_dash_animation_timer <= 0.0 and special_flash <= 0.0
+	var consumed_commands := _consume_combat_commands()
 	player_hit_flash = maxf(0.0, player_hit_flash - delta)
 	rival_hit_flash = maxf(0.0, rival_hit_flash - delta)
 	player_hit_elapsed += delta if player_hit_flash > 0.0 else 0.0
@@ -368,44 +394,125 @@ func _process(delta: float) -> void:
 	_tick_rival_attack_animation(delta)
 	_tick_player_special(delta)
 	_tick_statuses(delta)
-	_update_particles(delta)
 	if not ended:
 		_update_player(delta)
 		_update_rival(delta)
-	_update_fighter_animation(player, player_sprite, delta, 0.0)
-	_update_fighter_animation(rival, rival_sprite, delta, 1.7)
-	_update_hud()
-	queue_redraw()
+	command_log.append({
+		"tick": simulation_tick,
+		"move": [player_input_direction.x, player_input_direction.y],
+		"guard": player_guarding,
+		"commands": consumed_commands,
+		"state_hash": _simulation_state_hash()
+	})
+
+
+func _capture_input_snapshot() -> Dictionary:
+	var direction := Vector2.ZERO
+	if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT):
+		direction.x -= 1.0
+	if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT):
+		direction.x += 1.0
+	if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP):
+		direction.y -= 1.0
+	if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN):
+		direction.y += 1.0
+	return {"move": direction.normalized() if direction.length_squared() > 1.0 else direction, "guard": guard_input_held or Input.is_key_pressed(KEY_CTRL)}
+
+
+func _queue_combat_command(command: Dictionary) -> void:
+	combat_commands.append(command.duplicate(true))
+
+
+func _consume_combat_commands() -> Array[Dictionary]:
+	var consumed: Array[Dictionary] = []
+	while not combat_commands.is_empty():
+		var command: Dictionary = combat_commands.pop_front()
+		consumed.append(command.duplicate(true))
+		match str(command.action):
+			"light":
+				_player_attack(false, int(command.vertical))
+			"heavy":
+				_player_attack(true, int(command.vertical))
+			"special":
+				_player_special()
+			"dash":
+				_player_dash()
+			"cycle_creature":
+				_cycle_player_creature()
+			"toggle_class_fusion":
+				if not ended and player_attack_flash <= 0.0 and player_dash_animation_timer <= 0.0 and special_flash <= 0.0 and not player_guarding:
+					class_fused = not class_fused
+			"toggle_element_fusion":
+				if not ended and player_attack_flash <= 0.0 and player_dash_animation_timer <= 0.0 and special_flash <= 0.0 and not player_guarding:
+					element_fused = not element_fused
+			"toggle_evolution":
+				_toggle_evolution_form()
+			"rematch":
+				if ended:
+					_reset_match()
+	return consumed
+
+
+func _simulation_state_hash() -> String:
+	var snapshot := {
+		"tick": simulation_tick,
+		"fighter": str(_current_fighter().id),
+		"evolved": player_is_evolved,
+		"class_fused": class_fused,
+		"element_fused": element_fused,
+		"player": [_quantize_sim_value(player.position.x), _quantize_sim_value(player.position.y), _quantize_sim_value(player_hp)],
+		"rival": [_quantize_sim_value(rival.position.x), _quantize_sim_value(rival.position.y), _quantize_sim_value(rival_hp)],
+		"cooldowns": [_quantize_sim_value(player_attack_cd), _quantize_sim_value(rival_attack_cd), _quantize_sim_value(dash_cd), _quantize_sim_value(special_cd)],
+		"hitstun": [_quantize_sim_value(player_hitstun_timer), _quantize_sim_value(rival_hitstun_timer)],
+		"combo": [player_combo_step, player_attack_connected, _quantize_sim_value(player_attack_damage_scale)],
+		"statuses": [_status_signature(player_status_timers), _status_signature(rival_status_timers)],
+		"ended": ended
+	}
+	var hashing := HashingContext.new()
+	hashing.start(HashingContext.HASH_SHA256)
+	hashing.update(JSON.stringify(snapshot).to_utf8_buffer())
+	return hashing.finish().hex_encode()
+
+
+func _quantize_sim_value(value: float) -> float:
+	return roundf(value * 1000000.0) / 1000000.0
+
+
+func _status_signature(statuses: Dictionary) -> Array:
+	var keys: Array = statuses.keys()
+	keys.sort()
+	var result: Array = []
+	for key in keys:
+		result.append([str(key), _quantize_sim_value(float(statuses[key]))])
+	return result
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.keycode == KEY_CTRL:
-		player_guarding = event.pressed and not event.echo and not ended and player_hitstun_timer <= 0.0 and player_attack_flash <= 0.0 and player_dash_animation_timer <= 0.0 and special_flash <= 0.0
+		guard_input_held = event.pressed and not event.echo
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
 			KEY_SPACE:
-				_player_attack(false, _read_attack_vertical_direction())
+				_queue_combat_command({"action": "light", "vertical": _read_attack_vertical_direction()})
 			KEY_ALT:
-				_player_attack(true, _read_attack_vertical_direction())
+				_queue_combat_command({"action": "heavy", "vertical": _read_attack_vertical_direction()})
 			KEY_E:
-				_player_special()
+				_queue_combat_command({"action": "special"})
 			KEY_SHIFT:
-				_player_dash()
+				_queue_combat_command({"action": "dash"})
 			KEY_Q:
-				_cycle_player_creature()
+				_queue_combat_command({"action": "cycle_creature"})
 			KEY_F:
-				if not ended and player_attack_flash <= 0.0 and player_dash_animation_timer <= 0.0 and special_flash <= 0.0 and not player_guarding:
-					class_fused = not class_fused
+				_queue_combat_command({"action": "toggle_class_fusion"})
 			KEY_G:
-				if not ended and player_attack_flash <= 0.0 and player_dash_animation_timer <= 0.0 and special_flash <= 0.0 and not player_guarding:
-					element_fused = not element_fused
+				_queue_combat_command({"action": "toggle_element_fusion"})
 			KEY_V:
-				_toggle_evolution_form()
+				_queue_combat_command({"action": "toggle_evolution"})
 			KEY_T:
 				get_tree().change_scene_to_file("res://scenes/exploration.tscn")
 			KEY_ENTER, KEY_KP_ENTER:
 				if ended:
-					_reset_match()
+					_queue_combat_command({"action": "rematch"})
 
 
 func _create_fighters() -> void:
@@ -567,15 +674,7 @@ func _make_health_stack(title: String, accent: Color, is_player: bool) -> VBoxCo
 
 
 func _update_player(delta: float) -> void:
-	var direction := Vector2.ZERO
-	if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT):
-		direction.x -= 1.0
-	if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT):
-		direction.x += 1.0
-	if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP):
-		direction.y -= 1.0
-	if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN):
-		direction.y += 1.0
+	var direction := player_input_direction
 	if player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding or player_hitstun_timer > 0.0:
 		direction = Vector2.ZERO
 	if direction.length_squared() > 0.0:
@@ -931,9 +1030,9 @@ func _player_dash() -> void:
 	player_dash_animation_timer = 0.18
 	player_dash_animation_elapsed = 0.0
 	var direction := Vector2(player_facing, 0.0)
-	if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP):
+	if player_input_direction.y < -0.1:
 		direction.y -= 0.45
-	if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN):
+	if player_input_direction.y > 0.1:
 		direction.y += 0.45
 	player_dash_direction = direction.normalized()
 	player_dash_move_pending = true
@@ -1118,6 +1217,9 @@ func _reset_match() -> void:
 	player_dash_animation_elapsed = 0.0
 	player_dash_direction = Vector2.ZERO
 	player_dash_move_pending = false
+	player_input_direction = Vector2.ZERO
+	guard_input_held = false
+	combat_commands.clear()
 	special_cd = 0.0
 	class_fused = false
 	element_fused = false

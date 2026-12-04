@@ -1,0 +1,66 @@
+extends SceneTree
+
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+
+func _run() -> void:
+	var first_run: Dictionary = await _run_scenario("first", false)
+	var second_run: Dictionary = await _run_scenario("second", true)
+	assert(first_run.log == second_run.log, "identical fixed-tick input and command streams should produce identical hashes")
+	assert(first_run.final_hash == second_run.final_hash, "final combat state should be reproducible")
+	assert(first_run.log.size() == 90, "combat log should contain one entry per simulation tick")
+	assert(first_run.log[0].commands.size() == 1 and first_run.log[0].commands[0].action == "light", "combat log should preserve the tick and action for replay")
+	assert(str(first_run.final_hash).length() == 64, "simulation state hash should be SHA-256")
+	print("combat_determinism_smoke: PASS (fixed 60 Hz, 90-tick replay equality, per-tick SHA-256)")
+	quit(0)
+
+
+func _run_scenario(suffix: String, render_at_144_hz: bool) -> Dictionary:
+	var arena = load("res://scenes/arena.tscn").instantiate()
+	var profile_path := "user://combat_determinism_%s.json" % suffix
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(profile_path))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(profile_path + ".tmp"))
+	arena.profile_path = profile_path
+	root.add_child(arena)
+	await process_frame
+	arena.set_process(false)
+	arena.set_physics_process(false)
+	arena.simulation_tick = 0
+	arena.command_log.clear()
+	arena.combat_commands.clear()
+	arena.player.position = Vector2(300.0, 270.0)
+	arena.rival.position = Vector2(365.0, 270.0)
+	arena.player_facing = 1.0
+	for tick in 90:
+		if tick == 0 or tick == 18 or tick == 35:
+			var attack_key := InputEventKey.new()
+			attack_key.keycode = KEY_SPACE
+			attack_key.pressed = true
+			arena._unhandled_input(attack_key)
+		elif tick == 66:
+			var dash_key := InputEventKey.new()
+			dash_key.keycode = KEY_SHIFT
+			dash_key.pressed = true
+			arena._unhandled_input(dash_key)
+		elif tick == 80:
+			var special_key := InputEventKey.new()
+			special_key.keycode = KEY_E
+			special_key.pressed = true
+			arena._unhandled_input(special_key)
+		var movement := Vector2.RIGHT if tick >= 70 and tick < 75 else Vector2.ZERO
+		arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move": movement, "guard": false})
+		var render_steps: int = (3 if tick % 5 == 2 or tick % 5 == 4 else 2) if render_at_144_hz else 1
+		var render_delta: float = (1.0 / 144.0) if render_at_144_hz else arena.COMBAT_TICK_DELTA
+		for _render_step in render_steps:
+			arena._process(render_delta)
+	var result := {"log": arena.command_log.duplicate(true), "final_hash": arena._simulation_state_hash()}
+	arena.ambience_player.stop()
+	arena.impact_player.stop()
+	arena.queue_free()
+	await process_frame
+	await create_timer(0.25).timeout
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(profile_path))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(profile_path + ".tmp"))
+	return result
