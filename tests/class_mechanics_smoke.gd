@@ -30,6 +30,18 @@ func _run() -> void:
 	assert(is_equal_approx(normalized_total, 15.0), "competitive class normalization should conserve the configured 15-point budget")
 	for attribute in normalized_warrior.values():
 		assert(float(attribute) >= 1.0 and float(attribute) <= 5.0, "normalized class ratings must stay within their schema bounds")
+	var profile_capacity: Dictionary = arena.combat_tuning.creature_profile_capacity
+	for fighter in arena.arena_roster:
+		var normalized_profile: Dictionary = arena._normalize_creature_profile(fighter)
+		var profile_total := 0.0
+		for attribute in profile_capacity.attributes:
+			var attribute_id := str(attribute)
+			var attribute_range: Dictionary = profile_capacity.input_ranges[attribute_id]
+			var rating := lerpf(float(profile_capacity.minimum_rating), float(profile_capacity.maximum_rating), (float(normalized_profile[attribute_id]) - float(attribute_range.minimum)) / (float(attribute_range.maximum) - float(attribute_range.minimum)))
+			assert(float(normalized_profile[attribute_id]) >= float(attribute_range.minimum) and float(normalized_profile[attribute_id]) <= float(attribute_range.maximum), "normalized creature profile must stay within source bounds")
+			profile_total += rating
+		assert(is_equal_approx(profile_total, float(profile_capacity.total_points)), "competitive creature profile normalization must conserve the configured budget")
+		assert(normalized_profile == arena._normalize_creature_profile(fighter), "creature profile normalization must be deterministic")
 	arena.class_capacity_normalization_enabled = false
 	var active_fighter: Dictionary = arena.arena_roster[arena.player_species_index]
 	active_fighter.class_id = "guardian"

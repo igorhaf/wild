@@ -228,6 +228,9 @@ func _load_combat_content() -> void:
 	element_catalog = _index_content(element_data.get("elements", []))
 	class_fusion_catalog = _index_content(fusion_data.get("class_fusions", []))
 	element_fusion_catalog = _index_content(fusion_data.get("element_fusions", []))
+	if class_capacity_normalization_enabled:
+		for index in arena_roster.size():
+			arena_roster[index] = _normalize_creature_profile(arena_roster[index])
 	var game_state := get_node_or_null("/root/GameState")
 	for index in arena_roster.size():
 		if game_state != null and str(arena_roster[index].id) == game_state.selected_creature_id:
@@ -315,6 +318,47 @@ func _class_stats_with_capacity(stats: Dictionary) -> Dictionary:
 	assert(is_equal_approx(final_total, target_total), "class attribute budget must be exactly conserved")
 	class_capacity_cache[cache_key] = normalized
 	return normalized
+
+
+func _normalize_creature_profile(profile: Dictionary) -> Dictionary:
+	if not class_capacity_normalization_enabled:
+		return profile
+	var capacity: Dictionary = combat_tuning.get("creature_profile_capacity", {})
+	var attributes: Array = capacity.get("attributes", [])
+	var ranges: Dictionary = capacity.get("input_ranges", {})
+	var target_total := float(capacity.get("total_points", 12.0))
+	var minimum := float(capacity.get("minimum_rating", 1.0))
+	var maximum := float(capacity.get("maximum_rating", 5.0))
+	var ratings: Dictionary = {}
+	for attribute in attributes:
+		var attribute_id := str(attribute)
+		var attribute_range: Dictionary = ranges.get(attribute_id, {})
+		var input_min := float(attribute_range.get("minimum", 0.0))
+		var input_max := float(attribute_range.get("maximum", 1.0))
+		var normalized_input := clampf((float(profile.get(attribute_id, input_min)) - input_min) / maxf(input_max - input_min, 0.000001), 0.0, 1.0)
+		ratings[attribute_id] = lerpf(minimum, maximum, normalized_input)
+	var lower_shift := -10.0
+	var upper_shift := 10.0
+	for _iteration in 48:
+		var shift := (lower_shift + upper_shift) * 0.5
+		var total := 0.0
+		for attribute in attributes:
+			total += clampf(float(ratings[str(attribute)]) + shift, minimum, maximum)
+		if total > target_total:
+			upper_shift = shift
+		else:
+			lower_shift = shift
+	var adjusted: Dictionary = profile.duplicate(true)
+	var final_total := 0.0
+	for attribute in attributes:
+		var attribute_id := str(attribute)
+		var attribute_range: Dictionary = ranges[attribute_id]
+		var rating := clampf(float(ratings[attribute_id]) + (lower_shift + upper_shift) * 0.5, minimum, maximum)
+		var normalized_input := (rating - minimum) / (maximum - minimum)
+		adjusted[attribute_id] = lerpf(float(attribute_range.minimum), float(attribute_range.maximum), normalized_input)
+		final_total += rating
+	assert(is_equal_approx(final_total, target_total), "creature profile attribute budget must be exactly conserved")
+	return adjusted
 
 
 func _active_class_mechanics() -> Array:
@@ -729,6 +773,7 @@ func _simulation_state_hash() -> String:
 	var blue_fighter: Dictionary = _current_fighter()
 	var red_fighter: Dictionary = arena_roster[int(rival_team[0].fighter_index)] if not rival_team.is_empty() else {}
 	var class_capacity: Dictionary = combat_tuning.get("class_attribute_capacity", {})
+	var creature_capacity: Dictionary = combat_tuning.get("creature_profile_capacity", {})
 	var snapshot := {
 		"tick": simulation_tick,
 		"fighter": str(_current_fighter().id),
@@ -736,7 +781,11 @@ func _simulation_state_hash() -> String:
 			"blue": [str(blue_fighter.class_id), str(blue_fighter.class_partner_id), str(blue_fighter.element_id), str(blue_fighter.element_partner_id), class_fused, element_fused],
 			"red": [str(red_fighter.get("class_id", "")), str(red_fighter.get("class_partner_id", "")), str(red_fighter.get("element_id", "")), str(red_fighter.get("element_partner_id", "")), rival_class_fused, rival_element_fused]
 		},
-		"class_capacity": [class_capacity_normalization_enabled, float(class_capacity.get("total_points", 15.0))],
+		"capacity_rules": [class_capacity_normalization_enabled, float(class_capacity.get("total_points", 15.0)), float(creature_capacity.get("total_points", 12.0))],
+		"combat_profiles": [
+			[float(blue_fighter.get("base_damage", 0.0)), float(blue_fighter.get("special_damage", 0.0)), float(blue_fighter.get("speed", 0.0)), float(blue_fighter.get("reach", 0.0))],
+			[float(red_fighter.get("base_damage", 0.0)), float(red_fighter.get("special_damage", 0.0)), float(red_fighter.get("speed", 0.0)), float(red_fighter.get("reach", 0.0))]
+		],
 		"evolved": player_is_evolved,
 		"class_fused": class_fused,
 		"element_fused": element_fused,

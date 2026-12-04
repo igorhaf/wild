@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-04",
+  "scope": "partial_ai_lab_creature_profile_capacity",
+  "normalization": "bounded_water_filling",
+  "total_points": 12.0,
+  "rating_bounds": [1.0, 5.0],
+  "attributes": ["base_damage", "special_damage", "speed", "reach"],
+  "matrix": {
+    "matches": 432,
+    "completed": 432,
+    "timeouts": 0,
+    "repeat_sha256": "171aa3640f091bff2e855ce4040da73754b8e635f774c5b9afea7ce59df24cfa",
+    "duel_red_wins": 179,
+    "duel_blue_wins": 109,
+    "team_red_wins": 95,
+    "team_blue_wins": 49,
+    "side_mirror_divergences": 41,
+    "team_support_actions": 179,
+    "team_healing": 2031.80210331437
+  },
+  "verification": {
+    "focused_smoke": "pass",
+    "make_test": "pass",
+    "content_validator": "pass"
+  },
+  "gates": {
+    "full_capacity_model": "pending",
+    "client_competitive_mode": "pending",
+    "balance": "not_approved",
+    "100000_combat_lab": "pending"
+  }
+}

@@ -939,6 +939,27 @@
       ],
       "acceptance": "Apply deterministic bounded-water-filling normalization to the five class ratings under an explicit 15-point lab budget; include base/fused/support loadouts, hash the rule, verify bounds and exact sum, and repeat the 432-bout matrix byte-identically before/after cache optimization plus full make test. Mark the model partial and the production competitive mode/spec dimensions pending.",
       "evidence": ".agent/evidence/competitive-class-capacity-v1.md/json; .agent/evidence/ai-style-matrix-v1.md/json; make test"
+    },
+    {
+      "id": "arena.creature_profile_capacity_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.class_capacity_normalizer_v1",
+        "progression.pvp_level_isolation_v1"
+      ],
+      "files": [
+        "content/combat_tuning.json",
+        "scripts/arena.gd",
+        "tools/run_ai_style_matrix.gd",
+        "tools/validate_content.py",
+        "tests/class_mechanics_smoke.gd",
+        ".agent/evidence/competitive-creature-profile-capacity-v1.md",
+        ".agent/evidence/competitive-creature-profile-capacity-v1.json",
+        ".agent/evidence/ai-style-matrix-v1.md",
+        ".agent/evidence/ai-style-matrix-v1.json"
+      ],
+      "acceptance": "Normalize base_damage, special_damage, speed and reach under a 12-point bounded-water-filling budget in the AI-only lab; validate roster-anchored ranges, exact sum, bounds and determinism; hash normalized profiles; rerun 432-bout matrix twice byte-identically and run make test. Keep the model partial and client competitive mode pending.",
+      "evidence": ".agent/evidence/competitive-creature-profile-capacity-v1.md/json; .agent/evidence/ai-style-matrix-v1.md/json; make test"
     }
   ]
 }
