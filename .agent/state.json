@@ -6,7 +6,7 @@
   "spec_sha256": "9735540430b82d34cca8588da594d162914739f03b1c25d7393812a7bfa331b6",
   "overall_status": "in_progress",
   "phase": 1,
-  "current_task": "arena.vertical_slice",
+  "current_task": "arena.fixed_timestep_simulation",
   "completed_tasks": [
     "specification.persisted",
     "native_goal.activated",
@@ -28,9 +28,11 @@
     "arena.combat_action_phases",
     "arena.heavy_attack_and_guard",
     "arena.directional_lane_attacks",
-    "arena.special_cast_phases"
+    "arena.special_cast_phases",
+    "arena.combo_chains_hitstun"
   ],
   "pending_tasks": [
+    "arena.fixed_timestep_simulation",
     "arena.vertical_slice",
     "phase2.art_direction_validation",
     "phase3.progression_full"
@@ -40,8 +42,8 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0ac2f44",
-  "next_action": "Continuar arena.vertical_slice: implementar combos limitados com hitstun/interrupção e dados explícitos de golpe; depois corrida/salto/gamepad, som e feedback, variação de IA e revisão de qualidade visual antes dos gates seguintes.",
+  "last_checkpoint": "703b8b7",
+  "next_action": "Implement arena.fixed_timestep_simulation: move combat decisions to a 60 Hz accumulator/physics tick, separate input snapshots and render-only animation interpolation, and add deterministic replay/hash tests. Then add full remappable keyboard/gamepad controls, running/jump, interrupts/counters and full scene/audio work.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -55,7 +57,8 @@
     "make test after implementing timed melee, dash phases and hit recoil; six Godot/OpenGL action-phase captures at 1280x720 visually inspected",
     "make test after adding heavy melee and directional guard; two additional OpenGL action-state captures at 1280x720 reviewed",
     "make test after directional strike hitboxes; OpenGL up/down strike captures inspected at 1280x720",
-    "make test after staged Element Burst casting, impact and recovery; three OpenGL channel-phase captures at 1280x720 visually inspected"
+    "make test after staged Element Burst casting, impact and recovery; three OpenGL channel-phase captures at 1280x720 visually inspected",
+    "make test after species-specific combo scaling, hitstun, cancel windows and combo HUD; two OpenGL combo count captures inspected at 1280x720"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -79,12 +82,16 @@
     "arena_smoke: up-lane hit, neutral-lane miss and down-lane hit verified with independent 2D melee rectangles",
     "OpenGL direction-specific attack arcs and poses reviewed for up and down attacks",
     "arena_smoke: Element Burst deals no early damage, resolves on the active frame, applies fusion status at impact, enters channel state and is interrupted by incoming damage",
-    "make test: all arena/class/exploration/scene flow smoke checks and asset/content validators pass after special-cast timing"
+    "make test: all arena/class/exploration/scene flow smoke checks and asset/content validators pass after special-cast timing",
+    "arena_smoke: connected first hit chains only in recovery; second and third strikes scale damage down; whiffs and a fourth hit cannot chain",
+    "arena_smoke: player and rival hitstun restrict action/movement and interrupt pending AI attacks",
+    "validate_content: four unique combo profiles with maximum hit bounds, valid chain windows, decreasing damage scales and hitstun limits"
   ],
   "tests_failed": [
     "Transient GDScript type inference errors, canonical fusion-name key mismatch, evolution level mismatch and autoload identifier resolution in --script were corrected; all final make test checks passed.",
     "The capture helper once referenced the arena after freeing it; the profile path now remains in a local variable. Synthetic key injection did not switch animation state in headless mode; tests control simulated movement state instead.",
-    "Initial Element Burst timing assertion inherited a burn timer from a prior scenario; the smoke fixture now clears status before checking the new cast, and a full make test rerun passed."
+    "Initial Element Burst timing assertion inherited a burn timer from a prior scenario; the smoke fixture now clears status before checking the new cast, and a full make test rerun passed.",
+    "Initial combo smoke test had two GDScript inference errors in local test variables; explicit float annotations fixed parsing and the subsequent full make test passed."
   ],
   "evidence": [
     ".agent/evidence/arena-smoke-test.md",
@@ -126,7 +133,10 @@
     ".agent/evidence/arena-fox-special-charge-1280x720.png",
     ".agent/evidence/arena-fox-special-impact-1280x720.png",
     ".agent/evidence/arena-fox-special-recovery-1280x720.png",
-    ".agent/checkpoints/00016-special-cast-phases.md"
+    ".agent/checkpoints/00016-special-cast-phases.md",
+    ".agent/evidence/arena-fox-combo-two-1280x720.png",
+    ".agent/evidence/arena-fox-combo-three-1280x720.png",
+    ".agent/checkpoints/00017-combo-chains-and-hitstun.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -135,7 +145,8 @@
     "Local profile data is versioned and written through a temporary file, but it is not encrypted or suitable for online authority; server persistence and integrity protections remain future work.",
     "Current XP rewards are fixed prototype values and have not been balanced against duration or opponent strength.",
     "Class signature effects are functional and covered by a dedicated smoke test, but their values have not been balanced; the 66 class-fusion and 66 elemental-fusion behaviors are not fully implemented or validated.",
-    "All four base roster creatures have authored four-frame idle loops; locomotion, melee, dash and hit responses use procedural transforms/timers, while special skills, other interaction states and evolved animations still need authored frames."
+    "All four base roster creatures have authored four-frame idle loops; locomotion, melee, dash and hit responses use procedural transforms/timers, while special skills, other interaction states and evolved animations still need authored frames.",
+    "Arena simulation still advances from variable-delta _process; deterministic 60 Hz ticks, replayable state hashes and server authority are not implemented."
   ],
   "blockers": [],
   "content_version": "0.1.0",
@@ -171,14 +182,16 @@
     ".agent/evidence/arena-fox-impact-1280x720.png": "29229ae2f8708dc0c70f56617016a837b49d655fa75e837a44187c63ec4357c4",
     ".agent/evidence/arena-fox-recovery-1280x720.png": "eb1940bc44df2d0c8119a62404414ce20016825f1a1a3ae97419712988242c19",
     ".agent/evidence/arena-fox-dash-load-1280x720.png": "c8ca97cc59ade56fe06aa59822421b928999bb6c64ba067a30e63c827e9c7718",
-    ".agent/evidence/arena-fox-dash-burst-1280x720.png": "878d761300e94843bc87bf7a5be47f659151df716e4e67b593e534662f9fd2e5",
-    ".agent/evidence/arena-fox-hit-recoil-1280x720.png": "265f5d8b4bdb50e0d7c3c005955aef411f071e195d4a5916d79dcfa821886d7d",
-    ".agent/evidence/arena-fox-heavy-impact-1280x720.png": "403c6d51a38974c8738ffbba08a40d211c29eb0489651d99114c1d9de8c1eb7d",
-    ".agent/evidence/arena-fox-guard-1280x720.png": "8a70a0cb67f500a6ec355c0c916de794b132b604d3aa90f174e7d7f27a52543b",
-    ".agent/evidence/arena-fox-strike-up-1280x720.png": "b931d50b76a62f8e208cc33d0c55694064d44f1f42b97d2a6a155cb398088be9",
-    ".agent/evidence/arena-fox-strike-down-1280x720.png": "04bfc26d6324227952c4d22ae5f4142ccf458d462808f61747148f4971f20883",
-    ".agent/evidence/arena-fox-special-charge-1280x720.png": "d45d0c598732fa4c8f1af4378a633a9c0190af957ae5c072649b2cba8c24c1ec",
-    ".agent/evidence/arena-fox-special-impact-1280x720.png": "cc4898913dacf7c6475af0b380847f3cf2790e984dba41d87fcfee103edc6217",
-    ".agent/evidence/arena-fox-special-recovery-1280x720.png": "7b0c17ff21587bef30cd8abe2ecd295402560290107d99f0e3fa56f93b4e7f30"
+    ".agent/evidence/arena-fox-dash-burst-1280x720.png": "5a58132308f1869077b9b87e64dcbce6f55d9fc3fa4a9eeb162b9a64c50bd248",
+    ".agent/evidence/arena-fox-hit-recoil-1280x720.png": "899c2a4bb01758d15b6ea346e55e4157a58a6eb6736e98e72217b015fa78f91f",
+    ".agent/evidence/arena-fox-heavy-impact-1280x720.png": "593ad4555c95bc0f70c407c56db003a12491e8198b521abf5365f7e48f0cf983",
+    ".agent/evidence/arena-fox-guard-1280x720.png": "b9c344087944129cbf233e4e662a1199ba8cf9863161578b6945c4621719f667",
+    ".agent/evidence/arena-fox-strike-up-1280x720.png": "4f799f3b886ff56a63bc05a2077950351a6b2ffd44be83356c8411d1113962d1",
+    ".agent/evidence/arena-fox-strike-down-1280x720.png": "38a90c399a022c2ab98df1542cb6bad28540e2694c96591a79fbfad16dae9986",
+    ".agent/evidence/arena-fox-special-charge-1280x720.png": "cb8da6238c9a7e10a16f314dd865fd6d86eaeadaba16982ac6e39a4157f3ee9e",
+    ".agent/evidence/arena-fox-special-impact-1280x720.png": "22f5836c6ea0a469c7d5296f53d400835078fd42fd44e000f86baf0fee39ad3c",
+    ".agent/evidence/arena-fox-special-recovery-1280x720.png": "faf02c22c51b60698d1a2575db22a1fe2bdb6a9336e14b45f795e01c760ecdc7",
+    ".agent/evidence/arena-fox-combo-three-1280x720.png": "8ee196b8aa7eb8bc4015332f1e4c73cbe5487ce36c455bb117fe9d958cd3cddd",
+    ".agent/evidence/arena-fox-combo-two-1280x720.png": "8a41c15cdc4792950c8dbc54b381f6b28d05a455e47037fead3275140ff4aa51"
   }
 }

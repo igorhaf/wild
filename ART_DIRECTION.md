@@ -35,3 +35,7 @@ W/↑+Espaço e S/↓+Espaço produzem golpes com arcos e poses para a pista sup
 ## Canalização de habilidade elemental
 
 Element Burst agora tem carga com anéis que crescem, impacto com dois anéis elementais e afterglow em expansão na recuperação. A criatura mantém silhueta identificável durante o efeito. A habilidade prende a criatura em canalização e pode ser interrompida por dano antes do quadro ativo. As três poses foram capturadas em OpenGL e revisadas.
+
+## Feedback de combo
+
+Após um impacto conectado, o jogador pode cancelar a recuperação dentro da janela por espécie. A interface mostra `2 HIT COMBO` ou `3 HIT COMBO` com a escala de dano; ataques para as pistas e espécies preservam a forma dos golpes. Capturas separadas de hits 2 e 3 foram revisadas.

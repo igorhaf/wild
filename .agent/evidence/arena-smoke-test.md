@@ -141,3 +141,12 @@ As imagens confirmam legibilidade do HUD e silhuetas distintas nos três tamanho
 - `arena_smoke` verifica que o rival não perde vida antes do ativo, que dano/status de classe e elementos são aplicados no impacto, que o jogador entra em `CHANNELING` e que dano pode interromper o cast. O fixture limpa status herdado; `make test` passou integralmente.
 - Capturas reais Godot/OpenGL, 1280×720, inspecionadas: canalização (`arena-fox-special-charge-1280x720.png`, SHA-256 `d45d0c598732fa4c8f1af4378a633a9c0190af957ae5c072649b2cba8c24c1ec`); impacto sem preenchimento que esconda a raposa (`arena-fox-special-impact-1280x720.png`, `cc4898913dacf7c6475af0b380847f3cf2790e984dba41d87fcfee103edc6217`); recuperação (`arena-fox-special-recovery-1280x720.png`, `7b0c17ff21587bef30cd8abe2ecd295402560290107d99f0e3fa56f93b4e7f30`).
 - Limites: duração fixa para todas as criaturas, sem custo de energia, ultimate ou variações por classe; recarga é consumida mesmo se o cast for interrompido.
+
+
+## Complemento — combo limitado e hitstun (2026-12-03)
+
+- Cada espécie possui `combo_profile` próprio: `max_hits` 3, janela de cancelamento de 0,15–0,22 s, escalas de dano estritamente decrescentes e hitstun de 0,16–0,22 s. O validador confere limites, cardinalidade e monotonicidade.
+- O jogador só cancela a recuperação após impacto conectado. A cadeia 2/3 aplica as escalas do catálogo; whiff não abre cadeia, golpe pesado não combina e hit 4 é bloqueado. Hitstun imobiliza o rival e limpa ataque pendente; dano no jogador limpa combo e bloqueia nova ação durante a janela.
+- `arena_smoke` verifica sequência de três impactos, dano progressivo, interrupção do rival, tentativa inválida de hit 4, whiff, hitstun do jogador e HUD com a contagem/escala. `make test` passou integralmente.
+- Capturas OpenGL 1280×720: hit 2 (`arena-fox-combo-two-1280x720.png`, SHA-256 `8a41c15cdc4792950c8dbc54b381f6b28d05a455e47037fead3275140ff4aa51`); hit 3 (`arena-fox-combo-three-1280x720.png`, `8ee196b8aa7eb8bc4015332f1e4c73cbe5487ce36c455bb117fe9d958cd3cddd`). HUD mostra a escala reduzida.
+- O motor ainda usa delta variável e não produz replay/hash determinístico; o próximo item prioriza tick fixo de 60 Hz.
