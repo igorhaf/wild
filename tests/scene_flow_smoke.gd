@@ -142,6 +142,20 @@ func _run() -> void:
 	await process_frame
 	grove = current_scene
 	assert(grove != null and grove.name == "MosslightGrove", "Escape should return from survival waves to exploration")
+	var football_key := InputEventKey.new()
+	football_key.keycode = KEY_Y
+	football_key.physical_keycode = KEY_Y
+	football_key.pressed = true
+	grove._unhandled_input(football_key)
+	await process_frame
+	await process_frame
+	var football = current_scene
+	assert(football != null and football.name == "WildseedCreatureFootball", "Y should enter animal football")
+	football._unhandled_key_input(escape_key)
+	await process_frame
+	await process_frame
+	grove = current_scene
+	assert(grove != null and grove.name == "MosslightGrove", "Escape should return from creature football to exploration")
 	var memory_key := InputEventKey.new()
 	memory_key.keycode = KEY_L
 	memory_key.physical_keycode = KEY_L
@@ -162,7 +176,7 @@ func _run() -> void:
 	await process_frame
 	arena = current_scene
 	assert(arena != null and arena.player_species_index == 1, "arena should restore the creature selected in exploration")
-	print("scene_flow_smoke: PASS (arena, exploration, nine minigames, shared selection and arena portal)")
+	print("scene_flow_smoke: PASS (arena, exploration, ten minigames, shared selection and arena portal)")
 	arena.ambience_player.stop()
 	arena.impact_player.stop()
 	arena.queue_free()

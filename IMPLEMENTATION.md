@@ -240,3 +240,10 @@ Limites explícitos: matchmaking é local contra IA e usa apenas nível e poder 
 ### Proveniência do benchmark
 
 A execução AI-only de 100.224 jogos continua válida como baseline de sua própria versão hashada, mas `scripts/arena.gd` mudou nesta unidade para oferecer dificuldade e limite finito ao minigame. Por integridade de versão, não misturar amostras futuras; criar nova execução versionada antes de avaliar o gate de balanceamento.
+
+## 2026-12-04 — Minigame 10/12: Futebol de Criaturas
+
+- Criei futebol animal 2×2 acessível por `Y`, com campo e gols 2D, posse, passe, chute, goleiro, rival corredor, interceptações, física de bola, vitória ao marcar três gols e cronômetro com empate.
+- Três dificuldades, vantagem de velocidade da River Otter e chute forte do Moss Badger, recorde por criatura/dificuldade, replay e prêmio diário idempotente de XP/tokens. Áudio original de apito inicial, chute e gol.
+- `make test`, smoke focal, fluxo de dez minigames, captura OpenGL repetida/revisada, validadores e teste unitário passaram. Evidência `.agent/evidence/creature-football-minigame-v1.md`; checkpoint 0066.
+- GATE-14 parcial em 10/12. Faltam Arena de Expulsão, Expedição Cooperativa Temporizada e pacote de aceitação integral.

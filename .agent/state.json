@@ -86,7 +86,8 @@
     "minigames.obstacle_course_v1",
     "minigames.flag_capture_v1",
     "arena.combat_lab_100k",
-    "minigames.survival_waves_v1"
+    "minigames.survival_waves_v1",
+    "minigames.creature_football_v1"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -103,8 +104,8 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0065-survival-waves-minigame.md",
-  "next_action": "Implementar Futebol de Criaturas como minigame 2D de equipe animal com regras, gols, dificuldade, replay e recompensa idempotente; depois Arena Knock-out e Expedição Cooperativa Temporizada. Auditar o viés em amostras pareadas e executar benchmark novo depois de calibração controlada.",
+  "last_checkpoint": "0066-creature-football-minigame.md",
+  "next_action": "Implementar Arena de Expulsão de Adversários como jogo 2D animal de ring-out, com regras, bots, dificuldade, recordes e prêmio idempotente; depois Expedição Cooperativa Temporizada. Então validar os doze minigames como catálogo e seguir gates pendentes.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -274,7 +275,9 @@
     "flag_capture_smoke",
     "scene_flow_smoke",
     "make test após a unidade de Sobrevivência por Ondas",
-    "captura OpenGL de sobrevivência executada duas vezes"
+    "captura OpenGL de sobrevivência executada duas vezes",
+    "make test após Futebol de Criaturas",
+    "captura OpenGL de futebol executada duas vezes"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -466,7 +469,10 @@
     "scene_flow_smoke",
     "make test (inclui survival_waves_smoke e fluxo dos nove minigames)",
     "capture_survival_waves duplicada com SHA PNG idêntico",
-    "make regenerate-audio executado duas vezes com hashes idênticos"
+    "make regenerate-audio executado duas vezes com hashes idênticos",
+    "make test (inclui creature_football_smoke e fluxo dos dez minigames)",
+    "capture_creature_football duplicada com SHA PNG idêntico",
+    "make regenerate-audio duas vezes com hashes idênticos"
   ],
   "tests_failed": [],
   "evidence": [
@@ -660,7 +666,10 @@
     ".agent/evidence/gate-progress-audit-v9.md",
     ".agent/evidence/survival-waves-minigame-v1.md",
     ".agent/evidence/survival-waves-1280x720.png",
-    ".agent/evidence/gate-progress-audit-v10.md"
+    ".agent/evidence/gate-progress-audit-v10.md",
+    ".agent/evidence/creature-football-minigame-v1.md",
+    ".agent/evidence/creature-football-1280x720.png",
+    ".agent/evidence/gate-progress-audit-v11.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -706,7 +715,9 @@
     "Benchmark AI-only de 100.224 lutas confirma vantagem agregada do lado vermelho e grandes diferenças por estilo/matchup; resultado não demonstra equilíbrio humano nem sustenta tuning causal.",
     "GATE-07 e demais gates globais continuam sem aprovação.",
     "GATE-14 está 9/12; faltam Futebol de Criaturas, Arena Knock-out e Expedição Cooperativa Temporizada.",
-    "A execução 100k é baseline de hash anterior à alteração de scripts/arena.gd para a modalidade dedicada; nova execução versionada é necessária para o gate de equilíbrio."
+    "A execução 100k é baseline de hash anterior à alteração de scripts/arena.gd para a modalidade dedicada; nova execução versionada é necessária para o gate de equilíbrio.",
+    "GATE-14 está 10/12; faltam Arena de Expulsão de Adversários e Expedição Cooperativa Temporizada.",
+    "Benchmark de 100.224 partidas é uma baseline de hashes anteriores à integração da sobrevivência; uma execução nova e versionada é necessária para aceitar a versão atual."
   ],
   "blockers": [],
   "content_version": "0.1.0",
@@ -951,10 +962,10 @@
     "scripts/minigames/elemental_memory.gd": "a4ff0f54b5df33f8dbb2df62aa39c2c008dd947a1ffa07a892132c6122a6cd5a",
     "scripts/minigames/elemental_memory.gd.uid": "10a25d0a9af05327436181dd7778affcbf15b630867f81799214f87783adee82",
     "scenes/minigames/elemental_memory.tscn": "e9121f7756a5b2feee9548e2395b6a373960ba9fdd32dd5e738292afcae51977",
-    "scripts/exploration.gd": "0d6e1fd76ef9aa07622f519168c241388ea85e4c94d0a19941dceeb599fd52bc",
+    "scripts/exploration.gd": "21796b650c2ee08f69534d700dc530ad51cc925a98c96cbdeffe030bd2ccbee0",
     "tests/elemental_memory_smoke.gd": "84ef8280a8f0d4fd44f7fda86785300e9a364d02f155fd24d541684c1a2a5daf",
     "tests/elemental_memory_smoke.gd.uid": "09cb6436ee362f6875d5c5721ffe3e00d2d4753c42f6a43e9aeecae0b98bb607",
-    "tests/scene_flow_smoke.gd": "7cb09a8e48efae3c9d527d180b25d3df8953bc3468db345488400fcc2d8d40da",
+    "tests/scene_flow_smoke.gd": "729253331ef248c73cf0cf07301cd315523f489757e4429d4f3e322a5c0cba3f",
     "tools/capture_elemental_memory.gd": "662559d40c06e099280227d4dd51fcb4d239505b3cd05dcffcff2db51de7844e",
     "tools/capture_elemental_memory.gd.uid": "46cef85610c814b44802e2362105264a33267f08482a4bffbd3679215d7bcdba",
     ".agent/evidence/elemental-memory-1280x720.png": "9e55498c9dc48c479f83914e2bd235550e9c603ebcc2a7993d0ea8c1ac11f5ce",
@@ -965,8 +976,8 @@
     ".agent/logs/scene-flow-smoke.log": "4607489930502c068b591bfa6134bd6d6eaa0f01ca57da5d9075a91f61e802f8",
     ".agent/logs/elemental-memory-capture.log": "4e84b6ea97b5d73a6c11339daa21806c0d0d57c4e230cfc73e16fad113d03c42",
     ".agent/logs/editor-import.log": "a5b08306aa980f439c054ccd590f2d564695c1c61663c84f18333cea258cb86c",
-    "tools/generate_audio.py": "ae7b42471d9f03f6477cad1688805e7bae80de1c536209ca752ac444e55dc1c3",
-    "assets/audio/manifest.json": "9f79ea6ccbeaaf5c77f6513aec1466575ea36d50d5b6a78e8920872b9b39209f",
+    "tools/generate_audio.py": "a7d64f92fe6579628b6b39fd670277cd3d3d056e48d76a7087a61886ff289fa5",
+    "assets/audio/manifest.json": "9768637f78262b08b20f96cfb6bea826c4c70cd17f7cd6b5e4ed56544260b0e9",
     "assets/audio/aquatic_race_start.wav": "28e519e9fdf9858422b8fefbeda67ccacd31407c091111526320b2dff9782721",
     "assets/audio/aquatic_pearl.wav": "0a34b13356dc854d817a3a7c54a8b0fbec74105140bdccfe10459182233d8294",
     "scenes/minigames/aquatic_race.tscn": "701131f8a87ed73b21399f2ad93be7bedd6a208da54575e0bb548f68a0336a57",
@@ -982,7 +993,7 @@
     ".agent/checkpoints/0061-aquatic-race-minigame.md": "4954f24dbdb0f84ac183bcaf584e050c56663c66f8d64f8b4a1617bfb2207581",
     ".agent/logs/aquatic-race-smoke.log": "68a6a5d071de9e4644f3b92b2748b258e406bbc8d6eb1680fdad4d202662625c",
     ".agent/logs/aquatic-race-capture.log": "aa3e21156748c55b1d9f00bc389c4ef961891abd623c6763323816fefd01b056",
-    "RESUME.md": "f93ea350d59de58b6eca3569988d6a551f794d710093c69745cac4bdea23a7ac",
+    "RESUME.md": "83360d1617205e07518f4571cdd9071208e17ba10cbcc687ef525da8cf0125b6",
     "assets/audio/aerial_circuit_start.wav": "c28e23616bd00dc1d2e99fd55a52f0a40bd6b6c9ea8b57c956ac67662e721a47",
     "assets/audio/aerial_circuit_start.wav.import": "6d1c68e8b76d85651551dae6a906ea43024331fbc811f19ba28516d35b538761",
     "assets/audio/aerial_ring.wav": "8308704f6a69ee21ddb0089293d91d526c949250d8f00d17d83dadcc208f9ad0",
@@ -1023,11 +1034,11 @@
     ".agent/evidence/ai-combat-benchmark-100k-v1.json": "543ac07584e756d58dfd1f4dcf432f0c54a2d725db0004b62fd72fb05bef6fbb",
     ".agent/evidence/gate-progress-audit-v9.md": "c32c2d279fb20636ca8e6ae2cc0915ab16e59b4390d113e50496a5afad712848",
     ".agent/checkpoints/0064-flag-capture-minigame.md": "8c35570d227ec0dc142f8ad96ac9b77760b2ee2ce8c2f2e6724092c001c7a09b",
-    "ACCEPTANCE_CRITERIA.md": "014988a1991642018f9a886ec0e897acca02956ae37018fdfa951ada15355ed1",
-    "IMPLEMENTATION.md": "a93572afbf1c5d4312bc4e83bc9df712a6f8d92208573b1d6fbf1c4beff5c268",
-    "PROGRESS.md": "4ed5df9d35ecc45325b3a6339ba8dcb8f758b531bae0118ff012a890b114308d",
-    ".agent/tasks.json": "318432966e10a4be9e39881519f7e52244268caae57fefecb271d49ec789703f",
-    ".agent/dependencies.json": "c4e97a15407273d360adb4273ab6acd9ed57773da4714efa8746e7f2982c6c6a",
+    "ACCEPTANCE_CRITERIA.md": "cc93c1e9af04c7f042bab404a794e1ff77569705f255fe00b06015aca4d8f6de",
+    "IMPLEMENTATION.md": "ea5cf0dba731a51eda8136e51cb7a7f46147f5d06cd55ac2e93e73c6b69549e9",
+    "PROGRESS.md": "f3fdcf42678f2ad08db951d20af473c36ec7a971fc6c6f89deebbe6c439bb2a3",
+    ".agent/tasks.json": "97e40e82f3692b26ccfe2b33819c9f13ffcc7c8a010d8df67600078178fa0f15",
+    ".agent/dependencies.json": "a7c310de98115ba8a79d597940a530959db826e57959bab3cb06d9c11a333869",
     "assets/audio/flag_capture_start.wav": "fecb5c7d31a5e7f1f6cc21ea7ff2bd2621dfc035152a2b1a152830d65260759c",
     "assets/audio/flag_score.wav": "cd34d8d15cc96bf8e875017351a2b803db1119c6fe0a0d8d8f18d53f38cd62e2",
     "scenes/minigames/flag_capture.tscn": "ea9ced9f3f10ba8f0107c09fa1c8c360c6e917cabd60125b26073637a3720203",
@@ -1043,7 +1054,18 @@
     ".agent/evidence/survival-waves-minigame-v1.md": "49428a8c0a2ceb70f93e6e178b00a06433501bec8ef89fbc65eb60d43d37847a",
     ".agent/evidence/survival-waves-1280x720.png": "8ab6fddc7093a6b3118f99e51fc83544b1a2398ebc82bda3a0c16d252e6753b4",
     ".agent/evidence/gate-progress-audit-v10.md": "38dbad4d49a83209de0f7fa71091ec85f7cdd23a3aa30443e625551b1df0bd54",
-    ".agent/checkpoints/0065-survival-waves-minigame.md": "8d8bdcc1baed097105deadc161a9a0d211c9e1765aac653c9cd599dcfce5731c"
+    ".agent/checkpoints/0065-survival-waves-minigame.md": "8d8bdcc1baed097105deadc161a9a0d211c9e1765aac653c9cd599dcfce5731c",
+    "scenes/minigames/creature_football.tscn": "0151ec83c133bb953531868cc3d3a328dc23a54cb94434d18d1753aafbd7bf89",
+    "scripts/minigames/creature_football.gd": "bf6b6c158711f55341e52ef43d566997ce03a12898c0ac1cfdac468ce8cf13a0",
+    "tests/creature_football_smoke.gd": "6e287d75a6ba3b4445f4488b898884819b2711bd0362e7b4d2ac005d8e5970e5",
+    "tools/capture_creature_football.gd": "6b148a8a70329cfa22db7d4d2dbe64c38fd5958f5c335690a1b4bd15f5ac91f9",
+    "assets/audio/football_start.wav": "fa42c899aa5cda70ec072c4a41de71b9feb1cfad0bffeebdd731b3e78ef86fdf",
+    "assets/audio/football_kick.wav": "05bfa94e961d4130a52e15a4f415c545cf6af06402cc4469dd9bfc7921279456",
+    "assets/audio/football_goal.wav": "691590243412e2e1fe093585e1006416f4b91e90c0b4da1af52bfa158877e7a3",
+    ".agent/evidence/creature-football-minigame-v1.md": "57b24a66f8fda7fbd3fc5ebdf1d630b2d97ccf25ee13d69d35032101fc7d4c58",
+    ".agent/evidence/creature-football-1280x720.png": "91bdf5e797742f9833448957e9f748efe00742d89ea8e4b20f7a7d6fed2b501e",
+    ".agent/evidence/gate-progress-audit-v11.md": "b6f631d8e8e3abe6d6ec026848e3a7d237162b67ba8ec3033c3e852ec8a17b04",
+    ".agent/checkpoints/0066-creature-football-minigame.md": "0a711921287683e2da4db5f25223efc4c93d2107aae4d8589e8860dec6529356"
   },
   "active_execution": null
 }

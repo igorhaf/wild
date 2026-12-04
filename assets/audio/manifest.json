@@ -1,6 +1,6 @@
 {
   "generator": "tools/generate_audio.py",
-  "generator_sha256": "ae7b42471d9f03f6477cad1688805e7bae80de1c536209ca752ac444e55dc1c3",
+  "generator_sha256": "a7d64f92fe6579628b6b39fd670277cd3d3d056e48d76a7087a61886ff289fa5",
   "version": "1.0",
   "date": "2026-12-04",
   "sample_rate_hz": 22050,
@@ -118,6 +118,27 @@
       "role": "original bright chord for clearing an animal survival wave",
       "sha256": "007d5e2292c9d0913d2f9f2542ee52a2e5e4bf77f59d61303204139b0ffc1bc4",
       "size_bytes": 23858,
+      "source": "deterministic local synthesis; no external sample"
+    },
+    {
+      "path": "assets/audio/football_start.wav",
+      "role": "original whistle-like call for the animal football match",
+      "sha256": "fa42c899aa5cda70ec072c4a41de71b9feb1cfad0bffeebdd731b3e78ef86fdf",
+      "size_bytes": 31796,
+      "source": "deterministic local synthesis; no external sample"
+    },
+    {
+      "path": "assets/audio/football_kick.wav",
+      "role": "original soft impact cue for kicking or passing the football",
+      "sha256": "05bfa94e961d4130a52e15a4f415c545cf6af06402cc4469dd9bfc7921279456",
+      "size_bytes": 7982,
+      "source": "deterministic local synthesis; no external sample"
+    },
+    {
+      "path": "assets/audio/football_goal.wav",
+      "role": "original bright chord for an animal football goal",
+      "sha256": "691590243412e2e1fe093585e1006416f4b91e90c0b4da1af52bfa158877e7a3",
+      "size_bytes": 39734,
       "source": "deterministic local synthesis; no external sample"
     },
     {

@@ -4,8 +4,8 @@
 
 - Goal nativo `01a23e5c-67fe-7a61-b23f-4db0c543bf17` permanece ativo. Este projeto é separado de Orbit.
 - Escopo integral e requisitos: `PROJECT_SPEC.md` (SHA-256 `9735540430b82d34cca8588da594d162914739f03b1c25d7393812a7bfa331b6`). Não declarar gates globais sem evidência.
-- Tarefa atual: `minigames.full_catalog`; checkpoint mais recente: `0065-survival-waves-minigame.md`.
-- GATE-14: 9/12 minigames entregues, em progresso; faltam Futebol de Criaturas, Arena Knock-out e Expedição Cooperativa Temporizada. Nenhum gate foi aprovado. Snapshot `.agent/evidence/gate-progress-audit-v10.md`.
+- Tarefa atual: `minigames.full_catalog`; checkpoint mais recente: `0066-creature-football-minigame.md`.
+- GATE-14: 10/12 minigames entregues, em progresso; faltam Arena de Expulsão e Expedição Cooperativa Temporizada. Nenhum gate foi aprovado. Snapshot `.agent/evidence/gate-progress-audit-v11.md`.
 
 ## Laboratório de combate
 
@@ -17,14 +17,14 @@
 
 - `0064-flag-capture-minigame.md`: modo local 2×2 com captura/retorno de bandeiras, IA runner/defender, dash, três pontos, recorde, replay, recompensas idempotentes e sons originais. Smoke focal, fluxo das oito cenas e `make test` passaram; evidência `.agent/evidence/flag-capture-minigame-v1.md`.
 - `0065-survival-waves-minigame.md`: entrada dedicada `V` com tutorial, três dificuldades, 10 ondas finitas na arena real, saúde persistente, vitória/derrota, recorde, replay e prêmio idempotente. `make test`, fluxo de nove cenas, validadores e captura repetível passaram; evidência `.agent/evidence/survival-waves-minigame-v1.md`.
-- `make test` e validadores de conteúdo/assets passaram nesta retomada. Capturas `.agent/evidence/flag-capture-1280x720.png` e `.agent/evidence/survival-waves-1280x720.png`.
+- `0066-creature-football-minigame.md`: futebol 2×2, com passes/chutes, bots animais, goleiro, placar, dificuldade, bônus anatômicos, recorde, replay e prêmio idempotente. `make test`, fluxo de dez cenas, validadores e captura repetível passaram; evidência `.agent/evidence/creature-football-minigame-v1.md`.
+- `make test` e validadores de conteúdo/assets passaram nesta retomada. Capturas `.agent/evidence/flag-capture-1280x720.png`, `.agent/evidence/survival-waves-1280x720.png` e `.agent/evidence/creature-football-1280x720.png`.
 
 ## Próximas ações
 
-1. Implementar Futebol de Criaturas.
-2. Implementar Arena Knock-out.
-3. Implementar Expedição Cooperativa Temporizada.
-4. Diagnosticar enviesamento do laboratório com amostras pareadas independentes, calibrar controladamente e executar um benchmark novo, versionado.
-5. Prosseguir pelas unidades e pacotes integrais dos 21 gates em `ROADMAP.md` e `ACCEPTANCE_CRITERIA.md`, sem reduzir escopo.
+1. Implementar Arena de Expulsão de Adversários.
+2. Implementar Expedição Cooperativa Temporizada.
+3. Diagnosticar enviesamento do laboratório com amostras pareadas independentes, calibrar controladamente e executar um benchmark novo, versionado.
+4. Prosseguir pelas unidades e pacotes integrais dos 21 gates em `ROADMAP.md` e `ACCEPTANCE_CRITERIA.md`, sem reduzir escopo.
 
 Preservar o arquivo preexistente `goal` e o manifesto mutável do laboratório; não os incluir no Git. Não publicar nem distribuir externamente.

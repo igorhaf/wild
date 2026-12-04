@@ -139,7 +139,7 @@ func _create_hud() -> void:
 	creature_label.add_theme_font_size_override("font_size", 12)
 	stack.add_child(creature_label)
 	hint_label = Label.new()
-	hint_label.text = "WASD walk  |  Q animal  |  M ground  |  U swim  |  F flight  |  V waves  |  O obstacles  |  C flags  |  N hunt  |  P aim  |  L puzzle"
+	hint_label.text = "WASD walk  |  Q animal  |  M ground  |  U swim  |  F flight  |  V waves  |  Y football  |  O obstacles  |  C flags  |  N hunt  |  P aim  |  L puzzle"
 	hint_label.add_theme_color_override("font_color", Color("#d7e5d2"))
 	hint_label.add_theme_font_size_override("font_size", 9)
 	stack.add_child(hint_label)
@@ -183,6 +183,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_V:
 				if not shop_open:
 					_enter_survival_waves()
+			KEY_Y:
+				if not shop_open:
+					_enter_creature_football()
 			KEY_C:
 				if not shop_open:
 					_enter_flag_capture()
@@ -228,9 +231,9 @@ func _process(delta: float) -> void:
 	elif _near_merchant():
 		hint_label.text = "B trade with the Moss Badger  |  G greet for a one-time friendship gift  |  Q creature"
 	elif _near_gate():
-		hint_label.text = "WASD walk  |  Q animal  |  M ground  |  U swim  |  F flight  |  V waves  |  O obstacles  |  C flags  |  N hunt  |  P aim  |  L puzzle"
+		hint_label.text = "WASD walk  |  Q animal  |  M ground  |  U swim  |  F flight  |  V waves  |  Y football  |  O obstacles  |  C flags  |  N hunt  |  P aim  |  L puzzle"
 	else:
-		hint_label.text = "WASD walk  |  Q animal  |  M ground  |  U swim  |  F flight  |  V waves  |  O obstacles  |  C flags  |  N hunt  |  P aim  |  L puzzle"
+		hint_label.text = "WASD walk  |  Q animal  |  M ground  |  U swim  |  F flight  |  V waves  |  Y football  |  O obstacles  |  C flags  |  N hunt  |  P aim  |  L puzzle"
 	_update_shop_panel()
 	queue_redraw()
 
@@ -436,6 +439,10 @@ func _enter_flag_capture() -> void:
 
 func _enter_survival_waves() -> void:
 	get_tree().change_scene_to_file("res://scenes/minigames/survival_waves.tscn")
+
+
+func _enter_creature_football() -> void:
+	get_tree().change_scene_to_file("res://scenes/minigames/creature_football.tscn")
 
 
 func _enter_treasure_hunt() -> void:

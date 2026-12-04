@@ -233,3 +233,9 @@ Integrados seis amuletos emprestados e quatro estratos de nível real ao vetor c
 - O modo agora tem entrada própria no bosque, tutorial pausado, três dificuldades, 10 ondas finitas no runtime real da arena, vitória/derrota, vida transportada entre ondas, recorde, replay, recompensas idempotentes e áudio original.
 - `make test`, smoke focal, fluxo de nove cenas, captura OpenGL repetível/inspecionada e validadores passaram. Evidência `.agent/evidence/survival-waves-minigame-v1.md`; checkpoint 0065. GATE-14 9/12, parcial.
 - Restam Futebol de Criaturas, Arena Knock-out e Expedição Cooperativa Temporizada.
+
+## 2026-12-04 — Minigame 10/12: Futebol de Criaturas
+
+- Partida 2×2 animal com passe/chute, gols, goleiro e IA de campo, três dificuldades, vantagens anatômicas, vitória/derrota/empate, recorde, replay e recompensa diária idempotente. Entrada `Y`; três sons originais.
+- `make test`, smoke focal, fluxo dos dez minigames, captura OpenGL repetível/revisada e validadores passaram. Evidência `.agent/evidence/creature-football-minigame-v1.md`; checkpoint 0066. GATE-14 parcial 10/12.
+- Faltam Arena de Expulsão e Expedição Cooperativa Temporizada.
