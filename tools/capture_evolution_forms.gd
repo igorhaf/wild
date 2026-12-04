@@ -7,6 +7,10 @@ func _initialize() -> void:
 
 func _capture() -> void:
 	var arena = load("res://scenes/arena.tscn").instantiate()
+	var profile_path := "user://evolution_capture_profile.json"
+	arena.profile_path = profile_path
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(profile_path))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(profile_path + ".tmp"))
 	root.add_child(arena)
 	await process_frame
 	await create_timer(0.25).timeout
@@ -27,4 +31,8 @@ func _capture() -> void:
 	arena.impact_player.stop()
 	arena.queue_free()
 	await process_frame
+	await create_timer(0.25).timeout
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(profile_path))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(profile_path + ".tmp"))
+	arena = null
 	quit(0)

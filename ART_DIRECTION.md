@@ -8,4 +8,4 @@ Proveniência e hashes de recursos devem ser registrados; o pipeline final não 
 
 ## Primeiras evoluções visuais
 
-Cindercrest e Bramblefort têm sprites transparentes originais derivados das referências de raposa e texugo. Fontes, prompts e hashes ficam em `assets/art/evolution-provenance.json`; o corte e a normalização para 512×512 são reproduzíveis com `make regenerate-evolution-art`. As formas podem ser pré-visualizadas no combate com V. Isso demonstra direção de evolução visual; não representa ainda desbloqueio, ramificações ou evolução funcional por nível.
+Cindercrest e Bramblefort têm sprites transparentes originais derivados das referências de raposa e texugo. Fontes, prompts e hashes ficam em `assets/art/evolution-provenance.json`; o corte e a normalização para 512×512 são reproduzíveis com `make regenerate-evolution-art`. Ao alcançar o nível 10, V alterna entre as formas. Evoluções ramificadas e mudanças de capacidades ainda não estão implementadas.

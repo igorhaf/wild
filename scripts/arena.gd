@@ -4,6 +4,7 @@ enum FighterAnim { IDLE, MOVE, ATTACK, DASH, HIT, KNOCKOUT }
 
 const AMBIENCE_AUDIO: AudioStreamWAV = preload("res://assets/audio/arena_ambience.wav")
 const IMPACT_AUDIO: AudioStreamWAV = preload("res://assets/audio/creature_impact.wav")
+const ProfileStoreScript = preload("res://scripts/profile_store.gd")
 
 const ARENA_RECT := Rect2(46.0, 136.0, 548.0, 196.0)
 const ENEMY_SPEED := 112.0
@@ -17,6 +18,8 @@ var rival_sprite: Sprite2D
 var player_hp := 100.0
 var rival_hp := 100.0
 var player_species_index := 0
+var profile_path := "user://anima_wilds_profile.json"
+var profile_store
 var arena_roster: Array = []
 var evolution_catalog: Dictionary = {}
 var class_catalog: Dictionary = {}
@@ -28,6 +31,7 @@ var element_fused := false
 var player_is_evolved := false
 var player_facing := 1.0
 var player_is_moving := false
+var player_has_engaged := false
 var rival_status_timers: Dictionary = {}
 var player_status_timers: Dictionary = {}
 var rival_burn_tick := 0.0
@@ -58,11 +62,13 @@ var rival_hp_label: Label
 var message_label: Label
 var cooldown_label: Label
 var loadout_label: Label
+var progress_label: Label
 var ambience_player: AudioStreamPlayer
 var impact_player: AudioStreamPlayer
 
 
 func _ready() -> void:
+	profile_store = ProfileStoreScript.new(profile_path)
 	_load_combat_content()
 	_create_fighters()
 	_create_hud()
@@ -374,6 +380,14 @@ func _create_hud() -> void:
 	loadout_label.add_theme_font_size_override("font_size", 11)
 	ui.add_child(loadout_label)
 
+	progress_label = Label.new()
+	progress_label.position = Vector2(20.0, 81.0)
+	progress_label.size = Vector2(600.0, 18.0)
+	progress_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	progress_label.add_theme_color_override("font_color", Color("#e5d6a3"))
+	progress_label.add_theme_font_size_override("font_size", 10)
+	ui.add_child(progress_label)
+
 
 func _make_health_stack(title: String, accent: Color, is_player: bool) -> VBoxContainer:
 	var stack := VBoxContainer.new()
@@ -417,6 +431,7 @@ func _update_player(delta: float) -> void:
 	if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN):
 		direction.y += 1.0
 	if direction.length_squared() > 0.0:
+		player_has_engaged = true
 		direction = direction.normalized()
 		if absf(direction.x) > 0.05:
 			player_facing = signf(direction.x)
@@ -523,6 +538,7 @@ func _update_fighter_animation(fighter: Node2D, sprite: Sprite2D, delta: float, 
 func _player_attack() -> void:
 	if ended or player_attack_cd > 0.0:
 		return
+	player_has_engaged = true
 	player_attack_cd = 0.46 * (float(_current_class_fusion().recovery_multiplier) if class_fused else 1.0)
 	player_attack_flash = 0.21
 	var attack_box := _make_melee_hitbox(player.position, player_facing, float(_current_fighter().reach), 56.0)
@@ -544,6 +560,7 @@ func _make_hurtbox(position: Vector2) -> Rect2:
 func _player_special() -> void:
 	if ended or special_cd > 0.0:
 		return
+	player_has_engaged = true
 	special_cd = 4.0 * (float(_current_class_fusion().recovery_multiplier) if class_fused else 1.0)
 	special_flash = 0.42
 	var special_color := _active_element_color()
@@ -560,6 +577,7 @@ func _player_special() -> void:
 func _player_dash() -> void:
 	if ended or dash_cd > 0.0:
 		return
+	player_has_engaged = true
 	dash_cd = 1.0
 	dash_invulnerability_timer = 0.22
 	player_dash_animation_timer = 0.18
@@ -591,6 +609,8 @@ func _toggle_evolution_form() -> void:
 	var fighter := _current_fighter()
 	var evolution: Dictionary = evolution_catalog.get(str(fighter.evolution_id), {})
 	if evolution.is_empty() or not ResourceLoader.exists(str(evolution.get("texture", ""))):
+		return
+	if profile_store.level_for(str(fighter.id)) < int(evolution.get("level", 100)):
 		return
 	player_is_evolved = not player_is_evolved
 	_update_player_appearance()
@@ -640,13 +660,15 @@ func _play_impact() -> void:
 
 func _finish_match(won: bool) -> void:
 	ended = true
-	message_label.text = ("EMBER WINS THE BOUT" if won else "BRAMBLEBACK TAKES THE ROUND") + "\nPress ENTER to rematch"
+	var result: Dictionary = profile_store.record_match(str(_current_fighter().id), won, player_has_engaged)
+	message_label.text = ("EMBER WINS THE BOUT" if won else "BRAMBLEBACK TAKES THE ROUND") + "  ·  +%d XP\nPress ENTER to rematch" % int(result.earned)
 	message_label.visible = true
 
 
 func _reset_match() -> void:
 	player_hp = 100.0
 	rival_hp = 100.0
+	player_has_engaged = false
 	rival_status_timers.clear()
 	player_status_timers.clear()
 	rival_burn_tick = 0.0
@@ -691,6 +713,13 @@ func _update_hud() -> void:
 	rival_bar.size.x = 260.0 * rival_hp / 100.0
 	player_hp_label.text = "%03d / 100" % int(player_hp)
 	rival_hp_label.text = "%03d / 100" % int(rival_hp)
+	if progress_label != null:
+		var progress: Dictionary = profile_store.get_progress(str(_current_fighter().id))
+		var level := int(progress.level)
+		var evolution: Dictionary = evolution_catalog.get(str(_current_fighter().evolution_id), {})
+		var required_level := int(evolution.get("level", 10))
+		var xp_text := "MAX LEVEL" if level >= ProfileStoreScript.MAX_LEVEL else "XP %d / %d" % [int(progress.xp_current), profile_store.xp_to_next(level)]
+		progress_label.text = "LEVEL %02d  ·  %s  ·  EVOLUTION AT LEVEL %02d" % [level, xp_text, required_level]
 	var fusion_text := "%s%s  ·  %s%s" % ["[F] " if class_fused else "", _active_class_name(), "[G] " if element_fused else "", _active_element_name()]
 	if loadout_label != null:
 		loadout_label.text = fusion_text

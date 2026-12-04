@@ -8,8 +8,8 @@
     {"id":"amber_beetle","title":"GILT  ·  AMBER BEETLE","texture":"res://assets/creatures/amber_beetle.png","base_damage":16,"special_damage":27,"speed":132,"reach":100,"class_id":"elementalist","class_partner_id":"sharpshooter","element_id":"wind","element_partner_id":"electricity","evolution_id":"amber_beetle_evolved"}
   ],
   "evolutions": [
-    {"id":"ember_fox_evolved","species_id":"ember_fox","name":"Cindercrest","texture":"res://assets/creatures/cindercrest.png","sprite_scale":1.15,"level":15,"visual_modifiers":["ember_crown","longer_flame_mane"],"stat_modifiers":{"attack":1,"control":1}},
-    {"id":"moss_badger_evolved","species_id":"moss_badger","name":"Bramblefort","texture":"res://assets/creatures/bramblefort.png","sprite_scale":1.2,"level":15,"visual_modifiers":["rootstone_mantle","branch_crown"],"stat_modifiers":{"defense":2,"mobility":-1}},
+    {"id":"ember_fox_evolved","species_id":"ember_fox","name":"Cindercrest","texture":"res://assets/creatures/cindercrest.png","sprite_scale":1.15,"level":10,"visual_modifiers":["ember_crown","longer_flame_mane"],"stat_modifiers":{"attack":1,"control":1}},
+    {"id":"moss_badger_evolved","species_id":"moss_badger","name":"Bramblefort","texture":"res://assets/creatures/bramblefort.png","sprite_scale":1.2,"level":10,"visual_modifiers":["rootstone_mantle","branch_crown"],"stat_modifiers":{"defense":2,"mobility":-1}},
     {"id":"river_otter_evolved","species_id":"river_otter","name":"Tidecrest","level":15,"visual_modifiers":["pearl_fin_crown","longer_tide_tail"],"stat_modifiers":{"mobility":1,"support":1}},
     {"id":"amber_beetle_evolved","species_id":"amber_beetle","name":"Auricrystal","level":15,"visual_modifiers":["split_crystal_horn","sunplate_wings"],"stat_modifiers":{"attack":1,"defense":1}}
   ]

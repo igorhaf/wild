@@ -7,16 +7,16 @@
   "overall_status": "in_progress",
   "phase": 1,
   "current_task": "arena.vertical_slice",
-  "completed_tasks": ["specification.persisted", "native_goal.activated", "foundation.docs.created", "environment.godot_capabilities", "foundation.git_checkpoint", "foundation.godot_bootstrap", "arena.hitbox_system", "arena.animation_states", "arena.combat_content_catalog", "arena.evolution_visuals"],
-  "pending_tasks": ["arena.vertical_slice", "phase2.art_direction_validation", "phase3.progression"],
+  "completed_tasks": ["specification.persisted", "native_goal.activated", "foundation.docs.created", "environment.godot_capabilities", "foundation.git_checkpoint", "foundation.godot_bootstrap", "arena.hitbox_system", "arena.animation_states", "arena.combat_content_catalog", "arena.evolution_visuals", "progression.local_xp_levels"],
+  "pending_tasks": ["arena.vertical_slice", "phase2.art_direction_validation", "phase3.progression_full"],
   "dependencies": ["Godot 4.6.1 stable runtime", "local Git", "Pillow 10.2.0 for sprite separation"],
-  "last_checkpoint": "c8fffb3",
-  "next_action": "Complete the remaining phase-1 vertical-slice criteria (exploration scene, evolution unlock/progression, class/effect differentiation, lighting and audiovisual inspection), then begin phase 2 production art.",
+  "last_checkpoint": "537c8a6",
+  "next_action": "Complete the remaining phase-1 vertical-slice criteria (exploration scene, more combat differentiation, lighting and audiovisual inspection), then extend phase 2 art and phase 3 branching mastery progression.",
   "tests_executed": ["make test", "deterministic regeneration of base/evolved sprites, fusion catalogs and audio", "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080", "Godot OpenGL captures of combat content HUD and both evolved forms at 1280x720"],
-  "tests_passed": ["arena_smoke: roster, data-driven attacks, class/element fusion toggles and names, Magma burn/stagger, Névoa slow/push, fox/badger evolved-form preview, AI, dash immunity, hitboxes, animation states and rematch", "Godot editor resource import", "asset/provenance validation: four base and two evolved creature sprites, two audio assets", "content catalog validation: 12 classes/elements and 66 fusion pairs in each catalog", "9 original art/audio files remained byte-identical after source regeneration; evolution sprite normalization reproduced identical hashes", "visual capture and inspection at three resolutions; HUD and both evolution forms rendered and inspected at 1280x720"],
-  "tests_failed": ["Transient GDScript type inference errors and a canonical fusion-name key mismatch during integration; corrected and all final make test checks passed.", "Synthetic key injection did not switch animation state in headless mode; tests control simulated movement state instead. The runner treats Godot script errors as failures."],
+  "tests_passed": ["arena_smoke: roster, data-driven attacks, class/element fusion toggles and names, Magma burn/stagger, Névoa slow/push, XP/levels/profile save-load, level-10 evolution lock/unlock and forms, AI, dash immunity, hitboxes, animation states and rematch", "Godot editor resource import", "asset/provenance validation: four base and two evolved creature sprites, two audio assets", "content catalog validation: 12 classes/elements and 66 fusion pairs in each catalog", "9 original art/audio files remained byte-identical after source regeneration; evolution sprite normalization reproduced identical hashes", "visual capture and inspection at three resolutions; HUD and both evolution forms rendered and inspected at 1280x720"],
+  "tests_failed": ["Transient GDScript type inference errors, canonical fusion-name key mismatch, and an evolution test configured against level 15 rather than the specified level 10 were corrected; all final make test checks passed.", "The capture helper once referenced the arena after freeing it; the profile path now remains in a local variable. Synthetic key injection did not switch animation state in headless mode; tests control simulated movement state instead."],
   "evidence": [".agent/evidence/arena-smoke-test.md", ".agent/evidence/arena-960x540.png", ".agent/evidence/arena-1280x720.png", ".agent/evidence/arena-1920x1080.png", ".agent/evidence/arena-content-1280x720.png", ".agent/evidence/arena-cindercrest-1280x720.png", ".agent/evidence/arena-bramblefort-1280x720.png"],
-  "known_issues": ["Arena background and animation are early slice quality, not final production art.", "Animation states currently use procedural transforms on single sprites, without hand-authored frame sequences; the exploratory scene, evolution unlock/progression, distinct/balanced class mechanics, production lighting, full effects and broad audiovisual review remain.", "The generated 66-pair fusion catalogs have not passed combat-lab or competitive balance validation; only representative fusion behaviors are currently integrated."],
+  "known_issues": ["Arena background and animation are early slice quality, not final production art.", "Animation states currently use procedural transforms on single sprites, without hand-authored frame sequences; the exploratory scene, branching evolutions, mastery, distinct/balanced class mechanics, production lighting, full effects and broad audiovisual review remain.", "The generated 66-pair fusion catalogs have not passed combat-lab or competitive balance validation; only representative fusion behaviors are currently integrated.", "Local profile data is versioned and written through a temporary file, but it is not encrypted or suitable for online authority; server persistence and integrity protections remain future work.", "Current XP rewards are fixed prototype values and have not been balanced against duration or opponent strength."],
   "blockers": [],
   "content_version": "0.0.0",
   "protocol_version": null,
@@ -30,7 +30,7 @@
     "assets/art/evolution-provenance.json": "89fb98b379b4974aa5369751bbf6a1c1eac504b14fa4ab485a7a735281d60c1f",
     "assets/creatures/cindercrest.png": "1848a73d581e32d38840fd10acb7ae48943b02becb829bee6eacc54b9776dfc5",
     "assets/creatures/bramblefort.png": "654ebebeabe9e9702f32762a3287fe44c6e615d211160552640f87678dd01eda",
-    ".agent/evidence/arena-cindercrest-1280x720.png": "5ddad1aec90ba558dba948c4a1c6c8add77103be82bd9981d3cdd672713e449a",
-    ".agent/evidence/arena-bramblefort-1280x720.png": "401287a99c19993e8a15fba156fc1e9b769bdde3936a5c29a801715075b9e56e"
+    ".agent/evidence/arena-cindercrest-1280x720.png": "dd20e550df68c080e0214b889337b31332b56704e30f55894ed294cc31121495",
+    ".agent/evidence/arena-bramblefort-1280x720.png": "ae385191c6e3784a48bf3c909f79e967cf5a7e1092bdfa97a29c27a8532d37b8"
   }
 }

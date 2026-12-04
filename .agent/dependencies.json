@@ -9,6 +9,7 @@
     {"id":"arena.animation_states","depends_on":["arena.hitbox_system"]},
     {"id":"arena.combat_content_catalog","depends_on":["arena.hitbox_system"]},
     {"id":"arena.evolution_visuals","depends_on":["arena.combat_content_catalog"]},
-    {"id":"arena.vertical_slice","depends_on":["arena.hitbox_system","arena.animation_states","arena.combat_content_catalog","arena.evolution_visuals"]}
+    {"id":"progression.local_xp_levels","depends_on":["arena.combat_content_catalog","arena.evolution_visuals"]},
+    {"id":"arena.vertical_slice","depends_on":["arena.hitbox_system","arena.animation_states","arena.combat_content_catalog","arena.evolution_visuals","progression.local_xp_levels"]}
   ]
 }

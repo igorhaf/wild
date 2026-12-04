@@ -56,4 +56,13 @@ As imagens confirmam legibilidade do HUD e silhuetas distintas nos três tamanho
 - `make regenerate-evolution-art` processa alpha, recorta a área visível e normaliza os PNGs RGBA para 512×512. Duas execuções produziram hashes idênticos (`cindercrest.png`: `1848a73d581e32d38840fd10acb7ae48943b02becb829bee6eacc54b9776dfc5`; `bramblefort.png`: `654ebebeabe9e9702f32762a3287fe44c6e615d211160552640f87678dd01eda`).
 - A tecla V pré-visualiza as duas formas na arena e retorna à forma-base. `make test` confirma os sprites e nomes e `validate_assets.py` verifica proveniência, alpha e pipeline.
 - Capturas reais OpenGL em 1280×720 foram inspecionadas: Cindercrest é legível ao lado da raposa-base; Bramblefort preserva a silhueta larga do texugo e mostra a nova manta de raiz/pedra e coroa de galhos. Os ajustes de escala aproximam ambas as evoluções da escala do elenco-base.
-- A prévia não implementa XP, desbloqueio no nível 15, efeitos de atributos ou evolução ramificada; esses itens continuam pendentes.
+- Na captura visual inicial, V era uma prévia sem progressão. O complemento posterior abaixo registra o sistema de XP, bloqueio no nível 10 e perfil que foram implementados em seguida.
+
+## Complemento — XP, nível e perfil local (2026-12-03)
+
+- Cada criatura tem nível de 1 a 100, XP atual/acumulado, partidas e vitórias em `user://anima_wilds_profile.json` (schema 1). A gravação usa arquivo temporário e substituição; dados lidos são limitados a intervalos válidos.
+- Participação ativa concede 25 XP por luta; vitória ativa acrescenta 100 XP. São valores preliminares fixos, ainda sem normalização por duração, dificuldade e desempenho.
+- As duas formas visuais tornam-se selecionáveis no nível 10, conforme a progressão inicial descrita no Goal. O jogador decide quando usar V; não há transformação forçada.
+- O smoke test usa `user://arena_smoke_profile.json`, confere bloqueio antes do requisito, evolução depois do nível 10, gravação de partida/vitória e recarga em uma segunda instância do store; apaga o arquivo temporário no encerramento.
+- Capturas 1280×720 revisadas após adicionar o HUD de nível/XP: os indicadores ficam no céu livre e não encobrem as criaturas.
+- Permanecem pendentes: evolução ramificada e suas escolhas, condições por maestria/afinidade, efeitos funcionais de atributos evoluídos, níveis 5–100 completos e anti-abuso de recompensas online.

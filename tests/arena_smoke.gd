@@ -7,6 +7,10 @@ func _initialize() -> void:
 
 func _run() -> void:
 	var arena = load("res://scenes/arena.tscn").instantiate()
+	var test_profile_path := "user://arena_smoke_profile.json"
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(test_profile_path))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(test_profile_path + ".tmp"))
+	arena.profile_path = test_profile_path
 	root.add_child(arena)
 	await process_frame
 	assert(arena.player != null and arena.rival != null, "fighters should initialize")
@@ -28,6 +32,11 @@ func _run() -> void:
 	evolution_key.keycode = KEY_V
 	evolution_key.pressed = true
 	arena._unhandled_input(evolution_key)
+	assert(not arena.player_is_evolved, "evolution should remain locked before its required level")
+	while arena.profile_store.level_for("moss_badger") < 10:
+		var level_before: int = arena.profile_store.level_for("moss_badger")
+		arena.profile_store.grant_xp("moss_badger", arena.profile_store.xp_to_next(level_before))
+	arena._unhandled_input(evolution_key)
 	assert(arena.player_is_evolved and arena.player_sprite.texture.resource_path.ends_with("bramblefort.png"), "V should preview the badger's evolved sprite")
 	assert("BRAMBLEFORT" in arena.player_title_label.text, "evolved name should appear in the fighter HUD")
 	arena._unhandled_input(evolution_key)
@@ -35,6 +44,9 @@ func _run() -> void:
 	for _index in range(3):
 		arena._cycle_player_creature()
 	assert(arena.player_species_index == 0, "roster should cycle through all four creatures")
+	while arena.profile_store.level_for("ember_fox") < 10:
+		var fox_level: int = arena.profile_store.level_for("ember_fox")
+		arena.profile_store.grant_xp("ember_fox", arena.profile_store.xp_to_next(fox_level))
 	arena._unhandled_input(evolution_key)
 	assert(arena.player_is_evolved and arena.player_sprite.texture.resource_path.ends_with("cindercrest.png"), "V should preview the fox's evolved sprite")
 	arena._unhandled_input(evolution_key)
@@ -135,13 +147,20 @@ func _run() -> void:
 	assert(arena.rival_animation_state == 5, "a zero-health creature should enter knockout state")
 	arena._finish_match(true)
 	assert(arena.ended and arena.message_label.visible, "match end should show result")
+	var persisted_profile = load("res://scripts/profile_store.gd").new(test_profile_path)
+	assert(persisted_profile.level_for("moss_badger") >= 10, "creature level should persist to the local profile")
+	assert(int(persisted_profile.get_progress("moss_badger").wins) == 1, "match record should persist to the local profile")
+	assert(int(persisted_profile.get_progress("moss_badger").xp_total) >= 620, "active fight XP should persist alongside accumulated progression")
+	assert("+125 XP" in arena.message_label.text, "an active match win should show participation and victory XP")
 	arena._reset_match()
 	assert(not arena.ended and arena.player_hp == 100.0 and arena.rival_hp == 100.0, "rematch should restore the arena")
 	arena._update_fighter_animation(arena.rival, arena.rival_sprite, 0.016, 1.7)
 	assert(arena.rival_animation_state != 5, "rematch should restore an active animation state")
-	print("arena_smoke: PASS (roster, data-driven combat, fusions, elemental statuses, AI, dash immunity, hitboxes, animation states, rematch)")
+	print("arena_smoke: PASS (roster, combat/fusions/statuses, XP profile save-load, level-10 evolutions, AI, dash immunity, hitboxes, animation states, rematch)")
 	arena.queue_free()
 	await process_frame
 	await create_timer(0.25).timeout
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(test_profile_path))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(test_profile_path + ".tmp"))
 	arena = null
 	quit(0)

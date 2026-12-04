@@ -12,6 +12,6 @@ Todo conteúdo deve ter identificador estável, dados versionados, regras de com
 - `content/fusions.generated.json`: as 66 combinações não ordenadas para classes e elementos, produzidas por `tools/generate_fusions.py`.
 - `tools/validate_content.py`: valida quantidades, unicidade, referências, orçamento e hashes dos gerados.
 - Duas evoluções visuais utilizáveis estão em `assets/creatures/cindercrest.png` e `assets/creatures/bramblefort.png`. Fontes, prompts, referências de base, hashes e pipeline de normalização estão em `assets/art/evolution_sources/` e `assets/art/evolution-provenance.json`; execute `make regenerate-evolution-art` para reconstruir os sprites de 512×512.
-- V alterna uma prévia visual nas duas espécies suportadas. O desbloqueio por nível, efeitos de atributos da evolução e progressão ainda não estão implementados.
+- V seleciona a forma-base ou forma evoluída a partir do nível 10 para as duas espécies com arte. XP, nível até 100, partidas e vitórias são persistidos por criatura no perfil local em `user://anima_wilds_profile.json`. Maestria, caminhos ramificados e efeitos de atributos das evoluções ainda não estão implementados.
 
 Somente as combinações ligadas ao elenco da arena têm demonstração de combate atual (Magma e Névoa; Vanguarda das Brasas, Bastião do Vínculo e o par do Atirador). A existência das outras entradas no catálogo não significa que seus comportamentos estejam implementados, balanceados ou validados.
