@@ -18,3 +18,5 @@
 - O estado Move tem parâmetros por criatura em `movement_profile`: ritmo de passada, balanço vertical, squash/stretch horizontal e vertical e inclinação. `arena_smoke` garante que as quatro combinações geram movimentos distintos; capturas por espécie foram analisadas. São perfis procedurais iniciais, não ciclos de corrida desenhados nem implementação dos demais estados exigidos.
 
 Detalhes, comandos e hashes aprovados serão adicionados conforme cada unidade termina.
+
+- Golpes básicos agora usam perfis de ataque por espécie com windup, janela ativa, duração, avanço e pose próprios. O acerto do jogador e do rival só é resolvido no quadro ativo; dash tem carga antes de deslocamento e imunidade, e hit recoil decai até idle. `arena_smoke` verifica timing/interruptibilidade e `validate_content.py` limita os perfis. Isso usa poses procedurais sobre os sprites de Idle; a habilidade especial continua sem animação por fases.

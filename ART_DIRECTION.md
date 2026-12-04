@@ -19,3 +19,7 @@ As quatro criaturas da arena (raposa, texugo, lontra e besouro) agora têm tiras
 ## Locomoção específica do elenco
 
 O estado Move usa perfis de dados individuais (`step_rate`, `body_bob`, squash horizontal/vertical e inclinação) para a raposa, o texugo, a lontra e o besouro. Os perfis produzem cadências leves, pesadas, onduladas e rápidas/baixas, respectivamente; cada uma continua sendo uma transformação 2D procedural sobre a tira Idle. O smoke test compara as saídas dos quatro perfis e as capturas OpenGL mostram cada pose. Isso não substitui ciclos de corrida desenhados, antecipação/recuperação de golpes nem as animações mínimas pendentes.
+
+## Ações básicas de combate
+
+Cada espécie tem um perfil de golpe distinto. A arena agora agenda antecipação, quadro ativo de impacto e recuperação; a esquiva mostra carga, avanço e assentamento, e o dano produz recuo que se dissipa. As poses são transforms temporizados do sprite atual, não novas tiras desenhadas. Seis capturas OpenGL de fases da raposa foram revisadas; os testes automatizados cobrem o agendamento e a ausência de dano antes do quadro ativo. Habilidades especiais ainda precisam de fases visuais próprias.

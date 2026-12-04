@@ -24,7 +24,8 @@
     "arena.authored_idle_animation",
     "arena.dual_species_idle_animations",
     "arena.four_species_idle_animations",
-    "arena.species_locomotion_profiles"
+    "arena.species_locomotion_profiles",
+    "arena.combat_action_phases"
   ],
   "pending_tasks": [
     "arena.vertical_slice",
@@ -36,8 +37,8 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "05d03d6",
-  "next_action": "Continue arena.vertical_slice: implement distinct attack anticipation/impact/recovery and dodge/hit states, then improve combat effects/audio and compare the entire slice to the art-quality criteria.",
+  "last_checkpoint": "cf4900b",
+  "next_action": "Continuar arena.vertical_slice: animar habilidades especiais e golpes de todas as espécies, revisar efeitos/áudio e alcançar os critérios de qualidade visual; depois avançar balanceamento, mundo, progressão, multiplayer, minigames e ferramentas conforme PROJECT_SPEC.md.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -47,7 +48,8 @@
     "Godot/OpenGL capture of authored fox idle animation at 1280x720; visually inspected",
     "make test after integrating fox and badger idle strips",
     "Godot/OpenGL captures for all four animated roster creatures at 1280x720; individually inspected",
-    "Godot/OpenGL captures for MOVE animation of all four species at 1280x720; individually inspected"
+    "Godot/OpenGL captures for MOVE animation of all four species at 1280x720; individually inspected",
+    "make test after implementing timed melee, dash phases and hit recoil; six Godot/OpenGL action-phase captures at 1280x720 visually inspected"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -62,7 +64,10 @@
     "arena_smoke additionally verifies all four authored idle frames, wraparound, single-frame fallback and evolved texture slicing",
     "arena_smoke: fox four-frame loop and wrap; badger third idle frame; roster swaps between two animated and two static species; evolved textures stay single-frame",
     "asset/provenance validation: four independent four-frame idle strips match base references and pass alpha/dimension/hash checks",
-    "arena_smoke: all four data-driven locomotion profiles yield unique transform signatures"
+    "arena_smoke: all four data-driven locomotion profiles yield unique transform signatures",
+    "arena_smoke: player and rival attack anticipation, no early damage, active impact timing, recovery, dash load/burst immunity, hit recoil decay",
+    "content validation: four distinct species attack profiles with bounded windup/impact/duration/lunge values",
+    "make test: Godot editor import; arena, class mechanics, exploration and scene-flow smoke tests; asset and content validators"
   ],
   "tests_failed": [
     "Transient GDScript type inference errors, canonical fusion-name key mismatch, evolution level mismatch and autoload identifier resolution in --script were corrected; all final make test checks passed.",
@@ -91,7 +96,14 @@
     ".agent/evidence/arena-moss_badger-move-1280x720.png",
     ".agent/evidence/arena-river_otter-move-1280x720.png",
     ".agent/evidence/arena-amber_beetle-move-1280x720.png",
-    ".agent/checkpoints/0012-species-locomotion-profiles.md"
+    ".agent/checkpoints/0012-species-locomotion-profiles.md",
+    ".agent/evidence/arena-fox-anticipation-1280x720.png",
+    ".agent/evidence/arena-fox-impact-1280x720.png",
+    ".agent/evidence/arena-fox-recovery-1280x720.png",
+    ".agent/evidence/arena-fox-dash-load-1280x720.png",
+    ".agent/evidence/arena-fox-dash-burst-1280x720.png",
+    ".agent/evidence/arena-fox-hit-recoil-1280x720.png",
+    ".agent/checkpoints/00013-combat-action-phases.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -100,7 +112,7 @@
     "Local profile data is versioned and written through a temporary file, but it is not encrypted or suitable for online authority; server persistence and integrity protections remain future work.",
     "Current XP rewards are fixed prototype values and have not been balanced against duration or opponent strength.",
     "Class signature effects are functional and covered by a dedicated smoke test, but their values have not been balanced; the 66 class-fusion and 66 elemental-fusion behaviors are not fully implemented or validated.",
-    "All four base roster creatures have authored four-frame idle loops, but locomotion and the other required combat/interaction states remain procedural; evolved forms still use individual static sprites."
+    "All four base roster creatures have authored four-frame idle loops; locomotion, melee, dash and hit responses use procedural transforms/timers, while special skills, other interaction states and evolved animations still need authored frames."
   ],
   "blockers": [],
   "content_version": "0.1.0",
@@ -131,6 +143,12 @@
     ".agent/evidence/arena-ember_fox-move-1280x720.png": "76d6468c3d5d9f2df7fce1a886155868220751582c03de882a205f3d2c2c0e36",
     ".agent/evidence/arena-moss_badger-move-1280x720.png": "ef729859647b1b9e57964632b12a4512fc2a41d7a16f223e0ac169a7b70a5c38",
     ".agent/evidence/arena-river_otter-move-1280x720.png": "c91476b5c85029b00cbf0c0015830acf9dc493886abb47b942da0a08a6cd8095",
-    ".agent/evidence/arena-amber_beetle-move-1280x720.png": "60fe284bca7d4ebf888ccee697f64e0eb7b345b1421e4a1f247149be52c7c2c5"
+    ".agent/evidence/arena-amber_beetle-move-1280x720.png": "60fe284bca7d4ebf888ccee697f64e0eb7b345b1421e4a1f247149be52c7c2c5",
+    ".agent/evidence/arena-fox-anticipation-1280x720.png": "2ca39cc3cbaca13f48fc65e46193c20746df1da0ed3a348c2aa412fcf266425f",
+    ".agent/evidence/arena-fox-impact-1280x720.png": "cbd797bd2b7365cf64a3fad7115d638d79885da19fe43f12c8577e691e616209",
+    ".agent/evidence/arena-fox-recovery-1280x720.png": "291c94083bab821be898e50dab3bf657944048ee7fd3f023c2be442ae91e34e9",
+    ".agent/evidence/arena-fox-dash-load-1280x720.png": "86170ba4e8e6cb06db67655ddfe4132c1a2251bf5ba9d0bd161397418387e58d",
+    ".agent/evidence/arena-fox-dash-burst-1280x720.png": "ddf29c05307de6a7b516cfb81ad79ebc353b8513955a63ebfc0d066d1e63f041",
+    ".agent/evidence/arena-fox-hit-recoil-1280x720.png": "10408d78e61018ec5da35c60ba5fd6609adcf926d700e2a5992b37530c4f6808"
   }
 }
