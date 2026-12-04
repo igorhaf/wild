@@ -769,7 +769,7 @@
     "content/arena_matchmaking_rules.json": "b8cfbfc1b2b58c6949789c146c25a5b2ba3c15a778f211fe26985c484993e572",
     ".agent/evidence/ai-style-matrix-v22.json": "fad1b408318c216155f487e1d6788102213225bcfe0ee7dbdaef55ed69b50859"
   },
-  "last_implementation_commit": "0161900",
+  "last_implementation_commit": "b396175",
   "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",
   "artifact_hashes": {
     "content/competitive_trial_rules.json": "9d92e13ce765109330a5d3742e8d47e14a5918964e8773df66c6a319cdf06a60",
