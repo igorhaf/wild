@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "task": "arena.competitive_borrowed_loadout_local_v1",
+  "status": "implemented_and_verified_as_unranked_local_prototype",
+  "rules_file": "content/competitive_trial_rules.json",
+  "rules_version": "0.1.0",
+  "borrowable_content": {
+    "creatures": 4,
+    "base_classes": 12,
+    "base_elements": 12
+  },
+  "match": {
+    "type": "human_vs_local_ai",
+    "mode": "duel_1v1",
+    "borrowed_class_and_element_mirrored_for_ai": true,
+    "capacity_budget": 45,
+    "dimensions": 15
+  },
+  "isolation": {
+    "equipment_used": false,
+    "progression_stats_used": false,
+    "fusions_allowed": false,
+    "evolution_allowed": false,
+    "xp_rewards": false,
+    "record_rewards": false,
+    "ranked_rating_changes": false
+  },
+  "checks": [
+    "competitive_borrowed_loadout_smoke",
+    "make test",
+    "validate_assets.py",
+    "validate_content.py",
+    "two make benchmark-styles runs",
+    "OpenGL 1280x720 capture visually inspected"
+  ],
+  "matrix": {
+    "matches": 432,
+    "completed": 432,
+    "unresolved": 0,
+    "duel_matches": 288,
+    "team_matches": 144,
+    "sha256": "787b0d54f74eb3ed7065563b64c54d241ba37b5d2df95b62e5827cfc0a8a4b2e",
+    "repeat_byte_identical": true,
+    "previous_matrix_v18_sha256": "5dd3fb1656968b124fe8f4733ae6636d1f2b2e2391ea1f1609b0a351bbb2af0e",
+    "duel_wins": {
+      "red": 168,
+      "blue": 120
+    },
+    "team_wins": {
+      "red": 92,
+      "blue": 52
+    },
+    "mirror_invariant_pairs": 112,
+    "mirror_divergent_pairs": 32
+  },
+  "visual_capture": {
+    "path": ".agent/evidence/arena-competitive-loadout-1280x720.png",
+    "sha256": "ffce9d6a91ea483c678042a6bd5ce327c1a4f811336a6c9bd3b66fafce5396dc",
+    "reviewed": true
+  },
+  "gates_approved": [],
+  "pending": [
+    "class and element fusions in the client borrowed-loadout flow",
+    "equipment and progression capacity sources",
+    "casual/free/online competitive modes",
+    "100000-match target",
+    "balance approval",
+    "remaining PROJECT_SPEC gates and executable packaging"
+  ]
+}

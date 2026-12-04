@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "rules_version": "0.1.0",
+  "rules_id": "anima_wilds.local_competitive_trial_v0_1",
+  "title": "Anima Wilds Local Competitive Trial",
+  "publication": "public_repository",
+  "competitive_status": "unranked_prototype",
+  "format": {
+    "type": "single_match",
+    "match_mode": "duel_1v1",
+    "opponent": "local_ai"
+  },
+  "borrowed_loadout": {
+    "creature_ids": ["ember_fox", "moss_badger", "river_otter", "amber_beetle"],
+    "class_ids": ["assassin", "berserker", "controller", "elementalist", "guardian", "healer", "illusionist", "mystic", "shapeshifter", "sharpshooter", "summoner", "warrior"],
+    "element_ids": ["earth", "electricity", "fire", "gravity", "ice", "light", "metal", "nature", "shadow", "spirit", "water", "wind"],
+    "class_fusions_allowed": false,
+    "element_fusions_allowed": false,
+    "evolution_forms_allowed": false
+  },
+  "capacity": {
+    "rules_source": "content/combat_tuning.json#unified_competitive_capacity",
+    "normalization": "bounded_water_filling",
+    "total_points": 45,
+    "dimensions": ["life", "energy", "strength", "speed", "mobility", "defense", "reach", "control", "recovery", "dps", "combo_potential", "invulnerability", "healing", "synergies", "passives"]
+  },
+  "progression": {
+    "progression_stats_used": false,
+    "xp_rewards": false,
+    "record_rewards": false,
+    "ranked_rating_changes": false
+  },
+  "result_record": {
+    "local_telemetry_only": true,
+    "rules_hash_in_simulation_state": true
+  }
+}

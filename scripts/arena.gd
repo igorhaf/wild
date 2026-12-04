@@ -57,6 +57,23 @@ var tournament_record_path := ""
 var tournament_seed := 0
 var tournament_original_player_species_index := 0
 var tournament_bracket
+var competitive_trial_active := false
+var competitive_trial_original_species_index := 0
+var competitive_trial_original_team_size := 2
+var competitive_trial_original_rival_index := 1
+var competitive_trial_original_class_fused := false
+var competitive_trial_original_element_fused := false
+var competitive_trial_original_rival_class_fused := false
+var competitive_trial_original_rival_element_fused := false
+var competitive_trial_original_evolved := false
+var competitive_trial_rules: Dictionary = {}
+var competitive_loadout_backdrop: ColorRect
+var competitive_trial_button: Button
+var competitive_loadout_popup: PopupPanel
+var competitive_species_option: OptionButton
+var competitive_class_option: OptionButton
+var competitive_element_option: OptionButton
+var competitive_start_button: Button
 var telemetry_path := "user://telemetry/arena-matches.jsonl"
 var telemetry_enabled := true
 var combat_benchmark_fast_mode := false
@@ -199,6 +216,7 @@ var boss_audio_player: AudioStreamPlayer
 
 func _ready() -> void:
 	tournament_bracket = TournamentBracketScript.new()
+	competitive_trial_rules = _read_content_json("res://content/competitive_trial_rules.json")
 	controls_settings = get_node("/root/ControlSettings")
 	profile_store = ProfileStoreScript.new(profile_path)
 	_load_combat_content()
@@ -651,9 +669,13 @@ func _energy_rules() -> Dictionary:
 func _fighter_for_energy_team(team: String) -> Dictionary:
 	if team == "blue":
 		return _current_fighter()
-	if ai_only_mode and not rival_team.is_empty():
+	if _uses_competitive_rival_profile() and not rival_team.is_empty():
 		return arena_roster[int(rival_team[0].fighter_index)]
 	return {}
+
+
+func _uses_competitive_rival_profile() -> bool:
+	return ai_only_mode or competitive_trial_active
 
 
 func _maximum_energy_for_team(team: String) -> float:
@@ -668,7 +690,7 @@ func _energy_economy_multiplier(team: String) -> float:
 
 func _special_energy_cost(team: String) -> float:
 	var cost := float(_energy_rules().get("special_cost", 30.0)) / maxf(_energy_economy_multiplier(team), 0.000001)
-	if team == "red" and ai_only_mode and not rival_team.is_empty():
+	if team == "red" and _uses_competitive_rival_profile() and not rival_team.is_empty():
 		var fighter: Dictionary = arena_roster[int(rival_team[0].fighter_index)]
 		if rival_class_fused:
 			cost *= float(_rival_class_fusion(fighter).get("resource_cost_multiplier", 1.0))
@@ -698,7 +720,7 @@ func _tick_energy_resources(delta: float) -> void:
 	var rules := _energy_rules()
 	if player_hp > 0.0:
 		player_energy = minf(_maximum_energy_for_team("blue"), player_energy + float(rules.get("regeneration_per_second", 8.0)) * _energy_economy_multiplier("blue") * delta)
-	if rival_hp > 0.0 and ai_only_mode:
+	if rival_hp > 0.0 and _uses_competitive_rival_profile():
 		rival_energy = minf(_maximum_energy_for_team("red"), rival_energy + float(rules.get("regeneration_per_second", 8.0)) * _energy_economy_multiplier("red") * delta)
 
 
@@ -890,7 +912,7 @@ func _status_timers_for_combatant(combatant: Dictionary) -> Dictionary:
 
 
 func _physics_process(_delta: float) -> void:
-	if controls_panel != null and controls_panel.visible:
+	if controls_panel != null and controls_panel.visible or competitive_loadout_popup != null and competitive_loadout_popup.visible:
 		return
 	_simulate_tick(COMBAT_TICK_DELTA, _capture_input_snapshot())
 
@@ -908,9 +930,10 @@ func _process(delta: float) -> void:
 func _simulate_tick(delta: float, input_snapshot: Dictionary) -> void:
 	simulation_tick += 1
 	_telemetry_add("ticks", 1)
-	if ai_only_mode:
+	if ai_only_mode or competitive_trial_active:
 		ai_only_player_snapshot_position = player.position
 		ai_only_rival_snapshot_position = rival.position
+	if ai_only_mode:
 		input_snapshot = _capture_ai_only_input()
 	if free_training_mode:
 		_update_training_dummy(delta)
@@ -929,8 +952,9 @@ func _simulate_tick(delta: float, input_snapshot: Dictionary) -> void:
 		hitstop_ticks_remaining -= 1
 		_record_combat_tick(player_input_direction, player_run_requested, guard_requested, [])
 		return
-	if ai_only_mode:
-		_queue_ai_only_command()
+	if ai_only_mode or competitive_trial_active:
+		if ai_only_mode:
+			_queue_ai_only_command()
 		_queue_ai_only_rival_command()
 	_tick_impact_states(delta)
 	player_attack_cd = maxf(0.0, player_attack_cd - delta)
@@ -1019,10 +1043,10 @@ func _consume_combat_commands() -> Array[Dictionary]:
 			"cycle_creature":
 				_cycle_player_creature()
 			"toggle_class_fusion":
-				if not tournament_active and not ended and player_attack_flash <= 0.0 and player_dash_animation_timer <= 0.0 and special_flash <= 0.0 and not player_guarding:
+				if not tournament_active and not competitive_trial_active and not ended and player_attack_flash <= 0.0 and player_dash_animation_timer <= 0.0 and special_flash <= 0.0 and not player_guarding:
 					class_fused = not class_fused
 			"toggle_element_fusion":
-				if not tournament_active and not ended and player_attack_flash <= 0.0 and player_dash_animation_timer <= 0.0 and special_flash <= 0.0 and not player_guarding:
+				if not tournament_active and not competitive_trial_active and not ended and player_attack_flash <= 0.0 and player_dash_animation_timer <= 0.0 and special_flash <= 0.0 and not player_guarding:
 					element_fused = not element_fused
 			"toggle_evolution":
 				_toggle_evolution_form()
@@ -1056,6 +1080,7 @@ func _simulation_state_hash() -> String:
 		},
 		"capacity_rules": [class_capacity_normalization_enabled, unified_capacity_normalization_enabled, float(class_capacity.get("total_points", 15.0)), float(creature_capacity.get("total_points", 30.0)), float(combat_tuning.get("unified_competitive_capacity", {}).get("total_points", 45.0))],
 		"unified_capacity_rules": combat_tuning.get("unified_competitive_capacity", {}) if unified_capacity_normalization_enabled else {},
+		"competitive_trial": [competitive_trial_active, competitive_trial_rules],
 		"capacity_profiles": arena_roster.map(func(profile: Dictionary) -> Array: return [str(profile.get("id", "")), str(profile.get("class_id", "")), str(profile.get("class_partner_id", "")), str(profile.get("element_id", "")), str(profile.get("element_partner_id", "")), profile.get("_competitive_capacity_ratings", {}), profile.get("_competitive_capacity_source_values", {}), profile.get("_competitive_class_stats", {}), float(profile.get("competitive_unified_energy_multiplier", 1.0)), float(profile.get("competitive_unified_dps_multiplier", 1.0)), float(profile.get("competitive_unified_invulnerability_multiplier", 1.0)), float(profile.get("competitive_unified_synergies_multiplier", 1.0)), float(profile.get("competitive_unified_passives_multiplier", 1.0))] if unified_capacity_normalization_enabled else []),
 		"energy": [_quantize_sim_value(player_energy), _quantize_sim_value(rival_energy), _maximum_energy_for_team("blue"), _maximum_energy_for_team("red"), float(energy_rules.get("regeneration_per_second", 8.0)), float(energy_rules.get("special_cost", 30.0))],
 		"dash_invulnerability_duration": float(combat_tuning.get("dash_invulnerability_duration", 0.22)),
@@ -1193,6 +1218,11 @@ func _add_stagger(target: String, amount: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if competitive_loadout_popup != null and competitive_loadout_popup.visible:
+		if event.is_action_pressed("ui_cancel"):
+			competitive_loadout_popup.hide()
+			get_viewport().set_input_as_handled()
+		return
 	if controls_panel != null and controls_panel.visible:
 		if event.is_action_pressed("ui_cancel"):
 			_toggle_controls_panel()
@@ -1281,7 +1311,7 @@ func _populate_team_supports() -> void:
 
 func _set_arena_team_size(requested_size: int) -> void:
 	var new_size := clampi(requested_size, 1, 4)
-	if new_size == arena_team_size and not free_for_all_mode and not survival_mode and not boss_challenge_mode and not ai_only_mode and not free_training_mode:
+	if new_size == arena_team_size and not free_for_all_mode and not survival_mode and not boss_challenge_mode and not ai_only_mode and not free_training_mode and not competitive_trial_active:
 		return
 	_reset_match()
 	for team in [player_team, rival_team]:
@@ -1630,7 +1660,7 @@ func _queue_ai_only_rival_command() -> void:
 
 
 func _ai_rival_combo_ready() -> bool:
-	if not ai_only_mode or rival_attack_flash <= 0.0 or not rival_attack_resolved or not rival_attack_connected:
+	if not _uses_competitive_rival_profile() or rival_attack_flash <= 0.0 or not rival_attack_resolved or not rival_attack_connected:
 		return false
 	var fighter: Dictionary = arena_roster[int(rival_team[0].fighter_index)]
 	var combo_profile: Dictionary = fighter.combo_profile
@@ -1762,6 +1792,202 @@ func _on_tournament_button_pressed() -> void:
 			_advance_tournament()
 		return
 	_start_local_tournament()
+
+
+func _create_competitive_loadout_popup() -> void:
+	competitive_loadout_backdrop = ColorRect.new()
+	competitive_loadout_backdrop.name = "CompetitiveLoadoutBackdrop"
+	competitive_loadout_backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	competitive_loadout_backdrop.color = Color(0.015, 0.025, 0.045, 0.68)
+	competitive_loadout_backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	competitive_loadout_backdrop.visible = false
+	ui.add_child(competitive_loadout_backdrop)
+	competitive_loadout_popup = PopupPanel.new()
+	competitive_loadout_popup.name = "CompetitiveLoadoutPopup"
+	competitive_loadout_popup.size = Vector2i(430, 292)
+	var popup_style := StyleBoxFlat.new()
+	popup_style.bg_color = Color("101b2b")
+	popup_style.border_color = Color("8091a7")
+	popup_style.set_border_width_all(2)
+	popup_style.set_corner_radius_all(10)
+	popup_style.content_margin_left = 14.0
+	popup_style.content_margin_right = 14.0
+	popup_style.content_margin_top = 12.0
+	popup_style.content_margin_bottom = 12.0
+	competitive_loadout_popup.add_theme_stylebox_override("panel", popup_style)
+	competitive_loadout_popup.popup_hide.connect(_on_competitive_loadout_popup_hide)
+	ui.add_child(competitive_loadout_popup)
+	var layout := VBoxContainer.new()
+	layout.custom_minimum_size = Vector2(400.0, 260.0)
+	layout.add_theme_constant_override("separation", 8)
+	competitive_loadout_popup.add_child(layout)
+	var title := Label.new()
+	title.text = "LOCAL COMPETITIVE TRIAL"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 16)
+	layout.add_child(title)
+	var note := Label.new()
+	note.text = "Borrow a starter creature and powers. Progress is not used."
+	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	note.add_theme_font_size_override("font_size", 10)
+	layout.add_child(note)
+	competitive_species_option = _make_competitive_option("CREATURE")
+	for fighter in arena_roster:
+		competitive_species_option.add_item(str(fighter.get("title", fighter.id)))
+		competitive_species_option.set_item_metadata(competitive_species_option.item_count - 1, str(fighter.id))
+		if str(fighter.id) == str(_current_fighter().id):
+			competitive_species_option.select(competitive_species_option.item_count - 1)
+	layout.add_child(competitive_species_option)
+	competitive_class_option = _make_competitive_option("BORROWED CLASS")
+	var class_ids: Array = class_catalog.keys()
+	class_ids.sort()
+	for class_id in class_ids:
+		var class_data: Dictionary = class_catalog[str(class_id)]
+		competitive_class_option.add_item(str(class_data.get("name", class_id)))
+		competitive_class_option.set_item_metadata(competitive_class_option.item_count - 1, str(class_id))
+		if str(class_id) == "warrior":
+			competitive_class_option.select(competitive_class_option.item_count - 1)
+	layout.add_child(competitive_class_option)
+	competitive_element_option = _make_competitive_option("BORROWED ELEMENT")
+	var element_ids: Array = element_catalog.keys()
+	element_ids.sort()
+	for element_id in element_ids:
+		var element_data: Dictionary = element_catalog[str(element_id)]
+		competitive_element_option.add_item(str(element_data.get("name", element_id)))
+		competitive_element_option.set_item_metadata(competitive_element_option.item_count - 1, str(element_id))
+		if str(element_id) == "fire":
+			competitive_element_option.select(competitive_element_option.item_count - 1)
+	layout.add_child(competitive_element_option)
+	var actions := HBoxContainer.new()
+	actions.alignment = BoxContainer.ALIGNMENT_CENTER
+	actions.add_theme_constant_override("separation", 12)
+	competitive_start_button = Button.new()
+	competitive_start_button.name = "StartCompetitiveTrial"
+	competitive_start_button.text = "START NORMALIZED MATCH"
+	competitive_start_button.pressed.connect(_start_competitive_trial)
+	actions.add_child(competitive_start_button)
+	var cancel_button := Button.new()
+	cancel_button.text = "CANCEL"
+	cancel_button.pressed.connect(_close_competitive_loadout_popup)
+	actions.add_child(cancel_button)
+	layout.add_child(actions)
+
+
+func _make_competitive_option(label_text: String) -> OptionButton:
+	var option := OptionButton.new()
+	option.custom_minimum_size = Vector2(380.0, 30.0)
+	option.tooltip_text = label_text
+	return option
+
+
+func _on_competitive_trial_button_pressed() -> void:
+	if competitive_trial_active:
+		_end_competitive_trial()
+		return
+	if tournament_active or ai_only_mode or boss_challenge_mode or survival_mode or free_for_all_mode:
+		return
+	competitive_loadout_backdrop.visible = true
+	competitive_loadout_popup.popup_centered(Vector2i(430, 292))
+
+
+func _close_competitive_loadout_popup() -> void:
+	if competitive_loadout_popup != null:
+		competitive_loadout_popup.hide()
+	if competitive_loadout_backdrop != null:
+		competitive_loadout_backdrop.visible = false
+
+
+func _on_competitive_loadout_popup_hide() -> void:
+	if competitive_loadout_backdrop != null:
+		competitive_loadout_backdrop.visible = false
+
+
+func _start_competitive_trial() -> void:
+	if tournament_active or competitive_trial_active or competitive_species_option.item_count == 0 or competitive_class_option.item_count == 0 or competitive_element_option.item_count == 0:
+		return
+	var selected_species_id := str(competitive_species_option.get_item_metadata(competitive_species_option.selected))
+	var class_id := str(competitive_class_option.get_item_metadata(competitive_class_option.selected))
+	var element_id := str(competitive_element_option.get_item_metadata(competitive_element_option.selected))
+	var borrowed_loadout: Dictionary = competitive_trial_rules.get("borrowed_loadout", {})
+	if selected_species_id not in borrowed_loadout.get("creature_ids", []) or class_id not in borrowed_loadout.get("class_ids", []) or element_id not in borrowed_loadout.get("element_ids", []):
+		return
+	competitive_trial_original_species_index = player_species_index
+	competitive_trial_original_team_size = arena_team_size
+	competitive_trial_original_rival_index = int(rival_team[0].fighter_index)
+	competitive_trial_original_class_fused = class_fused
+	competitive_trial_original_element_fused = element_fused
+	competitive_trial_original_rival_class_fused = rival_class_fused
+	competitive_trial_original_rival_element_fused = rival_element_fused
+	competitive_trial_original_evolved = player_is_evolved
+	competitive_trial_active = true
+	_set_arena_team_size(1)
+	var player_index := _fighter_index_for_id(selected_species_id)
+	var opponent_index := (player_index + 1) % arena_roster.size()
+	unified_capacity_normalization_enabled = true
+	_prepare_unified_capacity_roster(player_index, opponent_index, class_id, class_id, element_id, element_id)
+	player_species_index = player_index
+	player_team[0].fighter_index = player_index
+	player_team[0].id = str(arena_roster[player_index].id)
+	player_team[0].max_hp = float(arena_roster[player_index].max_hp)
+	_configure_rival_roster_fighter(opponent_index)
+	class_fused = false
+	element_fused = false
+	rival_class_fused = false
+	rival_element_fused = false
+	player_is_evolved = false
+	ai_only_mode = false
+	ai_blue_agent = null
+	ai_red_agent = CombatAgentScript.new("aggressive", _combat_agent_seed(str(arena_roster[opponent_index].id), "competitive_trial", 20261204))
+	_update_player_appearance()
+	_refresh_combatant_registry()
+	_reset_match()
+	player.position = Vector2(190.0, 270.0)
+	rival.position = Vector2(450.0, 270.0)
+	_close_competitive_loadout_popup()
+	competitive_trial_button.text = "EXIT TRIAL"
+	competitive_trial_button.disabled = false
+	tournament_button.disabled = true
+	var mode_button := ui.get_node_or_null("ArenaModeButton") as Button
+	if mode_button != null:
+		mode_button.disabled = true
+	competitive_trial_button.text = "EXIT TRIAL"
+	tournament_status_label.text = "NORMALIZED LOCAL MATCH · BORROWED %s / %s · NO XP" % [str(class_catalog[class_id].name).to_upper(), str(element_catalog[element_id].name).to_upper()]
+	tournament_status_label.visible = true
+	_update_hud()
+	queue_redraw()
+
+
+func _end_competitive_trial() -> void:
+	competitive_trial_active = false
+	unified_capacity_normalization_enabled = false
+	arena_roster = _base_arena_roster.duplicate(true)
+	player_species_index = competitive_trial_original_species_index
+	_set_arena_team_size(competitive_trial_original_team_size)
+	player_team[0].fighter_index = player_species_index
+	player_team[0].id = str(arena_roster[player_species_index].id)
+	player_team[0].max_hp = float(arena_roster[player_species_index].max_hp)
+	_configure_rival_roster_fighter(competitive_trial_original_rival_index)
+	ai_red_agent = null
+	competitive_trial_button.text = "COMPETE"
+	competitive_trial_button.disabled = false
+	tournament_button.disabled = false
+	var mode_button := ui.get_node_or_null("ArenaModeButton") as Button
+	if mode_button != null:
+		mode_button.disabled = false
+	tournament_status_label.text = ""
+	tournament_status_label.visible = false
+	_refresh_combatant_registry()
+	_reset_match()
+	# _reset_match clears transient combat modifiers, so restore the prior
+	# roster selections only after the normal arena state has been rebuilt.
+	class_fused = competitive_trial_original_class_fused
+	element_fused = competitive_trial_original_element_fused
+	rival_class_fused = competitive_trial_original_rival_class_fused
+	rival_element_fused = competitive_trial_original_rival_element_fused
+	player_is_evolved = competitive_trial_original_evolved
+	_update_player_appearance()
+	_update_hud()
+	queue_redraw()
 
 
 func _start_local_tournament() -> void:
@@ -2310,6 +2536,15 @@ func _create_hud() -> void:
 	tournament_button.add_theme_font_size_override("font_size", 9)
 	tournament_button.pressed.connect(_on_tournament_button_pressed)
 	ui.add_child(tournament_button)
+	competitive_trial_button = Button.new()
+	competitive_trial_button.name = "CompetitiveTrialButton"
+	competitive_trial_button.text = "COMPETE"
+	competitive_trial_button.position = Vector2(212.0, 82.0)
+	competitive_trial_button.size = Vector2(100.0, 22.0)
+	competitive_trial_button.add_theme_font_size_override("font_size", 9)
+	competitive_trial_button.pressed.connect(_on_competitive_trial_button_pressed)
+	ui.add_child(competitive_trial_button)
+	_create_competitive_loadout_popup()
 	boss_warning_label = Label.new()
 	boss_warning_label.name = "BossWarning"
 	boss_warning_label.position = Vector2(190.0, 128.0)
@@ -2601,11 +2836,11 @@ func _update_rival(delta: float) -> void:
 	var target := _nearest_enemy_combatant(_combatant_for_node(rival), rival.position)
 	if target.is_empty():
 		return
-	var target_position := ai_only_player_snapshot_position if ai_only_mode and bool(target.primary) else _combatant_position(target)
+	var target_position := ai_only_player_snapshot_position if _uses_competitive_rival_profile() and bool(target.primary) else _combatant_position(target)
 	var offset: Vector2 = target_position - rival.position
 	var distance := offset.length()
 	var rival_facing := signf(offset.x) if not is_zero_approx(offset.x) else (-1.0 if rival_sprite.flip_h else 1.0)
-	var rival_reach := float(rival_fighter.reach) if ai_only_mode else RIVAL_REACH
+	var rival_reach := float(rival_fighter.reach) if _uses_competitive_rival_profile() else RIVAL_REACH
 	var attack_box := _make_melee_hitbox(rival.position, rival_facing, rival_reach, 58.0)
 	var target_box := _make_hurtbox(target_position)
 	var can_strike := attack_box.intersects(target_box)
@@ -2613,10 +2848,10 @@ func _update_rival(delta: float) -> void:
 		pass
 	elif (rival_status_timers.has("stagger") or rival_status_timers.has("interrupt") or rival_status_timers.has("root") or rival_status_timers.has("blind")):
 		pass
-	elif distance > 42.0 and (not can_strike or ai_only_mode and ai_red_agent != null and str(ai_red_agent.style_id) == "long_range" and distance < AI_PROJECTILE_MIN_RANGE):
+	elif distance > 42.0 and (not can_strike or _uses_competitive_rival_profile() and ai_red_agent != null and str(ai_red_agent.style_id) == "long_range" and distance < AI_PROJECTILE_MIN_RANGE):
 		var enemy_speed := ENEMY_SPEED
 		var movement: Vector2 = offset.normalized()
-		if ai_only_mode:
+		if _uses_competitive_rival_profile():
 			var class_stats: Dictionary = _rival_class_stats(rival_fighter)
 			var mobility_multiplier := clampf(1.0 + (float(class_stats.mobility) - 3.0) * 0.018, 0.94, 1.06)
 			if rival_status_timers.has("adaptive") and str(class_catalog[str(rival_fighter.class_id)].special_mechanic.id) == "adaptive_hide":
@@ -2629,7 +2864,7 @@ func _update_rival(delta: float) -> void:
 			enemy_speed *= 0.55 if rival_status_timers.has("slow") else 1.0
 			movement = movement_decision.get("move", offset.normalized())
 		rival.position += movement * enemy_speed * delta
-	elif can_strike and rival_attack_cd <= 0.0 and not ai_only_mode:
+	elif can_strike and rival_attack_cd <= 0.0 and not _uses_competitive_rival_profile():
 		rival_attack_cd = 1.25
 		_telemetry_add("red_attack_starts", 1)
 		rival_attack_elapsed = 0.0
@@ -2990,7 +3225,7 @@ func _tick_rival_attack_animation(delta: float) -> void:
 func _resolve_rival_melee_impact() -> void:
 	var facing := -1.0 if rival_sprite.flip_h else 1.0
 	var rival_fighter: Dictionary = arena_roster[int(rival_team[0].fighter_index)]
-	var rival_reach := float(rival_fighter.reach) if ai_only_mode else RIVAL_REACH
+	var rival_reach := float(rival_fighter.reach) if _uses_competitive_rival_profile() else RIVAL_REACH
 	var attack_box := _make_melee_hitbox(rival.position, facing, rival_reach, 58.0)
 	var target := _nearest_enemy_combatant(_combatant_for_node(rival), rival.position)
 	if target.is_empty():
@@ -3004,11 +3239,11 @@ func _resolve_rival_melee_impact() -> void:
 	if bool(target.primary) and player_guarding and counter_window_timer > 0.0 and _is_rival_on_guarded_side():
 		_perform_counterattack(_make_primary_combatant(rival, rival_sprite, "red", 1))
 		return
-	var damage := float(rival_fighter.base_damage) * _class_attack_multiplier_for_fighter(rival_fighter) if ai_only_mode else 8.0
-	var hitstun := float(rival_fighter.combo_profile.hitstun) if ai_only_mode else 0.18
+	var damage := float(rival_fighter.base_damage) * _class_attack_multiplier_for_fighter(rival_fighter) if _uses_competitive_rival_profile() else 8.0
+	var hitstun := float(rival_fighter.combo_profile.hitstun) if _uses_competitive_rival_profile() else 0.18
 	_damage_combatant(target, damage * rival_attack_damage_scale * survival_damage_multiplier, 1.0, hitstun, "light", rival.position)
 	rival_attack_connected = true
-	if ai_only_mode:
+	if _uses_competitive_rival_profile():
 		for mechanic in _rival_class_mechanics(rival_fighter):
 			if str(mechanic.id) == "momentum_rush":
 				rival_berserker_stacks = mini(int(mechanic.max_stacks), rival_berserker_stacks + 1)
@@ -3151,7 +3386,7 @@ func _rival_element_data(fighter: Dictionary) -> Dictionary:
 
 
 func _is_rival_on_guarded_side() -> bool:
-	var rival_reach := float(arena_roster[int(rival_team[0].fighter_index)].reach) if ai_only_mode else RIVAL_REACH
+	var rival_reach := float(arena_roster[int(rival_team[0].fighter_index)].reach) if _uses_competitive_rival_profile() else RIVAL_REACH
 	return signf(rival.position.x - player.position.x) == player_facing and absf(rival.position.x - player.position.x) <= rival_reach * 1.5
 
 
@@ -3285,7 +3520,7 @@ func _tick_player_dash_animation(delta: float) -> void:
 
 
 func _cycle_player_creature() -> void:
-	if tournament_active or ended or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding:
+	if tournament_active or competitive_trial_active or ended or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding:
 		return
 	var health_ratio := player_hp / maxf(1.0, float(player_team[0].max_hp))
 	player_species_index = (player_species_index + 1) % arena_roster.size()
@@ -3303,7 +3538,7 @@ func _cycle_player_creature() -> void:
 
 
 func _toggle_evolution_form() -> void:
-	if tournament_active or ended or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding:
+	if tournament_active or competitive_trial_active or ended or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding:
 		return
 	var fighter := _current_fighter()
 	var evolution: Dictionary = evolution_catalog.get(str(fighter.evolution_id), {})
@@ -3408,7 +3643,7 @@ func _player_ranged_attack() -> void:
 
 
 func _rival_ranged_attack() -> void:
-	if not ai_only_mode or ended or rival_hp <= 0.0 or rival_projectile_cd > 0.0 or rival_hitstun_timer > 0.0:
+	if not _uses_competitive_rival_profile() or ended or rival_hp <= 0.0 or rival_projectile_cd > 0.0 or rival_hitstun_timer > 0.0:
 		return
 	var fighter: Dictionary = arena_roster[int(rival_team[0].fighter_index)]
 	var target := _nearest_enemy_combatant(_combatant_for_node(rival), rival.position)
@@ -3517,7 +3752,7 @@ func _play_impact() -> void:
 func _finish_match(won: bool) -> void:
 	ended = true
 	var result: Dictionary = {"earned":0}
-	if not ai_only_mode and not tournament_active:
+	if not ai_only_mode and not tournament_active and not competitive_trial_active:
 		result = profile_store.record_match(str(_current_fighter().id), won, player_has_engaged)
 	if boss_challenge_mode and won and not tournament_active:
 		var boss_reward_amount := 350 if cooperative_boss_mode else 250
@@ -3529,6 +3764,8 @@ func _finish_match(won: bool) -> void:
 	var result_title := ""
 	if ai_only_mode:
 		result_title = "BLUE AI WINS" if won else "RED AI WINS"
+	elif competitive_trial_active:
+		result_title = "COMPETITIVE TRIAL WON" if won else "COMPETITIVE TRIAL LOST"
 	elif boss_challenge_mode:
 		result_title = "CROWNED ROOTBACK DEFEATED" if won else "ROOTBACK WINS"
 	elif survival_mode:
@@ -3539,6 +3776,10 @@ func _finish_match(won: bool) -> void:
 		result_title = "EMBER WINS THE BOUT" if won else "BRAMBLEBACK TAKES THE ROUND"
 	if tournament_active:
 		message_label.text = result_title + "\nTOURNAMENT RESULT SAVED · PRESS ENTER FOR NEXT MATCH"
+	elif competitive_trial_active:
+		message_label.text = result_title + "\nBorrowed normalized loadout · no XP or profile rewards"
+		competitive_trial_button.text = "EXIT TRIAL"
+		competitive_trial_button.disabled = false
 	elif ai_only_mode:
 		message_label.text = result_title + "\nAI exhibition · no profile rewards"
 	else:

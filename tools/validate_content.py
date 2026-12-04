@@ -34,6 +34,7 @@ def main() -> None:
     roster_data = read("content/arena_roster.json")
     fusion_data = read("content/fusions.generated.json")
     combat_tuning = read("content/combat_tuning.json")
+    competitive_trial = read("content/competitive_trial_rules.json")
     tournament_rules = read("content/tournament_rules.json")
     progression_rules = read("content/progression_rules.json")
     classes, elements = class_data["classes"], element_data["elements"]
@@ -217,6 +218,15 @@ def main() -> None:
         if "economy_change_per_point" in effect:
             assert effect["economy_change_per_point"] >= 0.0
             assert 0.5 <= effect["minimum_economy_multiplier"] <= effect["maximum_economy_multiplier"] <= 1.5
+
+    trial_loadout = competitive_trial["borrowed_loadout"]
+    assert competitive_trial["schema_version"] == 1 and competitive_trial["competitive_status"] == "unranked_prototype"
+    assert competitive_trial["format"] == {"type": "single_match", "match_mode": "duel_1v1", "opponent": "local_ai"}
+    assert set(trial_loadout["creature_ids"]) == {fighter["id"] for fighter in roster_data["fighters"]}
+    assert set(trial_loadout["class_ids"]) == class_ids and set(trial_loadout["element_ids"]) == element_ids
+    assert trial_loadout["class_fusions_allowed"] is False and trial_loadout["element_fusions_allowed"] is False and trial_loadout["evolution_forms_allowed"] is False
+    assert competitive_trial["capacity"]["dimensions"] == unified_dimensions and competitive_trial["capacity"]["total_points"] == 45
+    assert competitive_trial["progression"] == {"progression_stats_used": False, "xp_rewards": False, "record_rewards": False, "ranked_rating_changes": False}
 
     assert tournament_rules["schema_version"] == 1 and tournament_rules["rules_version"]
     assert tournament_rules["publication"] == "public_repository"

@@ -112,3 +112,8 @@
 ## Capacidade unificada ligada ao runtime AI-only (2026-12-04)
 
 Concluída a integração do vetor único por loadout para fontes de criatura, classe, elemento e fusões, com efeitos de runtime nas 15 dimensões e orçamento fixo de 45 pontos por lado. Os pools classe 15/criatura 30 estão desligados no laboratório. `make test`, os smokes específicos e validadores passaram. Duas matrizes deram 432/432 e JSON idêntico (`5dd3fb1656968b124fe8f4733ae6636d1f2b2e2391ea1f1609b0a351bbb2af0e`): 288 duelos e 144 equipes; vermelho venceu 168–120 em duelos e 92–52 em equipe; 32/144 espelhos divergiram. Esses dados não aprovam equilíbrio. Equipamento, progressão, loadouts competitivos do cliente, 100.000 lutas e gates restantes permanecem pendentes. Evidência v18 e checkpoint 0045.
+
+
+## Draft competitivo local emprestado (2026-12-04)
+
+Implementado um primeiro acesso competitivo local independente do torneio: quatro animais iniciais, 12 classes e 12 elementos emprestados, seleção no cliente e duelo humano contra IA. Ambos os lados usam a projeção unificada de 45 pontos; o perfil e o XP não mudam. Ruleset marcado como protótipo local não ranqueado. `make test`, smoke, validadores e captura visual passaram. A matriz 432/432 repetiu com SHA `787b0d54f74eb3ed7065563b64c54d241ba37b5d2df95b62e5827cfc0a8a4b2e`, porém continua desequilibrada (vermelho 168–120 no duelo e 92–52 em equipe; 32 espelhos divergentes). Fusões, equipamento/progressão, casual/livre/online, 100.000 lutas e gates ainda pendem.

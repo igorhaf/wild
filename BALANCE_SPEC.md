@@ -44,3 +44,8 @@ Foi definido um schema experimental com exatamente as 15 dimensões do §24, int
 ## Capacidade unificada ligada ao laboratório (2026-12-04)
 
 O laboratório AI-only passou a usar um único vetor de 45 pontos nas 15 dimensões configuradas; espécie, classe, elemento e fusões alimentam as fontes. Cura, sinergias, passivos, energia/economia e os demais efeitos entram no runtime. Os antigos pools separados estão desativados nesse laboratório. A matriz repetida terminou 432/432, com SHA-256 `5dd3fb1656968b124fe8f4733ae6636d1f2b2e2391ea1f1609b0a351bbb2af0e`; duelos 168–120 e equipe 92–52 para vermelho, com 32/144 espelhos divergentes. Continua evidência diagnóstica: nenhum valor competitivo nem gate foi aprovado. Fontes de equipamentos/progressão, estratificação ampla, análise estatística exigida e 100.000 combates ainda faltam.
+
+
+## Draft local de capacidades emprestadas (2026-12-04)
+
+Uma fatia local permite experimentar quatro animais iniciais e 12 classes/elementos emprestados num duelo humano contra bot, com vetor unificado de 45 pontos por lado e sem XP/perfil. Isso melhora acesso para novos jogadores, mas é ruleset de protótipo não ranqueado; fusions, equipamentos e progressão ainda não estão no draft. A matriz do laboratório segue com vantagem vermelha e 32 espelhos divergentes de 144. Sem aprovação de balanceamento ou gate competitivo.

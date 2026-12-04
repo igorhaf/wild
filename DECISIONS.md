@@ -28,3 +28,8 @@
 ## 2026-12-04 — orçamento único aplicado no laboratório AI-only
 
 Decisão: mapear as 15 dimensões para um único vetor bounded water-filling de 45 pontos por loadout no laboratório. As fontes cobertas são espécie, classe, elemento e fusões; efeitos entram no runtime dos dois lados e os pools parciais anteriores ficam desligados nessa matriz. Manter explícito que isso ainda não cobre equipamentos/progressão nem o modo competitivo do cliente. Evidência: smoke runtime e duas matrizes idênticas (`5dd3fb1656968b124fe8f4733ae6636d1f2b2e2391ea1f1609b0a351bbb2af0e`). Sem aprovação de balanceamento; 32 divergências laterais e vantagem vermelha observadas.
+
+
+## 2026-12-04 — trial local separado do torneio
+
+Decisão: oferecer uma partida humana contra IA com criatura inicial, classe-base e elemento-base emprestados, usando a capacidade unificada e sem conceder progressão. Espelhar os dois poderes no bot para a primeira configuração e manter o torneio de exibição independente. O modo está marcado publicamente como protótipo não ranqueado. Próximo: habilitar fusões e fontes de equipamento/progressão sob o mesmo vetor. Evidência `.agent/evidence/competitive-borrowed-loadout-local-v1.md`; equilíbrio permanece reprovado/pendente.
