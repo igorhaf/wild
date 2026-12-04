@@ -60,7 +60,7 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "pending-0021",
+  "last_checkpoint": "0c1d132",
   "next_action": "Investigate and remove the Ember Fox vs Amber Beetle side-mirror mismatch using per-tick telemetry; then expand stratified agent styles/classes/elements/fusions and build the headless combat lab with reproducible 100,000 complete combats, duration guards and anomaly reports. Use that evidence to design the casual power bands, competitive capacity budget/normalization and warned free mode. Keep tournament unranked until validated; all other full-game arena, RPG, multiplayer, world, community, gates and PC builds remain required.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
