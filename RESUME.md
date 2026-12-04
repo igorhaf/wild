@@ -30,4 +30,3 @@
 3. Continuar os gates integrais de combate, conteúdo, arte, mundo, multiplayer, minigames, desempenho, segurança, regressão e exports PC segundo `ROADMAP.md` e `ACCEPTANCE_CRITERIA.md`.
 
 Preservar o arquivo preexistente e não versionado `goal` e o manifesto mutável do benchmark. Não publicar nem distribuir externamente.
-
