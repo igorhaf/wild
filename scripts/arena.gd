@@ -28,6 +28,10 @@ var rival_team: Array[Dictionary] = []
 var all_combatants: Array[Dictionary] = []
 var arena_team_size := 2
 var free_for_all_mode := false
+var survival_mode := false
+var survival_wave_index := 0
+var survival_damage_multiplier := 1.0
+var survival_wave_pending := false
 var evolution_catalog: Dictionary = {}
 var class_catalog: Dictionary = {}
 var element_catalog: Dictionary = {}
@@ -440,6 +444,8 @@ func _process(delta: float) -> void:
 
 func _simulate_tick(delta: float, input_snapshot: Dictionary) -> void:
 	simulation_tick += 1
+	if survival_wave_pending and not ended:
+		_spawn_survival_wave(survival_wave_index + 1)
 	player_input_direction = input_snapshot.get("move", Vector2.ZERO)
 	if typeof(player_input_direction) != TYPE_VECTOR2:
 		player_input_direction = Vector2.ZERO
@@ -483,6 +489,8 @@ func _simulate_tick(delta: float, input_snapshot: Dictionary) -> void:
 		_update_player(delta)
 		_update_rival(delta)
 		_update_team_combatants(delta)
+	if survival_wave_pending and not ended:
+		_spawn_survival_wave(survival_wave_index + 1)
 	_record_combat_tick(player_input_direction, player_run_requested, guard_requested, consumed_commands)
 
 
@@ -555,6 +563,7 @@ func _simulation_state_hash() -> String:
 		"rival": [_quantize_sim_value(rival.position.x), _quantize_sim_value(rival.position.y), _quantize_sim_value(rival_hp)],
 		"team_combatants": [_team_state_signature(player_team), _team_state_signature(rival_team)],
 		"free_for_all": free_for_all_mode,
+        "survival": [survival_mode, survival_wave_index, _quantize_sim_value(survival_damage_multiplier), survival_wave_pending],
 		"cooldowns": [_quantize_sim_value(player_attack_cd), _quantize_sim_value(rival_attack_cd), _quantize_sim_value(dash_cd), _quantize_sim_value(special_cd)],
 		"hitstun": [_quantize_sim_value(player_hitstun_timer), _quantize_sim_value(rival_hitstun_timer)],
 		"combo": [player_combo_step, player_attack_connected, _quantize_sim_value(player_attack_damage_scale)],
@@ -705,7 +714,7 @@ func _create_fighters() -> void:
 
 	rival = Node2D.new()
 	rival.name = "Brambleback"
-	rival.position = Vector2(470.0, 270.0)
+	rival.position = Vector2(480.0, 305.0)
 	add_child(rival)
 	rival_sprite = Sprite2D.new()
 	var rival_fighter: Dictionary = arena_roster[1]
@@ -740,7 +749,7 @@ func _populate_team_supports() -> void:
 
 func _set_arena_team_size(requested_size: int) -> void:
 	var new_size := clampi(requested_size, 1, 4)
-	if new_size == arena_team_size and not free_for_all_mode:
+	if new_size == arena_team_size and not free_for_all_mode and not survival_mode:
 		return
 	_reset_match()
 	for team in [player_team, rival_team]:
@@ -749,6 +758,7 @@ func _set_arena_team_size(requested_size: int) -> void:
 			(support.node as Node2D).queue_free()
 		team.resize(1)
 	free_for_all_mode = false
+	survival_mode = false
 	arena_team_size = new_size
 	player_team[0].team = "blue"
 	rival_team[0].team = "red"
@@ -772,6 +782,7 @@ func _set_free_for_all() -> void:
 			(support.node as Node2D).queue_free()
 		team.resize(1)
 	free_for_all_mode = true
+	survival_mode = false
 	arena_team_size = 1
 	player_team[0].team = "ffa_0"
 	rival_team[0].team = "ffa_1"
@@ -791,9 +802,70 @@ func _set_free_for_all() -> void:
 		controls_hint_label.visible = false
 
 
+func _set_survival_mode() -> void:
+	_reset_match()
+	for team in [player_team, rival_team]:
+		for index in range(1, team.size()):
+			var teammate: Dictionary = team[index]
+			(teammate.node as Node2D).queue_free()
+		team.resize(1)
+	free_for_all_mode = false
+	survival_mode = true
+	arena_team_size = 1
+	player_team[0].team = "blue"
+	rival_team[0].team = "red"
+	_spawn_survival_wave(1)
+	_update_hud()
+	queue_redraw()
+	var mode_button := ui.get_node_or_null("ArenaModeButton") as Button
+	if mode_button != null:
+		mode_button.text = _arena_mode_label()
+	if is_instance_valid(controls_hint_label):
+		controls_hint_label.visible = false
+
+
+func _spawn_survival_wave(wave_number: int) -> void:
+	survival_wave_pending = false
+	for index in range(1, rival_team.size()):
+		var previous_enemy: Dictionary = rival_team[index]
+		(previous_enemy.node as Node2D).queue_free()
+	rival_team.resize(1)
+	survival_wave_index = maxi(1, wave_number)
+	survival_damage_multiplier = 1.0 + float(survival_wave_index - 1) * 0.08
+	rival_team[0].team = "red"
+	rival_hp = 100.0 + minf(120.0, float(survival_wave_index - 1) * 10.0)
+	rival_team[0].max_hp = rival_hp
+	rival.position = Vector2(470.0, 270.0)
+	rival_status_timers.clear()
+	rival_burn_tick = 0.0
+	rival_hitstun_timer = 0.0
+	rival_knockdown_timer = 0.0
+	rival_recovery_invulnerability_timer = 0.0
+	rival_attack_cd = 0.0
+	rival_attack_flash = 0.0
+	rival_attack_pending = false
+	var spawn_points: Array[Vector2] = [Vector2(550.0, 205.0), Vector2(560.0, 345.0), Vector2(395.0, 215.0)]
+	var support_count := mini(3, survival_wave_index)
+	for support_index in support_count:
+		var fighter_index := (survival_wave_index + support_index) % arena_roster.size()
+		var enemy := _create_support_combatant(fighter_index, "red", spawn_points[support_index], true)
+		var max_hp := 100.0 + minf(120.0, float(survival_wave_index - 1) * 10.0)
+		enemy.max_hp = max_hp
+		enemy.hp = max_hp
+		enemy.attack_damage = minf(20.0, 7.0 + float(survival_wave_index - 1) * 0.75)
+		rival_team.append(enemy)
+	_refresh_combatant_registry()
+	rival_animation_state = FighterAnim.IDLE
+	message_label.visible = false
+	_update_hud()
+	queue_redraw()
+
+
 func _cycle_arena_team_size(button: Button) -> void:
-	if free_for_all_mode:
+	if survival_mode:
 		_set_arena_team_size(1)
+	elif free_for_all_mode:
+		_set_survival_mode()
 	elif arena_team_size >= 4:
 		_set_free_for_all()
 	else:
@@ -802,7 +874,11 @@ func _cycle_arena_team_size(button: Button) -> void:
 
 
 func _arena_mode_label() -> String:
-	return "MODE FFA" if free_for_all_mode else "MODE %dv%d" % [arena_team_size, arena_team_size]
+	if survival_mode:
+		return "SURVIVAL %02d" % survival_wave_index
+	if free_for_all_mode:
+		return "MODE FFA"
+	return "MODE %dv%d" % [arena_team_size, arena_team_size]
 
 
 func _refresh_combatant_registry() -> void:
@@ -832,7 +908,7 @@ func _create_support_combatant(fighter_index: int, team_id: String, spawn: Vecto
 	sprite.flip_h = faces_left
 	node.add_child(sprite)
 	var initial_facing := -1.0 if faces_left else 1.0
-	return {"id":str(fighter.id), "team":team_id, "fighter_index":fighter_index, "node":node, "sprite":sprite, "primary":false, "hp":100.0, "max_hp":100.0, "spawn_position":spawn, "initial_facing":initial_facing, "attack_cooldown":0.6, "attack_windup":0.0, "hitstun":0.0, "facing":initial_facing, "animation_time":0.0, "knockdown":0.0, "recovery_invulnerability":0.0, "status_timers":{}, "burn_tick":0.0}
+	return {"id":str(fighter.id), "team":team_id, "fighter_index":fighter_index, "node":node, "sprite":sprite, "primary":false, "hp":100.0, "max_hp":100.0, "spawn_position":spawn, "initial_facing":initial_facing, "attack_cooldown":0.6, "attack_windup":0.0, "attack_damage":7.0, "hitstun":0.0, "facing":initial_facing, "animation_time":0.0, "knockdown":0.0, "recovery_invulnerability":0.0, "status_timers":{}, "burn_tick":0.0}
 
 
 func _combatant_hp(combatant: Dictionary) -> float:
@@ -913,6 +989,12 @@ func _team_max_health(team: Array[Dictionary]) -> float:
 func _evaluate_match_end() -> void:
 	if ended:
 		return
+	if survival_mode:
+		if player_hp <= 0.0:
+			_finish_match(false)
+		elif _active_combatants(rival_team).is_empty():
+			survival_wave_pending = true
+		return
 	if free_for_all_mode:
 		var survivors := _active_combatants(all_combatants)
 		if survivors.size() <= 1:
@@ -976,7 +1058,7 @@ func _update_team_combatants(delta: float) -> void:
 			if float(combatant.attack_windup) == 0.0:
 				var strike_box := _make_melee_hitbox(node.position, float(combatant.facing), float(fighter.reach), 54.0)
 				if _combatant_hp(target) > 0.0 and strike_box.intersects(_make_hurtbox(target_position)):
-					_damage_combatant(target, 7.0, 0.75, 0.18, "light", node.position)
+					_damage_combatant(target, float(combatant.get("attack_damage", 7.0)), 0.75, 0.18, "light", node.position)
 			combatant.animation_time = float(combatant.animation_time) + delta * 1.6
 			sprite.position = Vector2(6.0 * float(combatant.facing), -52.0)
 			sprite.rotation = 0.06 * float(combatant.facing)
@@ -1662,7 +1744,7 @@ func _resolve_rival_melee_impact() -> void:
 	if bool(target.primary) and player_guarding and counter_window_timer > 0.0 and _is_rival_on_guarded_side():
 		_perform_counterattack(_make_primary_combatant(rival, rival_sprite, "red", 1))
 		return
-	_damage_combatant(target, 8.0, 1.0, 0.18, "light", rival.position)
+	_damage_combatant(target, 8.0 * survival_damage_multiplier, 1.0, 0.18, "light", rival.position)
 
 
 func _is_rival_on_guarded_side() -> bool:
@@ -1911,7 +1993,7 @@ func _play_impact() -> void:
 func _finish_match(won: bool) -> void:
 	ended = true
 	var result: Dictionary = profile_store.record_match(str(_current_fighter().id), won, player_has_engaged)
-	var result_title := ("YOU WIN" if won else "ELIMINATED") if free_for_all_mode else ("EMBER WINS THE BOUT" if won else "BRAMBLEBACK TAKES THE ROUND")
+	var result_title := "SURVIVED %d WAVES" % maxi(0, survival_wave_index - 1) if survival_mode else (("YOU WIN" if won else "ELIMINATED") if free_for_all_mode else ("EMBER WINS THE BOUT" if won else "BRAMBLEBACK TAKES THE ROUND"))
 	message_label.text = result_title + "  ·  +%d XP\nPress ENTER to rematch" % int(result.earned)
 	message_label.visible = true
 
@@ -2006,6 +2088,8 @@ func _reset_match() -> void:
 	_update_player_appearance()
 	ended = false
 	message_label.visible = false
+	if survival_mode:
+		_spawn_survival_wave(1)
 
 
 func _spawn_burst(origin: Vector2, color: Color, count: int) -> void:
@@ -2036,10 +2120,11 @@ func _update_hud() -> void:
 	rival_bar.size.x = 260.0 * rival_team_hp / maxf(1.0, _team_max_health(rival_team))
 	player_hp_label.text = "%03d / %03d" % [int(player_team_hp), int(_team_max_health(player_team))]
 	rival_hp_label.text = "%03d / %03d" % [int(rival_team_hp), int(_team_max_health(rival_team))]
-	player_title_label.text = "YOU" if free_for_all_mode else _team_title(player_team)
-	rival_team_label.text = "RIVALS · %d / 7" % _active_combatants(rival_team).size() if free_for_all_mode else _team_title(rival_team)
-	var dense_team_layout := arena_team_size > 2 or free_for_all_mode
+	player_title_label.text = "SURVIVOR" if survival_mode else ("YOU" if free_for_all_mode else _team_title(player_team))
+	rival_team_label.text = "WAVE %02d · %d ENEMIES" % [survival_wave_index, _active_combatants(rival_team).size()] if survival_mode else ("RIVALS · %d / 7" % _active_combatants(rival_team).size() if free_for_all_mode else _team_title(rival_team))
+	var dense_team_layout := arena_team_size > 2 or free_for_all_mode or survival_mode
 	loadout_label.position.y = 90.0 if dense_team_layout else 279.0
+	loadout_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if dense_team_layout else HORIZONTAL_ALIGNMENT_CENTER
 	cooldown_label.position.y = 300.0
 	cooldown_label.visible = not dense_team_layout
 	if progress_label != null:

@@ -30,6 +30,10 @@ func _capture() -> void:
 	await process_frame
 	var ffa_path := ProjectSettings.globalize_path("res://.agent/evidence/arena-free-for-all-1280x720.png")
 	assert(root.get_texture().get_image().save_png(ffa_path) == OK, "could not save FFA arena capture")
+	arena._set_survival_mode()
+	await process_frame
+	var survival_path := ProjectSettings.globalize_path("res://.agent/evidence/arena-survival-wave-1-1280x720.png")
+	assert(root.get_texture().get_image().save_png(survival_path) == OK, "could not save survival arena capture")
 	arena.ambience_player.stop()
 	arena.impact_player.stop()
 	arena.queue_free()

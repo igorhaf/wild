@@ -36,7 +36,8 @@
     "arena.hitstop_knockdown_recovery",
     "arena.multifighter_2v2_slice",
     "arena.local_team_sizes",
-    "arena.free_for_all_eight"
+    "arena.free_for_all_eight",
+    "arena.survival_waves"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -50,7 +51,7 @@
     "Pillow 10.2.0 for sprite separation"
   ],
   "last_checkpoint": "29135a3",
-  "next_action": "Continue arena.multifighter_modes with survival waves, then boss challenge and free training; implement each mode as executable rules with isolated deterministic tests and evidence. Preserve unimplemented tournament, cooperative, competitive/casual/free, bot-fill and multiplayer requirements.",
+  "next_action": "Continue arena.multifighter_modes with boss challenge, then free training. Implement each as executable rules with isolated deterministic tests and evidence; preserve tournament, cooperative, competitive/casual/free, bot-fill and multiplayer requirements.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -72,7 +73,8 @@
     "make test after configurable hitstop ticks, stagger meter, knockdown/recovery invulnerability and buffered get-up input",
     "make test after first local 2v2 team prototype, teammate AI/hitboxes, team elimination and deterministic team-state hashing",
     "make test after selectable local 1v1, 2v2, 3v3 and 4v4 team sizes, dynamic rebuild/reset and HUD scaling",
-    "make test after adding eight-participant free-for-all, individual targets/knockouts, generic special effects, survivor victory and deterministic FFA replay"
+    "make test after adding eight-participant free-for-all, individual targets/knockouts, generic special effects, survivor victory and deterministic FFA replay",
+    "make test after survival waves, carry-over health, scaling enemies, wave-one rematch, and deterministic 90-tick replay coverage"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -115,7 +117,10 @@
     "combat_determinism_smoke: 90-tick replay equality at 60/144 Hz including team combatant positions/timers",
     "team_arena_smoke: startup/reset coverage for 1v1–4v4, dynamic 2v2→4v4→1v1 switching, independent support hits and team knockout",
     "team_arena_smoke: eight individual participants, seven opponents, nearest-enemy special hit, nonterminal elimination, last-survivor win and mode return",
-    "combat_determinism_smoke: two identical 90-tick eight-participant FFA replays produced identical per-tick and final hashes"
+    "combat_determinism_smoke: two identical 90-tick eight-participant FFA replays produced identical per-tick and final hashes",
+    "team_arena_smoke: survival mode transition, wave progression to four enemies, persistent player HP, enemy scaling, defeat summary and wave-one rematch",
+    "combat_determinism_smoke: two identical 90-tick survival runs produced equal tick logs and final hashes",
+    "make test after survival waves: Godot import, all gameplay smokes, asset provenance and content catalog validators passed"
   ],
   "tests_failed": [
     "Transient GDScript type inference errors, canonical fusion-name key mismatch, evolution level mismatch and autoload identifier resolution in --script were corrected; all final make test checks passed.",
@@ -126,7 +131,8 @@
     "The first control migration run used keycode-only synthetic events while defaults are physical-key mapped; tests were updated to mimic real physical key events, and full make test passed.",
     "Run test initially expected the fox multiplier while the selected creature was the badger; assertion now uses the active species profile. Counter test fixture also needed to clear a previous attack lock; adjusted fixture passed.",
     "The broad arena smoke accumulated stagger across independent direct-call fixtures and consumed commands were delayed by new hitstop; isolated its legacy fixtures and moved production impact validation to impact_state_smoke. Determinism test now checks buffered jump at its actual post-hitstop tick.",
-    "FFA smoke initially needed an explicit float annotation for inferred target HP; the type was annotated, focused team/replay tests passed, then the full make test passed."
+    "FFA smoke initially needed an explicit float annotation for inferred target HP; the type was annotated, focused team/replay tests passed, then the full make test passed.",
+    "A focused survival assertion exposed wave creation being delayed by hitstop; pending waves now spawn at the next tick boundary even during hitstop, then focused and full make test reruns passed."
   ],
   "evidence": [
     ".agent/evidence/arena-smoke-test.md",
@@ -191,7 +197,10 @@
     ".agent/evidence/local-team-sizes.md",
     ".agent/evidence/arena-team-4v4-1280x720.png",
     ".agent/evidence/free-for-all-smoke.md",
-    ".agent/evidence/arena-free-for-all-1280x720.png"
+    ".agent/evidence/arena-free-for-all-1280x720.png",
+    ".agent/evidence/survival-waves-smoke.md",
+    ".agent/evidence/arena-survival-wave-1-1280x720.png",
+    ".agent/checkpoints/0013-survival-waves.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -203,7 +212,8 @@
     "All four base roster creatures have authored four-frame idle loops; locomotion, melee, dash and hit responses use procedural transforms/timers, while special skills, other interaction states and evolved animations still need authored frames.",
     "Local 60 Hz simulation has deterministic coverage for a 90-tick scenario at 60/144 Hz render schedules; complete replay persistence, broad scenario coverage, network synchronization and server authority are still absent.",
     "Control mappings and panel are covered with synthesized inputs and OpenGL capture; physical controller compatibility across device models is not verified.",
-    "Hitstop/knockdown/recovery values have focused deterministic smoke coverage, but competitive balance, multiplayer synchronization and production animation/audio still require work."
+    "Hitstop/knockdown/recovery values have focused deterministic smoke coverage, but competitive balance, multiplayer synchronization and production animation/audio still require work.",
+    "Survival waves currently scale enemy health and damage with fixed prototype curves; there is no boss, difficulty selection, wave cap, exclusive reward or balance validation."
   ],
   "blockers": [],
   "content_version": "0.1.0",
@@ -251,7 +261,8 @@
     ".agent/evidence/arena-fox-combo-three-1280x720.png": "8ee196b8aa7eb8bc4015332f1e4c73cbe5487ce36c455bb117fe9d958cd3cddd",
     ".agent/evidence/arena-fox-combo-two-1280x720.png": "8a41c15cdc4792950c8dbc54b381f6b28d05a455e47037fead3275140ff4aa51",
     ".agent/evidence/arena-team-2v2-1280x720.png": "1351ab4561d19559c3f68e5a6e2f69afe265fa739739cecd2bf72ded4e687187",
-    ".agent/evidence/arena-team-4v4-1280x720.png": "0ddc48adca847b173701b88728e4e1ab98f8086e5c40411d48ff4300760f4e65",
-    ".agent/evidence/arena-free-for-all-1280x720.png": "7ffccfe02df30535eb42ce0b6129c44072a542d46f7a0726197e68cd929fc5e8"
+    ".agent/evidence/arena-team-4v4-1280x720.png": "eac4854ce9982d980e61ca50b3d378e74da32ffeb854d607041e002110a57936",
+    ".agent/evidence/arena-free-for-all-1280x720.png": "8cc72706b4d4272af76cafff27ef997c7964e9a8ba37640669f2a76e2683dbc0",
+    ".agent/evidence/arena-survival-wave-1-1280x720.png": "1d7a20dad396938634ff9e824740882cea8f71f595d7ce42a6902369e18eef0b"
   }
 }
