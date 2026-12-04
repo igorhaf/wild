@@ -55,7 +55,8 @@
     "arena.long_range_projectile_v1",
     "arena.team_support_agent_v1",
     "arena.team_support_matrix_v1",
-    "arena.ai_team_nearest_target_v1"
+    "arena.ai_team_nearest_target_v1",
+    "arena.team_target_trace_v1"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -71,7 +72,7 @@
     "Pillow 10.2.0 for sprite separation"
   ],
   "last_checkpoint": "cd99d4e",
-  "next_action": "Record tick-level 2v2 traces to isolate the red-side win advantage and target-selection sensitivity; stratify level/XP under an explicit competitive stat cap; investigate duel mirror mismatches and projectile counterplay at larger samples; then scale deterministic simulation to at least 100,000 complete combats. No balance gate is approved. Casual/competitive/free modes and all remaining requirements stay mandatory.",
+  "next_action": "Instrument AI team movement decisions and intents per tick; expand mirrored target traces across styles, species and support compositions to characterize the observed 2v2 and projectile matchup sensitivity without tuning from small samples. Then stratify level/XP under a competitive cap and scale the deterministic lab toward 100,000 complete bouts. Balance gates remain unapproved; casual/competitive/free modes and the remaining specification remain mandatory.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -123,7 +124,8 @@
     "make benchmark-styles twice after integrating 2v2 autonomous support matches; compare complete JSON SHA-256",
     "make test after team-support matrix runner and configurable AI-only team composition",
     "make benchmark-styles twice after symmetric nearest-active-opponent targeting in team AI",
-    "make test after changing red-side AI target selection for 2v2 opponents"
+    "make test after changing red-side AI target selection for 2v2 opponents",
+    "make trace-team-target twice for mirrored long-range team matches; compare full JSON output SHA-256"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -222,7 +224,8 @@
     "make test after team support matrix: Godot import, eleven gameplay smokes, asset/provenance and content validators",
     "AI matrix v7: 432/432 complete, zero timeout, team 144/144; 43/72 team mirrored winners flip, red 95 wins/blue 49, diagnostic only",
     "Repeated AI matrix JSON is byte-identical: SHA-256 ce891e76f7d6068f98750ae139d74a97e3f24f6fe823db74ccb33203164541c9",
-    "make test after nearest-active-opponent AI target selection: Godot import, eleven gameplay smokes, asset/provenance and content validators"
+    "make test after nearest-active-opponent AI target selection: Godot import, eleven gameplay smokes, asset/provenance and content validators",
+    "2v2 long-range trace: two mirrored matches completed and exact trace output repeated byte-identically, SHA-256 973dcda956ba3d82d6adaff835141a0c3ecd2a6b705a16e69e4e86b3e2a57333"
   ],
   "tests_failed": [
     "Transient GDScript type inference errors, canonical fusion-name key mismatch, evolution level mismatch and autoload identifier resolution in --script were corrected; all final make test checks passed.",
@@ -250,7 +253,8 @@
     "Initial opportunistic policy produced 12/12 timeouts because it could wait indefinitely for an opponent recovery/attack; added a deterministic bounded initiation cadence and reran the matrix to 60/60 completion.",
     "Initial result comparison after enabling red-side combo scheduling differed from the pre-change matrix as expected because combat mechanics changed; the updated 144-match matrix was rerun twice and is byte-identical at the new hash.",
     "First expanded fusion matrix run failed its base class-element sample-count assertion because fusion records entered the base-pair ID set; scoped that set to base rows and reran successfully. Earlier test suite and final benchmark both pass.",
-    "Initial team-support verification found that first-load matches had empty telemetry; initialized telemetry in arena startup. A later smoke extension hit GDScript type inference on a hash local; annotated String explicitly. Final focused smoke and full make test passed."
+    "Initial team-support verification found that first-load matches had empty telemetry; initialized telemetry in arena startup. A later smoke extension hit GDScript type inference on a hash local; annotated String explicitly. Final focused smoke and full make test passed.",
+    "Initial team target trace script could not infer types for aggregate health values; explicit float annotations fixed it before final deterministic trace runs."
   ],
   "evidence": [
     ".agent/evidence/arena-smoke-test.md",
@@ -356,7 +360,9 @@
     ".agent/evidence/ai-style-matrix-v1.md",
     ".agent/evidence/team-support-agent-v1.md",
     ".agent/evidence/ai-style-matrix-v1.md",
-    ".agent/evidence/ai-style-matrix-v1.md"
+    ".agent/evidence/ai-style-matrix-v1.md",
+    ".agent/evidence/ai-team-nearest-target-trace-v1.md",
+    ".agent/evidence/ai-team-nearest-target-trace-v1.json"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -485,7 +491,9 @@
     "BALANCE_SPEC.md": "e00e96bc853f7242d145fb275d86fe22be5e9f765f96a180cea1ad9e1b7d9bf4",
     ".agent/evidence/progression-xp-curve-v1.md": "1a78ec20521c4d304dd3376e4ea04061d705f5764d68987fad3416537380ac46",
     ".agent/checkpoints/0028-progression-xp-curve.md": "1258b24f26e7cd115db8134b4aaab2936ee33136676bc517722ae548a30847fe",
-    ".agent/checkpoints/0029-long-range-projectile-lab.md": "e8cf8812fd37a8b76c6f9ac5980959989062b2ba0672c8767dc4a74543ae9bd5"
+    ".agent/checkpoints/0029-long-range-projectile-lab.md": "e8cf8812fd37a8b76c6f9ac5980959989062b2ba0672c8767dc4a74543ae9bd5",
+    "tools/trace_ai_team_target.gd": "38bcf7983f311b62d5bf4a7b6fa8be527606cd6a28eb4810c92d35368c1a82d8",
+    ".agent/evidence/ai-team-nearest-target-trace-v1.json": "973dcda956ba3d82d6adaff835141a0c3ecd2a6b705a16e69e4e86b3e2a57333"
   },
-  "last_implementation_commit": "6429f73"
+  "last_implementation_commit": "42c5034"
 }

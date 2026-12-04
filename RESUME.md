@@ -1,3 +1,9 @@
+# Retomada — trace 2v2
+
+- Última unidade `arena.team_target_trace_v1`, ferramenta `42c5034`: trace determinístico do par long-range Ember/Otter em duas orientações. Azul venceu ambas; líderes dispararam 12 vs 2 e 12 vs 7; alvo vermelho chegou a 142,32 unidades, abaixo do alcance de projétil 145. Duas execuções byte-idênticas (SHA-256 `973dcda956ba3d82d6adaff835141a0c3ecd2a6b705a16e69e4e86b3e2a57333`). A intenção de movimento não está no trace, então a causa não foi provada. Evidência `.agent/evidence/ai-team-nearest-target-trace-v1.md/json`.
+- Próximo: registrar decisão/intenção por tick, reproduzir com outros pares/estilos e caracterizar o viés antes de qualquer ajuste; estratificar níveis/XP, contrajogo e subir o laboratório para 100.000 lutas. Nenhum gate de equilíbrio aprovado.
+- Goal nativo ativo, separado de Orbit. Preservar `goal`; sem publicação/distribuição.
+
 # Retomada — assimetria 2v2
 
 - Unidade atual `arena.ai_team_nearest_target_v1`, implementação `6429f73`: ambos os líderes AI-only consideram o oponente ativo mais próximo. Benchmark repetido: 432/432 completos, zero timeout, SHA-256 `ce891e76f7d6068f98750ae139d74a97e3f24f6fe823db74ccb33203164541c9`; `make test` passou. Viés 2v2 agora vermelho 95–49 (a matriz anterior tinha viés azul 102–42), 43/72 espelhos trocaram lado. É uma anomalia, sem gate aprovado. Evidência `.agent/evidence/ai-style-matrix-v1.md/json`.

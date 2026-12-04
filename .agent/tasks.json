@@ -850,6 +850,22 @@
       ],
       "acceptance": "Make both AI-only primary fighters select the nearest active opposing combatant in team matches while retaining tick-start snapshots for the 1v1 primary matchup. Repeat the full deterministic matrix, report side bias without tuning it, and run make test. This is a behavioral diagnostic; it does not approve balance.",
       "evidence": ".agent/evidence/ai-style-matrix-v1.md/json; two benchmark runs; make test"
+    },
+    {
+      "id": "arena.team_target_trace_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.ai_team_nearest_target_v1"
+      ],
+      "files": [
+        "tools/trace_ai_team_target.gd",
+        "tools/trace_ai_team_target.gd.uid",
+        "Makefile",
+        ".agent/evidence/ai-team-nearest-target-trace-v1.json",
+        ".agent/evidence/ai-team-nearest-target-trace-v1.md"
+      ],
+      "acceptance": "Emit a deterministic, replayable tick/event trace for both orientations of a mirrored 2v2 projectile matchup, including target identity/distance, HP, statuses, projectiles and support telemetry. Verify the two matches complete and repeated trace JSON is byte-identical. Does not claim root-cause isolation or balance.",
+      "evidence": ".agent/evidence/ai-team-nearest-target-trace-v1.md/json; two make trace-team-target runs"
     }
   ]
 }
