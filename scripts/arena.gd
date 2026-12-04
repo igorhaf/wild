@@ -23,6 +23,8 @@ var player_species_index := 0
 var profile_path := "user://anima_wilds_profile.json"
 var profile_store
 var arena_roster: Array = []
+var player_team: Array[Dictionary] = []
+var rival_team: Array[Dictionary] = []
 var evolution_catalog: Dictionary = {}
 var class_catalog: Dictionary = {}
 var element_catalog: Dictionary = {}
@@ -112,6 +114,8 @@ var controls_rows: VBoxContainer
 var remap_action_pending := ""
 var player_bar: ColorRect
 var rival_bar: ColorRect
+var player_team_label: Label
+var rival_team_label: Label
 var player_hp_label: Label
 var player_title_label: Label
 var rival_hp_label: Label
@@ -413,7 +417,7 @@ func _simulate_tick(delta: float, input_snapshot: Dictionary) -> void:
 	counter_window_timer = maxf(0.0, counter_window_timer - delta)
 	counter_attack_flash = maxf(0.0, counter_attack_flash - delta)
 	player_landing_timer = maxf(0.0, player_landing_timer - delta)
-	if guard_just_pressed and not ended and player_hitstun_timer <= 0.0:
+	if guard_just_pressed and not ended and player_hp > 0.0 and player_hitstun_timer <= 0.0:
 		counter_window_timer = 0.14
 	_tick_player_jump(delta)
 	_tick_player_dash_animation(delta)
@@ -423,7 +427,7 @@ func _simulate_tick(delta: float, input_snapshot: Dictionary) -> void:
 	if player_attack_flash <= 0.0 and player_attack_cd <= 0.0:
 		player_combo_step = 0
 		player_attack_connected = false
-	player_guarding = guard_requested and not ended and player_hitstun_timer <= 0.0 and player_attack_flash <= 0.0 and player_dash_animation_timer <= 0.0 and special_flash <= 0.0
+	player_guarding = guard_requested and not ended and player_hp > 0.0 and player_hitstun_timer <= 0.0 and player_attack_flash <= 0.0 and player_dash_animation_timer <= 0.0 and special_flash <= 0.0
 	var consumed_commands := _consume_combat_commands()
 	player_hit_flash = maxf(0.0, player_hit_flash - delta)
 	rival_hit_flash = maxf(0.0, rival_hit_flash - delta)
@@ -436,6 +440,7 @@ func _simulate_tick(delta: float, input_snapshot: Dictionary) -> void:
 	if not ended:
 		_update_player(delta)
 		_update_rival(delta)
+		_update_team_combatants(delta)
 	_record_combat_tick(player_input_direction, player_run_requested, guard_requested, consumed_commands)
 
 
@@ -506,6 +511,7 @@ func _simulation_state_hash() -> String:
 		"element_fused": element_fused,
 		"player": [_quantize_sim_value(player.position.x), _quantize_sim_value(player.position.y), _quantize_sim_value(player_hp)],
 		"rival": [_quantize_sim_value(rival.position.x), _quantize_sim_value(rival.position.y), _quantize_sim_value(rival_hp)],
+		"team_combatants": [_team_state_signature(player_team), _team_state_signature(rival_team)],
 		"cooldowns": [_quantize_sim_value(player_attack_cd), _quantize_sim_value(rival_attack_cd), _quantize_sim_value(dash_cd), _quantize_sim_value(special_cd)],
 		"hitstun": [_quantize_sim_value(player_hitstun_timer), _quantize_sim_value(rival_hitstun_timer)],
 		"combo": [player_combo_step, player_attack_connected, _quantize_sim_value(player_attack_damage_scale)],
@@ -518,6 +524,22 @@ func _simulation_state_hash() -> String:
 	hashing.start(HashingContext.HASH_SHA256)
 	hashing.update(JSON.stringify(snapshot).to_utf8_buffer())
 	return hashing.finish().hex_encode()
+
+
+func _team_state_signature(team: Array[Dictionary]) -> Array:
+	var signature: Array = []
+	for combatant in team:
+		var position := _combatant_position(combatant)
+		signature.append([
+			str(combatant.id), _quantize_sim_value(position.x), _quantize_sim_value(position.y),
+			_quantize_sim_value(_combatant_hp(combatant)),
+			_quantize_sim_value(float(combatant.attack_cooldown)),
+			_quantize_sim_value(float(combatant.attack_windup)),
+			_quantize_sim_value(float(combatant.hitstun)),
+			_quantize_sim_value(float(combatant.knockdown)),
+			_quantize_sim_value(float(combatant.recovery_invulnerability))
+		])
+	return signature
 
 
 func _quantize_sim_value(value: float) -> float:
@@ -650,6 +672,164 @@ func _create_fighters() -> void:
 	rival_sprite.flip_h = true
 	rival_sprite.position = Vector2(0.0, -52.0)
 	rival.add_child(rival_sprite)
+	player_team = [_make_primary_combatant(player, player_sprite, "blue", 0), _create_support_combatant(2, "blue", Vector2(145.0, 304.0), false)]
+	rival_team = [_make_primary_combatant(rival, rival_sprite, "red", 1), _create_support_combatant(3, "red", Vector2(520.0, 235.0), true)]
+
+
+func _make_primary_combatant(node: Node2D, sprite: Sprite2D, team_id: String, fighter_index: int) -> Dictionary:
+	var facing := 1.0 if team_id == "blue" else -1.0
+	return {"id":str(arena_roster[fighter_index].id), "team":team_id, "fighter_index":fighter_index, "node":node, "sprite":sprite, "primary":true, "hp":100.0, "max_hp":100.0, "attack_cooldown":0.0, "attack_windup":0.0, "hitstun":0.0, "knockdown":0.0, "recovery_invulnerability":0.0, "facing":facing}
+
+
+func _create_support_combatant(fighter_index: int, team_id: String, spawn: Vector2, faces_left: bool) -> Dictionary:
+	var fighter: Dictionary = arena_roster[fighter_index]
+	var node := Node2D.new()
+	node.name = "%s_Teammate" % str(fighter.id)
+	node.position = spawn
+	add_child(node)
+	var sprite := Sprite2D.new()
+	sprite.texture = load(str(fighter.get("idle_animation", fighter.texture)))
+	sprite.hframes = 4 if fighter.has("idle_animation") else 1
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	var sprite_scale := float(fighter.get("idle_scale", 0.24)) if sprite.hframes == 4 else 0.24
+	sprite.scale = Vector2(sprite_scale, sprite_scale)
+	sprite.position = Vector2(0.0, -52.0)
+	sprite.flip_h = faces_left
+	node.add_child(sprite)
+	return {"id":str(fighter.id), "team":team_id, "fighter_index":fighter_index, "node":node, "sprite":sprite, "primary":false, "hp":100.0, "max_hp":100.0, "attack_cooldown":0.6, "attack_windup":0.0, "hitstun":0.0, "facing":-1.0 if faces_left else 1.0, "animation_time":0.0, "knockdown":0.0, "recovery_invulnerability":0.0}
+
+
+func _combatant_hp(combatant: Dictionary) -> float:
+	if bool(combatant.primary):
+		return player_hp if str(combatant.team) == "blue" else rival_hp
+	return float(combatant.hp)
+
+
+func _combatant_position(combatant: Dictionary) -> Vector2:
+	return (combatant.node as Node2D).position
+
+
+func _active_combatants(team: Array[Dictionary]) -> Array[Dictionary]:
+	var active: Array[Dictionary] = []
+	for combatant in team:
+		if _combatant_hp(combatant) > 0.0:
+			active.append(combatant)
+	return active
+
+
+func _nearest_combatant(team: Array[Dictionary], origin: Vector2) -> Dictionary:
+	var nearest: Dictionary = {}
+	var best_distance := INF
+	for combatant in team:
+		if _combatant_hp(combatant) <= 0.0:
+			continue
+		var distance := origin.distance_squared_to(_combatant_position(combatant))
+		if distance < best_distance:
+			best_distance = distance
+			nearest = combatant
+	return nearest
+
+
+func _team_total_health(team: Array[Dictionary]) -> float:
+	var total := 0.0
+	for combatant in team:
+		total += _combatant_hp(combatant)
+	return total
+
+
+func _team_title(team: Array[Dictionary]) -> String:
+	var names: Array[String] = []
+	for combatant in team:
+		var hp := _combatant_hp(combatant)
+		var fighter: Dictionary = arena_roster[int(combatant.fighter_index)]
+		names.append(str(fighter.title).split(" · ")[0] + (" ×" if hp <= 0.0 else ""))
+	return " + ".join(names)
+
+
+func _update_team_combatants(delta: float) -> void:
+	for team in [player_team, rival_team]:
+		var enemy_team: Array[Dictionary] = rival_team if team == player_team else player_team
+		for combatant in team:
+			if bool(combatant.primary):
+				continue
+			var sprite: Sprite2D = combatant.sprite
+			var node: Node2D = combatant.node
+			if float(combatant.hp) <= 0.0:
+				sprite.modulate = Color("#76787c")
+				continue
+			combatant.attack_cooldown = maxf(0.0, float(combatant.attack_cooldown) - delta)
+			combatant.hitstun = maxf(0.0, float(combatant.hitstun) - delta)
+			combatant.knockdown = maxf(0.0, float(combatant.knockdown) - delta)
+			combatant.recovery_invulnerability = maxf(0.0, float(combatant.recovery_invulnerability) - delta)
+			if float(combatant.knockdown) > 0.0 or float(combatant.hitstun) > 0.0:
+				continue
+			var target := _nearest_combatant(enemy_team, node.position)
+			if target.is_empty():
+				continue
+			var target_position := _combatant_position(target)
+			var offset := target_position - node.position
+			var fighter: Dictionary = arena_roster[int(combatant.fighter_index)]
+			var attack_profile: Dictionary = fighter.attack_profile
+			if float(combatant.attack_windup) > 0.0:
+				combatant.attack_windup = maxf(0.0, float(combatant.attack_windup) - delta)
+				if float(combatant.attack_windup) == 0.0:
+					var strike_box := _make_melee_hitbox(node.position, float(combatant.facing), float(fighter.reach), 54.0)
+					if _combatant_hp(target) > 0.0 and strike_box.intersects(_make_hurtbox(target_position)):
+						_damage_combatant(target, 7.0, 0.75, 0.18, "light", node.position)
+				combatant.animation_time = float(combatant.animation_time) + delta * 1.6
+				sprite.position = Vector2(6.0 * float(combatant.facing), -52.0)
+				sprite.rotation = 0.06 * float(combatant.facing)
+			elif offset.length() > float(fighter.reach) * 0.58:
+				var direction := offset.normalized()
+				var speed := float(fighter.speed) * 0.62
+				node.position += direction * speed * delta
+				combatant.facing = signf(offset.x) if absf(offset.x) > 1.0 else float(combatant.facing)
+				sprite.flip_h = float(combatant.facing) < 0.0
+				combatant.animation_time = float(combatant.animation_time) + delta * 1.7
+				var bob := sin(float(combatant.animation_time) * float(fighter.movement_profile.step_rate))
+				sprite.position = Vector2(0.0, -52.0 + bob * float(fighter.movement_profile.body_bob))
+				sprite.rotation = bob * float(fighter.movement_profile.lean)
+			else:
+				combatant.facing = signf(offset.x) if absf(offset.x) > 1.0 else float(combatant.facing)
+				sprite.flip_h = float(combatant.facing) < 0.0
+				if float(combatant.attack_cooldown) <= 0.0:
+					combatant.attack_windup = float(attack_profile.windup)
+					combatant.attack_cooldown = 1.35
+					sprite.modulate = Color("#fff0d0")
+				else:
+					sprite.modulate = Color.WHITE
+			var clamped := Vector2(
+				clampf(node.position.x, ARENA_RECT.position.x + 25.0, ARENA_RECT.end.x - 25.0),
+				clampf(node.position.y, ARENA_RECT.position.y + 32.0, ARENA_RECT.end.y - 5.0)
+			)
+			node.position = clamped
+
+
+func _damage_combatant(combatant: Dictionary, amount: float, knockback: float, hitstun: float, impact_kind: String, source_position: Vector2 = Vector2.INF) -> void:
+	if _combatant_hp(combatant) <= 0.0:
+		return
+	if bool(combatant.primary):
+		if str(combatant.team) == "blue":
+			_damage_player(amount, source_position, knockback, hitstun)
+		else:
+			_damage_rival(amount, knockback, hitstun, impact_kind)
+		return
+	if float(combatant.knockdown) > 0.0 or float(combatant.recovery_invulnerability) > 0.0:
+		return
+	combatant.hp = maxf(0.0, float(combatant.hp) - amount)
+	combatant.hitstun = hitstun
+	_apply_hitstop(impact_kind)
+	var node: Node2D = combatant.node
+	var sprite: Sprite2D = combatant.sprite
+	sprite.modulate = Color("#f2a5a0")
+	var push_direction := signf(node.position.x - source_position.x) if source_position != Vector2.INF else -float(combatant.facing)
+	node.position.x = clampf(node.position.x + push_direction * knockback * 12.0, ARENA_RECT.position.x + 25.0, ARENA_RECT.end.x - 25.0)
+	if float(combatant.hp) <= 0.0:
+		sprite.modulate = Color("#76787c")
+		if str(combatant.team) == "blue" and _team_total_health(player_team) <= 0.0:
+			_finish_match(false)
+		elif str(combatant.team) == "red" and _team_total_health(rival_team) <= 0.0:
+			_finish_match(true)
 
 
 func _create_audio() -> void:
@@ -693,7 +873,7 @@ func _create_hud() -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
 	top.add_child(row)
-	var player_stack := _make_health_stack(_current_fighter().title, _active_element_color(), true)
+	var player_stack := _make_health_stack(_team_title(player_team), _active_element_color(), true)
 	row.add_child(player_stack)
 	var center := Label.new()
 	center.text = "VS"
@@ -702,7 +882,7 @@ func _create_hud() -> void:
 	center.add_theme_color_override("font_color", Color("dce4ed"))
 	center.add_theme_font_size_override("font_size", 17)
 	row.add_child(center)
-	var rival_stack := _make_health_stack("BRAMBLEBACK  ·  MOSS BADGER", Color("a8c879"), false)
+	var rival_stack := _make_health_stack(_team_title(rival_team), Color("a8c879"), false)
 	row.add_child(rival_stack)
 
 	var controls := Label.new()
@@ -883,10 +1063,15 @@ func _make_health_stack(title: String, accent: Color, is_player: bool) -> VBoxCo
 	else:
 		rival_bar = bar
 		rival_hp_label = hp_label
+		rival_team_label = title_label
 	return stack
 
 
 func _update_player(delta: float) -> void:
+	if player_hp <= 0.0:
+		player_is_moving = false
+		player_is_running = false
+		return
 	var direction := player_input_direction
 	if player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding or player_hitstun_timer > 0.0 or counter_attack_flash > 0.0 or player_knockdown_timer > 0.0:
 		direction = Vector2.ZERO
@@ -907,7 +1092,7 @@ func _update_player(delta: float) -> void:
 
 
 func _player_jump() -> void:
-	if ended or player_air_height > 0.0 or player_landing_timer > 0.0 or player_hitstun_timer > 0.0 or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding or counter_attack_flash > 0.0 or player_knockdown_timer > 0.0:
+	if ended or player_hp <= 0.0 or player_air_height > 0.0 or player_landing_timer > 0.0 or player_hitstun_timer > 0.0 or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding or counter_attack_flash > 0.0 or player_knockdown_timer > 0.0:
 		return
 	var jump_profile: Dictionary = _current_fighter().jump_profile
 	player_jump_velocity = float(jump_profile.velocity)
@@ -938,11 +1123,17 @@ func _tick_player_jump(delta: float) -> void:
 
 
 func _update_rival(delta: float) -> void:
-	var offset: Vector2 = player.position - rival.position
+	if rival_hp <= 0.0:
+		return
+	var target := _nearest_combatant(player_team, rival.position)
+	if target.is_empty():
+		return
+	var target_position := _combatant_position(target)
+	var offset: Vector2 = target_position - rival.position
 	var distance := offset.length()
 	var rival_facing := signf(offset.x) if not is_zero_approx(offset.x) else (-1.0 if rival_sprite.flip_h else 1.0)
 	var attack_box := _make_melee_hitbox(rival.position, rival_facing, RIVAL_REACH, 58.0)
-	var target_box := _make_hurtbox(player.position)
+	var target_box := _make_hurtbox(target_position)
 	var can_strike := attack_box.intersects(target_box)
 	if rival_knockdown_timer > 0.0 or rival_hitstun_timer > 0.0:
 		pass
@@ -1152,7 +1343,7 @@ func _update_fighter_animation(fighter: Node2D, sprite: Sprite2D, delta: float, 
 
 
 func _player_attack(heavy: bool = false, vertical_direction: int = 0) -> void:
-	if ended or player_hitstun_timer > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding or counter_attack_flash > 0.0 or player_knockdown_timer > 0.0:
+	if ended or player_hp <= 0.0 or player_hitstun_timer > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding or counter_attack_flash > 0.0 or player_knockdown_timer > 0.0:
 		return
 	var combo_profile: Dictionary = _current_fighter().combo_profile
 	if player_attack_flash > 0.0:
@@ -1200,22 +1391,32 @@ func _tick_player_attack_animation(delta: float) -> void:
 
 
 func _resolve_player_melee_impact() -> void:
-	if rival_knockdown_timer > 0.0 or rival_recovery_invulnerability_timer > 0.0:
-		return
 	var is_aerial := player_air_height > 0.0
 	var attack_box := _make_melee_hitbox(player.position, player_facing, float(_current_fighter().reach) + (18.0 if player_attack_heavy else 0.0), 56.0, player_attack_vertical_direction, player_air_height, is_aerial)
-	if attack_box.intersects(_make_hurtbox(rival.position)):
+	var target: Dictionary = {}
+	var best_distance := INF
+	for combatant in _active_combatants(rival_team):
+		var target_position := _combatant_position(combatant)
+		if not attack_box.intersects(_make_hurtbox(target_position)):
+			continue
+		var distance := player.position.distance_squared_to(target_position)
+		if distance < best_distance:
+			best_distance = distance
+			target = combatant
+	if not target.is_empty():
 		player_attack_connected = true
 		var combo_profile: Dictionary = _current_fighter().combo_profile
 		var hitstun := float(combo_profile.hitstun) * player_attack_damage_scale * (1.2 if player_attack_heavy else 1.0)
 		var aerial_multiplier := 1.15 if is_aerial else 1.0
 		var impact_kind := "aerial" if is_aerial else ("heavy" if player_attack_heavy else "light")
-		_damage_rival(float(_current_fighter().base_damage) * _class_attack_multiplier() * player_attack_damage_scale * (1.7 if player_attack_heavy else 1.0) * aerial_multiplier, 1.35 if player_attack_heavy else (1.12 if is_aerial else 1.0), hitstun, impact_kind)
+		var amount := float(_current_fighter().base_damage) * _class_attack_multiplier() * player_attack_damage_scale * (1.7 if player_attack_heavy else 1.0) * aerial_multiplier
+		var knockback := 1.35 if player_attack_heavy else (1.12 if is_aerial else 1.0)
+		_damage_combatant(target, amount, knockback, hitstun, impact_kind, player.position)
 		if _has_class_mechanic("momentum_rush"):
 			for mechanic in _active_class_mechanics():
 				if str(mechanic.id) == "momentum_rush":
 					berserker_stacks = mini(int(mechanic.max_stacks), berserker_stacks + 1)
-		_spawn_burst(rival.position + Vector2(-player_facing * 20.0, -56.0), _active_element_color(), 9)
+		_spawn_burst(_combatant_position(target) + Vector2(-player_facing * 20.0, -56.0), _active_element_color(), 9)
 
 
 func _tick_rival_attack_animation(delta: float) -> void:
@@ -1242,27 +1443,35 @@ func _tick_rival_attack_animation(delta: float) -> void:
 func _resolve_rival_melee_impact() -> void:
 	var facing := -1.0 if rival_sprite.flip_h else 1.0
 	var attack_box := _make_melee_hitbox(rival.position, facing, RIVAL_REACH, 58.0)
-	if player_air_height >= 36.0:
+	var target := _nearest_combatant(player_team, rival.position)
+	if target.is_empty():
 		return
-	if attack_box.intersects(_make_hurtbox(player.position)):
-		if player_guarding and counter_window_timer > 0.0 and _is_rival_on_guarded_side():
-			_perform_counterattack()
-			return
-		_damage_player(8.0)
+	var target_position := _combatant_position(target)
+	if not attack_box.intersects(_make_hurtbox(target_position)):
+		return
+	if bool(target.primary) and player_air_height >= 36.0:
+		return
+	if bool(target.primary) and player_guarding and counter_window_timer > 0.0 and _is_rival_on_guarded_side():
+		_perform_counterattack(_make_primary_combatant(rival, rival_sprite, "red", 1))
+		return
+	_damage_combatant(target, 8.0, 1.0, 0.18, "light", rival.position)
 
 
 func _is_rival_on_guarded_side() -> bool:
 	return signf(rival.position.x - player.position.x) == player_facing and absf(rival.position.x - player.position.x) <= RIVAL_REACH * 1.5
 
 
-func _perform_counterattack() -> void:
+func _perform_counterattack(target: Dictionary = {}) -> void:
 	counter_window_timer = 0.0
 	counter_attack_flash = 0.24
 	player_guarding = false
 	rival_attack_pending = false
 	rival_attack_flash = 0.0
-	_damage_rival(13.0, 1.15, 0.32, "counter")
-	_spawn_burst(rival.position + Vector2(-player_facing * 24.0, -57.0), Color("#a9e8ff"), 12)
+	if target.is_empty():
+		target = _nearest_combatant(rival_team, player.position)
+	if not target.is_empty():
+		_damage_combatant(target, 13.0, 1.15, 0.32, "counter", player.position)
+		_spawn_burst(_combatant_position(target) + Vector2(-player_facing * 24.0, -57.0), Color("#a9e8ff"), 12)
 
 
 func _make_melee_hitbox(position: Vector2, facing: float, reach: float, height: float, vertical_direction: int = 0, source_air_height: float = 0.0, aerial_attack: bool = false) -> Rect2:
@@ -1283,7 +1492,7 @@ func _make_hurtbox(position: Vector2) -> Rect2:
 
 
 func _player_special() -> void:
-	if ended or player_hitstun_timer > 0.0 or special_cd > 0.0 or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding or counter_attack_flash > 0.0 or player_knockdown_timer > 0.0:
+	if ended or player_hp <= 0.0 or player_hitstun_timer > 0.0 or special_cd > 0.0 or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding or counter_attack_flash > 0.0 or player_knockdown_timer > 0.0:
 		return
 	player_has_engaged = true
 	special_cd = 4.0 * (float(_current_class_fusion().recovery_multiplier) if class_fused else 1.0)
@@ -1334,7 +1543,7 @@ func _special_damage_multiplier() -> float:
 
 
 func _player_dash() -> void:
-	if ended or player_hitstun_timer > 0.0 or dash_cd > 0.0 or player_attack_flash > 0.0 or special_flash > 0.0 or player_guarding or player_knockdown_timer > 0.0:
+	if ended or player_hp <= 0.0 or player_hitstun_timer > 0.0 or dash_cd > 0.0 or player_attack_flash > 0.0 or special_flash > 0.0 or player_guarding or player_knockdown_timer > 0.0:
 		return
 	player_has_engaged = true
 	dash_cd = 1.0
@@ -1418,6 +1627,8 @@ func _update_player_appearance() -> void:
 
 
 func _damage_rival(amount: float, knockback: float, hitstun: float = 0.16, impact_kind: String = "light") -> void:
+	if rival_hp <= 0.0:
+		return
 	if rival_knockdown_timer > 0.0 or rival_recovery_invulnerability_timer > 0.0:
 		return
 	if rival_status_timers.has("reveal"):
@@ -1433,17 +1644,20 @@ func _damage_rival(amount: float, knockback: float, hitstun: float = 0.16, impac
 		rival_attack_flash = 0.0
 	_play_impact()
 	rival.position.x = clampf(rival.position.x + player_facing * 18.0 * knockback, ARENA_RECT.position.x + 25.0, ARENA_RECT.end.x - 25.0)
-	if rival_hp <= 0.0:
+	if _team_total_health(rival_team) <= 0.0:
 		_finish_match(true)
 
 
-func _damage_player(amount: float) -> void:
+func _damage_player(amount: float, source_position: Vector2 = Vector2.INF, knockback: float = 0.0, source_hitstun: float = -1.0) -> void:
+	if player_hp <= 0.0:
+		return
 	if dash_invulnerability_timer > 0.0 or player_knockdown_timer > 0.0 or player_recovery_invulnerability_timer > 0.0:
 		return
 	if player_special_pending:
 		player_special_pending = false
 		special_flash = 0.0
-	var rival_on_guarded_side := _is_rival_on_guarded_side()
+	var source_is_rival := source_position == Vector2.INF or source_position == rival.position
+	var rival_on_guarded_side := _is_rival_on_guarded_side() if source_is_rival else signf(source_position.x - player.position.x) == player_facing and absf(source_position.x - player.position.x) <= RIVAL_REACH * 1.5
 	if player_guarding and rival_on_guarded_side:
 		amount *= 0.25
 	var impact_kind := "blocked" if player_guarding and rival_on_guarded_side else "light"
@@ -1460,7 +1674,7 @@ func _damage_player(amount: float) -> void:
 	player_attack_connected = false
 	player_hit_flash = 0.18
 	player_hit_elapsed = 0.0
-	player_hitstun_timer = maxf(player_hitstun_timer, 0.04 if player_guarding and rival_on_guarded_side else 0.18)
+	player_hitstun_timer = maxf(player_hitstun_timer, 0.04 if player_guarding and rival_on_guarded_side else (source_hitstun if source_hitstun >= 0.0 else 0.18))
 	_apply_hitstop(impact_kind)
 	_add_stagger("player", amount)
 	if player_guarding and rival_on_guarded_side:
@@ -1475,8 +1689,10 @@ func _damage_player(amount: float) -> void:
 		player_dash_animation_timer = 0.0
 		dash_invulnerability_timer = 0.0
 	_play_impact()
+	if source_position != Vector2.INF and knockback > 0.0:
+		player.position.x = clampf(player.position.x + signf(player.position.x - source_position.x) * knockback * 18.0, ARENA_RECT.position.x + 25.0, ARENA_RECT.end.x - 25.0)
 	_spawn_burst(player.position + Vector2(0.0, -50.0), Color("#f18b83"), 5)
-	if player_hp <= 0.0:
+	if _team_total_health(player_team) <= 0.0:
 		_finish_match(false)
 
 
@@ -1500,6 +1716,25 @@ func _reset_match() -> void:
 	rival_burn_tick = 0.0
 	player.position = Vector2(190.0, 270.0)
 	rival.position = Vector2(470.0, 270.0)
+	for combatant in player_team + rival_team:
+		if bool(combatant.primary):
+			continue
+		combatant.hp = float(combatant.max_hp)
+		combatant.attack_cooldown = 0.6
+		combatant.attack_windup = 0.0
+		combatant.hitstun = 0.0
+		combatant.knockdown = 0.0
+		combatant.recovery_invulnerability = 0.0
+		combatant.animation_time = 0.0
+		var node: Node2D = combatant.node
+		var sprite: Sprite2D = combatant.sprite
+		var side := str(combatant.team)
+		var index := int(combatant.fighter_index)
+		node.position = Vector2(145.0, 304.0) if side == "blue" else Vector2(520.0, 235.0)
+		sprite.position = Vector2(0.0, -52.0)
+		sprite.rotation = 0.0
+		sprite.flip_h = side == "red"
+		sprite.modulate = Color.WHITE
 	player_attack_cd = 0.0
 	rival_attack_cd = 0.0
 	player_attack_flash = 0.0
@@ -1585,10 +1820,14 @@ func _update_particles(delta: float) -> void:
 func _update_hud() -> void:
 	if not is_instance_valid(player_bar):
 		return
-	player_bar.size.x = 260.0 * player_hp / 100.0
-	rival_bar.size.x = 260.0 * rival_hp / 100.0
-	player_hp_label.text = "%03d / 100" % int(player_hp)
-	rival_hp_label.text = "%03d / 100" % int(rival_hp)
+	var player_team_hp := _team_total_health(player_team)
+	var rival_team_hp := _team_total_health(rival_team)
+	player_bar.size.x = 260.0 * player_team_hp / 200.0
+	rival_bar.size.x = 260.0 * rival_team_hp / 200.0
+	player_hp_label.text = "%03d / 200" % int(player_team_hp)
+	rival_hp_label.text = "%03d / 200" % int(rival_team_hp)
+	player_title_label.text = _team_title(player_team)
+	rival_team_label.text = _team_title(rival_team)
 	if progress_label != null:
 		var progress: Dictionary = profile_store.get_progress(str(_current_fighter().id))
 		var level := int(progress.level)

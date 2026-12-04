@@ -13,6 +13,9 @@ func _run() -> void:
 	arena.profile_path = profile_path
 	root.add_child(arena)
 	await process_frame
+	for teammate in arena.player_team + arena.rival_team:
+		if not bool(teammate.primary):
+			teammate.hp = 0.0
 	arena.set_process(false)
 	arena.set_physics_process(false)
 	arena.simulation_tick = 0

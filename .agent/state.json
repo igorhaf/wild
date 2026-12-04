@@ -33,7 +33,8 @@
     "arena.fixed_timestep_simulation",
     "arena.controls_remapping",
     "arena.run_jump_counter",
-    "arena.hitstop_knockdown_recovery"
+    "arena.hitstop_knockdown_recovery",
+    "arena.multifighter_2v2_slice"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -47,7 +48,7 @@
     "Pillow 10.2.0 for sprite separation"
   ],
   "last_checkpoint": "8e47a43",
-  "next_action": "Refactor the fixed 1v1 arena into data-driven local teams with independent 2D fighters, AI targets, hitboxes, team knockout conditions and deterministic tests; continue the remaining multiplayer and community requirements afterward.",
+  "next_action": "Continue arena.multifighter_modes: move remaining primary-only combat logic toward the team/combatant abstraction and define/test the next required local mode; keep multiplayer/community and every later specification phase open.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -66,7 +67,8 @@
     "make test after fixed 60 Hz combat simulation, queued commands, per-tick SHA-256 logs, and render-rate determinism coverage at 60/144 Hz",
     "make test after remappable keyboard/gamepad controls, local binding persistence, pause-on-remap UI and input queue integration",
     "make test after species-specific run/jump profiles, aerial collision and guard-timed counterattack",
-    "make test after configurable hitstop ticks, stagger meter, knockdown/recovery invulnerability and buffered get-up input"
+    "make test after configurable hitstop ticks, stagger meter, knockdown/recovery invulnerability and buffered get-up input",
+    "make test after first local 2v2 team prototype, teammate AI/hitboxes, team elimination and deterministic team-state hashing"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -104,7 +106,9 @@
     "make test after run/jump/counter changes: all arena, determinism, controls, class, exploration and scene-flow checks plus both content/asset validators passed",
     "impact_state_smoke: hitstop durations, frozen timers, buffered action ordering/log, hitstun interruption, stagger threshold, knockdown immunity, natural/input recovery and fixed-tick invulnerability",
     "validate_content: bounded production hitstop/knockdown values plus existing roster and fusion catalog checks",
-    "make test after impact states: all seven Godot smokes, editor import, asset provenance and content validation passed"
+    "make test after impact states: all seven Godot smokes, editor import, asset provenance and content validation passed",
+    "team_arena_smoke: four combatants, independent teammate attack/damage pool, partial KO, team elimination and rematch",
+    "combat_determinism_smoke: 90-tick replay equality at 60/144 Hz including team combatant positions/timers"
   ],
   "tests_failed": [
     "Transient GDScript type inference errors, canonical fusion-name key mismatch, evolution level mismatch and autoload identifier resolution in --script were corrected; all final make test checks passed.",
@@ -173,7 +177,9 @@
     ".agent/logs/impact-state-smoke.log",
     ".agent/evidence/arena-badger-knocked-down-1280x720.png",
     ".agent/evidence/arena-badger-recovery-1280x720.png",
-    ".agent/checkpoints/00021-hitstop-knockdown-recovery.md"
+    ".agent/checkpoints/00021-hitstop-knockdown-recovery.md",
+    ".agent/evidence/team-arena-smoke.md",
+    ".agent/evidence/arena-team-2v2-1280x720.png"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -231,6 +237,7 @@
     ".agent/evidence/arena-fox-special-impact-1280x720.png": "22f5836c6ea0a469c7d5296f53d400835078fd42fd44e000f86baf0fee39ad3c",
     ".agent/evidence/arena-fox-special-recovery-1280x720.png": "faf02c22c51b60698d1a2575db22a1fe2bdb6a9336e14b45f795e01c760ecdc7",
     ".agent/evidence/arena-fox-combo-three-1280x720.png": "8ee196b8aa7eb8bc4015332f1e4c73cbe5487ce36c455bb117fe9d958cd3cddd",
-    ".agent/evidence/arena-fox-combo-two-1280x720.png": "8a41c15cdc4792950c8dbc54b381f6b28d05a455e47037fead3275140ff4aa51"
+    ".agent/evidence/arena-fox-combo-two-1280x720.png": "8a41c15cdc4792950c8dbc54b381f6b28d05a455e47037fead3275140ff4aa51",
+    ".agent/evidence/arena-team-2v2-1280x720.png": "f0c937cb706549f1211bb324e75031214b9df7f935c62ada3710fabf63fbdb46"
   }
 }

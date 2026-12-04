@@ -8,6 +8,11 @@ func _initialize() -> void:
 func _run() -> void:
 	var first_run: Dictionary = await _run_scenario("first", false)
 	var second_run: Dictionary = await _run_scenario("second", true)
+	if first_run.log != second_run.log:
+		for entry_index in first_run.log.size():
+			if first_run.log[entry_index] != second_run.log[entry_index]:
+				push_error("replay mismatch at tick %d: %s != %s" % [entry_index, first_run.log[entry_index].state_hash, second_run.log[entry_index].state_hash])
+				break
 	assert(first_run.log == second_run.log, "identical fixed-tick input and command streams should produce identical hashes")
 	assert(first_run.final_hash == second_run.final_hash, "final combat state should be reproducible")
 	assert(first_run.log.size() == 90, "combat log should contain one entry per simulation tick")
@@ -38,6 +43,13 @@ func _run_scenario(suffix: String, render_at_144_hz: bool) -> Dictionary:
 	arena.combat_commands.clear()
 	arena.player.position = Vector2(300.0, 270.0)
 	arena.rival.position = Vector2(365.0, 270.0)
+	for teammate in arena.player_team + arena.rival_team:
+		if not bool(teammate.primary):
+			teammate.hp = 100.0
+			teammate.attack_cooldown = 0.6
+			teammate.attack_windup = 0.0
+			teammate.hitstun = 0.0
+			teammate.node.position = Vector2(145.0, 304.0) if str(teammate.team) == "blue" else Vector2(520.0, 235.0)
 	arena.player_facing = 1.0
 	for tick in 90:
 		if tick == 0 or tick == 18 or tick == 35:

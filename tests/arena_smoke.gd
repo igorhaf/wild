@@ -15,6 +15,9 @@ func _run() -> void:
 	await process_frame
 	# This broad mechanics suite tests attacks independently; stagger thresholds
 	# are verified with production values in impact_state_smoke.gd.
+	for teammate in arena.player_team + arena.rival_team:
+		if not bool(teammate.primary):
+			teammate.hp = 0.0
 	arena.combat_tuning.knockdown.stagger_threshold = 1000.0
 	for hit_kind in arena.combat_tuning.hitstop_ticks:
 		arena.combat_tuning.hitstop_ticks[hit_kind] = 0

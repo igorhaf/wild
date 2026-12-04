@@ -459,7 +459,23 @@
         "tools/validate_content.py"
       ],
       "acceptance": "Replace hard-coded player/rival references with deterministic fighter/team collections and deliver a playable local 2v2 prototype with independent targeting, movement, attacks, hitboxes, team knockout and rematch coverage. This is the foundation for the full specified mode matrix, not approval of it.",
-      "evidence": "pending"
+      "evidence": ".agent/evidence/team-arena-smoke.md (local 2v2 prototype verified; broader acceptance remains open)"
+    },
+    {
+      "id": "arena.multifighter_2v2_slice",
+      "status": "complete",
+      "depends_on": [
+        "arena.hitstop_knockdown_recovery"
+      ],
+      "files": [
+        "scripts/arena.gd",
+        "tests/team_arena_smoke.gd",
+        "tests/combat_determinism_smoke.gd",
+        "Makefile",
+        "tools/capture_team_arena.gd"
+      ],
+      "acceptance": "A first playable local 2v2 arena has two teams of two animal fighters, autonomous support movement and attacks with independent hitboxes/health, team elimination and rematch; deterministic state is covered by smoke tests and visual evidence is inspected.",
+      "evidence": ".agent/evidence/team-arena-smoke.md"
     }
   ]
 }
