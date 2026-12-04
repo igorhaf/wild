@@ -66,3 +66,12 @@ As imagens confirmam legibilidade do HUD e silhuetas distintas nos três tamanho
 - O smoke test usa `user://arena_smoke_profile.json`, confere bloqueio antes do requisito, evolução depois do nível 10, gravação de partida/vitória e recarga em uma segunda instância do store; apaga o arquivo temporário no encerramento.
 - Capturas 1280×720 revisadas após adicionar o HUD de nível/XP: os indicadores ficam no céu livre e não encobrem as criaturas.
 - Permanecem pendentes: evolução ramificada e suas escolhas, condições por maestria/afinidade, efeitos funcionais de atributos evoluídos, níveis 5–100 completos e anti-abuso de recompensas online.
+
+## Complemento — bosque explorável (2026-12-03)
+
+- Foi adicionada a cena 2D `Mosslight Grove`, acessível com T a partir da arena. WASD/setas movem a criatura e a câmera; Q alterna elenco; Enter atravessa o portal próximo; T inicia a arena rápida.
+- Um autoload leve mantém a criatura selecionada ao alternar cenas. O bosque usa tiles gerados por seed/coordenadas na área visível, desenha árvores e trilha de entrada, e inclui um texugo que escolhe direção e velocidade de caminhada de forma autônoma.
+- `exploration_smoke` verifica seed repetível, deslocamento da criatura, seleção compartilhada, alcance do portal e movimento do NPC.
+- `scene_flow_smoke` troca efetivamente da arena para o bosque e retorna pelo portal, confirmando que `GameState` preserva a criatura escolhida.
+- Captura de jogo OpenGL em 1280×720 revisada: `.agent/evidence/exploration-mosslight-1280x720.png` (SHA-256 `6b94e9004c217879ceb61798e8a0f9202decba5d5c72a73db5d4ba8d4949d19f`). A leitura do portal, caminho, criatura, NPC e instruções está clara; o bosque ainda não é cenário de produção.
+- Limites desta fatia: não há chunks com streaming e persistência, biomas múltiplos, colisão de obstáculos, coleta, missões ou mapa completo.

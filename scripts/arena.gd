@@ -96,6 +96,11 @@ func _load_combat_content() -> void:
 	element_catalog = _index_content(element_data.get("elements", []))
 	class_fusion_catalog = _index_content(fusion_data.get("class_fusions", []))
 	element_fusion_catalog = _index_content(fusion_data.get("element_fusions", []))
+	var game_state := get_node_or_null("/root/GameState")
+	for index in arena_roster.size():
+		if game_state != null and str(arena_roster[index].id) == game_state.selected_creature_id:
+			player_species_index = index
+			break
 	if arena_roster.size() != 4 or class_catalog.size() != 12 or element_catalog.size() != 12:
 		push_error("Invalid arena combat content: expected four fighters and twelve classes/elements.")
 
@@ -270,6 +275,8 @@ func _unhandled_input(event: InputEvent) -> void:
 					element_fused = not element_fused
 			KEY_V:
 				_toggle_evolution_form()
+			KEY_T:
+				get_tree().change_scene_to_file("res://scenes/exploration.tscn")
 			KEY_ENTER, KEY_KP_ENTER:
 				if ended:
 					_reset_match()
@@ -595,6 +602,7 @@ func _cycle_player_creature() -> void:
 	if ended:
 		return
 	player_species_index = (player_species_index + 1) % arena_roster.size()
+	get_node("/root/GameState").selected_creature_id = str(_current_fighter().id)
 	class_fused = false
 	element_fused = false
 	player_is_evolved = false

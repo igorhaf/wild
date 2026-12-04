@@ -1,0 +1,39 @@
+extends SceneTree
+
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+
+func _run() -> void:
+	var scene = load("res://scenes/exploration.tscn").instantiate()
+	var profile_path := "user://exploration_smoke_profile.json"
+	root.get_node("GameState").selected_creature_id = "moss_badger"
+	scene.profile_path = profile_path
+	root.add_child(scene)
+	await process_frame
+	assert(scene.player != null and scene.npc != null and scene.camera.is_current(), "exploration should create player, autonomous animal and camera")
+	assert(scene.roster.size() == 4 and scene.player_index == 1, "exploration should share the four-creature roster and current selection")
+	assert(scene.player_sprite.texture.resource_path.ends_with("moss_badger.png"), "selected creature should keep the same visual across scenes")
+	assert(scene._tile_kind(0, 0) == 100, "the deterministic grove trail should pass through the arena gate")
+	var twin = load("res://scenes/exploration.tscn").instantiate()
+	assert(scene._tile_kind(19, 7) == twin._tile_kind(19, 7), "world tile generation should be deterministic at fixed coordinates")
+	twin.free()
+	assert(not scene._near_gate(), "the starting point should be outside the arena gate")
+	var starting_position: Vector2 = scene.player.position
+	scene._move_player(Vector2.RIGHT, 1.0)
+	assert(scene.player.position.x > starting_position.x, "exploration movement should update the animal position")
+	scene._move_player(Vector2.RIGHT, 1.0)
+	assert(scene._near_gate(), "the player should be able to reach the arena gate")
+	var npc_start: Vector2 = scene.npc.position
+	scene._update_npc(2.5)
+	assert(scene.npc.position.distance_to(npc_start) > 0.0, "the grove animal should wander autonomously")
+	print("exploration_smoke: PASS (deterministic grove, movement, shared roster, arena gate, autonomous animal)")
+	scene.queue_free()
+	await process_frame
+	await create_timer(0.1).timeout
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(profile_path))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(profile_path + ".tmp"))
+	root.get_node("GameState").selected_creature_id = "ember_fox"
+	scene = null
+	quit(0)

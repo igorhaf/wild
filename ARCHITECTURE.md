@@ -8,5 +8,6 @@
 - Servidor, persistência, rede e conteúdo serão definidos em documentos de fase própria antes de sua implementação.
 - Recursos gerados devem ser locais, versionados e funcionar sem serviços externos durante o jogo.
 - Interfaces entre domínio, simulação e apresentação devem permitir modo offline e testes determinísticos.
+- `GameState` mantém a criatura selecionada durante a troca entre arena e exploração. `ProfileStore` mantém progressão local versionada; nenhum dos dois é autoridade para rankings ou partidas online.
 
 Decisões e revisões ficam em `DECISIONS.md`.

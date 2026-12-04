@@ -9,3 +9,5 @@ Proveniência e hashes de recursos devem ser registrados; o pipeline final não 
 ## Primeiras evoluções visuais
 
 Cindercrest e Bramblefort têm sprites transparentes originais derivados das referências de raposa e texugo. Fontes, prompts e hashes ficam em `assets/art/evolution-provenance.json`; o corte e a normalização para 512×512 são reproduzíveis com `make regenerate-evolution-art`. Ao alcançar o nível 10, V alterna entre as formas. Evoluções ramificadas e mudanças de capacidades ainda não estão implementadas.
+
+A cena `Mosslight Grove` testa vista superior oblíqua com tiles procedurais determinísticos e árvores desenhadas em 2D por código. A imagem é evidência de layout funcional inicial, ainda sem acabamento artístico de produção.

@@ -1,0 +1,38 @@
+extends SceneTree
+
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+
+func _run() -> void:
+	var arena = load("res://scenes/arena.tscn").instantiate()
+	root.add_child(arena)
+	current_scene = arena
+	await process_frame
+	var switch_key := InputEventKey.new()
+	switch_key.keycode = KEY_T
+	switch_key.pressed = true
+	arena._unhandled_input(switch_key)
+	await process_frame
+	await process_frame
+	var grove = current_scene
+	assert(grove != null and grove.name == "MosslightGrove", "T should switch the arena to exploration")
+	var select_key := InputEventKey.new()
+	select_key.keycode = KEY_Q
+	select_key.pressed = true
+	grove._unhandled_input(select_key)
+	assert(root.get_node("GameState").selected_creature_id == "moss_badger", "creature selection should survive exploration input")
+	grove.player.position = grove.ARENA_GATE
+	assert(grove._try_enter_arena(), "the nearby arena portal should change scenes")
+	await process_frame
+	await process_frame
+	arena = current_scene
+	assert(arena != null and arena.player_species_index == 1, "arena should restore the creature selected in exploration")
+	print("scene_flow_smoke: PASS (arena to exploration to arena with creature selection shared)")
+	arena.ambience_player.stop()
+	arena.impact_player.stop()
+	arena.queue_free()
+	await process_frame
+	await create_timer(0.25).timeout
+	quit(0)

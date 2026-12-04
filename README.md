@@ -10,13 +10,13 @@ A primeira arena local está jogável, com quatro criaturas iniciais selecionáv
 
 Com Godot 4.6.1 instalado, execute `godot --path .` ou `make run`. A primeira execução importa os recursos.
 
-Controles: WASD/setas para mover, Espaço para golpear, Shift para esquivar, E para Element Burst, Q alterna criaturas, F/G ativam fusões de classe/elemento, V seleciona evolução desbloqueada no nível 10 e Enter reinicia a luta. XP e resultados ficam no perfil local `user://anima_wilds_profile.json`.
+Controles: WASD/setas para mover, Espaço para golpear, Shift para esquivar, E para Element Burst, Q alterna criaturas, F/G ativam fusões de classe/elemento, V seleciona evolução desbloqueada no nível 10 e Enter reinicia a luta. T entra/sai do bosque; nele, Enter abre o portal da arena e T inicia uma arena rápida. XP e resultados ficam no perfil local `user://anima_wilds_profile.json`.
 
 ## Desenvolvimento e validação
 
 Requisitos de ferramenta: Godot 4.6.1 e Python 3.12; Pillow 10.2.0 é usado somente nos scripts de arte.
 
-- `make test` importa o projeto, executa o teste da arena e valida os recursos/proveniência.
+- `make test` importa o projeto, executa smoke tests de arena/exploração/transição e valida recursos, proveniência e conteúdo.
 - `make regenerate-art` separa as criaturas do PNG-base preservado.
 - `make regenerate-audio` reproduz os efeitos e ambiência com síntese local determinística.
 - `make regenerate-content` reconstrói as 66 fusões de classe e as 66 elementais.

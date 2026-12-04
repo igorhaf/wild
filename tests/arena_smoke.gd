@@ -28,6 +28,7 @@ func _run() -> void:
 	select_key.pressed = true
 	arena._unhandled_input(select_key)
 	assert(arena.player_species_index == 1 and arena.player_title_label.text == arena.arena_roster[1].title, "Q should select the next creature and update HUD")
+	assert(root.get_node("GameState").selected_creature_id == "moss_badger", "selected creature should be shared with the exploration scene")
 	var evolution_key := InputEventKey.new()
 	evolution_key.keycode = KEY_V
 	evolution_key.pressed = true
