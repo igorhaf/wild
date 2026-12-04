@@ -125,3 +125,11 @@ As imagens confirmam legibilidade do HUD e silhuetas distintas nos três tamanho
 - Alt executa golpe pesado: alcance +18, dano ×1,7 e recuperação alongada. Ctrl segura guarda, reduz movimento e mitiga golpes apenas na direção frontal. O feedback visual é uma postura defensiva e arco verde.
 - Capturas OpenGL em 1280×720 inspecionadas: impacto pesado (`arena-fox-heavy-impact-1280x720.png`, SHA-256 `ad42c977e9ec47fcae8272a929a6dd9ab265ee5f3beb34a88ba7121977fdc882`) e guarda (`arena-fox-guard-1280x720.png`, `8b369883bd29d51558b13bd7fa972246bab2f52e94dd288c799470b54fd7e0a5`). As seis capturas anteriores de ação foram atualizadas para incluir os novos controles do HUD; seus hashes foram reconciliados no estado.
 - Valores são protótipos, ainda sem laboratório de balanceamento. Contra-ataques/perfect parry e bloqueio com custo de recurso não foram implementados.
+
+
+## Complemento — golpes direcionais por pista (2026-12-03)
+
+- Espaço ataca a pista neutra; W/↑+Espaço seleciona pista superior e S/↓+Espaço seleciona pista inferior. Alt combina golpe pesado com a direção. Hitbox vertical não deriva do tamanho da arte.
+- `arena_smoke` verifica alvo na pista superior atingido, alvo na pista inferior fora do golpe neutro, e acerto com golpe para baixo. `make test` passou integralmente após alterar colisão e pose.
+- Capturas OpenGL 1280×720 revisadas: golpe para cima (`arena-fox-strike-up-1280x720.png`, SHA-256 `4f799f3b886ff56a63bc05a2077950351a6b2ffd44be83356c8411d1113962d1`) e golpe para baixo (`arena-fox-strike-down-1280x720.png`, `38a90c399a022c2ab98df1542cb6bad28540e2694c96591a79fbfad16dae9986`).
+- A direção dos golpes básicos está implementada; ataques pesados direcionais reutilizam as hitboxes. O jogo ainda não possui corrida/salto, comandos remapeáveis, gamepad, combos ou contra-ataques.

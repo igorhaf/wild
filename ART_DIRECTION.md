@@ -27,3 +27,7 @@ Cada espécie tem um perfil de golpe distinto. A arena agora agenda antecipaçã
 ## Defesa e golpe pesado
 
 A guarda usa uma pose compacta e um arco direcional verde; dano vindo da frente cai para 25%, enquanto ataques por trás não são mitigados. O golpe pesado (Alt) segura o jogador por mais tempo em antecipação e recuperação, alcança um pouco mais e causa dano maior. As poses usam transformações procedurais do sprite. Capturas OpenGL inspecionadas: impacto pesado e guarda.
+
+## Golpes por pista da arena
+
+W/↑+Espaço e S/↓+Espaço produzem golpes com arcos e poses para a pista superior ou inferior. As hitboxes são deslocadas no eixo vertical e não dependem da dimensão do sprite. Capturas distintas foram revisadas; a diferença visual agora acompanha a pista onde o golpe pode acertar.

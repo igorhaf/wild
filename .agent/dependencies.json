@@ -11,13 +11,14 @@
     {"id":"arena.evolution_visuals","depends_on":["arena.combat_content_catalog"]},
     {"id":"progression.local_xp_levels","depends_on":["arena.combat_content_catalog","arena.evolution_visuals"]},
     {"id":"exploration.grove_slice","depends_on":["progression.local_xp_levels"]},
-    {"id":"arena.vertical_slice","depends_on":["arena.hitbox_system","arena.animation_states","arena.combat_content_catalog","arena.evolution_visuals","progression.local_xp_levels","exploration.grove_slice","arena.class_signature_mechanics","arena.authored_idle_animation","arena.dual_species_idle_animations","arena.four_species_idle_animations","arena.species_locomotion_profiles","arena.combat_action_phases","arena.heavy_attack_and_guard"]},
+    {"id":"arena.vertical_slice","depends_on":["arena.hitbox_system","arena.animation_states","arena.combat_content_catalog","arena.evolution_visuals","progression.local_xp_levels","exploration.grove_slice","arena.class_signature_mechanics","arena.authored_idle_animation","arena.dual_species_idle_animations","arena.four_species_idle_animations","arena.species_locomotion_profiles","arena.combat_action_phases","arena.heavy_attack_and_guard","arena.directional_lane_attacks"]},
     {"id":"arena.class_signature_mechanics","depends_on":["arena.combat_content_catalog"]},
     {"id":"arena.authored_idle_animation","depends_on":["arena.animation_states","arena.evolution_visuals"]},
     {"id":"arena.dual_species_idle_animations","depends_on":["arena.authored_idle_animation","arena.animation_states"]},
     {"id":"arena.four_species_idle_animations","depends_on":["arena.dual_species_idle_animations"]},
     {"id":"arena.species_locomotion_profiles","depends_on":["arena.four_species_idle_animations"]},
     {"id":"arena.combat_action_phases","depends_on":["arena.species_locomotion_profiles"]},
-    {"id":"arena.heavy_attack_and_guard","depends_on":["arena.combat_action_phases"]}
+    {"id":"arena.heavy_attack_and_guard","depends_on":["arena.combat_action_phases"]},
+    {"id":"arena.directional_lane_attacks","depends_on":["arena.heavy_attack_and_guard"]}
   ]
 }
