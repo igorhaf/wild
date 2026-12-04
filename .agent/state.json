@@ -33,7 +33,7 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "a8e594c",
+  "last_checkpoint": "cd02cf8",
   "next_action": "Continue arena.vertical_slice: produce species-specific animation states for more of the four-creature roster, add readable combat anticipation/recovery and effects, then review art/audio/scene flow against the full visual acceptance criteria.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
