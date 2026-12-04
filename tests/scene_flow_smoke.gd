@@ -71,6 +71,20 @@ func _run() -> void:
 	await process_frame
 	grove = current_scene
 	assert(grove != null and grove.name == "MosslightGrove", "Escape should return from precision trial to exploration")
+	var aquatic_key := InputEventKey.new()
+	aquatic_key.keycode = KEY_U
+	aquatic_key.physical_keycode = KEY_U
+	aquatic_key.pressed = true
+	grove._unhandled_input(aquatic_key)
+	await process_frame
+	await process_frame
+	var aquatic = current_scene
+	assert(aquatic != null and aquatic.name == "BluecurrentRace", "U should enter the aquatic race minigame")
+	aquatic._unhandled_key_input(escape_key)
+	await process_frame
+	await process_frame
+	grove = current_scene
+	assert(grove != null and grove.name == "MosslightGrove", "Escape should return from aquatic race to exploration")
 	var memory_key := InputEventKey.new()
 	memory_key.keycode = KEY_L
 	memory_key.physical_keycode = KEY_L
@@ -91,7 +105,7 @@ func _run() -> void:
 	await process_frame
 	arena = current_scene
 	assert(arena != null and arena.player_species_index == 1, "arena should restore the creature selected in exploration")
-	print("scene_flow_smoke: PASS (arena, exploration, four minigames, shared selection and arena portal)")
+	print("scene_flow_smoke: PASS (arena, exploration, five minigames, shared selection and arena portal)")
 	arena.ambience_player.stop()
 	arena.impact_player.stop()
 	arena.queue_free()

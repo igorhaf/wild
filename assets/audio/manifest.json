@@ -1,6 +1,6 @@
 {
   "generator": "tools/generate_audio.py",
-  "generator_sha256": "8963793cfa4a0826d1909b18db303f522ee1a68723987533ed4638eeefd1ecff",
+  "generator_sha256": "735478d9ab007d04881f19741e63a39ab2329cbdce662adbfb10c032ab7e561c",
   "version": "1.0",
   "date": "2026-12-04",
   "sample_rate_hz": 22050,
@@ -48,6 +48,20 @@
       "role": "original melodic ground-race start signal",
       "sha256": "908f2289aaf793b360f0e1b90f09b0d0ee388449d044cb9bc68473b9777cc030",
       "size_bytes": 46348,
+      "source": "deterministic local synthesis; no external sample"
+    },
+    {
+      "path": "assets/audio/aquatic_race_start.wav",
+      "role": "original bubbling water-race start signal",
+      "sha256": "28e519e9fdf9858422b8fefbeda67ccacd31407c091111526320b2dff9782721",
+      "size_bytes": 50758,
+      "source": "deterministic local synthesis; no external sample"
+    },
+    {
+      "path": "assets/audio/aquatic_pearl.wav",
+      "role": "original bright pearl pickup chime for the aquatic race",
+      "sha256": "0a34b13356dc854d817a3a7c54a8b0fbec74105140bdccfe10459182233d8294",
+      "size_bytes": 25622,
       "source": "deterministic local synthesis; no external sample"
     },
     {
