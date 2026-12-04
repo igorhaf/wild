@@ -1,7 +1,7 @@
 GODOT ?= godot
 PYTHON ?= python3
 
-.PHONY: run import test benchmark-mirror benchmark-styles regenerate-art regenerate-audio regenerate-evolution-art regenerate-content verify-assets
+.PHONY: run import test benchmark-mirror benchmark-styles trace-team-target regenerate-art regenerate-audio regenerate-evolution-art regenerate-content verify-assets
 
 run:
 	$(GODOT) --path .
@@ -29,6 +29,9 @@ benchmark-mirror: import
 
 benchmark-styles: import
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/ai-style-matrix.log --headless --path . --script res://tools/run_ai_style_matrix.gd
+
+trace-team-target: import
+	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/ai-team-target-trace.log --headless --path . --script res://tools/trace_ai_team_target.gd
 
 regenerate-art:
 	$(PYTHON) tools/split_creature_sheet.py
