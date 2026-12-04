@@ -1,6 +1,6 @@
 {
   "generator": "tools/generate_audio.py",
-  "generator_sha256": "567ef60489f2a54d9c19767cd65c5483b80dee91ea789de790c0b5597ef4a9c8",
+  "generator_sha256": "9fee97df32095582a2ad25e658e8c8072a1af207a45dc4816af37a1c3f5ffe55",
   "version": "1.0",
   "date": "2026-12-03",
   "sample_rate_hz": 22050,
@@ -19,6 +19,20 @@
       "role": "combat impact sound",
       "sha256": "fa639ccb5e2be489d8054199e16514ae1c94ccff1ea77e08b08bbc049cbd0874",
       "size_bytes": 12392,
+      "source": "deterministic local synthesis; no external sample"
+    },
+    {
+      "path": "assets/audio/rootback_warning.wav",
+      "role": "Crowned Rootback attack telegraph call",
+      "sha256": "ede6da4785cf7e3954eabfbb131f5bea26cae5417b09d135dd823c7b79818ddc",
+      "size_bytes": 27386,
+      "source": "deterministic local synthesis; no external sample"
+    },
+    {
+      "path": "assets/audio/rootback_impact.wav",
+      "role": "Crowned Rootback root sweep and ground impact",
+      "sha256": "91aa1eb2a62bb093f2a795db965e2d6dee7a0a2614177c55f122b7a07d1ddba1",
+      "size_bytes": 18566,
       "source": "deterministic local synthesis; no external sample"
     }
   ]

@@ -37,6 +37,13 @@ def main() -> None:
     for asset in audio["assets"]:
         path = ROOT / asset["path"]
         assert sha256(path) == asset["sha256"], f"{asset['path']} hash differs from manifest"
+    bosses = json.loads((ROOT / "assets/bosses/provenance.json").read_text())
+    for asset in bosses["assets"]:
+        path = ROOT / asset["path"]
+        image = Image.open(path)
+        assert image.mode == "RGBA" and list(image.size) == asset["size"]
+        assert image.getchannel("A").getbbox(), f"{asset['path']} is fully transparent"
+        assert sha256(path) == asset["sha256"], f"{asset['path']} hash differs from boss provenance"
     evolution = json.loads((ROOT / "assets/art/evolution-provenance.json").read_text())
     assert sha256(ROOT / "tools/process_evolution_art.py") == evolution["generator_sha256"], "evolution art pipeline hash differs from manifest"
     for asset in evolution["assets"]:
@@ -58,7 +65,7 @@ def main() -> None:
         assert animation_image.getchannel("A").getbbox(), f"{entry['asset']} is fully transparent"
         assert entry["layout"] == {"columns": 4, "rows": 1, "frame_width": 543, "frame_height": 724, "animation": "idle breathing loop"}
         assert sha256(ROOT / entry["source_reference"]) == entry["source_reference_sha256"]
-    print(f"validate_assets: PASS ({len(data['derivatives'])} base, {len(evolution['assets'])} evolved, {len(animation['assets'])} animated creature assets, two audio assets, provenance hashes)")
+    print(f"validate_assets: PASS ({len(data['derivatives'])} base, {len(evolution['assets'])} evolved, {len(animation['assets'])} animated creature assets, {len(bosses['assets'])} original bosses, {len(audio['assets'])} audio assets, provenance hashes)")
 
 
 if __name__ == "__main__":

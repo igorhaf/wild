@@ -34,6 +34,16 @@ func _capture() -> void:
 	await process_frame
 	var survival_path := ProjectSettings.globalize_path("res://.agent/evidence/arena-survival-wave-1-1280x720.png")
 	assert(root.get_texture().get_image().save_png(survival_path) == OK, "could not save survival arena capture")
+	arena._set_boss_challenge_mode()
+	arena.player.position = Vector2(245.0, 285.0)
+	arena.rival.position = Vector2(455.0, 285.0)
+	arena.boss_attack_cooldown = 0.0
+	arena._update_boss_rival(arena.COMBAT_TICK_DELTA)
+	arena._update_hud()
+	arena.queue_redraw()
+	await process_frame
+	var boss_path := ProjectSettings.globalize_path("res://.agent/evidence/arena-boss-crowned-rootback-phase-1-1280x720.png")
+	assert(root.get_texture().get_image().save_png(boss_path) == OK, "could not save boss challenge capture")
 	arena.ambience_player.stop()
 	arena.impact_player.stop()
 	arena.queue_free()

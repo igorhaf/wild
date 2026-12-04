@@ -1,0 +1,16 @@
+{
+  "source": "OpenAI built-in image_gen; generated 2026-12-04",
+  "prompt": "Use case: stylized-concept\nAsset type: original 2D game boss sprite sheet for a side-view arena fighter\nPrimary request: a unique mosslight grove boss, the Crowned Rootback: a massive quadrupedal forest tortoise-beetle creature with broad animal anatomy, four visible legs, a domed bark-and-stone shell, luminous moss and small fern fronds, a pair of branching antler-like roots integrated into its skull, warm amber eyes. It should read as a large natural fantasy beast, not humanoid and not a normal roster animal enlarged.\nStyle/medium: polished hand-painted 2D fantasy game creature illustration, detailed but clean silhouette, consistent with premium cute-adventure creature art\nComposition/framing: one isolated full-body creature facing left in three-quarter side view, centered, sized to fit a 2D arena sprite, transparent background\nLighting/mood: soft forest glow with subtle bioluminescent moss, calm but formidable\nColor palette: dark bark brown, deep moss green, sage leaves, restrained amber glow\nMaterials/textures: layered bark plates, smooth natural shell stone, fine fur around face and legs, moss and fern textures\nConstraints: transparent background with clean alpha, full body and all four feet visible, no ground shadow, no scenery, no UI, no text, no watermark, no extra characters",
+  "assets": [
+    {
+      "path": "assets/bosses/crowned-rootback.png",
+      "role": "First original arena boss, Crowned Rootback",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "a4bc7af0c3bf9845c94eab3c5df5589792fb83ef0ca2402ba0b22518610a990a",
+      "alpha": "RGBA transparency preserved"
+    }
+  ]
+}

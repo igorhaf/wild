@@ -80,6 +80,7 @@ func _run() -> void:
 	arena.ui.get_node("ArenaModeButton").pressed.emit()
 	assert(arena.free_for_all_mode and arena.player_team.size() == 1 and arena.rival_team.size() == 7 and arena.all_combatants.size() == 8, "FFA should assemble eight individual participants")
 	assert(arena.ui.get_node("ArenaModeButton").text == "MODE FFA" and arena._team_max_health(arena.rival_team) == 700.0, "FFA should expose its mode and seven-opponent health pool")
+	assert(arena.rival_team_label.text == "RIVALS · 7 / 7", "FFA should count adversaries without including the player")
 	var ffa_player: Dictionary = arena._combatant_for_node(arena.player)
 	var ffa_target: Dictionary = arena._nearest_enemy_combatant(ffa_player, arena.player.position)
 	assert(not ffa_target.is_empty() and ffa_target.team != ffa_player.team, "FFA target selection should choose another individual participant")
@@ -118,9 +119,37 @@ func _run() -> void:
 	arena._reset_match()
 	assert(arena.survival_mode and arena.survival_wave_index == 1 and arena.player_hp == 100.0 and arena.rival_team.size() == 2, "survival rematch should reset to wave one and restore health")
 	arena.ui.get_node("ArenaModeButton").pressed.emit()
-	assert(not arena.free_for_all_mode and arena.all_combatants.size() == 2, "switching back from FFA should release extra actors and restore duel mode")
-	assert(not arena.survival_mode and arena.ui.get_node("ArenaModeButton").text == "MODE 1v1", "cycling from survival should return to duel mode")
-	print("team_arena_smoke: PASS (1v1–4v4 setup, eight-player FFA, survival waves and rematch, 2v2 AI/hitboxes)")
+	assert(arena.boss_challenge_mode and arena.rival_hp == 520.0 and arena.rival_team.size() == 1, "cycling from survival should launch the original Crowned Rootback boss challenge")
+	assert(arena.rival_sprite.texture.resource_path == "res://assets/bosses/crowned-rootback.png" and arena.rival_team_label.text == "CROWNED ROOTBACK · PHASE 1", "the boss should have its own visual identity and phase HUD")
+	arena.player.position = arena.rival.position + Vector2(-130.0, 0.0)
+	arena.boss_attack_cooldown = 0.0
+	arena._update_boss_rival(arena.COMBAT_TICK_DELTA)
+	arena._update_hud()
+	assert(arena.boss_telegraph_pattern == "ROOT SWEEP" and arena.boss_telegraph_remaining > 0.0 and arena.boss_warning_label.visible, "boss attacks should expose a readable telegraph before resolving")
+	var boss_hp_before_interrupt: float = arena.rival_hp
+	arena._damage_rival(10.0, 0.0)
+	assert(arena.boss_telegraph_remaining == 0.0 and arena.boss_vulnerable_timer > 0.0, "hitting during a boss telegraph should interrupt the attack and open its weakness")
+	arena.boss_vulnerable_timer = 90.0
+	arena._damage_rival(70.0, 0.0)
+	assert(arena.rival_hp < boss_hp_before_interrupt - 50.0, "the boss should take increased damage during its exposed recovery")
+	arena.boss_vulnerable_timer = 90.0
+	arena._damage_rival(30.0, 0.0)
+	assert(arena.boss_phase == 2, "the boss should enter its second phase below the first health threshold")
+	arena.boss_vulnerable_timer = 90.0
+	arena._damage_rival(50.0, 0.0)
+	assert(arena.boss_phase == 2, "the boss should remain in its second phase above the final threshold")
+	arena.boss_vulnerable_timer = 90.0
+	arena._damage_rival(50.0, 0.0)
+	assert(arena.boss_phase == 3, "the boss should enter its final phase below the second health threshold")
+	arena.boss_vulnerable_timer = 90.0
+	arena._damage_rival(100.0, 0.0)
+	assert(arena.ended and "CROWNED ROOTBACK DEFEATED" in arena.message_label.text and "+%d XP" % 250 in arena.message_label.text, "boss victory should award its dedicated progression reward")
+	arena._reset_match()
+	assert(arena.boss_challenge_mode and arena.boss_phase == 1 and arena.rival_hp == 520.0, "boss rematch should restore phase one and full health")
+	arena.ui.get_node("ArenaModeButton").pressed.emit()
+	assert(not arena.free_for_all_mode and not arena.survival_mode and not arena.boss_challenge_mode and arena.all_combatants.size() == 2, "switching back should release special-mode actors and restore duel mode")
+	assert(arena.ui.get_node("ArenaModeButton").text == "MODE 1v1" and arena.rival_sprite.texture.resource_path != "res://assets/bosses/crowned-rootback.png", "cycling from boss mode should restore the standard duel fighter")
+	print("team_arena_smoke: PASS (1v1–4v4, eight-player FFA, survival, phased boss telegraphs/reward/rematch, 2v2 AI)")
 	arena.ambience_player.stop()
 	arena.impact_player.stop()
 	arena.queue_free()

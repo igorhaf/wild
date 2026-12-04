@@ -459,7 +459,7 @@
         "tools/validate_content.py"
       ],
       "acceptance": "Replace hard-coded player/rival references with deterministic fighter/team collections and deliver a playable local 2v2 prototype with independent targeting, movement, attacks, hitboxes, team knockout and rematch coverage. This is the foundation for the full specified mode matrix, not approval of it.",
-      "evidence": ".agent/evidence/team-arena-smoke.md; .agent/evidence/local-team-sizes.md; .agent/evidence/free-for-all-smoke.md; .agent/evidence/survival-waves-smoke.md (verified subunits; full mode matrix remains open)"
+      "evidence": ".agent/evidence/team-arena-smoke.md; .agent/evidence/local-team-sizes.md; .agent/evidence/free-for-all-smoke.md; .agent/evidence/survival-waves-smoke.md; .agent/evidence/boss-challenge-smoke.md (verified subunits; full mode matrix remains open)"
     },
     {
       "id": "arena.free_for_all_eight",
@@ -491,6 +491,25 @@
       ],
       "acceptance": "Local survival starts at wave one, advances only after all enemies are defeated, retains player HP, scales enemy HP/damage, reports cleared waves on defeat, resets on rematch, and has deterministic smoke plus inspected visual evidence.",
       "evidence": ".agent/evidence/survival-waves-smoke.md"
+    },
+    {
+      "id": "arena.crowned_rootback_boss_slice",
+      "status": "complete",
+      "depends_on": [
+        "arena.survival_waves"
+      ],
+      "files": [
+        "scripts/arena.gd",
+        "assets/bosses/crowned-rootback.png",
+        "assets/bosses/provenance.json",
+        "assets/audio/manifest.json",
+        "tools/generate_audio.py",
+        "tools/validate_assets.py",
+        "tests/team_arena_smoke.gd",
+        "tests/combat_determinism_smoke.gd"
+      ],
+      "acceptance": "The first original local arena boss has unique animal anatomy/art, multiple phases, telegraphed patterns, exploitable weakness, custom effects/audio, reward, deterministic tests and inspected capture; this subunit does not satisfy the specification requirement for 16 bosses or cooperation.",
+      "evidence": ".agent/evidence/boss-challenge-smoke.md"
     },
     {
       "id": "arena.local_team_sizes",

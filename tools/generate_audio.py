@@ -27,6 +27,8 @@ def update_manifest():
     paths = (
         (ROOT / "assets/audio/arena_ambience.wav", "looping ambient music bed"),
         (ROOT / "assets/audio/creature_impact.wav", "combat impact sound"),
+        (ROOT / "assets/audio/rootback_warning.wav", "Crowned Rootback attack telegraph call"),
+        (ROOT / "assets/audio/rootback_impact.wav", "Crowned Rootback root sweep and ground impact"),
     )
     assets = []
     for path, role in paths:
@@ -83,7 +85,36 @@ def impact():
     return samples
 
 
+def rootback_warning():
+    duration = 0.62
+    samples = []
+    for i in range(int(RATE * duration)):
+        t = i / RATE
+        envelope = min(1.0, t * 12.0) * max(0.0, (duration - t) / 0.1)
+        pulse = 0.55 + 0.45 * math.sin(2.0 * math.pi * 3.0 * t) ** 2
+        frequency = 104.0 - 24.0 * t
+        tone = math.sin(2.0 * math.pi * frequency * t) + 0.28 * math.sin(2.0 * math.pi * frequency * 1.49 * t)
+        samples.append(0.32 * tone * pulse * envelope)
+    return samples
+
+
+def rootback_impact():
+    rng = random.Random(6812)
+    duration = 0.42
+    samples = []
+    for i in range(int(RATE * duration)):
+        t = i / RATE
+        envelope = math.exp(-8.0 * t) * min(1.0, t * 100.0)
+        frequency = 95.0 - 48.0 * t
+        rumble = math.sin(2.0 * math.pi * frequency * t) + 0.35 * math.sin(2.0 * math.pi * frequency * 2.1 * t)
+        crack = (rng.random() * 2.0 - 1.0) * math.exp(-24.0 * t)
+        samples.append((0.42 * rumble + 0.16 * crack) * envelope)
+    return samples
+
+
 if __name__ == "__main__":
     write_wav(ROOT / "assets/audio/arena_ambience.wav", ambience())
     write_wav(ROOT / "assets/audio/creature_impact.wav", impact())
+    write_wav(ROOT / "assets/audio/rootback_warning.wav", rootback_warning())
+    write_wav(ROOT / "assets/audio/rootback_impact.wav", rootback_impact())
     update_manifest()
