@@ -32,6 +32,7 @@ def update_manifest():
         (ROOT / "assets/audio/mosslight_theme.wav", "looping Mosslight Grove exploration music"),
         (ROOT / "assets/audio/ground_race_start.wav", "original melodic ground-race start signal"),
         (ROOT / "assets/audio/treasure_found.wav", "soft original chime for discovered seed caches"),
+        (ROOT / "assets/audio/precision_hit.wav", "short original ping for a seed target hit"),
     )
     assets = []
     for path, role in paths:
@@ -169,6 +170,29 @@ def treasure_found():
     return samples
 
 
+def precision_hit():
+    """Bright two-note ping for a precise seed throw."""
+    duration = 0.5
+    notes = ((0.0, 880.0), (0.13, 1318.51))
+    samples = []
+    for i in range(int(RATE * duration)):
+        t = i / RATE
+        value = 0.0
+        for start, frequency in notes:
+            age = t - start
+            if 0.0 <= age < 0.31:
+                envelope = min(1.0, age * 100.0) * math.exp(-9.0 * age)
+                value += 0.16 * envelope * (
+                    math.sin(2.0 * math.pi * frequency * age)
+                    + 0.16 * math.sin(2.0 * math.pi * frequency * 2.4 * age)
+                )
+        samples.append(value)
+    peak = max(abs(sample) for sample in samples)
+    if peak > 0.0:
+        samples = [sample * (0.7 / peak) for sample in samples]
+    return samples
+
+
 def impact():
     rng = random.Random(4107)
     duration = 0.28
@@ -215,6 +239,7 @@ if __name__ == "__main__":
     write_wav(ROOT / "assets/audio/mosslight_theme.wav", mosslight_theme())
     write_wav(ROOT / "assets/audio/ground_race_start.wav", ground_race_start())
     write_wav(ROOT / "assets/audio/treasure_found.wav", treasure_found())
+    write_wav(ROOT / "assets/audio/precision_hit.wav", precision_hit())
     write_wav(ROOT / "assets/audio/creature_impact.wav", impact())
     write_wav(ROOT / "assets/audio/rootback_warning.wav", rootback_warning())
     write_wav(ROOT / "assets/audio/rootback_impact.wav", rootback_impact())

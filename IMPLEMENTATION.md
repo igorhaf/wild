@@ -180,3 +180,10 @@ Limites explícitos: matchmaking é local contra IA e usa apenas nível e poder 
 - `N` no bosque abre caça diária reproduzível: o animal selecionado percorre o mapa ilustrado, segue pistas de calor/direção/distância, escava caches, compete contra o temporizador e ganha pontos. Três dificuldades escolhem 3–5 caches e tempos diferentes. Há vitória/derrota, recorde local, replay e saída para o bosque.
 - Recompensas diárias de participação/vitória usam claims idempotentes, XP e Grove Tokens; chime original toca ao descobrir sementes. Smokes de regras e fluxo, smokes de bosque/loja, captura OpenGL e validadores passaram. Evidência `.agent/evidence/treasure-hunt-minigame-v1.md`; checkpoint 0058.
 - GATE-14 segue `IN_PROGRESS` (2/12). Dez minigames e validação global continuam pendentes; nenhum gate aprovado.
+
+
+## Minigame 3/12 — Mira de Sementes
+
+- `P` no bosque abre desafio de mouse em clareira 2D. Doze alvos-semente móveis, três níveis que ajustam velocidade/tolerância/tempo, meta de oito acertos em até 16 disparos, bônus de precisão, vitória/derrota, recorde por criatura/dificuldade e replay. Escape retorna ao bosque.
+- Recompensa diária de XP/Grove Tokens é idempotente; chime original toca ao acertar. Smoke de regras, fluxo com os três minigames, smokes de exploração/loja, captura OpenGL e validadores passaram. Evidência `.agent/evidence/precision-trial-minigame-v1.md`; checkpoint 0059.
+- GATE-14 segue `IN_PROGRESS` (3/12); faltam nove jogos e validação de gate. Nenhum gate aprovado.

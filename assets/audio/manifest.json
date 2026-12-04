@@ -1,6 +1,6 @@
 {
   "generator": "tools/generate_audio.py",
-  "generator_sha256": "4bd1fe76ea6f8f0f4446e0fbef04d7c921790c838b7fb537947c89e4e3e0e0d0",
+  "generator_sha256": "8963793cfa4a0826d1909b18db303f522ee1a68723987533ed4638eeefd1ecff",
   "version": "1.0",
   "date": "2026-12-04",
   "sample_rate_hz": 22050,
@@ -55,6 +55,13 @@
       "role": "soft original chime for discovered seed caches",
       "sha256": "7f833089945a38923201395556ab05e0d55f5f3375c9bc4d1686133c75efe6ae",
       "size_bytes": 36206,
+      "source": "deterministic local synthesis; no external sample"
+    },
+    {
+      "path": "assets/audio/precision_hit.wav",
+      "role": "short original ping for a seed target hit",
+      "sha256": "96dc58db2e49b81d2db31324548f97dd9f904ee432146bf4c725fe918d9369ac",
+      "size_bytes": 22094,
       "source": "deterministic local synthesis; no external sample"
     }
   ]

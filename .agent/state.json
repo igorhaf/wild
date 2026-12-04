@@ -78,7 +78,8 @@
     "quality.gate_progress_snapshot_v1",
     "audio.mosslight_exploration_theme_v1",
     "minigames.ground_race_v1",
-    "minigames.treasure_hunt_v1"
+    "minigames.treasure_hunt_v1",
+    "minigames.precision_trial_v1"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -96,8 +97,8 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0058-treasure-hunt-minigame.md",
-  "next_action": "Continue make benchmark-combat-100k in session 44408 until completion, then audit coverage/anomalies and tune without weakening PROJECT_SPEC. Next connect equipment to PvE and Casual/Free, then implement the remaining 10 minigames. Multiplayer, strategic 4x4, community tooling, full audio/UI/accessibility, performance, verified PC packages and all remaining gates stay in scope.",
+  "last_checkpoint": "0059-precision-trial-minigame.md",
+  "next_action": "Continue make benchmark-combat-100k in session 44408 until completion, then audit coverage/anomalies and tune without weakening PROJECT_SPEC. Next connect equipment to PvE and Casual/Free, then implement the remaining 9 minigames. Multiplayer, strategic 4x4, community tooling, full audio/UI/accessibility, performance, verified PC packages and all remaining gates stay in scope.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -231,7 +232,13 @@
     "exploration and shop smokes passed after N treasure-hunt entry integration",
     "Xvfb treasure-hunt capture confirmed animal scene and discovery audio, clean audio shutdown; two captures yielded identical SHA-256",
     "treasure-found audio generated twice with identical hash; asset and content validators passed",
-    "GATE-14 remains in progress with two of twelve specified minigames delivered"
+    "GATE-14 remains in progress with two of twelve specified minigames delivered",
+    "precision_trial_smoke passed: aiming and target movement, three difficulties, score/accuracy, win/loss conditions, record, idempotent reward and replay",
+    "scene_flow_smoke passed through race, treasure hunt and precision trial with creature selection preserved",
+    "exploration and shop smokes passed after P precision-trial entry integration",
+    "Xvfb precision-trial capture confirmed hit ping and clean audio shutdown; two captures produced identical SHA-256",
+    "precision-hit audio generated twice with identical hash; asset and content validators passed",
+    "GATE-14 remains in progress with three of twelve specified minigames delivered"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -428,7 +435,9 @@
     "Initial draft smoke used a stale PopupPanel child path; it now calls the named start button reference. Initial visual capture showed excess background bleed; an opaque framed panel and dim backdrop were added, recaptured and visually reviewed.",
     "The first focused arena_ruleset_smoke parse exposed inferred integer and FileAccess hash API errors; explicit types and static get_sha256(path) fixed them, and the focused smoke plus full make test passed.",
     "First aggregator smoke counted each orientation twice; exact-count invariant caught it. Aggregation now consumes a_blue/b_blue once each; two-process smoke and resume assertions passed.",
-    "Initial graphical ground-race capture exposed an audio playback leak at immediate process exit; waiting for the short start signal to drain resolved it, and the Xvfb check now exits without leaked resources."
+    "Initial graphical ground-race capture exposed an audio playback leak at immediate process exit; waiting for the short start signal to drain resolved it, and the Xvfb check now exits without leaked resources.",
+    "Initial precision-trial capture placed aim targets in the wrong centered-camera coordinate space; converting screen-space coordinates to the centered world fixed aim and rendering, verified by the inspected capture.",
+    "The precision-trial smoke initially hit GDScript inference on a Vector2 fixture; the test variable received an explicit Vector2 type and the rules/capture rerun passed."
   ],
   "evidence": [
     ".agent/evidence/arena-smoke-test.md",
@@ -611,7 +620,9 @@
     ".agent/evidence/ground-race-minigame-v1.md",
     ".agent/evidence/gate-progress-audit-v2.md",
     ".agent/evidence/treasure-hunt-minigame-v1.md",
-    ".agent/evidence/gate-progress-audit-v3.md"
+    ".agent/evidence/gate-progress-audit-v3.md",
+    ".agent/evidence/precision-trial-minigame-v1.md",
+    ".agent/evidence/gate-progress-audit-v4.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -844,7 +855,13 @@
     "tools/capture_treasure_hunt.gd": "0505fef77b075767334f94078908b3aaffc5d485c5b6e59175f5ff8443edfd75",
     "assets/audio/treasure_found.wav": "7f833089945a38923201395556ab05e0d55f5f3375c9bc4d1686133c75efe6ae",
     ".agent/evidence/treasure-hunt-1280x720.png": "4703ace262d6c62a4b210cf019a77f6bbf06cd541fc09c7b8122890fa06e13ef",
-    ".agent/evidence/treasure-hunt-minigame-v1.md": "cc2c63ab9edb6024b739985ddca57875d8115850dce7d311fdc0ace2f9cc56e0"
+    ".agent/evidence/treasure-hunt-minigame-v1.md": "cc2c63ab9edb6024b739985ddca57875d8115850dce7d311fdc0ace2f9cc56e0",
+    "scripts/minigames/precision_trial.gd": "78b36804244ea654867e32cc66b40a4c46e12fea4825ae65c222085c60826570",
+    "tests/precision_trial_smoke.gd": "d35a04b77ddbc86b54911e31296fca071a887eba901fb990627fa5495d7c37de",
+    "tools/capture_precision_trial.gd": "995372bf29735990d5caa82057f8ec3b0b3e89ea1b7409b96e516c122ad95748",
+    "assets/audio/precision_hit.wav": "96dc58db2e49b81d2db31324548f97dd9f904ee432146bf4c725fe918d9369ac",
+    ".agent/evidence/precision-trial-1280x720.png": "e4ca7f6d7886a696286a1ba8e5349de8a3b796d86abfeecaaa0e5574682109f4",
+    ".agent/evidence/precision-trial-minigame-v1.md": "f34aa9dc46d41277fcd6939c30ec7158720a027e27ab11ddee0e0857b4063d41"
   },
   "last_implementation_commit": "2a8c34d",
   "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",
@@ -880,15 +897,21 @@
     "tools/capture_treasure_hunt.gd": "0505fef77b075767334f94078908b3aaffc5d485c5b6e59175f5ff8443edfd75",
     "assets/audio/treasure_found.wav": "7f833089945a38923201395556ab05e0d55f5f3375c9bc4d1686133c75efe6ae",
     ".agent/evidence/treasure-hunt-1280x720.png": "4703ace262d6c62a4b210cf019a77f6bbf06cd541fc09c7b8122890fa06e13ef",
-    ".agent/evidence/treasure-hunt-minigame-v1.md": "cc2c63ab9edb6024b739985ddca57875d8115850dce7d311fdc0ace2f9cc56e0"
+    ".agent/evidence/treasure-hunt-minigame-v1.md": "cc2c63ab9edb6024b739985ddca57875d8115850dce7d311fdc0ace2f9cc56e0",
+    "scripts/minigames/precision_trial.gd": "78b36804244ea654867e32cc66b40a4c46e12fea4825ae65c222085c60826570",
+    "tests/precision_trial_smoke.gd": "d35a04b77ddbc86b54911e31296fca071a887eba901fb990627fa5495d7c37de",
+    "tools/capture_precision_trial.gd": "995372bf29735990d5caa82057f8ec3b0b3e89ea1b7409b96e516c122ad95748",
+    "assets/audio/precision_hit.wav": "96dc58db2e49b81d2db31324548f97dd9f904ee432146bf4c725fe918d9369ac",
+    ".agent/evidence/precision-trial-1280x720.png": "e4ca7f6d7886a696286a1ba8e5349de8a3b796d86abfeecaaa0e5574682109f4",
+    ".agent/evidence/precision-trial-minigame-v1.md": "f34aa9dc46d41277fcd6939c30ec7158720a027e27ab11ddee0e0857b4063d41"
   },
   "active_execution": {
     "kind": "resumable_combat_lab_100k",
     "command": "make benchmark-combat-100k",
-    "session_id": 44408,
+    "session_id": 85113,
     "manifest": ".agent/evidence/ai-combat-benchmark-progress.json",
     "target_matches": 100000,
-    "last_observed_completed_matches": 62208,
-    "last_observed_utc": "2026-12-04 21:49:54 UTC"
+    "last_observed_completed_matches": 66528,
+    "last_observed_utc": "2026-12-04 21:59:36 UTC"
   }
 }

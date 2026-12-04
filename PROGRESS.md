@@ -181,3 +181,10 @@ Integrados seis amuletos emprestados e quatro estratos de nível real ao vetor c
 - Implementada caça de sementes com mapa diário determinístico, pistas de proximidade direcionais, escavação, temporizador, três dificuldades, placar, vitória/derrota, recorde/replay, recompensa XP/moeda idempotente e chime original. Acesso N no bosque; Escape retorna.
 - Smokes de minigame, fluxo de ambos os jogos, exploração e loja passaram. Captura OpenGL repetiu hash em duas execuções; validadores de assets/conteúdo passaram.
 - `.agent/evidence/treasure-hunt-minigame-v1.md`; checkpoint 0058. GATE-14 em andamento, 2/12. Snapshot conservador v3; nenhum gate aprovado.
+
+
+## 2026-12-04 — Minigame 3/12: Mira de Sementes
+
+- Implementado desafio de precisão com sementes móveis, mouse, três dificuldades, acertos/disparos, timer, vitória/derrota, pontuação por precisão, recorde, replay, recompensa XP/moeda idempotente e ping musical original.
+- Fluxo testado junto aos outros dois minigames; smokes adjacentes, validadores e captura OpenGL repetível passaram.
+- Evidência `.agent/evidence/precision-trial-minigame-v1.md`; checkpoint 0059. Snapshot v4 atualiza GATE-14 para 3/12, ainda parcial.

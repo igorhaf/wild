@@ -8,7 +8,7 @@
 
 ## Execução longa
 
-- Comando `make benchmark-combat-100k`, sessão `44408`, PID observado no sistema durante a retomada. Manifesto `.agent/evidence/ai-combat-benchmark-progress.json`.
+- Comando `make benchmark-combat-100k`, sessão `85113`, retomada após a sessão 44408 terminar com exit 143 em 65.664 partidas. Manifesto `.agent/evidence/ai-combat-benchmark-progress.json`.
 - Última observação: 62.208/100.000 lutas completas, 144 lotes, seed 2169, zero timeouts (2026-12-04 21:49:54 UTC). Progresso é resumível e todos os lotes registrados têm hashes distintos.
 - Não editar durante a execução as entradas hashadas pelo runner: `tools/run_ai_style_matrix.gd`, `tools/run_ai_combat_benchmark.py`, `scripts/arena.gd`, `scripts/combat_agent.gd`, `scripts/competitive_capacity.gd`, `content/combat_tuning.json`, `content/competitive_loadout_sources.json`, `content/classes.json`, `content/elements.json`, `content/fusions.generated.json`, `content/arena_roster.json`.
 - Próxima ação: monitorar a mesma sessão/manifesto; ao concluir, auditar cobertura, resultados, anomalias e desequilíbrio antes de calibrar. O desbalanceamento vermelho/azul observado em amostras anteriores segue sem resolução; nenhum gate aprovado.
@@ -23,8 +23,9 @@
 
 - `0056-mosslight-audio.md`: trilha original de 16 s no bosque e loop checado; runtime gráfico inicia reprodução, backend headless evita recursos órfãos. Evidência `.agent/evidence/mosslight-audio-v1.md`; revisão auditiva pendente.
 - `0057-ground-race-minigame.md`: corrida 2D integrada ao bosque, com recorde, recompensa idempotente e sinal original; evidência `.agent/evidence/ground-race-minigame-v1.md`.
-- `0058-treasure-hunt-minigame.md`: caça de sementes diária, direcional e determinística com chime original; smoke, fluxo, captura e validadores passaram. Evidência `.agent/evidence/treasure-hunt-minigame-v1.md`. GATE-14 2/12, ainda em andamento.
-- Snapshot atualizado em `.agent/evidence/gate-progress-audit-v3.md`: 16 `IN_PROGRESS`, 5 `NOT_STARTED`, zero `VERIFIED`; GATE-14 permanece em andamento após 2/12 minigames. É apenas acompanhamento; os 21 gates ainda precisam de pacotes de aceitação integrais.
+- `0058-treasure-hunt-minigame.md`: caça diária direcional e determinística com chime; evidência `.agent/evidence/treasure-hunt-minigame-v1.md`.
+- `0059-precision-trial-minigame.md`: mira de sementes móveis, precisão, recorde/recompensa e ping; smokes, fluxo, captura e validadores passaram. Evidência `.agent/evidence/precision-trial-minigame-v1.md`. GATE-14 3/12, ainda em andamento.
+- Snapshot atualizado em `.agent/evidence/gate-progress-audit-v4.md`: 16 `IN_PROGRESS`, 5 `NOT_STARTED`, zero `VERIFIED`; GATE-14 permanece em andamento após 3/12 minigames. É apenas acompanhamento; os 21 gates ainda precisam de pacotes de aceitação integrais.
 
 ## Próximos trabalhos após o laboratório
 
