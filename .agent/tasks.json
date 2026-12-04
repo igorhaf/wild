@@ -768,6 +768,22 @@
       ],
       "acceptance": "Aplicar loadouts fundidos de classe e elemento simetricamente à arena AI-only dos dois lados; incluí-los no hash/telemetria; cobrir todas as 66 fusões de cada catálogo por amostragem determinística; detectar espelhos divergentes, partidas não resolvidas e IC marginais exploratórios. A unidade não conclui o laboratório nem aprova equilíbrio.",
       "evidence": ".agent/evidence/ai-style-matrix-v1.md; make benchmark-styles duas vezes; make test"
+    },
+    {
+      "id": "progression.xp_curve_compliance",
+      "status": "complete",
+      "depends_on": [
+        "progression.local_xp_levels"
+      ],
+      "files": [
+        "content/progression_rules.json",
+        "scripts/profile_store.gd",
+        "tests/arena_smoke.gd",
+        "tools/validate_content.py",
+        ".agent/evidence/progression-xp-curve-v1.md"
+      ],
+      "acceptance": "Ler coeficientes configuráveis e finitos, usar arredondamento de 75 + 25L + 8L² até nível 100 e verificar limiares, saturação e persistência individual. Não representa calibração das recompensas ou conclusão da progressão.",
+      "evidence": ".agent/evidence/progression-xp-curve-v1.md; make test"
     }
   ]
 }

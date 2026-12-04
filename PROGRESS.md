@@ -71,3 +71,6 @@
 
 
 - Unidade `arena.combat_fusion_matrix_v1` concluída: simulação simétrica de fusões em ambos os lados, assinatura de estado e telemetria agora identificam o loadout completo; matriz base e fundida com 12 estilos × 6 pares de criaturas × dois lados = 288 partidas completas sem timeout. Cobertura das 66 fusões de classe e 66 elementais (amostras n=4 ou n=6); JSON idêntico em duas execuções, SHA-256 `ab4cf9845741569372f4b2273d01b671ded618e5262a46470df531e079d94257`. `make test` passou. O detector listou 31/144 divergências laterais e 28 intervalos não ajustados fora de 50%; são alertas com amostras pequenas, não conclusões. Faltam progressão, equipes, suporte aliado, projétil de longa distância, 100.000 partidas e todos os demais gates.
+
+
+- A subunidade `progression.xp_curve_compliance` implementou a curva de XP obrigatória e configurável por JSON: arredondamento de `75 + 25L + 8L²`, níveis 1–100. Valores verificados: L1 108, L5 400, L99 80.958, L100 0; testes cobrem limiar de avanço e save individual. `make test` passou. Fontes/recompensas, anti-abuso, maestrias e progressão horizontal continuam pendentes; gate não aprovado.

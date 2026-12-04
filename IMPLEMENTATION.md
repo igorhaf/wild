@@ -62,3 +62,6 @@ Detalhes, comandos e hashes aprovados serão adicionados conforme cada unidade t
 
 
 - Laboratório AI-only v4: o agente vermelho agora aplica loadouts fundidos com estatísticas, mecânicas e efeitos de elemento; hash de simulação e telemetria incluem os loadouts de ambos os lados. Matriz base + fusões: 288/288 completas, 66 fusões de classe e 66 elementais cobertas; 113/144 pares de espelho invariantes. Duas execuções idênticas (`ab4cf9845741569372f4b2273d01b671ded618e5262a46470df531e079d94257`), `make test` passou e replay fundido dos dois lados é determinístico. Sem progressão/equipes, suporte funcional, projétil ou 100.000 partidas; sem gate de balanceamento.
+
+
+- Conformidade inicial da curva de XP: `ProfileStore` lê coeficientes de `content/progression_rules.json` com fallback validado e usa `round(75 + 25L + 8L²)`. Smoke valida os limites 1/5/99/100, subida exata e persistência individual; `make test` passou. Isso não calibra recompensas por modo nem completa progressão. Evidência `.agent/evidence/progression-xp-curve-v1.md`.

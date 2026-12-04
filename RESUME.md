@@ -19,3 +19,6 @@ O Goal nativo permanece ativo.
 
 - Checkpoint mais recente de implementação: `a9a4577`, matriz de combate com fusões. 288/288 partidas completas, sem timeout; classes e elementos base mantêm 24 partidas por ID e 48 pares classe-elemento têm n=6; as 66 fusões de cada catálogo foram cobertas com n=4 ou 6. 113/144 espelhos invariantes, 31 divergentes. Repetição byte-idêntica, SHA-256 `ab4cf9845741569372f4b2273d01b671ded618e5262a46470df531e079d94257`; `make test` passou. Evidência `.agent/evidence/ai-style-matrix-v1.md`.
 - Próximo: acrescentar níveis/progressão e equipes, suporte aliado real e projéteis; investigar divergências e sinais do detector sem presumir balanceamento; preparar execução de no mínimo 100.000 partidas completas. Este laboratório não aprova gate. Casual/competitivo/livre e todo o restante de PROJECT_SPEC.md continuam pendentes.
+
+
+- Unidade adjacente de progressão concluída no commit `8e85ee0`: curva de XP externa/configurável alinhada à fórmula da especificação (`75 + 25L + 8L²`, arredondada), com validação de arquivo e fallback, testes de limites/transições/save e `make test` aprovado. Evidência `.agent/evidence/progression-xp-curve-v1.md`. Recompensas e balanço entre fontes ainda não foram medidos. Próxima ação principal permanece completar laboratório AI-only com níveis e equipes, suporte/projéteis e 100.000 simulações.
