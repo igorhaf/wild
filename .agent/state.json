@@ -25,7 +25,8 @@
     "arena.dual_species_idle_animations",
     "arena.four_species_idle_animations",
     "arena.species_locomotion_profiles",
-    "arena.combat_action_phases"
+    "arena.combat_action_phases",
+    "arena.heavy_attack_and_guard"
   ],
   "pending_tasks": [
     "arena.vertical_slice",
@@ -37,7 +38,7 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "cf4900b",
+  "last_checkpoint": "59b24a2",
   "next_action": "Continuar arena.vertical_slice: animar habilidades especiais e golpes de todas as espécies, revisar efeitos/áudio e alcançar os critérios de qualidade visual; depois avançar balanceamento, mundo, progressão, multiplayer, minigames e ferramentas conforme PROJECT_SPEC.md.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
@@ -49,7 +50,8 @@
     "make test after integrating fox and badger idle strips",
     "Godot/OpenGL captures for all four animated roster creatures at 1280x720; individually inspected",
     "Godot/OpenGL captures for MOVE animation of all four species at 1280x720; individually inspected",
-    "make test after implementing timed melee, dash phases and hit recoil; six Godot/OpenGL action-phase captures at 1280x720 visually inspected"
+    "make test after implementing timed melee, dash phases and hit recoil; six Godot/OpenGL action-phase captures at 1280x720 visually inspected",
+    "make test after adding heavy melee and directional guard; two additional OpenGL action-state captures at 1280x720 reviewed"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -67,7 +69,9 @@
     "arena_smoke: all four data-driven locomotion profiles yield unique transform signatures",
     "arena_smoke: player and rival attack anticipation, no early damage, active impact timing, recovery, dash load/burst immunity, hit recoil decay",
     "content validation: four distinct species attack profiles with bounded windup/impact/duration/lunge values",
-    "make test: Godot editor import; arena, class mechanics, exploration and scene-flow smoke tests; asset and content validators"
+    "make test: Godot editor import; arena, class mechanics, exploration and scene-flow smoke tests; asset and content validators",
+    "arena_smoke: heavy attack has extended commitment and increased impact damage; guard reduces damage from the front but not from behind",
+    "Godot/OpenGL captures reviewed for heavy impact and guard feedback"
   ],
   "tests_failed": [
     "Transient GDScript type inference errors, canonical fusion-name key mismatch, evolution level mismatch and autoload identifier resolution in --script were corrected; all final make test checks passed.",
@@ -103,7 +107,10 @@
     ".agent/evidence/arena-fox-dash-load-1280x720.png",
     ".agent/evidence/arena-fox-dash-burst-1280x720.png",
     ".agent/evidence/arena-fox-hit-recoil-1280x720.png",
-    ".agent/checkpoints/00013-combat-action-phases.md"
+    ".agent/checkpoints/00013-combat-action-phases.md",
+    ".agent/evidence/arena-fox-heavy-impact-1280x720.png",
+    ".agent/evidence/arena-fox-guard-1280x720.png",
+    ".agent/checkpoints/00014-heavy-attack-and-guard.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -144,11 +151,13 @@
     ".agent/evidence/arena-moss_badger-move-1280x720.png": "ef729859647b1b9e57964632b12a4512fc2a41d7a16f223e0ac169a7b70a5c38",
     ".agent/evidence/arena-river_otter-move-1280x720.png": "c91476b5c85029b00cbf0c0015830acf9dc493886abb47b942da0a08a6cd8095",
     ".agent/evidence/arena-amber_beetle-move-1280x720.png": "60fe284bca7d4ebf888ccee697f64e0eb7b345b1421e4a1f247149be52c7c2c5",
-    ".agent/evidence/arena-fox-anticipation-1280x720.png": "2ca39cc3cbaca13f48fc65e46193c20746df1da0ed3a348c2aa412fcf266425f",
-    ".agent/evidence/arena-fox-impact-1280x720.png": "cbd797bd2b7365cf64a3fad7115d638d79885da19fe43f12c8577e691e616209",
-    ".agent/evidence/arena-fox-recovery-1280x720.png": "291c94083bab821be898e50dab3bf657944048ee7fd3f023c2be442ae91e34e9",
-    ".agent/evidence/arena-fox-dash-load-1280x720.png": "86170ba4e8e6cb06db67655ddfe4132c1a2251bf5ba9d0bd161397418387e58d",
-    ".agent/evidence/arena-fox-dash-burst-1280x720.png": "ddf29c05307de6a7b516cfb81ad79ebc353b8513955a63ebfc0d066d1e63f041",
-    ".agent/evidence/arena-fox-hit-recoil-1280x720.png": "10408d78e61018ec5da35c60ba5fd6609adcf926d700e2a5992b37530c4f6808"
+    ".agent/evidence/arena-fox-anticipation-1280x720.png": "0a339f21e5ad87eee2ecf48190119d4c7b57cfacdefa83f014ce55f9341dfc02",
+    ".agent/evidence/arena-fox-impact-1280x720.png": "ef6b52d123dce819a5a3912f847142dc46bdc41694587ebddd00fe170ff099e0",
+    ".agent/evidence/arena-fox-recovery-1280x720.png": "8d78efc86c1f6d82ea9e1aba478e93e0e305e52f9b8b9663b41e6dba288093ab",
+    ".agent/evidence/arena-fox-dash-load-1280x720.png": "f9734785638463c16e03f8e7da6b3b92baee4a16fc367eb888d735d2fe07bce2",
+    ".agent/evidence/arena-fox-dash-burst-1280x720.png": "27358c546a6d0ebac9f1d49124a209ba31b9198659213c0a33de4d11ca237c38",
+    ".agent/evidence/arena-fox-hit-recoil-1280x720.png": "d48f8c103e757a0d2ab31c4281bb07f739f7c5c25911d1d6f0be9c5b124a90dc",
+    ".agent/evidence/arena-fox-heavy-impact-1280x720.png": "ad42c977e9ec47fcae8272a929a6dd9ab265ee5f3beb34a88ba7121977fdc882",
+    ".agent/evidence/arena-fox-guard-1280x720.png": "8b369883bd29d51558b13bd7fa972246bab2f52e94dd288c799470b54fd7e0a5"
   }
 }

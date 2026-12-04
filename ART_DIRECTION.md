@@ -23,3 +23,7 @@ O estado Move usa perfis de dados individuais (`step_rate`, `body_bob`, squash h
 ## Ações básicas de combate
 
 Cada espécie tem um perfil de golpe distinto. A arena agora agenda antecipação, quadro ativo de impacto e recuperação; a esquiva mostra carga, avanço e assentamento, e o dano produz recuo que se dissipa. As poses são transforms temporizados do sprite atual, não novas tiras desenhadas. Seis capturas OpenGL de fases da raposa foram revisadas; os testes automatizados cobrem o agendamento e a ausência de dano antes do quadro ativo. Habilidades especiais ainda precisam de fases visuais próprias.
+
+## Defesa e golpe pesado
+
+A guarda usa uma pose compacta e um arco direcional verde; dano vindo da frente cai para 25%, enquanto ataques por trás não são mitigados. O golpe pesado (Alt) segura o jogador por mais tempo em antecipação e recuperação, alcança um pouco mais e causa dano maior. As poses usam transformações procedurais do sprite. Capturas OpenGL inspecionadas: impacto pesado e guarda.
