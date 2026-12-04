@@ -168,9 +168,31 @@ func _run() -> void:
 	arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move": Vector2.ZERO, "run": false, "guard": false})
 	assert(arena.player_hp == 100.0 and arena.training_damage_total == 0.0 and arena.training_best_combo == 0, "the rematch input should reset the free training session")
 	arena.ui.get_node("ArenaModeButton").pressed.emit()
+	assert(arena.cooperative_boss_mode and arena.boss_challenge_mode and arena.player_team.size() == 2 and arena.rival_team.size() == 1 and arena.rival_hp == 700.0, "training should lead to a co-op boss fight with one AI companion")
+	var coop_ally: Dictionary = arena.player_team[1]
+	coop_ally.node.position = arena.rival.position + Vector2(-70.0, 0.0)
+	coop_ally.attack_cooldown = 0.0
+	for _tick in 60:
+		arena._update_team_combatants(arena.COMBAT_TICK_DELTA)
+	assert(arena.rival_hp < 700.0 and not arena.ended, "the AI companion should independently attack the boss")
+	arena.player.position = Vector2(150.0, 270.0)
+	coop_ally.node.position = arena.rival.position + Vector2(-55.0, 0.0)
+	arena.boss_attack_cooldown = 0.0
+	arena._update_boss_rival(arena.COMBAT_TICK_DELTA)
+	assert(arena.boss_telegraph_pattern == "ROOT SWEEP", "the boss should target the nearest active co-op teammate")
+	arena._update_boss_rival(1.0)
+	assert(float(coop_ally.hp) < 100.0 and arena.player_hp == 100.0, "boss telegraphs should damage the targeted AI companion independently")
+	arena._damage_combatant(coop_ally, 999.0, 0.0, 0.0, "light")
+	assert(not arena.ended and arena.player_hp > 0.0, "losing the companion should not end a co-op boss encounter")
+	arena.player_has_engaged = false
+	arena._finish_match(true)
+	assert(arena.ended and "+%d XP" % 350 in arena.message_label.text, "co-op boss victory should grant its dedicated progression reward")
+	arena._reset_match()
+	assert(arena.cooperative_boss_mode and arena.player_team.size() == 2 and arena.rival_hp == 700.0, "co-op rematch should restore the companion and boss")
+	arena.ui.get_node("ArenaModeButton").pressed.emit()
 	assert(not arena.free_for_all_mode and not arena.survival_mode and not arena.boss_challenge_mode and not arena.free_training_mode and arena.all_combatants.size() == 2, "switching back should release special-mode state and restore duel mode")
 	assert(arena.ui.get_node("ArenaModeButton").text == "MODE 1v1" and arena.rival_sprite.texture.resource_path != "res://assets/bosses/crowned-rootback.png", "cycling from training should restore the standard duel fighter")
-	print("team_arena_smoke: PASS (1v1–4v4, eight-player FFA, survival, phased boss, passive free training, 2v2 AI)")
+	print("team_arena_smoke: PASS (1v1–4v4, eight-player FFA, survival, phased boss, free training, co-op boss, 2v2 AI)")
 	arena.ambience_player.stop()
 	arena.impact_player.stop()
 	arena.queue_free()

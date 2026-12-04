@@ -54,6 +54,17 @@ func _capture() -> void:
 	await process_frame
 	var training_path := ProjectSettings.globalize_path("res://.agent/evidence/arena-free-training-1280x720.png")
 	assert(root.get_texture().get_image().save_png(training_path) == OK, "could not save free training capture")
+	arena._set_boss_challenge_mode(true)
+	arena.player.position = Vector2(155.0, 285.0)
+	arena.player_team[1].node.position = Vector2(385.0, 285.0)
+	arena.rival.position = Vector2(475.0, 294.0)
+	arena.boss_attack_cooldown = 0.0
+	arena._update_boss_rival(arena.COMBAT_TICK_DELTA)
+	arena._update_hud()
+	arena.queue_redraw()
+	await process_frame
+	var cooperative_path := ProjectSettings.globalize_path("res://.agent/evidence/arena-coop-boss-1280x720.png")
+	assert(root.get_texture().get_image().save_png(cooperative_path) == OK, "could not save cooperative boss capture")
 	arena.ambience_player.stop()
 	arena.impact_player.stop()
 	arena.queue_free()

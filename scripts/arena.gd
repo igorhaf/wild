@@ -35,6 +35,7 @@ var survival_wave_index := 0
 var survival_damage_multiplier := 1.0
 var survival_wave_pending := false
 var boss_challenge_mode := false
+var cooperative_boss_mode := false
 var free_training_mode := false
 var training_dummy_recovery_timer := 0.0
 var training_damage_total := 0.0
@@ -587,6 +588,7 @@ func _simulation_state_hash() -> String:
 		"free_for_all": free_for_all_mode,
         "survival": [survival_mode, survival_wave_index, _quantize_sim_value(survival_damage_multiplier), survival_wave_pending],
 		"boss": [boss_challenge_mode, boss_phase, boss_attack_cycle, _quantize_sim_value(boss_attack_cooldown), _quantize_sim_value(boss_telegraph_remaining), boss_telegraph_pattern, _quantize_sim_value(boss_vulnerable_timer)],
+		"cooperative_boss": cooperative_boss_mode,
 		"training": [free_training_mode, _quantize_sim_value(training_dummy_recovery_timer), _quantize_sim_value(training_damage_total), training_best_combo],
 		"cooldowns": [_quantize_sim_value(player_attack_cd), _quantize_sim_value(rival_attack_cd), _quantize_sim_value(dash_cd), _quantize_sim_value(special_cd)],
 		"hitstun": [_quantize_sim_value(player_hitstun_timer), _quantize_sim_value(rival_hitstun_timer)],
@@ -784,6 +786,7 @@ func _set_arena_team_size(requested_size: int) -> void:
 	free_for_all_mode = false
 	survival_mode = false
 	boss_challenge_mode = false
+	cooperative_boss_mode = false
 	free_training_mode = false
 	rival_team[0].id = str(arena_roster[1].id)
 	rival_team[0].max_hp = 100.0
@@ -818,6 +821,7 @@ func _set_free_for_all() -> void:
 	free_for_all_mode = true
 	survival_mode = false
 	boss_challenge_mode = false
+	cooperative_boss_mode = false
 	free_training_mode = false
 	arena_team_size = 1
 	player_team[0].team = "ffa_0"
@@ -848,6 +852,7 @@ func _set_survival_mode() -> void:
 	free_for_all_mode = false
 	survival_mode = true
 	boss_challenge_mode = false
+	cooperative_boss_mode = false
 	free_training_mode = false
 	arena_team_size = 1
 	player_team[0].team = "blue"
@@ -862,22 +867,30 @@ func _set_survival_mode() -> void:
 		controls_hint_label.visible = false
 
 
-func _set_boss_challenge_mode() -> void:
-	_reset_match()
-	for team in [player_team, rival_team]:
-		for index in range(1, team.size()):
-			var support: Dictionary = team[index]
-			(support.node as Node2D).queue_free()
-		team.resize(1)
+func _set_boss_challenge_mode(cooperative: bool = false) -> void:
+	if cooperative:
+		_set_arena_team_size(2)
+	else:
+		_reset_match()
+	if not cooperative:
+		for index in range(1, player_team.size()):
+			var ally: Dictionary = player_team[index]
+			(ally.node as Node2D).queue_free()
+		player_team.resize(1)
+	for index in range(1, rival_team.size()):
+		var support: Dictionary = rival_team[index]
+		(support.node as Node2D).queue_free()
+	rival_team.resize(1)
 	free_for_all_mode = false
 	survival_mode = false
 	boss_challenge_mode = true
+	cooperative_boss_mode = cooperative
 	free_training_mode = false
-	arena_team_size = 1
+	arena_team_size = 2 if cooperative else 1
 	player_team[0].team = "blue"
 	rival_team[0].team = "red"
 	rival_team[0].id = "crowned_rootback"
-	rival_team[0].max_hp = 520.0
+	rival_team[0].max_hp = 700.0 if cooperative else 520.0
 	rival.name = "CrownedRootback"
 	rival.position = Vector2(475.0, 294.0)
 	rival_sprite.texture = load("res://assets/bosses/crowned-rootback.png")
@@ -885,7 +898,7 @@ func _set_boss_challenge_mode() -> void:
 	rival_sprite.scale = Vector2(0.16, 0.16)
 	rival_sprite.position = Vector2(0.0, -82.0)
 	rival_sprite.flip_h = false
-	rival_hp = 520.0
+	rival_hp = float(rival_team[0].max_hp)
 	boss_phase = 1
 	boss_attack_cycle = 0
 	boss_attack_cooldown = 0.8
@@ -998,6 +1011,8 @@ func _spawn_survival_wave(wave_number: int) -> void:
 
 func _cycle_arena_team_size(button: Button) -> void:
 	if free_training_mode:
+		_set_boss_challenge_mode(true)
+	elif cooperative_boss_mode:
 		_set_arena_team_size(1)
 	elif boss_challenge_mode:
 		_set_free_training_mode()
@@ -1015,6 +1030,8 @@ func _cycle_arena_team_size(button: Button) -> void:
 func _arena_mode_label() -> String:
 	if free_training_mode:
 		return "TRAINING"
+	if cooperative_boss_mode:
+		return "CO-OP BOSS"
 	if boss_challenge_mode:
 		return "BOSS · P%d" % boss_phase
 	if survival_mode:
@@ -1616,20 +1633,28 @@ func _update_rival(delta: float) -> void:
 func _update_boss_rival(delta: float) -> void:
 	if rival_hp <= 0.0:
 		return
+	var boss_actor := _combatant_for_node(rival)
+	var target := _nearest_enemy_combatant(boss_actor, rival.position)
+	if target.is_empty():
+		return
+	var target_position := _combatant_position(target)
 	boss_attack_cooldown = maxf(0.0, boss_attack_cooldown - delta)
 	boss_vulnerable_timer = maxf(0.0, boss_vulnerable_timer - delta)
 	if boss_telegraph_remaining > 0.0:
 		boss_telegraph_remaining = maxf(0.0, boss_telegraph_remaining - delta)
 		if boss_telegraph_remaining == 0.0:
-			var distance_to_player := rival.position.distance_to(player.position)
-			var hits_player := false
+			var distance_to_target := rival.position.distance_to(target_position)
+			var hits_target := false
 			if boss_telegraph_pattern == "ROOT SWEEP":
-				hits_player = absf(rival.position.x - player.position.x) <= 184.0 and absf(rival.position.y - player.position.y) <= 54.0
+				hits_target = absf(rival.position.x - target_position.x) <= 184.0 and absf(rival.position.y - target_position.y) <= 54.0
 			else:
-				hits_player = distance_to_player <= 116.0 and player_air_height < 38.0
-			if hits_player:
+				hits_target = distance_to_target <= 116.0 and (not bool(target.primary) or player_air_height < 38.0)
+			if hits_target:
 				var boss_damage := 17.0 + float(boss_phase - 1) * 4.0
-				_damage_player(boss_damage, rival.position, 1.3, 0.38)
+				if bool(target.primary):
+					_damage_player(boss_damage, rival.position, 1.3, 0.38)
+				else:
+					_damage_combatant(target, boss_damage, 1.3, 0.38, "heavy", rival.position)
 			boss_audio_player.stream = ROOTBACK_IMPACT_AUDIO
 			boss_audio_player.play()
 			boss_vulnerable_timer = 1.15
@@ -1637,14 +1662,14 @@ func _update_boss_rival(delta: float) -> void:
 			boss_attack_cycle += 1
 			boss_telegraph_pattern = ""
 		return
-	if boss_attack_cooldown <= 0.0 and rival.position.distance_to(player.position) <= 218.0:
+	if boss_attack_cooldown <= 0.0 and rival.position.distance_to(target_position) <= 218.0:
 		boss_telegraph_pattern = "ROOT SWEEP" if boss_attack_cycle % 2 == 0 else "MOSS QUAKE"
 		boss_telegraph_remaining = 0.92 if boss_phase < 3 else 0.7
 		boss_audio_player.stream = ROOTBACK_WARNING_AUDIO
 		boss_audio_player.play()
 		return
 	if boss_vulnerable_timer <= 0.0:
-		var offset := player.position - rival.position
+		var offset := target_position - rival.position
 		if offset.length() > 142.0:
 			rival.position += offset.normalized() * (56.0 + float(boss_phase - 1) * 9.0) * delta
 		if absf(offset.x) > 2.0:
@@ -2225,7 +2250,8 @@ func _finish_match(won: bool) -> void:
 	ended = true
 	var result: Dictionary = profile_store.record_match(str(_current_fighter().id), won, player_has_engaged)
 	if boss_challenge_mode and won:
-		var boss_reward: Dictionary = profile_store.grant_xp(str(_current_fighter().id), 250)
+		var boss_reward_amount := 350 if cooperative_boss_mode else 250
+		var boss_reward: Dictionary = profile_store.grant_xp(str(_current_fighter().id), boss_reward_amount)
 		result.earned = int(result.earned) + int(boss_reward.earned)
 	var result_title := "CROWNED ROOTBACK DEFEATED" if boss_challenge_mode and won else ("ROOTBACK WINS" if boss_challenge_mode else ("SURVIVED %d WAVES" % maxi(0, survival_wave_index - 1) if survival_mode else (("YOU WIN" if won else "ELIMINATED") if free_for_all_mode else ("EMBER WINS THE BOUT" if won else "BRAMBLEBACK TAKES THE ROUND"))))
 	message_label.text = result_title + "  ·  +%d XP\nPress ENTER to rematch" % int(result.earned)
@@ -2361,7 +2387,7 @@ func _update_hud() -> void:
 	rival_bar.size.x = 260.0 * rival_team_hp / maxf(1.0, _team_max_health(rival_team))
 	player_hp_label.text = "%03d / %03d" % [int(player_team_hp), int(_team_max_health(player_team))]
 	rival_hp_label.text = "%03d / %03d" % [int(rival_team_hp), int(_team_max_health(rival_team))]
-	player_title_label.text = "SURVIVOR" if survival_mode else ("YOU" if free_for_all_mode or boss_challenge_mode or free_training_mode else _team_title(player_team))
+	player_title_label.text = "SURVIVOR" if survival_mode else ("YOU + AI" if cooperative_boss_mode else ("YOU" if free_for_all_mode or boss_challenge_mode or free_training_mode else _team_title(player_team)))
 	rival_team_label.text = "TRAINING DUMMY" if free_training_mode else ("CROWNED ROOTBACK · PHASE %d" % boss_phase if boss_challenge_mode else ("WAVE %02d · %d ENEMIES" % [survival_wave_index, _active_combatants(rival_team).size()] if survival_mode else ("RIVALS · %d / 7" % maxi(0, _active_combatants(all_combatants).size() - 1) if free_for_all_mode else _team_title(rival_team))))
 	var dense_team_layout := arena_team_size > 2 or free_for_all_mode or survival_mode or boss_challenge_mode or free_training_mode
 	loadout_label.position.y = 90.0 if dense_team_layout else 279.0

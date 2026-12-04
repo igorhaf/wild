@@ -40,7 +40,16 @@ func _run() -> void:
 	var second_training_run: Dictionary = await _run_training_scenario("training_second")
 	assert(first_training_run.log == second_training_run.log, "identical free training damage and dummy recovery should produce identical hashes")
 	assert(first_training_run.final_hash == second_training_run.final_hash, "free training final state should be reproducible")
-	print("combat_determinism_smoke: PASS (fixed 60 Hz, 90-tick 1v1-team, FFA, survival, boss and free training replays, per-tick SHA-256)")
+	var first_coop_boss_run: Dictionary = await _run_coop_boss_scenario("coop_boss_first")
+	var second_coop_boss_run: Dictionary = await _run_coop_boss_scenario("coop_boss_second")
+	if first_coop_boss_run.log != second_coop_boss_run.log:
+		for entry_index in first_coop_boss_run.log.size():
+			if first_coop_boss_run.log[entry_index] != second_coop_boss_run.log[entry_index]:
+				push_error("co-op boss replay mismatch at tick %d: %s != %s" % [entry_index, first_coop_boss_run.log[entry_index].state_hash, second_coop_boss_run.log[entry_index].state_hash])
+				break
+	assert(first_coop_boss_run.log == second_coop_boss_run.log, "identical cooperative boss simulations should produce identical hashes")
+	assert(first_coop_boss_run.final_hash == second_coop_boss_run.final_hash, "cooperative boss final state should be reproducible")
+	print("combat_determinism_smoke: PASS (fixed 60 Hz, 90-tick 1v1-team, FFA, survival, boss, training and co-op boss replays, per-tick SHA-256)")
 	quit(0)
 
 
@@ -235,6 +244,42 @@ func _run_training_scenario(suffix: String) -> Dictionary:
 		var render_steps: int = 3 if tick % 5 == 2 or tick % 5 == 4 else 2
 		for _render_step in render_steps:
 			arena._process(1.0 / 144.0)
+	var result := {"log":arena.command_log.duplicate(true), "final_hash":arena._simulation_state_hash()}
+	arena.ambience_player.stop()
+	arena.impact_player.stop()
+	arena.boss_audio_player.stop()
+	arena.queue_free()
+	await process_frame
+	await create_timer(0.25).timeout
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(profile_path))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(profile_path + ".tmp"))
+	return result
+
+
+func _run_coop_boss_scenario(suffix: String) -> Dictionary:
+	var arena = load("res://scenes/arena.tscn").instantiate()
+	var profile_path := "user://combat_determinism_%s_profile.json" % suffix
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(profile_path))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(profile_path + ".tmp"))
+	arena.profile_path = profile_path
+	arena.set_process(false)
+	arena.set_physics_process(false)
+	root.add_child(arena)
+	arena.set_process(false)
+	arena.set_physics_process(false)
+	await process_frame
+	arena._set_boss_challenge_mode(true)
+	arena.simulation_tick = 0
+	arena.command_log.clear()
+	arena.player.position = Vector2(180.0, 270.0)
+	arena.player_team[1].node.position = Vector2(355.0, 300.0)
+	arena.player_team[1].attack_cooldown = 0.6
+	arena.player_team[1].attack_windup = 0.0
+	arena.rival.position = Vector2(470.0, 285.0)
+	arena.boss_attack_cooldown = 0.3
+	for tick in 90:
+		var movement := Vector2.RIGHT if tick >= 20 and tick < 32 else Vector2.ZERO
+		arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move": movement, "run": false, "guard": tick >= 55 and tick < 68})
 	var result := {"log":arena.command_log.duplicate(true), "final_hash":arena._simulation_state_hash()}
 	arena.ambience_player.stop()
 	arena.impact_player.stop()
