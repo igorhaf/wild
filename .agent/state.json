@@ -56,7 +56,7 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "6b86b02",
+  "last_checkpoint": "140dcbf",
   "next_action": "Audit and improve AI-vs-AI side symmetry and match telemetry, then implement casual power-band pairing and competitive normalization using an explicit capacity budget and a warned unnormalized free mode. Keep the current local four-entrant tournament unranked until dimensions, fusions and skill outcomes are measured. Continue all remaining arena modes, bosses, network, RPG, world, NPCs, community and PC build criteria.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
