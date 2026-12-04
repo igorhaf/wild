@@ -1,0 +1,25 @@
+{
+  "generator": "tools/generate_audio.py",
+  "generator_sha256": "567ef60489f2a54d9c19767cd65c5483b80dee91ea789de790c0b5597ef4a9c8",
+  "version": "1.0",
+  "date": "2026-12-03",
+  "sample_rate_hz": 22050,
+  "channels": 1,
+  "format": "PCM signed 16-bit WAV",
+  "assets": [
+    {
+      "path": "assets/audio/arena_ambience.wav",
+      "role": "looping ambient music bed",
+      "sha256": "53981a997c6ebb8f42ae3ba92ae7c574ae051097a20bc59dccb1f7d903944f57",
+      "size_bytes": 352844,
+      "source": "deterministic local synthesis; no external sample"
+    },
+    {
+      "path": "assets/audio/creature_impact.wav",
+      "role": "combat impact sound",
+      "sha256": "fa639ccb5e2be489d8054199e16514ae1c94ccff1ea77e08b08bbc049cbd0874",
+      "size_bytes": 12392,
+      "source": "deterministic local synthesis; no external sample"
+    }
+  ]
+}

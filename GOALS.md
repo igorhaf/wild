@@ -5,6 +5,7 @@ Existe um único Goal persistente ativo: concluir Anima Wilds 1.0 segundo `PROJE
 ## Estado
 
 - Goal nativo Codex: ativo.
-- Fase: 0 — Fundação.
-- Próximo marco: scaffold reproduzível do Godot 4 e protótipo inicial de arena.
+- Identificador nativo da thread: `01a23e5c-67fe-7a61-b23f-4db0c543bf17`.
+- Fase: 1 — Arena jogável (em andamento; fundação local preparada).
+- Próximo marco: consolidar combate/controles e alcançar a fatia vertical artística da arena.
 - Não marcar como concluído enquanto os critérios finais da especificação não estiverem verificados.

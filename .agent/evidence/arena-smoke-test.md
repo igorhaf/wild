@@ -1,0 +1,41 @@
+# Evidência — fundação e arena inicial
+
+- Data: 2026-12-03.
+- Godot: `4.6.1.stable.official.14d19694e`.
+- Ambiente: Ubuntu 24.04.4 LTS, x86_64; AMD Ryzen 5 PRO 5675U with Radeon Graphics (12 CPUs); AMD Radeon Graphics via Mesa 25.2.8; RAM reportada pelo sistema: 11 GiB total.
+- Templates encontrados: Linux x86_64 release e Windows x86_64 release do Godot 4.6.1.
+
+## Comandos e resultados
+
+| Comando/atividade | Resultado |
+| --- | --- |
+| `godot --headless --editor --path . --quit` | PASS — projeto e recursos importados sem erros. |
+| `godot --headless --path . --script res://tests/arena_smoke.gd` | PASS — combatentes, aproximação da IA, esquiva, ataque fora de alcance, golpe, habilidade, fim da rodada e revanche. Encerramento limpo. |
+| `python3 tools/validate_assets.py` | PASS — hashes do PNG-fonte, pipeline, quatro sprites e dois recursos de áudio. |
+| `make test` | PASS — importação, smoke test e auditoria de recursos; exit code 0. |
+| Regerar arte e áudio localmente | PASS — nove fontes/derivações/manifests verificados novamente; todos permaneceram byte a byte iguais. |
+| Capturas com Godot/OpenGL em X11 | PASS — 960×540, 1280×720 e 1920×1080; arquivos inspecionados visualmente. |
+
+## Capturas
+
+| Resolução | Arquivo | SHA-256 |
+| --- | --- | --- |
+| 960×540 | `arena-960x540.png` | `fcbc16a061c7113555091490221f697b995f6e60c9b50dc0d6f888974f34ff50` |
+| 1280×720 | `arena-1280x720.png` | `7e331987f56abf1dcdf99fd5299d11d4657edb0f809b2ec24a47a61bf1685329` |
+| 1920×1080 | `arena-1920x1080.png` | `2ea970a05ca7396e822f2ac89bb0d0c34aaa9d23b9013360e08e2af0fdf303f7` |
+
+As imagens confirmam legibilidade do HUD e silhuetas distintas nos três tamanhos testados. A arena e animações ainda são uma fatia inicial, não o acabamento final requerido.
+
+## Recursos artísticos e sonoros
+
+- PNG-base original: `assets/art/concepts/creature-quartet-source.png`, 1254×1254 RGBA, SHA-256 `2021d9950545b112fdc5aa5bff2829653cd97482e89ce22d0a0711251856e3e9`.
+- Quatro sprites-base: ember fox, moss badger, river otter e amber beetle. A raposa e o texugo estão integrados à arena.
+- Dois WAVs sintetizados e reproduzíveis localmente: ambiência em loop e impacto de combate.
+- Modelo exato da ferramenta de imagem não foi informado pela resposta do gerador; proveniência e prompt estão persistidos ao lado da arte.
+
+## Limitações e status
+
+- Nenhum benchmark de 60 FPS, memória de sessão prolongada, capacidade de servidor ou multiplayer foi executado.
+- O encerramento imediato usado pelo modo de captura de vídeo escreve um aviso de stream de áudio ainda referenciado. O smoke test, que libera os players e aguarda a mistura de áudio, encerra limpo; o aviso da captura não é tratado como prova de limpeza de shutdown normal.
+- Combate ainda sem sistema de hitboxes/colisões dedicado, animações por estado, progressão, classes, evoluções ou fusões integradas.
+- Gate 01 continua em progresso até validar builds reproduzíveis num ambiente limpo; Gate 02 está em progresso. Nenhum outro gate foi aprovado.

@@ -1,0 +1,2 @@
+# Required only to split the stored transparent PNG sprite sheet.
+Pillow==10.2.0

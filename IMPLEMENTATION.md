@@ -1,10 +1,11 @@
 # Implementação
 
-## Estado inicial
+## Fatia inicial — arena local
 
-- Projeto recém-inicializado; não havia código de jogo preexistente.
-- `PROJECT_SPEC.md` contém a especificação recebida integralmente.
-- Godot 4 deve ser detectado e sua versão registrada antes de criar o projeto.
-- Próxima unidade: bootstrap mínimo reproduzível e primeira cena da arena.
+- Godot 4.6.1; projeto 2D com viewport virtual 640×360.
+- Arena local com Fox Cinderpaw e Badger Brambleback; arte-base acompanhada e separável com script determinístico.
+- Movimento WASD/setas, esquiva com Shift, golpe com Espaço, Solar Burst com E, IA de aproximação/ataque, vida, efeitos, revanche e áudio sintetizado localmente.
+- Cobertura automatizada inicial em `tests/arena_smoke.gd`.
+- Ainda não é a fatia vertical completa do Goal: faltam evolução, classes e fusões integradas, animação por estados, colisões formais e inspeção audiovisual ampla.
 
 Detalhes, comandos e hashes aprovados serão adicionados conforme cada unidade termina.

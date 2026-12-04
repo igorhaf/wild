@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+"""Check generated creature assets against their recorded provenance."""
+
+import hashlib
+import json
+from pathlib import Path
+
+from PIL import Image
+
+
+ROOT = Path(__file__).resolve().parents[1]
+PROVENANCE = ROOT / "assets/art/creature-quartet.provenance.json"
+
+
+def sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as source:
+        for block in iter(lambda: source.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def main() -> None:
+    data = json.loads(PROVENANCE.read_text())
+    source = ROOT / data["source_file"]
+    assert sha256(source) == data["source_sha256"], "source art hash differs from provenance"
+    assert sha256(ROOT / "tools/split_creature_sheet.py") == data["generator_sha256"], "art pipeline hash differs from provenance"
+    for asset in data["derivatives"]:
+        path = ROOT / asset["path"]
+        image = Image.open(path)
+        assert image.mode == "RGBA", f"{asset['path']} must preserve alpha"
+        assert image.size == tuple(asset["size"]), f"{asset['path']} dimensions changed"
+        assert image.getchannel("A").getbbox(), f"{asset['path']} is fully transparent"
+        assert sha256(path) == asset["sha256"], f"{asset['path']} hash differs from provenance"
+    audio = json.loads((ROOT / "assets/audio/manifest.json").read_text())
+    assert sha256(ROOT / "tools/generate_audio.py") == audio["generator_sha256"], "audio pipeline hash differs from manifest"
+    for asset in audio["assets"]:
+        path = ROOT / asset["path"]
+        assert sha256(path) == asset["sha256"], f"{asset['path']} hash differs from manifest"
+    print(f"validate_assets: PASS ({len(data['derivatives'])} creature sprites, two audio assets, source and pipeline hashes)")
+
+
+if __name__ == "__main__":
+    main()
