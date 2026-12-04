@@ -36,7 +36,11 @@ func _run() -> void:
 	var second_boss_run: Dictionary = await _run_boss_scenario("boss_second")
 	assert(first_boss_run.log == second_boss_run.log, "identical boss challenge simulations should produce identical hashes")
 	assert(first_boss_run.final_hash == second_boss_run.final_hash, "boss challenge final state should be reproducible")
-	print("combat_determinism_smoke: PASS (fixed 60 Hz, 90-tick 1v1-team, FFA, survival and boss replays, per-tick SHA-256)")
+	var first_training_run: Dictionary = await _run_training_scenario("training_first")
+	var second_training_run: Dictionary = await _run_training_scenario("training_second")
+	assert(first_training_run.log == second_training_run.log, "identical free training damage and dummy recovery should produce identical hashes")
+	assert(first_training_run.final_hash == second_training_run.final_hash, "free training final state should be reproducible")
+	print("combat_determinism_smoke: PASS (fixed 60 Hz, 90-tick 1v1-team, FFA, survival, boss and free training replays, per-tick SHA-256)")
 	quit(0)
 
 
@@ -200,6 +204,41 @@ func _run_boss_scenario(suffix: String) -> Dictionary:
 	var result := {"log":arena.command_log.duplicate(true), "final_hash":arena._simulation_state_hash()}
 	arena.ambience_player.stop()
 	arena.impact_player.stop()
+	arena.queue_free()
+	await process_frame
+	await create_timer(0.25).timeout
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(profile_path))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(profile_path + ".tmp"))
+	return result
+
+
+func _run_training_scenario(suffix: String) -> Dictionary:
+	var arena = load("res://scenes/arena.tscn").instantiate()
+	var profile_path := "user://combat_determinism_%s_profile.json" % suffix
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(profile_path))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(profile_path + ".tmp"))
+	arena.profile_path = profile_path
+	root.add_child(arena)
+	await process_frame
+	arena.set_process(false)
+	arena.set_physics_process(false)
+	arena._set_free_training_mode()
+	arena.simulation_tick = 0
+	arena.command_log.clear()
+	arena.player.position = Vector2(225.0, 270.0)
+	arena.rival.position = Vector2(385.0, 270.0)
+	for tick in 90:
+		if tick == 10 or tick == 11:
+			arena._damage_rival(50.0, 0.0)
+		var movement := Vector2.RIGHT if tick >= 25 and tick < 38 else Vector2.ZERO
+		arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move": movement, "run": false, "guard": false})
+		var render_steps: int = 3 if tick % 5 == 2 or tick % 5 == 4 else 2
+		for _render_step in render_steps:
+			arena._process(1.0 / 144.0)
+	var result := {"log":arena.command_log.duplicate(true), "final_hash":arena._simulation_state_hash()}
+	arena.ambience_player.stop()
+	arena.impact_player.stop()
+	arena.boss_audio_player.stop()
 	arena.queue_free()
 	await process_frame
 	await create_timer(0.25).timeout

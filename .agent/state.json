@@ -38,7 +38,8 @@
     "arena.local_team_sizes",
     "arena.free_for_all_eight",
     "arena.survival_waves",
-    "arena.crowned_rootback_boss_slice"
+    "arena.crowned_rootback_boss_slice",
+    "arena.free_training"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -52,7 +53,7 @@
     "Pillow 10.2.0 for sprite separation"
   ],
   "last_checkpoint": "fdf0811",
-  "next_action": "Continue arena.multifighter_modes with free training, then tournament/co-op/arena rule variants as scoped units. The specification still requires at least 16 original bosses, so build the remaining 15 plus exploration and cooperative encounters; then continue all phases and gates.",
+  "next_action": "Continue arena.multifighter_modes with tournaments and cooperative/competitive arena rule variants as scoped units. The specification still requires at least 16 original bosses, so add 15 more plus exploration and cooperative encounters; then continue all phases and acceptance gates.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -76,7 +77,8 @@
     "make test after selectable local 1v1, 2v2, 3v3 and 4v4 team sizes, dynamic rebuild/reset and HUD scaling",
     "make test after adding eight-participant free-for-all, individual targets/knockouts, generic special effects, survivor victory and deterministic FFA replay",
     "make test after survival waves, carry-over health, scaling enemies, wave-one rematch, and deterministic 90-tick replay coverage",
-    "make test after first original Crowned Rootback boss, three phases, telegraphs, vulnerability, synthesized boss audio, XP reward and deterministic 90-tick replay"
+    "make test after first original Crowned Rootback boss, three phases, telegraphs, vulnerability, synthesized boss audio, XP reward and deterministic 90-tick replay",
+    "make test after free training passive dummy, no-damage loop, recovery timer, damage/combo HUD, Enter reset and deterministic 90-tick replay"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -127,7 +129,10 @@
     "combat_determinism_smoke: two identical 90-tick boss challenge runs produced equal tick logs and final hashes",
     "validate_assets: Crowned Rootback RGBA provenance plus deterministic rootback warning/impact WAV hashes passed",
     "make test after first arena boss: all Godot smokes, import, asset and content validators passed",
-    "final make test rerun after correcting FFA rival count and boss telegraph direction: all gameplay, deterministic, asset/provenance and content checks passed"
+    "final make test rerun after correcting FFA rival count and boss telegraph direction: all gameplay, deterministic, asset/provenance and content checks passed",
+    "team_arena_smoke: free training transition, passive dummy, player invulnerability, recovery, damage metrics, Enter reset and return to duel",
+    "combat_determinism_smoke: two identical 90-tick free training runs with dummy damage and recovery produced equal logs and final hashes",
+    "make test after free training: all gameplay smokes, Godot import, asset/provenance and content validators passed"
   ],
   "tests_failed": [
     "Transient GDScript type inference errors, canonical fusion-name key mismatch, evolution level mismatch and autoload identifier resolution in --script were corrected; all final make test checks passed.",
@@ -141,7 +146,8 @@
     "FFA smoke initially needed an explicit float annotation for inferred target HP; the type was annotated, focused team/replay tests passed, then the full make test passed.",
     "A focused survival assertion exposed wave creation being delayed by hitstop; pending waves now spawn at the next tick boundary even during hitstop, then focused and full make test reruns passed.",
     "The new boss PNG was not yet imported when the first direct script smoke ran; Godot import was executed before the focused/full suite, after which boss load and test passed.",
-    "Visual review found the first boss sweep overlay facing away from the player and FFA counting the player as a rival; overlay direction and count were corrected, screenshot reviewed, and focused/full tests passed."
+    "Visual review found the first boss sweep overlay facing away from the player and FFA counting the player as a rival; overlay direction and count were corrected, screenshot reviewed, and focused/full tests passed.",
+    "A focused training recovery check exposed floating-point residual around the one-second timer; recovery now clamps at 0.001 s and the focused/full suite passed."
   ],
   "evidence": [
     ".agent/evidence/arena-smoke-test.md",
@@ -213,7 +219,10 @@
     ".agent/evidence/boss-challenge-smoke.md",
     ".agent/evidence/arena-boss-crowned-rootback-phase-1-1280x720.png",
     ".agent/checkpoints/0014-crowned-rootback-boss.md",
-    "assets/bosses/provenance.json"
+    "assets/bosses/provenance.json",
+    ".agent/evidence/free-training-smoke.md",
+    ".agent/evidence/arena-free-training-1280x720.png",
+    ".agent/checkpoints/0015-free-training.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -227,7 +236,8 @@
     "Control mappings and panel are covered with synthesized inputs and OpenGL capture; physical controller compatibility across device models is not verified.",
     "Hitstop/knockdown/recovery values have focused deterministic smoke coverage, but competitive balance, multiplayer synchronization and production animation/audio still require work.",
     "Survival waves currently scale enemy health and damage with fixed prototype curves; there is no boss, difficulty selection, wave cap, exclusive reward or balance validation.",
-    "Crowned Rootback is the first of at least 16 required original bosses; 15 bosses, exploration bosses and cooperative encounters remain."
+    "Crowned Rootback is the first of at least 16 required original bosses; 15 bosses, exploration bosses and cooperative encounters remain.",
+    "Free training is a first local practice slice; configurable dummy behavior, frame data, hitbox visualization, combo trials and training replay tools remain absent."
   ],
   "blockers": [],
   "content_version": "0.1.0",
@@ -281,6 +291,7 @@
     "assets/bosses/crowned-rootback.png": "a4bc7af0c3bf9845c94eab3c5df5589792fb83ef0ca2402ba0b22518610a990a",
     "assets/audio/rootback_warning.wav": "ede6da4785cf7e3954eabfbb131f5bea26cae5417b09d135dd823c7b79818ddc",
     "assets/audio/rootback_impact.wav": "91aa1eb2a62bb093f2a795db965e2d6dee7a0a2614177c55f122b7a07d1ddba1",
-    ".agent/evidence/arena-boss-crowned-rootback-phase-1-1280x720.png": "debc911454abc362eba497bcacb2466738db91747028b31a2ba100dfc4a25c97"
+    ".agent/evidence/arena-boss-crowned-rootback-phase-1-1280x720.png": "e99e99bb0e97d4d08f83591fa69b7638741dbbb41d7e222ff3e567c5792d3aca",
+    ".agent/evidence/arena-free-training-1280x720.png": "0d09a84770ae3ece1336598b9c9a9d1eb4b7645f47233f9d2dffc7997649e98b"
   }
 }

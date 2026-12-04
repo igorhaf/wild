@@ -35,6 +35,10 @@ var survival_wave_index := 0
 var survival_damage_multiplier := 1.0
 var survival_wave_pending := false
 var boss_challenge_mode := false
+var free_training_mode := false
+var training_dummy_recovery_timer := 0.0
+var training_damage_total := 0.0
+var training_best_combo := 0
 var boss_phase := 1
 var boss_attack_cycle := 0
 var boss_attack_cooldown := 1.0
@@ -458,6 +462,8 @@ func _process(delta: float) -> void:
 
 func _simulate_tick(delta: float, input_snapshot: Dictionary) -> void:
 	simulation_tick += 1
+	if free_training_mode:
+		_update_training_dummy(delta)
 	if survival_wave_pending and not ended:
 		_spawn_survival_wave(survival_wave_index + 1)
 	player_input_direction = input_snapshot.get("move", Vector2.ZERO)
@@ -563,6 +569,8 @@ func _consume_combat_commands() -> Array[Dictionary]:
 			"rematch":
 				if ended:
 					_reset_match()
+				elif free_training_mode:
+					_reset_training_session()
 	return consumed
 
 
@@ -579,6 +587,7 @@ func _simulation_state_hash() -> String:
 		"free_for_all": free_for_all_mode,
         "survival": [survival_mode, survival_wave_index, _quantize_sim_value(survival_damage_multiplier), survival_wave_pending],
 		"boss": [boss_challenge_mode, boss_phase, boss_attack_cycle, _quantize_sim_value(boss_attack_cooldown), _quantize_sim_value(boss_telegraph_remaining), boss_telegraph_pattern, _quantize_sim_value(boss_vulnerable_timer)],
+		"training": [free_training_mode, _quantize_sim_value(training_dummy_recovery_timer), _quantize_sim_value(training_damage_total), training_best_combo],
 		"cooldowns": [_quantize_sim_value(player_attack_cd), _quantize_sim_value(rival_attack_cd), _quantize_sim_value(dash_cd), _quantize_sim_value(special_cd)],
 		"hitstun": [_quantize_sim_value(player_hitstun_timer), _quantize_sim_value(rival_hitstun_timer)],
 		"combo": [player_combo_step, player_attack_connected, _quantize_sim_value(player_attack_damage_scale)],
@@ -708,7 +717,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_queue_combat_command({"action": "jump"})
 	elif event.is_action_pressed("exploration", false, false) and not ended:
 		get_tree().change_scene_to_file("res://scenes/exploration.tscn")
-	elif event.is_action_pressed("rematch", false, false) and ended:
+	elif event.is_action_pressed("rematch", false, false) and (ended or free_training_mode):
 		_queue_combat_command({"action": "rematch"})
 
 
@@ -764,7 +773,7 @@ func _populate_team_supports() -> void:
 
 func _set_arena_team_size(requested_size: int) -> void:
 	var new_size := clampi(requested_size, 1, 4)
-	if new_size == arena_team_size and not free_for_all_mode and not survival_mode and not boss_challenge_mode:
+	if new_size == arena_team_size and not free_for_all_mode and not survival_mode and not boss_challenge_mode and not free_training_mode:
 		return
 	_reset_match()
 	for team in [player_team, rival_team]:
@@ -775,6 +784,7 @@ func _set_arena_team_size(requested_size: int) -> void:
 	free_for_all_mode = false
 	survival_mode = false
 	boss_challenge_mode = false
+	free_training_mode = false
 	rival_team[0].id = str(arena_roster[1].id)
 	rival_team[0].max_hp = 100.0
 	rival.name = "Brambleback"
@@ -782,6 +792,7 @@ func _set_arena_team_size(requested_size: int) -> void:
 	rival_sprite.hframes = 4 if arena_roster[1].has("idle_animation") else 1
 	rival_sprite.scale = Vector2(0.24, 0.24)
 	rival_sprite.position = Vector2(0.0, -52.0)
+	rival_sprite.flip_h = true
 	arena_team_size = new_size
 	player_team[0].team = "blue"
 	rival_team[0].team = "red"
@@ -807,6 +818,7 @@ func _set_free_for_all() -> void:
 	free_for_all_mode = true
 	survival_mode = false
 	boss_challenge_mode = false
+	free_training_mode = false
 	arena_team_size = 1
 	player_team[0].team = "ffa_0"
 	rival_team[0].team = "ffa_1"
@@ -836,6 +848,7 @@ func _set_survival_mode() -> void:
 	free_for_all_mode = false
 	survival_mode = true
 	boss_challenge_mode = false
+	free_training_mode = false
 	arena_team_size = 1
 	player_team[0].team = "blue"
 	rival_team[0].team = "red"
@@ -859,6 +872,7 @@ func _set_boss_challenge_mode() -> void:
 	free_for_all_mode = false
 	survival_mode = false
 	boss_challenge_mode = true
+	free_training_mode = false
 	arena_team_size = 1
 	player_team[0].team = "blue"
 	rival_team[0].team = "red"
@@ -886,6 +900,63 @@ func _set_boss_challenge_mode() -> void:
 		mode_button.text = _arena_mode_label()
 	if is_instance_valid(controls_hint_label):
 		controls_hint_label.visible = false
+
+
+func _set_free_training_mode() -> void:
+	_set_arena_team_size(1)
+	free_training_mode = true
+	training_dummy_recovery_timer = 0.0
+	training_damage_total = 0.0
+	training_best_combo = 0
+	rival.position = Vector2(470.0, 270.0)
+	rival_hp = float(rival_team[0].max_hp)
+	_update_hud()
+	queue_redraw()
+	var mode_button := ui.get_node_or_null("ArenaModeButton") as Button
+	if mode_button != null:
+		mode_button.text = _arena_mode_label()
+	if is_instance_valid(controls_hint_label):
+		controls_hint_label.visible = false
+
+
+func _update_training_dummy(delta: float) -> void:
+	if training_dummy_recovery_timer <= 0.0:
+		return
+	training_dummy_recovery_timer = maxf(0.0, training_dummy_recovery_timer - delta)
+	if training_dummy_recovery_timer <= 0.001:
+		training_dummy_recovery_timer = 0.0
+		rival_hp = float(rival_team[0].max_hp)
+		rival_sprite.modulate = Color.WHITE
+		rival_knockdown_timer = 0.0
+		rival_recovery_invulnerability_timer = 0.0
+		_update_hud()
+
+
+func _reset_training_session() -> void:
+	player_hp = 100.0
+	rival_hp = float(rival_team[0].max_hp)
+	player_has_engaged = false
+	hitstop_ticks_remaining = 0
+	player_attack_cd = 0.0
+	player_attack_flash = 0.0
+	player_attack_pending = false
+	player_special_pending = false
+	special_flash = 0.0
+	special_cd = 0.0
+	dash_cd = 0.0
+	training_dummy_recovery_timer = 0.0
+	training_damage_total = 0.0
+	training_best_combo = 0
+	player_status_timers.clear()
+	rival_status_timers.clear()
+	player_combo_step = 0
+	player_attack_connected = false
+	rival_knockdown_timer = 0.0
+	rival_recovery_invulnerability_timer = 0.0
+	player.position = Vector2(190.0, 270.0)
+	rival.position = Vector2(470.0, 270.0)
+	rival_sprite.modulate = Color.WHITE
+	_update_hud()
 
 
 func _spawn_survival_wave(wave_number: int) -> void:
@@ -926,8 +997,10 @@ func _spawn_survival_wave(wave_number: int) -> void:
 
 
 func _cycle_arena_team_size(button: Button) -> void:
-	if boss_challenge_mode:
+	if free_training_mode:
 		_set_arena_team_size(1)
+	elif boss_challenge_mode:
+		_set_free_training_mode()
 	elif survival_mode:
 		_set_boss_challenge_mode()
 	elif free_for_all_mode:
@@ -940,6 +1013,8 @@ func _cycle_arena_team_size(button: Button) -> void:
 
 
 func _arena_mode_label() -> String:
+	if free_training_mode:
+		return "TRAINING"
 	if boss_challenge_mode:
 		return "BOSS · P%d" % boss_phase
 	if survival_mode:
@@ -1056,6 +1131,8 @@ func _team_max_health(team: Array[Dictionary]) -> float:
 
 func _evaluate_match_end() -> void:
 	if ended:
+		return
+	if free_training_mode:
 		return
 	if survival_mode:
 		if player_hp <= 0.0:
@@ -1233,7 +1310,7 @@ func _create_hud() -> void:
 	boss_warning_label = Label.new()
 	boss_warning_label.name = "BossWarning"
 	boss_warning_label.position = Vector2(190.0, 116.0)
-	boss_warning_label.size = Vector2(260.0, 24.0)
+	boss_warning_label.size = Vector2(320.0, 24.0)
 	boss_warning_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	boss_warning_label.add_theme_color_override("font_color", Color("#fff0c2"))
 	boss_warning_label.add_theme_color_override("font_shadow_color", Color("#152337"))
@@ -1497,6 +1574,8 @@ func _tick_player_jump(delta: float) -> void:
 
 
 func _update_rival(delta: float) -> void:
+	if free_training_mode:
+		return
 	if boss_challenge_mode:
 		_update_boss_rival(delta)
 		return
@@ -1824,6 +1903,8 @@ func _resolve_player_melee_impact() -> void:
 			target = combatant
 	if not target.is_empty():
 		player_attack_connected = true
+		if free_training_mode:
+			training_best_combo = maxi(training_best_combo, player_combo_step + 1)
 		var combo_profile: Dictionary = _current_fighter().combo_profile
 		var hitstun := float(combo_profile.hitstun) * player_attack_damage_scale * (1.2 if player_attack_heavy else 1.0)
 		var aerial_multiplier := 1.15 if is_aerial else 1.0
@@ -2050,6 +2131,8 @@ func _update_player_appearance() -> void:
 func _damage_rival(amount: float, knockback: float, hitstun: float = 0.16, impact_kind: String = "light") -> void:
 	if rival_hp <= 0.0:
 		return
+	if free_training_mode and training_dummy_recovery_timer > 0.0:
+		return
 	if rival_knockdown_timer > 0.0 or rival_recovery_invulnerability_timer > 0.0:
 		return
 	if boss_challenge_mode:
@@ -2064,11 +2147,13 @@ func _damage_rival(amount: float, knockback: float, hitstun: float = 0.16, impac
 	if boss_challenge_mode:
 		var boss_hp_ratio := rival_hp / maxf(1.0, float(rival_team[0].max_hp))
 		boss_phase = 3 if boss_hp_ratio <= 0.35 else (2 if boss_hp_ratio <= 0.68 else 1)
+	if free_training_mode:
+		training_damage_total += amount
 	rival_hit_flash = 0.18
 	rival_hit_elapsed = 0.0
 	rival_hitstun_timer = maxf(rival_hitstun_timer, hitstun)
 	_apply_hitstop(impact_kind)
-	if boss_challenge_mode:
+	if boss_challenge_mode or free_training_mode:
 		rival_stagger_meter = 0.0
 	else:
 		_add_stagger("rival", amount)
@@ -2077,10 +2162,15 @@ func _damage_rival(amount: float, knockback: float, hitstun: float = 0.16, impac
 		rival_attack_flash = 0.0
 	_play_impact()
 	rival.position.x = clampf(rival.position.x + player_facing * 18.0 * knockback, ARENA_RECT.position.x + 25.0, ARENA_RECT.end.x - 25.0)
+	if free_training_mode and rival_hp <= 0.0:
+		training_dummy_recovery_timer = 1.0
+		rival_sprite.modulate = Color("#76787c")
 	_evaluate_match_end()
 
 
 func _damage_player(amount: float, source_position: Vector2 = Vector2.INF, knockback: float = 0.0, source_hitstun: float = -1.0) -> void:
+	if free_training_mode:
+		return
 	if player_hp <= 0.0:
 		return
 	if dash_invulnerability_timer > 0.0 or player_knockdown_timer > 0.0 or player_recovery_invulnerability_timer > 0.0:
@@ -2271,9 +2361,9 @@ func _update_hud() -> void:
 	rival_bar.size.x = 260.0 * rival_team_hp / maxf(1.0, _team_max_health(rival_team))
 	player_hp_label.text = "%03d / %03d" % [int(player_team_hp), int(_team_max_health(player_team))]
 	rival_hp_label.text = "%03d / %03d" % [int(rival_team_hp), int(_team_max_health(rival_team))]
-	player_title_label.text = "SURVIVOR" if survival_mode else ("YOU" if free_for_all_mode or boss_challenge_mode else _team_title(player_team))
-	rival_team_label.text = "CROWNED ROOTBACK · PHASE %d" % boss_phase if boss_challenge_mode else ("WAVE %02d · %d ENEMIES" % [survival_wave_index, _active_combatants(rival_team).size()] if survival_mode else ("RIVALS · %d / 7" % maxi(0, _active_combatants(all_combatants).size() - 1) if free_for_all_mode else _team_title(rival_team)))
-	var dense_team_layout := arena_team_size > 2 or free_for_all_mode or survival_mode or boss_challenge_mode
+	player_title_label.text = "SURVIVOR" if survival_mode else ("YOU" if free_for_all_mode or boss_challenge_mode or free_training_mode else _team_title(player_team))
+	rival_team_label.text = "TRAINING DUMMY" if free_training_mode else ("CROWNED ROOTBACK · PHASE %d" % boss_phase if boss_challenge_mode else ("WAVE %02d · %d ENEMIES" % [survival_wave_index, _active_combatants(rival_team).size()] if survival_mode else ("RIVALS · %d / 7" % maxi(0, _active_combatants(all_combatants).size() - 1) if free_for_all_mode else _team_title(rival_team))))
+	var dense_team_layout := arena_team_size > 2 or free_for_all_mode or survival_mode or boss_challenge_mode or free_training_mode
 	loadout_label.position.y = 90.0 if dense_team_layout else 279.0
 	loadout_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if dense_team_layout else HORIZONTAL_ALIGNMENT_CENTER
 	cooldown_label.position.y = 300.0
@@ -2296,8 +2386,11 @@ func _update_hud() -> void:
 	if mode_button != null:
 		mode_button.text = _arena_mode_label()
 	if is_instance_valid(boss_warning_label):
-		boss_warning_label.visible = boss_challenge_mode and boss_telegraph_remaining > 0.0
-		if boss_warning_label.visible:
+		boss_warning_label.visible = (boss_challenge_mode and boss_telegraph_remaining > 0.0) or free_training_mode
+		if free_training_mode:
+			var dummy_state := "RESET %.1fs" % training_dummy_recovery_timer if training_dummy_recovery_timer > 0.0 else "ENTER RESET"
+			boss_warning_label.text = "DAMAGE %04d  ·  BEST COMBO %02d  ·  %s" % [int(training_damage_total), training_best_combo, dummy_state]
+		elif boss_warning_label.visible:
 			boss_warning_label.text = "%s  ·  DODGE OR INTERRUPT" % boss_telegraph_pattern
 	if combo_label != null:
 		combo_label.visible = player_combo_step > 0 and player_attack_flash > 0.0

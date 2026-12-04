@@ -459,7 +459,7 @@
         "tools/validate_content.py"
       ],
       "acceptance": "Replace hard-coded player/rival references with deterministic fighter/team collections and deliver a playable local 2v2 prototype with independent targeting, movement, attacks, hitboxes, team knockout and rematch coverage. This is the foundation for the full specified mode matrix, not approval of it.",
-      "evidence": ".agent/evidence/team-arena-smoke.md; .agent/evidence/local-team-sizes.md; .agent/evidence/free-for-all-smoke.md; .agent/evidence/survival-waves-smoke.md; .agent/evidence/boss-challenge-smoke.md (verified subunits; full mode matrix remains open)"
+      "evidence": ".agent/evidence/team-arena-smoke.md; .agent/evidence/local-team-sizes.md; .agent/evidence/free-for-all-smoke.md; .agent/evidence/survival-waves-smoke.md; .agent/evidence/boss-challenge-smoke.md (verified subunits; full mode matrix remains open); .agent/evidence/free-training-smoke.md (verified subunit; full mode matrix remains open)"
     },
     {
       "id": "arena.free_for_all_eight",
@@ -510,6 +510,21 @@
       ],
       "acceptance": "The first original local arena boss has unique animal anatomy/art, multiple phases, telegraphed patterns, exploitable weakness, custom effects/audio, reward, deterministic tests and inspected capture; this subunit does not satisfy the specification requirement for 16 bosses or cooperation.",
       "evidence": ".agent/evidence/boss-challenge-smoke.md"
+    },
+    {
+      "id": "arena.free_training",
+      "status": "complete",
+      "depends_on": [
+        "arena.crowned_rootback_boss_slice"
+      ],
+      "files": [
+        "scripts/arena.gd",
+        "tests/team_arena_smoke.gd",
+        "tests/combat_determinism_smoke.gd",
+        "tools/capture_team_arena.gd"
+      ],
+      "acceptance": "Free training is a no-damage local session with passive animal dummy, recorded damage/best combo, automatic target recovery and session reset, with deterministic smoke and reviewed capture; advanced lab tools remain required by the full specification.",
+      "evidence": ".agent/evidence/free-training-smoke.md"
     },
     {
       "id": "arena.local_team_sizes",

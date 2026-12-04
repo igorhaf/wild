@@ -22,7 +22,7 @@ Escopo: `arena.crowned_rootback_boss_slice`, subunidade de `arena.multifighter_m
 ## Inspeção visual
 
 - Captura OpenGL via `xvfb-run -a godot --path . --script res://tools/capture_team_arena.gd`, 1280×720: `arena-boss-crowned-rootback-phase-1-1280x720.png`.
-- SHA-256 da captura: `debc911454abc362eba497bcacb2466738db91747028b31a2ba100dfc4a25c97`.
+- SHA-256 da captura: `e99e99bb0e97d4d08f83591fa69b7638741dbbb41d7e222ff3e567c5792d3aca`.
 - Sprite: SHA-256 `a4bc7af0c3bf9845c94eab3c5df5589792fb83ef0ca2402ba0b22518610a990a`.
 - Áudios: warning `ede6da4785cf7e3954eabfbb131f5bea26cae5417b09d135dd823c7b79818ddc`; impact `91aa1eb2a62bb093f2a795db965e2d6dee7a0a2614177c55f122b7a07d1ddba1`.
 - Revisados identidade animal, escala maior que o elenco comum, legibilidade do Root Sweep, nome do ataque e HUD de vida/fase.

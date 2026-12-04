@@ -44,6 +44,16 @@ func _capture() -> void:
 	await process_frame
 	var boss_path := ProjectSettings.globalize_path("res://.agent/evidence/arena-boss-crowned-rootback-phase-1-1280x720.png")
 	assert(root.get_texture().get_image().save_png(boss_path) == OK, "could not save boss challenge capture")
+	arena._set_free_training_mode()
+	arena.player.position = Vector2(195.0, 285.0)
+	arena.rival.position = Vector2(330.0, 285.0)
+	arena.training_damage_total = 428.0
+	arena.training_best_combo = 3
+	arena._update_hud()
+	arena.queue_redraw()
+	await process_frame
+	var training_path := ProjectSettings.globalize_path("res://.agent/evidence/arena-free-training-1280x720.png")
+	assert(root.get_texture().get_image().save_png(training_path) == OK, "could not save free training capture")
 	arena.ambience_player.stop()
 	arena.impact_player.stop()
 	arena.queue_free()
