@@ -1,5 +1,7 @@
 extends Node2D
 
+enum FighterAnim { IDLE, MOVE, ATTACK, DASH, HIT, KNOCKOUT }
+
 const FOX_TEXTURE: Texture2D = preload("res://assets/creatures/ember_fox.png")
 const BADGER_TEXTURE: Texture2D = preload("res://assets/creatures/moss_badger.png")
 const OTTER_TEXTURE: Texture2D = preload("res://assets/creatures/river_otter.png")
@@ -13,11 +15,12 @@ const PLAYER_COLORS: Array[Color] = [Color("#ff9a50"), Color("#a8c879"), Color("
 const PLAYER_MELEE_DAMAGE: Array[float] = [13.0, 14.0, 11.0, 16.0]
 const PLAYER_SPECIAL_DAMAGE: Array[float] = [24.0, 22.0, 19.0, 27.0]
 const PLAYER_SPEEDS: Array[float] = [170.0, 145.0, 205.0, 132.0]
+const PLAYER_REACH: Array[float] = [96.0, 90.0, 108.0, 100.0]
 
 const ARENA_RECT := Rect2(46.0, 136.0, 548.0, 196.0)
-const PLAYER_SPEED := 170.0
 const ENEMY_SPEED := 112.0
-const MELEE_RANGE := 96.0
+const RIVAL_REACH := 88.0
+const HURTBOX_SIZE := Vector2(56.0, 82.0)
 
 var player: Node2D
 var rival: Node2D
@@ -27,12 +30,21 @@ var player_hp := 100.0
 var rival_hp := 100.0
 var player_species_index := 0
 var player_facing := 1.0
+var player_is_moving := false
 var player_attack_cd := 0.0
 var rival_attack_cd := 0.0
 var dash_cd := 0.0
+var dash_invulnerability_timer := 0.0
+var player_dash_animation_timer := 0.0
 var special_cd := 0.0
 var player_attack_flash := 0.0
 var rival_attack_flash := 0.0
+var player_hit_flash := 0.0
+var rival_hit_flash := 0.0
+var player_animation_state: FighterAnim = FighterAnim.IDLE
+var rival_animation_state: FighterAnim = FighterAnim.IDLE
+var player_animation_time := 0.0
+var rival_animation_time := 0.0
 var special_flash := 0.0
 var elapsed := 0.0
 var ended := false
@@ -70,9 +82,13 @@ func _process(delta: float) -> void:
 	player_attack_cd = maxf(0.0, player_attack_cd - delta)
 	rival_attack_cd = maxf(0.0, rival_attack_cd - delta)
 	dash_cd = maxf(0.0, dash_cd - delta)
+	dash_invulnerability_timer = maxf(0.0, dash_invulnerability_timer - delta)
+	player_dash_animation_timer = maxf(0.0, player_dash_animation_timer - delta)
 	special_cd = maxf(0.0, special_cd - delta)
 	player_attack_flash = maxf(0.0, player_attack_flash - delta)
 	rival_attack_flash = maxf(0.0, rival_attack_flash - delta)
+	player_hit_flash = maxf(0.0, player_hit_flash - delta)
+	rival_hit_flash = maxf(0.0, rival_hit_flash - delta)
 	special_flash = maxf(0.0, special_flash - delta)
 	_update_particles(delta)
 	if not ended:
@@ -243,6 +259,7 @@ func _update_player(delta: float) -> void:
 		direction = direction.normalized()
 		if absf(direction.x) > 0.05:
 			player_facing = signf(direction.x)
+	player_is_moving = not direction.is_zero_approx()
 	player.position += direction * PLAYER_SPEEDS[player_species_index] * delta
 	player.position = Vector2(
 		clampf(player.position.x, ARENA_RECT.position.x + 25.0, ARENA_RECT.end.x - 25.0),
@@ -254,13 +271,16 @@ func _update_player(delta: float) -> void:
 func _update_rival(delta: float) -> void:
 	var offset: Vector2 = player.position - rival.position
 	var distance := offset.length()
-	if distance > MELEE_RANGE * 1.38:
+	var rival_facing := signf(offset.x) if not is_zero_approx(offset.x) else (-1.0 if rival_sprite.flip_h else 1.0)
+	var attack_box := _make_melee_hitbox(rival.position, rival_facing, RIVAL_REACH, 58.0)
+	var target_box := _make_hurtbox(player.position)
+	var can_strike := attack_box.intersects(target_box)
+	if not can_strike and distance > 42.0:
 		rival.position += offset.normalized() * ENEMY_SPEED * delta
-	else:
-		if rival_attack_cd <= 0.0 and absf(offset.y) < 55.0:
-			rival_attack_cd = 1.25
-			rival_attack_flash = 0.24
-			_damage_player(8.0)
+	elif can_strike and rival_attack_cd <= 0.0:
+		rival_attack_cd = 1.25
+		rival_attack_flash = 0.24
+		_damage_player(8.0)
 	if absf(offset.x) > 2.0:
 		rival_sprite.flip_h = offset.x < 0.0
 	rival.position = Vector2(
@@ -270,17 +290,70 @@ func _update_rival(delta: float) -> void:
 
 
 func _update_fighter_animation(fighter: Node2D, sprite: Sprite2D, delta: float, phase: float) -> void:
+	var is_player := fighter == player
 	var moving := false
-	if fighter == player:
-		moving = Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_LEFT) or Input.is_key_pressed(KEY_RIGHT) or Input.is_key_pressed(KEY_UP) or Input.is_key_pressed(KEY_DOWN)
+	if is_player:
+		moving = player_is_moving
 	else:
-		moving = player.position.distance_to(fighter.position) > MELEE_RANGE * 0.8
-	var bob := sin(elapsed * (13.0 if moving else 3.6) + phase) * (3.2 if moving else 1.5)
-	sprite.position.y = -63.0 + bob
-	var squash := sin(elapsed * (13.0 if moving else 3.6) + phase) * (0.01 if moving else 0.003)
-	sprite.scale = Vector2(0.24 + squash, 0.24 - squash)
-	if fighter == rival:
-		sprite.position.y = -52.0 + bob
+		moving = player.position.distance_to(fighter.position) > RIVAL_REACH * 1.5
+	var hp := player_hp if is_player else rival_hp
+	var hit_time := player_hit_flash if is_player else rival_hit_flash
+	var attack_time := player_attack_flash if is_player else rival_attack_flash
+	var dash_time := player_dash_animation_timer if is_player else 0.0
+	var next_state: FighterAnim = FighterAnim.IDLE
+	if hp <= 0.0:
+		next_state = FighterAnim.KNOCKOUT
+	elif hit_time > 0.0:
+		next_state = FighterAnim.HIT
+	elif dash_time > 0.0:
+		next_state = FighterAnim.DASH
+	elif attack_time > 0.0:
+		next_state = FighterAnim.ATTACK
+	elif moving:
+		next_state = FighterAnim.MOVE
+	var state: FighterAnim = player_animation_state if is_player else rival_animation_state
+	var state_time := player_animation_time if is_player else rival_animation_time
+	if state != next_state:
+		state = next_state
+		state_time = 0.0
+	else:
+		state_time += delta
+	if is_player:
+		player_animation_state = state
+		player_animation_time = state_time
+	else:
+		rival_animation_state = state
+		rival_animation_time = state_time
+	var base_y := -63.0 if is_player else -52.0
+	var facing := player_facing if is_player else (-1.0 if rival_sprite.flip_h else 1.0)
+	sprite.position = Vector2.ZERO
+	sprite.rotation = 0.0
+	sprite.scale = Vector2(0.24, 0.24)
+	sprite.modulate = Color.WHITE
+	match state:
+		FighterAnim.IDLE:
+			sprite.position.y = base_y + sin(state_time * 3.6 + phase) * 1.5
+			sprite.scale.y += sin(state_time * 3.6 + phase) * 0.003
+		FighterAnim.MOVE:
+			sprite.position = Vector2(0.0, base_y + sin(state_time * 13.0 + phase) * 3.2)
+			sprite.scale += Vector2(0.009, -0.009) * sin(state_time * 13.0 + phase)
+		FighterAnim.ATTACK:
+			var strength := clampf(attack_time / (0.21 if is_player else 0.24), 0.0, 1.0)
+			sprite.position = Vector2(facing * 7.0 * strength, base_y - 2.0 * strength)
+			sprite.scale += Vector2(0.018, -0.02) * strength
+			sprite.rotation = facing * 0.07 * strength
+		FighterAnim.DASH:
+			var strength := clampf(dash_time / 0.18, 0.0, 1.0)
+			sprite.position = Vector2(-facing * 8.0 * strength, base_y + 2.0 * strength)
+			sprite.scale += Vector2(0.025, -0.035) * strength
+		FighterAnim.HIT:
+			var strength := clampf(hit_time / 0.18, 0.0, 1.0)
+			sprite.position = Vector2(-facing * 6.0 * strength, base_y + 1.0)
+			sprite.modulate = Color(1.0, 1.0 - 0.48 * strength, 1.0 - 0.54 * strength, 1.0)
+		FighterAnim.KNOCKOUT:
+			sprite.position = Vector2(0.0, base_y + 30.0)
+			sprite.scale.y = 0.19
+			sprite.rotation = -facing * 1.1
 
 
 func _player_attack() -> void:
@@ -288,10 +361,20 @@ func _player_attack() -> void:
 		return
 	player_attack_cd = 0.46
 	player_attack_flash = 0.21
-	var offset: Vector2 = rival.position - player.position
-	if absf(offset.x) < MELEE_RANGE and absf(offset.y) < 44.0 and signf(offset.x) == player_facing:
+	var attack_box := _make_melee_hitbox(player.position, player_facing, PLAYER_REACH[player_species_index], 56.0)
+	if attack_box.intersects(_make_hurtbox(rival.position)):
 		_damage_rival(PLAYER_MELEE_DAMAGE[player_species_index], 1)
 		_spawn_burst(rival.position + Vector2(-player_facing * 20.0, -56.0), Color("#ffd08a"), 9)
+
+
+func _make_melee_hitbox(position: Vector2, facing: float, reach: float, height: float) -> Rect2:
+	var direction := -1.0 if facing < 0.0 else 1.0
+	var left := position.x + 8.0 if direction > 0.0 else position.x - reach - 8.0
+	return Rect2(left, position.y - 82.0, reach, height)
+
+
+func _make_hurtbox(position: Vector2) -> Rect2:
+	return Rect2(position + Vector2(-HURTBOX_SIZE.x * 0.5, -88.0), HURTBOX_SIZE)
 
 
 func _player_special() -> void:
@@ -310,6 +393,8 @@ func _player_dash() -> void:
 	if ended or dash_cd > 0.0:
 		return
 	dash_cd = 1.0
+	dash_invulnerability_timer = 0.22
+	player_dash_animation_timer = 0.18
 	var direction := Vector2(player_facing, 0.0)
 	if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP):
 		direction.y -= 0.45
@@ -331,6 +416,7 @@ func _cycle_player_creature() -> void:
 
 func _damage_rival(amount: float, knockback: float) -> void:
 	rival_hp = maxf(0.0, rival_hp - amount)
+	rival_hit_flash = 0.18
 	_play_impact()
 	rival.position.x = clampf(rival.position.x + player_facing * 18.0 * knockback, ARENA_RECT.position.x + 25.0, ARENA_RECT.end.x - 25.0)
 	if rival_hp <= 0.0:
@@ -338,7 +424,10 @@ func _damage_rival(amount: float, knockback: float) -> void:
 
 
 func _damage_player(amount: float) -> void:
+	if dash_invulnerability_timer > 0.0:
+		return
 	player_hp = maxf(0.0, player_hp - amount)
+	player_hit_flash = 0.18
 	_play_impact()
 	_spawn_burst(player.position + Vector2(0.0, -50.0), Color("#f18b83"), 5)
 	if player_hp <= 0.0:
@@ -363,6 +452,7 @@ func _reset_match() -> void:
 	player_attack_cd = 0.0
 	rival_attack_cd = 0.0
 	dash_cd = 0.0
+	dash_invulnerability_timer = 0.0
 	special_cd = 0.0
 	ended = false
 	message_label.visible = false

@@ -5,6 +5,8 @@
     {"id":"environment.godot_capabilities","depends_on":["foundation.docs.created"]},
     {"id":"foundation.git_checkpoint","depends_on":["foundation.docs.created"]},
     {"id":"foundation.godot_bootstrap","depends_on":["environment.godot_capabilities","foundation.git_checkpoint"]},
-    {"id":"arena.vertical_slice","depends_on":["foundation.godot_bootstrap"]}
+    {"id":"arena.hitbox_system","depends_on":["foundation.godot_bootstrap"]},
+    {"id":"arena.animation_states","depends_on":["arena.hitbox_system"]},
+    {"id":"arena.vertical_slice","depends_on":["arena.hitbox_system","arena.animation_states"]}
   ]
 }

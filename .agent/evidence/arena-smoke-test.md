@@ -10,7 +10,7 @@
 | Comando/atividade | Resultado |
 | --- | --- |
 | `godot --headless --editor --path . --quit` | PASS — projeto e recursos importados sem erros. |
-| `godot --headless --path . --script res://tests/arena_smoke.gd` | PASS — seleção entre quatro criaturas, aproximação da IA, esquiva, ataque fora de alcance, golpe, habilidade, fim da rodada e revanche. Encerramento limpo. |
+| `godot --headless --path . --script res://tests/arena_smoke.gd` | PASS — quatro criaturas, perseguição/ataque da IA, esquiva/imunidade, hitboxes por alcance/direção/profundidade, estados idle/move/attack/dash/hit/KO, habilidade, fim e revanche. Encerramento limpo. |
 | `python3 tools/validate_assets.py` | PASS — hashes do PNG-fonte, pipeline, quatro sprites e dois recursos de áudio. |
 | `make test` | PASS — importação, smoke test e auditoria de recursos; exit code 0. |
 | Regerar arte e áudio localmente | PASS — nove fontes/derivações/manifests verificados novamente; todos permaneceram byte a byte iguais. |
@@ -38,5 +38,6 @@ As imagens confirmam legibilidade do HUD e silhuetas distintas nos três tamanho
 - Nenhum benchmark de 60 FPS, memória de sessão prolongada, capacidade de servidor ou multiplayer foi executado.
 - O encerramento imediato usado pelo modo de captura de vídeo escreve um aviso de stream de áudio ainda referenciado. O smoke test, que libera os players e aguarda a mistura de áudio, encerra limpo; o aviso da captura não é tratado como prova de limpeza de shutdown normal.
 - Um erro transitório de sintaxe ocorreu ao inserir o atalho de seleção; após correção, `make test` passou integralmente.
-- Combate ainda sem sistema de hitboxes/colisões dedicado, animações por estado, progressão, classes, evoluções ou fusões integradas.
+- A injeção sintética de tecla não ativou movimento no modo headless; o teste passou a controlar o estado de movimento da simulação.
+- As animações são transforms procedurais sobre sprites únicos. Frames desenhados, colisores de física, progressão, classes, evoluções e fusões continuam pendentes.
 - Gate 01 continua em progresso até validar builds reproduzíveis num ambiente limpo; Gate 02 está em progresso. Nenhum outro gate foi aprovado.
