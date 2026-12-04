@@ -66,7 +66,7 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "ddf93a5",
+  "last_checkpoint": "9bfb55a",
   "next_action": "Return to arena.combat_lab: include progression levels and real team compositions in fusion-aware matches; implement ally-context support and dedicated long-range projectile actions; investigate 31/144 side-mirror divergences and unadjusted low-sample confidence-interval alerts without tuning from undersampled data; then execute at least 100,000 complete deterministic combat matches. No balance gate is approved. Continue afterward with casual power bands, competitive budget normalization, warned free mode, all other spec requirements and PC builds.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
