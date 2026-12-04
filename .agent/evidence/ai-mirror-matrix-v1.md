@@ -8,13 +8,14 @@ Runner: `make benchmark-mirror`
 
 O runner percorre os seis pares não ordenados das quatro criaturas-base e joga cada par nos dois lados da arena: 12 combates AI-only completos no tick fixo de 60 Hz, limite de 7.200 ticks por partida. Registra vencedor, HP, duração, hash final e telemetria por lado. Timeout é representado como `timeout`, sem resultado inventado.
 
-O relatório JSON está em `.agent/evidence/ai-mirror-matrix-v1.json`. Duas execuções independentes de `make benchmark-mirror` produziram byte a byte o mesmo SHA-256: `17e10e4ba0a6b2be8692fe8174ba4af169775fbe744178a8c56a1dd25d75534a`.
+O relatório JSON está em `.agent/evidence/ai-mirror-matrix-v1.json`. Duas execuções independentes de `make benchmark-mirror` produziram byte a byte o mesmo SHA-256: `5e278c8b5db7f9da4e9251cca3a860f0a0ba12d3f412e80a529ed3410abb1ea1`.
 
 ## Resultados observados
 
 - 12/12 partidas terminaram; zero timeouts.
+- As decisões de ambos os bots agora consultam a mesma fotografia do começo do tick, evitando que o ator vermelho decida após o deslocamento azul. A matriz foi repetida byte a byte após essa alteração.
 - 5/6 pares mantiveram a mesma espécie vencedora e inverteram o lado vencedor quando a ordem foi espelhada.
-- Ember Fox × Amber Beetle falhou nesse critério: Amber vence quando está vermelho, Ember vence quando está vermelho. Isso é evidência de interação/vies de lado que requer investigação; nenhum valor foi ajustado para esconder o resultado.
+- Ember Fox × Amber Beetle falhou nesse critério: Amber vence quando está vermelho, Ember vence quando está vermelho. Isso é evidência de interação/viés de lado que requer investigação. A fotografia comum do tick não removeu o caso; nenhum valor foi ajustado para esconder o resultado.
 - Vitórias por espécie na pequena amostra de 12 partidas: Ember Fox 5, Amber Beetle 5, River Otter 2, Moss Badger 0. O volume e a variedade são insuficientes para balanceamento, ranking ou mudanças de orçamento.
 
 ## Verificação geral
