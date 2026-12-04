@@ -30,6 +30,7 @@ func decide(observation: Dictionary) -> Dictionary:
 	var run := false
 	var attack := false
 	var special := false
+	var ranged := false
 	match style_id:
 		"aggressive":
 			move = direction.normalized() if not in_range else Vector2.ZERO
@@ -55,10 +56,14 @@ func decide(observation: Dictionary) -> Dictionary:
 			attack = attack_ready and in_range and (opponent_recovering or opponent_attacking or tick % 90 == 0)
 			special = special_ready and in_special_range and (opponent_recovering or tick % 180 == 0)
 		"long_range":
-			if not in_range:
+			if distance < 145.0:
+				move = -direction.normalized()
+				run = true
+			elif distance > 350.0:
 				move = direction.normalized()
-				run = distance > 300.0
-			attack = attack_ready and in_range and (opponent_recovering or tick % 72 == 0)
+				run = distance > 430.0
+			ranged = bool(observation.get("projectile_ready", false)) and bool(observation.get("in_projectile_range", false))
+			attack = attack_ready and in_range and opponent_recovering
 			special = special_ready and in_special_range
 		"melee":
 			if not in_range:
@@ -105,4 +110,4 @@ func decide(observation: Dictionary) -> Dictionary:
 				run = distance > 170.0 and rng.randf() > 0.5
 			attack = attack_ready and in_range and random_decision > 0.35
 			special = special_ready and in_special_range and random_decision > 0.72
-	return {"move":move, "run":run, "attack":attack, "guard":false, "special":special}
+	return {"move":move, "run":run, "attack":attack, "guard":false, "special":special, "ranged":ranged}

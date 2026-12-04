@@ -113,6 +113,9 @@ var player_dash_animation_elapsed := 0.0
 var player_dash_direction := Vector2.ZERO
 var player_dash_move_pending := false
 var special_cd := 0.0
+var player_projectile_cd := 0.0
+var rival_projectile_cd := 0.0
+var projectiles: Array[Dictionary] = []
 var player_attack_flash := 0.0
 var rival_attack_flash := 0.0
 var player_special_elapsed := 0.0
@@ -548,6 +551,8 @@ func _simulate_tick(delta: float, input_snapshot: Dictionary) -> void:
 	_tick_impact_states(delta)
 	player_attack_cd = maxf(0.0, player_attack_cd - delta)
 	rival_attack_cd = maxf(0.0, rival_attack_cd - delta)
+	player_projectile_cd = maxf(0.0, player_projectile_cd - delta)
+	rival_projectile_cd = maxf(0.0, rival_projectile_cd - delta)
 	dash_cd = maxf(0.0, dash_cd - delta)
 	dash_invulnerability_timer = maxf(0.0, dash_invulnerability_timer - delta)
 	counter_window_timer = maxf(0.0, counter_window_timer - delta)
@@ -579,6 +584,7 @@ func _simulate_tick(delta: float, input_snapshot: Dictionary) -> void:
 		_update_player(delta)
 		_update_rival(delta)
 		_update_team_combatants(delta)
+	_tick_projectiles(delta)
 	if survival_wave_pending and not ended:
 		_spawn_survival_wave(survival_wave_index + 1)
 	_record_combat_tick(player_input_direction, player_run_requested, guard_requested, consumed_commands)
@@ -621,6 +627,8 @@ func _consume_combat_commands() -> Array[Dictionary]:
 				_player_attack(true, int(command.vertical))
 			"special":
 				_player_special()
+			"ranged":
+				_player_ranged_attack()
 			"dash":
 				_player_dash()
 			"cycle_creature":
@@ -664,13 +672,14 @@ func _simulation_state_hash() -> String:
 		"player": [_quantize_sim_value(player.position.x), _quantize_sim_value(player.position.y), _quantize_sim_value(player_hp)],
 		"rival": [_quantize_sim_value(rival.position.x), _quantize_sim_value(rival.position.y), _quantize_sim_value(rival_hp)],
 		"team_combatants": [_team_state_signature(player_team), _team_state_signature(rival_team)],
+		"projectiles": _projectile_state_signature(),
 		"free_for_all": free_for_all_mode,
         "survival": [survival_mode, survival_wave_index, _quantize_sim_value(survival_damage_multiplier), survival_wave_pending],
 		"boss": [boss_challenge_mode, boss_phase, boss_attack_cycle, _quantize_sim_value(boss_attack_cooldown), _quantize_sim_value(boss_telegraph_remaining), boss_telegraph_pattern, _quantize_sim_value(boss_vulnerable_timer)],
 		"cooperative_boss": cooperative_boss_mode,
 		"ai_only": [ai_only_mode, rival_class_fused, rival_element_fused, str(ai_blue_agent.style_id) if ai_blue_agent != null else "", str(ai_red_agent.style_id) if ai_red_agent != null else "", int(ai_blue_agent.rng.state) if ai_blue_agent != null else 0, int(ai_red_agent.rng.state) if ai_red_agent != null else 0, _quantize_sim_value(rival_special_cd), rival_special_pending, _quantize_sim_value(rival_special_elapsed), _quantize_sim_value(player_burn_tick)],
 		"training": [free_training_mode, _quantize_sim_value(training_dummy_recovery_timer), _quantize_sim_value(training_damage_total), training_best_combo],
-		"cooldowns": [_quantize_sim_value(player_attack_cd), _quantize_sim_value(rival_attack_cd), _quantize_sim_value(dash_cd), _quantize_sim_value(special_cd)],
+		"cooldowns": [_quantize_sim_value(player_attack_cd), _quantize_sim_value(rival_attack_cd), _quantize_sim_value(dash_cd), _quantize_sim_value(special_cd), _quantize_sim_value(player_projectile_cd), _quantize_sim_value(rival_projectile_cd)],
 		"hitstun": [_quantize_sim_value(player_hitstun_timer), _quantize_sim_value(rival_hitstun_timer)],
 		"combo": [player_combo_step, player_attack_connected, _quantize_sim_value(player_attack_damage_scale), rival_combo_step, rival_attack_connected, _quantize_sim_value(rival_attack_damage_scale)],
 		"class_stacks": [berserker_stacks, rival_berserker_stacks],
@@ -700,6 +709,15 @@ func _team_state_signature(team: Array[Dictionary]) -> Array:
 			_status_signature(_status_timers_for_combatant(combatant)),
 			_quantize_sim_value(float(combatant.get("burn_tick", 0.0)))
 		])
+	return signature
+
+
+func _projectile_state_signature() -> Array:
+	var signature: Array = []
+	for projectile in projectiles:
+		var position: Vector2 = projectile.position
+		var velocity: Vector2 = projectile.velocity
+		signature.append([str(projectile.owner), _quantize_sim_value(position.x), _quantize_sim_value(position.y), _quantize_sim_value(velocity.x), _quantize_sim_value(velocity.y), _quantize_sim_value(float(projectile.life)), _quantize_sim_value(float(projectile.damage)), projectile.statuses])
 	return signature
 
 
@@ -1105,9 +1123,11 @@ func _queue_ai_only_command() -> void:
 		return
 	var attack_box := _make_melee_hitbox(player.position, player_facing, float(_current_fighter().reach), 56.0)
 	var distance := player.position.distance_to(ai_only_rival_snapshot_position)
-	var observation := {"direction":ai_only_rival_snapshot_position - player.position, "distance":distance, "in_attack_range":attack_box.intersects(_make_hurtbox(ai_only_rival_snapshot_position)), "attack_ready":(player_attack_cd <= 0.0 and player_attack_flash <= 0.0) or combo_ready, "combo_ready":combo_ready, "special_ready":special_cd <= 0.0 and special_flash <= 0.0, "in_special_range":distance <= _special_range(), "opponent_attacking":rival_attack_flash > 0.0, "opponent_recovering":rival_hitstun_timer > 0.0 or rival_knockdown_timer > 0.0, "tick":simulation_tick}
+	var observation := {"direction":ai_only_rival_snapshot_position - player.position, "distance":distance, "in_attack_range":attack_box.intersects(_make_hurtbox(ai_only_rival_snapshot_position)), "attack_ready":(player_attack_cd <= 0.0 and player_attack_flash <= 0.0) or combo_ready, "combo_ready":combo_ready, "special_ready":special_cd <= 0.0 and special_flash <= 0.0, "in_special_range":distance <= _special_range(), "projectile_ready":player_projectile_cd <= 0.0, "in_projectile_range":distance >= 145.0 and distance <= 370.0, "opponent_attacking":rival_attack_flash > 0.0, "opponent_recovering":rival_hitstun_timer > 0.0 or rival_knockdown_timer > 0.0, "tick":simulation_tick}
 	var decision: Dictionary = ai_blue_agent.decide(observation)
-	if bool(decision.special):
+	if bool(decision.ranged):
+		_queue_combat_command({"action":"ranged"})
+	elif bool(decision.special):
 		_queue_combat_command({"action":"special"})
 	elif bool(decision.attack):
 		_queue_combat_command({"action":"light", "vertical":0})
@@ -1130,7 +1150,8 @@ func _queue_ai_only_rival_command() -> void:
 	var combo_ready := _ai_rival_combo_ready()
 	var attack_available := (rival_attack_cd <= 0.0 and rival_attack_flash <= 0.0) or combo_ready
 	var special_available := rival_special_cd <= 0.0 and rival_attack_flash <= 0.0
-	if not attack_available and not special_available:
+	var projectile_available := rival_projectile_cd <= 0.0
+	if not attack_available and not special_available and not projectile_available:
 		return
 	var fighter: Dictionary = arena_roster[int(rival_team[0].fighter_index)]
 	var offset := ai_only_player_snapshot_position - ai_only_rival_snapshot_position
@@ -1138,8 +1159,11 @@ func _queue_ai_only_rival_command() -> void:
 	var attack_box := _make_melee_hitbox(ai_only_rival_snapshot_position, facing, float(fighter.reach), 56.0)
 	var in_attack_range := attack_box.intersects(_make_hurtbox(ai_only_player_snapshot_position))
 	var distance := offset.length()
-	var observation := {"direction":offset, "distance":distance, "in_attack_range":in_attack_range, "attack_ready":attack_available, "combo_ready":combo_ready, "special_ready":special_available, "in_special_range":distance <= _rival_special_range(fighter), "opponent_attacking":player_attack_flash > 0.0, "opponent_recovering":player_hitstun_timer > 0.0 or player_knockdown_timer > 0.0, "tick":simulation_tick}
+	var observation := {"direction":offset, "distance":distance, "in_attack_range":in_attack_range, "attack_ready":attack_available, "combo_ready":combo_ready, "special_ready":special_available, "in_special_range":distance <= _rival_special_range(fighter), "projectile_ready":projectile_available, "in_projectile_range":distance >= 145.0 and distance <= 370.0, "opponent_attacking":player_attack_flash > 0.0, "opponent_recovering":player_hitstun_timer > 0.0 or player_knockdown_timer > 0.0, "tick":simulation_tick}
 	var decision: Dictionary = ai_red_agent.decide(observation)
+	if bool(decision.ranged) and projectile_available:
+		_rival_ranged_attack()
+		return
 	if bool(decision.special) and special_available:
 		var recovery_multiplier := float(_rival_class_fusion(fighter).recovery_multiplier) if rival_class_fused else 1.0
 		rival_special_cd = 4.0 * recovery_multiplier
@@ -2828,13 +2852,74 @@ func _damage_rival(amount: float, knockback: float, hitstun: float = 0.16, impac
 		rival_attack_pending = false
 		rival_attack_flash = 0.0
 		rival_attack_connected = false
-		rival_combo_step = 0
+	rival_combo_step = 0
 	_play_impact()
 	rival.position.x = clampf(rival.position.x + player_facing * 18.0 * knockback, ARENA_RECT.position.x + 25.0, ARENA_RECT.end.x - 25.0)
 	if free_training_mode and rival_hp <= 0.0:
 		training_dummy_recovery_timer = 1.0
 		rival_sprite.modulate = Color("#76787c")
 	_evaluate_match_end()
+
+
+func _player_ranged_attack() -> void:
+	if not ai_only_mode or ended or player_hp <= 0.0 or player_projectile_cd > 0.0 or player_hitstun_timer > 0.0 or player_guarding:
+		return
+	var target := _nearest_enemy_combatant(_combatant_for_node(player), player.position)
+	if target.is_empty():
+		return
+	player_projectile_cd = 2.1
+	var element_data := _active_element_data()
+	var damage := float(_current_fighter().base_damage) * 0.78 * _class_attack_multiplier() * _active_element_power_multiplier()
+	_spawn_combat_projectile("blue", player.position, _combatant_position(target), damage, _active_element_statuses(), Color(str(element_data.color)))
+	_telemetry_add("blue_projectile_starts", 1)
+
+
+func _rival_ranged_attack() -> void:
+	if not ai_only_mode or ended or rival_hp <= 0.0 or rival_projectile_cd > 0.0 or rival_hitstun_timer > 0.0:
+		return
+	var fighter: Dictionary = arena_roster[int(rival_team[0].fighter_index)]
+	var target := _nearest_enemy_combatant(_combatant_for_node(rival), rival.position)
+	if target.is_empty():
+		return
+	rival_projectile_cd = 2.1
+	var element_data := _rival_element_data(fighter)
+	var statuses: Array = element_data.status_effects if rival_element_fused else [str(element_data.status)]
+	var element_power := float(element_data.power_multiplier) if rival_element_fused else 0.96 + float(element_data.power) * 0.01
+	var damage := float(fighter.base_damage) * 0.78 * _class_attack_multiplier_for_fighter(fighter) * element_power
+	_spawn_combat_projectile("red", rival.position, _combatant_position(target), damage, statuses, Color(str(element_data.color)))
+	_telemetry_add("red_projectile_starts", 1)
+
+
+func _spawn_combat_projectile(owner: String, origin: Vector2, target: Vector2, damage: float, statuses: Array, color: Color) -> void:
+	var direction := (target - origin).normalized()
+	if direction.is_zero_approx():
+		direction = Vector2.RIGHT if owner == "blue" else Vector2.LEFT
+	projectiles.append({"owner":owner, "position":origin + direction * 36.0, "velocity":direction * 470.0, "damage":damage, "life":1.0, "radius":15.0, "statuses":statuses.duplicate(), "color":color})
+
+
+func _tick_projectiles(delta: float) -> void:
+	for projectile_index in range(projectiles.size() - 1, -1, -1):
+		var projectile: Dictionary = projectiles[projectile_index]
+		var position: Vector2 = projectile.position + projectile.velocity * delta
+		projectile.position = position
+		projectile.life = float(projectile.life) - delta
+		var owner_node: Node2D = player if str(projectile.owner) == "blue" else rival
+		var target := _nearest_enemy_combatant(_combatant_for_node(owner_node), position)
+		var hit := not target.is_empty() and absf(position.y - _combatant_position(target).y) <= 46.0 and position.distance_to(_combatant_position(target)) <= float(projectile.radius) + 26.0
+		if hit:
+			var is_blue := str(projectile.owner) == "blue"
+			_telemetry_add("blue_projectile_hits" if is_blue else "red_projectile_hits", 1)
+			_damage_combatant(target, float(projectile.damage), 0.45, 0.16, "special", owner_node.position)
+			for status in projectile.statuses:
+				if is_blue:
+					_apply_element_status_to_combatant(target, str(status))
+				elif target.node == player:
+					_apply_rival_element_status(str(status))
+			projectiles.remove_at(projectile_index)
+		elif float(projectile.life) <= 0.0 or position.x < ARENA_RECT.position.x or position.x > ARENA_RECT.end.x:
+			projectiles.remove_at(projectile_index)
+		else:
+			projectiles[projectile_index] = projectile
 
 
 func _damage_player(amount: float, source_position: Vector2 = Vector2.INF, knockback: float = 0.0, source_hitstun: float = -1.0) -> void:
@@ -2936,6 +3021,8 @@ func _reset_match() -> void:
 		"blue_special_starts": 0,
 		"blue_special_hits": 0,
 		"blue_special_interruptions": 0,
+		"blue_projectile_starts": 0,
+		"blue_projectile_hits": 0,
 		"blue_damage": 0.0,
 		"blue_healing": 0.0,
 		"red_attack_starts": 0,
@@ -2943,6 +3030,8 @@ func _reset_match() -> void:
 		"red_special_starts": 0,
 		"red_special_hits": 0,
 		"red_special_interruptions": 0,
+		"red_projectile_starts": 0,
+		"red_projectile_hits": 0,
 		"red_damage": 0.0,
 		"red_healing": 0.0
 	}
@@ -2979,6 +3068,9 @@ func _reset_match() -> void:
 		sprite.modulate = Color.WHITE
 	player_attack_cd = 0.0
 	rival_attack_cd = 0.0
+	player_projectile_cd = 0.0
+	rival_projectile_cd = 0.0
+	projectiles.clear()
 	player_attack_flash = 0.0
 	rival_attack_flash = 0.0
 	player_attack_elapsed = 0.0
@@ -3179,6 +3271,12 @@ func _update_hud() -> void:
 
 func _draw() -> void:
 	_draw_arena()
+	for projectile in projectiles:
+		var projectile_position: Vector2 = projectile.position
+		var projectile_color: Color = projectile.color
+		draw_circle(projectile_position, float(projectile.radius) + 3.0, Color(projectile_color, 0.3))
+		draw_circle(projectile_position, float(projectile.radius), projectile_color.lightened(0.12))
+		draw_arc(projectile_position, float(projectile.radius) + 5.0, 0.0, TAU, 24, projectile_color.lightened(0.4), 2.0, true)
 	if player != null and rival != null:
 		var shadow_scale := clampf(1.0 - player_air_height / 190.0, 0.42, 1.0)
 		draw_set_transform(player.position + Vector2(0.0, -1.0), 0.0, Vector2(1.45 * shadow_scale, 0.34 * shadow_scale))

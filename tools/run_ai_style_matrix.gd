@@ -247,6 +247,10 @@ func _summarize_styles() -> Dictionary:
 		var durations: Array[float] = []
 		var total_damage := 0.0
 		var total_hits := 0
+		var projectile_starts := 0
+		var projectile_hits := 0
+		var special_starts := 0
+		var special_hits := 0
 		var completed := 0
 		for record in style_records:
 			for field in ["a_blue", "b_blue"]:
@@ -258,7 +262,11 @@ func _summarize_styles() -> Dictionary:
 				wins[winner] = int(wins.get(winner, 0)) + 1
 				durations.append(float(match_record.metrics.ticks) / 60.0)
 				total_damage += float(match_record.metrics.blue_damage) + float(match_record.metrics.red_damage)
-				total_hits += int(match_record.metrics.blue_hits) + int(match_record.metrics.red_hits)
+				total_hits += int(match_record.metrics.blue_hits) + int(match_record.metrics.red_hits) + int(match_record.metrics.blue_projectile_hits) + int(match_record.metrics.red_projectile_hits)
+				projectile_starts += int(match_record.metrics.blue_projectile_starts) + int(match_record.metrics.red_projectile_starts)
+				projectile_hits += int(match_record.metrics.blue_projectile_hits) + int(match_record.metrics.red_projectile_hits)
+				special_starts += int(match_record.metrics.blue_special_starts) + int(match_record.metrics.red_special_starts)
+				special_hits += int(match_record.metrics.blue_special_hits) + int(match_record.metrics.red_special_hits)
 		summary[style_id] = {
 			"match_count": style_records.size() * 2,
 			"completed_count": completed,
@@ -266,7 +274,12 @@ func _summarize_styles() -> Dictionary:
 			"creature_wins": wins,
 			"mean_duration_seconds": _mean(durations),
 			"mean_damage_per_match": total_damage / float(maxi(1, completed)),
-			"mean_geometric_hits_per_match": float(total_hits) / float(maxi(1, completed))
+			"mean_geometric_hits_per_match": float(total_hits) / float(maxi(1, completed)),
+			"projectile_starts": projectile_starts,
+			"projectile_hits": projectile_hits,
+			"projectile_hit_rate": snappedf(float(projectile_hits) / float(maxi(1, projectile_starts)), 0.000001),
+			"special_starts": special_starts,
+			"special_hits": special_hits
 		}
 	return summary
 
@@ -295,7 +308,7 @@ func _summarize_loadout_dimension(dimension: String) -> Dictionary:
 		ids = pair_ids.keys()
 	var output: Dictionary = {}
 	for id in ids:
-		output[id] = {"matches":0, "wins":0, "win_rate":0.0, "win_rate_95_wilson":[], "damage_dealt":0.0, "damage_dealt_per_match":0.0, "healing":0.0, "special_starts":0, "special_hits":0, "special_interruptions":0}
+		output[id] = {"matches":0, "wins":0, "win_rate":0.0, "win_rate_95_wilson":[], "damage_dealt":0.0, "damage_dealt_per_match":0.0, "healing":0.0, "special_starts":0, "special_hits":0, "special_interruptions":0, "projectile_starts":0, "projectile_hits":0}
 	for pair_record in records:
 		var fused_dimension := dimension in ["class_fusion", "element_fusion"]
 		if fused_dimension != (str(pair_record.get("loadout_kind", "base")) == "fused_class_and_element"):
@@ -326,6 +339,8 @@ func _summarize_loadout_dimension(dimension: String) -> Dictionary:
 				stats.special_starts = int(stats.special_starts) + int(match_record.metrics["%s_special_starts" % side])
 				stats.special_hits = int(stats.special_hits) + int(match_record.metrics["%s_special_hits" % side])
 				stats.special_interruptions = int(stats.special_interruptions) + int(match_record.metrics["%s_special_interruptions" % side])
+				stats.projectile_starts = int(stats.projectile_starts) + int(match_record.metrics["%s_projectile_starts" % side])
+				stats.projectile_hits = int(stats.projectile_hits) + int(match_record.metrics["%s_projectile_hits" % side])
 				output[loadout_id] = stats
 	for id in ids:
 		var stats: Dictionary = output[id]
@@ -333,6 +348,7 @@ func _summarize_loadout_dimension(dimension: String) -> Dictionary:
 		stats.win_rate = snappedf(float(stats.wins) / float(n), 0.000001)
 		stats.win_rate_95_wilson = _wilson_interval(int(stats.wins), n)
 		stats.damage_dealt_per_match = snappedf(float(stats.damage_dealt) / float(n), 0.001)
+		stats.projectile_hit_rate = snappedf(float(stats.projectile_hits) / float(maxi(1, int(stats.projectile_starts))), 0.000001)
 		output[id] = stats
 	return output
 
