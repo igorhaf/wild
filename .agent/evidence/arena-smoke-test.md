@@ -159,3 +159,13 @@ As imagens confirmam legibilidade do HUD e silhuetas distintas nos três tamanho
 - `make test`: PASS — arena, determinismo de 60 Hz, controles, classes, exploração, fluxo de cenas, proveniência e catálogos.
 - Captura OpenGL 1280×720 do painel revisada: `.agent/evidence/arena-controls-panel-1280x720.png` (SHA-256 `83b672274953cd5430709c54f406f34414556ca2b55f96fa6e2a6a6b580e3ef3`). O painel é rolável para o conjunto completo de ações; os rótulos exibem teclas, eixos e botões compactamente.
 - Cobertura verifica mapa de entradas e captura sintetizada; ainda não foi feita validação com hardware físico de diferentes modelos de controle, nem validação competitiva/UX de conflito entre layouts.
+
+## Complemento — corrida, salto e contra-ataque (2026-12-04)
+
+- As quatro espécies têm `run_multiplier` e `jump_profile` únicos e validados. Corrida aumenta velocidade conforme o perfil; salto usa altura e velocidade vertical virtuais no tick de 60 Hz, com gravidade, queda e recuperação de aterrissagem. A sombra encolhe/clareia com a altura projetada.
+- Golpes leves na altura virtual ajustam o retângulo de ataque ao plano do chão e recebem multiplicador aéreo controlado; a hitbox terrestre do rival não acerta quando o jogador está acima do limiar de 36 unidades. Jump/Fall/Land e Run têm estados visuais identificáveis.
+- Guarda recém-pressionada abre 0,14 s de janela: se golpe frontal conecta nesse período, o jogador evita dano, interrompe o golpe e pune com 13 de dano e 0,32 s de hitstun. Guarda fora da janela continua mitigando parcialmente sem contra-ataque.
+- `arena_smoke` verifica multiplicador específico, salto ascendente, altura de pico, queda/aterrissagem, animações, acerto aéreo, esquiva vertical, contra-ataque e bloqueio tardio. `combat_determinism_smoke` também inclui salto e corrida no replay de 90 ticks entre cadências de render distintas.
+- `validate_content.py` limita os valores de corrida e altura do salto, e requer perfis diferentes para as quatro espécies. `make test`: PASS integral (todos os smokes, import, validadores de ativos e conteúdo).
+- Capturas reais Godot/OpenGL 1280×720 foram inspecionadas: corrida `arena-fox-run` (`b5187662fce565d4ab406a55643bd24179dfed0a92cfeede1ff40f28b5019746`), salto `arena-fox-jump` (`8f8b542282a4bb6bfff7f217f13ab78ece61284e4430797ec906a58e16b481a2`), queda `arena-fox-fall` (`2115f11fbbd4924255535fe55ba8950cc90a0a32b28244ca2fcead123b9f9848`) e contra-ataque `arena-fox-counter` (`a1d93be81b9c9808d76c397222b2d4dc00566f0a625851c84b32447ffe1066d5`).
+- Valores e geometria permanecem protótipos sem balanceamento competitivo; animações de locomoção ainda são proceduralmente adaptadas a sprites Idle.

@@ -6,7 +6,7 @@
   "spec_sha256": "9735540430b82d34cca8588da594d162914739f03b1c25d7393812a7bfa331b6",
   "overall_status": "in_progress",
   "phase": 1,
-  "current_task": "arena.run_jump_counter",
+  "current_task": "arena.hitstop_knockdown_recovery",
   "completed_tasks": [
     "specification.persisted",
     "native_goal.activated",
@@ -31,10 +31,11 @@
     "arena.special_cast_phases",
     "arena.combo_chains_hitstun",
     "arena.fixed_timestep_simulation",
-    "arena.controls_remapping"
+    "arena.controls_remapping",
+    "arena.run_jump_counter"
   ],
   "pending_tasks": [
-    "arena.run_jump_counter",
+    "arena.hitstop_knockdown_recovery",
     "arena.vertical_slice",
     "phase2.art_direction_validation",
     "phase3.progression_full"
@@ -44,8 +45,8 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "8b8fdf4",
-  "next_action": "Implement data-driven running, virtual-height jumping, air attacks and timed counterattacks within deterministic 60 Hz combat; add test coverage and visual evidence.",
+  "last_checkpoint": "e7878c7",
+  "next_action": "Implement configurable hitstop, knockdown and recovery states with deterministic timing, player/rival coverage and actionable visual/audio feedback; then continue arena cooperative/multifighter modes and remaining specification gates.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -62,7 +63,8 @@
     "make test after staged Element Burst casting, impact and recovery; three OpenGL channel-phase captures at 1280x720 visually inspected",
     "make test after species-specific combo scaling, hitstun, cancel windows and combo HUD; two OpenGL combo count captures inspected at 1280x720",
     "make test after fixed 60 Hz combat simulation, queued commands, per-tick SHA-256 logs, and render-rate determinism coverage at 60/144 Hz",
-    "make test after remappable keyboard/gamepad controls, local binding persistence, pause-on-remap UI and input queue integration"
+    "make test after remappable keyboard/gamepad controls, local binding persistence, pause-on-remap UI and input queue integration",
+    "make test after species-specific run/jump profiles, aerial collision and guard-timed counterattack"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -93,7 +95,11 @@
     "combat_determinism_smoke: same 90-tick input/command replay produced identical per-tick hashes and final hash at 60 Hz and 144 Hz render schedules",
     "make test: Godot editor import, arena/determinism/class/exploration/scene-flow smokes, asset provenance and content validators",
     "control_settings_smoke: 15 actions, keyboard/gamepad defaults, movement vector, independent remap and persistence, conflicts, settings pause and routed combat input",
-    "make test: Godot import, arena/determinism/controls/class/exploration/scene-flow smokes, asset provenance and content validation"
+    "make test: Godot import, arena/determinism/controls/class/exploration/scene-flow smokes, asset provenance and content validation",
+    "arena_smoke: run multiplier, fixed-tick jump arc and landing, jump/fall/land states, aerial ground hit, evasion above 36 virtual-height units, timed counter and late block",
+    "combat_determinism_smoke: identical 90-tick log/hash at 60/144 Hz now includes jump and running movement",
+    "validate_content: unique bounded run speeds and jump profiles for all four species",
+    "make test after run/jump/counter changes: all arena, determinism, controls, class, exploration and scene-flow checks plus both content/asset validators passed"
   ],
   "tests_failed": [
     "Transient GDScript type inference errors, canonical fusion-name key mismatch, evolution level mismatch and autoload identifier resolution in --script were corrected; all final make test checks passed.",
@@ -101,7 +107,8 @@
     "Initial Element Burst timing assertion inherited a burn timer from a prior scenario; the smoke fixture now clears status before checking the new cast, and a full make test rerun passed.",
     "Initial combo smoke test had two GDScript inference errors in local test variables; explicit float annotations fixed parsing and the subsequent full make test passed.",
     "New determinism smoke initially failed GDScript type inference for render_delta; explicit float/int annotations fixed it and the subsequent complete make test passed.",
-    "The first control migration run used keycode-only synthetic events while defaults are physical-key mapped; tests were updated to mimic real physical key events, and full make test passed."
+    "The first control migration run used keycode-only synthetic events while defaults are physical-key mapped; tests were updated to mimic real physical key events, and full make test passed.",
+    "Run test initially expected the fox multiplier while the selected creature was the badger; assertion now uses the active species profile. Counter test fixture also needed to clear a previous attack lock; adjusted fixture passed."
   ],
   "evidence": [
     ".agent/evidence/arena-smoke-test.md",
@@ -150,7 +157,12 @@
     ".agent/logs/combat-determinism-smoke.log",
     ".agent/checkpoints/00018-fixed-timestep-combat.md",
     ".agent/evidence/arena-controls-panel-1280x720.png",
-    ".agent/checkpoints/00019-remappable-controls.md"
+    ".agent/checkpoints/00019-remappable-controls.md",
+    ".agent/evidence/arena-fox-run-1280x720.png",
+    ".agent/evidence/arena-fox-jump-1280x720.png",
+    ".agent/evidence/arena-fox-fall-1280x720.png",
+    ".agent/evidence/arena-fox-counter-1280x720.png",
+    ".agent/checkpoints/00020-running-jumping-counters.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -161,7 +173,8 @@
     "Class signature effects are functional and covered by a dedicated smoke test, but their values have not been balanced; the 66 class-fusion and 66 elemental-fusion behaviors are not fully implemented or validated.",
     "All four base roster creatures have authored four-frame idle loops; locomotion, melee, dash and hit responses use procedural transforms/timers, while special skills, other interaction states and evolved animations still need authored frames.",
     "Local 60 Hz simulation has deterministic coverage for a 90-tick scenario at 60/144 Hz render schedules; complete replay persistence, broad scenario coverage, network synchronization and server authority are still absent.",
-    "Control mappings and panel are covered with synthesized inputs and OpenGL capture; physical controller compatibility across device models is not verified."
+    "Control mappings and panel are covered with synthesized inputs and OpenGL capture; physical controller compatibility across device models is not verified.",
+    "Run/jump/counter values are prototypical and not balance-validated; locomotion and aerial/landing/counter poses use procedural transforms over Idle art, and hitstop/knockdown are still pending."
   ],
   "blockers": [],
   "content_version": "0.1.0",

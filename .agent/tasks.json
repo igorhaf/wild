@@ -202,7 +202,8 @@
         "arena.special_cast_phases",
         "arena.combo_chains_hitstun",
         "arena.fixed_timestep_simulation",
-        "arena.controls_remapping"
+        "arena.controls_remapping",
+        "arena.run_jump_counter"
       ],
       "files": [
         "scripts/arena.gd",
@@ -412,18 +413,34 @@
     },
     {
       "id": "arena.run_jump_counter",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "arena.controls_remapping"
       ],
       "files": [
+        "content/arena_roster.json",
         "scripts/arena.gd",
         "scripts/control_settings.gd",
+        "tests/arena_smoke.gd",
+        "tests/combat_determinism_smoke.gd",
+        "tools/validate_content.py"
+      ],
+      "acceptance": "Four bounded species-specific run/jump profiles; fixed-tick height/gravity with jump/fall/landing states; aerial attacks connect against grounded targets and high jumps evade grounded melee; 0.14-second frontal guard counter interrupts/punishes, with late guard retaining partial block.",
+      "evidence": "make test; .agent/logs/arena-smoke.log; .agent/logs/combat-determinism-smoke.log; four reviewed OpenGL captures; implementation commit e7878c7"
+    },
+    {
+      "id": "arena.hitstop_knockdown_recovery",
+      "status": "in_progress",
+      "depends_on": [
+        "arena.run_jump_counter"
+      ],
+      "files": [
         "content/arena_roster.json",
+        "scripts/arena.gd",
         "tests/arena_smoke.gd",
         "tools/validate_content.py"
       ],
-      "acceptance": "Fixed-tick movement supports data-driven running and virtual-height jumps, distinguishable locomotion/air states, aerial basic attacks and telegraphed timed counters; smoke tests verify movement, jump arc, hit compatibility and counter timing.",
+      "acceptance": "Configurable deterministic hitstop on resolved impacts, knockdown at defined thresholds, grounded/downed state, recovery input/timer and invulnerability transition; player/rival tests and visual/audio evidence.",
       "evidence": "pending"
     }
   ]
