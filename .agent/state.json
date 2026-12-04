@@ -88,8 +88,8 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0049-casual-free-local-rulesets.md",
-  "next_action": "Continue the in-progress prerequisite arena.combat_lab: extend the current reproducible AI matrix into a resource-bounded stratified benchmark toward 100,000 complete combats, with seeds, stalls, metrics, confidence intervals and anomaly reports. Resume Casual/Free equipment stratification after this dependency is satisfied.",
+  "last_checkpoint": "0050-combat-matrix-baseline-v22.md",
+  "next_action": "Build a seeded, resource-bounded benchmark harness that varies the agent seed across repeated stratified matrix batches, streams compact outcomes, detects stalls, and produces aggregate confidence intervals and anomaly reports. Then scale toward the required 100,000 complete combats without treating same-seed duplicate runs as independent samples.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -192,7 +192,8 @@
     "visual inspection of six-item competitive trial panel at 1280x720",
     "final make test after matrix equipment/progression stratification; full gameplay, determinism, progression isolation, competitive capacity/source, asset and content checks",
     "focused arena_ruleset_smoke after local Exhibition/Casual/Free modes; deterministic mode hashes, warning/cancel, progression persistence and Exhibition restoration",
-    "make test after local Casual/Free modes (Godot import, gameplay smokes, asset/content validators)"
+    "make test after local Casual/Free modes (Godot import, gameplay smokes, asset/content validators)",
+    "make benchmark-styles twice after arena ruleset hashing; each run completed 432 diagnostic matches and emitted byte-identical reports"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -337,7 +338,8 @@
     "analyze_competitive_sources.py repeated twice byte-identically across 28 source pairings",
     "final make test after matrix equipment/progression stratification: all Godot smokes and asset/content validators passed",
     "arena_ruleset_smoke.gd (Exhibition/Casual/Free state hashes, level growth, local rival selection, visible/cancelable Free warning, saved match reward, persistence reload and Exhibition restoration)",
-    "make test after local Casual/Free rulesets; Godot import, all gameplay smokes, asset and content validators"
+    "make test after local Casual/Free rulesets; Godot import, all gameplay smokes, asset and content validators",
+    "make benchmark-styles repeated twice: 432/432 per run, 288 duels + 144 team bouts, zero unresolved; identical SHA-256 fad1b408318c216155f487e1d6788102213225bcfe0ee7dbdaef55ed69b50859"
   ],
   "tests_failed": [
     "Transient GDScript type inference errors, canonical fusion-name key mismatch, evolution level mismatch and autoload identifier resolution in --script were corrected; all final make test checks passed.",
@@ -542,7 +544,11 @@
     ".agent/evidence/arena-rulesets-local-v1.json",
     ".agent/evidence/arena-rulesets-local-v1.md",
     ".agent/logs/arena-ruleset-smoke.log",
-    ".agent/checkpoints/0049-casual-free-local-rulesets.md"
+    ".agent/checkpoints/0049-casual-free-local-rulesets.md",
+    ".agent/evidence/ai-style-matrix-v22.md",
+    ".agent/evidence/ai-style-matrix-v22.json",
+    ".agent/evidence/ai-style-matrix-v22-runs.json",
+    ".agent/checkpoints/0050-combat-matrix-baseline-v22.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -576,7 +582,8 @@
     "The partial class 15-point and creature 30-point lab pools still do not implement the specification capacity model or production competitive mode. Current diagnostic duels favor red 168–120 and teams red 85–59; no balance gate approved.",
     "Unified 45-point capacity is integrated only in the AI-only combat lab with species/class/element/fusion sources; equipment, progression, client competitive borrowed loadouts, 100,000-match sampling, balance approval and final packaging remain pending.",
     "Local borrowed-loadout trial currently permits only base class/element configurations; class/element fusions, equipment/progression capacity sources, casual/free/online client modes, 100,000-match diagnostic scale and competitive balance approval remain pending.",
-    "Casual/Free are local AI modes only and do not yet use persistent equipment; inventory/economy/PvE acquisition are pending. Combat growth coefficients are provisional and not balance-verified. No gate approved."
+    "Casual/Free are local AI modes only and do not yet use persistent equipment; inventory/economy/PvE acquisition are pending. Combat growth coefficients are provisional and not balance-verified. No gate approved.",
+    "Combat lab remains far below the mandatory 100,000 complete fights. The current 432-match fixed-seed matrix has red-side advantage and 31/144 mirror divergences; repeating the same seed proves determinism only, not independent balance evidence."
   ],
   "blockers": [],
   "content_version": "0.1.0",
@@ -750,7 +757,8 @@
     ".agent/evidence/ai-style-matrix-v19.json": "787b0d54f74eb3ed7065563b64c54d241ba37b5d2df95b62e5827cfc0a8a4b2e",
     ".agent/evidence/competitive-borrowed-loadout-local-v1.json": "4d9320c3787de223266d06d9e267392bcec489ea12fd95bed5820fd1b7905986",
     ".agent/evidence/arena-competitive-loadout-1280x720.png": "ffce9d6a91ea483c678042a6bd5ce327c1a4f811336a6c9bd3b66fafce5396dc",
-    "content/arena_matchmaking_rules.json": "b8cfbfc1b2b58c6949789c146c25a5b2ba3c15a778f211fe26985c484993e572"
+    "content/arena_matchmaking_rules.json": "b8cfbfc1b2b58c6949789c146c25a5b2ba3c15a778f211fe26985c484993e572",
+    ".agent/evidence/ai-style-matrix-v22.json": "fad1b408318c216155f487e1d6788102213225bcfe0ee7dbdaef55ed69b50859"
   },
   "last_implementation_commit": "0161900",
   "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",
@@ -767,6 +775,9 @@
     "tests/arena_ruleset_smoke.gd": "eede1e9b175bf0608307f343452080e7b3af52a26489ad8eca3ccd9dc78f2c90",
     "tools/validate_content.py": "61418d03406510f07b3820cf3e7d70e47875a404d79c8de1043052a2a77e2bad",
     "Makefile": "62aadd90701c5567b1f088fb88a0bd20656d211e678f911cc184b24340b8f36b",
-    ".agent/evidence/arena-rulesets-local-v1.json": "47f386926a21100ea10e4ef7887ea7fbe2e9dca6bf9e54a1a203a6bc6b35f920"
+    ".agent/evidence/arena-rulesets-local-v1.json": "47f386926a21100ea10e4ef7887ea7fbe2e9dca6bf9e54a1a203a6bc6b35f920",
+    ".agent/evidence/ai-style-matrix-v1.json": "fad1b408318c216155f487e1d6788102213225bcfe0ee7dbdaef55ed69b50859",
+    ".agent/evidence/ai-style-matrix-v22.json": "fad1b408318c216155f487e1d6788102213225bcfe0ee7dbdaef55ed69b50859",
+    ".agent/evidence/ai-style-matrix-v22-runs.json": "c9e50160d073c9bf35b821e2ac2434e6b4e9f5aa9f6289d1637dbd3e919bd51c"
   }
 }

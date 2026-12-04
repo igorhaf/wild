@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "status": "diagnostic_only",
+  "date": "2026-12-04",
+  "command": "make benchmark-styles",
+  "repeated_runs": 2,
+  "run_json_sha256": [
+    "fad1b408318c216155f487e1d6788102213225bcfe0ee7dbdaef55ed69b50859",
+    "fad1b408318c216155f487e1d6788102213225bcfe0ee7dbdaef55ed69b50859"
+  ],
+  "byte_identical": true,
+  "per_run_match_count": 432,
+  "per_run_completed_match_count": 432,
+  "per_run_unresolved_match_count": 0,
+  "duel_matches": 288,
+  "base_and_fusion_duel_records": 144,
+  "team_record_groups": 72,
+  "total_per_run": 432,
+  "side_mismatch_pairs": 31,
+  "class_fusion_coverage": 66,
+  "element_fusion_coverage": 66,
+  "anomaly_summary": {
+    "loadout_win_rate_ci_excludes_50pct": 28,
+    "side_mirror_divergences": 31,
+    "unresolved_matches": 0
+  },
+  "limitations": [
+    "This is a repeatable 432-match diagnostic, not the required 100,000 combats.",
+    "Both repeated runs use the same fixed seed and therefore demonstrate determinism, not independent statistical replication.",
+    "The persistent red-side advantage and mirror divergences remain unresolved; no balance gate is approved."
+  ],
+  "matrix_path": ".agent/evidence/ai-style-matrix-v22.json",
+  "team_matches": 144
+}

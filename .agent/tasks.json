@@ -680,10 +680,14 @@
         "tools/run_ai_mirror_matrix.gd",
         "content/classes.json",
         "content/elements.json",
-        "content/fusions.generated.json"
+        "content/fusions.generated.json",
+        ".agent/evidence/ai-style-matrix-v22.md",
+        ".agent/evidence/ai-style-matrix-v22.json",
+        ".agent/evidence/ai-style-matrix-v22-runs.json",
+        ".agent/checkpoints/0050-combat-matrix-baseline-v22.md"
       ],
       "acceptance": "Implement the specified headless combat engine with stratified, reproducible style-diverse agents; test classes, elements and fusions without exhaustive enumeration; detect stalls and property violations; produce match matrices, win rates, damage/duration/ability metrics, confidence intervals where appropriate and anomaly reports; execute at least 100,000 complete combats. Current AI-only mirror tooling is preliminary diagnostic evidence only.",
-      "evidence": ".agent/evidence/ai-style-matrix-v1.md/json (v5 parcial); suporte/equipe/progressão estratificada e 100.000 partidas pendentes"
+      "evidence": "PARTIAL: .agent/evidence/ai-style-matrix-v22.md/json and ai-style-matrix-v22-runs.json; 432/432 per run, repeated twice byte-identically (same seed), with class/element/fusion/source coverage. 100,000 independently seeded complete combats, confidence intervals for repeated outcomes and further anomaly analysis remain outstanding."
     },
     {
       "id": "arena.competitive_casual_free_modes",

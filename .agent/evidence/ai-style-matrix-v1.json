@@ -4625,7 +4625,7 @@
 				"blue_hp": 12.181,
 				"blue_team_hp": 12.181,
 				"equipment_id": "",
-				"final_hash": "f957ba8247dfef3b29abf832cae079c213ec47f9e1a2d418ac39ac3bf6098db8",
+				"final_hash": "fb62f5e67f4e41bd3774a65ec2141c398e1fed548ffb29ea0e816df7a797d6f4",
 				"metrics": {
 					"blue_attack_starts": 13,
 					"blue_damage": 105.354879938725,
@@ -4675,7 +4675,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "",
-				"final_hash": "fe8eabf537d4e481e18484ff03e1ea07d118f986d84a6752da0b8bd823447ea9",
+				"final_hash": "0392e278dbfeff590119acba34eea1608a24182a869eb95332d464dce7c756bf",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 99.7433770500729,
@@ -4740,7 +4740,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "",
-				"final_hash": "aecd2738bdcee5da8c97ca8d89b46ac810e4d3554005e381187f4a006705f273",
+				"final_hash": "a3d582c4374ebae2ccd50fcf96949bad169c1693072e5ecb17f047b3b707deb6",
 				"metrics": {
 					"blue_attack_starts": 15,
 					"blue_damage": 91.0651523806656,
@@ -4790,7 +4790,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "",
-				"final_hash": "8717484b757c3ac99767a0324ce3cbe33cf6aa4ceeec7a5afe4dac0a86d2b207",
+				"final_hash": "1e4c8aef42adaa22b10b810d84ed928cbf7ea26e44333d4f526e3304caab9042",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 95.4765506343841,
@@ -4859,7 +4859,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "4d6e96a8f390892938b8561b7b0b65a137d517959ba296059212d8e0cf56ce84",
+				"final_hash": "a7edfdab58a0c122ab655c13f4be8066e22ac2f327b76e92fb984470dca81156",
 				"metrics": {
 					"blue_attack_starts": 16,
 					"blue_damage": 91.6848947589608,
@@ -4909,7 +4909,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "ed5cf29e26f2f6f984a0b6df20f8c69135d2c2a4ea707c0f0340474de1b91809",
+				"final_hash": "5b77accf3cca515f879a38207bfd2fc8dbcb4f90f9b5b2de10c2d35733a7b701",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 57.8558840279527,
@@ -4974,7 +4974,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "64defac99779b81720f4b596dd721ef9d5a125a9572d010e4a3604a077510757",
+				"final_hash": "6cf8df8d38811f3fb69342b6283524bd80d39548034980cf239d1521150f4670",
 				"metrics": {
 					"blue_attack_starts": 4,
 					"blue_damage": 45.3497231817035,
@@ -5024,7 +5024,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "b1f132003e582e1dc14c59c3b22ff6dda6a2b056c0b9ea4e1f19aad2bede9da3",
+				"final_hash": "a0028c98fd6e1afa5b228275894924dbe0a2f8cf77984c4d14b4990856b74d79",
 				"metrics": {
 					"blue_attack_starts": 14,
 					"blue_damage": 87.921280678117,
@@ -5093,7 +5093,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "ember_seed",
-				"final_hash": "8738845f76d86ba3a112974e6ed2d710dd3c84749644a70fc7d316170640049b",
+				"final_hash": "3b0db821fee84da00a9181c5e2d00f9ffc9dc97bf39d6c999e1863dbd83dd5af",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 70.817357317472,
@@ -5143,7 +5143,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "ember_seed",
-				"final_hash": "6d72e04e4f5f943cefe2a007211448d4946b3a039a0e34aa360837d0e46fe788",
+				"final_hash": "68788dbe50b6f6e7269d8ffdcab19362e6b7572d9dfc47a398cb4e7054ef5dbf",
 				"metrics": {
 					"blue_attack_starts": 13,
 					"blue_damage": 56.0028282278539,
@@ -5208,7 +5208,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "ember_seed",
-				"final_hash": "3e75f5321d0016156ec89157c23b2d7760a973a64680b75c7f5e8250cc4197b3",
+				"final_hash": "e50e2733700a3b6a61cb59bc3b9bc099b46acd1f1cbb316de6561b581f86cef8",
 				"metrics": {
 					"blue_attack_starts": 1,
 					"blue_damage": 0.0,
@@ -5258,7 +5258,7 @@
 				"blue_hp": 48.588,
 				"blue_team_hp": 48.588,
 				"equipment_id": "ember_seed",
-				"final_hash": "133f5fc896ebab8f9461c4d607f8ec79544f81f3727e6399a0a4a8a472440f3d",
+				"final_hash": "e6154bfbb36a035c732c0886048dde6d2dba1d28a45e72d8611b6e5d48736233",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 100.145486164553,
@@ -5327,7 +5327,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "gale_thread",
-				"final_hash": "629e1a4387c3c36a919e31508089cc9a67900bc55274bb9ec500fb01d37fca51",
+				"final_hash": "5f9f366916f6aa17df7406a50b2bb854a7df31aa45f3ea763fd730b82c27269b",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 46.5085267466767,
@@ -5377,7 +5377,7 @@
 				"blue_hp": 3.666,
 				"blue_team_hp": 3.666,
 				"equipment_id": "gale_thread",
-				"final_hash": "2dfdb5a72a68132eedd40fcc725a9cc733d6183b8895461ffedb59cb1cfe3516",
+				"final_hash": "07d64266b9146cbbb91ac1eb69f5c6f940a6769930f5ad872b029fbc774c38b9",
 				"metrics": {
 					"blue_attack_starts": 19,
 					"blue_damage": 111.639805217213,
@@ -5442,7 +5442,7 @@
 				"blue_hp": 17.142,
 				"blue_team_hp": 17.142,
 				"equipment_id": "gale_thread",
-				"final_hash": "c2adb7a96d6260db6dbdfc8c5eb58775fed6cfad691721bb1a9495e70957b7cf",
+				"final_hash": "90b6ebbaa3399f89c47e14f2722c3bf067e81c7717a6e6e58de09fba9ffa3c1c",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 98.4051465201465,
@@ -5492,7 +5492,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "gale_thread",
-				"final_hash": "522113369539c7ae14ffc4750afeddfe2a67a25f9a18adf0d5bc826576c313aa",
+				"final_hash": "b5e1181eef77401efb8ba30b8b4a60428e3267435ff1f275476d57f250dd8366",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 52.8192519779667,
@@ -5561,7 +5561,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moon_shell",
-				"final_hash": "20eec97134533c554a4083a5da70661aa26daa1cce432b799b5d8e9c8efe5dc7",
+				"final_hash": "90899ae473be9c6ac2651f339821a9946a464090ea4230e07c6ab8d0ebc271e6",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 90.6924984200777,
@@ -5611,7 +5611,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moon_shell",
-				"final_hash": "9ca94c656d4a7241beec243f6b22a23b33b82e62f1b7920c3d1d3ee104cfba11",
+				"final_hash": "5c83f1a22e8d90cf0512ce60ea2f2ae6aa05dc6834b61e5b5c78f2db50af192f",
 				"metrics": {
 					"blue_attack_starts": 3,
 					"blue_damage": 51.8900013248062,
@@ -5676,7 +5676,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moon_shell",
-				"final_hash": "9ed3dd641b058efb807a3afd9f7d4904eaffd3dbc9f9636b6d271659d3083164",
+				"final_hash": "dc5606b0fd261f9c0cdd18c012fd6a93705d8c1e337802470e67080e412726a8",
 				"metrics": {
 					"blue_attack_starts": 1,
 					"blue_damage": 10.7781843707751,
@@ -5726,7 +5726,7 @@
 				"blue_hp": 42.223,
 				"blue_team_hp": 42.223,
 				"equipment_id": "moon_shell",
-				"final_hash": "a49980c41e72e1a6fd03c052d088aa87ea172e86d19ac95dfce70fcdd809b765",
+				"final_hash": "805e156a826c1aecdff284447dbcd2977181ee84b5594bf0ad3693dab2e40c54",
 				"metrics": {
 					"blue_attack_starts": 15,
 					"blue_damage": 173.786860747268,
@@ -5795,7 +5795,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moss_sigil",
-				"final_hash": "29f306638db3b310c5fae72ce934aabf8eb6c84d7ef3088ca3a48839bcdf0d2d",
+				"final_hash": "1aa060b6f69465163e1d9d43b4a57eabf5d8804d66630615d275feb1ea8e6273",
 				"metrics": {
 					"blue_attack_starts": 18,
 					"blue_damage": 94.1885040422062,
@@ -5845,7 +5845,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moss_sigil",
-				"final_hash": "9055a3d1665eb5d8c7683af4450c0a669c24e2f4ddc46f57b3e80cc92be80175",
+				"final_hash": "d7af65800edc7a23957b25250230aee00cbf7eb6865609f5800ea27db5395334",
 				"metrics": {
 					"blue_attack_starts": 16,
 					"blue_damage": 85.6178792341904,
@@ -5910,7 +5910,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moss_sigil",
-				"final_hash": "c3f770a615de5af4419bf93d6593f04b9a11726cc0d989cd80f9568f5a5b8b8a",
+				"final_hash": "59f3081d90afc71ce0e5365d0e2be306a11748bc56856a03ce93b4a308ae313f",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 65.2173935289339,
@@ -5960,7 +5960,7 @@
 				"blue_hp": 31.254,
 				"blue_team_hp": 31.254,
 				"equipment_id": "moss_sigil",
-				"final_hash": "d8318a8715828f26c7fed3e9e57522e4489154a9d20624976e5bab01898b81c2",
+				"final_hash": "895810e03b3499c3389777a11572456929a83603536b3c44ee257d92f44ee474",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 99.7333503401361,
@@ -6029,7 +6029,7 @@
 				"blue_hp": 16.576,
 				"blue_team_hp": 16.576,
 				"equipment_id": "quartz_heart",
-				"final_hash": "e820b55857eef4d9ad70e430fcbaa6ba542fbd0021b07b642d39e8c9248f3b35",
+				"final_hash": "d87409364337c83c201db5a8179bf714e17b168ffd3230c62348b5d6036ac354",
 				"metrics": {
 					"blue_attack_starts": 14,
 					"blue_damage": 109.593146978836,
@@ -6079,7 +6079,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "quartz_heart",
-				"final_hash": "cdf5543e63693d63f53b25f1f54787fb239b5d02f5cc31072a6bd2993fec60d2",
+				"final_hash": "5c5cb5e5234cb4396dd45927132ff6c4f4c764d1a5bdce1487f87ef8d814116f",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 0.0,
@@ -6144,7 +6144,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "quartz_heart",
-				"final_hash": "f0dfd52228262d1209771b89f36e2e45778e80e172efd689a2aa964ee8a837da",
+				"final_hash": "4973062a7f7b309d593b94d70483e318bf92556289cb25db68243bf4f959935d",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 102.572944911633,
@@ -6194,7 +6194,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "quartz_heart",
-				"final_hash": "767375ad1e88dc3826396a33fd145d2745df0dc56ad235deb195fb6f04e6940c",
+				"final_hash": "4e10b4d9d166288bb7587dc0290641103dc6151ac455b3ece3fa22fdecf57930",
 				"metrics": {
 					"blue_attack_starts": 3,
 					"blue_damage": 0.0,
@@ -6263,7 +6263,7 @@
 				"blue_hp": 35.049,
 				"blue_team_hp": 35.049,
 				"equipment_id": "",
-				"final_hash": "117ece21f85883aa5931bed5571e695579d5163740f65662e45635cc832164a8",
+				"final_hash": "b1afc8039b00d48a00e384e9b13cea5532a43c0cbbbd842a38fd078c798e0925",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 102.201302910053,
@@ -6313,7 +6313,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "",
-				"final_hash": "7b80fa77d2cd5d2600a5339fa9ba386b1c9774658607c4e8f99a99f2ea89ed47",
+				"final_hash": "752a9ced65127be6d47a6069f45547d087b55d6c2007eb0b66669b5e4445722c",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 22.8326721601866,
@@ -6378,7 +6378,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "",
-				"final_hash": "6433b377b69a7e3cf7cffea8bfeb5b7d924b7d56c4426c1b7e8e376eb48b415f",
+				"final_hash": "050ed0a2cfb2ed669f8b3df6e30fb881fc7177ea762969fa3d978dd810737dc7",
 				"metrics": {
 					"blue_attack_starts": 4,
 					"blue_damage": 54.7373136226012,
@@ -6428,7 +6428,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "",
-				"final_hash": "42e02d20545a3741c384bb8dfca57690ba999854db3e88e5a72323d874924847",
+				"final_hash": "ee4c700e90f2691945f3e76b918e32e741ce2fd7f981c4ef7e18451dc7013b5f",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 28.9162835794912,
@@ -6497,7 +6497,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "ca90e8ebdc2e2cba9cf0311da6ff39b4833528364839d9956f40e23e00373068",
+				"final_hash": "3193475a982d40abcf60e4162d028bf55c1708fce9299a014bb7210f1da75db2",
 				"metrics": {
 					"blue_attack_starts": 2,
 					"blue_damage": 0.0,
@@ -6547,7 +6547,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "22fb00b7226a84941652a5ee231e93019630de49b00c996732b75a3f207e1d74",
+				"final_hash": "7241d3f4f7bad90edff2b8b8ae9136eab05aed20818ea8b9e43f200fac982599",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 99.8299396234841,
@@ -6612,7 +6612,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "837b586f791f2f518194da2a0aa5307ba3aad3abcbe6eb17e5a1c0bb4f745a5a",
+				"final_hash": "df41ef2cb0498488ac7260d045a73ff0b29db0f4d2ba38962ae8f6de4ed5eff7",
 				"metrics": {
 					"blue_attack_starts": 4,
 					"blue_damage": 0.0,
@@ -6662,7 +6662,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "9d6b002286651bbafb301395696a4622c80a115fab5c80e93949a19790fbc1d2",
+				"final_hash": "c8148a52eb8d10b88e077ced6377210385da839ac5b0551f73d6a6afdfa7b0e8",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 99.9973506161901,
@@ -6731,7 +6731,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "ember_seed",
-				"final_hash": "ad756c8bdd2846a4514ac0a8297f70e8c1d3e51ad7c95ae7489d2ec6c1f89d2e",
+				"final_hash": "0d0394078bace0105709560846570c4ac5b86c253e288661e97e0af6b2df8e62",
 				"metrics": {
 					"blue_attack_starts": 4,
 					"blue_damage": 0.0,
@@ -6781,7 +6781,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "ember_seed",
-				"final_hash": "8497866851d0ff083cc68fcc03dfe8f9c893d4f9f8a5cacf5c756d48d5cb331d",
+				"final_hash": "965068d6f9db2ef52c451c114d93769c2ccc9c0ea73ea5ed4672ce17f5cb6e21",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 85.7096571047618,
@@ -6846,7 +6846,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "ember_seed",
-				"final_hash": "b703c6421dc48ae103c0eecd04a4520583c88ec6e8a1090eb416d402c04e6e1d",
+				"final_hash": "35a91b00a3da87389d6f56b2cbda061825099230fb67fb3073f13ee510b72b51",
 				"metrics": {
 					"blue_attack_starts": 4,
 					"blue_damage": 0.0,
@@ -6896,7 +6896,7 @@
 				"blue_hp": 30.354,
 				"blue_team_hp": 30.354,
 				"equipment_id": "ember_seed",
-				"final_hash": "3bcbc426e3c98da3506f1f633d89afd8e385488da348e2ea818c2cb484f657c1",
+				"final_hash": "3c4db912bb12be9a3580477ea7a88c9af3a3e2cb9d2240359f7f3b2f641e4ef5",
 				"metrics": {
 					"blue_attack_starts": 13,
 					"blue_damage": 104.952415621433,
@@ -6965,7 +6965,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "gale_thread",
-				"final_hash": "d9b24fad5e9367a6bcc565e30bc64a7459a19e2289d58d9329b8940082311756",
+				"final_hash": "42f6871ff9ecf17610379d78bb21be78e62314895df766f5e2ef4a22bdf22bb6",
 				"metrics": {
 					"blue_attack_starts": 3,
 					"blue_damage": 0.0,
@@ -7015,7 +7015,7 @@
 				"blue_hp": 40.791,
 				"blue_team_hp": 40.791,
 				"equipment_id": "gale_thread",
-				"final_hash": "e83b8ac63e0bdc785bd72a940895195d436f459087d64b7c8825933af4f42cf9",
+				"final_hash": "db6451aab03533fb64e5ae2262abd4b4e91d0f518f528ab9e06c48ca1e7ca6f1",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 105.997053460969,
@@ -7080,7 +7080,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "gale_thread",
-				"final_hash": "f587ca5f99df2164109283156922a193f0a54cf2193afe864d8242c19f454631",
+				"final_hash": "e9e1fdc1e4af68d011b993e98fbd5657fd24f2800e73fbdda10195769cfdbfb9",
 				"metrics": {
 					"blue_attack_starts": 2,
 					"blue_damage": 0.0,
@@ -7130,7 +7130,7 @@
 				"blue_hp": 57.939,
 				"blue_team_hp": 57.939,
 				"equipment_id": "gale_thread",
-				"final_hash": "29ceab890939c17cbd95e2085faaecc3866e7ac0b3d12cc040fc78e76bca991b",
+				"final_hash": "7ce334621a5acee3433715d07f938ea6117298c6e6a9ab4f4c93b39533116996",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 101.49682680412,
@@ -7199,7 +7199,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moon_shell",
-				"final_hash": "0b3bfdef0277b639ad4ab16aae9295fd6c5869ecf92f4e40ee64cf77b9dc5371",
+				"final_hash": "eaee74686483c0ecf14646df93ffe498059603029b4ba6b43367236027407694",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 22.9317770789671,
@@ -7249,7 +7249,7 @@
 				"blue_hp": 47.48,
 				"blue_team_hp": 47.48,
 				"equipment_id": "moon_shell",
-				"final_hash": "c1a266a47b668baffcba4f7fe7cd1c82458b1116cecb801fd2d3603c1f7e61c8",
+				"final_hash": "1760a777c664e95c651ebe627e505d8adc561d68fe87ccc2d6c11b2b8aa5276a",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 102.595804988662,
@@ -7314,7 +7314,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moon_shell",
-				"final_hash": "4ff72a23babdacfd16e5e2053e4ba87911d7d99e724f9284887c75ca31d8024d",
+				"final_hash": "5d75f2f6e18934e656d035db1e06623e90be6a3fee193d8a525175411d7e744e",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 26.3063138837112,
@@ -7364,7 +7364,7 @@
 				"blue_hp": 3.926,
 				"blue_team_hp": 3.926,
 				"equipment_id": "moon_shell",
-				"final_hash": "7f1ed257fb417a28cff525f6e534b077b95fc5d8dc26d07c0e83d07b67951c80",
+				"final_hash": "bd878e8b53c268ae0811777b9d30c37d9ac9c023de91775005e8589bfcec47fb",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 99.5931490929705,
@@ -7433,7 +7433,7 @@
 				"blue_hp": 73.198,
 				"blue_team_hp": 73.198,
 				"equipment_id": "moss_sigil",
-				"final_hash": "aa7d42358b0a0aee5b0613f231ec54d8752b1ed02ff1b9da7626f128e4c0130c",
+				"final_hash": "a64d453c16aded322b89a0a9bbf175b6e8a1c8be655d9660d170eccd814e435f",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 105.816418400263,
@@ -7483,7 +7483,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moss_sigil",
-				"final_hash": "bb228e0bf7aecfd16acedda969521fe8535bc06ea14be98ebaaf3900f8ded46c",
+				"final_hash": "71bdb9dafd2de03b5b8ee23beff27ee63e98ac1022b0173251c186035d3cfc21",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 38.6757830834117,
@@ -7548,7 +7548,7 @@
 				"blue_hp": 99.805,
 				"blue_team_hp": 99.805,
 				"equipment_id": "moss_sigil",
-				"final_hash": "8e2444b996aba70227720f68e68275cf512280268fa7ada8c09a934915b7289d",
+				"final_hash": "430cdd4d59f941d620fb1d1b840ed0552cc6ffd897e52d23e7c0a56ceaf5655b",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 100.662604220318,
@@ -7598,7 +7598,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moss_sigil",
-				"final_hash": "4259b4b4906114d1747e3e3f6cee3ffaf00dc39f967682a55f4f0c9cf7aee351",
+				"final_hash": "cd2ba14415056f7c58b370ec14a0587648ef2f3c5636de3a531752d95835032b",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 65.8703619446215,
@@ -7667,7 +7667,7 @@
 				"blue_hp": 104.81,
 				"blue_team_hp": 104.81,
 				"equipment_id": "quartz_heart",
-				"final_hash": "d75830025d9dfb78fcd49b8f3cb9e21240f7cb4b1ffe3c9317fce803212776ee",
+				"final_hash": "8f11f373ebdca3b7d5d22a092ad9a4d6ce839e724243a6de9251cc9d8214e0e5",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 105.822503052503,
@@ -7717,7 +7717,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "quartz_heart",
-				"final_hash": "9d68337d8425818125af6dc45b160d5721fa223dcf8b0c2e02b7bf16a52c2f4b",
+				"final_hash": "3ba5b5258ecaa9e77e1379ce484f9a1501edba57b4c851924508d6070e1d0ba7",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 38.2616131899107,
@@ -7782,7 +7782,7 @@
 				"blue_hp": 100.487,
 				"blue_team_hp": 100.487,
 				"equipment_id": "quartz_heart",
-				"final_hash": "8e1d464a3c6f8042e7996b254f257331e74819661fdd0c1360618b534345901d",
+				"final_hash": "72af424d4377b01a7c2303675487645125720dffc9a935380bd545e85bd305a3",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 99.7057076557114,
@@ -7832,7 +7832,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "quartz_heart",
-				"final_hash": "68d83f53d89ad0f4862a90388cd6cbd2ec70107c6d16579f84792160fa545c10",
+				"final_hash": "8e1b7db3855b16ee16d0cd4d2bc13f8ec911136a578d46b6bd05e8f0b97bba76",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 0.0,
@@ -7901,7 +7901,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "",
-				"final_hash": "9b6c8cb3f05816c65714b9721a4f1b2bd4efce7a022d41b980978565a1292bbf",
+				"final_hash": "8219c9c2150da21e348cb0b52530b43415f730ce5b621bf4d8c7d22ab5ecccbb",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 14.3193503761065,
@@ -7951,7 +7951,7 @@
 				"blue_hp": 52.025,
 				"blue_team_hp": 52.025,
 				"equipment_id": "",
-				"final_hash": "0261b30a1cc3ada93fb51eea2159addab6197b145323a4932f72c83d703aa827",
+				"final_hash": "569df22275ca7e648e20e73c3fb84061401b6dfb32e9fdd795b9ead936744b09",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 101.974153001592,
@@ -8016,7 +8016,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "",
-				"final_hash": "d3755fe89f5000807b5a9d7cb82f0136fdce4ee58364b96e928266dc95e9b313",
+				"final_hash": "a91bf6a13112c57b45d7c8a60e222da3f051e22ca2444ac1d7a236a99d909a8a",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 24.7831931890238,
@@ -8066,7 +8066,7 @@
 				"blue_hp": 24.636,
 				"blue_team_hp": 24.636,
 				"equipment_id": "",
-				"final_hash": "c807d719ac560af36fd19dc6f3a2ac209ce8f2b0b32d36e9673e6a540fa1b084",
+				"final_hash": "cbcf1a7331a0f62aff418128ade924652d7a78b5a05e01ef54ea79ca95513787",
 				"metrics": {
 					"blue_attack_starts": 14,
 					"blue_damage": 98.6968076321535,
@@ -8135,7 +8135,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "90d4a6abc463dc76c2ccc1ba18fe486c1d7e3d4a73cb0a4e267ed62fe2b9c151",
+				"final_hash": "894e3c80ae23f0ede04f2997f05ddfbd61782c303a3170f7cbc3446f237a381b",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 0.0,
@@ -8185,7 +8185,7 @@
 				"blue_hp": 101.16,
 				"blue_team_hp": 101.16,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "d1177f7ae7a9ca9d94c2e81441e01e3e2160dc86b53d6ce6c0cab4c44eb61397",
+				"final_hash": "cb24c544af59d3fe620a28e1681c89c6f3e5b29c4e9a15ba2357c8b3e97712f1",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 105.535288342582,
@@ -8250,7 +8250,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "f172cff61bfa3181c0cd682965452fcab33ab0e26199514ffd4fb09c9f7d2ab5",
+				"final_hash": "3b3ca09858d50e7b5394001d84d70eecb6ae1a8915e4c1885cf90f0974d064a4",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 0.0,
@@ -8300,7 +8300,7 @@
 				"blue_hp": 97.99,
 				"blue_team_hp": 97.99,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "1fdd8f9b3ed0036a81b6df953cca8885c85206aee428cd5e77902261ffaba440",
+				"final_hash": "8fb965177bdcbd8fd0ca908a29e11b760f19d16283caa35e007b086aa667e7c1",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 101.706983429104,
@@ -8369,7 +8369,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "ember_seed",
-				"final_hash": "3079b09cbcfe767488abd50dafc7539b3d362d1890dcde480c8de7841d740a99",
+				"final_hash": "34e0aa7d2251b623ccba13eedc4ae65c500561bd7efc17916be8da63dbce9064",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 27.9773621148715,
@@ -8419,7 +8419,7 @@
 				"blue_hp": 67.57,
 				"blue_team_hp": 67.57,
 				"equipment_id": "ember_seed",
-				"final_hash": "dbded6236fc4dc30de11ba689ecf0e496996a4fa144aaf7b84aafcb5c5293339",
+				"final_hash": "14adfe0407db4b815e0ea709de4848d723f5b239aae245dc939823498df8de36",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 102.365245657387,
@@ -8484,7 +8484,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "ember_seed",
-				"final_hash": "1bf9c56c0a4fe6becd14b09c99f36bf8a5a1ae5891e39e40e42258a8fa59933a",
+				"final_hash": "43330cc6db9228a4c74579b16c2483a7406d53990afa1bcde47adcf392767ea4",
 				"metrics": {
 					"blue_attack_starts": 4,
 					"blue_damage": 30.4918542322896,
@@ -8534,7 +8534,7 @@
 				"blue_hp": 53.294,
 				"blue_team_hp": 53.294,
 				"equipment_id": "ember_seed",
-				"final_hash": "3dc4f8c1e386a57c9bee9409dc9c79a6ac7c3d944a349aa894aec8b97316ba1b",
+				"final_hash": "18e355bfa4ca40fbdcd0fa7ff02dc4ba6b8638065144217b7ef27afb42ef7121",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 101.233545679115,
@@ -8603,7 +8603,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "gale_thread",
-				"final_hash": "1b6b827cc1ef87a42ec29603ece4f22b6a0ffb953eee901b30c1de52c44c0d50",
+				"final_hash": "7da9ded1cc537f29ff93d5baf8bfb3274d726f122de3faca2a6df4224f00d8c0",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 0.0,
@@ -8653,7 +8653,7 @@
 				"blue_hp": 48.67,
 				"blue_team_hp": 48.67,
 				"equipment_id": "gale_thread",
-				"final_hash": "d79bc982f6fde966ccd2ddeb0f12b19d7f2a5df81c08375264d5fe946d98697f",
+				"final_hash": "f10df542c4e6afd7467c47e204ee654e20a53fa1e1deb635675180bb296fcb51",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 98.714900763479,
@@ -8718,7 +8718,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "gale_thread",
-				"final_hash": "1c665f293d07ec6c76547fff7c5243515dd5f6e1d3dda5bd3b1afa5e8a3471b3",
+				"final_hash": "4ebcd4d9af58838477db602e8fb030e3cbb0befff420d629233812385011ed4d",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 0.0,
@@ -8768,7 +8768,7 @@
 				"blue_hp": 77.123,
 				"blue_team_hp": 77.123,
 				"equipment_id": "gale_thread",
-				"final_hash": "4c396864eb8f8142c6d6b87e98cceb323b16512b10be4f386c53155866149ab4",
+				"final_hash": "8586523afcd14886c9b7756a7e13c7e2018f89f453f0733ad33bac37cf69da2c",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 96.5704334554335,
@@ -8837,7 +8837,7 @@
 				"blue_hp": 52.153,
 				"blue_team_hp": 52.153,
 				"equipment_id": "moon_shell",
-				"final_hash": "83a83aec94df6438c7ba7868dafd8bfb7512a3ea1027f68e23638ed6756185c1",
+				"final_hash": "a8d74eca762acb0d0748b593ff3310adaa6a44d2d243871ccb2b96c681c64b66",
 				"metrics": {
 					"blue_attack_starts": 12,
 					"blue_damage": 107.914575550264,
@@ -8887,7 +8887,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moon_shell",
-				"final_hash": "126ce1a745cd40d9079e559b2feacf3ef0807e73b2e63203f8a1711d84b54a4f",
+				"final_hash": "d43d65f8054bee13cc69cddb39d34cbdf007c92ed9186abab47ac95d8f743bea",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 29.4314101426746,
@@ -8952,7 +8952,7 @@
 				"blue_hp": 99.395,
 				"blue_team_hp": 99.395,
 				"equipment_id": "moon_shell",
-				"final_hash": "bc9701ac1ab02c3e516047314ae04fe54e2c3955e27cbb61ca7f3a2956d404c4",
+				"final_hash": "4a8aa3809c9c0e179d80dc68929177b0de9d951fafb6fb8cc5686b1f5f5df7e6",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 102.612211419505,
@@ -9002,7 +9002,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moon_shell",
-				"final_hash": "4040c2e4591bce79265f0aae9b264465dff9a0487e4341eec070439fda240efc",
+				"final_hash": "ab137473d052927ca6cfa8f37547acbb17cee7c38c8e5a60458a36875c505dda",
 				"metrics": {
 					"blue_attack_starts": 4,
 					"blue_damage": 28.8939273966416,
@@ -9071,7 +9071,7 @@
 				"blue_hp": 79.085,
 				"blue_team_hp": 79.085,
 				"equipment_id": "moss_sigil",
-				"final_hash": "5980f2b1cc893a51005bd4c976fefe66b0fc265039e3962557486eeaf57562f3",
+				"final_hash": "8089e8e05c982c087d9f1072e70a68f3601d8d62eb59dfa694e4626cc0b22c19",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 100.86796957672,
@@ -9121,7 +9121,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moss_sigil",
-				"final_hash": "38e951cf478fb4097c54fc60c59c771a1d3a22606be68057dbdb72041d6d9a82",
+				"final_hash": "5e5d2e9f356ab55a10e93d8c600efc9cfd593aaa377131370c5c72d869d6e305",
 				"metrics": {
 					"blue_attack_starts": 12,
 					"blue_damage": 72.3620659589994,
@@ -9186,7 +9186,7 @@
 				"blue_hp": 80.759,
 				"blue_team_hp": 80.759,
 				"equipment_id": "moss_sigil",
-				"final_hash": "9b111994d542d94d5f3643a325dbb7fd1c113a168a92645c354277590144f0b8",
+				"final_hash": "8366767c75ec9a873bd700a457a3ed013629896acf922307f2d8fd15ca2bcf45",
 				"metrics": {
 					"blue_attack_starts": 13,
 					"blue_damage": 98.2214194139194,
@@ -9236,7 +9236,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moss_sigil",
-				"final_hash": "3ff3011f615c7add147974a74b3bd10f484c2e3c9aa0442db1c65a0f00320233",
+				"final_hash": "652c1ebc87d60c370cb5ab0d398479230df35c922adc023f0b6b0b1533d97014",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 30,
@@ -9305,7 +9305,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "quartz_heart",
-				"final_hash": "2bb262fd8167df155c015c09ac75b4b922bc1ccd730389fbe407653197c94809",
+				"final_hash": "c37fac26bbab12b872ab9b71998f891e91cfa3a4b5eb4010889edea763e29552",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 38.4679366948009,
@@ -9355,7 +9355,7 @@
 				"blue_hp": 73.295,
 				"blue_team_hp": 73.295,
 				"equipment_id": "quartz_heart",
-				"final_hash": "bc805d0115f9bab38712ac834582c2a31a7a2dc96e736e131e70ebe082aa747d",
+				"final_hash": "e6ffa1043ec9d23551acdb282170082cf778a73f244775d560f49994e3c5e178",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 103.055287745755,
@@ -9420,7 +9420,7 @@
 				"blue_hp": 7.109,
 				"blue_team_hp": 7.109,
 				"equipment_id": "quartz_heart",
-				"final_hash": "5a834f402857c5ce7212b40e42b17a49dd7950edee9a3a951a93e6aafd4f7357",
+				"final_hash": "3fd481ae069bfa32212f637102b6967828535fc35edb4df0abff2771f2e1c4ca",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 99.3048635532971,
@@ -9470,7 +9470,7 @@
 				"blue_hp": 5.494,
 				"blue_team_hp": 5.494,
 				"equipment_id": "quartz_heart",
-				"final_hash": "52a5384b55dd53f857bde6e21d21d93302e0ada144047b307621a836d1da340f",
+				"final_hash": "8d206fcfb1b5e6a40d644abdba4654fbab08055301c4cbe974cc6b6828dfe41f",
 				"metrics": {
 					"blue_attack_starts": 12,
 					"blue_damage": 98.1983172168023,
@@ -9539,7 +9539,7 @@
 				"blue_hp": 33.277,
 				"blue_team_hp": 33.277,
 				"equipment_id": "",
-				"final_hash": "6e5b9f5591f692fbfa7cae45cae0b000176a80cbef895f6e3341b91cc3664013",
+				"final_hash": "df2f7eaf1232eea08ac8beee2a0ef8fb28d17d21fff598d77f56190515d5e4fe",
 				"metrics": {
 					"blue_attack_starts": 12,
 					"blue_damage": 102.147242063492,
@@ -9589,7 +9589,7 @@
 				"blue_hp": 102.147,
 				"blue_team_hp": 102.147,
 				"equipment_id": "",
-				"final_hash": "1d402b08ee95066a8180a587c20eda4c3aee89e9b7c127d10b25d3140d288e66",
+				"final_hash": "43c3d95e54c126b54488cf0724b204d390f840d6a31a93fa93447c59473d321f",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 104.71293307333,
@@ -9654,7 +9654,7 @@
 				"blue_hp": 28.165,
 				"blue_team_hp": 28.165,
 				"equipment_id": "",
-				"final_hash": "8ae7df447b2b626e2d958564e1ebda9540b7ac90937f36cd26ff6ceed6054e31",
+				"final_hash": "240300fe2c297d2e01b779a6d7a88bb4b3c405bb4be6e43706b68ced61201543",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 99.5618528693529,
@@ -9704,7 +9704,7 @@
 				"blue_hp": 22.654,
 				"blue_team_hp": 22.654,
 				"equipment_id": "",
-				"final_hash": "00e4db27dce52a539cedd42cb83669bf4378ad203c4e1567db038abf02e36a89",
+				"final_hash": "f107837d01c8782e85548fc6b60cb691d1de503dcf4a5ece4d41f560ee6abbdd",
 				"metrics": {
 					"blue_attack_starts": 13,
 					"blue_damage": 101.683184852202,
@@ -9773,7 +9773,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "1a994522d489dad499092f5c1475883827264d16a32570a9df3975d1a526740d",
+				"final_hash": "0a7caa4d02859df923f205479a11a2d4cc97c8627d1707bf452c6471c78627e2",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 45.2219165405542,
@@ -9823,7 +9823,7 @@
 				"blue_hp": 97.772,
 				"blue_team_hp": 97.772,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "ae12737515478b4c7cc5f6f56446ee6978f522a7199ccc31ef509d90f09277a7",
+				"final_hash": "5b76519f0b1ab76a0c38a0c8f6a9766556a546cb602b431bf987af10b8be0369",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 106.497053460969,
@@ -9888,7 +9888,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "5c05435ff6697dc24fa544a07566e17a2b26c4bca22ed8bb2157ebae75ae6e1c",
+				"final_hash": "3eefa7e96a2cbcde7b893d9ce58f7a308edba588188612b278691edfd534c48c",
 				"metrics": {
 					"blue_attack_starts": 3,
 					"blue_damage": 15.5350283141731,
@@ -9938,7 +9938,7 @@
 				"blue_hp": 89.738,
 				"blue_team_hp": 89.738,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "4fbf47ee8021d9f9ba99ef09d97358f6eeb0fbaa8b757a18851317b7872f9124",
+				"final_hash": "2aebafe70913914679cdd800c484e83e489a48910822e3211b087060193b178f",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 99.3814421887355,
@@ -10007,7 +10007,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "ember_seed",
-				"final_hash": "ba883106792bf6815a0bca8e17926d63f07758096a8d855f1c048b6b603a65c3",
+				"final_hash": "a13d3ba738b9c4ca554569630fe74431d9566c1e3a2cf28ab754c1d17204de7f",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 34.3068229550746,
@@ -10057,7 +10057,7 @@
 				"blue_hp": 99.787,
 				"blue_team_hp": 99.787,
 				"equipment_id": "ember_seed",
-				"final_hash": "c20dc330762c3083bf4093c5142a29083a085d39c1c992579f7fe87b5df19b7a",
+				"final_hash": "7a4a93c7b12815145e18e491524f0c472708a789a25456031bb701bee086c5b0",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 100.417233560091,
@@ -10122,7 +10122,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "ember_seed",
-				"final_hash": "6cfccb1b819eb9f01d7ff9709d62c533e22c7e83781aae265769dd52bfb1efdc",
+				"final_hash": "75203c4a59ec8c3dbb819b2888e2ac8a339fedbd8387678ef3c2c06d69124fc7",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 37.1030755008099,
@@ -10172,7 +10172,7 @@
 				"blue_hp": 69.04,
 				"blue_team_hp": 69.04,
 				"equipment_id": "ember_seed",
-				"final_hash": "b33b79bc6a2d74f6e1ee5200167cec4e66d5f59780daaff9f5a09d5a1e265ffa",
+				"final_hash": "4d5308f902c8d8ce89b3c21d8649dab5263c79791150b1ed0bf6afdfd18f9e2c",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 97.6315192743764,
@@ -10241,7 +10241,7 @@
 				"blue_hp": 3.825,
 				"blue_team_hp": 3.825,
 				"equipment_id": "gale_thread",
-				"final_hash": "756f5abb7d10d096e0bf3d5081fe2995c8d272547bf5c8cc3cbf9bfcb9348952",
+				"final_hash": "35d30f9cfb6d74ea00aa7a4a6cafc6c798c470b91cdb2a795b9c12eb51dc95f2",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 103.508726092571,
@@ -10291,7 +10291,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "gale_thread",
-				"final_hash": "b77bb16fdbfc80ea274d0d803d83176695eb2bd09eb83497113d35cf5b52ec4f",
+				"final_hash": "49f0487af17c4fcfdb1724d701b688682f4ca55ad90cf345dee2bc45ae2001aa",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 88.6570116944327,
@@ -10356,7 +10356,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "gale_thread",
-				"final_hash": "be357243b76805b567ead1f9c4193b981f1eece0cc219879bf790b936a37ea74",
+				"final_hash": "73c56aa56b9952954fb88e91428610a58267dea79ad53a6f8eb4882afd5daafc",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 179.300803212395,
@@ -10406,7 +10406,7 @@
 				"blue_hp": 25.807,
 				"blue_team_hp": 25.807,
 				"equipment_id": "gale_thread",
-				"final_hash": "282192739a22979bede06f8421463b51106db77ff6ac5eeb1ac0d9cbb44fca8f",
+				"final_hash": "917d9684bd432a44209f21161888f0c9f4076f280698a9e7824dd9f48919e51b",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 251.576949945238,
@@ -10475,7 +10475,7 @@
 				"blue_hp": 2.011,
 				"blue_team_hp": 2.011,
 				"equipment_id": "moon_shell",
-				"final_hash": "3e572e4f0dd8eb08265a0ca2f26b04ed09d3a46c5c5441cb9938f0be57735b49",
+				"final_hash": "8e6027e635bab2e3cdff9ba754f2125602c2c342419fcbfbfa2d0928ceffa507",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 103.207118437118,
@@ -10525,7 +10525,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moon_shell",
-				"final_hash": "55235af5bc7a9b631c740b3f38b6049df013ce344d61495491dd76fe468dfda6",
+				"final_hash": "f1a13afe809b39329a342cfd7759f36a8fef0cbecae4996e0a073aae503fda4c",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 92.1525141142982,
@@ -10590,7 +10590,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moon_shell",
-				"final_hash": "f0a6c07aae65f9c323ba7dfde102b8e77e1b2c281d0c135579724a261146d972",
+				"final_hash": "23f65e43c6bb266732c06517d3b0bf707b96d95e53078619017d05ec151039e1",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 81.0404473467758,
@@ -10640,7 +10640,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moon_shell",
-				"final_hash": "8d212bfd7d66be472ceeaa47bc0514afbc1ddfa350154f6c4a91cea2b216c818",
+				"final_hash": "ff9e5987099c5f2a14432661d52469e73f47fb1e58dd87ea91c42d79dfdc2af2",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 63.6172499160328,
@@ -10709,7 +10709,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moss_sigil",
-				"final_hash": "7d6b3779d74a5bdc0e67ce7dbc0e78ed040772ce4d78d1b07bf7976fc1ff3eb8",
+				"final_hash": "544ab61db06e25d164d24e33787fde8d0a52a02d23b9c3a518c8b74f4cc0a914",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 68.8445314663828,
@@ -10759,7 +10759,7 @@
 				"blue_hp": 51.061,
 				"blue_team_hp": 51.061,
 				"equipment_id": "moss_sigil",
-				"final_hash": "3d7b636db6d9d75972fd871fe8dcceb8e3dfb3b180f272bdab46ecd1760b8f0c",
+				"final_hash": "fdc6e5bc808a69b1999f793faa241a55babc6cc27b8ff6e56c33c72c09b1c030",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 101.627999155438,
@@ -10824,7 +10824,7 @@
 				"blue_hp": 6.369,
 				"blue_team_hp": 6.369,
 				"equipment_id": "moss_sigil",
-				"final_hash": "bfa2c58b912b27981f80b97ca8516edb0cc0619905abaa6a67331de94496e1c4",
+				"final_hash": "c3c575afefe0433c8e43524ad9b90012ab1f0f7b6840c29d45d03ba2453a7988",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 91.9693279070818,
@@ -10874,7 +10874,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moss_sigil",
-				"final_hash": "40404a5b9d7d9c5391fce8c4ac2125fe038e2daafa399429a6426ef69d8f25ba",
+				"final_hash": "cbe1807975f23272fd3e1afc2f0857cde221f650c7e93ba5867997ba2f24cb3c",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 76.4057837256414,
@@ -10943,7 +10943,7 @@
 				"blue_hp": 98.933,
 				"blue_team_hp": 98.933,
 				"equipment_id": "quartz_heart",
-				"final_hash": "bac43b3a102fc2f11ccfc9199fc8233c8f56fc58820e6f49baa37b5602e8094b",
+				"final_hash": "39271fd402bbf37d19cd5f0ef1dd2aaafa8708b66a2fc110ec23ee9bfa02a671",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 103.49296957672,
@@ -10993,7 +10993,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "quartz_heart",
-				"final_hash": "0786912a8b42855d2881c3f46148562dab9d4c625b8e3d3d5160a9bb65d61b0c",
+				"final_hash": "89e91472ff508a6e4ffab064d633980c66ef618ebee441782da7a61607f56a6e",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 68.6886790600084,
@@ -11058,7 +11058,7 @@
 				"blue_hp": 51.205,
 				"blue_team_hp": 51.205,
 				"equipment_id": "quartz_heart",
-				"final_hash": "7cf2450a13ffd1ffe93374907d6cf2c35e6c5d2f6d504f32c587a1e1ea256d1a",
+				"final_hash": "3e60c0e00446610753e14176dd6c64d4093896419a3c02ed2548ec046add0ccc",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 134.741694366168,
@@ -11108,7 +11108,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "quartz_heart",
-				"final_hash": "95a5d2420c2e6e4dc6d4a9ce91f450bc0660077107892ae614156d88321c540f",
+				"final_hash": "f070c651641399c0e1ecc0ef61de7c2762295cdb48e32be2da1d69ae1d05c655",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 78.2056766325613,
@@ -11177,7 +11177,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "",
-				"final_hash": "c58d9440a06916769f194fce536940e799757af567318a50b39a323d1357c4cd",
+				"final_hash": "3fd25d93cb23eb7bc9483d118c5ea849252825db5fbbb342f0b70e2bcd417ed4",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 63.7102260959123,
@@ -11227,7 +11227,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "",
-				"final_hash": "01d14e4b42ca9394a073a30122bf5442a4ec41bcc8d9db536822bc20833a2495",
+				"final_hash": "b83da5b45ee1fadb8e216f5dd33a5ff01f7936e247de238a230113b754036e8b",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 81.1312489237044,
@@ -11292,7 +11292,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "",
-				"final_hash": "b2cc82c1d4cadc5e6c7c1308466225b552af8691bc0dccd3bf8b8d297b4f6599",
+				"final_hash": "70b62f3de30204c8051dda7b299e7f8fea9dd61e132de93c49508c3a229eb3df",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 87.5280830706924,
@@ -11342,7 +11342,7 @@
 				"blue_hp": 27.232,
 				"blue_team_hp": 27.232,
 				"equipment_id": "",
-				"final_hash": "49068da7a6a69a4565aef9c72ddef1496c9c43920456032d7a3704ed484a9d9c",
+				"final_hash": "19edef6e2b6cffb963a79ec536a1cdd6e147f5fdb27462f75960c03ff20e2d61",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 102.567800236818,
@@ -11411,7 +11411,7 @@
 				"blue_hp": 4.557,
 				"blue_team_hp": 4.557,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "c90c006c069bdebd6c37a35956ad56eda406fc595c7917f8b064d029eadb84d5",
+				"final_hash": "80750c75b422801ee5a7017db06e3f08d777b1a9d78e4bd2c0646d017302e559",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 96.0964077799443,
@@ -11461,7 +11461,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "1e6268d7a77f1bafb05dc22c5d4efff32bd2ea1f35b91f05ba2ba6aac30a5fa4",
+				"final_hash": "8867853ff422cf2753de386a7007ad6fa318852889130f9c520d28c608e0f2ad",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 97.0669925676384,
@@ -11526,7 +11526,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "1b2e8b4e4224e773f5ea20b8d571254e161d77c4d448a21316f39700ba80617a",
+				"final_hash": "0f243845022119ea95fd5a6888f86de020b069b77def62f5df055299750ae818",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 76.4603554153459,
@@ -11576,7 +11576,7 @@
 				"blue_hp": 70.325,
 				"blue_team_hp": 70.325,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "94015b0b1682ca2d8a76550e8dfeff93d02edc6a0dd8b223ac3909444ef7731a",
+				"final_hash": "fa32b962d3f02c45447afdad777176b396b78ea75d361c1f95c344ab8920291c",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 96.9119217687075,
@@ -11645,7 +11645,7 @@
 				"blue_hp": 13.395,
 				"blue_team_hp": 13.395,
 				"equipment_id": "ember_seed",
-				"final_hash": "90dabb0e61dfdf82a35430c9129b362b227310b7d5bb6ea78bdeec5db81da8bc",
+				"final_hash": "6d6bcb45d6be857789e60b5ba33ac4dc1413b0f31eb10fb03a89e553c347f7fc",
 				"metrics": {
 					"blue_attack_starts": 20,
 					"blue_damage": 106.914575550264,
@@ -11695,7 +11695,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "ember_seed",
-				"final_hash": "7378b42b20b858ffeb1145ace5836cb42d0527607436bfa4ba60d605d4f2c1b5",
+				"final_hash": "454ea9d802bfd46129826d4ffb1ec6ca22b7cc26802a0f3f4a5515383315f22a",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 30.0743866674938,
@@ -11760,7 +11760,7 @@
 				"blue_hp": 47.082,
 				"blue_team_hp": 47.082,
 				"equipment_id": "ember_seed",
-				"final_hash": "1c16f78e4dcea410b33ac4f51d821996b63c6a5500a303746cea2a0a7a776fed",
+				"final_hash": "06a386b16242b0a1ec4e35b884de308b94fa4860ea871e3d9efff2ca13916f8d",
 				"metrics": {
 					"blue_attack_starts": 16,
 					"blue_damage": 102.701033784879,
@@ -11810,7 +11810,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "ember_seed",
-				"final_hash": "5ffc4f2f110a0cd691e0616264176da98c0902e085e083580bf38ed6832a81fd",
+				"final_hash": "ca1e2fcc25b4c07191dbf0cff1989b56a6d5d5cba5e9904844e5565adb084f20",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 64.975738098375,
@@ -11879,7 +11879,7 @@
 				"blue_hp": 60.756,
 				"blue_team_hp": 60.756,
 				"equipment_id": "gale_thread",
-				"final_hash": "665d43884673ca8e2cc362fb42d54f0dbc57918b2fbf9c4918b853e532a6534a",
+				"final_hash": "8ecd36713a7573500494c00dc62a23b3f7bc142240f81277e5d5a1d30c185423",
 				"metrics": {
 					"blue_attack_starts": 14,
 					"blue_damage": 99.9096362433862,
@@ -11929,7 +11929,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "gale_thread",
-				"final_hash": "40df0e13e277c40a165bbebe99e1b1c2836c9fb310ac151198ddfae80798905c",
+				"final_hash": "78347b5c86fcd131849639cbc47b623097068c8326b5cb7f4d666320fda1b07f",
 				"metrics": {
 					"blue_attack_starts": 14,
 					"blue_damage": 63.2369912702935,
@@ -11994,7 +11994,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "gale_thread",
-				"final_hash": "b10a5b44b7a6e3a9b478363d088be9df4a50679849b4934fe260a39eb13c7599",
+				"final_hash": "11a297fe69b61b72221e7152abaa1f093e741ed8c3c380c2e9ddf7f9e1c34958",
 				"metrics": {
 					"blue_attack_starts": 17,
 					"blue_damage": 89.3137168753858,
@@ -12044,7 +12044,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "gale_thread",
-				"final_hash": "a26999d0ab2c2c2b1fa406bca7c7a58a7c17af57857ec9da799e6ea287ddfe3a",
+				"final_hash": "20cf44ee23a1daaea5b94e2370abbdc1714d44d5dad9f023a83cb3b5022b0e70",
 				"metrics": {
 					"blue_attack_starts": 16,
 					"blue_damage": 89.6539653335151,
@@ -12113,7 +12113,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moon_shell",
-				"final_hash": "250f81f90500d93a8cfb77b843badccc94213770a2bd8790db461599e5bb29e2",
+				"final_hash": "987579b90ea704170641aff9f1d51ad1234f51de4ecb0a8ec2635ffd6a7dcdfa",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 24.7478591649457,
@@ -12163,7 +12163,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moon_shell",
-				"final_hash": "08e4d37130ee1a86bd141039667a26d9b0e0c3a61636f7fcc3cb5e234c2d2776",
+				"final_hash": "8a071f196b5d3c9c5155a5a12791d0f05f4d04deb85fe738d41dbe2fe2be1d8a",
 				"metrics": {
 					"blue_attack_starts": 14,
 					"blue_damage": 81.6141629469415,
@@ -12228,7 +12228,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moon_shell",
-				"final_hash": "1376130a3a37ca94b13d583699c03d911bcc134b58ffdafdc93ed768e13f4ff4",
+				"final_hash": "8ff2bc28f573b6f882cb614db234c290b167987c2da4f6d4891fd84ad38c3bf7",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 26.766733327125,
@@ -12278,7 +12278,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moon_shell",
-				"final_hash": "44efbd5bfc6890da9374d82ce3f90bc3d38b7dea7ed8af23c729ae600bbee82b",
+				"final_hash": "8ff17ba9067696f079e99d46778b2b4f3921b4e7b92e878e25ce59327aa82650",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 69,
@@ -12347,7 +12347,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moss_sigil",
-				"final_hash": "47534aaf2084e68637412e3c735002f2a0eff05aaa3abfdabfbc67acce369ba2",
+				"final_hash": "319e62503f976e5300e0bb3075bb8bc0178c9daaee50e3ab850d251ed5e77463",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 0.0,
@@ -12397,7 +12397,7 @@
 				"blue_hp": 57.291,
 				"blue_team_hp": 57.291,
 				"equipment_id": "moss_sigil",
-				"final_hash": "7d80e6946c0bb47e312389aa7b2c932f31bf941455285835aa80df7ce2876dc2",
+				"final_hash": "fd86f623f55c24701a660492f1cb52286119e5fbc2c81671105cf268c3cab6b6",
 				"metrics": {
 					"blue_attack_starts": 20,
 					"blue_damage": 104.636009996407,
@@ -12462,7 +12462,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moss_sigil",
-				"final_hash": "abce86fa23209a621c2e7cdc3f88249a501514473574712e4a61eaad971378c6",
+				"final_hash": "052681ba4f3048a235b25a6111b898772eb60b9d4d3792eda05a04ecca7c0386",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 44.2323489414162,
@@ -12512,7 +12512,7 @@
 				"blue_hp": 21.785,
 				"blue_team_hp": 21.785,
 				"equipment_id": "moss_sigil",
-				"final_hash": "2f44e19d6f0eee04af0ddfa434c7d6d20f6c4e864da9e918f288199bf16dd7d1",
+				"final_hash": "a3c1918649d26e415900322637f23a47f9e11e8da3d6c5c976b069fe70b3b558",
 				"metrics": {
 					"blue_attack_starts": 17,
 					"blue_damage": 101.133819194292,
@@ -12581,7 +12581,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "quartz_heart",
-				"final_hash": "9e89541300f17a09b58332b401f80ef98ae76ee96b7ce5148da730acfd617c52",
+				"final_hash": "a260a7a9707740744e10aa009ac3077f9513062a72c5a745d9e56bb1be0127bf",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 27.7881705210833,
@@ -12631,7 +12631,7 @@
 				"blue_hp": 52.631,
 				"blue_team_hp": 52.631,
 				"equipment_id": "quartz_heart",
-				"final_hash": "93cac5988511a54515cfeb33fe328fa488a8cfe7091e54bd732d57771843732c",
+				"final_hash": "c0ecec43791f0db864c7d23e9c61b0a9871e1ac6fe106e88397c801dbf91c218",
 				"metrics": {
 					"blue_attack_starts": 15,
 					"blue_damage": 109.17562488954,
@@ -12696,7 +12696,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "quartz_heart",
-				"final_hash": "c50d58adab336290537b3bf8810c98ade290d04b33948077dbe9f5106f331536",
+				"final_hash": "c0114f33d007d860e2eaf043422b8a4572f9536983c89ea236b58991a1dc38f6",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 28.9375351676047,
@@ -12746,7 +12746,7 @@
 				"blue_hp": 64.762,
 				"blue_team_hp": 64.762,
 				"equipment_id": "quartz_heart",
-				"final_hash": "0c3c1454ad7f43f77cbbad8f98d84f7ecf06d3245b08747c62b7b3ae861dccc4",
+				"final_hash": "e61eb6020896cfff30cd6ed597152d3dc9276e5efc268cad26e714e9ca0b9d96",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 104.801119933619,
@@ -12815,7 +12815,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "",
-				"final_hash": "ed002bf91b0ae3f9154b7ff8e650c474bde21e509b5772916e016aed328121fe",
+				"final_hash": "3fb925694c600c944c22f0a8b7322d134ea5ae3785e3b3eaf2c34f72f7c618ca",
 				"metrics": {
 					"blue_attack_starts": 13,
 					"blue_damage": 64.0864865687361,
@@ -12865,7 +12865,7 @@
 				"blue_hp": 54.73,
 				"blue_team_hp": 54.73,
 				"equipment_id": "",
-				"final_hash": "57db719869bfb7d0bec23c6eb699fc8a522fa4065239955de4cc6c952403a52a",
+				"final_hash": "180f2ebfa02c787453ed276961886c24de8e4e8bf8b8b07a2d36719150d617f3",
 				"metrics": {
 					"blue_attack_starts": 16,
 					"blue_damage": 101.795482295482,
@@ -12930,7 +12930,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "",
-				"final_hash": "328adc7158156e881dffee1c25cbb1f8cf635f8173deb55a7d1efc84263482ff",
+				"final_hash": "ab01ca694a66f67397004d66adc08411ccf019197c50b083a7f94b7a816430bd",
 				"metrics": {
 					"blue_attack_starts": 4,
 					"blue_damage": 11.1097782791054,
@@ -12980,7 +12980,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "",
-				"final_hash": "1b74bcf6308d38d6f50a05d212a4c266fdd0d9fd6cbde6dc1ed2e52ba391d36c",
+				"final_hash": "21f1fb00abecd013b56d03b494b0e672a9a98de06d0007e087fcd2aa58a0a173",
 				"metrics": {
 					"blue_attack_starts": 14,
 					"blue_damage": 83.2862111668694,
@@ -13049,7 +13049,7 @@
 				"blue_hp": 104.833,
 				"blue_team_hp": 104.833,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "93092e4d79e78f41afdb556e644739b941570b955e820fe61bfe0f2cc92c383d",
+				"final_hash": "2d22223febfbf1e5cdcf3b980aea9abeb4612b9d2ef997e7333ae9f8e2107a88",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 106.162572246417,
@@ -13099,7 +13099,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "8254503d9f3a1edac6f456cfaf8720372bc8630375032175afe1ab2dd2607a6d",
+				"final_hash": "1b1ed83abea84ff1330ad59550fb93dac8d017647683e7f861e34a9f12df2b43",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 0.0,
@@ -13164,7 +13164,7 @@
 				"blue_hp": 100.875,
 				"blue_team_hp": 100.875,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "814a013a7f0093f1c608d902bf8a042325b197672d3e480516f4b47976594cdc",
+				"final_hash": "d733e1c7e3437dbdd48fadf8007ef5d80d7bc5443530fd543e0496cd0f059dfb",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 102.227596034889,
@@ -13214,7 +13214,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "10b9d7f6757ea3614795325cbe13caaceda84042cfd7aefe06d94e81d5828a8f",
+				"final_hash": "b6c36f7fffee68bd6fe5ed8833b92c71ddf31e2c2444a6de5b356ab159d258f7",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 0.0,
@@ -13283,7 +13283,7 @@
 				"blue_hp": 102.194,
 				"blue_team_hp": 102.194,
 				"equipment_id": "ember_seed",
-				"final_hash": "eb6114f318fcd93f52123847255bfed66b99edcdaec77d6f31a7c329f242be09",
+				"final_hash": "672cbf15b497ab06ce78a1f6e74db11060395ebee3a5f2a5802d34f0c0a4ead5",
 				"metrics": {
 					"blue_attack_starts": 13,
 					"blue_damage": 103.130195360195,
@@ -13333,7 +13333,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "ember_seed",
-				"final_hash": "098a76f49a9366d6452a94d18322e4c64d3970155538ffa46c143d8a0601f0d9",
+				"final_hash": "1fa0739a2fa73198bec89b3127e8f09e0585251b880f87c046efc1a02ed76c64",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 0.0,
@@ -13398,7 +13398,7 @@
 				"blue_hp": 98.923,
 				"blue_team_hp": 98.923,
 				"equipment_id": "ember_seed",
-				"final_hash": "746e2f4f926391cf094aa821f34b75d5ffbc65b1fca5288ce30b9128923554a0",
+				"final_hash": "d40d85ada59d0bad9faa64aaf1581bdf160c6428f182a702afdf4850340c0e54",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 100.333943833944,
@@ -13448,7 +13448,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "ember_seed",
-				"final_hash": "f3407e4854a815f1be3e8279fdcf2e538b94c85094c8c797d3bb6531ac558421",
+				"final_hash": "686b9be27121d77e1ba3e0ebb7afe19f1c27941d85c82e19fff72189e3d54208",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 0.0,
@@ -13517,7 +13517,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "gale_thread",
-				"final_hash": "bf241b22af2e999916c5e585a1905b55e477dabbaef382c12d02df572b3f496c",
+				"final_hash": "99c3a6df4274efdd4317ed92fa68213dd6c4e96d5eb26716b55bf5e1c2a145ee",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 0.0,
@@ -13567,7 +13567,7 @@
 				"blue_hp": 99.349,
 				"blue_team_hp": 99.349,
 				"equipment_id": "gale_thread",
-				"final_hash": "417939da33cf6114d1dc2dfe27cafb4e2bd31610be3bde84ad292f0b27804f92",
+				"final_hash": "c323816ea837aea7146f13fed934762c1751691bf4f9041ef7f74b7423cac18e",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 101.512614540053,
@@ -13632,7 +13632,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "gale_thread",
-				"final_hash": "4262e8899112a86f420eee71b8e7ffd0c3121478c4ca100ec98eb0820bb9cb0b",
+				"final_hash": "b209e7ece50458b34948a55dc48df8dfed6f18da9777bebaafa9e435af57e238",
 				"metrics": {
 					"blue_attack_starts": 3,
 					"blue_damage": 0.0,
@@ -13682,7 +13682,7 @@
 				"blue_hp": 97.8,
 				"blue_team_hp": 97.8,
 				"equipment_id": "gale_thread",
-				"final_hash": "2ac57691d829dd5ae008fc7b09ce8413b0d7f5c59d7677f1be66d73d27d8024f",
+				"final_hash": "1d105ee47bf18df0bc1e7082db39502f8556222acc02805e03716bfc3822bec6",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 96.6351983821103,
@@ -13751,7 +13751,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moon_shell",
-				"final_hash": "4ec32e17f708b90b0c84a9dba880d3e07b3c7c76c6492b0415bb65402a139702",
+				"final_hash": "b66ba676daa0d686df48fdb02dd7552adfaa0bbf0a6e0c874e1849050c6ac34c",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 0.0,
@@ -13801,7 +13801,7 @@
 				"blue_hp": 102.955,
 				"blue_team_hp": 102.955,
 				"equipment_id": "moon_shell",
-				"final_hash": "6003753244341fcf2a3e0ddd1c75c5d2227a7f9c9eb078ae4dc8ee2b7b1b3631",
+				"final_hash": "cc0ab9f52cfa1930775077cc387a51283b69db6192b277258a9d30ee17905a78",
 				"metrics": {
 					"blue_attack_starts": 13,
 					"blue_damage": 107.458365265659,
@@ -13866,7 +13866,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moon_shell",
-				"final_hash": "fde6443f985f4502c31c6cdc253c74e7c7ac34b836638cc08ffd0b443cc39a5a",
+				"final_hash": "02559889ec90d5dbc478d77084fe03e5bce062454afb5240eceb02bb44724974",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 0.0,
@@ -13916,7 +13916,7 @@
 				"blue_hp": 101.246,
 				"blue_team_hp": 101.246,
 				"equipment_id": "moon_shell",
-				"final_hash": "30d0889c24a73ce5fb9ad40bc1e6697124c0866f2c7a3e0f7b9ea7deabdfa42c",
+				"final_hash": "2401c6f34bb851654a7b2267e53dea851993adf2036e66851004bf17de2b276a",
 				"metrics": {
 					"blue_attack_starts": 13,
 					"blue_damage": 102.008726092571,
@@ -13985,7 +13985,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moss_sigil",
-				"final_hash": "f01d66be9262641b5247ea7436b8e4d950c8c64e49be7816af7dccd3e041522e",
+				"final_hash": "118957dc607405fba764ef4879bd2625bb848123862b043a189263f9245cc7c9",
 				"metrics": {
 					"blue_attack_starts": 3,
 					"blue_damage": 0.0,
@@ -14035,7 +14035,7 @@
 				"blue_hp": 102.546,
 				"blue_team_hp": 102.546,
 				"equipment_id": "moss_sigil",
-				"final_hash": "fc559b3586b0253b82f3d5e70a96f531ece348aaada1f7318d650142e9858945",
+				"final_hash": "89f7f8979513cd07e41ff52cbf5bd13ef34c5032f2ccf01071a21a7e38fc9a83",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 103.329531371673,
@@ -14100,7 +14100,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moss_sigil",
-				"final_hash": "62d444f7d5b626025eb6510d5404c6012d7ad3401cc113b885a27e7a29ec80d3",
+				"final_hash": "e471ac48efc23b43f224837dc926560a8516651c318b196982eb860ab86a0819",
 				"metrics": {
 					"blue_attack_starts": 3,
 					"blue_damage": 0.0,
@@ -14150,7 +14150,7 @@
 				"blue_hp": 99.044,
 				"blue_team_hp": 99.044,
 				"equipment_id": "moss_sigil",
-				"final_hash": "c7d0e596dd0b0b1eb208d4b284b340803e3a8c32f2741ece87b1088bb24a9d5a",
+				"final_hash": "5da69800a3336fc68ab7d1ebe258cfe6a1b3f98f85232648110b51287eb66d9c",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 100.804519111812,
@@ -14219,7 +14219,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "quartz_heart",
-				"final_hash": "ce2e6995d5ec1751c757ad883f0453722f37c68e462914090f22d74a3fa69ce3",
+				"final_hash": "552c77cd52d82f4d5c9591654aa873eb4cae05309e6294675d3911ef79769d0c",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 0.0,
@@ -14269,7 +14269,7 @@
 				"blue_hp": 102.772,
 				"blue_team_hp": 102.772,
 				"equipment_id": "quartz_heart",
-				"final_hash": "89fe554f7d71a743c36ce78301c4705df28baf1ad9b2b1c4247985525533f83e",
+				"final_hash": "98b967e0282a3ee1f6484279c9582b158e3b9300a93e7b0e81cef8cf06e5fa65",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 104.874166666667,
@@ -14334,7 +14334,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "quartz_heart",
-				"final_hash": "7fd8747d5516d46e082f859ff7c3c44198b7d1f716aaf4a095062f9532cc0637",
+				"final_hash": "5e73e45f7ad1b10a508bc83e5af924390983159cc7caaa2837da97656b32df4a",
 				"metrics": {
 					"blue_attack_starts": 3,
 					"blue_damage": 0.0,
@@ -14384,7 +14384,7 @@
 				"blue_hp": 101.471,
 				"blue_team_hp": 101.471,
 				"equipment_id": "quartz_heart",
-				"final_hash": "77500483a936f56a2ec7c57b1ca83295844f9c6c98a8a08742549eaea4103b56",
+				"final_hash": "4b44c984f94d9449234e2bcfa2e65704814be3940e4ff924ee3c9a21ad8989b1",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 99.9556037414966,
@@ -14453,7 +14453,7 @@
 				"blue_hp": 101.929,
 				"blue_team_hp": 101.929,
 				"equipment_id": "",
-				"final_hash": "e1d750692de8dcdb5d1c65895de90c4355bdd9a66aafab7f3b9a40252e616d89",
+				"final_hash": "2c3ce8b9a7f5d8b6aa93847f63006f11a2c9df076eb4879ef48fc2f654993265",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 107.057432693121,
@@ -14503,7 +14503,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "",
-				"final_hash": "7fde0baed5dc6195049754eb6df8e8219f14ed19689d4f88ff2699927b862dae",
+				"final_hash": "68e99150ee8d813e4bc62d528a1939149f073c67b13a557f44941d20b7ef5245",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 0.0,
@@ -14568,7 +14568,7 @@
 				"blue_hp": 97.153,
 				"blue_team_hp": 97.153,
 				"equipment_id": "",
-				"final_hash": "ff990181c5a5ca5be56cef783d90dcda7fff4074be769c21e5540bb82fd3376b",
+				"final_hash": "94e43c2547b3a99dc6daf97fd7886e71e7438821f0842aa815065c99693864e2",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 104.298569467587,
@@ -14618,7 +14618,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "",
-				"final_hash": "8d2213a2fe355caa004bec2deb8b16a45ac89fb59c4c40a414446ae45197d106",
+				"final_hash": "0d16cc752415d70b8c79c57295382e8fea3c6b2dbf83baf9eabc7896b6fd85db",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 0.0,
@@ -14687,7 +14687,7 @@
 				"blue_hp": 102.405,
 				"blue_team_hp": 102.405,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "2c15f8363c4d40b5870d9598cc2593cc7a6bec5517ffa734e1decb738b522ff6",
+				"final_hash": "32126732a72de836c9a8b138158525a497b64e426822680a6c4535ff85acd6ce",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 101.076302910053,
@@ -14737,7 +14737,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "90969f2c88108a1ba65190c2e8df0eeffc2cc75e85e1e8bda94177582e4e7135",
+				"final_hash": "5f85b87da9dd1a54775d162df7fa9a03afdc96211757b687af5bef93e762f94e",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 0.0,
@@ -14802,7 +14802,7 @@
 				"blue_hp": 98.056,
 				"blue_team_hp": 98.056,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "281d95a08e1872dd91d598e8b159ce9393a31e628fe0b9342dd48770947891ce",
+				"final_hash": "2658a595258aaed94029845ae5b005c589154e5f51466516becf7fd06ab2f640",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 98.5547789115646,
@@ -14852,7 +14852,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "4b3f60d97113e93c851416e114efc80c093beb4df3b384b2a3ff8b41ec19e296",
+				"final_hash": "f6ad5de7c01069dc7cbd5ceb3237ce2c4483bbdf064077156a44492e13c0063e",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 0.0,
@@ -14921,7 +14921,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "ember_seed",
-				"final_hash": "cf7a0fba5be15c1a243bd6c7dea788916e292a0de93581768d3206d4efa55f05",
+				"final_hash": "a9cecdb551942528b130d5098a066aa36d66e197aac1aef944faaa4109bb839e",
 				"metrics": {
 					"blue_attack_starts": 4,
 					"blue_damage": 0.0,
@@ -14971,7 +14971,7 @@
 				"blue_hp": 100.142,
 				"blue_team_hp": 100.142,
 				"equipment_id": "ember_seed",
-				"final_hash": "fb3229951f207c170d70aa650e4532922635f1e0410aef0566586e725de68fa4",
+				"final_hash": "9b1f92973bdbbf4db4290c61337043e495082b748296acbb2f5434043e25f2c1",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 100.853325636188,
@@ -15036,7 +15036,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "ember_seed",
-				"final_hash": "11c8a65f9a2e8f3a11c0dd3c4bd3cac75da04e200b6ff2456fad7b7b1fbe7a92",
+				"final_hash": "e4770b8be39b48cb57e6dad361623dad6a5e4449ea1c4036dc8549dcbf5f2d90",
 				"metrics": {
 					"blue_attack_starts": 4,
 					"blue_damage": 0.0,
@@ -15086,7 +15086,7 @@
 				"blue_hp": 96.151,
 				"blue_team_hp": 96.151,
 				"equipment_id": "ember_seed",
-				"final_hash": "6226929e88490dc0f4aa89600c495a28a1c59c46f1e95fcbaa28aedac37c9b8b",
+				"final_hash": "3dab94073a6419ca270b905bdea78204d23e0ca118d3c69f8346ccaf5f2ac72c",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 96.0715542329778,
@@ -15155,7 +15155,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "gale_thread",
-				"final_hash": "ae472c9529b400409977ea18628ca4fa54ee59beabee1388be7d6e188bea6e88",
+				"final_hash": "c24ae2f348ae7485c7a9c1a03b1853fa55a4d33361a70b1382289ee79e6f178b",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 0.0,
@@ -15205,7 +15205,7 @@
 				"blue_hp": 100.814,
 				"blue_team_hp": 100.814,
 				"equipment_id": "gale_thread",
-				"final_hash": "b3d992495b9d1d9cf24266cd2e4bc078153d0e4b441c76f177fa9a3081c7d766",
+				"final_hash": "5fe639efd2e9c973373e0ecaf7014af2f6169c2f872da8c5753f4f167f3b78e2",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 103.136009996407,
@@ -15270,7 +15270,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "gale_thread",
-				"final_hash": "3559a24d58717f16314644824f275079161684ff81fe5d8e713cc8dedab333ca",
+				"final_hash": "c92d9e848b50efab0b1b6d6987b0f71cc1db75dadaacf676c0cc0ebc6774a5ec",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 0.0,
@@ -15320,7 +15320,7 @@
 				"blue_hp": 97.026,
 				"blue_team_hp": 97.026,
 				"equipment_id": "gale_thread",
-				"final_hash": "0a3cd70c856dd0933aee1e985e90f56091d634efe1e8022a3fe5a3ef8dd4b0fc",
+				"final_hash": "ea372939847f120105114bccdcaaf90d4a6b0186afdc51f8dc8ffbc2641f332b",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 99.4270643976474,
@@ -15389,7 +15389,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moon_shell",
-				"final_hash": "0a55d4d16bac01f816c8ff826dd946d45a0c88e2276c5e62b2fd7a3209b6deb5",
+				"final_hash": "f835548a0df61f9ca7ef72dbe561b60e707627f869bac8f60b1fe9af83a42661",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 0.0,
@@ -15439,7 +15439,7 @@
 				"blue_hp": 98.695,
 				"blue_team_hp": 98.695,
 				"equipment_id": "moon_shell",
-				"final_hash": "68530ed0ae9f105d10cab9e80da83f98a0409566891e70230cdaf74284f56e21",
+				"final_hash": "bd1fcc457f7ab9ff124774e523f6808e0d20c874987852ebbcdb0288accd2629",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 107.497053460969,
@@ -15504,7 +15504,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moon_shell",
-				"final_hash": "5efc88824b65850b89ca3bec5f690155d1ce55ba0b806b5688db13be12233468",
+				"final_hash": "c38e7d4e5051438869568b26ef3646d440bea24173297cd58ee6a68db1aa3b2f",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 0.0,
@@ -15554,7 +15554,7 @@
 				"blue_hp": 96.176,
 				"blue_team_hp": 96.176,
 				"equipment_id": "moon_shell",
-				"final_hash": "ad4990b7c2cd28b1fcc84d17eb5201c8eba27a36f6a711d73a23c2cd5d414e2a",
+				"final_hash": "caa21f490a0ebf4dc55496a765153301f0b46ebc6e91ca0d96226c8dab3e20df",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 101.548296141147,
@@ -15623,7 +15623,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moss_sigil",
-				"final_hash": "c49fe87910efd0592a806bdb6d35bc199cfb2f830f12459d8c1400aca4ea9422",
+				"final_hash": "b39f394fb0b0035385956806c6a9c185f2f8faed82189f2a063559a628bad94e",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 0.0,
@@ -15673,7 +15673,7 @@
 				"blue_hp": 99.909,
 				"blue_team_hp": 99.909,
 				"equipment_id": "moss_sigil",
-				"final_hash": "a33f9d0d021f10344e561fe1df210902508a2f2c6f44cb78745c83bd74528855",
+				"final_hash": "92a1242cd907f759604f99f359a7b3fdc81e40245f4bc60d4542a6918831d0a9",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 100.48778998779,
@@ -15738,7 +15738,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moss_sigil",
-				"final_hash": "7571c848e2688652c18b947e3c81b0774ad5d37a943b5df35c2d427c5cd8ca91",
+				"final_hash": "495be60e1310fecdd877ab04a31914fe9a954497d375d538c242d272e814b93a",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 0.0,
@@ -15788,7 +15788,7 @@
 				"blue_hp": 96.87,
 				"blue_team_hp": 96.87,
 				"equipment_id": "moss_sigil",
-				"final_hash": "478b300e193b449c69391efe4cd69b6f0046a2d8f44bf30ae98659e254548fb7",
+				"final_hash": "7c58ecd230560f90fa7ead50bcc2bfe7b17fc09365c2d75d754c9f5290d3de5b",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 98.1502167277167,
@@ -15857,7 +15857,7 @@
 				"blue_hp": 17.662,
 				"blue_team_hp": 17.662,
 				"equipment_id": "quartz_heart",
-				"final_hash": "e73ce9d85a12413d7e578edc776d9550b87d7333fcc99a9d5f9526db91e40774",
+				"final_hash": "087e698039703ae46b200fdc4d9326913d29d9e059aaf82b1b3ad77e684b7602",
 				"metrics": {
 					"blue_attack_starts": 18,
 					"blue_damage": 107.547187631033,
@@ -15907,7 +15907,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "quartz_heart",
-				"final_hash": "897228cfb46fb6933d4803b2b380e8596a7c5d1549348c5f9937fb86db212ff0",
+				"final_hash": "c4652bf60ee279387d6e22969929b37304488844cf923a4fdf206897888396c6",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 75.7087073036742,
@@ -15972,7 +15972,7 @@
 				"blue_hp": 60.557,
 				"blue_team_hp": 60.557,
 				"equipment_id": "quartz_heart",
-				"final_hash": "124dbb4367745c829e437ed757989d602ae6b8365eee85c6fa109f3f6fd3d605",
+				"final_hash": "5479f6fe4f0370673eaf5f8487db2f86034b3e7ce1b2f4358503510c286a1238",
 				"metrics": {
 					"blue_attack_starts": 12,
 					"blue_damage": 104.206983429104,
@@ -16022,7 +16022,7 @@
 				"blue_hp": 26.843,
 				"blue_team_hp": 26.843,
 				"equipment_id": "quartz_heart",
-				"final_hash": "addc9c591d22099dd0f10862c3909e03b5721badc73a39523d61dd8579e28c2b",
+				"final_hash": "5705582f3d3e60c30aee78654ca6591ce1fc030d78c5949a664a7adaf96879b8",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 101.053950489296,
@@ -16091,7 +16091,7 @@
 				"blue_hp": 59.985,
 				"blue_team_hp": 59.985,
 				"equipment_id": "",
-				"final_hash": "7f1fc60924e028f418feb9869258238dbe375f42d4bd11a3c8dee8341a4fafb1",
+				"final_hash": "35c8a3ab07cd89f5641e68806221f4d1bd33c0baf4eb2ddb9bf0175763c52127",
 				"metrics": {
 					"blue_attack_starts": 12,
 					"blue_damage": 102.437887667888,
@@ -16141,7 +16141,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "",
-				"final_hash": "0320df60f583e441d0ba7f020e12a978a05efb9fcab6aab2bceb6310d4d09169",
+				"final_hash": "7360ff1910b7f05d43a8f83e30465deb9f777ac0023bafe434c877c4a91b1ad2",
 				"metrics": {
 					"blue_attack_starts": 13,
 					"blue_damage": 85.8983159824653,
@@ -16206,7 +16206,7 @@
 				"blue_hp": 72.803,
 				"blue_team_hp": 72.803,
 				"equipment_id": "",
-				"final_hash": "f32da2edc7be9c40dc78a7d454fc8963fa31ce9da26d426121b8133a0eca1e1c",
+				"final_hash": "321f1fe4153e921aad94237d3fa520b7e1cd9d102574efc2ce2dd23554ce4bbf",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 98.1645776643991,
@@ -16256,7 +16256,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "",
-				"final_hash": "3ca7791764475e206f555ab3ca409b4588aecf752cd6b9155b9ab18c7631a38d",
+				"final_hash": "c0c75af06281c20241d9410550d8c068546cf0addc4bb3758fdd016c3f8f40f8",
 				"metrics": {
 					"blue_attack_starts": 15,
 					"blue_damage": 89.5813849240374,
@@ -16325,7 +16325,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "620c8774cc78e89fda7c445107dffc545b769c67e1ad49b2a50e5451ace6d86b",
+				"final_hash": "30ab91fc5887be2fa6798f0cd842219d6e29c49b86b823b9055fccda0f3f422d",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 45.7141033322065,
@@ -16375,7 +16375,7 @@
 				"blue_hp": 59.922,
 				"blue_team_hp": 59.922,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "bdefcc58df4a28bc9cbc773e1f280b1453768abc430e351cdd92449f859b4895",
+				"final_hash": "2a9f2db979a74432eab4e01bfc0359ed087801927d6035e7c718cb237cadb80c",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 101.820306847745,
@@ -16440,7 +16440,7 @@
 				"blue_hp": 7.094,
 				"blue_team_hp": 7.094,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "1a24e6292d25bb207eeaae8ddb3f1bb6ae5974b04f10ab0e9050e21b8a321527",
+				"final_hash": "34577cfd4d3d5ae9407622f0488e373adf588578ec3d91a7f70b23f8b6c67595",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 96.6065912700248,
@@ -16490,7 +16490,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "920dfde33c6177c5b35c6172004f43489ee93800ca8bf4f43b5a96b76402dd70",
+				"final_hash": "34e9ee2bbc7c6ce68693aa4c63df2f1b7310ba989730ac94988f503fb76cc337",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 94.2422725522749,
@@ -16559,7 +16559,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "ember_seed",
-				"final_hash": "a96d13a73f3dd73a3ab2df6afd56b5b6c2e7c54fbd0d23c8ab36e7ee35f2794a",
+				"final_hash": "ac2046fa4584bb440564a2ed09c114955428bfdfafd21b36d76b9c449ea69b1b",
 				"metrics": {
 					"blue_attack_starts": 3,
 					"blue_damage": 13.675410113557,
@@ -16609,7 +16609,7 @@
 				"blue_hp": 28.025,
 				"blue_team_hp": 28.025,
 				"equipment_id": "ember_seed",
-				"final_hash": "b4371b7a390ca8dcc28ac228038dacee9620491512eeb27ac5c4ea0c30dcfa40",
+				"final_hash": "670b2ad0ceb8f01ed5539dcd5085e9d60df6a95bb90d866e38efd2a3db72b3be",
 				"metrics": {
 					"blue_attack_starts": 16,
 					"blue_damage": 120.196852855179,
@@ -16674,7 +16674,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "ember_seed",
-				"final_hash": "600d82c4add7c69ed24351d2367dc6a15bd1090e3ae1771ed34e1943d0b89f54",
+				"final_hash": "29f4d7148278a9ff40a959ca2a573e2133c6d11c46c70f3c06ea95a832ef3e2b",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 43.7241403512787,
@@ -16724,7 +16724,7 @@
 				"blue_hp": 43.708,
 				"blue_team_hp": 43.708,
 				"equipment_id": "ember_seed",
-				"final_hash": "5f54ed9c82dd53b9dd9dd801656bb2b1500eda9b85ba5562ec445f28a87c167b",
+				"final_hash": "7e46f925e7baf6f97b8e74d5b2cb34009d1563eca1ef4afdfb344eb73c9812b0",
 				"metrics": {
 					"blue_attack_starts": 17,
 					"blue_damage": 101.49682680412,
@@ -16793,7 +16793,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "gale_thread",
-				"final_hash": "f813957789a0200f3003a13b2e211ea9f1f84880c7e7e4444f8ed1ce9468a169",
+				"final_hash": "138d0f1d113152b7a64509eb2d65f1b85b02a6496ba108878c0b9ebf6d81f065",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 63.9515587185089,
@@ -16843,7 +16843,7 @@
 				"blue_hp": 67.101,
 				"blue_team_hp": 67.101,
 				"equipment_id": "gale_thread",
-				"final_hash": "25e4aaff80fd37c0735901729aa9682720a0d41f285bb77492127d7baec9618d",
+				"final_hash": "28f773a12cb87612e24a338a77bcaf807aa2dee5c8441d4fd14737aa726ecd98",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 101.008102800245,
@@ -16908,7 +16908,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "gale_thread",
-				"final_hash": "94e3537d0a8d1729cf97a97881037cdd9a6dc3717673a41c2b5cf5386d7d729b",
+				"final_hash": "f0793f1da5b7984bf5c2480991a4155b869bc7f302403eb9c664ee735dd20f1f",
 				"metrics": {
 					"blue_attack_starts": 2,
 					"blue_damage": 29,
@@ -16958,7 +16958,7 @@
 				"blue_hp": 50.854,
 				"blue_team_hp": 50.854,
 				"equipment_id": "gale_thread",
-				"final_hash": "0f8826c1194f65c869c9e912dea7bd0803145daeefb16d83c25f868d067cdf6d",
+				"final_hash": "91832bbbc7f19f88a9941cd15c338ba1c22294b8cf40cc9041296be6118acd11",
 				"metrics": {
 					"blue_attack_starts": 12,
 					"blue_damage": 100.283906506027,
@@ -17027,7 +17027,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moon_shell",
-				"final_hash": "96fe809b5a1752c3bef01ffc6c6df2cafe9d1a4c579a49d9cf3718a6aa662c24",
+				"final_hash": "b79786e2e7bccb6216036a57e3ddbaa2a4ac329566199d20c23b4aabe824480b",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 40.2533541502861,
@@ -17077,7 +17077,7 @@
 				"blue_hp": 78.964,
 				"blue_team_hp": 78.964,
 				"equipment_id": "moon_shell",
-				"final_hash": "43946aa883ba12e303bf04eecc9f8030d5d0669a6ee5a80e709481cf18a2b9e4",
+				"final_hash": "fa48e4ab66e3126c06c23bb30ba18b6565b3c0dbe95a3edbac9cccccc07aa7a1",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 102.268461538462,
@@ -17142,7 +17142,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moon_shell",
-				"final_hash": "f4243f96a5e1f692227fd9e577542beeb87e1142f791dbd079b628c18808ed33",
+				"final_hash": "630a6ecca5be3093ea038d32beb07007d76617bc5c3eff2e5309d66111902765",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 51.9441665768755,
@@ -17192,7 +17192,7 @@
 				"blue_hp": 33.291,
 				"blue_team_hp": 33.291,
 				"equipment_id": "moon_shell",
-				"final_hash": "571dc7575ca11b79c29b430db42f874472cfc1f2bc68a7dfaf664710645e3044",
+				"final_hash": "47e37c748cc95436a47062366d003d22412108c758d10a9cf7450b79b8aeab23",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 99.1829578754579,
@@ -17261,7 +17261,7 @@
 				"blue_hp": 50.543,
 				"blue_team_hp": 50.543,
 				"equipment_id": "moss_sigil",
-				"final_hash": "5fb4adf3aefe333e11b73b04b7d661f62d1550fa9c8b5a2ce86f3173826c3608",
+				"final_hash": "4422c5c51058738fe42666ac274aa5174324843fdb90fc7a59c9531c23425870",
 				"metrics": {
 					"blue_attack_starts": 17,
 					"blue_damage": 106.736004121693,
@@ -17311,7 +17311,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moss_sigil",
-				"final_hash": "7017ef4fd57ec46b33cdef82e635427cf1394e60ed83a913b0965d73c73fb4f1",
+				"final_hash": "3138cdae5fbbdd9b3e266588132e164d2e39262156a4904766d2fa971d061f78",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 29.6516090935221,
@@ -17376,7 +17376,7 @@
 				"blue_hp": 22.751,
 				"blue_team_hp": 22.751,
 				"equipment_id": "moss_sigil",
-				"final_hash": "8c849e93c5041e1b712b2a27faa37854dbfac710c8bc88f9d1361330d76a9c2d",
+				"final_hash": "8835639381628a0250513925c5c22a40909adab8879403f3009d0a868e06bf24",
 				"metrics": {
 					"blue_attack_starts": 16,
 					"blue_damage": 101.490877159895,
@@ -17426,7 +17426,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moss_sigil",
-				"final_hash": "54e07773e6e0b4ad82d8cbd03dedcc6a37dd768a53cb3742009801da928e9e16",
+				"final_hash": "fd5958d474fd21571c9fff4495c13dbdc9a3521231552ef7fbc4f266cc7bcf74",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 47.3189876944703,
@@ -17495,7 +17495,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "quartz_heart",
-				"final_hash": "2b9eb20a7205046c6e8c32686016caa1ae35136167f1d034a4eb4b43eb7f08c7",
+				"final_hash": "0cefaa7d0a544b6fda02fc933f362da678f35f3f2dbb770c9c295aebbfb30af0",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 25.3882016586475,
@@ -17545,7 +17545,7 @@
 				"blue_hp": 23.116,
 				"blue_team_hp": 23.116,
 				"equipment_id": "quartz_heart",
-				"final_hash": "ed57bcae610fbdc3c44fc1d2a004beb2750ea8505c13573731b82e2c40c3e5ab",
+				"final_hash": "db7747da6c331ead2909d21f860a92bb6d92d05b3128b0c9c397ca68c0ab5962",
 				"metrics": {
 					"blue_attack_starts": 20,
 					"blue_damage": 104.904570644335,
@@ -17610,7 +17610,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "quartz_heart",
-				"final_hash": "0765e5c5d75c53fb228bb0b258902623ff51d70daea4c4eb3adcba567edb875c",
+				"final_hash": "aa8974fe3a4f988e85fa3f2be1c769b46bd8e94fd1b85e50449e52212b310b7a",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 28.0142031544508,
@@ -17660,7 +17660,7 @@
 				"blue_hp": 5.717,
 				"blue_team_hp": 5.717,
 				"equipment_id": "quartz_heart",
-				"final_hash": "70939a1432bf38c5604683bdb6938dba7932c78483392dbb5077ea5897b9129f",
+				"final_hash": "fb947b5d048e307947673b1e15d791d1725b308f1ac446038c4f80f74eeb5c79",
 				"metrics": {
 					"blue_attack_starts": 16,
 					"blue_damage": 100.404887566311,
@@ -17729,7 +17729,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "",
-				"final_hash": "2add8095af4245f2d7742a4ae4f19b023953d1685db618219f8e750302128374",
+				"final_hash": "5a30ab3d508d4b6f88d6775360d51d94610793945c704a748d3584b5d84909d6",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 0.0,
@@ -17779,7 +17779,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "",
-				"final_hash": "423ae71ca929bacbc024e2a9e94d7bebfff31638fc88ec70b14334c427557e30",
+				"final_hash": "a3922abd641ba6a8de72c145a7b36bf196deaffc38c3c3bc971c273ae3cccaa0",
 				"metrics": {
 					"blue_attack_starts": 14,
 					"blue_damage": 49.4322523143022,
@@ -17844,7 +17844,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "",
-				"final_hash": "f671c984a231f18ea518a4bbf129f37b724d25f84352eb24beb3ff226a82dec7",
+				"final_hash": "bff419fdb8eb2eaff9a88ddc3ba5e719545ed0b998c120219d4935197bc3b86e",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 29.035800388304,
@@ -17894,7 +17894,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "",
-				"final_hash": "40ce70f086b551573d347471db56def931cf8c0e0320be41df378c537d24c791",
+				"final_hash": "11df40342b4defc108141eb5af22bded032987e601ce667a431a05388f4bfaa3",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 33.2672432639634,
@@ -17963,7 +17963,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "9cf1dfce5f6de7209915c19b1f7cc5255252069e0621ee0f076ba6d6264a4964",
+				"final_hash": "a88ae921f284cd8754f493e0ce9437dc7cd3b441830e36c421ba08a02e76d386",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 25.4721457618052,
@@ -18013,7 +18013,7 @@
 				"blue_hp": 58.418,
 				"blue_team_hp": 58.418,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "b8bfdb9bb0d12398fdf1fb4370cf2029243c5703d8769d5bcc8e0626cf0af7dd",
+				"final_hash": "34714f8c1640fb69ebfb81b5a4d4134abeeaff24945938dd26cb98c327b4c5f6",
 				"metrics": {
 					"blue_attack_starts": 20,
 					"blue_damage": 104.751394611791,
@@ -18078,7 +18078,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "969ea0ed1c7981992242888f9931b83fce3b311da948ecaf918547449437561a",
+				"final_hash": "e9c2421d5bf76d70d209a3a51d9c61817fb146367fce7b7ef25870dcac513ce1",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 31.012936924203,
@@ -18128,7 +18128,7 @@
 				"blue_hp": 14.748,
 				"blue_team_hp": 14.748,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "a91308dc32cafcb1705568bf4810ca674ad3a94f014461e789ba198bf58fc6dd",
+				"final_hash": "25d983e824389c16a4526be52296f53b8398f32d5c3f2decd8153b5f789d159d",
 				"metrics": {
 					"blue_attack_starts": 19,
 					"blue_damage": 101.579699525269,
@@ -18197,7 +18197,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "ember_seed",
-				"final_hash": "a6dcd0eecb2ed80ff562459bafe880c5cc0379eaece6726367d97c474698b0bc",
+				"final_hash": "ca1d33e86f9bc257a081da91e0a03a110698987ae974f0933bde6d256f41b6aa",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 28.348634830153,
@@ -18247,7 +18247,7 @@
 				"blue_hp": 48.974,
 				"blue_team_hp": 48.974,
 				"equipment_id": "ember_seed",
-				"final_hash": "e24eb59011ff9650fb7e5005fbdac9b60af18f3891bac04a375051529a929b70",
+				"final_hash": "b0a0848b1ef2954a257c7c8d8df5eb99ed5c9b54f6a93a61f2dc40f269154175",
 				"metrics": {
 					"blue_attack_starts": 15,
 					"blue_damage": 106.497053460969,
@@ -18312,7 +18312,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "ember_seed",
-				"final_hash": "64c592167869999cfc412cd911453cb4953232db121c59eb16d52d9d35e4c018",
+				"final_hash": "19ae1fbc3fde827a3709230eb7138ce1064125c047de8e903695265fe3072532",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 33.9262301260933,
@@ -18362,7 +18362,7 @@
 				"blue_hp": 4.934,
 				"blue_team_hp": 4.934,
 				"equipment_id": "ember_seed",
-				"final_hash": "9123e28101a58e341ef2901b1e0376383dc249e3a40938c8808b6669900a09e7",
+				"final_hash": "347f98a1717a33300bf2dc2a602dd280d4d7de7d85211c4a0434238dcbba2faf",
 				"metrics": {
 					"blue_attack_starts": 14,
 					"blue_damage": 102.606261775279,
@@ -18431,7 +18431,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "gale_thread",
-				"final_hash": "71b7e9e4251795a58c420c0ae6aee92e3e7aaa79b1d555d32c7020a9c24aa961",
+				"final_hash": "67c5c10d055740a4bf4656ec0505cf4e2b9d023f350e888d478f2ac1456f1832",
 				"metrics": {
 					"blue_attack_starts": 17,
 					"blue_damage": 81.9823339828876,
@@ -18481,7 +18481,7 @@
 				"blue_hp": 52.127,
 				"blue_team_hp": 52.127,
 				"equipment_id": "gale_thread",
-				"final_hash": "085ca5516737fd0573ba8ed7dcbb705367fc02d38363bbf0b55c3521e0dcf0f1",
+				"final_hash": "9594085b966f513c41adff337684c550c02c1c5447beb60375a51f901def09d1",
 				"metrics": {
 					"blue_attack_starts": 16,
 					"blue_damage": 99.48778998779,
@@ -18546,7 +18546,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "gale_thread",
-				"final_hash": "2b3a30a7bcaa4d7986cb478d27d897e8ce31877da19b1404f66be134c12a9857",
+				"final_hash": "9a5ba11292ad1d996c58a682611c46b47788eb4d8f7723a3720a3234add590a5",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 44.1610603173684,
@@ -18596,7 +18596,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "gale_thread",
-				"final_hash": "a13d0d77cf6bd32f84f5c27d1f628056f1c6624e6e791cfc77b1bcb22a29a524",
+				"final_hash": "c69360e303ef840280cdc6fc885e1e53c98ecf1f81a82a04ced51811b0decd6b",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 49.9069734728634,
@@ -18665,7 +18665,7 @@
 				"blue_hp": 105.012,
 				"blue_team_hp": 105.012,
 				"equipment_id": "moon_shell",
-				"final_hash": "f1b55af861e16b7a4f23fdcad7c503b39830542413778d159893764bbdbc2695",
+				"final_hash": "eef521bfa9e800b04f414c5c6bf421c8af12e162f976ea36dbb510b70b35020a",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 106.201033784879,
@@ -18715,7 +18715,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moon_shell",
-				"final_hash": "ea8069b99436d18762c87c66543ed1a8d57a22d3b3e4e930e44c2a28b31bd2a2",
+				"final_hash": "bde752aeca6ae30a6e8f9fda6c33793696abf9813bdf604560386c91e1b60d15",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 0.0,
@@ -18780,7 +18780,7 @@
 				"blue_hp": 99.538,
 				"blue_team_hp": 99.538,
 				"equipment_id": "moon_shell",
-				"final_hash": "b927f4751b3775d0d3d75958c7cd30e8c9a7c4855ace95d7f9c82eee2c604ec8",
+				"final_hash": "bf4dcd5d798c6c77b4f361ee8fb78677404830833a1cedd70e04cff22a7175cb",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 102.195084140653,
@@ -18830,7 +18830,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moon_shell",
-				"final_hash": "014865a969e86dd68f2c221038bcf6e5611215456ae7bd9c3281a1fbb6bc9405",
+				"final_hash": "a557d5e19a6389000c1ce97965c8e8ea8428aea2437359fba92fde67c559ea39",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 0.0,
@@ -18899,7 +18899,7 @@
 				"blue_hp": 101.31,
 				"blue_team_hp": 101.31,
 				"equipment_id": "moss_sigil",
-				"final_hash": "94c79e77fb9c8c2b51fb3c3b90bea99e7f84ac20ca8eb1e6835718664e883520",
+				"final_hash": "0aa221fca29baa9b7fe047e448121fc6a41cc5d6bf9fb77b5c6716a7e05fc099",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 102.322503052503,
@@ -18949,7 +18949,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moss_sigil",
-				"final_hash": "9f7a476fa58ecc9c4b8f6882f20cf346749b8ce0f0d46107b6fe70348bb0867b",
+				"final_hash": "61b6e052287cc3803e0a06063688693ca5a407b37bd5e25e6d4615bdedebfeb7",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 0.0,
@@ -19014,7 +19014,7 @@
 				"blue_hp": 99.638,
 				"blue_team_hp": 99.638,
 				"equipment_id": "moss_sigil",
-				"final_hash": "c6d6da886bd5b862d37875841364d935a24a264e7830211cdfe86f2d8c2c3ba8",
+				"final_hash": "a36fa554fe321c7ff4a02569f2577ef9358e937b9f66f2b9e94d010b2c19d87f",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 98.8735515873016,
@@ -19064,7 +19064,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moss_sigil",
-				"final_hash": "2f62181362257c9818600cb709960178d7aac09646e515a26b48267716b8cf5f",
+				"final_hash": "96158d06d21ad23c41abb66453642368e5bc989aaf8f2a4891a8146daaa2f5e9",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 0.0,
@@ -19133,7 +19133,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "quartz_heart",
-				"final_hash": "89423f5183593358d65210ed1d7019e4a7c17709aa64d933e162e4b1aec26b7e",
+				"final_hash": "79ae23bae04f2bef6c5b2661d039cd921b80ce9d1c958cce1ca342b1fdce7fc8",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 0.0,
@@ -19183,7 +19183,7 @@
 				"blue_hp": 69.017,
 				"blue_team_hp": 69.017,
 				"equipment_id": "quartz_heart",
-				"final_hash": "37b5ff5b7cc9fff848cc4ffdbb256cddfa7b718fe7c8e637c60b86bd02d56ff9",
+				"final_hash": "53ac8ade29afbb49f94bd682c4c5870e37546baeb2ff542a503bff1c5b428f71",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 104.512614540053,
@@ -19248,7 +19248,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "quartz_heart",
-				"final_hash": "52f27d1af4699d9c8866a270645f2559a186db8ff03cd95f52b889d01a24c0c5",
+				"final_hash": "74df4002bc9418190f65a5c169d64710fd2d8defd291da1c21cd5e42c205ee15",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 0.0,
@@ -19298,7 +19298,7 @@
 				"blue_hp": 87.718,
 				"blue_team_hp": 87.718,
 				"equipment_id": "quartz_heart",
-				"final_hash": "22f01622588c26231240aa8dc3fe2fcf649226d3a6bf95c46cdd570a6975c2fa",
+				"final_hash": "ccabd11808023f32d5ea4818659d26d80acac333118a8a39cbbc3f8a7d8f77f5",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 100.320042974211,
@@ -19367,7 +19367,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "",
-				"final_hash": "0bfd318c17ab8141dd7a3b1c5236f1233c0cd17185ccfa245914af37e0669b97",
+				"final_hash": "6c79ba68c2dfba3400fe61bfad8f2c1665c17ad62f5ab660d5fea234a002528c",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 0.0,
@@ -19417,7 +19417,7 @@
 				"blue_hp": 102.201,
 				"blue_team_hp": 102.201,
 				"equipment_id": "",
-				"final_hash": "a36b37ad86496d6362be74a5b2ca0c475f090e27accb6c6de3bc6a5e663005ce",
+				"final_hash": "f6fc04f5c0805d0bc52af58cc1f89e08a1a8fb97e4a2b835e534ad5bc15a1c70",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 106.612211419505,
@@ -19482,7 +19482,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "",
-				"final_hash": "8ffd6ede1c5fb2a6a6b748bdf858a6aac28a2ed2b4d0660fb8103fe3e6a5fc1a",
+				"final_hash": "fd4776ee04d98e682f54171e8acf5f1a6aa6a899f655cdf0b44cf66e5634d29f",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 0.0,
@@ -19532,7 +19532,7 @@
 				"blue_hp": 98.022,
 				"blue_team_hp": 98.022,
 				"equipment_id": "",
-				"final_hash": "1df388eceeb244ecefac904e9782ac1836e77dc11e9f421105b054d5402ee070",
+				"final_hash": "b783133cf65aaa43385c314495ffbeb7a3b072a9c11c23732656240dead44668",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 103.854879938725,
@@ -19601,7 +19601,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "80e6fdebc0c06ec7ac2eb05223fdb8d7ed974c1c78abd949afb48c92301e85bd",
+				"final_hash": "a283926eb20ba06a36c6d7837ad9f260831b164aa1369dbadba17158dcc9144c",
 				"metrics": {
 					"blue_attack_starts": 3,
 					"blue_damage": 0.0,
@@ -19651,7 +19651,7 @@
 				"blue_hp": 102.713,
 				"blue_team_hp": 102.713,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "84b492c9a5180f2ed8afbefac3792742a00476290509797b060f453e22503feb",
+				"final_hash": "e8816f23707b7124ddc9c2e582397e8b919e7afc3497acdafae6a68d71f4388e",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 103.508102800245,
@@ -19716,7 +19716,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "7d074c4933521b221e9b283ab5bffb4a2cad0264228bf7bc79f00d3e8ede46d6",
+				"final_hash": "cfe52f00c35d3ab4b4da58b893f0d2059fd479765f1ead17bcaf0d671d1463fb",
 				"metrics": {
 					"blue_attack_starts": 3,
 					"blue_damage": 0.0,
@@ -19766,7 +19766,7 @@
 				"blue_hp": 98.189,
 				"blue_team_hp": 98.189,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "fe72a177452fcaf2fc6d47e32a0292a347cd0a4276c7fd9ddb91842bdcb28f66",
+				"final_hash": "3ff6931b8e6755ffab723e53a5d1bd5a58fe4522954075e86386372ff559907b",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 101.553137275258,
@@ -19835,7 +19835,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "ember_seed",
-				"final_hash": "220540fd4cbbe093816b5a4bd5058234e01de4c5ca55a44ad5c74cc7cc6de1b6",
+				"final_hash": "d682a84c6e1a45e4aaea840156f1d77f98bd0dd79635efee51b275be320560c8",
 				"metrics": {
 					"blue_attack_starts": 4,
 					"blue_damage": 0.0,
@@ -19885,7 +19885,7 @@
 				"blue_hp": 80.212,
 				"blue_team_hp": 80.212,
 				"equipment_id": "ember_seed",
-				"final_hash": "85c930bd3c999c80cdf7cd682e65102a2a2a7e2bb64491eb307b46fcd3cae98b",
+				"final_hash": "b03fc4128c30db6560bc1e60865155e6dba5cbcc22c62319142eeb9096021ace",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 100.628098197112,
@@ -19950,7 +19950,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "ember_seed",
-				"final_hash": "8273f09993309698684043216354108e409bdbedc36fa1759ffca639a05e3106",
+				"final_hash": "8b4968c2f72a86e8c81fd74b6fdc7b8d1f419ef89197cf6ed99fad74b49b7999",
 				"metrics": {
 					"blue_attack_starts": 4,
 					"blue_damage": 0.0,
@@ -20000,7 +20000,7 @@
 				"blue_hp": 98.009,
 				"blue_team_hp": 98.009,
 				"equipment_id": "ember_seed",
-				"final_hash": "e3b41a969a5289d30c89eddd64257332069ee3bb2d9a40e4185ac050b36a8f14",
+				"final_hash": "7bd5e6c356cea77c29fad4a611c0f74ddb983133b409737f2745ffeb13540ca8",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 99.1288633786848,
@@ -20069,7 +20069,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "gale_thread",
-				"final_hash": "b241b912107aec2846313e7235bd9679b53607ecf85dca958569b15655a40f88",
+				"final_hash": "023cb6714c313b665ad153102937d6ce399f559cc4c0d4fe94c5d7ae3f54f63b",
 				"metrics": {
 					"blue_attack_starts": 16,
 					"blue_damage": 87.5918450831152,
@@ -20119,7 +20119,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "gale_thread",
-				"final_hash": "63212b887e8be2d444e9506e95c0cb4211af914a30e11aa90e8d7a5584fa53d6",
+				"final_hash": "70cac39d4583ee33940e97dccbd311590b1657a135d1601a95d0ac4f299d5e54",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 79.0125814245602,
@@ -20184,7 +20184,7 @@
 				"blue_hp": 8.232,
 				"blue_team_hp": 8.232,
 				"equipment_id": "gale_thread",
-				"final_hash": "a232a49248ac8e8ac4f75c50b9adb3930b7d37911e19b6dd094b37294df2fbc4",
+				"final_hash": "920923fd22d9543efe182ff0d1d29e1a062f485ef4b56714fdfb43d69f6308ed",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 101.337031006048,
@@ -20234,7 +20234,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "gale_thread",
-				"final_hash": "d93030ef06f9d46669b0c266e821e02c48a19f2334237799bd0e1436844ad67b",
+				"final_hash": "236c07244d1a65576df9babc772cab8b4e8cd27b014918fb62c7436f7f93c42f",
 				"metrics": {
 					"blue_attack_starts": 3,
 					"blue_damage": 20.6706123713718,
@@ -20303,7 +20303,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moon_shell",
-				"final_hash": "706122af0be9e3baa49f92e2715a2f17df34de3688bb97fa1b117311fa94df00",
+				"final_hash": "7e14fca9ee713b255f74af82ab651b50ec3276d0e8b31397336355cfedfa6767",
 				"metrics": {
 					"blue_attack_starts": 13,
 					"blue_damage": 60.0717897132039,
@@ -20353,7 +20353,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moon_shell",
-				"final_hash": "168ac2c5e40e5fddcf5edfc89ffff1ee875e78c138d08ec128a806e6dbfb854b",
+				"final_hash": "eab13626a332ac05662f81e451a7e93f081ec1499df98ad518c716a521217228",
 				"metrics": {
 					"blue_attack_starts": 18,
 					"blue_damage": 91.6508462084845,
@@ -20418,7 +20418,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moon_shell",
-				"final_hash": "a6be2f606992768acabe2663c12d46d495aed4db89bea2b09350b1b80a7612f7",
+				"final_hash": "0ac304f141dde9684af4f301bcba5bf742143bdec3278392853e95fd6602c681",
 				"metrics": {
 					"blue_attack_starts": 4,
 					"blue_damage": 15.176311966838,
@@ -20468,7 +20468,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moon_shell",
-				"final_hash": "da9ed8cf6e064137ae55ed30ce5f70307ff51e370f9f67ebd1ee95e58bd0a718",
+				"final_hash": "30d58641aa74b2813099aa79f1b1bfe30378e2716d39b36ff38c078f718a81e2",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 78.1953761311424,
@@ -20537,7 +20537,7 @@
 				"blue_hp": 14.277,
 				"blue_team_hp": 14.277,
 				"equipment_id": "moss_sigil",
-				"final_hash": "820119b651267ba8bd5b8d9073af86cd25fdf31e841252500164c7bc2bc28a50",
+				"final_hash": "f295fa0fe56449209dd02df9dbe2a8574f5ac340193c533c736b6e2e8af58bd4",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 100.945910383797,
@@ -20587,7 +20587,7 @@
 				"blue_hp": 16.981,
 				"blue_team_hp": 16.981,
 				"equipment_id": "moss_sigil",
-				"final_hash": "c5e8cdfffc4fc65c26fa4bb52be01dce146b71573fc33544cafa7d12259bc44d",
+				"final_hash": "af261e4bcda56790a8932827797fc5f26bda403edfbe3cf920aaec67bdc1107f",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 101.335525237258,
@@ -20652,7 +20652,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moss_sigil",
-				"final_hash": "5283ee6429b5cde62640c37426371b80096738f6d356992df50dcb09858b1d23",
+				"final_hash": "3ce4e536783026a07ff89443570d8dc515e4ccb3b9a131d2462446c6efaa70a5",
 				"metrics": {
 					"blue_attack_starts": 1,
 					"blue_damage": 0.0,
@@ -20702,7 +20702,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moss_sigil",
-				"final_hash": "4c17c6a25e5965855a4c42e8b5d3e5acb6b7968ff000bcb9dd813357559a1775",
+				"final_hash": "d8ec51288bdb5f8f8f0e01c73123f2b5efc0559138773162f29b4b772db40522",
 				"metrics": {
 					"blue_attack_starts": 12,
 					"blue_damage": 99.5452447053035,
@@ -20771,7 +20771,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "quartz_heart",
-				"final_hash": "94d8e390135028e057c1a17311feafb427e3aa1a7f8acf2f6f6f3295a57412af",
+				"final_hash": "5b817fc507e977ce5d385e6142457a239537ca79128100c4819756ac307d6d59",
 				"metrics": {
 					"blue_attack_starts": 2,
 					"blue_damage": 12.8906890627578,
@@ -20821,7 +20821,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "quartz_heart",
-				"final_hash": "266ea0b20ad0a665c7e851e675a135fda9c44b5131a01d5d9bb28234fcc217df",
+				"final_hash": "4614f82ff94d08e82f1224ad6b16e440a50b9758bcbc5fc3c8473e875c4bce44",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 87.1945349407717,
@@ -20886,7 +20886,7 @@
 				"blue_hp": 4.688,
 				"blue_team_hp": 4.688,
 				"equipment_id": "quartz_heart",
-				"final_hash": "bfac958c27751a8567ebba0a20d158008aeca6d6ddfbe2f439233c0a3fc119a0",
+				"final_hash": "2cd882f6e75f996eb26b3a5bdddfed49853d3bbd17ad4a65d5715b90798b7287",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 103.090493197279,
@@ -20936,7 +20936,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "quartz_heart",
-				"final_hash": "bdee4d207eb535bbeb9c515c5130998ca1b843855a481a3e75fe2d338f8b31a7",
+				"final_hash": "f26e484f8fed0b378b220cca17f06718ba3e16cf81167d026d919898e2ff0e36",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 52.637406871023,
@@ -21005,7 +21005,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "",
-				"final_hash": "13aaf45fc7bccd848354dcd77be97096fc418d4aef8c4ce8b71b5830f1bf31b6",
+				"final_hash": "c14e8852e73e2816e52f09a79b5f496a48777ff05ff8c8a4398da394ca90c9e2",
 				"metrics": {
 					"blue_attack_starts": 2,
 					"blue_damage": 35.8172073746413,
@@ -21055,7 +21055,7 @@
 				"blue_hp": 29.617,
 				"blue_team_hp": 29.617,
 				"equipment_id": "",
-				"final_hash": "860212931a9ffb63174451301149d4a23ee4ac7bbbdebd4a74811a3398662844",
+				"final_hash": "50cc4c278e06e39f3e4c5b6604e8f292a4e68f4b1c7d44022735010224277291",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 106.639910603826,
@@ -21120,7 +21120,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "",
-				"final_hash": "77aefcfee42c601ff8c9a71043eba0845b8759551362bfff523ca8d00a54406b",
+				"final_hash": "9d7bc3be3a54ea7a1bb95b15039ea06e77f6644e15a5a0de8da6c9d2b06d1f1f",
 				"metrics": {
 					"blue_attack_starts": 1,
 					"blue_damage": 10.9476176933525,
@@ -21170,7 +21170,7 @@
 				"blue_hp": 29.986,
 				"blue_team_hp": 29.986,
 				"equipment_id": "",
-				"final_hash": "97b408932e614e49b6187841216386700485085db8e225b5fa6cd451d4d2c9b4",
+				"final_hash": "f603477166f898f34bcf5b896a3f82bb6247e004062d0d6af9084e65df27bfbf",
 				"metrics": {
 					"blue_attack_starts": 14,
 					"blue_damage": 120.654060176111,
@@ -21239,7 +21239,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "ecbfe3972b5665d976768bb4368dbc50dfc091bde37825f06605d7b1b19cef20",
+				"final_hash": "3a77191d5bf130a61f8885046ac0a9c43332ee490ab47f0253d623165dade401",
 				"metrics": {
 					"blue_attack_starts": 13,
 					"blue_damage": 66.8863924866347,
@@ -21289,7 +21289,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "613e87efa0a596248408c2b44d0fa8d79a3abe63a0c99772e4497f00ac09949f",
+				"final_hash": "786b449a88d4bf0e26b8b29683c34bc1e9accded22f1e48c0216e19757c94439",
 				"metrics": {
 					"blue_attack_starts": 17,
 					"blue_damage": 90.5071195895712,
@@ -21354,7 +21354,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "0ab0b0d383e1e92a6d846a6c7e94b8d2a0d04fefc0b2b1704cefa27760aaca3c",
+				"final_hash": "b6470d8eab1c4ea346cf1bdf3701733521a7895dcb7c724df7df3fa70e881f41",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 48.3750080650375,
@@ -21404,7 +21404,7 @@
 				"blue_hp": 32.329,
 				"blue_team_hp": 32.329,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "10ce99e5b8ac442db1d5793ab717ae9262ce200e053c32160e2033a4e47fd37c",
+				"final_hash": "94f177a8396c4241febd9a06f81f4cf4f2dcdf8d31336eec6c80c3aa3393077a",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 99.5974542124542,
@@ -21725,7 +21725,7 @@
 				"blue_hp": 26.461,
 				"blue_team_hp": 26.461,
 				"equipment_id": "",
-				"final_hash": "27057d579990dd020663b8544fc79c84e52215096481e823d4143ae90b4b7283",
+				"final_hash": "afe6566d24eb7fbe2e7fc1e85491f9b9b1dd51be26d53e10282a8001190bfc50",
 				"metrics": {
 					"blue_attack_starts": 20,
 					"blue_damage": 114.339944233155,
@@ -21775,7 +21775,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "",
-				"final_hash": "0bf27e8e746a09c79e540c104ea84873fee2fdac71603d13b823ce5ff843db11",
+				"final_hash": "154cf8b35e4b7f081ae85737d624a29d25b90fcddee988f25d05b614c6c441e2",
 				"metrics": {
 					"blue_attack_starts": 15,
 					"blue_damage": 47.304482720307,
@@ -21839,7 +21839,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "85fdf4391b605f8730bf83702e55e65020dbe439cc6e745ba2dcf01c9afe6539",
+				"final_hash": "893417c16d806918a86699ecc521bf4ca268324c85360561f24e64344776e811",
 				"metrics": {
 					"blue_attack_starts": 24,
 					"blue_damage": 99.9538930624679,
@@ -21889,7 +21889,7 @@
 				"blue_hp": 8.699,
 				"blue_team_hp": 8.699,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "5b0d820b80d73fb2f4659aba0e84b221a959707a035a01b5b29b1e06eba3ecad",
+				"final_hash": "e0cac15c6e40c47e55994af1926765f87097240aa41d794dcfa5103c247b5752",
 				"metrics": {
 					"blue_attack_starts": 27,
 					"blue_damage": 110.487216273788,
@@ -21953,7 +21953,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "ember_seed",
-				"final_hash": "8396eb79648e7c36a59b180aa366af9a9e63cbd8a23b772fb8a08528687f4422",
+				"final_hash": "40ff02968421f44c879826b8159ad7bdad4fa26262de5defb2869c571d267e7f",
 				"metrics": {
 					"blue_attack_starts": 13,
 					"blue_damage": 34.0326542131286,
@@ -22003,7 +22003,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "ember_seed",
-				"final_hash": "c38cfc7748a11b778c8639d780efb20e8acf0169e220bf4a3c2e5053d05d02fb",
+				"final_hash": "3f9f1cfe46fc827e0bf8e50d18279b0bed678092e7a61d671037e5466c689fab",
 				"metrics": {
 					"blue_attack_starts": 20,
 					"blue_damage": 78.3778593800085,
@@ -22067,7 +22067,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "gale_thread",
-				"final_hash": "5bfc771553de0bd10790d6ff3ecd23799eb8234d3ba82834ac8cf9b78406e4f3",
+				"final_hash": "0b0a7b05d47c27544a2f031a3abe7edc4f9260d28f470c556481049c5b685259",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 57.8649524450824,
@@ -22117,7 +22117,7 @@
 				"blue_hp": 45.414,
 				"blue_team_hp": 45.414,
 				"equipment_id": "gale_thread",
-				"final_hash": "b6a34007b1ab39cdfa29dbffed164cd998fa8c45defb9ece8a39a4e235788813",
+				"final_hash": "f48c0e2e30b84125b029928dd1a7f990330c970f86b949ad807b5637227f8a5f",
 				"metrics": {
 					"blue_attack_starts": 28,
 					"blue_damage": 119.128937476459,
@@ -22181,7 +22181,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moon_shell",
-				"final_hash": "dcde0aaae6c9b5d171067bda81ec776fb878685aee03893e190a07009b09b373",
+				"final_hash": "2913bd6763e42d29a05e4829eb5f2142b9258df970c36a053283dc9d1de9ea6a",
 				"metrics": {
 					"blue_attack_starts": 12,
 					"blue_damage": 56.2367763475182,
@@ -22231,7 +22231,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moon_shell",
-				"final_hash": "ade2ad635b1acfdfb35c36a758d3b03cd33777077d24ac23fe1f5172adfdef9d",
+				"final_hash": "533c6011bc7e3b45f273f233097414ec2077b38e63ef6884ac91ab71017800fb",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 51.8900013248062,
@@ -22295,7 +22295,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moss_sigil",
-				"final_hash": "de369f93603e3e439d8819f8f8148be7162e67d56fd1767ad0ccc2e1f7b86c71",
+				"final_hash": "e896c1217f64c903682f6562aa37f412b56809aff62a60cf628d650aae62b499",
 				"metrics": {
 					"blue_attack_starts": 14,
 					"blue_damage": 23.4618100793001,
@@ -22345,7 +22345,7 @@
 				"blue_hp": 92.144,
 				"blue_team_hp": 92.144,
 				"equipment_id": "moss_sigil",
-				"final_hash": "7db8f802c43a8ead6c1c8e7cc24cd7ad6d64904c3fa48a07b934580f1b662e48",
+				"final_hash": "d1f12cd25e7a7c358f6253d2a4dee97bf3d7c451c0a1f9f33c252a94b99c94e6",
 				"metrics": {
 					"blue_attack_starts": 17,
 					"blue_damage": 110.863793843586,
@@ -22409,7 +22409,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "quartz_heart",
-				"final_hash": "a804bf1864fcd6d3357801b28bfc708d940b90a5004245b4d3d1f4ed9daef258",
+				"final_hash": "bf2f301722c8297263e3d3121bcae9e0fc7f240730f37f0164f4429ae534324e",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 27.3603574117308,
@@ -22459,7 +22459,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "quartz_heart",
-				"final_hash": "18acc44e044cddff0f10b6cc54cbf00cb548627c1b18992d0bee435723a420b1",
+				"final_hash": "daa404d56d2bc798183bf234971682d11691e1deb137238f05c793f922eba62c",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 14.750889761972,
@@ -22523,7 +22523,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "",
-				"final_hash": "6586f77b7b5bf10783afec1e05758eca363d2cc43e5aa171d5b61fa0a5ed23e4",
+				"final_hash": "705f73b21070a6a93d1df5595c6034edd9afbe47528b7cd66ccebc26c1920afc",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 38.6931620129388,
@@ -22573,7 +22573,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "",
-				"final_hash": "fbfe469e019bd014d62e32fd7006c6af07e66566860fcf790584f3b1115deac4",
+				"final_hash": "ed9d8b3a29783ad3df50161b49cedba83f43d5a23530ed3975faa4e911e6b55c",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 22.8326721601866,
@@ -22637,7 +22637,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "99e67523a69679f38c671cb5aa723a44e2319c5ecd64d00858ba46e51cb341ec",
+				"final_hash": "8706e19d82fab3817cdb07574b0394ffa6694689b2bf2bd070f4e25ff78b24cc",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 12.2771671741293,
@@ -22687,7 +22687,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "96834edc72df2923afad287332269e93f7f286cdfa5a0a03f8f10ef6e0d947fe",
+				"final_hash": "46ec33497c67575dcad97bb3f4718f39716ec64136cca30a10ae42afb99524ec",
 				"metrics": {
 					"blue_attack_starts": 16,
 					"blue_damage": 110.594072990052,
@@ -22751,7 +22751,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "ember_seed",
-				"final_hash": "851e9c501c7ea181004d5a36efac67a956439ed9f3a73f0ccdd907850a1a61b0",
+				"final_hash": "0d05b82db0520e9230d0803b6b5ef6aaded5774cd1a8c0c5888d244cff016531",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 13.1627109260503,
@@ -22801,7 +22801,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "ember_seed",
-				"final_hash": "2f817e388c94351ca5e965cd9bf07f070c8a60d77e4a43fae90b92422599d258",
+				"final_hash": "7e67d67ba63c9a2937ce888e2a9ef3bab8604b2783ec1bfe050ea99e80ed1003",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 24.3495225123982,
@@ -22865,7 +22865,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "gale_thread",
-				"final_hash": "1a794aee0fd14ebae654dc74d0e57224225ca07b02347aebfebb31e67a38f647",
+				"final_hash": "a9c4890604232b08312d1d7b26f7447f1e20a0c8da612d620a1002d8e985b40c",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 13.8717995769698,
@@ -22915,7 +22915,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "gale_thread",
-				"final_hash": "354d392ae354cbfc6412f17cd0d0bd8d22f03f3e218c0c5d60514f262e94d802",
+				"final_hash": "1cd12a21cdcbe23eca937a1fc69fe1ab1b0d92f15f122a9c8ee53974e6a66d0f",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 14.7057875317079,
@@ -22979,7 +22979,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moon_shell",
-				"final_hash": "a07099635f35521a927a8dc717934cb2e4ea3eb1c9ab78e5d1924ea65d3daed2",
+				"final_hash": "e67f056a5f315a3b620062a714010a555f3292292056f0504ed89bdbdbd2cf27",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 22.9317770789671,
@@ -23029,7 +23029,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moon_shell",
-				"final_hash": "c905fbef72718d58d1ac217e939da99a8d6a06405382d28df16d2a9d5ff13c00",
+				"final_hash": "2c6890d095d219fe35b586131ea8fc6b8645228ec27e2c70529e65320cd9f5a0",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 13.0638540311964,
@@ -23093,7 +23093,7 @@
 				"blue_hp": 104.655,
 				"blue_team_hp": 124.84,
 				"equipment_id": "moss_sigil",
-				"final_hash": "5cceee7b3496221550ae7dec730dc64a21abd1847920fcd54476d94f11b4ee56",
+				"final_hash": "42c51260120a5de48e157f041b8f55711a2870a0f69b4e626f8f1a9f708be5e0",
 				"metrics": {
 					"blue_attack_starts": 13,
 					"blue_damage": 114.801482694693,
@@ -23143,7 +23143,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moss_sigil",
-				"final_hash": "ad2fd13549345d73225b896d5d2a85f2f3a996ff6e741905907f5a92a0bc97cb",
+				"final_hash": "b8dadbf8a6c28160faf387c40bb27ff855f8783519dd162f56a33d288a1baeae",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 12.8919276944706,
@@ -23207,7 +23207,7 @@
 				"blue_hp": 51.882,
 				"blue_team_hp": 51.882,
 				"equipment_id": "quartz_heart",
-				"final_hash": "fc7a2136598ff1c5314415cbc941844ca0e7ee5164b5c63b3b7a289ca2ba25b0",
+				"final_hash": "a1d69ac4c89e52cfaeb4439d9f8eadf6171bdeff691549496b9cce8529aba83d",
 				"metrics": {
 					"blue_attack_starts": 19,
 					"blue_damage": 105.822503052503,
@@ -23257,7 +23257,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "quartz_heart",
-				"final_hash": "09f95499d6dd738e00b0f4b31395bbec3adbdcd26a7925a95f890047cde6e9e6",
+				"final_hash": "a78bf03cec2ef738ddaebb71c73da69d2c34932dc459cc813919468a54ecf7a5",
 				"metrics": {
 					"blue_attack_starts": 19,
 					"blue_damage": 47.8504954943581,
@@ -23321,7 +23321,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "",
-				"final_hash": "0abdb9e92c10b26f7a7bda544dd118b3eae039288bf9d41f0a929390bd84008b",
+				"final_hash": "08b2123ea403dc0777acd89b992fcd5087de54a3113980d06cf1e56e6136f224",
 				"metrics": {
 					"blue_attack_starts": 12,
 					"blue_damage": 10.8518423253411,
@@ -23371,7 +23371,7 @@
 				"blue_hp": 13.397,
 				"blue_team_hp": 13.397,
 				"equipment_id": "",
-				"final_hash": "26135e3910cf89a04d5debcf76b543af6890bf4c782083ab618c2a33291fdb70",
+				"final_hash": "8b94796f5e9c8fa5ac0ada78009e1795e5ed0eb525e7f4e3a5dd1c4a05c73518",
 				"metrics": {
 					"blue_attack_starts": 21,
 					"blue_damage": 110.92328860709,
@@ -23435,7 +23435,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "e427a105b06cf028b73c5bd2869954127c4222329a2ae3ade337f2469aa1ff35",
+				"final_hash": "f6116ced2c1a3c779b308815cbb7e2e6a01f3072e3b9ec98634a2cb5e3372b1d",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 6.96753018518518,
@@ -23485,7 +23485,7 @@
 				"blue_hp": 67.111,
 				"blue_team_hp": 67.111,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "e0b4c54049cd4a3e489b63946e686e269532918ecf74365afffdf1408ef05fea",
+				"final_hash": "072427fe3a7c398ba7a18cfa46537b867465a5bb53879e124198af6ad51c1ab3",
 				"metrics": {
 					"blue_attack_starts": 23,
 					"blue_damage": 105.535288342582,
@@ -23549,7 +23549,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "ember_seed",
-				"final_hash": "77c51ae179325597ff57ccb06d8aae91175918bf2522e4c6c7b1141dfd09aa3f",
+				"final_hash": "5a8ff31cfbf5aa5b034f4952316b6ce07ce58ce0c2490ae4fb4efef98267b82d",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 8.95275587675886,
@@ -23599,7 +23599,7 @@
 				"blue_hp": 80.519,
 				"blue_team_hp": 110.073,
 				"equipment_id": "ember_seed",
-				"final_hash": "9fa14e059c294085969ae547d389baef0876a16f1d79c37cb7b123b7bde2a317",
+				"final_hash": "5e3c53387b7487eaac5b8dc39c876ce1d26f2c98ccc5a0b26394e1ba68d94b9a",
 				"metrics": {
 					"blue_attack_starts": 15,
 					"blue_damage": 111.447866992165,
@@ -23663,7 +23663,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "gale_thread",
-				"final_hash": "562526c6cf02a5849314b52576ea71d3629752926fc36d2b828bb3909ebf3678",
+				"final_hash": "1c9659536e70f97a7598ada6639894bd8110857801069528d58c852dfce9cb63",
 				"metrics": {
 					"blue_attack_starts": 14,
 					"blue_damage": 9.62431858611552,
@@ -23713,7 +23713,7 @@
 				"blue_hp": 81.879,
 				"blue_team_hp": 92.935,
 				"equipment_id": "gale_thread",
-				"final_hash": "90f504d4cfacc09da6a6663e0664dffb01530c97cc2e879157aa108214fd1dce",
+				"final_hash": "fdc942b39296ebe4345cf1ffb1de4683689581bd2e0ea66267621833e3062e05",
 				"metrics": {
 					"blue_attack_starts": 17,
 					"blue_damage": 124.508625521897,
@@ -23777,7 +23777,7 @@
 				"blue_hp": 88.694,
 				"blue_team_hp": 103.89,
 				"equipment_id": "moon_shell",
-				"final_hash": "ac383acf126c275f51057fb089f618acb3ae645159317440e7670da79f0c2362",
+				"final_hash": "13f21da68a0757a04fada7af467d2e812aec1c5d1f59094ee81198b4693311b7",
 				"metrics": {
 					"blue_attack_starts": 14,
 					"blue_damage": 115.116870659978,
@@ -23827,7 +23827,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moon_shell",
-				"final_hash": "04f5c8adceae83a9f07b166422dcb1f9e952757cb977773e804e85ee4bb99307",
+				"final_hash": "54e00da9f73a0f0ca59e154931910d1a66ef35c39ee6aadc7640ff2b77ba9eae",
 				"metrics": {
 					"blue_attack_starts": 12,
 					"blue_damage": 39.251582711456,
@@ -23891,7 +23891,7 @@
 				"blue_hp": 95.023,
 				"blue_team_hp": 98.924,
 				"equipment_id": "moss_sigil",
-				"final_hash": "e0d04d0d9e9acd0b108c82df0b08e6d5c379208e3781fc804ac3f57ce6c1ba0c",
+				"final_hash": "f4c49a886a779c0b87549d490c97c5fd645e9f30afe56cb987d11db2546bde22",
 				"metrics": {
 					"blue_attack_starts": 15,
 					"blue_damage": 100.86796957672,
@@ -23941,7 +23941,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moss_sigil",
-				"final_hash": "86030cd0e36da1bb57c8cfad9563d5bcf2730bfd82cea3d1cf3b9c7f5c6acbc6",
+				"final_hash": "5279f2373ea07a6e5dd27341d621feb7fdb8ec6d44aa2209f85e9e1a3c382344",
 				"metrics": {
 					"blue_attack_starts": 12,
 					"blue_damage": 0.0,
@@ -24005,7 +24005,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "quartz_heart",
-				"final_hash": "aa1bd5f365a65547df4dc94df1a63cb0f3fdab13ed4054ac3c540b85c9444798",
+				"final_hash": "7d3750c09e943d1b9945e70ba60a2e75d27798e99c08a490ef1b36b4247e4fa6",
 				"metrics": {
 					"blue_attack_starts": 13,
 					"blue_damage": 12.5550252715207,
@@ -24055,7 +24055,7 @@
 				"blue_hp": 60.976,
 				"blue_team_hp": 60.976,
 				"equipment_id": "quartz_heart",
-				"final_hash": "84a4e6233071ddb20ef8b5a5049b402b51d175e2ded2ede8ac0a8ac71588e4be",
+				"final_hash": "f1b4c878d8788c12003a83c41231085ff577219984fb67ff3647ca75d8e05f7d",
 				"metrics": {
 					"blue_attack_starts": 16,
 					"blue_damage": 111.757329906111,
@@ -24119,7 +24119,7 @@
 				"blue_hp": 57.089,
 				"blue_team_hp": 57.089,
 				"equipment_id": "",
-				"final_hash": "214c05a86d0c1b9d77c48ddd229375eeeac2804af4d9135c274fc0bfb294f51e",
+				"final_hash": "4afcf7f5aebe9e666450c7ed0f1590696d46e8cd182dd6e55e5ca859938c2912",
 				"metrics": {
 					"blue_attack_starts": 17,
 					"blue_damage": 102.147242063492,
@@ -24169,7 +24169,7 @@
 				"blue_hp": 64.039,
 				"blue_team_hp": 64.039,
 				"equipment_id": "",
-				"final_hash": "31be91e481475f2c99123fa88b4be7126e4da55fb079cb09473977e8f703b8c7",
+				"final_hash": "19dcc785a616a89dc137f552abd03321f64b8521def061b9789a84e2d1662cf1",
 				"metrics": {
 					"blue_attack_starts": 20,
 					"blue_damage": 104.71293307333,
@@ -24233,7 +24233,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "b1d7941bb49f70164b4ddc43f6b2e959957dffafef209773cbc41b91c7180d14",
+				"final_hash": "a61a4a514700df8b9ea98148716515cc33fd3903167d6ef5c8a13a83a353d57b",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 13.6719478172335,
@@ -24283,7 +24283,7 @@
 				"blue_hp": 90.35,
 				"blue_team_hp": 90.35,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "f8db273d535532ac1876faa40279f645716a1bc4e6162d2a090ff198cbc977c4",
+				"final_hash": "30b7066f43bc0c194b76ad7dfdf7ef6939d82be8d21f89ca915cd7d3580499d3",
 				"metrics": {
 					"blue_attack_starts": 16,
 					"blue_damage": 116.915577401904,
@@ -24347,7 +24347,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "ember_seed",
-				"final_hash": "35bf4631998e5513077c853b7b1b7ea8a1f1ed23099427f657d5478888fc5806",
+				"final_hash": "82ca90d51629df8fddbbf99350a77b9299b10e352f66db5daa92e570c51314fe",
 				"metrics": {
 					"blue_attack_starts": 13,
 					"blue_damage": 0.0,
@@ -24397,7 +24397,7 @@
 				"blue_hp": 99.787,
 				"blue_team_hp": 107.677,
 				"equipment_id": "ember_seed",
-				"final_hash": "09209016a304976c492d7d8ebd555dc76e0a0277ae1ae74e8be518f2f8b60f88",
+				"final_hash": "64ed88bca8b64296593da69aafbde80803882626a7e1d5f0327e3911966ed578",
 				"metrics": {
 					"blue_attack_starts": 16,
 					"blue_damage": 110.74722113977,
@@ -24461,7 +24461,7 @@
 				"blue_hp": 92.482,
 				"blue_team_hp": 92.488,
 				"equipment_id": "gale_thread",
-				"final_hash": "33305b4db4f57f0bab98598d80ef11eedab65cdff55015a02df0bdb63b66d808",
+				"final_hash": "43ed2a8bb08547dd94e19582ed5f3834c125daa57dbe2c62f83160fba43d5b50",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 112.493790387001,
@@ -24511,7 +24511,7 @@
 				"blue_hp": 9.362,
 				"blue_team_hp": 9.362,
 				"equipment_id": "gale_thread",
-				"final_hash": "a9896fe808ee61fcf49faec2399e58ad07c190fb787e562cc5eaf1b4b4e2fa3e",
+				"final_hash": "e6de684738f8962635b1df621c2a069b26a4cd6558b3fb7f1b385290bad32033",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 102.333142072907,
@@ -24575,7 +24575,7 @@
 				"blue_hp": 102.541,
 				"blue_team_hp": 137.942,
 				"equipment_id": "moon_shell",
-				"final_hash": "0dd7913c47edce7fc848960efb2f8313b397b49b2b2bba9e5af4cbe24c4038ea",
+				"final_hash": "eca61887befa7e017abcecc1a31b81015ff43d190aba3cc76f3f9ba172fcb6f0",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 112.192182731548,
@@ -24625,7 +24625,7 @@
 				"blue_hp": 103.181,
 				"blue_team_hp": 134.37,
 				"equipment_id": "moon_shell",
-				"final_hash": "74192f729a4b154fe1acbe55cf7488f2a3111c566f0d9d81c08040da74c57a76",
+				"final_hash": "dcc290764faf6c7eb09967a1fe60be67cc5e71cdf18f7d581bedc4ef23aedb94",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 110.918114800938,
@@ -24689,7 +24689,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moss_sigil",
-				"final_hash": "5962c1e9bcf8fd704b48a9726d446016cb31862a666b1ecb533b8505383bf26b",
+				"final_hash": "40d434c1ba0458768452911814fdeea603d5d9d9aa23f5c3fe5dbe00803ea208",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 68.8445314663828,
@@ -24739,7 +24739,7 @@
 				"blue_hp": 79.746,
 				"blue_team_hp": 129.861,
 				"equipment_id": "moss_sigil",
-				"final_hash": "bd3d4b7d5f4cdff8970ce07c3e7a0cd70ee7bd3d6a2c0533bb134d5fcd5c536b",
+				"final_hash": "05c6f667885bc6ebb231f6da56656e829633b3ff2a309936d4a1b84c697a6222",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 101.627999155438,
@@ -24803,7 +24803,7 @@
 				"blue_hp": 107.958,
 				"blue_team_hp": 161.278,
 				"equipment_id": "quartz_heart",
-				"final_hash": "772dc90abe14d8c73cf8c2fabe7073f79ebdf72657a3f9db7d503a5f72afa27a",
+				"final_hash": "fe628150eecacea7baa3cdc584eb85e0e4a8c133e33efc7a59154499dd96a092",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 103.49296957672,
@@ -24853,7 +24853,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "quartz_heart",
-				"final_hash": "ac2a06fc04030cf3e0b22de50c6a9d740fe7f329b5f646fafa01920f8fa69dc0",
+				"final_hash": "4cefe2852ee0022ef398e27378ec0a99481ddbdccbef1cb7b77af2a4e4381f5b",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 76.3207545111204,
@@ -24917,7 +24917,7 @@
 				"blue_hp": 89.432,
 				"blue_team_hp": 127.856,
 				"equipment_id": "",
-				"final_hash": "34c0db4f3cc436fab5eb3e090b2168ad0dd494cfa418dddd7d136fdf377fa2f9",
+				"final_hash": "40c4867450a7aff9b288a1700968fe1f837b37d01077676bece0f87b1a7cbf9c",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 111.095649963122,
@@ -24967,7 +24967,7 @@
 				"blue_hp": 101.823,
 				"blue_team_hp": 142.195,
 				"equipment_id": "",
-				"final_hash": "0ea669365f7ea95deb4562948eae6839e779e4bde9c95b4a10b271da6e025987",
+				"final_hash": "51fd7d2e06f50162cd8c89e2a5b63f74fe70b14fbdbc03f981be418e3b39f499",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 102.829531371673,
@@ -25031,7 +25031,7 @@
 				"blue_hp": 90.839,
 				"blue_team_hp": 91.537,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "5d273b37f20d32cafdef0c0a492b5fb80ff48b0dd1a0331b59f691a77bf6a507",
+				"final_hash": "1ac5ef724650e468f7e7583a3d96d8a65bb22b408003861d6d9f7697e15fc997",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 104.690606321108,
@@ -25081,7 +25081,7 @@
 				"blue_hp": 99.465,
 				"blue_team_hp": 123.746,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "456be66447f13e272f42e2cf9dbb4e31cc03f2355d0a1f961ec766f50d452031",
+				"final_hash": "509935b6c17c484a83f0d3fa9a4a5f9754e69f73ec1e715e806c0cef7f8e3b9f",
 				"metrics": {
 					"blue_attack_starts": 0,
 					"blue_damage": 101.624166666667,
@@ -25145,7 +25145,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "ember_seed",
-				"final_hash": "d92c09ff7bfef6fb639b1342f16826169d912d92093250509eb72db8e0609616",
+				"final_hash": "db56d57627b9858987e0ae378629590facbe92677491f360fad5d7242d9f1efe",
 				"metrics": {
 					"blue_attack_starts": 31,
 					"blue_damage": 113.907987204205,
@@ -25195,7 +25195,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "ember_seed",
-				"final_hash": "ba09d37a779969ad8596a4e7f735207672059441e317d2b0107b4b3b29a5dbe2",
+				"final_hash": "c34cba89cc691af3f899d48069be2a4c5b0f7ae3f0f586f5cdb53ffc4d18ec0e",
 				"metrics": {
 					"blue_attack_starts": 15,
 					"blue_damage": 35.4963066995409,
@@ -25259,7 +25259,7 @@
 				"blue_hp": 101.083,
 				"blue_team_hp": 113.472,
 				"equipment_id": "gale_thread",
-				"final_hash": "05c5eb09a38698607b9f20ccebcabc90637a32b350f5c2339de4cd152c77d8cd",
+				"final_hash": "495169f9d0276693adedfd50958b83c781cafe61e7854c60ac2f0c3c42949ba3",
 				"metrics": {
 					"blue_attack_starts": 21,
 					"blue_damage": 108.894700537816,
@@ -25309,7 +25309,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "gale_thread",
-				"final_hash": "c2b5fb221911675971da7a835daf9f0fa801ed6fa896e08fe95d4af9b51f5638",
+				"final_hash": "88b196c1416a58dd876bf797833bee38bffe6e553e7a5e87870eb5781070948a",
 				"metrics": {
 					"blue_attack_starts": 17,
 					"blue_damage": 30.4794364354145,
@@ -25373,7 +25373,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moon_shell",
-				"final_hash": "3accda3e9fc308188bd0259957f9c9ec6d3bde9c114267e058b953319c53bcfb",
+				"final_hash": "32d48862bcd670c598d8581e4ea634184e614a443abccd2ef0b584985dde40e7",
 				"metrics": {
 					"blue_attack_starts": 15,
 					"blue_damage": 37.1217887474186,
@@ -25423,7 +25423,7 @@
 				"blue_hp": 4.009,
 				"blue_team_hp": 4.009,
 				"equipment_id": "moon_shell",
-				"final_hash": "0b7722eba421427f8af27ef37d994361cd7ace3383306cd6f23a6f2b6efa3311",
+				"final_hash": "637d2c99d375a235b8c8cf3090503dd21b1d74771421db1050ee2054a57543f4",
 				"metrics": {
 					"blue_attack_starts": 25,
 					"blue_damage": 111.641260923735,
@@ -25487,7 +25487,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moss_sigil",
-				"final_hash": "8db41010554d98f905a48fcf2f1d5fa9d66cd6ad458a5ead3295a6b75d3a4d02",
+				"final_hash": "85cad3c94f32093fa7a5b76299323e8ce6945cf152c59c409a8486241a38ff17",
 				"metrics": {
 					"blue_attack_starts": 18,
 					"blue_damage": 26.0551909404899,
@@ -25537,7 +25537,7 @@
 				"blue_hp": 48.953,
 				"blue_team_hp": 48.953,
 				"equipment_id": "moss_sigil",
-				"final_hash": "197e10093cb6ac48d4756400bd8b52506c5650e75e01d5f13084879623035b7e",
+				"final_hash": "9412591e9249f72d2d397cb574a5024ac1f95b6608b30ee437f4e889ed111188",
 				"metrics": {
 					"blue_attack_starts": 30,
 					"blue_damage": 113.621074290836,
@@ -25601,7 +25601,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "quartz_heart",
-				"final_hash": "933185a450a2adf3eb54052bc1cec3f758a59569bcb06130a613122e45d0c023",
+				"final_hash": "2f95735517a54800bed8b5e8688859fa9105318fe0c68151e31216c3ebd2c2b4",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 27.7881705210833,
@@ -25651,7 +25651,7 @@
 				"blue_hp": 66.525,
 				"blue_team_hp": 66.525,
 				"equipment_id": "quartz_heart",
-				"final_hash": "d5a14bb71c90d0e6d9b0da51665864af3d48a46a6e3d463e6e06724fbd086668",
+				"final_hash": "0503938491b325c831f9c49ee44d7b43dc7977f4709ddea95090b1a2dad4b0cc",
 				"metrics": {
 					"blue_attack_starts": 24,
 					"blue_damage": 119.507256318479,
@@ -25715,7 +25715,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "",
-				"final_hash": "fa5fabe719bbf90bfd1dc6f8bf05a7a3e4a712153e290d14f1a2315910cb4a6c",
+				"final_hash": "d82580389a5603ecb9908984204ae4111ab5cbe0f78cde26343e419f7f51feef",
 				"metrics": {
 					"blue_attack_starts": 17,
 					"blue_damage": 30.8995888848144,
@@ -25765,7 +25765,7 @@
 				"blue_hp": 101.159,
 				"blue_team_hp": 101.159,
 				"equipment_id": "",
-				"final_hash": "4ece05b057f135289bc509f4b368e87a0567e6a4869d6a93d667bafe8d2a5f8c",
+				"final_hash": "e0381fd1431704a25d6aedadd059e85ad77dc74b6438844e5ec8139254810aa9",
 				"metrics": {
 					"blue_attack_starts": 20,
 					"blue_damage": 112.157240155182,
@@ -25829,7 +25829,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "d5e1a781dee29aaf31b3e6fbf214765b7cc413bcd93b2af54735a10e3d6d3839",
+				"final_hash": "5e86ac46e6d11d8155611cc1d97811c651cf4b34f3a19bb1038cbf1be17d85d3",
 				"metrics": {
 					"blue_attack_starts": 4,
 					"blue_damage": 0.0,
@@ -25879,7 +25879,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "e739291d217186fa0cc3e2db036349b2c8c6dd5fdb7d556246b1c5140af8e417",
+				"final_hash": "a36e5f90e02138cc4fad0cde71a68c9ed904eeb33bc692c008516060f5ce01ed",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 12.6603095474106,
@@ -25943,7 +25943,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "ember_seed",
-				"final_hash": "9a7daf9ebfecc22148d585028cef41e7c9d03469a6aeab10ac16463bf50c3149",
+				"final_hash": "8fca4d89f72ad6d92c8c3b89cb9f290b870a554128a997ad6a6b980f9be278dd",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 12.1316458782565,
@@ -25993,7 +25993,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "ember_seed",
-				"final_hash": "9f0e66bdf2859b1c207bdda9548ccbcae6254b0915495548fc43d26110ff3980",
+				"final_hash": "a87d88754d2af3a2463e43b4ecfe2b5dbbfc15834251f9901c436ddc00c69c83",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 0.0,
@@ -26057,7 +26057,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "gale_thread",
-				"final_hash": "4f22cf28d54a4c5a5a3452940990f203ebb3e1eb7f37f5f0c706df605d02c4a6",
+				"final_hash": "68d375744a2aa500b6d1b3d283eaf2268557ea385f09d0d94502454a2f10724f",
 				"metrics": {
 					"blue_attack_starts": 4,
 					"blue_damage": 0.0,
@@ -26107,7 +26107,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "gale_thread",
-				"final_hash": "37d1e99891b2fc19f5e180e90439db2ca48daa5a230daaa49c16ad0372a26571",
+				"final_hash": "af60b5bc49600acc9de52d26b5a7149c44d8d3d257f5931a9db541378af317ce",
 				"metrics": {
 					"blue_attack_starts": 4,
 					"blue_damage": 7.50364679287851,
@@ -26171,7 +26171,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moon_shell",
-				"final_hash": "d927166cac5d81031a225498f64e639b6e44e05e33347194bf20b3a9128da52e",
+				"final_hash": "dc8d570aec8a8fc62adaf325c8c8e780fe6719f98afffa0a7d62e4cc8750efe0",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 13.3321900594239,
@@ -26221,7 +26221,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moon_shell",
-				"final_hash": "fc93c63aede3d9e556a7406815d595cc138056db9a2bc4b8b469a2fe48750a0d",
+				"final_hash": "54da1a6b62b577977d700b31ec34e537ed79bdeb4dfce2fa4286a1591e8d0561",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 0.0,
@@ -26285,7 +26285,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moss_sigil",
-				"final_hash": "4362e7dea896e0c855ebe44602f9da4a4011d39056d2a2548520979e8ed2580c",
+				"final_hash": "47d2e55b21013f1146adefbe826651c0fd554ee48ff5608e63246a755a9287bc",
 				"metrics": {
 					"blue_attack_starts": 2,
 					"blue_damage": 0.0,
@@ -26335,7 +26335,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moss_sigil",
-				"final_hash": "6a7b1dcd8a8a348c37707601401a5150c02123ca69ef5a8c882e4f9d9ea62a7c",
+				"final_hash": "71836edda36102e06893b9af410a277b6fc6d56734eb90532f12188c08738fe9",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 6.93477312159315,
@@ -26399,7 +26399,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "quartz_heart",
-				"final_hash": "705fd6803cd9cc9780adfeda94886ac9d54d0f48c5c69952fcc63d23e3e1d448",
+				"final_hash": "d94b30364b4431e6859cc49b69bd0f2fc92ccd7b227d40e45cb36d58748f5fdb",
 				"metrics": {
 					"blue_attack_starts": 3,
 					"blue_damage": 0.0,
@@ -26449,7 +26449,7 @@
 				"blue_hp": 93.287,
 				"blue_team_hp": 105.721,
 				"equipment_id": "quartz_heart",
-				"final_hash": "f34a20669c392042bad007ef191f84e77161a89364f6d9c1cd2ac33a67ed9aa0",
+				"final_hash": "db572c01aa6f5bd7e715706d43eff7cc34a4c4bb844b870871b5e2ab38a9d8f2",
 				"metrics": {
 					"blue_attack_starts": 14,
 					"blue_damage": 104.874166666667,
@@ -26513,7 +26513,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "",
-				"final_hash": "023abc3185b8beb135b961cefc8ee6cf665819254e618d42fb7325c02ab94c2b",
+				"final_hash": "18e9d2139c3c0553326de75110d031f9374fccfe45f07329b5b62afa6efcfb15",
 				"metrics": {
 					"blue_attack_starts": 3,
 					"blue_damage": 11.7853124179111,
@@ -26563,7 +26563,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "",
-				"final_hash": "8549933f05c0ea0f3d6370ff425d8071526808ff1c7b000fb7a40bc2fbea2415",
+				"final_hash": "f4553f43dd9c5697be94376b651c071ffbe9525a1c7439304590ac4b31e2cecd",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 14.8604750497117,
@@ -26627,7 +26627,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "2ccc1e387d543f24771a769c17f298d0b97c30974819fe55d2e802b73c851faa",
+				"final_hash": "bccecba14552cf3f76eb193aacf16001dc80d59b72bd4576bcee8d2f833cb849",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 12.5981613366587,
@@ -26677,7 +26677,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "0d732daa5b7a987dde0b52bb36133a69bbb8ca376b25707aacaf78a23317146b",
+				"final_hash": "516274f5b2abced90516c84a9694d45b077b9f26f56b458c28ebc5ed79493252",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 0.0,
@@ -26741,7 +26741,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "ember_seed",
-				"final_hash": "2f7fd7fc27e4f84d4f5d170a4b12665a38ae6665527f84346b8a2a221d06d75a",
+				"final_hash": "e1a4b63065a9065488bd984f43efa96ec45d86d00c1860a984a05d9b67cae72c",
 				"metrics": {
 					"blue_attack_starts": 3,
 					"blue_damage": 12.8419080807551,
@@ -26791,7 +26791,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "ember_seed",
-				"final_hash": "7dd004bcbc3aaba2d2c9c2bb9c77fddf0b43dbefd62ed01997e2f11c6b7286fd",
+				"final_hash": "40ffeea384dd1e0069e8ed9e0c04202381ab4961851c0d85f6567100dcde22fc",
 				"metrics": {
 					"blue_attack_starts": 6,
 					"blue_damage": 33.1064134464802,
@@ -26855,7 +26855,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "gale_thread",
-				"final_hash": "570ef4e0aac77e0dbcc225c40d3dee249c12b18a0349fd27ccb8e261feffa8b1",
+				"final_hash": "eaa6dab60b84836ae13c15c1d7f0a111eba3f3d7aa577ff39d535e7fd2db74c0",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 12.9892761120558,
@@ -26905,7 +26905,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "gale_thread",
-				"final_hash": "a312032e3a6f56f8e91bcb737365418d27583886e3f250f0ae55812e39d09e3c",
+				"final_hash": "457051edc35c41d114be6c5f0830f5c50ab91226b27c54b302500c17c20200cc",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 10.6209148190451,
@@ -26969,7 +26969,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moon_shell",
-				"final_hash": "496cb57f91983e3b7c4e3afe1dcf3c5b98f3819c258cf89eb45a9155492841e2",
+				"final_hash": "621a4b1f6e580829724be0527495e343bccaba0ff0cea04ec36366c35ef4f35d",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 13.8652279495206,
@@ -27019,7 +27019,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moon_shell",
-				"final_hash": "5ba37b286cb4c900e669c9edd4d432e31d24059da2d44664f00e9eb82503a33b",
+				"final_hash": "ddeb8df0586218b3ffee563b49ac84b4cca9c94ec64c825df983dbe31c7cc265",
 				"metrics": {
 					"blue_attack_starts": 3,
 					"blue_damage": 14.6462472266389,
@@ -27083,7 +27083,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moss_sigil",
-				"final_hash": "f4bbcfc8251153cc0d0e2fbfe58eaf8c9b3e071f7dbb055569dbc8d29ee450f6",
+				"final_hash": "ff7b775bd1e2480bf22fb3c46420dfdb8be3fd1ff4e7648498b3009a41a9d021",
 				"metrics": {
 					"blue_attack_starts": 4,
 					"blue_damage": 0.0,
@@ -27133,7 +27133,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moss_sigil",
-				"final_hash": "aabee02351ad34b6d75a3f50b92e6e178ccd13a5a969cbc718bb9df92ed434bb",
+				"final_hash": "631703b24896e7c02b7dac7938ad2e3faff22cfa3c633774918b71cfceda18e2",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 13.4052424715478,
@@ -27197,7 +27197,7 @@
 				"blue_hp": 106.333,
 				"blue_team_hp": 106.333,
 				"equipment_id": "quartz_heart",
-				"final_hash": "7307c40095c06e1891b04afcb2bee728a2b2eae3e468944f163ce3692194cb13",
+				"final_hash": "789f10c5dc9125fd3246bd74387bba5dd01d8db5ab59371dccc74349e038d8cc",
 				"metrics": {
 					"blue_attack_starts": 23,
 					"blue_damage": 116.532251925462,
@@ -27247,7 +27247,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "quartz_heart",
-				"final_hash": "1f6acd799f5486e4e7a8b34621ea7c28ffba17237101f65df12e38fb91365da7",
+				"final_hash": "4f8c693e114bbe60f1db1e7e6c631bd3a87a92ef754c09042b7f81e14acb11bd",
 				"metrics": {
 					"blue_attack_starts": 12,
 					"blue_damage": 19.7809404173605,
@@ -27311,7 +27311,7 @@
 				"blue_hp": 47.742,
 				"blue_team_hp": 47.742,
 				"equipment_id": "",
-				"final_hash": "a245e4712e48d5f8d08ee28f8354e455a7672dd5f34a118ee2c142aa282e08c7",
+				"final_hash": "a9234d4bd3f1d815afd45bf5182b196f6875bc0df2777d57a9890aa22fb40c2f",
 				"metrics": {
 					"blue_attack_starts": 21,
 					"blue_damage": 111.422951962317,
@@ -27361,7 +27361,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "",
-				"final_hash": "b0f647a60b1bbd333a582f5897dd252a601a01bc6d29ee76699b974f73d7ce0a",
+				"final_hash": "bd144b0ee25195ddf1979b34c5fe1af11ed563515247e2bc205fe5adb22ca5da",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 25.7161684111915,
@@ -27425,7 +27425,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "a537581bf2bf0828f9dc5c3ae16db9e8bc78b31ff98f34ab685195e0b30f2aac",
+				"final_hash": "c2c1166ba0d0f8240196095202c7a30328bf3411d08effb085ea41d377a1dee4",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 34.3631108154332,
@@ -27475,7 +27475,7 @@
 				"blue_hp": 69.284,
 				"blue_team_hp": 69.284,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "615c3d651e3ad9b26b9efec195d03ab4e2879e54183b3aeff753265c23b9af98",
+				"final_hash": "89139ccf91d381864a3b7cb6403b73e9d6554efecc642c4dcad5ed0389ed0131",
 				"metrics": {
 					"blue_attack_starts": 17,
 					"blue_damage": 119.831326427128,
@@ -27539,7 +27539,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "ember_seed",
-				"final_hash": "87b804b06d3f76f69e5b836ccb506589a5ee022513010164b6c768c28742f627",
+				"final_hash": "1b855239181a4823dbc74d1f25c5bfd51fed57b2604e26e35b7acdee1484fdfc",
 				"metrics": {
 					"blue_attack_starts": 12,
 					"blue_damage": 47.0466104144582,
@@ -27589,7 +27589,7 @@
 				"blue_hp": 6.698,
 				"blue_team_hp": 6.698,
 				"equipment_id": "ember_seed",
-				"final_hash": "b22ca5ae04f0dc12ce6cc201c299788777874fb013603736ec2b7da78e243a93",
+				"final_hash": "2ee55b3ee4b63b61302cb7bb81fde63de4844676807807c457cc55c15ceabd37",
 				"metrics": {
 					"blue_attack_starts": 28,
 					"blue_damage": 105.266057573351,
@@ -27653,7 +27653,7 @@
 				"blue_hp": 77.293,
 				"blue_team_hp": 88.181,
 				"equipment_id": "gale_thread",
-				"final_hash": "211773c1830af2fb9d90f83c0151a04fec4cc902f8b2f55b6881023e34621be0",
+				"final_hash": "a768330882970c7f1ddefc2cf0d7d8f0adce069c369c7aa116e508ebcfe885fe",
 				"metrics": {
 					"blue_attack_starts": 16,
 					"blue_damage": 109.272832288051,
@@ -27703,7 +27703,7 @@
 				"blue_hp": 100.213,
 				"blue_team_hp": 100.213,
 				"equipment_id": "gale_thread",
-				"final_hash": "99b15458479ae0e8c965ff9069ef852bd3760188afe4105edf2795cce543d2de",
+				"final_hash": "a32b702f854f2a3bf9a295143af64563f3583ad45015e1d8759215bb03beb702",
 				"metrics": {
 					"blue_attack_starts": 16,
 					"blue_damage": 110.06787873893,
@@ -27767,7 +27767,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moon_shell",
-				"final_hash": "ffd60a4ed9b1e66a417956f54eae01ee0edbe0e70d717878afd24487d97709e7",
+				"final_hash": "c9a3fbc179fe0bef985aeedfff2ba72983922fac82036a48ba92e6f3ee81d19d",
 				"metrics": {
 					"blue_attack_starts": 18,
 					"blue_damage": 19.7697679074647,
@@ -27817,7 +27817,7 @@
 				"blue_hp": 98.637,
 				"blue_team_hp": 105.159,
 				"equipment_id": "moon_shell",
-				"final_hash": "da99d11e211904361f6b4a8e6ac343bf09dfa9b3bbbbfe559ae4d22b302589cc",
+				"final_hash": "9a5898b0198eaa8d52136876663640df5676f889033740d435c95f4539f0ef6e",
 				"metrics": {
 					"blue_attack_starts": 17,
 					"blue_damage": 130.394450079453,
@@ -27881,7 +27881,7 @@
 				"blue_hp": 65.369,
 				"blue_team_hp": 65.369,
 				"equipment_id": "moss_sigil",
-				"final_hash": "2156cc69a7fa302679f04d25e97fb218f094351912f289ea5ddc959c057bab42",
+				"final_hash": "a62850239179a45fde8896821546ef17fc44218da68ea2a8be883a7f3c5ae42d",
 				"metrics": {
 					"blue_attack_starts": 24,
 					"blue_damage": 115.721068416122,
@@ -27931,7 +27931,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moss_sigil",
-				"final_hash": "caadb7e99a417a51b3c44d1f01d660765d501e16f823b0ab4317462b6a359cee",
+				"final_hash": "1071d7e641678fe84f1602035745d80dade71fbcea7e6d50dcfe49ddaf2f9fc8",
 				"metrics": {
 					"blue_attack_starts": 13,
 					"blue_damage": 29.6516090935221,
@@ -27995,7 +27995,7 @@
 				"blue_hp": 82.182,
 				"blue_team_hp": 83.136,
 				"equipment_id": "quartz_heart",
-				"final_hash": "abeeb65b97f61b840a00c03ccdd3ec5f1eac3dd496d56bb9c48f50bd28bf3405",
+				"final_hash": "43beade50d255c4913054c011f45c025293f83cc3bb22e45db7b3b4a4dfce7a1",
 				"metrics": {
 					"blue_attack_starts": 20,
 					"blue_damage": 103.576302910053,
@@ -28045,7 +28045,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "quartz_heart",
-				"final_hash": "7deccd6a09e8a0a82bc30cb4a9a12e29d36278bf3328db0c23c23f88b507d807",
+				"final_hash": "9a052bedf39379d8a25f16b945bfa7cf1ea7704cd513ee0800b3b7817d612cb4",
 				"metrics": {
 					"blue_attack_starts": 18,
 					"blue_damage": 32.7433974968814,
@@ -28109,7 +28109,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "",
-				"final_hash": "c32d0d14ada58c41c8f25b88462b803516886d290c84f4f898985c888db6936c",
+				"final_hash": "bcf4402eb0a2e9d6b7756918d30f8c14ae2b763d0ca0c9c0552c4337e0e293c2",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 12.49721629289,
@@ -28159,7 +28159,7 @@
 				"blue_hp": 61.673,
 				"blue_team_hp": 61.673,
 				"equipment_id": "",
-				"final_hash": "f4618d3d007c278f42bce625cfa34e1e36a2bcf18caceae70d432826e483ae9a",
+				"final_hash": "8fc5fccc74dcd1902e696a63638aefa643c1d339704a802c18786a748f666d9c",
 				"metrics": {
 					"blue_attack_starts": 18,
 					"blue_damage": 110.825717329054,
@@ -28223,7 +28223,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "c1f13f0dfcda3d7715ef0da2c78564882c262f5b9c2f5f7a2828ab813499ef04",
+				"final_hash": "7d913ac282077bb72b54f6673a3cb8819b0232a5c578e2776448c8bedd3f38cc",
 				"metrics": {
 					"blue_attack_starts": 19,
 					"blue_damage": 25.4721457618052,
@@ -28273,7 +28273,7 @@
 				"blue_hp": 7.304,
 				"blue_team_hp": 7.304,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "e7f2e77399d2f6b0f63de83400e0f99ae3ce472f7679fa347d6b109b5cd8bbc6",
+				"final_hash": "34f125815696597ca10ed8c1a1698a9da4549f7e02f76ac4ee208600dba6376c",
 				"metrics": {
 					"blue_attack_starts": 34,
 					"blue_damage": 113.736458906221,
@@ -28337,7 +28337,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "ember_seed",
-				"final_hash": "579abb59efd130ba0f468afc115986187626aca8844f667f37f6caac0691661e",
+				"final_hash": "3d8aa3c68f05c94b5b4634a5e7a27e805ae3c6eea7511d8a43fa185e1f6e91ca",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 14.1743174150765,
@@ -28387,7 +28387,7 @@
 				"blue_hp": 97.734,
 				"blue_team_hp": 97.734,
 				"equipment_id": "ember_seed",
-				"final_hash": "0da216ac59f37206bef9e6f3d778688f61a498521cbad4ea781ba542e268a01a",
+				"final_hash": "171bc85211242c422aacfbe5beb68b56fc47130e42311f43f94165d79b5a5367",
 				"metrics": {
 					"blue_attack_starts": 17,
 					"blue_damage": 116.813137001893,
@@ -28451,7 +28451,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "gale_thread",
-				"final_hash": "db50d1335ef7e3f77b37f8eb80977d2791d27d9b722460741a0714987220e136",
+				"final_hash": "7460e6c3ac3f59b606a32f9f82a93d692b80dd53cf5d7624d85321e96f5e4ad3",
 				"metrics": {
 					"blue_attack_starts": 20,
 					"blue_damage": 33.5549754596739,
@@ -28501,7 +28501,7 @@
 				"blue_hp": 85.682,
 				"blue_team_hp": 85.682,
 				"equipment_id": "gale_thread",
-				"final_hash": "e79c698618bf802a521d2d3eab48f18c5ef47db6af5064ef4e8b37b67827fc51",
+				"final_hash": "a77291437a3cae3a6637f28ffb95bb41e36707b76b106e655dbc9395f41e0dfc",
 				"metrics": {
 					"blue_attack_starts": 24,
 					"blue_damage": 109.834226418918,
@@ -28565,7 +28565,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moon_shell",
-				"final_hash": "9a4ebbeedf9a68f77d691687bdb275d35c91b8e24cf60ae6883aefed7238f015",
+				"final_hash": "6791fd88aaf8e0fcb81bc63513f1f8a813d63ec5cd63e0d38750ec49daf775b5",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 26.9708534152415,
@@ -28615,7 +28615,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moon_shell",
-				"final_hash": "3232a7439442ff82db58765c6569a9c3bc414691e4ea177bc28321fa0dbe37ba",
+				"final_hash": "b1338e2281672188725c81d6998f18180f2346e64494c375832c06c493a6e4f1",
 				"metrics": {
 					"blue_attack_starts": 5,
 					"blue_damage": 19.5336351435693,
@@ -28679,7 +28679,7 @@
 				"blue_hp": 94.49,
 				"blue_team_hp": 94.49,
 				"equipment_id": "moss_sigil",
-				"final_hash": "e2e55a8f5f5359bc812d6aab81e03cea50546a644e5b36b4e804923a1d340bf7",
+				"final_hash": "765994381ac626afc15b6be0f79fc2e79271fea582fb736e7c9b569778876590",
 				"metrics": {
 					"blue_attack_starts": 18,
 					"blue_damage": 120.292631641362,
@@ -28729,7 +28729,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moss_sigil",
-				"final_hash": "3dd772711fb63e217e437589942cc6e6d3c82047e429ff116bd2e87eddf691e2",
+				"final_hash": "6c35df12fde77b85e1af1069e37a8f6e6e837fde63a0303844069b8cb01417f4",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 10.9571414348815,
@@ -28793,7 +28793,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "quartz_heart",
-				"final_hash": "14ef6b6d98fe58d07ac9ac30e11f0308b97fdafa8543f1342e7c853d768a975a",
+				"final_hash": "f2cbfdec525af2d4f22be436c13933896d9c172dc76e7f5ec5011ecb9ece4962",
 				"metrics": {
 					"blue_attack_starts": 13,
 					"blue_damage": 14.208455046259,
@@ -28843,7 +28843,7 @@
 				"blue_hp": 22.237,
 				"blue_team_hp": 22.237,
 				"equipment_id": "quartz_heart",
-				"final_hash": "f688cde7a22af314eb79d03f345da524794bc9bc2f1c8e72fcc4c376b77dc88b",
+				"final_hash": "59afdbe3e1670ae81c64ce482dead75f47f35c9eb6df7d9124059edf3fbf00e0",
 				"metrics": {
 					"blue_attack_starts": 16,
 					"blue_damage": 122.356052417717,
@@ -28907,7 +28907,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "",
-				"final_hash": "c330f67b4178d448de89dea4f667808b936896b163018cea0dee1d843bac6575",
+				"final_hash": "56e189cdf594c33adfbdd574c857a16df8c8802a6769c10a28363b17dad4be0c",
 				"metrics": {
 					"blue_attack_starts": 7,
 					"blue_damage": 6.96636351851852,
@@ -28957,7 +28957,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "",
-				"final_hash": "9597d58507577537f04ea1c25c21e5fb17345d6cfa13781cb31c2e398791305d",
+				"final_hash": "aa181c03962c1bfd1acf5dc831e6b81380761ff92e08125f042bd2c98589a307",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 19.8902300114483,
@@ -29021,7 +29021,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "8e6f92541e7dfde7f00afa16734831cd7e76bb3dc3090419227acdb84cb2da6d",
+				"final_hash": "af83e7f92979949cf3f4adb57fdff2eb7ad0c6939fd6ab6ef0a13698292f4197",
 				"metrics": {
 					"blue_attack_starts": 13,
 					"blue_damage": 13.420620046462,
@@ -29071,7 +29071,7 @@
 				"blue_hp": 81.598,
 				"blue_team_hp": 81.598,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "9abbadc5a542e568564ed03ae3b7b341295e45ddb1e4ede50cc2db8fb1036976",
+				"final_hash": "2f69b5955d7eb474280b11f30fc47c5ecfc1770341b1bab17a24bfea545ecf3d",
 				"metrics": {
 					"blue_attack_starts": 18,
 					"blue_damage": 121.845739469878,
@@ -29135,7 +29135,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "ember_seed",
-				"final_hash": "9cbcb0d3dd315b93a0088f988f5591bfc31c0079a86369a02adf0661dbad8552",
+				"final_hash": "d130f1313f6f3d702a52f77edc948dcb2e03de7c169bb2abc8a560facde4e726",
 				"metrics": {
 					"blue_attack_starts": 8,
 					"blue_damage": 9.72232606909748,
@@ -29185,7 +29185,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "ember_seed",
-				"final_hash": "2afabf889e770bc5ebc264f9670711a23a041e2776fecf767c52615c77b565ad",
+				"final_hash": "9b7bfd4979d93cff18e7f183ad9ab3d4a2f6f92117c508beadb4b6a17eaec19c",
 				"metrics": {
 					"blue_attack_starts": 13,
 					"blue_damage": 118.845911712074,
@@ -29249,7 +29249,7 @@
 				"blue_hp": 42.07,
 				"blue_team_hp": 42.07,
 				"equipment_id": "gale_thread",
-				"final_hash": "112fd0e6c18ce4649b33124d3d4f1436af9375b1d11a16052810cac4566da4e8",
+				"final_hash": "5ab93ded2711c0bbb40e0fc0db0c0c3067f6e1693ced72165540548e0f9dc2b5",
 				"metrics": {
 					"blue_attack_starts": 22,
 					"blue_damage": 113.608870659978,
@@ -29299,7 +29299,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "gale_thread",
-				"final_hash": "b8faf55a3137bc5843bbb92ecc567213eae1d134a7049fd529cb0d1a13282935",
+				"final_hash": "ba36f06b6f925d446e86c042921efea1c45742ab2d5d9a8a38124e3352a1b0ce",
 				"metrics": {
 					"blue_attack_starts": 14,
 					"blue_damage": 35.8221408338221,
@@ -29363,7 +29363,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moon_shell",
-				"final_hash": "9168abe164b7f098e3b4fe767c54f101f1c7b35e3440a74a3c8423d679d37fd5",
+				"final_hash": "4a83ca0fafa05d47d876f4f16eb05abd320d1f4724fab3e9d7c47c259e9977dd",
 				"metrics": {
 					"blue_attack_starts": 18,
 					"blue_damage": 102.117070459594,
@@ -29413,7 +29413,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moon_shell",
-				"final_hash": "abec50cf120813c40f30732e6215f778c1a5ccabc27c4fac0a8ff8ebda0fa3df",
+				"final_hash": "c952662bc39c23e7fb2bce585590dc5787b80a20356a8447e2abb2272ffb5775",
 				"metrics": {
 					"blue_attack_starts": 24,
 					"blue_damage": 62.2352326508392,
@@ -29477,7 +29477,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "moss_sigil",
-				"final_hash": "e8dfbe39f542098626487b2450099c0d6c0400648b4aa7aa6376d5efbebb6c42",
+				"final_hash": "7ca31e30ffe9aa2d26607b409eddb37cb069fbcab224a097eb92fcb8d38a425f",
 				"metrics": {
 					"blue_attack_starts": 9,
 					"blue_damage": 23.0500888384004,
@@ -29527,7 +29527,7 @@
 				"blue_hp": 25.281,
 				"blue_team_hp": 25.281,
 				"equipment_id": "moss_sigil",
-				"final_hash": "a2038ba966f880ece554a7bdbdc7d82a277c3be499ae703076840a7601945473",
+				"final_hash": "a331d4776fd942e246ef0425ef798ca96f5e92ff16209524320f4daa73193582",
 				"metrics": {
 					"blue_attack_starts": 19,
 					"blue_damage": 111.429870891334,
@@ -29591,7 +29591,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "quartz_heart",
-				"final_hash": "366a9d6bb34c88a4f28137a9d9f53441d64c4fda29765390fd80f5e1779b5a8f",
+				"final_hash": "6028239f1623ea1588c64b559f5670c7efcbc413692d9ee2f11c81de0b5f4e95",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 12.8906890627578,
@@ -29641,7 +29641,7 @@
 				"blue_hp": 61.178,
 				"blue_team_hp": 61.178,
 				"equipment_id": "quartz_heart",
-				"final_hash": "478b0b11f9eaef87298905994dfa96a9f53dcd60102440ebc5707c2e6fc61b1d",
+				"final_hash": "a1a93df0bc3d8ac1a1bcb9943b571fce7ca8d30ec2d6423e8091f7c4795b3d51",
 				"metrics": {
 					"blue_attack_starts": 27,
 					"blue_damage": 117.044151213913,
@@ -29705,7 +29705,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "",
-				"final_hash": "1466a46c6ec85fa7b465bdd0c0a5d7af9b0f20c9f0df37ccb56638f36fb2a29e",
+				"final_hash": "398f9b59f85a1b3ca66c8fcd91b5ec042f50b1e240c295689702522a8ee38041",
 				"metrics": {
 					"blue_attack_starts": 10,
 					"blue_damage": 42.4090118724574,
@@ -29755,7 +29755,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "",
-				"final_hash": "0c8f4ff473fd3c76f2fe09ade962fb1d6c99e94e732886dbb63a1679b71ab63d",
+				"final_hash": "c922f9dbe86159808166ebc9482ec9870590fde5d1b666842e5f1ac904e228b3",
 				"metrics": {
 					"blue_attack_starts": 11,
 					"blue_damage": 26.4374296128179,
@@ -29819,7 +29819,7 @@
 				"blue_hp": 0.0,
 				"blue_team_hp": 0.0,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "1d740de45345f05061ca459bf062c7593a2d862595ff6700ee0fa8e84a102f5b",
+				"final_hash": "f669eb3184a10fe92f100fbee88e30f5ddf9641f2716e56bf524efc7d5c0bd18",
 				"metrics": {
 					"blue_attack_starts": 16,
 					"blue_damage": 26.4150929789533,
@@ -29869,7 +29869,7 @@
 				"blue_hp": 87.588,
 				"blue_team_hp": 87.588,
 				"equipment_id": "deepwater_pearl",
-				"final_hash": "5d1362c895759fc1c18fbc6ac0c2d082078eba84e3b71b8d98b05c6374ace2c8",
+				"final_hash": "33b448e666c7c7a40cfad69514dd0cdcd4283afa48073cc8d8475486833e3b0e",
 				"metrics": {
 					"blue_attack_starts": 20,
 					"blue_damage": 111.027712682654,
