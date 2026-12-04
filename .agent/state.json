@@ -21,7 +21,8 @@
     "progression.local_xp_levels",
     "exploration.grove_slice",
     "arena.class_signature_mechanics",
-    "arena.authored_idle_animation"
+    "arena.authored_idle_animation",
+    "arena.dual_species_idle_animations"
   ],
   "pending_tasks": [
     "arena.vertical_slice",
@@ -34,14 +35,15 @@
     "Pillow 10.2.0 for sprite separation"
   ],
   "last_checkpoint": "cd02cf8",
-  "next_action": "Continue arena.vertical_slice: produce species-specific animation states for more of the four-creature roster, add readable combat anticipation/recovery and effects, then review art/audio/scene flow against the full visual acceptance criteria.",
+  "next_action": "Continue arena.vertical_slice: author species-specific locomotion/attack animations and improve combat anticipation/recovery and effects; then validate the whole art/audio slice against acceptance criteria.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
     "Godot OpenGL captures of arena HUD, both evolved forms and Mosslight Grove at 1280x720",
     "deterministic regeneration of class and elemental fusion catalogs (two runs, identical SHA-256)",
     "make test (Godot import; arena with authored idle frames, class mechanics, exploration and scene flow; asset and content validators)",
-    "Godot/OpenGL capture of authored fox idle animation at 1280x720; visually inspected"
+    "Godot/OpenGL capture of authored fox idle animation at 1280x720; visually inspected",
+    "make test after integrating fox and badger idle strips"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -53,7 +55,8 @@
     "visual captures inspected at three arena resolutions plus current HUD/evolutions and grove at 1280x720",
     "arena_smoke: roster, combat/fusions/statuses, XP profile save-load, level-10 evolutions, AI, dash immunity, hitboxes, animation states and rematch",
     "class_mechanics_smoke: twelve unique class signatures, representative effects and combined Elementalist+Sharpshooter range/damage tradeoff",
-    "arena_smoke additionally verifies all four authored idle frames, wraparound, single-frame fallback and evolved texture slicing"
+    "arena_smoke additionally verifies all four authored idle frames, wraparound, single-frame fallback and evolved texture slicing",
+    "arena_smoke: fox four-frame loop and wrap; badger third idle frame; roster swaps between two animated and two static species; evolved textures stay single-frame"
   ],
   "tests_failed": [
     "Transient GDScript type inference errors, canonical fusion-name key mismatch, evolution level mismatch and autoload identifier resolution in --script were corrected; all final make test checks passed.",
@@ -70,7 +73,9 @@
     ".agent/evidence/exploration-mosslight-1280x720.png",
     ".agent/checkpoints/0008-class-signature-mechanics.md",
     ".agent/evidence/arena-fox-idle-1280x720.png",
-    ".agent/checkpoints/0009-authored-fox-idle.md"
+    ".agent/checkpoints/0009-authored-fox-idle.md",
+    ".agent/evidence/arena-dual-species-animation-1280x720.png",
+    ".agent/checkpoints/0010-dual-species-idle-animations.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -79,7 +84,7 @@
     "Local profile data is versioned and written through a temporary file, but it is not encrypted or suitable for online authority; server persistence and integrity protections remain future work.",
     "Current XP rewards are fixed prototype values and have not been balanced against duration or opponent strength.",
     "Class signature effects are functional and covered by a dedicated smoke test, but their values have not been balanced; the 66 class-fusion and 66 elemental-fusion behaviors are not fully implemented or validated.",
-    "Only the fox base form has an authored four-frame idle loop; other species and the remaining required animation states still use single sprites and procedural transforms."
+    "Only fox and badger have authored four-frame idle loops; otter and beetle remain static, and the other required family-specific states still use single sprites/procedural transforms."
   ],
   "blockers": [],
   "content_version": "0.1.0",
@@ -98,6 +103,8 @@
     ".agent/evidence/arena-bramblefort-1280x720.png": "ae385191c6e3784a48bf3c909f79e967cf5a7e1092bdfa97a29c27a8532d37b8",
     ".agent/evidence/exploration-mosslight-1280x720.png": "6b94e9004c217879ceb61798e8a0f9202decba5d5c72a73db5d4ba8d4949d19f",
     "assets/art/animation_sources/ember-fox-idle-strip.png": "00fbf59732e8e4e451aa506e70fa97347bb37a31eb8f4b6245887f9610aa6ff5",
-    ".agent/evidence/arena-fox-idle-1280x720.png": "5ec78232245a51904f96e675262fcbeec8b350c784c6fd8d856b0fd73e985f13"
+    ".agent/evidence/arena-fox-idle-1280x720.png": "5ec78232245a51904f96e675262fcbeec8b350c784c6fd8d856b0fd73e985f13",
+    "assets/art/animation_sources/moss-badger-idle-strip.png": "cbd9e7fbd1145b0d0c8fe574983157ea6fd4b22e3e1a6d149ba462e0623c4774",
+    ".agent/evidence/arena-dual-species-animation-1280x720.png": "72cb1b6ff4a6eadd5b234363bf9c725305fdde8f49d1851235b5508eb7dcb0da"
   }
 }

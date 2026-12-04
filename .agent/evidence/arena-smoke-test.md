@@ -89,3 +89,10 @@ As imagens confirmam legibilidade do HUD e silhuetas distintas nos três tamanho
 - `arena_smoke` verifica 4 quadros, wrap para o primeiro, fallback single-frame das criaturas sem animação e não recortar o sprite evoluído. `validate_assets.py` confere dimensões, alpha, hash e referência-base. `make test`: PASS.
 - Captura renderizada em execução Godot/OpenGL, 1280×720: `.agent/evidence/arena-fox-idle-1280x720.png`, SHA-256 `5ec78232245a51904f96e675262fcbeec8b350c784c6fd8d856b0fd73e985f13`. Inspecionada: a raposa mantém alinhamento ao chão e proporção compatível com o texugo; a animação tem movimento sutil e não altera a legibilidade do HUD.
 - A tira é somente uma amostra para a raposa ociosa. Animações por espécie/família e todos os outros estados listados na especificação continuam pendentes.
+
+## Complemento — segundo idle de espécie (2026-12-03)
+
+- Brambleback agora usa sua própria tira de quatro quadros no rival da arena. Escala diferente preserva a silhueta larga; raposa e texugo alternam quadros independentemente conforme o próprio estado/tempo. Lontra e besouro continuam sem tiras e mantêm textura estática.
+- `arena_smoke` verifica o frame ocioso do texugo, os quadros de respiração da raposa, retorno ao frame 0 e troca entre os personagens animados e estáticos. `make test`: PASS.
+- Captura real Godot/OpenGL a 1280×720: `.agent/evidence/arena-dual-species-animation-1280x720.png`, SHA-256 `72cb1b6ff4f6eadd5b234363bf9c725305fdde8f49d1851235b5508eb7dcb0da`; inspeção confirma leitura das duas silhuetas e escala do texugo junto ao HUD.
+- Tiras ainda são somente idle e seus movimentos são sutis. Locomoção/ataque por espécie, duas espécies sem animação e os demais estados obrigatórios continuam pendentes.

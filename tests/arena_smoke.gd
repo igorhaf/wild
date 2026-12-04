@@ -16,6 +16,7 @@ func _run() -> void:
 	assert(arena.player != null and arena.rival != null, "fighters should initialize")
 	assert(arena.player_hp == 100.0 and arena.rival_hp == 100.0, "fighters should start at full health")
 	assert(arena.player_sprite.hframes == 4, "fox should load its four-frame idle breathing strip")
+	assert(arena.rival_sprite.hframes == 4, "badger rival should load its distinct four-frame idle breathing strip")
 	arena.player_animation_state = 0
 	for frame_index in 4:
 		arena.player_animation_time = float(frame_index) * 0.16 + 0.08
@@ -26,6 +27,13 @@ func _run() -> void:
 	assert(arena.player_sprite.frame == 0, "idle breathing loop should wrap cleanly")
 	arena._update_fighter_animation(arena.player, arena.player_sprite, 0.016, 0.0)
 	assert(arena.player_animation_state == 0, "an idle creature should use the idle state")
+	var rival_start_position: Vector2 = arena.rival.position
+	arena.player.position = rival_start_position + Vector2(-120.0, 0.0)
+	arena.rival_animation_state = 0
+	arena.rival_animation_time = 0.4
+	arena._update_fighter_animation(arena.rival, arena.rival_sprite, 0.0, 1.7)
+	assert(arena.rival_sprite.frame == 2, "idle badger should select its third authored frame")
+	arena.player.position = Vector2(190.0, 270.0)
 	arena.player_is_moving = true
 	arena._update_fighter_animation(arena.player, arena.player_sprite, 0.016, 0.0)
 	assert(arena.player_animation_state == 1, "simulated player movement should select locomotion")
@@ -37,7 +45,7 @@ func _run() -> void:
 	select_key.pressed = true
 	arena._unhandled_input(select_key)
 	assert(arena.player_species_index == 1 and arena.player_title_label.text == arena.arena_roster[1].title, "Q should select the next creature and update HUD")
-	assert(arena.player_sprite.hframes == 1, "creature without an authored sheet should retain its single-frame source")
+	assert(arena.player_sprite.hframes == 4, "selecting the badger should load its authored idle sheet")
 	assert(root.get_node("GameState").selected_creature_id == "moss_badger", "selected creature should be shared with the exploration scene")
 	var evolution_key := InputEventKey.new()
 	evolution_key.keycode = KEY_V
@@ -51,10 +59,13 @@ func _run() -> void:
 	assert(arena.player_is_evolved and arena.player_sprite.texture.resource_path.ends_with("bramblefort.png"), "V should preview the badger's evolved sprite")
 	assert("BRAMBLEFORT" in arena.player_title_label.text, "evolved name should appear in the fighter HUD")
 	arena._unhandled_input(evolution_key)
-	assert(not arena.player_is_evolved and arena.player_sprite.texture.resource_path.ends_with("moss_badger.png"), "V should return to the base form")
+	assert(not arena.player_is_evolved and arena.player_sprite.texture.resource_path.ends_with("moss-badger-idle-strip.png") and arena.player_sprite.hframes == 4, "V should return to the badger's animated base form")
 	for _index in range(3):
 		arena._cycle_player_creature()
+		var expected_frames := 4 if arena.player_species_index == 0 else 1
+		assert(arena.player_sprite.hframes == expected_frames, "roster selection should switch between authored and static textures")
 	assert(arena.player_species_index == 0, "roster should cycle through all four creatures")
+	assert(arena.player_sprite.hframes == 4, "cycling back to the fox should restore its animation sheet")
 	while arena.profile_store.level_for("ember_fox") < 10:
 		var fox_level: int = arena.profile_store.level_for("ember_fox")
 		arena.profile_store.grant_xp("ember_fox", arena.profile_store.xp_to_next(fox_level))

@@ -378,7 +378,8 @@ func _create_fighters() -> void:
 	player_sprite.texture = load(str(fighter.get("idle_animation", fighter.texture)))
 	player_sprite.hframes = 4 if fighter.has("idle_animation") else 1
 	player_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	player_sprite.scale = Vector2(0.2, 0.2) if player_sprite.hframes == 4 else Vector2(0.24, 0.24)
+	var player_scale := float(fighter.get("idle_scale", 0.24)) if player_sprite.hframes == 4 else 0.24
+	player_sprite.scale = Vector2(player_scale, player_scale)
 	player_sprite.position = Vector2(0.0, -54.0)
 	player.add_child(player_sprite)
 
@@ -387,9 +388,12 @@ func _create_fighters() -> void:
 	rival.position = Vector2(470.0, 270.0)
 	add_child(rival)
 	rival_sprite = Sprite2D.new()
-	rival_sprite.texture = load("res://assets/creatures/moss_badger.png")
+	var rival_fighter: Dictionary = arena_roster[1]
+	rival_sprite.texture = load(str(rival_fighter.get("idle_animation", rival_fighter.texture)))
+	rival_sprite.hframes = 4 if rival_fighter.has("idle_animation") else 1
 	rival_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	rival_sprite.scale = Vector2(0.24, 0.24)
+	var rival_scale := float(rival_fighter.get("idle_scale", 0.24)) if rival_sprite.hframes == 4 else 0.24
+	rival_sprite.scale = Vector2(rival_scale, rival_scale)
 	rival_sprite.flip_h = true
 	rival_sprite.position = Vector2(0.0, -52.0)
 	rival.add_child(rival_sprite)
@@ -601,7 +605,8 @@ func _update_fighter_animation(fighter: Node2D, sprite: Sprite2D, delta: float, 
 	var facing := player_facing if is_player else (-1.0 if rival_sprite.flip_h else 1.0)
 	sprite.position = Vector2.ZERO
 	sprite.rotation = 0.0
-	var base_scale := 0.2 if sprite.hframes == 4 else 0.24
+	var fighter_content: Dictionary = _current_fighter() if is_player else arena_roster[1]
+	var base_scale := float(fighter_content.get("idle_scale", 0.24)) if sprite.hframes == 4 else 0.24
 	sprite.scale = Vector2(base_scale, base_scale)
 	sprite.modulate = Color.WHITE
 	if sprite.hframes == 4:
@@ -740,7 +745,8 @@ func _update_player_appearance() -> void:
 		player_sprite.texture = load(str(fighter.idle_animation))
 		player_sprite.hframes = 4
 		player_sprite.frame = 0
-		player_sprite.scale = Vector2(0.2, 0.2)
+		var idle_scale := float(fighter.get("idle_scale", 0.24))
+		player_sprite.scale = Vector2(idle_scale, idle_scale)
 		player_title_label.text = str(fighter.title)
 	else:
 		player_sprite.texture = load(str(fighter.texture))

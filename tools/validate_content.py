@@ -79,6 +79,7 @@ def main() -> None:
         assert (ROOT / fighter["texture"].removeprefix("res://")).is_file()
         if "idle_animation" in fighter:
             assert (ROOT / fighter["idle_animation"].removeprefix("res://")).is_file()
+            assert 0.1 <= float(fighter["idle_scale"]) <= 0.4, "animated roster scale should stay within the presentation range"
         assert fighter["evolution_id"] in evolution_ids, "fighter evolution must reference a defined evolution"
         assert evolutions[fighter["evolution_id"]]["species_id"] == fighter["id"]
     assert len(roster_data["evolutions"]) >= 2
