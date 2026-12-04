@@ -1,0 +1,2720 @@
+{
+  "schema_version": 1,
+  "content_version": "0.1.0",
+  "generator": "tools/generate_fusions.py",
+  "generator_sha256": "d03c744a28d673c34fb6be4139e16c5570d218856deec7da1d92a854c5422d5c",
+  "sources": {
+    "classes.json": "b8e093a2dad3b6a1cb6792680b6a9a6989f89831f2d1bd75db9c21131c3a297d",
+    "elements.json": "2632467cde0f1143281e733b466dbdfbaeecfa53155f30d63a9b8632f7be5d7a"
+  },
+  "class_fusions": [
+    {
+      "id": "guardian__warrior",
+      "name": "Bastião Vermelha",
+      "components": [
+        "guardian",
+        "warrior"
+      ],
+      "description": "Une proteção e interrupção a pressão próxima; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:guard_counter+combo_impact",
+      "stats": {
+        "attack": 3.5,
+        "defense": 4.0,
+        "mobility": 2.5,
+        "control": 3.0,
+        "support": 2.0
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 15.0
+    },
+    {
+      "id": "assassin__warrior",
+      "name": "Sombra Vermelha",
+      "components": [
+        "assassin",
+        "warrior"
+      ],
+      "description": "Une mobilidade e punição a pressão próxima; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:precision_mark+combo_impact",
+      "stats": {
+        "attack": 5.0,
+        "defense": 2.0,
+        "mobility": 4.0,
+        "control": 2.5,
+        "support": 1.0
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 14.5
+    },
+    {
+      "id": "elementalist__warrior",
+      "name": "Vanguarda das Brasas",
+      "components": [
+        "elementalist",
+        "warrior"
+      ],
+      "description": "Une controle de área elemental a pressão próxima; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:elemental_wave+combo_impact",
+      "stats": {
+        "attack": 4.5,
+        "defense": 2.5,
+        "mobility": 3.0,
+        "control": 3.5,
+        "support": 1.5
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 15.0
+    },
+    {
+      "id": "mystic__warrior",
+      "name": "Oráculo Vermelha",
+      "components": [
+        "mystic",
+        "warrior"
+      ],
+      "description": "Une adaptação e leitura a pressão próxima; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:attunement+combo_impact",
+      "stats": {
+        "attack": 4.0,
+        "defense": 3.0,
+        "mobility": 3.0,
+        "control": 3.0,
+        "support": 2.5
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 15.5
+    },
+    {
+      "id": "healer__warrior",
+      "name": "Amparo Vermelha",
+      "components": [
+        "healer",
+        "warrior"
+      ],
+      "description": "Une recuperação e mitigação a pressão próxima; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:renewal_pulse+combo_impact",
+      "stats": {
+        "attack": 3.0,
+        "defense": 3.5,
+        "mobility": 2.5,
+        "control": 2.5,
+        "support": 3.0
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 14.5
+    },
+    {
+      "id": "summoner__warrior",
+      "name": "Condutor Vermelha",
+      "components": [
+        "summoner",
+        "warrior"
+      ],
+      "description": "Une apoio por companheiros a pressão próxima; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:companion_echo+combo_impact",
+      "stats": {
+        "attack": 4.0,
+        "defense": 2.5,
+        "mobility": 2.5,
+        "control": 3.0,
+        "support": 3.0
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 15.0
+    },
+    {
+      "id": "berserker__warrior",
+      "name": "Fúria Vermelha",
+      "components": [
+        "berserker",
+        "warrior"
+      ],
+      "description": "Une pressão crescente a pressão próxima; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:momentum_rush+combo_impact",
+      "stats": {
+        "attack": 5.0,
+        "defense": 2.5,
+        "mobility": 3.5,
+        "control": 2.0,
+        "support": 1.0
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 14.0
+    },
+    {
+      "id": "illusionist__warrior",
+      "name": "Miragem Vermelha",
+      "components": [
+        "illusionist",
+        "warrior"
+      ],
+      "description": "Une fintas e reposicionamento a pressão próxima; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:feint_step+combo_impact",
+      "stats": {
+        "attack": 3.5,
+        "defense": 2.5,
+        "mobility": 4.0,
+        "control": 3.5,
+        "support": 1.5
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 15.0
+    },
+    {
+      "id": "controller__warrior",
+      "name": "Mentalista Vermelha",
+      "components": [
+        "controller",
+        "warrior"
+      ],
+      "description": "Une negação de espaço a pressão próxima; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:zone_shift+combo_impact",
+      "stats": {
+        "attack": 3.5,
+        "defense": 3.0,
+        "mobility": 2.5,
+        "control": 3.5,
+        "support": 2.5
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 15.0
+    },
+    {
+      "id": "sharpshooter__warrior",
+      "name": "Artilheiro Vermelha",
+      "components": [
+        "sharpshooter",
+        "warrior"
+      ],
+      "description": "Une precisão à distância a pressão próxima; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:aiming_arc+combo_impact",
+      "stats": {
+        "attack": 4.5,
+        "defense": 2.5,
+        "mobility": 3.0,
+        "control": 2.5,
+        "support": 1.5
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 14.0
+    },
+    {
+      "id": "shapeshifter__warrior",
+      "name": "Predador Vermelha",
+      "components": [
+        "shapeshifter",
+        "warrior"
+      ],
+      "description": "Une adaptação corporal a pressão próxima; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:adaptive_hide+combo_impact",
+      "stats": {
+        "attack": 4.0,
+        "defense": 3.0,
+        "mobility": 3.5,
+        "control": 2.5,
+        "support": 1.5
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 14.5
+    },
+    {
+      "id": "assassin__guardian",
+      "name": "Sombra Vivo",
+      "components": [
+        "assassin",
+        "guardian"
+      ],
+      "description": "Une mobilidade e punição a proteção e interrupção; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:precision_mark+guard_counter",
+      "stats": {
+        "attack": 3.5,
+        "defense": 3.0,
+        "mobility": 3.5,
+        "control": 3.5,
+        "support": 2.0
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 15.5
+    },
+    {
+      "id": "elementalist__guardian",
+      "name": "Arcanista Vivo",
+      "components": [
+        "elementalist",
+        "guardian"
+      ],
+      "description": "Une controle de área elemental a proteção e interrupção; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:elemental_wave+guard_counter",
+      "stats": {
+        "attack": 3.0,
+        "defense": 3.5,
+        "mobility": 2.5,
+        "control": 4.5,
+        "support": 2.5
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 16.0
+    },
+    {
+      "id": "guardian__mystic",
+      "name": "Bastião do Vínculo",
+      "components": [
+        "guardian",
+        "mystic"
+      ],
+      "description": "Une proteção e interrupção a adaptação e leitura; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:guard_counter+attunement",
+      "stats": {
+        "attack": 2.5,
+        "defense": 4.0,
+        "mobility": 2.5,
+        "control": 4.0,
+        "support": 3.5
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 16.5
+    },
+    {
+      "id": "guardian__healer",
+      "name": "Bastião da Aurora",
+      "components": [
+        "guardian",
+        "healer"
+      ],
+      "description": "Une proteção e interrupção a recuperação e mitigação; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:guard_counter+renewal_pulse",
+      "stats": {
+        "attack": 1.5,
+        "defense": 4.5,
+        "mobility": 2.0,
+        "control": 3.5,
+        "support": 4.0
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 15.5
+    },
+    {
+      "id": "guardian__summoner",
+      "name": "Bastião Companheiro",
+      "components": [
+        "guardian",
+        "summoner"
+      ],
+      "description": "Une proteção e interrupção a apoio por companheiros; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:guard_counter+companion_echo",
+      "stats": {
+        "attack": 2.5,
+        "defense": 3.5,
+        "mobility": 2.0,
+        "control": 4.0,
+        "support": 4.0
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 16.0
+    },
+    {
+      "id": "berserker__guardian",
+      "name": "Fúria Vivo",
+      "components": [
+        "berserker",
+        "guardian"
+      ],
+      "description": "Une pressão crescente a proteção e interrupção; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:momentum_rush+guard_counter",
+      "stats": {
+        "attack": 3.5,
+        "defense": 3.5,
+        "mobility": 3.0,
+        "control": 3.0,
+        "support": 2.0
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 15.0
+    },
+    {
+      "id": "guardian__illusionist",
+      "name": "Bastião Velada",
+      "components": [
+        "guardian",
+        "illusionist"
+      ],
+      "description": "Une proteção e interrupção a fintas e reposicionamento; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:guard_counter+feint_step",
+      "stats": {
+        "attack": 2.0,
+        "defense": 3.5,
+        "mobility": 3.5,
+        "control": 4.5,
+        "support": 2.5
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 16.0
+    },
+    {
+      "id": "controller__guardian",
+      "name": "Mentalista Vivo",
+      "components": [
+        "controller",
+        "guardian"
+      ],
+      "description": "Une negação de espaço a proteção e interrupção; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:zone_shift+guard_counter",
+      "stats": {
+        "attack": 2.0,
+        "defense": 4.0,
+        "mobility": 2.0,
+        "control": 4.5,
+        "support": 3.5
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 16.0
+    },
+    {
+      "id": "guardian__sharpshooter",
+      "name": "Bastião Preciso",
+      "components": [
+        "guardian",
+        "sharpshooter"
+      ],
+      "description": "Une proteção e interrupção a precisão à distância; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:guard_counter+aiming_arc",
+      "stats": {
+        "attack": 3.0,
+        "defense": 3.5,
+        "mobility": 2.5,
+        "control": 3.5,
+        "support": 2.5
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 15.0
+    },
+    {
+      "id": "guardian__shapeshifter",
+      "name": "Bastião Mutável",
+      "components": [
+        "guardian",
+        "shapeshifter"
+      ],
+      "description": "Une proteção e interrupção a adaptação corporal; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:guard_counter+adaptive_hide",
+      "stats": {
+        "attack": 2.5,
+        "defense": 4.0,
+        "mobility": 3.0,
+        "control": 3.5,
+        "support": 2.5
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 15.5
+    },
+    {
+      "id": "assassin__elementalist",
+      "name": "Sombra Prismático",
+      "components": [
+        "assassin",
+        "elementalist"
+      ],
+      "description": "Une mobilidade e punição a controle de área elemental; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:precision_mark+elemental_wave",
+      "stats": {
+        "attack": 4.5,
+        "defense": 1.5,
+        "mobility": 4.0,
+        "control": 4.0,
+        "support": 1.5
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 15.5
+    },
+    {
+      "id": "assassin__mystic",
+      "name": "Sombra Ancestral",
+      "components": [
+        "assassin",
+        "mystic"
+      ],
+      "description": "Une mobilidade e punição a adaptação e leitura; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:precision_mark+attunement",
+      "stats": {
+        "attack": 4.0,
+        "defense": 2.0,
+        "mobility": 4.0,
+        "control": 3.5,
+        "support": 2.5
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 16.0
+    },
+    {
+      "id": "assassin__healer",
+      "name": "Sombra da Aurora",
+      "components": [
+        "assassin",
+        "healer"
+      ],
+      "description": "Une mobilidade e punição a recuperação e mitigação; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:precision_mark+renewal_pulse",
+      "stats": {
+        "attack": 3.0,
+        "defense": 2.5,
+        "mobility": 3.5,
+        "control": 3.0,
+        "support": 3.0
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 15.0
+    },
+    {
+      "id": "assassin__summoner",
+      "name": "Sombra Companheiro",
+      "components": [
+        "assassin",
+        "summoner"
+      ],
+      "description": "Une mobilidade e punição a apoio por companheiros; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:precision_mark+companion_echo",
+      "stats": {
+        "attack": 4.0,
+        "defense": 1.5,
+        "mobility": 3.5,
+        "control": 3.5,
+        "support": 3.0
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 15.5
+    },
+    {
+      "id": "assassin__berserker",
+      "name": "Sombra Inquebrável",
+      "components": [
+        "assassin",
+        "berserker"
+      ],
+      "description": "Une mobilidade e punição a pressão crescente; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:precision_mark+momentum_rush",
+      "stats": {
+        "attack": 5.0,
+        "defense": 1.5,
+        "mobility": 4.5,
+        "control": 2.5,
+        "support": 1.0
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 14.5
+    },
+    {
+      "id": "assassin__illusionist",
+      "name": "Sombra Velada",
+      "components": [
+        "assassin",
+        "illusionist"
+      ],
+      "description": "Une mobilidade e punição a fintas e reposicionamento; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:precision_mark+feint_step",
+      "stats": {
+        "attack": 3.5,
+        "defense": 1.5,
+        "mobility": 5.0,
+        "control": 4.0,
+        "support": 1.5
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 15.5
+    },
+    {
+      "id": "assassin__controller",
+      "name": "Sombra de Marés",
+      "components": [
+        "assassin",
+        "controller"
+      ],
+      "description": "Une mobilidade e punição a negação de espaço; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:precision_mark+zone_shift",
+      "stats": {
+        "attack": 3.5,
+        "defense": 2.0,
+        "mobility": 3.5,
+        "control": 4.0,
+        "support": 2.5
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 15.5
+    },
+    {
+      "id": "assassin__sharpshooter",
+      "name": "Sombra Preciso",
+      "components": [
+        "assassin",
+        "sharpshooter"
+      ],
+      "description": "Une mobilidade e punição a precisão à distância; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:precision_mark+aiming_arc",
+      "stats": {
+        "attack": 4.5,
+        "defense": 1.5,
+        "mobility": 4.0,
+        "control": 3.0,
+        "support": 1.5
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 14.5
+    },
+    {
+      "id": "assassin__shapeshifter",
+      "name": "Sombra Mutável",
+      "components": [
+        "assassin",
+        "shapeshifter"
+      ],
+      "description": "Une mobilidade e punição a adaptação corporal; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:precision_mark+adaptive_hide",
+      "stats": {
+        "attack": 4.0,
+        "defense": 2.0,
+        "mobility": 4.5,
+        "control": 3.0,
+        "support": 1.5
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 15.0
+    },
+    {
+      "id": "elementalist__mystic",
+      "name": "Arcanista Ancestral",
+      "components": [
+        "elementalist",
+        "mystic"
+      ],
+      "description": "Une controle de área elemental a adaptação e leitura; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:elemental_wave+attunement",
+      "stats": {
+        "attack": 3.5,
+        "defense": 2.5,
+        "mobility": 3.0,
+        "control": 4.5,
+        "support": 3.0
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 16.5
+    },
+    {
+      "id": "elementalist__healer",
+      "name": "Arcanista da Aurora",
+      "components": [
+        "elementalist",
+        "healer"
+      ],
+      "description": "Une controle de área elemental a recuperação e mitigação; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:elemental_wave+renewal_pulse",
+      "stats": {
+        "attack": 2.5,
+        "defense": 3.0,
+        "mobility": 2.5,
+        "control": 4.0,
+        "support": 3.5
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 15.5
+    },
+    {
+      "id": "elementalist__summoner",
+      "name": "Arcanista Companheiro",
+      "components": [
+        "elementalist",
+        "summoner"
+      ],
+      "description": "Une controle de área elemental a apoio por companheiros; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:elemental_wave+companion_echo",
+      "stats": {
+        "attack": 3.5,
+        "defense": 2.0,
+        "mobility": 2.5,
+        "control": 4.5,
+        "support": 3.5
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 16.0
+    },
+    {
+      "id": "berserker__elementalist",
+      "name": "Fúria Prismático",
+      "components": [
+        "berserker",
+        "elementalist"
+      ],
+      "description": "Une pressão crescente a controle de área elemental; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:momentum_rush+elemental_wave",
+      "stats": {
+        "attack": 4.5,
+        "defense": 2.0,
+        "mobility": 3.5,
+        "control": 3.5,
+        "support": 1.5
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 15.0
+    },
+    {
+      "id": "elementalist__illusionist",
+      "name": "Arcanista Velada",
+      "components": [
+        "elementalist",
+        "illusionist"
+      ],
+      "description": "Une controle de área elemental a fintas e reposicionamento; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:elemental_wave+feint_step",
+      "stats": {
+        "attack": 3.0,
+        "defense": 2.0,
+        "mobility": 4.0,
+        "control": 5.0,
+        "support": 2.0
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 16.0
+    },
+    {
+      "id": "controller__elementalist",
+      "name": "Mentalista Prismático",
+      "components": [
+        "controller",
+        "elementalist"
+      ],
+      "description": "Une negação de espaço a controle de área elemental; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:zone_shift+elemental_wave",
+      "stats": {
+        "attack": 3.0,
+        "defense": 2.5,
+        "mobility": 2.5,
+        "control": 5.0,
+        "support": 3.0
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 16.0
+    },
+    {
+      "id": "elementalist__sharpshooter",
+      "name": "Arcanista Preciso",
+      "components": [
+        "elementalist",
+        "sharpshooter"
+      ],
+      "description": "Une controle de área elemental a precisão à distância; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:elemental_wave+aiming_arc",
+      "stats": {
+        "attack": 4.0,
+        "defense": 2.0,
+        "mobility": 3.0,
+        "control": 4.0,
+        "support": 2.0
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 15.0
+    },
+    {
+      "id": "elementalist__shapeshifter",
+      "name": "Arcanista Mutável",
+      "components": [
+        "elementalist",
+        "shapeshifter"
+      ],
+      "description": "Une controle de área elemental a adaptação corporal; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:elemental_wave+adaptive_hide",
+      "stats": {
+        "attack": 3.5,
+        "defense": 2.5,
+        "mobility": 3.5,
+        "control": 4.0,
+        "support": 2.0
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 15.5
+    },
+    {
+      "id": "healer__mystic",
+      "name": "Amparo Ancestral",
+      "components": [
+        "healer",
+        "mystic"
+      ],
+      "description": "Une recuperação e mitigação a adaptação e leitura; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:renewal_pulse+attunement",
+      "stats": {
+        "attack": 2.0,
+        "defense": 3.5,
+        "mobility": 2.5,
+        "control": 3.5,
+        "support": 4.5
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 16.0
+    },
+    {
+      "id": "mystic__summoner",
+      "name": "Oráculo Companheiro",
+      "components": [
+        "mystic",
+        "summoner"
+      ],
+      "description": "Une adaptação e leitura a apoio por companheiros; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:attunement+companion_echo",
+      "stats": {
+        "attack": 3.0,
+        "defense": 2.5,
+        "mobility": 2.5,
+        "control": 4.0,
+        "support": 4.5
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 16.5
+    },
+    {
+      "id": "berserker__mystic",
+      "name": "Fúria Ancestral",
+      "components": [
+        "berserker",
+        "mystic"
+      ],
+      "description": "Une pressão crescente a adaptação e leitura; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:momentum_rush+attunement",
+      "stats": {
+        "attack": 4.0,
+        "defense": 2.5,
+        "mobility": 3.5,
+        "control": 3.0,
+        "support": 2.5
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 15.5
+    },
+    {
+      "id": "illusionist__mystic",
+      "name": "Miragem Ancestral",
+      "components": [
+        "illusionist",
+        "mystic"
+      ],
+      "description": "Une fintas e reposicionamento a adaptação e leitura; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:feint_step+attunement",
+      "stats": {
+        "attack": 2.5,
+        "defense": 2.5,
+        "mobility": 4.0,
+        "control": 4.5,
+        "support": 3.0
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 16.5
+    },
+    {
+      "id": "controller__mystic",
+      "name": "Mentalista Ancestral",
+      "components": [
+        "controller",
+        "mystic"
+      ],
+      "description": "Une negação de espaço a adaptação e leitura; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:zone_shift+attunement",
+      "stats": {
+        "attack": 2.5,
+        "defense": 3.0,
+        "mobility": 2.5,
+        "control": 4.5,
+        "support": 4.0
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 16.5
+    },
+    {
+      "id": "mystic__sharpshooter",
+      "name": "Oráculo Preciso",
+      "components": [
+        "mystic",
+        "sharpshooter"
+      ],
+      "description": "Une adaptação e leitura a precisão à distância; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:attunement+aiming_arc",
+      "stats": {
+        "attack": 3.5,
+        "defense": 2.5,
+        "mobility": 3.0,
+        "control": 3.5,
+        "support": 3.0
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 15.5
+    },
+    {
+      "id": "mystic__shapeshifter",
+      "name": "Oráculo Mutável",
+      "components": [
+        "mystic",
+        "shapeshifter"
+      ],
+      "description": "Une adaptação e leitura a adaptação corporal; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:attunement+adaptive_hide",
+      "stats": {
+        "attack": 3.0,
+        "defense": 3.0,
+        "mobility": 3.5,
+        "control": 3.5,
+        "support": 3.0
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 16.0
+    },
+    {
+      "id": "healer__summoner",
+      "name": "Amparo Companheiro",
+      "components": [
+        "healer",
+        "summoner"
+      ],
+      "description": "Une recuperação e mitigação a apoio por companheiros; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:renewal_pulse+companion_echo",
+      "stats": {
+        "attack": 2.0,
+        "defense": 3.0,
+        "mobility": 2.0,
+        "control": 3.5,
+        "support": 5.0
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 15.5
+    },
+    {
+      "id": "berserker__healer",
+      "name": "Fúria da Aurora",
+      "components": [
+        "berserker",
+        "healer"
+      ],
+      "description": "Une pressão crescente a recuperação e mitigação; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:momentum_rush+renewal_pulse",
+      "stats": {
+        "attack": 3.0,
+        "defense": 3.0,
+        "mobility": 3.0,
+        "control": 2.5,
+        "support": 3.0
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 14.5
+    },
+    {
+      "id": "healer__illusionist",
+      "name": "Amparo Velada",
+      "components": [
+        "healer",
+        "illusionist"
+      ],
+      "description": "Une recuperação e mitigação a fintas e reposicionamento; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:renewal_pulse+feint_step",
+      "stats": {
+        "attack": 1.5,
+        "defense": 3.0,
+        "mobility": 3.5,
+        "control": 4.0,
+        "support": 3.5
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 15.5
+    },
+    {
+      "id": "controller__healer",
+      "name": "Mentalista da Aurora",
+      "components": [
+        "controller",
+        "healer"
+      ],
+      "description": "Une negação de espaço a recuperação e mitigação; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:zone_shift+renewal_pulse",
+      "stats": {
+        "attack": 1.5,
+        "defense": 3.5,
+        "mobility": 2.0,
+        "control": 4.0,
+        "support": 4.5
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 15.5
+    },
+    {
+      "id": "healer__sharpshooter",
+      "name": "Amparo Preciso",
+      "components": [
+        "healer",
+        "sharpshooter"
+      ],
+      "description": "Une recuperação e mitigação a precisão à distância; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:renewal_pulse+aiming_arc",
+      "stats": {
+        "attack": 2.5,
+        "defense": 3.0,
+        "mobility": 2.5,
+        "control": 3.0,
+        "support": 3.5
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 14.5
+    },
+    {
+      "id": "healer__shapeshifter",
+      "name": "Amparo Mutável",
+      "components": [
+        "healer",
+        "shapeshifter"
+      ],
+      "description": "Une recuperação e mitigação a adaptação corporal; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:renewal_pulse+adaptive_hide",
+      "stats": {
+        "attack": 2.0,
+        "defense": 3.5,
+        "mobility": 3.0,
+        "control": 3.0,
+        "support": 3.5
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 15.0
+    },
+    {
+      "id": "berserker__summoner",
+      "name": "Fúria Companheiro",
+      "components": [
+        "berserker",
+        "summoner"
+      ],
+      "description": "Une pressão crescente a apoio por companheiros; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:momentum_rush+companion_echo",
+      "stats": {
+        "attack": 4.0,
+        "defense": 2.0,
+        "mobility": 3.0,
+        "control": 3.0,
+        "support": 3.0
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 15.0
+    },
+    {
+      "id": "illusionist__summoner",
+      "name": "Miragem Companheiro",
+      "components": [
+        "illusionist",
+        "summoner"
+      ],
+      "description": "Une fintas e reposicionamento a apoio por companheiros; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:feint_step+companion_echo",
+      "stats": {
+        "attack": 2.5,
+        "defense": 2.0,
+        "mobility": 3.5,
+        "control": 4.5,
+        "support": 3.5
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 16.0
+    },
+    {
+      "id": "controller__summoner",
+      "name": "Mentalista Companheiro",
+      "components": [
+        "controller",
+        "summoner"
+      ],
+      "description": "Une negação de espaço a apoio por companheiros; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:zone_shift+companion_echo",
+      "stats": {
+        "attack": 2.5,
+        "defense": 2.5,
+        "mobility": 2.0,
+        "control": 4.5,
+        "support": 4.5
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 16.0
+    },
+    {
+      "id": "sharpshooter__summoner",
+      "name": "Artilheiro Companheiro",
+      "components": [
+        "sharpshooter",
+        "summoner"
+      ],
+      "description": "Une precisão à distância a apoio por companheiros; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:aiming_arc+companion_echo",
+      "stats": {
+        "attack": 3.5,
+        "defense": 2.0,
+        "mobility": 2.5,
+        "control": 3.5,
+        "support": 3.5
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 15.0
+    },
+    {
+      "id": "shapeshifter__summoner",
+      "name": "Predador Companheiro",
+      "components": [
+        "shapeshifter",
+        "summoner"
+      ],
+      "description": "Une adaptação corporal a apoio por companheiros; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:adaptive_hide+companion_echo",
+      "stats": {
+        "attack": 3.0,
+        "defense": 2.5,
+        "mobility": 3.0,
+        "control": 3.5,
+        "support": 3.5
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 15.5
+    },
+    {
+      "id": "berserker__illusionist",
+      "name": "Fúria Velada",
+      "components": [
+        "berserker",
+        "illusionist"
+      ],
+      "description": "Une pressão crescente a fintas e reposicionamento; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:momentum_rush+feint_step",
+      "stats": {
+        "attack": 3.5,
+        "defense": 2.0,
+        "mobility": 4.5,
+        "control": 3.5,
+        "support": 1.5
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 15.0
+    },
+    {
+      "id": "berserker__controller",
+      "name": "Fúria de Marés",
+      "components": [
+        "berserker",
+        "controller"
+      ],
+      "description": "Une pressão crescente a negação de espaço; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:momentum_rush+zone_shift",
+      "stats": {
+        "attack": 3.5,
+        "defense": 2.5,
+        "mobility": 3.0,
+        "control": 3.5,
+        "support": 2.5
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 15.0
+    },
+    {
+      "id": "berserker__sharpshooter",
+      "name": "Fúria Preciso",
+      "components": [
+        "berserker",
+        "sharpshooter"
+      ],
+      "description": "Une pressão crescente a precisão à distância; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:momentum_rush+aiming_arc",
+      "stats": {
+        "attack": 4.5,
+        "defense": 2.0,
+        "mobility": 3.5,
+        "control": 2.5,
+        "support": 1.5
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 14.0
+    },
+    {
+      "id": "berserker__shapeshifter",
+      "name": "Fúria Mutável",
+      "components": [
+        "berserker",
+        "shapeshifter"
+      ],
+      "description": "Une pressão crescente a adaptação corporal; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:momentum_rush+adaptive_hide",
+      "stats": {
+        "attack": 4.0,
+        "defense": 2.5,
+        "mobility": 4.0,
+        "control": 2.5,
+        "support": 1.5
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 14.5
+    },
+    {
+      "id": "controller__illusionist",
+      "name": "Mentalista Velada",
+      "components": [
+        "controller",
+        "illusionist"
+      ],
+      "description": "Une negação de espaço a fintas e reposicionamento; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:zone_shift+feint_step",
+      "stats": {
+        "attack": 2.0,
+        "defense": 2.5,
+        "mobility": 3.5,
+        "control": 5.0,
+        "support": 3.0
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 16.0
+    },
+    {
+      "id": "illusionist__sharpshooter",
+      "name": "Miragem Preciso",
+      "components": [
+        "illusionist",
+        "sharpshooter"
+      ],
+      "description": "Une fintas e reposicionamento a precisão à distância; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:feint_step+aiming_arc",
+      "stats": {
+        "attack": 3.0,
+        "defense": 2.0,
+        "mobility": 4.0,
+        "control": 4.0,
+        "support": 2.0
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 15.0
+    },
+    {
+      "id": "illusionist__shapeshifter",
+      "name": "Miragem Mutável",
+      "components": [
+        "illusionist",
+        "shapeshifter"
+      ],
+      "description": "Une fintas e reposicionamento a adaptação corporal; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:feint_step+adaptive_hide",
+      "stats": {
+        "attack": 2.5,
+        "defense": 2.5,
+        "mobility": 4.5,
+        "control": 4.0,
+        "support": 2.0
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 15.5
+    },
+    {
+      "id": "controller__sharpshooter",
+      "name": "Mentalista Preciso",
+      "components": [
+        "controller",
+        "sharpshooter"
+      ],
+      "description": "Une negação de espaço a precisão à distância; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:zone_shift+aiming_arc",
+      "stats": {
+        "attack": 3.0,
+        "defense": 2.5,
+        "mobility": 2.5,
+        "control": 4.0,
+        "support": 3.0
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 15.0
+    },
+    {
+      "id": "controller__shapeshifter",
+      "name": "Mentalista Mutável",
+      "components": [
+        "controller",
+        "shapeshifter"
+      ],
+      "description": "Une negação de espaço a adaptação corporal; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:zone_shift+adaptive_hide",
+      "stats": {
+        "attack": 2.5,
+        "defense": 3.0,
+        "mobility": 3.0,
+        "control": 4.0,
+        "support": 3.0
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 15.5
+    },
+    {
+      "id": "shapeshifter__sharpshooter",
+      "name": "Predador Preciso",
+      "components": [
+        "shapeshifter",
+        "sharpshooter"
+      ],
+      "description": "Une adaptação corporal a precisão à distância; ganha recursos híbridos, mas aceita recuperação e custo maiores.",
+      "signature": "hybrid:adaptive_hide+aiming_arc",
+      "stats": {
+        "attack": 3.5,
+        "defense": 2.5,
+        "mobility": 3.5,
+        "control": 3.0,
+        "support": 2.0
+      },
+      "resource_cost_multiplier": 1.12,
+      "recovery_multiplier": 1.08,
+      "budget_total": 14.5
+    }
+  ],
+  "element_fusions": [
+    {
+      "id": "fire__water",
+      "name": "Magma profunda",
+      "components": [
+        "fire",
+        "water"
+      ],
+      "description": "Combina pressão contínua com fluxo e recuperação; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "burn",
+        "slow"
+      ],
+      "behavior": [
+        "pressão contínua",
+        "fluxo e recuperação"
+      ],
+      "color": "#aa9a98",
+      "power_multiplier": 1.075,
+      "area_multiplier": 1.045,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "earth__fire",
+      "name": "Magma",
+      "components": [
+        "earth",
+        "fire"
+      ],
+      "description": "Combina peso e interrupção com pressão contínua; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "stagger",
+        "burn"
+      ],
+      "behavior": [
+        "peso e interrupção",
+        "pressão contínua"
+      ],
+      "color": "#de8859",
+      "power_multiplier": 1.075,
+      "area_multiplier": 1.045,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "fire__wind",
+      "name": "Magma eólico",
+      "components": [
+        "fire",
+        "wind"
+      ],
+      "description": "Combina pressão contínua com alcance e reposicionamento; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "burn",
+        "push"
+      ],
+      "behavior": [
+        "pressão contínua",
+        "alcance e reposicionamento"
+      ],
+      "color": "#d4a884",
+      "power_multiplier": 1.075,
+      "area_multiplier": 1.045,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "fire__ice",
+      "name": "Magma espectral",
+      "components": [
+        "fire",
+        "ice"
+      ],
+      "description": "Combina pressão contínua com controle gradual; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "burn",
+        "slow"
+      ],
+      "behavior": [
+        "pressão contínua",
+        "controle gradual"
+      ],
+      "color": "#d4af9d",
+      "power_multiplier": 1.075,
+      "area_multiplier": 1.045,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "electricity__fire",
+      "name": "Tempestade ardente",
+      "components": [
+        "electricity",
+        "fire"
+      ],
+      "description": "Combina rajadas rápidas com pressão contínua; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "interrupt",
+        "burn"
+      ],
+      "behavior": [
+        "rajadas rápidas",
+        "pressão contínua"
+      ],
+      "color": "#faaa55",
+      "power_multiplier": 1.1,
+      "area_multiplier": 1.06,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "fire__light",
+      "name": "Magma radiante",
+      "components": [
+        "fire",
+        "light"
+      ],
+      "description": "Combina pressão contínua com clareza e proteção; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "burn",
+        "reveal"
+      ],
+      "behavior": [
+        "pressão contínua",
+        "clareza e proteção"
+      ],
+      "color": "#ffb474",
+      "power_multiplier": 1.075,
+      "area_multiplier": 1.045,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "fire__shadow",
+      "name": "Magma sombrio",
+      "components": [
+        "fire",
+        "shadow"
+      ],
+      "description": "Combina pressão contínua com fintas e evasão; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "burn",
+        "blind"
+      ],
+      "behavior": [
+        "pressão contínua",
+        "fintas e evasão"
+      ],
+      "color": "#c87682",
+      "power_multiplier": 1.075,
+      "area_multiplier": 1.045,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "fire__nature",
+      "name": "Magma viva",
+      "components": [
+        "fire",
+        "nature"
+      ],
+      "description": "Combina pressão contínua com recuperação e espaço; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "burn",
+        "root"
+      ],
+      "behavior": [
+        "pressão contínua",
+        "recuperação e espaço"
+      ],
+      "color": "#be9c5c",
+      "power_multiplier": 1.05,
+      "area_multiplier": 1.03,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "fire__metal",
+      "name": "Magma incandescente",
+      "components": [
+        "fire",
+        "metal"
+      ],
+      "description": "Combina pressão contínua com defesa e ricochete; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "burn",
+        "armor"
+      ],
+      "behavior": [
+        "pressão contínua",
+        "defesa e ricochete"
+      ],
+      "color": "#d69885",
+      "power_multiplier": 1.075,
+      "area_multiplier": 1.045,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "fire__spirit",
+      "name": "Magma etéreo",
+      "components": [
+        "fire",
+        "spirit"
+      ],
+      "description": "Combina pressão contínua com vínculos e suporte; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "burn",
+        "renew"
+      ],
+      "behavior": [
+        "pressão contínua",
+        "vínculos e suporte"
+      ],
+      "color": "#e08a96",
+      "power_multiplier": 1.075,
+      "area_multiplier": 1.045,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "fire__gravity",
+      "name": "Magma gravitacional",
+      "components": [
+        "fire",
+        "gravity"
+      ],
+      "description": "Combina pressão contínua com atração e área; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "burn",
+        "pull"
+      ],
+      "behavior": [
+        "pressão contínua",
+        "atração e área"
+      ],
+      "color": "#c68480",
+      "power_multiplier": 1.1,
+      "area_multiplier": 1.06,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "earth__water",
+      "name": "Raiz profunda",
+      "components": [
+        "earth",
+        "water"
+      ],
+      "description": "Combina peso e interrupção com fluxo e recuperação; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "stagger",
+        "slow"
+      ],
+      "behavior": [
+        "peso e interrupção",
+        "fluxo e recuperação"
+      ],
+      "color": "#88aaaa",
+      "power_multiplier": 1.05,
+      "area_multiplier": 1.03,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "water__wind",
+      "name": "Névoa",
+      "components": [
+        "water",
+        "wind"
+      ],
+      "description": "Combina fluxo e recuperação com alcance e reposicionamento; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "slow",
+        "push"
+      ],
+      "behavior": [
+        "fluxo e recuperação",
+        "alcance e reposicionamento"
+      ],
+      "color": "#7ecad4",
+      "power_multiplier": 1.05,
+      "area_multiplier": 1.03,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "ice__water",
+      "name": "Geada profunda",
+      "components": [
+        "ice",
+        "water"
+      ],
+      "description": "Combina controle gradual com fluxo e recuperação; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "slow",
+        "slow"
+      ],
+      "behavior": [
+        "controle gradual",
+        "fluxo e recuperação"
+      ],
+      "color": "#7ed1ee",
+      "power_multiplier": 1.05,
+      "area_multiplier": 1.03,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "electricity__water",
+      "name": "Tempestade profunda",
+      "components": [
+        "electricity",
+        "water"
+      ],
+      "description": "Combina rajadas rápidas com fluxo e recuperação; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "interrupt",
+        "slow"
+      ],
+      "behavior": [
+        "rajadas rápidas",
+        "fluxo e recuperação"
+      ],
+      "color": "#a4cca6",
+      "power_multiplier": 1.075,
+      "area_multiplier": 1.045,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "light__water",
+      "name": "Aurora profunda",
+      "components": [
+        "light",
+        "water"
+      ],
+      "description": "Combina clareza e proteção com fluxo e recuperação; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "reveal",
+        "slow"
+      ],
+      "behavior": [
+        "clareza e proteção",
+        "fluxo e recuperação"
+      ],
+      "color": "#aad6c4",
+      "power_multiplier": 1.05,
+      "area_multiplier": 1.03,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "shadow__water",
+      "name": "Eclipse profunda",
+      "components": [
+        "shadow",
+        "water"
+      ],
+      "description": "Combina fintas e evasão com fluxo e recuperação; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "blind",
+        "slow"
+      ],
+      "behavior": [
+        "fintas e evasão",
+        "fluxo e recuperação"
+      ],
+      "color": "#7398d2",
+      "power_multiplier": 1.05,
+      "area_multiplier": 1.03,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "nature__water",
+      "name": "Floresta profunda",
+      "components": [
+        "nature",
+        "water"
+      ],
+      "description": "Combina recuperação e espaço com fluxo e recuperação; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "root",
+        "slow"
+      ],
+      "behavior": [
+        "recuperação e espaço",
+        "fluxo e recuperação"
+      ],
+      "color": "#68bead",
+      "power_multiplier": 1.025,
+      "area_multiplier": 1.015,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "metal__water",
+      "name": "Forja profunda",
+      "components": [
+        "metal",
+        "water"
+      ],
+      "description": "Combina defesa e ricochete com fluxo e recuperação; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "armor",
+        "slow"
+      ],
+      "behavior": [
+        "defesa e ricochete",
+        "fluxo e recuperação"
+      ],
+      "color": "#80bad6",
+      "power_multiplier": 1.05,
+      "area_multiplier": 1.03,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "spirit__water",
+      "name": "Espiral profunda",
+      "components": [
+        "spirit",
+        "water"
+      ],
+      "description": "Combina vínculos e suporte com fluxo e recuperação; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "renew",
+        "slow"
+      ],
+      "behavior": [
+        "vínculos e suporte",
+        "fluxo e recuperação"
+      ],
+      "color": "#8aace6",
+      "power_multiplier": 1.05,
+      "area_multiplier": 1.03,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "gravity__water",
+      "name": "Abismo profunda",
+      "components": [
+        "gravity",
+        "water"
+      ],
+      "description": "Combina atração e área com fluxo e recuperação; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "pull",
+        "slow"
+      ],
+      "behavior": [
+        "atração e área",
+        "fluxo e recuperação"
+      ],
+      "color": "#70a6d0",
+      "power_multiplier": 1.075,
+      "area_multiplier": 1.045,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "earth__wind",
+      "name": "Raiz eólico",
+      "components": [
+        "earth",
+        "wind"
+      ],
+      "description": "Combina peso e interrupção com alcance e reposicionamento; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "stagger",
+        "push"
+      ],
+      "behavior": [
+        "peso e interrupção",
+        "alcance e reposicionamento"
+      ],
+      "color": "#b3b896",
+      "power_multiplier": 1.05,
+      "area_multiplier": 1.03,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "earth__ice",
+      "name": "Raiz espectral",
+      "components": [
+        "earth",
+        "ice"
+      ],
+      "description": "Combina peso e interrupção com controle gradual; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "stagger",
+        "slow"
+      ],
+      "behavior": [
+        "peso e interrupção",
+        "controle gradual"
+      ],
+      "color": "#b2bfaf",
+      "power_multiplier": 1.05,
+      "area_multiplier": 1.03,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "earth__electricity",
+      "name": "Raiz voltaica",
+      "components": [
+        "earth",
+        "electricity"
+      ],
+      "description": "Combina peso e interrupção com rajadas rápidas; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "stagger",
+        "interrupt"
+      ],
+      "behavior": [
+        "peso e interrupção",
+        "rajadas rápidas"
+      ],
+      "color": "#d9ba67",
+      "power_multiplier": 1.075,
+      "area_multiplier": 1.045,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "earth__light",
+      "name": "Raiz radiante",
+      "components": [
+        "earth",
+        "light"
+      ],
+      "description": "Combina peso e interrupção com clareza e proteção; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "stagger",
+        "reveal"
+      ],
+      "behavior": [
+        "peso e interrupção",
+        "clareza e proteção"
+      ],
+      "color": "#dec486",
+      "power_multiplier": 1.05,
+      "area_multiplier": 1.03,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "earth__shadow",
+      "name": "Raiz sombrio",
+      "components": [
+        "earth",
+        "shadow"
+      ],
+      "description": "Combina peso e interrupção com fintas e evasão; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "stagger",
+        "blind"
+      ],
+      "behavior": [
+        "peso e interrupção",
+        "fintas e evasão"
+      ],
+      "color": "#a88694",
+      "power_multiplier": 1.05,
+      "area_multiplier": 1.03,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "earth__nature",
+      "name": "Raiz viva",
+      "components": [
+        "earth",
+        "nature"
+      ],
+      "description": "Combina peso e interrupção com recuperação e espaço; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "stagger",
+        "root"
+      ],
+      "behavior": [
+        "peso e interrupção",
+        "recuperação e espaço"
+      ],
+      "color": "#9dac6e",
+      "power_multiplier": 1.025,
+      "area_multiplier": 1.015,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "earth__metal",
+      "name": "Raiz incandescente",
+      "components": [
+        "earth",
+        "metal"
+      ],
+      "description": "Combina peso e interrupção com defesa e ricochete; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "stagger",
+        "armor"
+      ],
+      "behavior": [
+        "peso e interrupção",
+        "defesa e ricochete"
+      ],
+      "color": "#b5a897",
+      "power_multiplier": 1.05,
+      "area_multiplier": 1.03,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "earth__spirit",
+      "name": "Raiz etéreo",
+      "components": [
+        "earth",
+        "spirit"
+      ],
+      "description": "Combina peso e interrupção com vínculos e suporte; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "stagger",
+        "renew"
+      ],
+      "behavior": [
+        "peso e interrupção",
+        "vínculos e suporte"
+      ],
+      "color": "#bf9aa8",
+      "power_multiplier": 1.05,
+      "area_multiplier": 1.03,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "earth__gravity",
+      "name": "Raiz gravitacional",
+      "components": [
+        "earth",
+        "gravity"
+      ],
+      "description": "Combina peso e interrupção com atração e área; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "stagger",
+        "pull"
+      ],
+      "behavior": [
+        "peso e interrupção",
+        "atração e área"
+      ],
+      "color": "#a59492",
+      "power_multiplier": 1.075,
+      "area_multiplier": 1.045,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "ice__wind",
+      "name": "Geada eólico",
+      "components": [
+        "ice",
+        "wind"
+      ],
+      "description": "Combina controle gradual com alcance e reposicionamento; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "slow",
+        "push"
+      ],
+      "behavior": [
+        "controle gradual",
+        "alcance e reposicionamento"
+      ],
+      "color": "#a8deda",
+      "power_multiplier": 1.05,
+      "area_multiplier": 1.03,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "electricity__wind",
+      "name": "Tempestade eólico",
+      "components": [
+        "electricity",
+        "wind"
+      ],
+      "description": "Combina rajadas rápidas com alcance e reposicionamento; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "interrupt",
+        "push"
+      ],
+      "behavior": [
+        "rajadas rápidas",
+        "alcance e reposicionamento"
+      ],
+      "color": "#cfda92",
+      "power_multiplier": 1.075,
+      "area_multiplier": 1.045,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "light__wind",
+      "name": "Aurora eólico",
+      "components": [
+        "light",
+        "wind"
+      ],
+      "description": "Combina clareza e proteção com alcance e reposicionamento; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "reveal",
+        "push"
+      ],
+      "behavior": [
+        "clareza e proteção",
+        "alcance e reposicionamento"
+      ],
+      "color": "#d4e4b1",
+      "power_multiplier": 1.05,
+      "area_multiplier": 1.03,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "shadow__wind",
+      "name": "Eclipse eólico",
+      "components": [
+        "shadow",
+        "wind"
+      ],
+      "description": "Combina fintas e evasão com alcance e reposicionamento; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "blind",
+        "push"
+      ],
+      "behavior": [
+        "fintas e evasão",
+        "alcance e reposicionamento"
+      ],
+      "color": "#9ea6bf",
+      "power_multiplier": 1.05,
+      "area_multiplier": 1.03,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "nature__wind",
+      "name": "Floresta eólico",
+      "components": [
+        "nature",
+        "wind"
+      ],
+      "description": "Combina recuperação e espaço com alcance e reposicionamento; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "root",
+        "push"
+      ],
+      "behavior": [
+        "recuperação e espaço",
+        "alcance e reposicionamento"
+      ],
+      "color": "#93cb9a",
+      "power_multiplier": 1.025,
+      "area_multiplier": 1.015,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "metal__wind",
+      "name": "Forja eólico",
+      "components": [
+        "metal",
+        "wind"
+      ],
+      "description": "Combina defesa e ricochete com alcance e reposicionamento; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "armor",
+        "push"
+      ],
+      "behavior": [
+        "defesa e ricochete",
+        "alcance e reposicionamento"
+      ],
+      "color": "#abc8c2",
+      "power_multiplier": 1.05,
+      "area_multiplier": 1.03,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "spirit__wind",
+      "name": "Espiral eólico",
+      "components": [
+        "spirit",
+        "wind"
+      ],
+      "description": "Combina vínculos e suporte com alcance e reposicionamento; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "renew",
+        "push"
+      ],
+      "behavior": [
+        "vínculos e suporte",
+        "alcance e reposicionamento"
+      ],
+      "color": "#b5b9d3",
+      "power_multiplier": 1.05,
+      "area_multiplier": 1.03,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "gravity__wind",
+      "name": "Abismo eólico",
+      "components": [
+        "gravity",
+        "wind"
+      ],
+      "description": "Combina atração e área com alcance e reposicionamento; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "pull",
+        "push"
+      ],
+      "behavior": [
+        "atração e área",
+        "alcance e reposicionamento"
+      ],
+      "color": "#9bb4bc",
+      "power_multiplier": 1.075,
+      "area_multiplier": 1.045,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "electricity__ice",
+      "name": "Tempestade espectral",
+      "components": [
+        "electricity",
+        "ice"
+      ],
+      "description": "Combina rajadas rápidas com controle gradual; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "interrupt",
+        "slow"
+      ],
+      "behavior": [
+        "rajadas rápidas",
+        "controle gradual"
+      ],
+      "color": "#cee1ab",
+      "power_multiplier": 1.075,
+      "area_multiplier": 1.045,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "ice__light",
+      "name": "Geada radiante",
+      "components": [
+        "ice",
+        "light"
+      ],
+      "description": "Combina controle gradual com clareza e proteção; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "slow",
+        "reveal"
+      ],
+      "behavior": [
+        "controle gradual",
+        "clareza e proteção"
+      ],
+      "color": "#d4ebca",
+      "power_multiplier": 1.05,
+      "area_multiplier": 1.03,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "ice__shadow",
+      "name": "Geada sombrio",
+      "components": [
+        "ice",
+        "shadow"
+      ],
+      "description": "Combina controle gradual com fintas e evasão; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "slow",
+        "blind"
+      ],
+      "behavior": [
+        "controle gradual",
+        "fintas e evasão"
+      ],
+      "color": "#9daed8",
+      "power_multiplier": 1.05,
+      "area_multiplier": 1.03,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "ice__nature",
+      "name": "Geada viva",
+      "components": [
+        "ice",
+        "nature"
+      ],
+      "description": "Combina controle gradual com recuperação e espaço; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "slow",
+        "root"
+      ],
+      "behavior": [
+        "controle gradual",
+        "recuperação e espaço"
+      ],
+      "color": "#92d2b2",
+      "power_multiplier": 1.025,
+      "area_multiplier": 1.015,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "ice__metal",
+      "name": "Geada incandescente",
+      "components": [
+        "ice",
+        "metal"
+      ],
+      "description": "Combina controle gradual com defesa e ricochete; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "slow",
+        "armor"
+      ],
+      "behavior": [
+        "controle gradual",
+        "defesa e ricochete"
+      ],
+      "color": "#aad0db",
+      "power_multiplier": 1.05,
+      "area_multiplier": 1.03,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "ice__spirit",
+      "name": "Geada etéreo",
+      "components": [
+        "ice",
+        "spirit"
+      ],
+      "description": "Combina controle gradual com vínculos e suporte; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "slow",
+        "renew"
+      ],
+      "behavior": [
+        "controle gradual",
+        "vínculos e suporte"
+      ],
+      "color": "#b4c0ec",
+      "power_multiplier": 1.05,
+      "area_multiplier": 1.03,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "gravity__ice",
+      "name": "Abismo espectral",
+      "components": [
+        "gravity",
+        "ice"
+      ],
+      "description": "Combina atração e área com controle gradual; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "pull",
+        "slow"
+      ],
+      "behavior": [
+        "atração e área",
+        "controle gradual"
+      ],
+      "color": "#9abbd6",
+      "power_multiplier": 1.075,
+      "area_multiplier": 1.045,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "electricity__light",
+      "name": "Tempestade radiante",
+      "components": [
+        "electricity",
+        "light"
+      ],
+      "description": "Combina rajadas rápidas com clareza e proteção; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "interrupt",
+        "reveal"
+      ],
+      "behavior": [
+        "rajadas rápidas",
+        "clareza e proteção"
+      ],
+      "color": "#fae682",
+      "power_multiplier": 1.075,
+      "area_multiplier": 1.045,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "electricity__shadow",
+      "name": "Tempestade sombrio",
+      "components": [
+        "electricity",
+        "shadow"
+      ],
+      "description": "Combina rajadas rápidas com fintas e evasão; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "interrupt",
+        "blind"
+      ],
+      "behavior": [
+        "rajadas rápidas",
+        "fintas e evasão"
+      ],
+      "color": "#c4a890",
+      "power_multiplier": 1.075,
+      "area_multiplier": 1.045,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "electricity__nature",
+      "name": "Tempestade viva",
+      "components": [
+        "electricity",
+        "nature"
+      ],
+      "description": "Combina rajadas rápidas com recuperação e espaço; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "interrupt",
+        "root"
+      ],
+      "behavior": [
+        "rajadas rápidas",
+        "recuperação e espaço"
+      ],
+      "color": "#b9ce6a",
+      "power_multiplier": 1.05,
+      "area_multiplier": 1.03,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "electricity__metal",
+      "name": "Tempestade incandescente",
+      "components": [
+        "electricity",
+        "metal"
+      ],
+      "description": "Combina rajadas rápidas com defesa e ricochete; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "interrupt",
+        "armor"
+      ],
+      "behavior": [
+        "rajadas rápidas",
+        "defesa e ricochete"
+      ],
+      "color": "#d1ca93",
+      "power_multiplier": 1.075,
+      "area_multiplier": 1.045,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "electricity__spirit",
+      "name": "Tempestade etéreo",
+      "components": [
+        "electricity",
+        "spirit"
+      ],
+      "description": "Combina rajadas rápidas com vínculos e suporte; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "interrupt",
+        "renew"
+      ],
+      "behavior": [
+        "rajadas rápidas",
+        "vínculos e suporte"
+      ],
+      "color": "#dbbca4",
+      "power_multiplier": 1.075,
+      "area_multiplier": 1.045,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "electricity__gravity",
+      "name": "Tempestade gravitacional",
+      "components": [
+        "electricity",
+        "gravity"
+      ],
+      "description": "Combina rajadas rápidas com atração e área; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "interrupt",
+        "pull"
+      ],
+      "behavior": [
+        "rajadas rápidas",
+        "atração e área"
+      ],
+      "color": "#c1b68e",
+      "power_multiplier": 1.1,
+      "area_multiplier": 1.06,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "light__shadow",
+      "name": "Aurora sombrio",
+      "components": [
+        "light",
+        "shadow"
+      ],
+      "description": "Combina clareza e proteção com fintas e evasão; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "reveal",
+        "blind"
+      ],
+      "behavior": [
+        "clareza e proteção",
+        "fintas e evasão"
+      ],
+      "color": "#c8b2af",
+      "power_multiplier": 1.05,
+      "area_multiplier": 1.03,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "light__nature",
+      "name": "Aurora viva",
+      "components": [
+        "light",
+        "nature"
+      ],
+      "description": "Combina clareza e proteção com recuperação e espaço; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "reveal",
+        "root"
+      ],
+      "behavior": [
+        "clareza e proteção",
+        "recuperação e espaço"
+      ],
+      "color": "#bed88a",
+      "power_multiplier": 1.025,
+      "area_multiplier": 1.015,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "light__metal",
+      "name": "Aurora incandescente",
+      "components": [
+        "light",
+        "metal"
+      ],
+      "description": "Combina clareza e proteção com defesa e ricochete; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "reveal",
+        "armor"
+      ],
+      "behavior": [
+        "clareza e proteção",
+        "defesa e ricochete"
+      ],
+      "color": "#d6d4b2",
+      "power_multiplier": 1.05,
+      "area_multiplier": 1.03,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "light__spirit",
+      "name": "Aurora etéreo",
+      "components": [
+        "light",
+        "spirit"
+      ],
+      "description": "Combina clareza e proteção com vínculos e suporte; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "reveal",
+        "renew"
+      ],
+      "behavior": [
+        "clareza e proteção",
+        "vínculos e suporte"
+      ],
+      "color": "#e0c6c3",
+      "power_multiplier": 1.05,
+      "area_multiplier": 1.03,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "gravity__light",
+      "name": "Abismo radiante",
+      "components": [
+        "gravity",
+        "light"
+      ],
+      "description": "Combina atração e área com clareza e proteção; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "pull",
+        "reveal"
+      ],
+      "behavior": [
+        "atração e área",
+        "clareza e proteção"
+      ],
+      "color": "#c6c0ac",
+      "power_multiplier": 1.075,
+      "area_multiplier": 1.045,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "nature__shadow",
+      "name": "Floresta sombrio",
+      "components": [
+        "nature",
+        "shadow"
+      ],
+      "description": "Combina recuperação e espaço com fintas e evasão; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "root",
+        "blind"
+      ],
+      "behavior": [
+        "recuperação e espaço",
+        "fintas e evasão"
+      ],
+      "color": "#889a98",
+      "power_multiplier": 1.025,
+      "area_multiplier": 1.015,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "metal__shadow",
+      "name": "Forja sombrio",
+      "components": [
+        "metal",
+        "shadow"
+      ],
+      "description": "Combina defesa e ricochete com fintas e evasão; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "armor",
+        "blind"
+      ],
+      "behavior": [
+        "defesa e ricochete",
+        "fintas e evasão"
+      ],
+      "color": "#a097c0",
+      "power_multiplier": 1.05,
+      "area_multiplier": 1.03,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "shadow__spirit",
+      "name": "Eclipse etéreo",
+      "components": [
+        "shadow",
+        "spirit"
+      ],
+      "description": "Combina fintas e evasão com vínculos e suporte; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "blind",
+        "renew"
+      ],
+      "behavior": [
+        "fintas e evasão",
+        "vínculos e suporte"
+      ],
+      "color": "#aa88d1",
+      "power_multiplier": 1.05,
+      "area_multiplier": 1.03,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "gravity__shadow",
+      "name": "Abismo sombrio",
+      "components": [
+        "gravity",
+        "shadow"
+      ],
+      "description": "Combina atração e área com fintas e evasão; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "pull",
+        "blind"
+      ],
+      "behavior": [
+        "atração e área",
+        "fintas e evasão"
+      ],
+      "color": "#9082ba",
+      "power_multiplier": 1.075,
+      "area_multiplier": 1.045,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "metal__nature",
+      "name": "Forja viva",
+      "components": [
+        "metal",
+        "nature"
+      ],
+      "description": "Combina defesa e ricochete com recuperação e espaço; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "armor",
+        "root"
+      ],
+      "behavior": [
+        "defesa e ricochete",
+        "recuperação e espaço"
+      ],
+      "color": "#95bc9a",
+      "power_multiplier": 1.025,
+      "area_multiplier": 1.015,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "nature__spirit",
+      "name": "Floresta etéreo",
+      "components": [
+        "nature",
+        "spirit"
+      ],
+      "description": "Combina recuperação e espaço com vínculos e suporte; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "root",
+        "renew"
+      ],
+      "behavior": [
+        "recuperação e espaço",
+        "vínculos e suporte"
+      ],
+      "color": "#9fadac",
+      "power_multiplier": 1.025,
+      "area_multiplier": 1.015,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "gravity__nature",
+      "name": "Abismo viva",
+      "components": [
+        "gravity",
+        "nature"
+      ],
+      "description": "Combina atração e área com recuperação e espaço; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "pull",
+        "root"
+      ],
+      "behavior": [
+        "atração e área",
+        "recuperação e espaço"
+      ],
+      "color": "#85a895",
+      "power_multiplier": 1.05,
+      "area_multiplier": 1.03,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "metal__spirit",
+      "name": "Forja etéreo",
+      "components": [
+        "metal",
+        "spirit"
+      ],
+      "description": "Combina defesa e ricochete com vínculos e suporte; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "armor",
+        "renew"
+      ],
+      "behavior": [
+        "defesa e ricochete",
+        "vínculos e suporte"
+      ],
+      "color": "#b7aad4",
+      "power_multiplier": 1.05,
+      "area_multiplier": 1.03,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "gravity__metal",
+      "name": "Abismo incandescente",
+      "components": [
+        "gravity",
+        "metal"
+      ],
+      "description": "Combina atração e área com defesa e ricochete; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "pull",
+        "armor"
+      ],
+      "behavior": [
+        "atração e área",
+        "defesa e ricochete"
+      ],
+      "color": "#9da4be",
+      "power_multiplier": 1.075,
+      "area_multiplier": 1.045,
+      "resource_cost_multiplier": 1.15
+    },
+    {
+      "id": "gravity__spirit",
+      "name": "Abismo etéreo",
+      "components": [
+        "gravity",
+        "spirit"
+      ],
+      "description": "Combina atração e área com vínculos e suporte; aplica os dois efeitos sob um orçamento de poder compartilhado.",
+      "status_effects": [
+        "pull",
+        "renew"
+      ],
+      "behavior": [
+        "atração e área",
+        "vínculos e suporte"
+      ],
+      "color": "#a796ce",
+      "power_multiplier": 1.075,
+      "area_multiplier": 1.045,
+      "resource_cost_multiplier": 1.15
+    }
+  ]
+}

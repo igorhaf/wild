@@ -23,7 +23,7 @@ func _run() -> void:
 	select_key.keycode = KEY_Q
 	select_key.pressed = true
 	arena._unhandled_input(select_key)
-	assert(arena.player_species_index == 1 and arena.player_title_label.text == arena.PLAYER_TITLES[1], "Q should select the next creature and update HUD")
+	assert(arena.player_species_index == 1 and arena.player_title_label.text == arena.arena_roster[1].title, "Q should select the next creature and update HUD")
 	for _index in range(3):
 		arena._cycle_player_creature()
 	assert(arena.player_species_index == 0, "roster should cycle through all four creatures")
@@ -72,16 +72,52 @@ func _run() -> void:
 	arena.player_facing = 1.0
 	arena.player_attack_cd = 0.0
 	arena._player_attack()
-	assert(arena.rival_hp == 87.0, "melee strike should deal 13 damage")
+	var expected_melee: float = float(arena._current_fighter().base_damage) * arena._class_attack_multiplier()
+	assert(is_equal_approx(arena.rival_hp, 100.0 - expected_melee), "melee strike should use roster damage and class attack rating")
 	assert(arena.player_attack_cd > 0.0, "melee strike should start cooldown")
 	assert(arena.rival_hit_flash > 0.0, "rival should show damage feedback")
 	arena._update_fighter_animation(arena.rival, arena.rival_sprite, 0.016, 1.7)
 	assert(arena.rival_animation_state == 4, "rival should enter its hit state")
 
-	# Solar Burst deals its own damage and enters cooldown.
+	# Element Burst deals roster damage with class and element modifiers.
+	var hp_before_special: float = arena.rival_hp
+	var expected_special: float = float(arena._current_fighter().special_damage) * arena._class_attack_multiplier() * arena._active_element_power_multiplier()
 	arena._player_special()
-	assert(arena.rival_hp == 63.0, "Solar Burst should deal 24 damage in range")
+	assert(is_equal_approx(arena.rival_hp, hp_before_special - expected_special), "Element Burst should apply class and element modifiers")
 	assert(arena.special_cd == 4.0, "Solar Burst should start cooldown")
+
+	# F/G enable the fox's class and Magma fusions, including both elemental effects.
+	arena.class_fused = false
+	arena.element_fused = false
+	var fuse_class := InputEventKey.new()
+	fuse_class.keycode = KEY_F
+	fuse_class.pressed = true
+	arena._unhandled_input(fuse_class)
+	var fuse_element := InputEventKey.new()
+	fuse_element.keycode = KEY_G
+	fuse_element.pressed = true
+	arena._unhandled_input(fuse_element)
+	assert(arena.class_fused and arena.element_fused, "F and G should activate class and element fusions")
+	assert("Vanguarda" in arena._active_class_name() and arena._active_element_name() == "Magma", "Fox fusion names should match generated content")
+	arena.rival_hp = 100.0
+	arena.player.position = Vector2(300.0, 270.0)
+	arena.rival.position = Vector2(370.0, 270.0)
+	arena.special_cd = 0.0
+	arena._player_special()
+	assert(arena.rival_status_timers.has("burn") and arena.rival_status_timers.has("stagger"), "Magma should apply burn and stagger")
+	assert(arena.special_cd > 4.0, "class fusion should increase recovery cost")
+	var badger_index := 1
+	arena.player_species_index = badger_index
+	arena.class_fused = false
+	arena.element_fused = true
+	assert(arena._active_element_name() == "Névoa", "Badger should expose its Water and Wind fusion")
+	arena.rival_status_timers.clear()
+	arena.player.position = Vector2(300.0, 270.0)
+	arena.rival.position = Vector2(370.0, 270.0)
+	arena.special_cd = 0.0
+	arena._player_special()
+	assert(arena.rival_status_timers.has("slow"), "Water fusion should apply slow")
+	assert(arena.rival.position.x > 370.0, "Wind fusion should push the rival away from the player")
 
 	arena.rival_hp = 0.0
 	arena._update_fighter_animation(arena.rival, arena.rival_sprite, 0.016, 1.7)
@@ -92,7 +128,7 @@ func _run() -> void:
 	assert(not arena.ended and arena.player_hp == 100.0 and arena.rival_hp == 100.0, "rematch should restore the arena")
 	arena._update_fighter_animation(arena.rival, arena.rival_sprite, 0.016, 1.7)
 	assert(arena.rival_animation_state != 5, "rematch should restore an active animation state")
-	print("arena_smoke: PASS (roster, AI attacks, dash immunity, hitboxes, idle/move/attack/dash/hit/KO states, rematch)")
+	print("arena_smoke: PASS (roster, data-driven combat, fusions, elemental statuses, AI, dash immunity, hitboxes, animation states, rematch)")
 	arena.queue_free()
 	await process_frame
 	await create_timer(0.25).timeout

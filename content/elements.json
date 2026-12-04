@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "content_version": "0.1.0",
+  "elements": [
+    {"id":"fire","name":"Fogo","color":"#ff7847","power":4,"status":"burn","status_name":"Queimadura","behavior":"pressão contínua","fusion_prefix":"Magma","fusion_suffix":"ardente"},
+    {"id":"water","name":"Água","color":"#54bce8","power":3,"status":"slow","status_name":"Lentidão","behavior":"fluxo e recuperação","fusion_prefix":"Maré","fusion_suffix":"profunda"},
+    {"id":"earth","name":"Terra","color":"#bd986b","power":3,"status":"stagger","status_name":"Desequilíbrio","behavior":"peso e interrupção","fusion_prefix":"Raiz","fusion_suffix":"ancestral"},
+    {"id":"wind","name":"Vento","color":"#a9d7c1","power":3,"status":"push","status_name":"Empurrão","behavior":"alcance e reposicionamento","fusion_prefix":"Vórtice","fusion_suffix":"eólico"},
+    {"id":"ice","name":"Gelo","color":"#a8e6f3","power":3,"status":"slow","status_name":"Lentidão","behavior":"controle gradual","fusion_prefix":"Geada","fusion_suffix":"espectral"},
+    {"id":"electricity","name":"Eletricidade","color":"#f5dc63","power":4,"status":"interrupt","status_name":"Interrupção","behavior":"rajadas rápidas","fusion_prefix":"Tempestade","fusion_suffix":"voltaica"},
+    {"id":"light","name":"Luz","color":"#fff0a1","power":3,"status":"reveal","status_name":"Revelação","behavior":"clareza e proteção","fusion_prefix":"Aurora","fusion_suffix":"radiante"},
+    {"id":"shadow","name":"Sombra","color":"#9275bd","power":3,"status":"blind","status_name":"Ofuscamento","behavior":"fintas e evasão","fusion_prefix":"Eclipse","fusion_suffix":"sombrio"},
+    {"id":"nature","name":"Natureza","color":"#7dbf72","power":2,"status":"root","status_name":"Enraizamento","behavior":"recuperação e espaço","fusion_prefix":"Floresta","fusion_suffix":"viva"},
+    {"id":"metal","name":"Metal","color":"#adb9c3","power":3,"status":"armor","status_name":"Armadura","behavior":"defesa e ricochete","fusion_prefix":"Forja","fusion_suffix":"incandescente"},
+    {"id":"spirit","name":"Espírito","color":"#c19be5","power":3,"status":"renew","status_name":"Renovação","behavior":"vínculos e suporte","fusion_prefix":"Espiral","fusion_suffix":"etéreo"},
+    {"id":"gravity","name":"Gravidade","color":"#8d90b8","power":4,"status":"pull","status_name":"Atração","behavior":"atração e área","fusion_prefix":"Abismo","fusion_suffix":"gravitacional"}
+  ]
+}

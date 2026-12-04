@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""Validate versioned combat content and the complete two-way fusion matrix."""
+
+import hashlib
+import itertools
+import json
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def read(relative: str) -> dict:
+    return json.loads((ROOT / relative).read_text())
+
+
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def expected_pairs(items: list[dict]) -> set[str]:
+    ids = sorted(item["id"] for item in items)
+    return {f"{a}__{b}" for a, b in itertools.combinations(ids, 2)}
+
+
+def validate_unique_ids(items: list[dict], label: str) -> None:
+    ids = [item["id"] for item in items]
+    assert len(ids) == len(set(ids)), f"duplicate {label} ids"
+
+
+def main() -> None:
+    class_data = read("content/classes.json")
+    element_data = read("content/elements.json")
+    roster_data = read("content/arena_roster.json")
+    fusion_data = read("content/fusions.generated.json")
+    classes, elements = class_data["classes"], element_data["elements"]
+    class_fusions, element_fusions = fusion_data["class_fusions"], fusion_data["element_fusions"]
+    validate_unique_ids(classes, "class")
+    validate_unique_ids(elements, "element")
+    assert len(classes) == 12, "the specified 12 base classes must be present"
+    assert len(elements) == 12, "the specified 12 base elements must be present"
+    for field in ("name", "role", "signature", "constraint"):
+        values = [item[field] for item in classes]
+        assert all(values) and len(values) == len(set(values)), f"class {field} values must be present and unique"
+    for item in classes:
+        assert set(item["stats"]) == {"attack", "defense", "mobility", "control", "support"}
+        assert all(1 <= value <= 5 for value in item["stats"].values())
+    assert len(class_fusions) == len(element_fusions) == 66, "each unordered pair must have a fusion"
+    assert {fusion["id"] for fusion in class_fusions} == expected_pairs(classes), "class fusion matrix is incomplete"
+    assert {fusion["id"] for fusion in element_fusions} == expected_pairs(elements), "element fusion matrix is incomplete"
+    assert len({fusion["name"] for fusion in class_fusions}) == 66, "class fusion names must be unique"
+    assert len({fusion["name"] for fusion in element_fusions}) == 66, "element fusion names must be unique"
+    for fusion in class_fusions:
+        assert fusion["resource_cost_multiplier"] > 1.0 and fusion["recovery_multiplier"] > 1.0
+        assert all(1.0 <= value <= 5.0 for value in fusion["stats"].values())
+    for fusion in element_fusions:
+        assert len(fusion["status_effects"]) == 2
+        assert 0.9 <= fusion["power_multiplier"] <= 1.2
+        assert fusion["resource_cost_multiplier"] > 1.0
+
+    class_ids = {item["id"] for item in classes}
+    element_ids = {item["id"] for item in elements}
+    assert len(roster_data["fighters"]) == 4
+    evolution_ids = {evolution["id"] for evolution in roster_data["evolutions"]}
+    assert len(evolution_ids) == len(roster_data["evolutions"]), "evolution ids must be unique"
+    for fighter in roster_data["fighters"]:
+        assert fighter["class_id"] in class_ids and fighter["class_partner_id"] in class_ids
+        assert fighter["element_id"] in element_ids and fighter["element_partner_id"] in element_ids
+        assert fighter["class_id"] != fighter["class_partner_id"]
+        assert fighter["element_id"] != fighter["element_partner_id"]
+        assert (ROOT / fighter["texture"].removeprefix("res://")).is_file()
+        assert fighter["evolution_id"] in evolution_ids, "fighter evolution must reference a defined evolution"
+    assert len(roster_data["evolutions"]) >= 2
+
+    assert fusion_data["generator_sha256"] == sha256(ROOT / "tools/generate_fusions.py")
+    assert fusion_data["sources"]["classes.json"] == sha256(ROOT / "content/classes.json")
+    assert fusion_data["sources"]["elements.json"] == sha256(ROOT / "content/elements.json")
+    print("validate_content: PASS (12 classes, 12 elements, 66 class fusions, 66 elemental fusions, four roster entries)")
+
+
+if __name__ == "__main__":
+    main()

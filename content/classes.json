@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "content_version": "0.1.0",
+  "classes": [
+    {"id":"warrior","name":"Guerreiro","role":"pressão próxima","signature":"combo_impact","constraint":"alcance curto","stats":{"attack":5,"defense":3,"mobility":3,"control":2,"support":1},"fusion_prefix":"Lâmina","fusion_suffix":"Vermelha"},
+    {"id":"guardian","name":"Guardião","role":"proteção e interrupção","signature":"guard_counter","constraint":"recuperação lenta","stats":{"attack":2,"defense":5,"mobility":2,"control":4,"support":3},"fusion_prefix":"Bastião","fusion_suffix":"Vivo"},
+    {"id":"assassin","name":"Assassino","role":"mobilidade e punição","signature":"precision_mark","constraint":"baixa resistência","stats":{"attack":5,"defense":1,"mobility":5,"control":3,"support":1},"fusion_prefix":"Sombra","fusion_suffix":"Ligeira"},
+    {"id":"elementalist","name":"Elementalista","role":"controle de área elemental","signature":"elemental_wave","constraint":"alto custo de energia","stats":{"attack":4,"defense":2,"mobility":3,"control":5,"support":2},"fusion_prefix":"Arcanista","fusion_suffix":"Prismático"},
+    {"id":"mystic","name":"Místico","role":"adaptação e leitura","signature":"attunement","constraint":"preparação visível","stats":{"attack":3,"defense":3,"mobility":3,"control":4,"support":4},"fusion_prefix":"Oráculo","fusion_suffix":"Ancestral"},
+    {"id":"healer","name":"Curandeiro","role":"recuperação e mitigação","signature":"renewal_pulse","constraint":"pressão ofensiva baixa","stats":{"attack":1,"defense":4,"mobility":2,"control":3,"support":5},"fusion_prefix":"Amparo","fusion_suffix":"da Aurora"},
+    {"id":"summoner","name":"Invocador","role":"apoio por companheiros","signature":"companion_echo","constraint":"efeito reduzido sem espaço","stats":{"attack":3,"defense":2,"mobility":2,"control":4,"support":5},"fusion_prefix":"Condutor","fusion_suffix":"Companheiro"},
+    {"id":"berserker","name":"Berserker","role":"pressão crescente","signature":"momentum_rush","constraint":"defesa baixa após investir","stats":{"attack":5,"defense":2,"mobility":4,"control":2,"support":1},"fusion_prefix":"Fúria","fusion_suffix":"Inquebrável"},
+    {"id":"illusionist","name":"Ilusionista","role":"fintas e reposicionamento","signature":"feint_step","constraint":"ataques diretos fracos","stats":{"attack":2,"defense":2,"mobility":5,"control":5,"support":2},"fusion_prefix":"Miragem","fusion_suffix":"Velada"},
+    {"id":"controller","name":"Manipulador","role":"negação de espaço","signature":"zone_shift","constraint":"fraco sob pressão próxima","stats":{"attack":2,"defense":3,"mobility":2,"control":5,"support":4},"fusion_prefix":"Mentalista","fusion_suffix":"de Marés"},
+    {"id":"sharpshooter","name":"Atirador","role":"precisão à distância","signature":"aiming_arc","constraint":"precisa de espaço","stats":{"attack":4,"defense":2,"mobility":3,"control":3,"support":2},"fusion_prefix":"Artilheiro","fusion_suffix":"Preciso"},
+    {"id":"shapeshifter","name":"Metamorfo","role":"adaptação corporal","signature":"adaptive_hide","constraint":"mudanças têm recarga","stats":{"attack":3,"defense":3,"mobility":4,"control":3,"support":2},"fusion_prefix":"Predador","fusion_suffix":"Mutável"}
+  ]
+}

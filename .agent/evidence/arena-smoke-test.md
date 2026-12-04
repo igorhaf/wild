@@ -39,5 +39,13 @@ As imagens confirmam legibilidade do HUD e silhuetas distintas nos três tamanho
 - O encerramento imediato usado pelo modo de captura de vídeo escreve um aviso de stream de áudio ainda referenciado. O smoke test, que libera os players e aguarda a mistura de áudio, encerra limpo; o aviso da captura não é tratado como prova de limpeza de shutdown normal.
 - Um erro transitório de sintaxe ocorreu ao inserir o atalho de seleção; após correção, `make test` passou integralmente.
 - A injeção sintética de tecla não ativou movimento no modo headless; o teste passou a controlar o estado de movimento da simulação.
-- As animações são transforms procedurais sobre sprites únicos. Frames desenhados, colisores de física, progressão, classes, evoluções e fusões continuam pendentes.
+- As animações são transforms procedurais sobre sprites únicos. Frames desenhados, colisores de física, progressão e evolução jogáveis continuam pendentes; catálogos e efeitos representativos de classe/elemento foram integrados no complemento abaixo.
 - Gate 01 continua em progresso até validar builds reproduzíveis num ambiente limpo; Gate 02 está em progresso. Nenhum outro gate foi aprovado.
+
+## Complemento — catálogo e efeitos de fusão (2026-12-03)
+
+- `make test` passou após integração dos catálogos: importação Godot, `arena_smoke`, validação de ativos e validação de conteúdo.
+- O smoke test verifica seleção, ataque escalado pelos atributos de classe/elemento, ativação F/G, nomes de fusão, custo/recuperação da fusão de classe, efeitos Magma (queimadura e desequilíbrio) e Névoa (lentidão e empurrão), IA, esquiva, colisores, animações e revanche.
+- `tools/validate_content.py` confirmou 12 classes, 12 elementos, 66 fusões de classes, 66 fusões elementais e quatro perfis de arena.
+- Captura de jogo executada no Godot/OpenGL a 1280×720 e inspecionada: `.agent/evidence/arena-content-1280x720.png` (SHA-256 `fd6c2c7cd39a334dac9f7b7012853a50055dd6c7e029760ec9afe4d2948791a3`). A composição do HUD está legível; a imagem confirma a estética de protótipo, não o padrão final requerido.
+- Catálogo completo não equivale a mecânicas completas: apenas efeitos ligados às combinações do elenco e dois conjuntos representativos estão demonstrados. Evoluções jogáveis, exploração e balanceamento seguem pendentes.

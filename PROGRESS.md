@@ -12,3 +12,7 @@
 - Máquina de estados visuais adicionada e coberta pelo teste: idle, movimento, ataque, esquiva, hit e nocaute, incluindo retorno a estado ativo na revanche. Os estados atuais transformam um único sprite, ainda sem spritesheets de animação.
 - Capturas reais renderizadas em 960×540, 1280×720 e 1920×1080 e inspecionadas; evidências em `.agent/evidence/`.
 - O Goal geral continua ativo. GATE-01 ainda exige pipeline de build realmente reproduzível; GATE-02 e os demais permanecem em progresso.
+- Catálogos de combate em JSON agora contêm 12 classes, 12 elementos, quatro perfis jogáveis e todas as 66 combinações não ordenadas para cada sistema de fusão; gerador determinístico e validador verificam as matrizes e seus hashes.
+- A arena lê os perfis declarativamente. F/G ativam fusões; atributos modificam dano, movimento e recarga, e o golpe elemental executa estados. Teste cobre Magma (queimadura e desequilíbrio) e Névoa (lentidão e empurrão). `make test` passou com importação, arena, ativos e conteúdo.
+- Nova captura renderizada do HUD foi inspecionada em `.agent/evidence/arena-content-1280x720.png` (1280×720). A cena atual ainda não cumpre toda a prova de qualidade visual da especificação.
+- `arena.combat_content_catalog` foi registrado como concluído. `arena.vertical_slice` continua em progresso: faltam cena explorável, formas de evolução visíveis, comportamentos distintos e balanceados em toda a matriz, animações por frames e polimento de iluminação/áudio.

@@ -2,20 +2,8 @@ extends Node2D
 
 enum FighterAnim { IDLE, MOVE, ATTACK, DASH, HIT, KNOCKOUT }
 
-const FOX_TEXTURE: Texture2D = preload("res://assets/creatures/ember_fox.png")
-const BADGER_TEXTURE: Texture2D = preload("res://assets/creatures/moss_badger.png")
-const OTTER_TEXTURE: Texture2D = preload("res://assets/creatures/river_otter.png")
-const BEETLE_TEXTURE: Texture2D = preload("res://assets/creatures/amber_beetle.png")
 const AMBIENCE_AUDIO: AudioStreamWAV = preload("res://assets/audio/arena_ambience.wav")
 const IMPACT_AUDIO: AudioStreamWAV = preload("res://assets/audio/creature_impact.wav")
-
-const PLAYER_TEXTURES: Array[Texture2D] = [FOX_TEXTURE, BADGER_TEXTURE, OTTER_TEXTURE, BEETLE_TEXTURE]
-const PLAYER_TITLES = ["CINDERPAW  ·  EMBER FOX", "BRAMBLEBACK  ·  MOSS BADGER", "RILL  ·  RIVER OTTER", "GILT  ·  AMBER BEETLE"]
-const PLAYER_COLORS: Array[Color] = [Color("#ff9a50"), Color("#a8c879"), Color("#7ed7ec"), Color("#ffcb58")]
-const PLAYER_MELEE_DAMAGE: Array[float] = [13.0, 14.0, 11.0, 16.0]
-const PLAYER_SPECIAL_DAMAGE: Array[float] = [24.0, 22.0, 19.0, 27.0]
-const PLAYER_SPEEDS: Array[float] = [170.0, 145.0, 205.0, 132.0]
-const PLAYER_REACH: Array[float] = [96.0, 90.0, 108.0, 100.0]
 
 const ARENA_RECT := Rect2(46.0, 136.0, 548.0, 196.0)
 const ENEMY_SPEED := 112.0
@@ -29,8 +17,18 @@ var rival_sprite: Sprite2D
 var player_hp := 100.0
 var rival_hp := 100.0
 var player_species_index := 0
+var arena_roster: Array = []
+var class_catalog: Dictionary = {}
+var element_catalog: Dictionary = {}
+var class_fusion_catalog: Dictionary = {}
+var element_fusion_catalog: Dictionary = {}
+var class_fused := false
+var element_fused := false
 var player_facing := 1.0
 var player_is_moving := false
+var rival_status_timers: Dictionary = {}
+var player_status_timers: Dictionary = {}
+var rival_burn_tick := 0.0
 var player_attack_cd := 0.0
 var rival_attack_cd := 0.0
 var dash_cd := 0.0
@@ -57,11 +55,13 @@ var player_title_label: Label
 var rival_hp_label: Label
 var message_label: Label
 var cooldown_label: Label
+var loadout_label: Label
 var ambience_player: AudioStreamPlayer
 var impact_player: AudioStreamPlayer
 
 
 func _ready() -> void:
+	_load_combat_content()
 	_create_fighters()
 	_create_hud()
 	_create_audio()
@@ -77,6 +77,147 @@ func _exit_tree() -> void:
 		impact_player.stream = null
 
 
+func _load_combat_content() -> void:
+	var roster_data := _read_content_json("res://content/arena_roster.json")
+	var class_data := _read_content_json("res://content/classes.json")
+	var element_data := _read_content_json("res://content/elements.json")
+	var fusion_data := _read_content_json("res://content/fusions.generated.json")
+	arena_roster = roster_data.get("fighters", [])
+	class_catalog = _index_content(class_data.get("classes", []))
+	element_catalog = _index_content(element_data.get("elements", []))
+	class_fusion_catalog = _index_content(fusion_data.get("class_fusions", []))
+	element_fusion_catalog = _index_content(fusion_data.get("element_fusions", []))
+	if arena_roster.size() != 4 or class_catalog.size() != 12 or element_catalog.size() != 12:
+		push_error("Invalid arena combat content: expected four fighters and twelve classes/elements.")
+
+
+func _read_content_json(path: String) -> Dictionary:
+	var file := FileAccess.open(path, FileAccess.READ)
+	if file == null:
+		push_error("Could not open combat content: %s" % path)
+		return {}
+	var parsed: Variant = JSON.parse_string(file.get_as_text())
+	if not parsed is Dictionary:
+		push_error("Invalid JSON object in combat content: %s" % path)
+		return {}
+	return parsed
+
+
+func _index_content(records: Array) -> Dictionary:
+	var index: Dictionary = {}
+	for record in records:
+		index[str(record.get("id", ""))] = record
+	return index
+
+
+func _current_fighter() -> Dictionary:
+	return arena_roster[player_species_index]
+
+
+func _fusion_key(first_id: String, second_id: String) -> String:
+	var ids := [first_id, second_id]
+	ids.sort()
+	return "%s__%s" % [ids[0], ids[1]]
+
+
+func _current_class_fusion() -> Dictionary:
+	var fighter := _current_fighter()
+	return class_fusion_catalog[_fusion_key(fighter.class_id, fighter.class_partner_id)]
+
+
+func _current_element_fusion() -> Dictionary:
+	var fighter := _current_fighter()
+	return element_fusion_catalog[_fusion_key(fighter.element_id, fighter.element_partner_id)]
+
+
+func _current_class_stats() -> Dictionary:
+	var fighter := _current_fighter()
+	if class_fused:
+		return _current_class_fusion().stats
+	return class_catalog[fighter.class_id].stats
+
+
+func _class_attack_multiplier() -> float:
+	var rating := float(_current_class_stats().attack)
+	return clampf(1.0 + (rating - 3.0) * 0.035, 0.9, 1.1)
+
+
+func _class_movement_multiplier() -> float:
+	var rating := float(_current_class_stats().mobility)
+	return clampf(1.0 + (rating - 3.0) * 0.018, 0.94, 1.06)
+
+
+func _active_element_data() -> Dictionary:
+	var fighter := _current_fighter()
+	if element_fused:
+		return _current_element_fusion()
+	return element_catalog[fighter.element_id]
+
+
+func _active_element_power_multiplier() -> float:
+	if element_fused:
+		return float(_current_element_fusion().power_multiplier)
+	return 0.96 + float(_active_element_data().power) * 0.01
+
+
+func _active_class_name() -> String:
+	return str(_current_class_fusion().name if class_fused else class_catalog[_current_fighter().class_id].name)
+
+
+func _active_element_name() -> String:
+	return str(_current_element_fusion().name if element_fused else _active_element_data().name)
+
+
+func _active_element_color() -> Color:
+	return Color(str(_active_element_data().color))
+
+
+func _tick_statuses(delta: float) -> void:
+	for status in rival_status_timers.keys():
+		rival_status_timers[status] = maxf(0.0, float(rival_status_timers[status]) - delta)
+		if rival_status_timers[status] <= 0.0:
+			rival_status_timers.erase(status)
+	if rival_status_timers.has("burn"):
+		rival_burn_tick += delta
+		if rival_burn_tick >= 1.0 and rival_hp > 0.0:
+			rival_burn_tick -= 1.0
+			rival_hp = maxf(0.0, rival_hp - 2.0)
+			if rival_hp <= 0.0:
+				_finish_match(true)
+	else:
+		rival_burn_tick = 0.0
+	for status in player_status_timers.keys():
+		player_status_timers[status] = maxf(0.0, float(player_status_timers[status]) - delta)
+		if player_status_timers[status] <= 0.0:
+			player_status_timers.erase(status)
+
+
+func _apply_element_status(target: String, status: String) -> void:
+	var opposing := rival_status_timers if target == "rival" else player_status_timers
+	match status:
+		"burn":
+			opposing[status] = 3.0
+			rival_burn_tick = 0.0
+		"slow", "stagger", "interrupt", "root", "blind", "reveal":
+			opposing[status] = 2.0
+		"push":
+			if target == "rival":
+				rival.position.x = clampf(rival.position.x + player_facing * 30.0, ARENA_RECT.position.x + 25.0, ARENA_RECT.end.x - 25.0)
+		"pull":
+			if target == "rival":
+				rival.position = rival.position.move_toward(player.position, 34.0)
+		"renew":
+			player_hp = minf(100.0, player_hp + 8.0)
+		"armor":
+			player_status_timers[status] = 4.0
+
+
+func _active_element_statuses() -> Array:
+	if element_fused:
+		return _current_element_fusion().status_effects
+	return [_active_element_data().status]
+
+
 func _process(delta: float) -> void:
 	elapsed += delta
 	player_attack_cd = maxf(0.0, player_attack_cd - delta)
@@ -89,6 +230,7 @@ func _process(delta: float) -> void:
 	rival_attack_flash = maxf(0.0, rival_attack_flash - delta)
 	player_hit_flash = maxf(0.0, player_hit_flash - delta)
 	rival_hit_flash = maxf(0.0, rival_hit_flash - delta)
+	_tick_statuses(delta)
 	special_flash = maxf(0.0, special_flash - delta)
 	_update_particles(delta)
 	if not ended:
@@ -111,18 +253,25 @@ func _unhandled_input(event: InputEvent) -> void:
 				_player_dash()
 			KEY_Q:
 				_cycle_player_creature()
+			KEY_F:
+				if not ended:
+					class_fused = not class_fused
+			KEY_G:
+				if not ended:
+					element_fused = not element_fused
 			KEY_ENTER, KEY_KP_ENTER:
 				if ended:
 					_reset_match()
 
 
 func _create_fighters() -> void:
+	var fighter := _current_fighter()
 	player = Node2D.new()
-	player.name = "Cinderpaw"
+	player.name = str(fighter.id)
 	player.position = Vector2(190.0, 270.0)
 	add_child(player)
 	player_sprite = Sprite2D.new()
-	player_sprite.texture = PLAYER_TEXTURES[player_species_index]
+	player_sprite.texture = load(str(fighter.texture))
 	player_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	player_sprite.scale = Vector2(0.24, 0.24)
 	player_sprite.position = Vector2(0.0, -54.0)
@@ -133,7 +282,7 @@ func _create_fighters() -> void:
 	rival.position = Vector2(470.0, 270.0)
 	add_child(rival)
 	rival_sprite = Sprite2D.new()
-	rival_sprite.texture = BADGER_TEXTURE
+	rival_sprite.texture = load("res://assets/creatures/moss_badger.png")
 	rival_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	rival_sprite.scale = Vector2(0.24, 0.24)
 	rival_sprite.flip_h = true
@@ -175,7 +324,7 @@ func _create_hud() -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
 	top.add_child(row)
-	var player_stack := _make_health_stack(PLAYER_TITLES[player_species_index], PLAYER_COLORS[player_species_index], true)
+	var player_stack := _make_health_stack(_current_fighter().title, _active_element_color(), true)
 	row.add_child(player_stack)
 	var center := Label.new()
 	center.text = "VS"
@@ -188,9 +337,9 @@ func _create_hud() -> void:
 	row.add_child(rival_stack)
 
 	var controls := Label.new()
-	controls.text = "MOVE  WASD / ARROWS    STRIKE  SPACE    DASH  SHIFT    SOLAR BURST  E    CREATURE  Q"
-	controls.position = Vector2(25.0, 327.0)
-	controls.size = Vector2(590.0, 18.0)
+	controls.text = "MOVE WASD / ARROWS   STRIKE SPACE   DASH SHIFT   ELEMENT BURST E\nCREATURE Q   CLASS FUSION F   ELEMENT FUSION G"
+	controls.position = Vector2(25.0, 325.0)
+	controls.size = Vector2(590.0, 30.0)
 	controls.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	controls.add_theme_color_override("font_color", Color("d5dce2"))
 	controls.add_theme_font_size_override("font_size", 9)
@@ -212,6 +361,13 @@ func _create_hud() -> void:
 	cooldown_label.add_theme_color_override("font_color", Color("#c4d8e6"))
 	cooldown_label.add_theme_font_size_override("font_size", 10)
 	ui.add_child(cooldown_label)
+
+	loadout_label = Label.new()
+	loadout_label.position = Vector2(20.0, 279.0)
+	loadout_label.size = Vector2(600.0, 18.0)
+	loadout_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	loadout_label.add_theme_font_size_override("font_size", 11)
+	ui.add_child(loadout_label)
 
 
 func _make_health_stack(title: String, accent: Color, is_player: bool) -> VBoxContainer:
@@ -260,7 +416,7 @@ func _update_player(delta: float) -> void:
 		if absf(direction.x) > 0.05:
 			player_facing = signf(direction.x)
 	player_is_moving = not direction.is_zero_approx()
-	player.position += direction * PLAYER_SPEEDS[player_species_index] * delta
+	player.position += direction * float(_current_fighter().speed) * _class_movement_multiplier() * delta
 	player.position = Vector2(
 		clampf(player.position.x, ARENA_RECT.position.x + 25.0, ARENA_RECT.end.x - 25.0),
 		clampf(player.position.y, ARENA_RECT.position.y + 32.0, ARENA_RECT.end.y - 5.0)
@@ -275,8 +431,11 @@ func _update_rival(delta: float) -> void:
 	var attack_box := _make_melee_hitbox(rival.position, rival_facing, RIVAL_REACH, 58.0)
 	var target_box := _make_hurtbox(player.position)
 	var can_strike := attack_box.intersects(target_box)
-	if not can_strike and distance > 42.0:
-		rival.position += offset.normalized() * ENEMY_SPEED * delta
+	if (rival_status_timers.has("stagger") or rival_status_timers.has("interrupt") or rival_status_timers.has("root") or rival_status_timers.has("blind")):
+		pass
+	elif not can_strike and distance > 42.0:
+		var enemy_speed := ENEMY_SPEED * (0.55 if rival_status_timers.has("slow") else 1.0)
+		rival.position += offset.normalized() * enemy_speed * delta
 	elif can_strike and rival_attack_cd <= 0.0:
 		rival_attack_cd = 1.25
 		rival_attack_flash = 0.24
@@ -359,12 +518,12 @@ func _update_fighter_animation(fighter: Node2D, sprite: Sprite2D, delta: float, 
 func _player_attack() -> void:
 	if ended or player_attack_cd > 0.0:
 		return
-	player_attack_cd = 0.46
+	player_attack_cd = 0.46 * (float(_current_class_fusion().recovery_multiplier) if class_fused else 1.0)
 	player_attack_flash = 0.21
-	var attack_box := _make_melee_hitbox(player.position, player_facing, PLAYER_REACH[player_species_index], 56.0)
+	var attack_box := _make_melee_hitbox(player.position, player_facing, float(_current_fighter().reach), 56.0)
 	if attack_box.intersects(_make_hurtbox(rival.position)):
-		_damage_rival(PLAYER_MELEE_DAMAGE[player_species_index], 1)
-		_spawn_burst(rival.position + Vector2(-player_facing * 20.0, -56.0), Color("#ffd08a"), 9)
+		_damage_rival(float(_current_fighter().base_damage) * _class_attack_multiplier(), 1)
+		_spawn_burst(rival.position + Vector2(-player_facing * 20.0, -56.0), _active_element_color(), 9)
 
 
 func _make_melee_hitbox(position: Vector2, facing: float, reach: float, height: float) -> Rect2:
@@ -380,12 +539,16 @@ func _make_hurtbox(position: Vector2) -> Rect2:
 func _player_special() -> void:
 	if ended or special_cd > 0.0:
 		return
-	special_cd = 4.0
+	special_cd = 4.0 * (float(_current_class_fusion().recovery_multiplier) if class_fused else 1.0)
 	special_flash = 0.42
-	var special_color: Color = PLAYER_COLORS[player_species_index]
+	var special_color := _active_element_color()
 	_spawn_burst(player.position + Vector2(player_facing * 55.0, -58.0), special_color, 22)
 	if player.position.distance_to(rival.position) < 160.0:
-		_damage_rival(PLAYER_SPECIAL_DAMAGE[player_species_index], 1)
+		var class_data: Dictionary = _current_class_fusion() if class_fused else class_catalog[_current_fighter().class_id]
+		var cost_multiplier := float(class_data.resource_cost_multiplier) if class_fused else 1.0
+		_damage_rival(float(_current_fighter().special_damage) * _class_attack_multiplier() * _active_element_power_multiplier() / cost_multiplier, 1)
+		for status in _active_element_statuses():
+			_apply_element_status("rival", str(status))
 		_spawn_burst(rival.position + Vector2(0.0, -60.0), special_color.lightened(0.16), 17)
 
 
@@ -408,13 +571,19 @@ func _player_dash() -> void:
 func _cycle_player_creature() -> void:
 	if ended:
 		return
-	player_species_index = (player_species_index + 1) % PLAYER_TEXTURES.size()
-	player_sprite.texture = PLAYER_TEXTURES[player_species_index]
-	player_title_label.text = PLAYER_TITLES[player_species_index]
-	player_title_label.add_theme_color_override("font_color", PLAYER_COLORS[player_species_index])
+	player_species_index = (player_species_index + 1) % arena_roster.size()
+	class_fused = false
+	element_fused = false
+	var fighter := _current_fighter()
+	player_sprite.texture = load(str(fighter.texture))
+	player.name = str(fighter.id)
+	player_title_label.text = str(fighter.title)
+	player_title_label.add_theme_color_override("font_color", _active_element_color())
 
 
 func _damage_rival(amount: float, knockback: float) -> void:
+	if rival_status_timers.has("reveal"):
+		amount *= 1.25
 	rival_hp = maxf(0.0, rival_hp - amount)
 	rival_hit_flash = 0.18
 	_play_impact()
@@ -426,6 +595,8 @@ func _damage_rival(amount: float, knockback: float) -> void:
 func _damage_player(amount: float) -> void:
 	if dash_invulnerability_timer > 0.0:
 		return
+	if player_status_timers.has("armor"):
+		amount *= 0.55
 	player_hp = maxf(0.0, player_hp - amount)
 	player_hit_flash = 0.18
 	_play_impact()
@@ -447,6 +618,9 @@ func _finish_match(won: bool) -> void:
 func _reset_match() -> void:
 	player_hp = 100.0
 	rival_hp = 100.0
+	rival_status_timers.clear()
+	player_status_timers.clear()
+	rival_burn_tick = 0.0
 	player.position = Vector2(190.0, 270.0)
 	rival.position = Vector2(470.0, 270.0)
 	player_attack_cd = 0.0
@@ -454,6 +628,8 @@ func _reset_match() -> void:
 	dash_cd = 0.0
 	dash_invulnerability_timer = 0.0
 	special_cd = 0.0
+	class_fused = false
+	element_fused = false
 	ended = false
 	message_label.visible = false
 
@@ -484,7 +660,11 @@ func _update_hud() -> void:
 	rival_bar.size.x = 260.0 * rival_hp / 100.0
 	player_hp_label.text = "%03d / 100" % int(player_hp)
 	rival_hp_label.text = "%03d / 100" % int(rival_hp)
-	cooldown_label.text = "DASH %s      SOLAR BURST %s" % ["READY" if dash_cd <= 0.0 else "%.1fs" % dash_cd, "READY" if special_cd <= 0.0 else "%.1fs" % special_cd]
+	var fusion_text := "%s%s  ·  %s%s" % ["[F] " if class_fused else "", _active_class_name(), "[G] " if element_fused else "", _active_element_name()]
+	if loadout_label != null:
+		loadout_label.text = fusion_text
+		loadout_label.add_theme_color_override("font_color", _active_element_color())
+	cooldown_label.text = "DASH %s      ELEMENT BURST %s" % ["READY" if dash_cd <= 0.0 else "%.1fs" % dash_cd, "READY" if special_cd <= 0.0 else "%.1fs" % special_cd]
 
 
 func _draw() -> void:

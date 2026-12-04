@@ -1,7 +1,7 @@
 GODOT ?= godot
 PYTHON ?= python3
 
-.PHONY: run import test regenerate-art regenerate-audio verify-assets
+.PHONY: run import test regenerate-art regenerate-audio regenerate-content verify-assets
 
 run:
 	$(GODOT) --path .
@@ -12,6 +12,7 @@ import:
 test: import
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/arena-smoke.log --headless --path . --script res://tests/arena_smoke.gd
 	$(PYTHON) tools/validate_assets.py
+	$(PYTHON) tools/validate_content.py
 
 regenerate-art:
 	$(PYTHON) tools/split_creature_sheet.py
@@ -19,5 +20,9 @@ regenerate-art:
 regenerate-audio:
 	$(PYTHON) tools/generate_audio.py
 
+regenerate-content:
+	$(PYTHON) tools/generate_fusions.py
+
 verify-assets:
 	$(PYTHON) tools/validate_assets.py
+	$(PYTHON) tools/validate_content.py
