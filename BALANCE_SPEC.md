@@ -54,3 +54,8 @@ Uma fatia local permite experimentar quatro animais iniciais e 12 classes/elemen
 ## Diagnóstico após draft emprestado com fusões (2026-12-04)
 
 Matriz v20 repetida byte a byte: 432/432 partidas, SHA-256 `5cb8156f1412c036413d869c6e1b2997e8b07d2677fdc2074e0706d3e718b29c`. Duelos 168–120 e equipes 92–52 favorecem o vermelho; 32 de 144 espelhos divergiram. A regra de loadout local agora inclui 66 fusões por catálogo, sem alterar o laboratório de amostragem. Evidência diagnóstica apenas; nenhum valor, ranking ou gate foi aprovado.
+
+
+## Fontes emprestadas por equipamento e nível — matriz v21 (2026-12-04)
+
+Seis amuletos e quatro estratos foram espelhados em 432 partidas; 28 pares de fonte/faixa cobertos. SHA-256 repetido `6327a081164d3f65778b91d25fb62bbb5e1b9e498f41ff05a4d768e621fe028c`. Vitórias: duelos vermelho 165–123; equipe vermelho 91–53; 31 divergências em 144 espelhos. Os pares têm somente 8–12 duelos e 4–6 lutas de equipe; esses dados não demonstram equilíbrio por item ou progressão. Continuam provisórios, sem gate aprovado. Evidências `.agent/evidence/ai-style-matrix-v21.md/json` e `.agent/evidence/competitive-loadout-source-analysis-v1.json`.

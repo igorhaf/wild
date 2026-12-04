@@ -38,3 +38,8 @@ Decisão: oferecer uma partida humana contra IA com criatura inicial, classe-bas
 ## 2026-12-04 — fusões no draft local
 
 Permitir todas as 66 fusões de classe e as 66 elementais como opções emprestadas, espelhando a configuração no adversário IA e preservando a projeção comum de 45 pontos. A fusão selecionada substitui o poder-base da categoria correspondente. Manter evolução, progresso e torneio público isolados. Smoke, regressão completa e matriz repetida passaram; viés vermelho permanece. Próxima: bindings determinísticos de equipamentos/progressão. Evidência `.agent/evidence/competitive-borrowed-loadout-fusions-v1.md`; checkpoint 0047.
+
+
+## 2026-12-04 — normalizar fontes emprestadas de equipamento/progressão
+
+Para o trial local, um amuleto selecionável e a faixa de nível da criatura selecionada compõem os ratings antes da projeção bounded-water-filling. O adversário recebe os mesmos modifiers, ambos os perfis conservam 45 pontos, e o nível não concede XP nem bônus de perfil ao final. Usar seis itens universais nesta camada é apenas a regra de loadout emprestado; propriedade, obtenção PvE, troca e sinks da economia permanecem por implementar. Matriz 432 partida repetida e diagnóstico ainda favorece vermelho. Não aprovar equilíbrio. Evidência `.agent/evidence/competitive-loadout-equipment-progression-v1.md`, checkpoint 0048.

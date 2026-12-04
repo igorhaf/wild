@@ -116,3 +116,10 @@ Cada espécie declara `max_energy`; o rating de energia passou a integrar o pool
 ## Fusões emprestadas no trial local (2026-12-04)
 
 O draft `COMPETE` oferece as 66 fusões de classe e as 66 elementais junto das escolhas-base. A fusão substitui o poder-base correspondente e é aplicada igualmente ao humano e à IA. O vetor unificado continua com 15 dimensões/45 pontos por lado; evolução e progressão permanecem desligadas. Smoke, validadores e `make test` passaram. Duas matrizes terminaram 432/432 e repetiram byte a byte (SHA-256 `5cb8156f1412c036413d869c6e1b2997e8b07d2677fdc2074e0706d3e718b29c`); vantagem diagnóstica vermelha 168–120 nos duelos, 92–52 nas equipes e 32 espelhos divergentes. Nenhum gate aprovado. Checkpoint 0047.
+
+
+## Fontes emprestadas de equipamento e progressão (2026-12-04)
+
+O trial `COMPETE` agora oferece um amuleto opcional emprestado em um slot universal: seis peças com modificadores nos ratings competitivos. O nível persistido da criatura selecionada determina uma entre quatro faixas (sprout 1–10, trail 11–30, adept 31–60, elder 61–100). O mesmo amuleto e a faixa são aplicados ao oponente IA antes do projetor bounded-water-filling; ambos mantêm exatamente 45 pontos e 15 dimensões. Inputs, modificadores, regras e ratings efetivos integram o hash. XP e perfil continuam sem alteração no trial.
+
+O laboratório amostrou sete estados de equipamento (sem item + seis itens) × quatro faixas em 432 combates; as 28 combinações tiveram 8–12 duelos e 4–6 lutas de equipe. Duas execuções foram byte-idênticas, SHA-256 `6327a081164d3f65778b91d25fb62bbb5e1b9e498f41ff05a4d768e621fe028c`; vermelho venceu 165–123 nos duelos e 91–53 nas equipes; 31/144 espelhos divergiram. É amostra curta e enviesada, sem aprovação de equilíbrio. `make test`, smoke com nível 25 e fronteiras de faixa, validador, análise derivada repetida e captura OpenGL passaram. O catálogo é somente empréstimo competitivo: inventário/economia PvE não estão implementados. Evidências `.agent/evidence/competitive-loadout-equipment-progression-v1.md/json`, matriz v21 e análise de fontes; checkpoint 0048.

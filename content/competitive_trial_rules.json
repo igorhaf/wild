@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "rules_version": "0.1.0",
-  "rules_id": "anima_wilds.local_competitive_trial_v0_1",
+  "rules_version": "0.2.0",
+  "rules_id": "anima_wilds.local_competitive_trial_v0_2",
   "title": "Anima Wilds Local Competitive Trial",
   "publication": "public_repository",
   "competitive_status": "unranked_prototype",
@@ -183,7 +183,17 @@
     ],
     "class_fusions_allowed": true,
     "element_fusions_allowed": true,
-    "evolution_forms_allowed": false
+    "evolution_forms_allowed": false,
+    "equipment_ids": [
+      "deepwater_pearl",
+      "ember_seed",
+      "gale_thread",
+      "moon_shell",
+      "moss_sigil",
+      "quartz_heart"
+    ],
+    "equipment_policy": "borrowed_and_mirrored",
+    "progression_policy": "selected_creature_level_stratum_mirrored"
   },
   "capacity": {
     "rules_source": "content/combat_tuning.json#unified_competitive_capacity",
@@ -208,7 +218,7 @@
     ]
   },
   "progression": {
-    "progression_stats_used": false,
+    "progression_stats_used": true,
     "xp_rewards": false,
     "record_rewards": false,
     "ranked_rating_changes": false

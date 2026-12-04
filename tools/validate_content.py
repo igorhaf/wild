@@ -35,6 +35,7 @@ def main() -> None:
     fusion_data = read("content/fusions.generated.json")
     combat_tuning = read("content/combat_tuning.json")
     competitive_trial = read("content/competitive_trial_rules.json")
+    competitive_loadout_sources = read("content/competitive_loadout_sources.json")
     tournament_rules = read("content/tournament_rules.json")
     progression_rules = read("content/progression_rules.json")
     classes, elements = class_data["classes"], element_data["elements"]
@@ -221,14 +222,45 @@ def main() -> None:
 
     trial_loadout = competitive_trial["borrowed_loadout"]
     assert competitive_trial["schema_version"] == 1 and competitive_trial["competitive_status"] == "unranked_prototype"
+    assert competitive_trial["rules_version"] == "0.2.0"
     assert competitive_trial["format"] == {"type": "single_match", "match_mode": "duel_1v1", "opponent": "local_ai"}
     assert set(trial_loadout["creature_ids"]) == {fighter["id"] for fighter in roster_data["fighters"]}
     assert set(trial_loadout["class_ids"]) == class_ids and set(trial_loadout["element_ids"]) == element_ids
     assert trial_loadout["class_fusions_allowed"] is True and trial_loadout["element_fusions_allowed"] is True and trial_loadout["evolution_forms_allowed"] is False
     assert set(trial_loadout["class_fusion_ids"]) == {fusion["id"] for fusion in class_fusions}
     assert set(trial_loadout["element_fusion_ids"]) == {fusion["id"] for fusion in element_fusions}
+    sources_by_id = {item["id"]: item for item in competitive_loadout_sources["equipment"]}
+    assert len(sources_by_id) == len(competitive_loadout_sources["equipment"]) == 6
+    assert set(trial_loadout["equipment_ids"]) == set(sources_by_id)
+    assert competitive_loadout_sources["schema_version"] == 1 and competitive_loadout_sources["source_version"]
+    assert competitive_loadout_sources["equipment_slot_count"] == 1
+    assert competitive_loadout_sources["maximum_progression_level"] == progression_rules["max_level"]
+    modifier_bounds = competitive_loadout_sources["rating_modifier_bounds"]
+    dimension_ids = set(unified_dimensions)
+    for item in competitive_loadout_sources["equipment"]:
+        assert item["slot"] == "focus_charm" and item["rarity"] in {"uncommon", "rare", "epic"}
+        assert set(item["capacity_modifiers"]) <= dimension_ids
+        assert all(float(modifier_bounds["minimum"]) <= float(value) <= float(modifier_bounds["maximum"]) for value in item["capacity_modifiers"].values())
+    strata = competitive_loadout_sources["progression_strata"]
+    assert len(strata) == 4 and strata[0]["minimum_level"] == 1 and strata[-1]["maximum_level"] == progression_rules["max_level"]
+    assert len({stratum["id"] for stratum in strata}) == len(strata)
+    next_level = 1
+    for stratum in strata:
+        assert stratum["minimum_level"] == next_level and stratum["minimum_level"] <= stratum["maximum_level"]
+        assert set(stratum["capacity_modifiers"]) <= dimension_ids
+        assert all(float(modifier_bounds["minimum"]) <= float(value) <= float(modifier_bounds["maximum"]) for value in stratum["capacity_modifiers"].values())
+        next_level = int(stratum["maximum_level"]) + 1
+    assert next_level == int(progression_rules["max_level"]) + 1
+    assert competitive_loadout_sources["competitive_policy"] == {
+        "equipment_selection": "borrowed_and_mirrored",
+        "progression_level": "matched_to_selected_creature_and_mirrored",
+        "projector": "bounded_water_filling",
+        "budget_unchanged": True,
+    }
+    assert trial_loadout["equipment_policy"] == "borrowed_and_mirrored"
+    assert trial_loadout["progression_policy"] == "selected_creature_level_stratum_mirrored"
     assert competitive_trial["capacity"]["dimensions"] == unified_dimensions and competitive_trial["capacity"]["total_points"] == 45
-    assert competitive_trial["progression"] == {"progression_stats_used": False, "xp_rewards": False, "record_rewards": False, "ranked_rating_changes": False}
+    assert competitive_trial["progression"] == {"progression_stats_used": True, "xp_rewards": False, "record_rewards": False, "ranked_rating_changes": False}
 
     assert tournament_rules["schema_version"] == 1 and tournament_rules["rules_version"]
     assert tournament_rules["publication"] == "public_repository"

@@ -67,6 +67,8 @@ var competitive_trial_original_rival_class_fused := false
 var competitive_trial_original_rival_element_fused := false
 var competitive_trial_original_evolved := false
 var competitive_trial_rules: Dictionary = {}
+var competitive_loadout_source_rules: Dictionary = {}
+var competitive_equipment_catalog: Dictionary = {}
 var competitive_loadout_backdrop: ColorRect
 var competitive_trial_button: Button
 var competitive_loadout_popup: PopupPanel
@@ -75,6 +77,7 @@ var competitive_class_option: OptionButton
 var competitive_element_option: OptionButton
 var competitive_class_fusion_option: OptionButton
 var competitive_element_fusion_option: OptionButton
+var competitive_equipment_option: OptionButton
 var competitive_start_button: Button
 var telemetry_path := "user://telemetry/arena-matches.jsonl"
 var telemetry_enabled := true
@@ -246,6 +249,7 @@ func _load_combat_content() -> void:
 	var class_data := _read_content_json("res://content/classes.json")
 	var element_data := _read_content_json("res://content/elements.json")
 	var fusion_data := _read_content_json("res://content/fusions.generated.json")
+	competitive_loadout_source_rules = _read_content_json("res://content/competitive_loadout_sources.json")
 	combat_tuning = _read_content_json("res://content/combat_tuning.json")
 	arena_roster = roster_data.get("fighters", [])
 	evolution_catalog = _index_content(roster_data.get("evolutions", []))
@@ -253,6 +257,7 @@ func _load_combat_content() -> void:
 	element_catalog = _index_content(element_data.get("elements", []))
 	class_fusion_catalog = _index_content(fusion_data.get("class_fusions", []))
 	element_fusion_catalog = _index_content(fusion_data.get("element_fusions", []))
+	competitive_equipment_catalog = _index_content(competitive_loadout_source_rules.get("equipment", []))
 	_base_arena_roster = arena_roster.duplicate(true)
 	if class_capacity_normalization_enabled and not unified_capacity_normalization_enabled:
 		for index in arena_roster.size():
@@ -464,31 +469,46 @@ func _creature_capacity_rating(profile: Dictionary, attribute_id: String) -> flo
 	return float(ratings.get(attribute_id, 0.0))
 
 
-func _prepare_unified_capacity_roster(blue_index: int, red_index: int, blue_class_id: String, red_class_id: String, blue_element_id: String, red_element_id: String, blue_class_fusion: Dictionary = {}, red_class_fusion: Dictionary = {}, blue_element_fusion: Dictionary = {}, red_element_fusion: Dictionary = {}) -> void:
+func _prepare_unified_capacity_roster(blue_index: int, red_index: int, blue_class_id: String, red_class_id: String, blue_element_id: String, red_element_id: String, blue_class_fusion: Dictionary = {}, red_class_fusion: Dictionary = {}, blue_element_fusion: Dictionary = {}, red_element_fusion: Dictionary = {}, equipment_id: String = "", blue_progression_level: int = 1, red_progression_level: int = 1) -> void:
 	assert(unified_capacity_normalization_enabled, "unified loadout preparation requires the unified capacity mode")
 	arena_roster = _base_arena_roster.duplicate(true)
 	for index in arena_roster.size():
 		var fighter: Dictionary = arena_roster[index]
 		var class_fusion: Dictionary = {}
 		var element_fusion: Dictionary = {}
+		var equipment_for_fighter := ""
+		var progression_level := 1
 		if index == blue_index:
 			fighter.class_id = blue_class_id
 			fighter.element_id = blue_element_id
 			class_fusion = blue_class_fusion
 			element_fusion = blue_element_fusion
+			equipment_for_fighter = equipment_id
+			progression_level = blue_progression_level
 		elif index == red_index:
 			fighter.class_id = red_class_id
 			fighter.element_id = red_element_id
 			class_fusion = red_class_fusion
 			element_fusion = red_element_fusion
+			equipment_for_fighter = equipment_id
+			progression_level = red_progression_level
 		if not class_fusion.is_empty():
 			fighter.class_partner_id = str(class_fusion.components[1])
 		if not element_fusion.is_empty():
 			fighter.element_partner_id = str(element_fusion.components[1])
-		arena_roster[index] = _normalize_unified_loadout(fighter, class_fusion, element_fusion)
+		arena_roster[index] = _normalize_unified_loadout(fighter, class_fusion, element_fusion, equipment_for_fighter, progression_level)
 
 
-func _normalize_unified_loadout(profile: Dictionary, class_fusion: Dictionary = {}, element_fusion: Dictionary = {}) -> Dictionary:
+func _progression_capacity_stratum(level: int) -> Dictionary:
+	var bounded_level := clampi(level, 1, int(competitive_loadout_source_rules.get("maximum_progression_level", 100)))
+	for stratum in competitive_loadout_source_rules.get("progression_strata", []):
+		if bounded_level >= int(stratum.minimum_level) and bounded_level <= int(stratum.maximum_level):
+			return stratum
+	assert(false, "progression level must map to exactly one competitive capacity stratum")
+	return {}
+
+
+func _normalize_unified_loadout(profile: Dictionary, class_fusion: Dictionary = {}, element_fusion: Dictionary = {}, equipment_id: String = "", progression_level: int = 1) -> Dictionary:
 	var class_data: Dictionary = class_fusion if not class_fusion.is_empty() else class_catalog[str(profile.class_id)]
 	var element_data: Dictionary = element_fusion if not element_fusion.is_empty() else element_catalog[str(profile.element_id)]
 	var class_stats: Dictionary = class_data.stats.duplicate(true)
@@ -526,7 +546,16 @@ func _normalize_unified_loadout(profile: Dictionary, class_fusion: Dictionary = 
 	}
 	var rules: Dictionary = combat_tuning.unified_competitive_capacity
 	var raw_ratings: Dictionary = CompetitiveCapacityScript.source_ratings(source_values, rules)
-	var projection: Dictionary = CompetitiveCapacityScript.project(raw_ratings, rules)
+	var equipment: Dictionary = competitive_equipment_catalog.get(equipment_id, {}) if not equipment_id.is_empty() else {}
+	assert(equipment_id.is_empty() or not equipment.is_empty(), "competitive equipment source must reference a validated item")
+	var progression_stratum: Dictionary = _progression_capacity_stratum(progression_level)
+	var equipment_modifiers: Dictionary = equipment.get("capacity_modifiers", {})
+	var progression_modifiers: Dictionary = progression_stratum.get("capacity_modifiers", {})
+	var effective_source_ratings := raw_ratings.duplicate(true)
+	for dimension in rules.dimensions:
+		var key := str(dimension)
+		effective_source_ratings[key] = clampf(float(raw_ratings[key]) + float(equipment_modifiers.get(key, 0.0)) + float(progression_modifiers.get(key, 0.0)), float(rules.minimum_rating), float(rules.maximum_rating))
+	var projection: Dictionary = CompetitiveCapacityScript.project(effective_source_ratings, rules)
 	var ratings: Dictionary = projection.ratings
 	var adjusted := profile.duplicate(true)
 	var unified_class_stats := class_stats.duplicate(true)
@@ -579,6 +608,15 @@ func _normalize_unified_loadout(profile: Dictionary, class_fusion: Dictionary = 
 				unified_class_stats.support = rating
 	adjusted["_competitive_capacity_ratings"] = ratings.duplicate(true)
 	adjusted["_competitive_capacity_source_values"] = source_values
+	adjusted["_competitive_loadout_sources"] = {
+		"equipment_id":equipment_id,
+		"equipment_modifiers":equipment_modifiers.duplicate(true),
+		"progression_level":clampi(progression_level, 1, int(competitive_loadout_source_rules.get("maximum_progression_level", 100))),
+		"progression_stratum":str(progression_stratum.get("id", "")),
+		"progression_modifiers":progression_modifiers.duplicate(true),
+		"base_source_ratings":raw_ratings,
+		"effective_source_ratings":effective_source_ratings
+	}
 	unified_class_stats["_capacity_passive_multiplier"] = float(adjusted.get("competitive_unified_passives_multiplier", 1.0))
 	adjusted["_competitive_class_stats"] = unified_class_stats
 	assert(is_equal_approx(float(projection.total), float(rules.total_points)), "unified loadout capacity must conserve the 15-dimension budget")
@@ -1082,8 +1120,9 @@ func _simulation_state_hash() -> String:
 		},
 		"capacity_rules": [class_capacity_normalization_enabled, unified_capacity_normalization_enabled, float(class_capacity.get("total_points", 15.0)), float(creature_capacity.get("total_points", 30.0)), float(combat_tuning.get("unified_competitive_capacity", {}).get("total_points", 45.0))],
 		"unified_capacity_rules": combat_tuning.get("unified_competitive_capacity", {}) if unified_capacity_normalization_enabled else {},
+		"loadout_source_rules": competitive_loadout_source_rules if unified_capacity_normalization_enabled else {},
 		"competitive_trial": [competitive_trial_active, competitive_trial_rules],
-		"capacity_profiles": arena_roster.map(func(profile: Dictionary) -> Array: return [str(profile.get("id", "")), str(profile.get("class_id", "")), str(profile.get("class_partner_id", "")), str(profile.get("element_id", "")), str(profile.get("element_partner_id", "")), profile.get("_competitive_capacity_ratings", {}), profile.get("_competitive_capacity_source_values", {}), profile.get("_competitive_class_stats", {}), float(profile.get("competitive_unified_energy_multiplier", 1.0)), float(profile.get("competitive_unified_dps_multiplier", 1.0)), float(profile.get("competitive_unified_invulnerability_multiplier", 1.0)), float(profile.get("competitive_unified_synergies_multiplier", 1.0)), float(profile.get("competitive_unified_passives_multiplier", 1.0))] if unified_capacity_normalization_enabled else []),
+		"capacity_profiles": arena_roster.map(func(profile: Dictionary) -> Array: return [str(profile.get("id", "")), str(profile.get("class_id", "")), str(profile.get("class_partner_id", "")), str(profile.get("element_id", "")), str(profile.get("element_partner_id", "")), profile.get("_competitive_capacity_ratings", {}), profile.get("_competitive_capacity_source_values", {}), profile.get("_competitive_loadout_sources", {}), profile.get("_competitive_class_stats", {}), float(profile.get("competitive_unified_energy_multiplier", 1.0)), float(profile.get("competitive_unified_dps_multiplier", 1.0)), float(profile.get("competitive_unified_invulnerability_multiplier", 1.0)), float(profile.get("competitive_unified_synergies_multiplier", 1.0)), float(profile.get("competitive_unified_passives_multiplier", 1.0))] if unified_capacity_normalization_enabled else []),
 		"energy": [_quantize_sim_value(player_energy), _quantize_sim_value(rival_energy), _maximum_energy_for_team("blue"), _maximum_energy_for_team("red"), float(energy_rules.get("regeneration_per_second", 8.0)), float(energy_rules.get("special_cost", 30.0))],
 		"dash_invulnerability_duration": float(combat_tuning.get("dash_invulnerability_duration", 0.22)),
 		"combat_profiles": [
@@ -1806,7 +1845,7 @@ func _create_competitive_loadout_popup() -> void:
 	ui.add_child(competitive_loadout_backdrop)
 	competitive_loadout_popup = PopupPanel.new()
 	competitive_loadout_popup.name = "CompetitiveLoadoutPopup"
-	competitive_loadout_popup.size = Vector2i(400, 310)
+	competitive_loadout_popup.size = Vector2i(400, 348)
 	var popup_style := StyleBoxFlat.new()
 	popup_style.bg_color = Color("101b2b")
 	popup_style.border_color = Color("8091a7")
@@ -1820,7 +1859,7 @@ func _create_competitive_loadout_popup() -> void:
 	competitive_loadout_popup.popup_hide.connect(_on_competitive_loadout_popup_hide)
 	ui.add_child(competitive_loadout_popup)
 	var layout := VBoxContainer.new()
-	layout.custom_minimum_size = Vector2(370.0, 280.0)
+	layout.custom_minimum_size = Vector2(370.0, 318.0)
 	layout.add_theme_constant_override("separation", 8)
 	competitive_loadout_popup.add_child(layout)
 	var title := Label.new()
@@ -1829,7 +1868,7 @@ func _create_competitive_loadout_popup() -> void:
 	title.add_theme_font_size_override("font_size", 14)
 	layout.add_child(title)
 	var note := Label.new()
-	note.text = "Choose base powers or fusions. No progression or rewards."
+	note.text = "Choose powers and a charm. Level band is mirrored; no XP is awarded."
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	note.add_theme_font_size_override("font_size", 9)
 	layout.add_child(note)
@@ -1880,6 +1919,16 @@ func _create_competitive_loadout_popup() -> void:
 		competitive_element_fusion_option.add_item(str(fusion.get("name", fusion_id)))
 		competitive_element_fusion_option.set_item_metadata(competitive_element_fusion_option.item_count - 1, str(fusion_id))
 	layout.add_child(competitive_element_fusion_option)
+	competitive_equipment_option = _make_competitive_option("BORROWED EQUIPMENT")
+	competitive_equipment_option.add_item("No equipment")
+	competitive_equipment_option.set_item_metadata(0, "")
+	var equipment_ids: Array = competitive_equipment_catalog.keys()
+	equipment_ids.sort()
+	for equipment_id in equipment_ids:
+		var equipment: Dictionary = competitive_equipment_catalog[str(equipment_id)]
+		competitive_equipment_option.add_item(str(equipment.get("name", equipment_id)))
+		competitive_equipment_option.set_item_metadata(competitive_equipment_option.item_count - 1, str(equipment_id))
+	layout.add_child(competitive_equipment_option)
 	var actions := HBoxContainer.new()
 	actions.alignment = BoxContainer.ALIGNMENT_CENTER
 	actions.add_theme_constant_override("separation", 12)
@@ -1912,7 +1961,7 @@ func _on_competitive_trial_button_pressed() -> void:
 	if tournament_active or ai_only_mode or boss_challenge_mode or survival_mode or free_for_all_mode:
 		return
 	competitive_loadout_backdrop.visible = true
-	competitive_loadout_popup.popup_centered(Vector2i(400, 310))
+	competitive_loadout_popup.popup_centered(Vector2i(400, 348))
 
 
 func _close_competitive_loadout_popup() -> void:
@@ -1935,6 +1984,7 @@ func _start_competitive_trial() -> void:
 	var element_id := str(competitive_element_option.get_item_metadata(competitive_element_option.selected))
 	var class_fusion_id := str(competitive_class_fusion_option.get_item_metadata(competitive_class_fusion_option.selected))
 	var element_fusion_id := str(competitive_element_fusion_option.get_item_metadata(competitive_element_fusion_option.selected))
+	var equipment_id := str(competitive_equipment_option.get_item_metadata(competitive_equipment_option.selected))
 	var borrowed_loadout: Dictionary = competitive_trial_rules.get("borrowed_loadout", {})
 	if selected_species_id not in borrowed_loadout.get("creature_ids", []) or class_id not in borrowed_loadout.get("class_ids", []) or element_id not in borrowed_loadout.get("element_ids", []):
 		return
@@ -1943,6 +1993,8 @@ func _start_competitive_trial() -> void:
 	if not class_fusion_id.is_empty() and (not borrowed_loadout.get("class_fusions_allowed", false) or class_fusion.is_empty()):
 		return
 	if not element_fusion_id.is_empty() and (not borrowed_loadout.get("element_fusions_allowed", false) or element_fusion.is_empty()):
+		return
+	if not equipment_id.is_empty() and (equipment_id not in borrowed_loadout.get("equipment_ids", []) or not competitive_equipment_catalog.has(equipment_id)):
 		return
 	if not class_fusion.is_empty():
 		class_id = str(class_fusion.components[0])
@@ -1960,8 +2012,9 @@ func _start_competitive_trial() -> void:
 	_set_arena_team_size(1)
 	var player_index := _fighter_index_for_id(selected_species_id)
 	var opponent_index := (player_index + 1) % arena_roster.size()
+	var progression_level: int = profile_store.level_for(selected_species_id)
 	unified_capacity_normalization_enabled = true
-	_prepare_unified_capacity_roster(player_index, opponent_index, class_id, class_id, element_id, element_id, class_fusion, class_fusion, element_fusion, element_fusion)
+	_prepare_unified_capacity_roster(player_index, opponent_index, class_id, class_id, element_id, element_id, class_fusion, class_fusion, element_fusion, element_fusion, equipment_id, progression_level, progression_level)
 	player_species_index = player_index
 	player_team[0].fighter_index = player_index
 	player_team[0].id = str(arena_roster[player_index].id)
@@ -1989,7 +2042,9 @@ func _start_competitive_trial() -> void:
 	if mode_button != null:
 		mode_button.disabled = true
 	competitive_trial_button.text = "EXIT TRIAL"
-	tournament_status_label.text = "NORMALIZED LOCAL MATCH · %s / %s · NO XP" % [_active_class_name().to_upper(), _active_element_name().to_upper()]
+	var selected_equipment_name := "NO EQUIPMENT" if equipment_id.is_empty() else str(competitive_equipment_catalog[equipment_id].name).to_upper()
+	var progression_stratum := str(_progression_capacity_stratum(progression_level).id).to_upper()
+	tournament_status_label.text = "NORMALIZED · %s / %s · %s · %s · NO XP" % [_active_class_name().to_upper(), _active_element_name().to_upper(), selected_equipment_name, progression_stratum]
 	tournament_status_label.visible = true
 	_update_hud()
 	queue_redraw()

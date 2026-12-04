@@ -1,15 +1,8 @@
-# Retomada — trial competitivo local com loadout emprestado
+# Retomada — Goal único Anima Wilds 1.0
 
-- Unidade mais recente: `arena.competitive_borrowed_loadout_local_v1`, checkpoint 0046. O botão `COMPETE` abre draft de criatura-base, classe e elemento emprestados e inicia combate humano contra IA. Mesmo class/element para os dois lados; capacidade unificada de 15 dimensões/45 pontos. Ruleset local v0.1.0, protótipo não ranqueado, sem XP/progresso. Torneio não foi alterado.
-- Verificação: `make test`, smoke do draft, validadores e captura OpenGL 1280×720 revisada. Duas matrizes: 432/432 completas, 288 duelos + 144 equipes, zero pendências; JSON idêntico SHA-256 `787b0d54f74eb3ed7065563b64c54d241ba37b5d2df95b62e5827cfc0a8a4b2e`. Resultado de laboratório ainda enviesado: duelos 168–120 e equipe 92–52 para vermelho; 32/144 espelhos divergiram. Nenhum gate competitivo aprovado.
-- Limites: cliente ainda não oferece fusões neste draft; equipamentos/progressão não alimentam o vetor; sem modos casual/livre/online, servidor ou ranking; 100.000 partidas e gates restantes pendem.
-- Próxima ação: adicionar opções de fusões às configurações emprestadas e fontes de equipamentos/progressão ao vetor unificado, cobrindo runtime/hash/estratos; então integrar outros modos do cliente e expandir a matriz.
-- Goal único ativo e projeto independente de Orbit; preservar `goal`; sem publicação/distribuição externa.
-
-
-## Continuidade — fusões no draft local (2026-12-04)
-
-- O projeto é independente de Orbit; Goal nativo único ativo. Arquivo `goal` preexistente continua intocado e não versionado.
-- Trial `COMPETE` agora expõe creature, classe/elemento base e 66+66 fusões emprestadas, com fusão espelhada na IA, 15 dimensões/45 pontos, sem evolução/XP/perfil. Torneio permanece separado.
-- Verificação atual: `make test` passou; smoke cobre as fusões; duas matrizes 432/432 byte-idênticas SHA `5cb8156f1412c036413d869c6e1b2997e8b07d2677fdc2074e0706d3e718b29c`; captura OpenGL revisada. Diagnóstico vermelho 168–120 duelo, 92–52 equipe, 32/144 espelhos divergentes. Nenhum gate aprovado.
-- Checkpoint 0047; próxima unidade: bindings/estratos/efeitos de equipamento e progressão no orçamento unificado, com hash e isolamento. Continuam pendentes casual/livre/online, 100k partidas e demais gates.
+- O Goal nativo `01a23e5c-67fe-7a61-b23f-4db0c543bf17` segue ativo. O projeto é independente de Orbit. Arquivo preexistente `goal` permanece preservado e fora do Git.
+- Última unidade concluída: `arena.competitive_loadout_equipment_progression_sources_v1`, checkpoint 0048. O trial local empresta criatura, poderes base/fundidos e um amuleto; usa o nível real da criatura para selecionar uma faixa de progressão (1–10, 11–30, 31–60, 61–100), aplica os mesmos modificadores aos dois lados, preserva o orçamento de 45 pontos/15 dimensões e hasheia os inputs e ratings. XP e perfil não mudam.
+- Verificação: `make test`, `validate_content.py`, smoke com perfil nível 25 e todos os limites de faixa, captura OpenGL revisada; duas matrizes determinísticas de 432/432, JSON idêntico SHA-256 `6327a081164d3f65778b91d25fb62bbb5e1b9e498f41ff05a4d768e621fe028c`; análise de 28 combinações item/faixa reproduzida duas vezes. Diagnóstico: duelo vermelho 165–123, equipe vermelho 91–53, 31/144 espelhos divergentes. Amostras pequenas; nenhum gate aprovado.
+- O catálogo é emprestado para competição. Inventário/economia persistentes, obtenção PvE e comércio de equipamento ainda faltam; não registrar isto como sistema de equipamento completo.
+- Próxima unidade: implementar Arena Casual com agrupamento por poder/experiência e Arena Livre sem normalização e aviso explícito. Depois, integrar equipamentos à economia/inventário PvE e prosseguir pelos demais requisitos/gates, incluindo RPG 4x4, mundo procedural/NPCs, multiplayer, minigames, ferramentas comunitárias, 100.000 lutas, validação, exportação e executáveis.
+- Nenhum gate final foi aprovado. Não publicar nem distribuir externamente sem autorização explícita.

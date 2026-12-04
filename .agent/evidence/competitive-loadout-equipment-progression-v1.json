@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "task": "arena.competitive_loadout_equipment_progression_sources_v1",
+  "status": "implemented_and_verified_as_unranked_local_prototype",
+  "rules_file": "content/competitive_trial_rules.json",
+  "rules_version": "0.2.0",
+  "source_rules_file": "content/competitive_loadout_sources.json",
+  "source_rules_sha256": "a54bbfb57bf24469513a0aedfc696dfddd0794c39f628604784d89b87b730fc8",
+  "borrowable_equipment": {
+    "count": 6,
+    "slot": "focus_charm",
+    "options": [
+      "none",
+      "deepwater_pearl",
+      "ember_seed",
+      "gale_thread",
+      "moon_shell",
+      "moss_sigil",
+      "quartz_heart"
+    ]
+  },
+  "progression_strata": {
+    "count": 4,
+    "ranges": {
+      "sprout": [
+        1,
+        10
+      ],
+      "trail": [
+        11,
+        30
+      ],
+      "adept": [
+        31,
+        60
+      ],
+      "elder": [
+        61,
+        100
+      ]
+    },
+    "matrix_representative_levels": [
+      1,
+      11,
+      31,
+      61
+    ]
+  },
+  "normalization": {
+    "dimensions": 15,
+    "budget_per_fighter": 45,
+    "projector": "bounded_water_filling",
+    "equipment_and_progression_modifiers_applied_before_projection": true,
+    "both_sides_mirrored": true,
+    "profile_level_used_as_normalized_source": true,
+    "xp_and_profile_rewards_enabled": false
+  },
+  "checks": [
+    "competitive_borrowed_loadout_smoke: level 25, equipment runtime, source modifier effect, progression boundaries, profile isolation",
+    "make test",
+    "validate_content.py",
+    "two make benchmark-styles runs byte-identical",
+    "analyze_competitive_sources.py repeated twice byte-identically",
+    "OpenGL 1280x720 capture visually inspected"
+  ],
+  "matrix": {
+    "matches": 432,
+    "completed": 432,
+    "unresolved": 0,
+    "duel_matches": 288,
+    "team_matches": 144,
+    "sha256": "6327a081164d3f65778b91d25fb62bbb5e1b9e498f41ff05a4d768e621fe028c",
+    "repeat_byte_identical": true,
+    "source_pairings": 28,
+    "duel_wins": {
+      "red": 165,
+      "blue": 123
+    },
+    "team_wins": {
+      "red": 91,
+      "blue": 53
+    },
+    "mirror_invariant_pairs": 113,
+    "mirror_divergent_pairs": 31
+  },
+  "source_analysis": {
+    "path": ".agent/evidence/competitive-loadout-source-analysis-v1.json",
+    "sha256": "b700d44d4f8cb8ef0f112d1f4cb45de64c101e5e72d59aa227cd57054eb4c312",
+    "pairings": 28,
+    "sample_limits": "8–12 duels and 4–6 teams per gear/stratum pairing"
+  },
+  "visual_capture": {
+    "path": ".agent/evidence/arena-competitive-loadout-1280x720.png",
+    "sha256": "b87d27289280566065b33a85493db80d4c00a2d5d9bd7789902bfba68f600cc3",
+    "reviewed": true
+  },
+  "gates_approved": [],
+  "pending": [
+    "production inventory and equipment economy integration",
+    "casual/free/online competitive modes and authoritative server",
+    "100000-match target",
+    "statistically adequate per-source sampling and balance approval",
+    "remaining PROJECT_SPEC gates and executable packaging"
+  ]
+}

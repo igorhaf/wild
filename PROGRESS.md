@@ -122,3 +122,8 @@ Implementado um primeiro acesso competitivo local independente do torneio: quatr
 ## Draft competitivo com fusões (2026-12-04)
 
 Implementadas opções de fusão emprestadas (66 de classe + 66 elementais), espelhadas nos dois lados da luta local e normalizadas pelas 15 dimensões/45 pontos. Smoke cobre seleção, runtime, limites/soma, combate real e isolamento. `make test` passou. Matriz repetida: 432/432, hash `5cb8156f1412c036413d869c6e1b2997e8b07d2677fdc2074e0706d3e718b29c`, duelos vermelho 168–120, equipe vermelho 92–52, 32/144 divergências laterais. Resultado diagnóstico, sem gate. Próxima tarefa: fontes de equipamento/progressão no vetor; casual/livre/online e 100.000 partidas ainda pendentes. Evidências `.agent/evidence/competitive-borrowed-loadout-fusions-v1.md/json`; checkpoint 0047.
+
+
+## Equipamento e progressão como fontes competitivas (2026-12-04)
+
+Integrados seis amuletos emprestados e quatro estratos de nível real ao vetor competitivo de 45 pontos, com modificadores antes da projeção e fontes espelhadas entre humano/IA. A arena registra entrada efetiva e hashes. XP/recompensas seguem isolados. Smoke passa no nível 25, confirma efeito, fronteiras de todas as faixas, 15 ratings limitados e soma 45; perfil não muda. `make test` e validadores passaram. A matriz repetida teve 432/432 combates e SHA-256 `6327a081164d3f65778b91d25fb62bbb5e1b9e498f41ff05a4d768e621fe028c`, com 28 combinações de item/faixa; duelos 165–123 e equipes 91–53 para vermelho, 31/144 espelhos divergiram. Amostras por fonte são curtas; nenhum gate de equilíbrio aprovado. Falta inventário/economia PvE; também casual/livre/online, servidor, 100.000 partidas e os demais gates. Checkpoint 0048.

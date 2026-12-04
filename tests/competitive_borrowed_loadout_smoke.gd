@@ -10,6 +10,9 @@ func _run() -> void:
 	var profile_path := "user://competitive_borrowed_loadout_smoke_profile.json"
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(profile_path))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(profile_path + ".tmp"))
+	var fixture := FileAccess.open(profile_path, FileAccess.WRITE)
+	fixture.store_string(JSON.stringify({"schema_version":1, "creatures":{"amber_beetle":{"level":25, "xp_current":0, "xp_total":0, "matches":0, "wins":0}}}))
+	fixture.close()
 	arena.profile_path = profile_path
 	arena.telemetry_enabled = false
 	arena.set_process(false)
@@ -29,17 +32,42 @@ func _run() -> void:
 	assert(arena.competitive_species_option.item_count == 4, "starter draft should provide all four available creatures")
 	assert(arena.competitive_class_option.item_count == 12 and arena.competitive_element_option.item_count == 12, "starter draft should provide all twelve borrowed classes and elements")
 	assert(arena.competitive_class_fusion_option.item_count == 67 and arena.competitive_element_fusion_option.item_count == 67, "draft should expose all sixty-six class and element fusions plus base-only choices")
+	assert(arena.competitive_equipment_option.item_count == 7, "draft should expose no equipment plus every validated borrowed charm")
 	_select_metadata(arena.competitive_species_option, selected_id)
 	_select_metadata(arena.competitive_class_option, "healer")
 	_select_metadata(arena.competitive_element_option, "water")
 	_select_metadata(arena.competitive_class_fusion_option, "guardian__warrior")
 	_select_metadata(arena.competitive_element_fusion_option, "fire__water")
+	_select_metadata(arena.competitive_equipment_option, "quartz_heart")
 	arena.competitive_start_button.pressed.emit()
 	assert(arena.competitive_trial_active and not arena.ai_only_mode, "draft should start a human-controlled competitive match against AI")
 	assert(arena.player_species_index == 3 and str(arena._current_fighter().class_id) == "guardian" and str(arena._current_fighter().element_id) == "fire", "selected creature and borrowed powers should reach the player's loadout")
 	assert(str(arena.arena_roster[int(arena.rival_team[0].fighter_index)].class_id) == "guardian" and str(arena.arena_roster[int(arena.rival_team[0].fighter_index)].element_id) == "fire", "opponent should receive the same borrowed class and element configuration")
 	assert(arena.class_fused and arena.element_fused and arena.rival_class_fused and arena.rival_element_fused, "both fighters should use the selected class and element fusions")
 	assert(arena._current_class_fusion().id == "guardian__warrior" and arena._current_element_fusion().id == "fire__water", "selected fusions should reach the player effective loadout")
+	assert(arena._current_fighter()._competitive_loadout_sources.equipment_id == "quartz_heart", "borrowed equipment should enter the player's normalized source profile")
+	assert(arena._current_fighter()._competitive_loadout_sources.progression_level == 25 and arena._current_fighter()._competitive_loadout_sources.progression_stratum == "trail", "selected creature's real profile level should map into a deterministic mirrored progression stratum")
+	var player_sources: Dictionary = arena._current_fighter()._competitive_loadout_sources
+	var rival_sources: Dictionary = arena.arena_roster[int(arena.rival_team[0].fighter_index)]._competitive_loadout_sources
+	assert(player_sources.equipment_id == rival_sources.equipment_id and player_sources.progression_level == rival_sources.progression_level and player_sources.progression_stratum == rival_sources.progression_stratum, "equipment and progression strata should match on both sides")
+	assert(player_sources.equipment_modifiers == rival_sources.equipment_modifiers and player_sources.progression_modifiers == rival_sources.progression_modifiers, "mirrored competitive source modifiers should match exactly")
+	assert(absf(float(arena._current_fighter()._competitive_loadout_sources.equipment_modifiers.life) - 0.25) < 0.000001, "borrowed equipment modifiers should be present in the audited input")
+	var neutral_projection: Dictionary = arena._normalize_unified_loadout(arena._base_arena_roster[3], arena.class_fusion_catalog["guardian__warrior"], arena.element_fusion_catalog["fire__water"], "", 1)
+	var equipped_projection: Dictionary = arena._normalize_unified_loadout(arena._base_arena_roster[3], arena.class_fusion_catalog["guardian__warrior"], arena.element_fusion_catalog["fire__water"], "quartz_heart", 25)
+	var source_effect_observed := false
+	for dimension in arena.combat_tuning.unified_competitive_capacity.dimensions:
+		if not is_equal_approx(float(neutral_projection._competitive_capacity_ratings[str(dimension)]), float(equipped_projection._competitive_capacity_ratings[str(dimension)])):
+			source_effect_observed = true
+	assert(source_effect_observed, "equipment/progression source modifiers should change the projected allocation while retaining the fixed budget")
+	for level_case in [{"level":1,"stratum":"sprout"},{"level":10,"stratum":"sprout"},{"level":11,"stratum":"trail"},{"level":30,"stratum":"trail"},{"level":31,"stratum":"adept"},{"level":60,"stratum":"adept"},{"level":61,"stratum":"elder"},{"level":100,"stratum":"elder"}]:
+		var stratum: Dictionary = arena._progression_capacity_stratum(int(level_case.level))
+		assert(stratum.id == level_case.stratum, "progression boundaries should map to the correct capacity strata")
+		var projected: Dictionary = arena._normalize_unified_loadout(arena._base_arena_roster[3], arena.class_fusion_catalog["guardian__warrior"], arena.element_fusion_catalog["fire__water"], "quartz_heart", int(level_case.level))
+		var projected_total := 0.0
+		for rating in projected._competitive_capacity_ratings.values():
+			assert(float(rating) >= 1.0 and float(rating) <= 5.0, "equipment/progression projection must remain within rating bounds")
+			projected_total += float(rating)
+		assert(is_equal_approx(projected_total, 45.0), "every progression stratum must conserve the exact unified budget")
 	assert(arena.ai_red_agent != null and arena.ai_blue_agent == null, "the opponent should run the real red-side combat agent while player controls remain human")
 	var rules: Dictionary = arena.combat_tuning.unified_competitive_capacity
 	for fighter_index in [arena.player_species_index, int(arena.rival_team[0].fighter_index)]:
@@ -73,7 +101,7 @@ func _run() -> void:
 	assert(arena.class_fused and arena.element_fused, "exit should restore the player's prior fusion selection")
 	assert(arena.arena_roster[arena.player_species_index] == arena._base_arena_roster[arena.player_species_index], "exit should restore the canonical unnormalized roster profile")
 	assert(arena.profile_store.get_progress(selected_id) == profile_before, "entering and leaving a trial must not mutate player progression")
-	print("competitive_borrowed_loadout_smoke: PASS (draft choices, mirrored borrowed base/fused powers, 45-point profiles, human-vs-AI combat and progression isolation)")
+	print("competitive_borrowed_loadout_smoke: PASS (borrowed equipment, real progression strata, mirrored fused sources, 45-point profiles, human-vs-AI combat and profile isolation)")
 	arena.ambience_player.stop()
 	arena.impact_player.stop()
 	arena.boss_audio_player.stop()

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "source_version": "1.0.0",
+  "maximum_progression_level": 100,
+  "rating_modifier_bounds": {
+    "minimum": -0.5,
+    "maximum": 0.5
+  },
+  "equipment_slot_count": 1,
+  "equipment": [
+    {
+      "id": "quartz_heart",
+      "name": "Quartz Heart",
+      "slot": "focus_charm",
+      "rarity": "uncommon",
+      "capacity_modifiers": {"life": 0.25, "energy": -0.05}
+    },
+    {
+      "id": "gale_thread",
+      "name": "Gale Thread",
+      "slot": "focus_charm",
+      "rarity": "uncommon",
+      "capacity_modifiers": {"speed": 0.2, "mobility": 0.15, "life": -0.15}
+    },
+    {
+      "id": "deepwater_pearl",
+      "name": "Deepwater Pearl",
+      "slot": "focus_charm",
+      "rarity": "rare",
+      "capacity_modifiers": {"healing": 0.2, "energy": 0.15, "strength": -0.15}
+    },
+    {
+      "id": "ember_seed",
+      "name": "Ember Seed",
+      "slot": "focus_charm",
+      "rarity": "rare",
+      "capacity_modifiers": {"strength": 0.2, "dps": 0.15, "recovery": 0.1}
+    },
+    {
+      "id": "moss_sigil",
+      "name": "Moss Sigil",
+      "slot": "focus_charm",
+      "rarity": "epic",
+      "capacity_modifiers": {"synergies": 0.2, "passives": 0.15, "control": 0.1}
+    },
+    {
+      "id": "moon_shell",
+      "name": "Moon Shell",
+      "slot": "focus_charm",
+      "rarity": "epic",
+      "capacity_modifiers": {"defense": 0.2, "life": 0.1, "speed": -0.1}
+    }
+  ],
+  "progression_strata": [
+    {"id": "sprout", "minimum_level": 1, "maximum_level": 10, "capacity_modifiers": {}},
+    {"id": "trail", "minimum_level": 11, "maximum_level": 30, "capacity_modifiers": {"life": 0.1, "mobility": 0.1, "passives": 0.05}},
+    {"id": "adept", "minimum_level": 31, "maximum_level": 60, "capacity_modifiers": {"strength": 0.1, "control": 0.1, "healing": 0.05, "recovery": -0.05}},
+    {"id": "elder", "minimum_level": 61, "maximum_level": 100, "capacity_modifiers": {"energy": 0.1, "defense": 0.1, "synergies": 0.1, "speed": -0.05}}
+  ],
+  "competitive_policy": {
+    "equipment_selection": "borrowed_and_mirrored",
+    "progression_level": "matched_to_selected_creature_and_mirrored",
+    "projector": "bounded_water_filling",
+    "budget_unchanged": true
+  }
+}

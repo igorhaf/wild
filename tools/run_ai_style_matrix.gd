@@ -5,6 +5,7 @@ const CombatAgentScript = preload("res://scripts/combat_agent.gd")
 
 var records: Array[Dictionary] = []
 var team_records: Array[Dictionary] = []
+var loadout_source_coverage: Dictionary = {}
 
 
 func _initialize() -> void:
@@ -37,19 +38,29 @@ func _run() -> void:
 	arena.ambience_player.stop()
 	arena.impact_player.stop()
 	assert(is_equal_approx(float(arena.combat_tuning.unified_competitive_capacity.total_points), 45.0), "AI lab must use the single 15-dimension budget")
+	var equipment_ids: Array = [""]
+	var available_equipment_ids: Array = arena.competitive_equipment_catalog.keys()
+	available_equipment_ids.sort()
+	equipment_ids.append_array(available_equipment_ids)
+	var progression_levels: Array[int] = [1, 11, 31, 61]
 	for style_index in CombatAgentScript.SUPPORTED_STYLES.size():
 		var style_id: String = CombatAgentScript.SUPPORTED_STYLES[style_index]
 		var matchup_index := 0
 		for first_index in roster.size():
 			for second_index in range(first_index + 1, roster.size()):
 				var slot := style_index * 6 + matchup_index
+				var equipment_id := str(equipment_ids[posmod(slot, equipment_ids.size())])
+				var progression_level: int = progression_levels[posmod(floori(float(slot) / float(equipment_ids.size())), progression_levels.size())]
+				var source_stratum: Dictionary = arena._progression_capacity_stratum(progression_level)
+				var source_key := "%s|%s" % ["none" if equipment_id.is_empty() else equipment_id, str(source_stratum.id)]
+				loadout_source_coverage[source_key] = int(loadout_source_coverage.get(source_key, 0)) + 1
 				var class_a: String = class_ids[posmod(slot, class_ids.size())]
 				var class_b: String = class_ids[posmod(slot + 6, class_ids.size())]
 				var element_slot := posmod(slot * 5 + style_index * 3 + matchup_index * 2 + 1, element_ids.size())
 				var element_a: String = element_ids[element_slot]
 				var element_b: String = element_ids[posmod(element_slot + 6, element_ids.size())]
-				var forward: Dictionary = _play_match(arena, roster, first_index, second_index, style_id, class_a, class_b, element_a, element_b)
-				var reverse: Dictionary = _play_match(arena, roster, second_index, first_index, style_id, class_b, class_a, element_b, element_a)
+				var forward: Dictionary = _play_match(arena, roster, first_index, second_index, style_id, class_a, class_b, element_a, element_b, {}, {}, {}, {}, 1, equipment_id, progression_level)
+				var reverse: Dictionary = _play_match(arena, roster, second_index, first_index, style_id, class_b, class_a, element_b, element_a, {}, {}, {}, {}, 1, equipment_id, progression_level)
 				arena.particles.clear()
 				var forward_winner := _winner_creature(forward)
 				var reverse_winner := _winner_creature(reverse)
@@ -62,6 +73,9 @@ func _run() -> void:
 					"class_b": class_b,
 					"element_a": element_a,
 					"element_b": element_b,
+					"equipment_id": equipment_id,
+					"progression_level": progression_level,
+					"progression_stratum": str(source_stratum.id),
 					"a_blue": forward,
 					"b_blue": reverse,
 					"winner_creature_side_invariant": not forward_winner.is_empty() and forward_winner == reverse_winner,
@@ -72,8 +86,8 @@ func _run() -> void:
 				var class_fusion_b: Dictionary = class_fusions[posmod(fusion_slot + 33, class_fusions.size())]
 				var element_fusion_a: Dictionary = element_fusions[posmod(fusion_slot * 5 + 7, element_fusions.size())]
 				var element_fusion_b: Dictionary = element_fusions[posmod(fusion_slot * 5 + 40, element_fusions.size())]
-				var fused_forward: Dictionary = _play_match(arena, roster, first_index, second_index, style_id, str(class_fusion_a.components[0]), str(class_fusion_b.components[0]), str(element_fusion_a.components[0]), str(element_fusion_b.components[0]), class_fusion_a, class_fusion_b, element_fusion_a, element_fusion_b)
-				var fused_reverse: Dictionary = _play_match(arena, roster, second_index, first_index, style_id, str(class_fusion_b.components[0]), str(class_fusion_a.components[0]), str(element_fusion_b.components[0]), str(element_fusion_a.components[0]), class_fusion_b, class_fusion_a, element_fusion_b, element_fusion_a)
+				var fused_forward: Dictionary = _play_match(arena, roster, first_index, second_index, style_id, str(class_fusion_a.components[0]), str(class_fusion_b.components[0]), str(element_fusion_a.components[0]), str(element_fusion_b.components[0]), class_fusion_a, class_fusion_b, element_fusion_a, element_fusion_b, 1, equipment_id, progression_level)
+				var fused_reverse: Dictionary = _play_match(arena, roster, second_index, first_index, style_id, str(class_fusion_b.components[0]), str(class_fusion_a.components[0]), str(element_fusion_b.components[0]), str(element_fusion_a.components[0]), class_fusion_b, class_fusion_a, element_fusion_b, element_fusion_a, 1, equipment_id, progression_level)
 				arena.particles.clear()
 				var fused_winner := _winner_creature(fused_forward)
 				var fused_reverse_winner := _winner_creature(fused_reverse)
@@ -90,13 +104,16 @@ func _run() -> void:
 					"class_fusion_b": str(class_fusion_b.id),
 					"element_fusion_a": str(element_fusion_a.id),
 					"element_fusion_b": str(element_fusion_b.id),
+					"equipment_id": equipment_id,
+					"progression_level": progression_level,
+					"progression_stratum": str(source_stratum.id),
 					"a_blue": fused_forward,
 					"b_blue": fused_reverse,
 					"winner_creature_side_invariant": not fused_winner.is_empty() and fused_winner == fused_reverse_winner,
 					"winner_side_flipped": str(fused_forward.winner) != str(fused_reverse.winner)
 				})
-				var team_forward: Dictionary = _play_match(arena, roster, first_index, second_index, style_id, class_a, class_b, element_a, element_b, {}, {}, {}, {}, 2)
-				var team_reverse: Dictionary = _play_match(arena, roster, second_index, first_index, style_id, class_b, class_a, element_b, element_a, {}, {}, {}, {}, 2)
+				var team_forward: Dictionary = _play_match(arena, roster, first_index, second_index, style_id, class_a, class_b, element_a, element_b, {}, {}, {}, {}, 2, equipment_id, progression_level)
+				var team_reverse: Dictionary = _play_match(arena, roster, second_index, first_index, style_id, class_b, class_a, element_b, element_a, {}, {}, {}, {}, 2, equipment_id, progression_level)
 				arena.particles.clear()
 				team_records.append({
 					"style_id": style_id,
@@ -106,6 +123,9 @@ func _run() -> void:
 					"class_b": class_b,
 					"element_a": element_a,
 					"element_b": element_b,
+					"equipment_id": equipment_id,
+					"progression_level": progression_level,
+					"progression_stratum": str(source_stratum.id),
 					"a_blue": team_forward,
 					"b_blue": team_reverse,
 					"support_actions": int(team_forward.metrics.blue_support_actions) + int(team_forward.metrics.red_support_actions) + int(team_reverse.metrics.blue_support_actions) + int(team_reverse.metrics.red_support_actions),
@@ -118,9 +138,10 @@ func _run() -> void:
 	var class_fusion_summary := _summarize_loadout_dimension("class_fusion")
 	var element_fusion_summary := _summarize_loadout_dimension("element_fusion")
 	var anomaly_report := _build_anomaly_report({"class":class_summary, "element":element_summary, "class_element":class_element_summary, "class_fusion":class_fusion_summary, "element_fusion":element_fusion_summary})
+	assert(loadout_source_coverage.size() == equipment_ids.size() * progression_levels.size(), "stratified matrix should cover every borrowed equipment/progression pairing")
 	var unified_capacity_rule: Dictionary = arena.combat_tuning.unified_competitive_capacity.duplicate(true)
 	unified_capacity_rule["runtime_integrated"] = true
-	unified_capacity_rule["status"] = "active_in_ai_only_matrix; equipment_and_progression_sources_pending"
+	unified_capacity_rule["status"] = "active_in_ai_only_matrix; borrowed_equipment_and_progression_strata_sampled"
 	for class_id in class_ids:
 		assert(int(class_summary[class_id].matches) == 24, "stratification should give each base class 24 agent bouts")
 	for element_id in element_ids:
@@ -142,7 +163,7 @@ func _run() -> void:
 		"simulation": "fixed_60_hz",
 		"agent_seed": 2026,
 		"styles": CombatAgentScript.SUPPORTED_STYLES,
-		"loadout_sampling": "base_and_cyclic_class_element_fusions; team_support_base_loadouts; unified_15_dimension_45_point_loadout_capacity; no_progression_or_equipment_strata",
+		"loadout_sampling": "base_and_cyclic_class_element_fusions; team_support_base_loadouts; deterministic_borrowed_equipment_and_progression_strata; unified_15_dimension_45_point_loadout_capacity",
 		"class_capacity_rule": {
 			"total_points": float(arena.combat_tuning.class_attribute_capacity.total_points),
 			"minimum_rating": float(arena.combat_tuning.class_attribute_capacity.minimum_rating),
@@ -160,6 +181,13 @@ func _run() -> void:
 			"scope": "legacy_partial_pool; disabled_in_unified_ai_matrix"
 		},
 		"unified_capacity_rule": unified_capacity_rule,
+		"loadout_source_coverage": {
+			"equipment_ids": equipment_ids,
+			"progression_levels": progression_levels,
+			"pairing_groups": loadout_source_coverage,
+			"pairing_count": loadout_source_coverage.size(),
+			"mirrored_for_both_orientations": true
+		},
 		"energy_system": {
 			"maximum_energy": float(arena.combat_tuning.energy_system.maximum_energy),
 			"regeneration_per_second": float(arena.combat_tuning.energy_system.regeneration_per_second),
@@ -201,7 +229,7 @@ func _run() -> void:
 	quit(0)
 
 
-func _play_match(arena, roster: Array, blue_index: int, red_index: int, style_id: String, blue_class_id: String, red_class_id: String, blue_element_id: String, red_element_id: String, blue_class_fusion: Dictionary = {}, red_class_fusion: Dictionary = {}, blue_element_fusion: Dictionary = {}, red_element_fusion: Dictionary = {}, team_size: int = 1) -> Dictionary:
+func _play_match(arena, roster: Array, blue_index: int, red_index: int, style_id: String, blue_class_id: String, red_class_id: String, blue_element_id: String, red_element_id: String, blue_class_fusion: Dictionary = {}, red_class_fusion: Dictionary = {}, blue_element_fusion: Dictionary = {}, red_element_fusion: Dictionary = {}, team_size: int = 1, equipment_id: String = "", progression_level: int = 1) -> Dictionary:
 	var blue_fighter: Dictionary = arena.arena_roster[blue_index]
 	blue_fighter.class_id = blue_class_id
 	if not blue_class_fusion.is_empty():
@@ -220,7 +248,7 @@ func _play_match(arena, roster: Array, blue_index: int, red_index: int, style_id
 	arena.arena_roster[red_index] = red_fighter
 	arena.class_fused = false
 	arena.element_fused = false
-	arena._prepare_unified_capacity_roster(blue_index, red_index, blue_class_id, red_class_id, blue_element_id, red_element_id, blue_class_fusion, red_class_fusion, blue_element_fusion, red_element_fusion)
+	arena._prepare_unified_capacity_roster(blue_index, red_index, blue_class_id, red_class_id, blue_element_id, red_element_id, blue_class_fusion, red_class_fusion, blue_element_fusion, red_element_fusion, equipment_id, progression_level, progression_level)
 	arena._set_ai_only_mode(blue_index, red_index, style_id, style_id, 2026, team_size)
 	var unified_rules: Dictionary = arena.combat_tuning.unified_competitive_capacity
 	for fighter_index in [blue_index, red_index]:
@@ -232,6 +260,10 @@ func _play_match(arena, roster: Array, blue_index: int, red_index: int, style_id
 			assert(rating >= float(unified_rules.minimum_rating) and rating <= float(unified_rules.maximum_rating), "unified loadout ratings must respect bounds")
 			rating_total += rating
 		assert(is_equal_approx(rating_total, float(unified_rules.total_points)), "both active AI loadouts must conserve the single capacity budget")
+		var source_details: Dictionary = fighter._competitive_loadout_sources
+		assert(str(source_details.equipment_id) == equipment_id and int(source_details.progression_level) == progression_level, "matrix source strata must reach both active profiles")
+	assert(arena.arena_roster[blue_index]._competitive_loadout_sources.equipment_modifiers == arena.arena_roster[red_index]._competitive_loadout_sources.equipment_modifiers, "AI matrix must mirror borrowed equipment modifiers")
+	assert(arena.arena_roster[blue_index]._competitive_loadout_sources.progression_modifiers == arena.arena_roster[red_index]._competitive_loadout_sources.progression_modifiers, "AI matrix must mirror progression modifiers")
 	assert(is_equal_approx(arena.player_hp, float(arena.arena_roster[blue_index].max_hp)), "AI lab blue starting health must use normalized creature health")
 	assert(is_equal_approx(arena.rival_hp, float(arena.arena_roster[red_index].max_hp)), "AI lab red starting health must use normalized creature health")
 	assert(is_equal_approx(arena.player_energy, float(arena.arena_roster[blue_index].max_energy)), "AI lab blue starting energy must use normalized creature energy")
@@ -260,6 +292,9 @@ func _play_match(arena, roster: Array, blue_index: int, red_index: int, style_id
 		"red_class_fusion_id": str(red_class_fusion.get("id", "")),
 		"blue_element_fusion_id": str(blue_element_fusion.get("id", "")),
 		"red_element_fusion_id": str(red_element_fusion.get("id", "")),
+		"equipment_id": equipment_id,
+		"progression_level": progression_level,
+		"progression_stratum": str(arena._progression_capacity_stratum(progression_level).id),
 		"winner": winner,
 		"ticks": int(arena.match_telemetry.ticks),
 		"blue_hp": snappedf(arena.player_hp, 0.001),

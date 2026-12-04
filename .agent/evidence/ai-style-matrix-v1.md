@@ -1,17 +1,18 @@
-# Matriz AI-only: regras do cliente competitivo local v19
+# Matriz AI-only — equipamento e progressão normalizados atual
 
 Data: 2026-12-04
+JSON SHA-256: `6327a081164d3f65778b91d25fb62bbb5e1b9e498f41ff05a4d768e621fe028c`
+Ruleset trial: v0.2.0
+Fontes de loadout SHA-256: `a54bbfb57bf24469513a0aedfc696dfddd0794c39f628604784d89b87b730fc8`
 
-Relatório: `ai-style-matrix-v1.json`
-SHA-256: `787b0d54f74eb3ed7065563b64c54d241ba37b5d2df95b62e5827cfc0a8a4b2e`
+## Cobertura executada
 
-## Diagnóstico
+A matriz amostrou seis amuletos emprestados e uma opção sem equipamento em quatro estratos (sprout, trail, adept, elder). As 28 combinações fonte×estrato aparecem pelo menos duas vezes entre os grupos de confronto. Cada combinação foi espelhada nas duas orientações, aplicada a loadouts base, fundidos e equipes, e entrou na projeção bounded-water-filling.
 
-O laboratório permanece com a capacidade unificada ativa: 15 dimensões, 45 pontos por loadout e fusões estratificadas. A integração do cliente local adicionou a regra de trial ao hash do estado; a matriz completa foi repetida duas vezes após essa mudança e resultou em JSON idêntico.
+- 432/432 combates completos, incluindo 288 duelos e 144 combates de equipe; 0 pendências.
+- Duelos: azul 123, vermelho 165. Equipes: azul 53, vermelho 91; 164 ações de suporte e 1898.580 HP curados.
+- Espelhos de duelo: 113 invariantes e 31 divergentes de 144 pares.
 
-- 432/432 combates completos: 288 duelos e 144 lutas 2v2; zero pendências.
-- Duelos: 168 vitórias vermelhas e 120 azuis.
-- Equipes: 92 vitórias vermelhas e 52 azuis; 158 ações de suporte e 1825.656972 HP curados.
-- Espelhos laterais: 112 invariantes e 32 divergentes em 144 pares.
+O viés vermelho persiste (57.3% dos duelos e 63.2% das partidas de equipe); não é aprovação de equilíbrio. Cada estrato isolado tem apenas 8–12 duelos e 4–6 equipes, insuficiente para conclusão estatística por item/faixa. Sumário reproduzível: `competitive-loadout-source-analysis-v1.json`.
 
-A amostra segue enviesada para o vermelho e é apenas diagnóstica. Não aprova equilíbrio, ranking nem gate de aceitação. A matriz v18 foi preservada (`ai-style-matrix-v18.json`, SHA-256 `5dd3fb1656968b124fe8f4733ae6636d1f2b2e2391ea1f1609b0a351bbb2af0e`).
+Matriz anterior v20 preservada. Esta matriz é diagnóstica e não aprova gates.

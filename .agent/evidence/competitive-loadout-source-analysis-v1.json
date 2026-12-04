@@ -1,0 +1,293 @@
+{
+  "schema_version": 1,
+  "input_sha256": "6327a081164d3f65778b91d25fb62bbb5e1b9e498f41ff05a4d768e621fe028c",
+  "matches": {
+    "completed": 432,
+    "unresolved": 0
+  },
+  "source_pairing_count": 28,
+  "source_pairings": {
+    "deepwater_pearl|adept": {
+      "duel_matches": 12,
+      "duel_blue_wins": 5,
+      "duel_red_wins": 7,
+      "duel_timeouts": 0,
+      "team_matches": 6,
+      "team_blue_wins": 2,
+      "team_red_wins": 4,
+      "team_timeouts": 0
+    },
+    "deepwater_pearl|elder": {
+      "duel_matches": 8,
+      "duel_blue_wins": 4,
+      "duel_red_wins": 4,
+      "duel_timeouts": 0,
+      "team_matches": 4,
+      "team_blue_wins": 2,
+      "team_red_wins": 2,
+      "team_timeouts": 0
+    },
+    "deepwater_pearl|sprout": {
+      "duel_matches": 12,
+      "duel_blue_wins": 4,
+      "duel_red_wins": 8,
+      "duel_timeouts": 0,
+      "team_matches": 6,
+      "team_blue_wins": 4,
+      "team_red_wins": 2,
+      "team_timeouts": 0
+    },
+    "deepwater_pearl|trail": {
+      "duel_matches": 12,
+      "duel_blue_wins": 4,
+      "duel_red_wins": 8,
+      "duel_timeouts": 0,
+      "team_matches": 6,
+      "team_blue_wins": 1,
+      "team_red_wins": 5,
+      "team_timeouts": 0
+    },
+    "ember_seed|adept": {
+      "duel_matches": 8,
+      "duel_blue_wins": 4,
+      "duel_red_wins": 4,
+      "duel_timeouts": 0,
+      "team_matches": 4,
+      "team_blue_wins": 1,
+      "team_red_wins": 3,
+      "team_timeouts": 0
+    },
+    "ember_seed|elder": {
+      "duel_matches": 8,
+      "duel_blue_wins": 4,
+      "duel_red_wins": 4,
+      "duel_timeouts": 0,
+      "team_matches": 4,
+      "team_blue_wins": 2,
+      "team_red_wins": 2,
+      "team_timeouts": 0
+    },
+    "ember_seed|sprout": {
+      "duel_matches": 12,
+      "duel_blue_wins": 5,
+      "duel_red_wins": 7,
+      "duel_timeouts": 0,
+      "team_matches": 6,
+      "team_blue_wins": 1,
+      "team_red_wins": 5,
+      "team_timeouts": 0
+    },
+    "ember_seed|trail": {
+      "duel_matches": 12,
+      "duel_blue_wins": 5,
+      "duel_red_wins": 7,
+      "duel_timeouts": 0,
+      "team_matches": 6,
+      "team_blue_wins": 0,
+      "team_red_wins": 6,
+      "team_timeouts": 0
+    },
+    "gale_thread|adept": {
+      "duel_matches": 8,
+      "duel_blue_wins": 4,
+      "duel_red_wins": 4,
+      "duel_timeouts": 0,
+      "team_matches": 4,
+      "team_blue_wins": 1,
+      "team_red_wins": 3,
+      "team_timeouts": 0
+    },
+    "gale_thread|elder": {
+      "duel_matches": 8,
+      "duel_blue_wins": 4,
+      "duel_red_wins": 4,
+      "duel_timeouts": 0,
+      "team_matches": 4,
+      "team_blue_wins": 4,
+      "team_red_wins": 0,
+      "team_timeouts": 0
+    },
+    "gale_thread|sprout": {
+      "duel_matches": 12,
+      "duel_blue_wins": 4,
+      "duel_red_wins": 8,
+      "duel_timeouts": 0,
+      "team_matches": 6,
+      "team_blue_wins": 3,
+      "team_red_wins": 3,
+      "team_timeouts": 0
+    },
+    "gale_thread|trail": {
+      "duel_matches": 12,
+      "duel_blue_wins": 5,
+      "duel_red_wins": 7,
+      "duel_timeouts": 0,
+      "team_matches": 6,
+      "team_blue_wins": 1,
+      "team_red_wins": 5,
+      "team_timeouts": 0
+    },
+    "moon_shell|adept": {
+      "duel_matches": 8,
+      "duel_blue_wins": 4,
+      "duel_red_wins": 4,
+      "duel_timeouts": 0,
+      "team_matches": 4,
+      "team_blue_wins": 1,
+      "team_red_wins": 3,
+      "team_timeouts": 0
+    },
+    "moon_shell|elder": {
+      "duel_matches": 8,
+      "duel_blue_wins": 3,
+      "duel_red_wins": 5,
+      "duel_timeouts": 0,
+      "team_matches": 4,
+      "team_blue_wins": 3,
+      "team_red_wins": 1,
+      "team_timeouts": 0
+    },
+    "moon_shell|sprout": {
+      "duel_matches": 12,
+      "duel_blue_wins": 3,
+      "duel_red_wins": 9,
+      "duel_timeouts": 0,
+      "team_matches": 6,
+      "team_blue_wins": 1,
+      "team_red_wins": 5,
+      "team_timeouts": 0
+    },
+    "moon_shell|trail": {
+      "duel_matches": 12,
+      "duel_blue_wins": 4,
+      "duel_red_wins": 8,
+      "duel_timeouts": 0,
+      "team_matches": 6,
+      "team_blue_wins": 0,
+      "team_red_wins": 6,
+      "team_timeouts": 0
+    },
+    "moss_sigil|adept": {
+      "duel_matches": 8,
+      "duel_blue_wins": 4,
+      "duel_red_wins": 4,
+      "duel_timeouts": 0,
+      "team_matches": 4,
+      "team_blue_wins": 1,
+      "team_red_wins": 3,
+      "team_timeouts": 0
+    },
+    "moss_sigil|elder": {
+      "duel_matches": 8,
+      "duel_blue_wins": 4,
+      "duel_red_wins": 4,
+      "duel_timeouts": 0,
+      "team_matches": 4,
+      "team_blue_wins": 2,
+      "team_red_wins": 2,
+      "team_timeouts": 0
+    },
+    "moss_sigil|sprout": {
+      "duel_matches": 12,
+      "duel_blue_wins": 5,
+      "duel_red_wins": 7,
+      "duel_timeouts": 0,
+      "team_matches": 6,
+      "team_blue_wins": 3,
+      "team_red_wins": 3,
+      "team_timeouts": 0
+    },
+    "moss_sigil|trail": {
+      "duel_matches": 12,
+      "duel_blue_wins": 6,
+      "duel_red_wins": 6,
+      "duel_timeouts": 0,
+      "team_matches": 6,
+      "team_blue_wins": 2,
+      "team_red_wins": 4,
+      "team_timeouts": 0
+    },
+    "none|adept": {
+      "duel_matches": 12,
+      "duel_blue_wins": 6,
+      "duel_red_wins": 6,
+      "duel_timeouts": 0,
+      "team_matches": 6,
+      "team_blue_wins": 1,
+      "team_red_wins": 5,
+      "team_timeouts": 0
+    },
+    "none|elder": {
+      "duel_matches": 8,
+      "duel_blue_wins": 6,
+      "duel_red_wins": 2,
+      "duel_timeouts": 0,
+      "team_matches": 4,
+      "team_blue_wins": 3,
+      "team_red_wins": 1,
+      "team_timeouts": 0
+    },
+    "none|sprout": {
+      "duel_matches": 12,
+      "duel_blue_wins": 2,
+      "duel_red_wins": 10,
+      "duel_timeouts": 0,
+      "team_matches": 6,
+      "team_blue_wins": 4,
+      "team_red_wins": 2,
+      "team_timeouts": 0
+    },
+    "none|trail": {
+      "duel_matches": 12,
+      "duel_blue_wins": 4,
+      "duel_red_wins": 8,
+      "duel_timeouts": 0,
+      "team_matches": 6,
+      "team_blue_wins": 1,
+      "team_red_wins": 5,
+      "team_timeouts": 0
+    },
+    "quartz_heart|adept": {
+      "duel_matches": 8,
+      "duel_blue_wins": 6,
+      "duel_red_wins": 2,
+      "duel_timeouts": 0,
+      "team_matches": 4,
+      "team_blue_wins": 2,
+      "team_red_wins": 2,
+      "team_timeouts": 0
+    },
+    "quartz_heart|elder": {
+      "duel_matches": 8,
+      "duel_blue_wins": 4,
+      "duel_red_wins": 4,
+      "duel_timeouts": 0,
+      "team_matches": 4,
+      "team_blue_wins": 2,
+      "team_red_wins": 2,
+      "team_timeouts": 0
+    },
+    "quartz_heart|sprout": {
+      "duel_matches": 12,
+      "duel_blue_wins": 5,
+      "duel_red_wins": 7,
+      "duel_timeouts": 0,
+      "team_matches": 6,
+      "team_blue_wins": 2,
+      "team_red_wins": 4,
+      "team_timeouts": 0
+    },
+    "quartz_heart|trail": {
+      "duel_matches": 12,
+      "duel_blue_wins": 5,
+      "duel_red_wins": 7,
+      "duel_timeouts": 0,
+      "team_matches": 6,
+      "team_blue_wins": 3,
+      "team_red_wins": 3,
+      "team_timeouts": 0
+    }
+  },
+  "interpretation": "Each borrowed equipment/progression stratum is mirrored across both sides. Per-stratum sample sizes are diagnostic, not balance approvals or proof of human PvP fairness.",
+  "gates_approved": []
+}
