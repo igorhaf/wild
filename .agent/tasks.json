@@ -818,6 +818,23 @@
       ],
       "acceptance": "Give autonomous local team agents deterministic ally triage and approach, healing/protection/cleanse on a cooldown, per-side healing/action telemetry and state-hash coverage. Validate both sides and cooldown with team smoke plus full make test. Does not complete team-lab stratification, balance or the 100,000-combat requirement.",
       "evidence": ".agent/evidence/team-support-agent-v1.md; make test"
+    },
+    {
+      "id": "arena.team_support_matrix_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.team_support_agent_v1",
+        "arena.combat_agent_styles_v3"
+      ],
+      "files": [
+        "scripts/arena.gd",
+        "tools/run_ai_style_matrix.gd",
+        "Makefile",
+        ".agent/evidence/ai-style-matrix-v1.json",
+        ".agent/evidence/ai-style-matrix-v1.md"
+      ],
+      "acceptance": "Execute full local AI-only team fights with autonomous support across all twelve agent styles, six unordered base-roster pairs and both orientations. Record completed bouts, team healing/support telemetry, reproducibility hash and unresolved side asymmetry; verify full make test. This diagnostic does not prove balance, progression stratification or the required 100,000 matches.",
+      "evidence": ".agent/evidence/ai-style-matrix-v1.md/json; two byte-identical make benchmark-styles runs; make test"
     }
   ]
 }

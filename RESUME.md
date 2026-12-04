@@ -1,3 +1,9 @@
+# Retomada — laboratório AI 2v2
+
+- Unidade atual `arena.team_support_matrix_v1`, implementação `3149946`: benchmark simula suportes autônomos em equipe. Duas execuções de `make benchmark-styles` foram byte-idênticas (432/432 partidas, SHA-256 `f88a71646b4837993a617ed9317514f562884887ad23aba9e2e1f87d3e55b76c`); `make test` passou. 2v2 teve 102 vitórias azuis/42 vermelhas; anomalia ainda sem causa. Evidência em `.agent/evidence/ai-style-matrix-v1.md/json`.
+- Próximo: incluir progressão/níveis estratificados com teto PvP explícito; analisar traces da assimetria 2v2 e espelhos existentes, obter contrajogo e mais amostras de projéteis, então alcançar 100.000 combates completos. Nenhum gate de equilíbrio aprovado.
+- Goal nativo ativo e separado de Orbit. Preservar `goal`; não publicar/distribuir externamente.
+
 # Retomada — unidade atual
 
 - Última unidade: agente autônomo de suporte 2v2 (`arena.team_support_agent_v1`), commit `55d3eda`. Cura/protege aliado ferido ou afetado, procura o aliado, aplica cooldown; telemetria/hashes incluem ações de suporte. `make test` passou; evidência `.agent/evidence/team-support-agent-v1.md`.

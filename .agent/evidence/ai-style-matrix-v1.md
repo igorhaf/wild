@@ -1,34 +1,33 @@
-# Laboratório AI-only com fusões e projéteis v5
+# Laboratório AI-only com fusões, projéteis e equipes v6
 
 Data: 2026-12-04
-Implementação: `85b133f`
+Implementação: `3149946`
 Relatório: `ai-style-matrix-v1.json`
-SHA-256: `38d73471bfd00f722dbff63920b2d7d4ec96d3c41bb3630a90ce3f56ea3d4fe1`
+SHA-256: `f88a71646b4837993a617ed9317514f562884887ad23aba9e2e1f87d3e55b76c`
 
 ## Carga verificada
 
-A matriz headless fixa em 60 Hz cobre 12 estilos, seis pares de criaturas e ambos os lados com loadouts base e fundidos: **288/288 combates completos, sem timeout**. Mantém a cobertura de 66 fusões de classe e 66 elementais por amostragem cíclica. Duas execuções do benchmark geraram JSON byte-idêntico.
+Matriz determinística em 60 Hz para 12 estilos e seis pares do elenco-base. Os duelos 1v1 com loadouts-base/fundidos representam 288 partidas; a nova matriz adiciona 144 combates AI-only 2v2 com companheiros autônomos de suporte: 72 combinações estilo/par, cada uma jogada nos dois lados. Total **432/432 partidas completas, sem timeout**. As 12 classes e os 12 elementos aparecem na carga de equipe. Duas execuções completas geraram JSON byte-idêntico.
 
-O estilo `long_range` agora dispara projéteis simulados na arena real: trajetória com velocidade fixa, colisão de lane 2D, dano/efeito elemental, cooldown, visualização, assinatura de hash e telemetria de disparos/acertos. No recorte de 24 combates, registrou 419 disparos e 411 acertos (98,1%). Isso é um alerta exploratório de baixa amostra, não comprovação de taxa realista nem motivo suficiente para alterar valores.
+A simulação em equipe executa os agentes de combate nos líderes e a política `support` para companheiros. Cura, limpeza de queimadura/lentidão, armadura, cooldown e estado determinístico do suporte são parte do combate. Nos 144 combates, a telemetria agregou 218 ações de suporte e 2.620,661884 HP curados.
 
-## Resultado atual
+## Resultado e alertas
 
-- Espelhos laterais: 115/144 invariantes, 29 divergentes.
-- Partidas não resolvidas: 0.
-- Detector: 26 resumos de loadout com intervalo marginal de Wilson não corrigido excluindo 50%.
-- Long range: duração média 19,59 s, dano médio 213,58 por combate e 98,1% acertos/disparo no recorte acima.
-- Todos os números dependem do elenco e de bots; não representam equilíbrio entre jogadores humanos.
+- Duelos: 114/144 pares espelhados invariantes; 30 divergentes.
+- Composições de equipe espelhadas: 42/72 trocaram vencedor junto com os lados; 30/72 mantiveram o mesmo lado vencedor.
+- Vitórias agregadas 2v2: azul 102, vermelho 42. A vantagem é uma anomalia clara a investigar.
+- Partidas não resolvidas no total: 0.
+- Cobertura cíclica de fusões dos duelos: 66/66 de classe e 66/66 elemental.
+- `long_range` no recorte anterior n=24: 419 disparos e 411 acertos (98,1%); amostra exploratória, sem evidência de contrajogo suficiente.
 
-As amostras fundidas continuam n=4–6; os intervalos não têm correção por múltiplas comparações. Não realizar tuning nem aprovar gate com estas amostras.
+Os resultados vêm de bots, poucas combinações de equipe e loadouts sem estratificação de nível. Eles não demonstram equilíbrio entre jogadores, classes, progressão nem qualidade de suporte em todas as configurações. Não foram feitos ajustes para forçar simetria e nenhum gate foi aprovado.
 
 ## Testes
 
-- `ai_only_smoke`: azul e vermelho lançam projéteis que colidem; repetição de longa distância gera os mesmos comandos/hash; fast mode preserva telemetria e hash.
-- `make test`: PASS — import Godot, onze smokes de gameplay, validadores de ativos/proveniência e conteúdo.
-- `make benchmark-styles`: duas execuções idênticas, SHA-256 acima; 288 combates completos.
+- `make benchmark-styles` duas vezes: 432/432 concluídas, 0 timeout; hash SHA-256 acima.
+- `make test`: PASS — importação Godot, onze smokes de gameplay, validadores de ativos/proveniência e conteúdo.
+- Relatório integral reproduzível: `.agent/evidence/ai-style-matrix-v1.json`.
 
 ## Limites e próxima unidade
 
-O laboratório ainda não inclui composições de equipe ou nível de criatura. A política `support` ainda não recebe estado de aliados nem altera suas decisões por necessidade de cura/proteção; o projétil está ligado ao agente `long_range` no modo AI-only. As 100.000 simulações obrigatórias ainda não foram executadas. Continuam as 29 divergências laterais, e a taxa de acerto observada exige contrajogo e amostras maiores.
-
-Próximo: implementar contexto real de equipe e suporte (incluindo cura/proteção de aliados), representar progressão nos cenários sem crescimento competitivo ilimitado, investigar divergências/alta taxa de acerto e escalar o workload para pelo menos 100.000 combates reproduzíveis. Nenhum gate de equilíbrio foi aprovado.
+A matriz ainda está muito abaixo das 100.000 partidas exigidas e não modela níveis/XP em progressão estratificada. A discrepância 102–42 em 2v2, 30/72 espelhos de equipe e 30/144 espelhos em duelo requer trace e análise; não ajustar equilíbrio a partir de amostra pequena. Próximo: estratificar progressão/nível com teto competitivo explícito, diagnosticar assimetria e sinais de projétil, então escalar workload determinístico rumo às 100.000 partidas. Casual/competitivo/livre e os outros requisitos obrigatórios continuam pendentes.
