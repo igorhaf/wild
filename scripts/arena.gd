@@ -47,6 +47,8 @@ var tournament_record_path := ""
 var tournament_seed := 0
 var tournament_original_player_species_index := 0
 var tournament_bracket
+var telemetry_path := "user://telemetry/arena-matches.jsonl"
+var match_telemetry: Dictionary = {}
 var training_dummy_recovery_timer := 0.0
 var training_damage_total := 0.0
 var training_best_combo := 0
@@ -92,6 +94,7 @@ var rival_status_timers: Dictionary = {}
 var player_status_timers: Dictionary = {}
 var rival_burn_tick := 0.0
 var berserker_stacks := 0
+var rival_berserker_stacks := 0
 var player_attack_cd := 0.0
 var rival_attack_cd := 0.0
 var dash_cd := 0.0
@@ -476,6 +479,7 @@ func _process(delta: float) -> void:
 
 func _simulate_tick(delta: float, input_snapshot: Dictionary) -> void:
 	simulation_tick += 1
+	_telemetry_add("ticks", 1)
 	if ai_only_mode:
 		input_snapshot = _capture_ai_only_input()
 	if free_training_mode:
@@ -486,6 +490,8 @@ func _simulate_tick(delta: float, input_snapshot: Dictionary) -> void:
 	if typeof(player_input_direction) != TYPE_VECTOR2:
 		player_input_direction = Vector2.ZERO
 	var guard_requested := bool(input_snapshot.get("guard", false))
+	if guard_requested:
+		_telemetry_add("blue_guard_ticks", 1)
 	var guard_just_pressed := guard_requested and not guard_input_held
 	guard_input_held = guard_requested
 	player_run_requested = bool(input_snapshot.get("run", false))
@@ -613,6 +619,7 @@ func _simulation_state_hash() -> String:
 		"cooldowns": [_quantize_sim_value(player_attack_cd), _quantize_sim_value(rival_attack_cd), _quantize_sim_value(dash_cd), _quantize_sim_value(special_cd)],
 		"hitstun": [_quantize_sim_value(player_hitstun_timer), _quantize_sim_value(rival_hitstun_timer)],
 		"combo": [player_combo_step, player_attack_connected, _quantize_sim_value(player_attack_damage_scale)],
+		"class_stacks": [berserker_stacks, rival_berserker_stacks],
 		"statuses": [_status_signature(player_status_timers), _status_signature(rival_status_timers)],
 		"movement": [_quantize_sim_value(player_air_height), _quantize_sim_value(player_jump_velocity), _quantize_sim_value(player_jump_gravity), player_is_running, _quantize_sim_value(player_landing_timer), _quantize_sim_value(counter_window_timer), _quantize_sim_value(counter_attack_flash)],
 		"impact": [hitstop_ticks_remaining, _quantize_sim_value(player_stagger_meter), _quantize_sim_value(rival_stagger_meter), _quantize_sim_value(player_knockdown_timer), _quantize_sim_value(rival_knockdown_timer), _quantize_sim_value(player_recovery_invulnerability_timer), _quantize_sim_value(rival_recovery_invulnerability_timer)],
@@ -1006,12 +1013,9 @@ func _capture_ai_only_input() -> Dictionary:
 		return {"move":Vector2.ZERO, "run":false, "guard":false}
 	var offset := _combatant_position(target) - player.position
 	var distance := offset.length()
-	var rival_fighter: Dictionary = arena_roster[int(rival_team[0].fighter_index)]
-	var incoming_telegraph := rival_attack_pending and rival_attack_elapsed + 0.05 >= float(rival_fighter.attack_profile.windup) and distance <= float(rival_fighter.reach) + 75.0
-	if incoming_telegraph:
-		return {"move":Vector2.ZERO, "run":false, "guard":true}
-	var attack_range := float(_current_fighter().reach) + 58.0
-	return {"move":offset.normalized() if distance > attack_range else Vector2.ZERO, "run":distance > 170.0, "guard":false}
+	var attack_box := _make_melee_hitbox(player.position, player_facing, float(_current_fighter().reach), 56.0)
+	var in_attack_range := attack_box.intersects(_make_hurtbox(_combatant_position(target)))
+	return {"move":offset.normalized() if not in_attack_range else Vector2.ZERO, "run":distance > 170.0, "guard":false}
 
 
 func _queue_ai_only_command() -> void:
@@ -1026,9 +1030,8 @@ func _queue_ai_only_command() -> void:
 	if target.is_empty():
 		return
 	var distance := player.position.distance_to(_combatant_position(target))
-	if special_cd <= 0.0 and distance <= _special_range():
-		_queue_combat_command({"action":"special"})
-	elif player_attack_cd <= 0.0 and distance <= float(_current_fighter().reach) + 70.0:
+	var attack_box := _make_melee_hitbox(player.position, player_facing, float(_current_fighter().reach), 56.0)
+	if player_attack_cd <= 0.0 and attack_box.intersects(_make_hurtbox(_combatant_position(target))):
 		_queue_combat_command({"action":"light", "vertical":0})
 
 
@@ -1921,11 +1924,17 @@ func _update_rival(delta: float) -> void:
 	elif (rival_status_timers.has("stagger") or rival_status_timers.has("interrupt") or rival_status_timers.has("root") or rival_status_timers.has("blind")):
 		pass
 	elif not can_strike and distance > 42.0:
-		var enemy_base_speed := float(rival_fighter.speed) * 0.62 if ai_only_mode else ENEMY_SPEED
-		var enemy_speed := enemy_base_speed * (0.55 if rival_status_timers.has("slow") else 1.0)
+		var enemy_speed := ENEMY_SPEED
+		if ai_only_mode:
+			var class_stats: Dictionary = class_catalog[str(rival_fighter.class_id)].stats
+			var mobility_multiplier := clampf(1.0 + (float(class_stats.mobility) - 3.0) * 0.018, 0.94, 1.06)
+			var run_multiplier := float(rival_fighter.get("run_multiplier", 1.6)) if distance > 170.0 else 1.0
+			enemy_speed = float(rival_fighter.speed) * mobility_multiplier * run_multiplier
+			enemy_speed *= 0.55 if rival_status_timers.has("slow") else 1.0
 		rival.position += offset.normalized() * enemy_speed * delta
 	elif can_strike and rival_attack_cd <= 0.0:
-		rival_attack_cd = float(rival_fighter.attack_profile.duration) * 1.15 if ai_only_mode else 1.25
+		rival_attack_cd = float(rival_fighter.attack_profile.duration) if ai_only_mode else 1.25
+		_telemetry_add("red_attack_starts", 1)
 		rival_attack_elapsed = 0.0
 		rival_attack_duration = float(rival_fighter.attack_profile.duration)
 		rival_attack_flash = rival_attack_duration
@@ -2189,6 +2198,7 @@ func _player_attack(heavy: bool = false, vertical_direction: int = 0) -> void:
 	else:
 		player_combo_step = 0
 	player_has_engaged = true
+	_telemetry_add("blue_attack_starts", 1)
 	var recovery_multiplier := float(_current_class_fusion().recovery_multiplier) if class_fused else 1.0
 	var attack_profile: Dictionary = _current_fighter().attack_profile
 	var damage_scaling: Array = combo_profile.damage_scaling
@@ -2236,6 +2246,7 @@ func _resolve_player_melee_impact() -> void:
 			best_distance = distance
 			target = combatant
 	if not target.is_empty():
+		_telemetry_add("blue_hits", 1)
 		player_attack_connected = true
 		if free_training_mode:
 			training_best_combo = maxi(training_best_combo, player_combo_step + 1)
@@ -2285,14 +2296,26 @@ func _resolve_rival_melee_impact() -> void:
 	var target_position := _combatant_position(target)
 	if not attack_box.intersects(_make_hurtbox(target_position)):
 		return
+	_telemetry_add("red_hits", 1)
 	if bool(target.primary) and player_air_height >= 36.0:
 		return
 	if bool(target.primary) and player_guarding and counter_window_timer > 0.0 and _is_rival_on_guarded_side():
 		_perform_counterattack(_make_primary_combatant(rival, rival_sprite, "red", 1))
 		return
-	var damage := float(rival_fighter.base_damage) * 0.68 if ai_only_mode else 8.0
+	var damage := float(rival_fighter.base_damage) * _class_attack_multiplier_for_fighter(rival_fighter) if ai_only_mode else 8.0
 	var hitstun := float(rival_fighter.combo_profile.hitstun) if ai_only_mode else 0.18
 	_damage_combatant(target, damage * survival_damage_multiplier, 1.0, hitstun, "light", rival.position)
+	if ai_only_mode and str(class_catalog[str(rival_fighter.class_id)].special_mechanic.id) == "momentum_rush":
+		rival_berserker_stacks = mini(int(class_catalog[str(rival_fighter.class_id)].special_mechanic.max_stacks), rival_berserker_stacks + 1)
+
+
+func _class_attack_multiplier_for_fighter(fighter: Dictionary) -> float:
+	var class_data: Dictionary = class_catalog[str(fighter.class_id)]
+	var multiplier := clampf(1.0 + (float(class_data.stats.attack) - 3.0) * 0.035, 0.9, 1.1)
+	var mechanic: Dictionary = class_data.special_mechanic
+	if str(mechanic.id) == "momentum_rush":
+		multiplier *= 1.0 + float(mechanic.stack_damage) * float(rival_berserker_stacks)
+	return multiplier
 
 
 func _is_rival_on_guarded_side() -> bool:
@@ -2334,6 +2357,7 @@ func _player_special() -> void:
 	if ended or player_hp <= 0.0 or player_hitstun_timer > 0.0 or special_cd > 0.0 or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding or counter_attack_flash > 0.0 or player_knockdown_timer > 0.0:
 		return
 	player_has_engaged = true
+	_telemetry_add("blue_special_starts", 1)
 	special_cd = 4.0 * (float(_current_class_fusion().recovery_multiplier) if class_fused else 1.0)
 	player_special_windup = 0.24
 	player_special_impact = 0.09
@@ -2365,6 +2389,7 @@ func _resolve_player_special_impact() -> void:
 	var target := _nearest_enemy_combatant(_combatant_for_node(player), player.position)
 	var target_hit := not target.is_empty() and player.position.distance_to(_combatant_position(target)) < _special_range()
 	if target_hit:
+		_telemetry_add("blue_special_hits", 1)
 		var class_data: Dictionary = _current_class_fusion() if class_fused else class_catalog[_current_fighter().class_id]
 		var cost_multiplier := float(class_data.resource_cost_multiplier) if class_fused else 1.0
 		var special_damage := float(_current_fighter().special_damage) * _class_attack_multiplier() * _active_element_power_multiplier() * _special_damage_multiplier() / cost_multiplier
@@ -2482,7 +2507,9 @@ func _damage_rival(amount: float, knockback: float, hitstun: float = 0.16, impac
 			boss_vulnerable_timer = 1.15
 	if rival_status_timers.has("reveal"):
 		amount *= 1.25
+	var previous_hp := rival_hp
 	rival_hp = maxf(0.0, rival_hp - amount)
+	_telemetry_add("blue_damage", previous_hp - rival_hp)
 	if boss_challenge_mode:
 		var boss_hp_ratio := rival_hp / maxf(1.0, float(rival_team[0].max_hp))
 		boss_phase = 3 if boss_hp_ratio <= 0.35 else (2 if boss_hp_ratio <= 0.68 else 1)
@@ -2530,7 +2557,9 @@ func _damage_player(amount: float, source_position: Vector2 = Vector2.INF, knock
 				amount *= 1.0 - float(mechanic.damage_reduction)
 	if _has_class_mechanic("momentum_rush"):
 		berserker_stacks = 0
+	var previous_hp := player_hp
 	player_hp = maxf(0.0, player_hp - amount)
+	_telemetry_add("red_damage", previous_hp - player_hp)
 	player_combo_step = 0
 	player_attack_connected = false
 	player_hit_flash = 0.18
@@ -2571,6 +2600,7 @@ func _finish_match(won: bool) -> void:
 		result.earned = int(result.earned) + int(boss_reward.earned)
 	if tournament_active:
 		_record_tournament_result(won)
+	_persist_match_telemetry(won)
 	var result_title := ""
 	if ai_only_mode:
 		result_title = "BLUE AI WINS" if won else "RED AI WINS"
@@ -2592,9 +2622,25 @@ func _finish_match(won: bool) -> void:
 
 
 func _reset_match() -> void:
+	match_telemetry = {
+		"ticks": 0,
+		"blue_attack_starts": 0,
+		"blue_hits": 0,
+		"blue_guard_ticks": 0,
+		"blue_special_starts": 0,
+		"blue_special_hits": 0,
+		"blue_damage": 0.0,
+		"red_attack_starts": 0,
+		"red_hits": 0,
+		"red_special_starts": 0,
+		"red_special_hits": 0,
+		"red_damage": 0.0
+	}
 	player_hp = 100.0
 	rival_hp = float(rival_team[0].max_hp) if boss_challenge_mode and not rival_team.is_empty() else 100.0
 	player_has_engaged = false
+	berserker_stacks = 0
+	rival_berserker_stacks = 0
 	rival_status_timers.clear()
 	player_status_timers.clear()
 	rival_burn_tick = 0.0
@@ -2690,6 +2736,40 @@ func _reset_match() -> void:
 		boss_telegraph_remaining = 0.0
 		boss_telegraph_pattern = ""
 		boss_vulnerable_timer = 0.0
+
+
+func _telemetry_add(metric: String, amount: float) -> void:
+	if match_telemetry.is_empty():
+		return
+	match_telemetry[metric] = float(match_telemetry.get(metric, 0.0)) + amount
+	if amount == int(amount):
+		match_telemetry[metric] = int(match_telemetry[metric])
+
+
+func _persist_match_telemetry(blue_won: bool) -> void:
+	var record := {
+		"schema_version": 1,
+		"simulation": "fixed_60_hz",
+		"mode": _arena_mode_label(),
+		"blue_creature": str(player_team[0].id),
+		"red_creature": str(rival_team[0].id),
+		"winner": "blue" if blue_won else "red",
+		"duration_seconds": _quantize_sim_value(float(match_telemetry.get("ticks", 0)) * COMBAT_TICK_DELTA),
+		"metrics": match_telemetry.duplicate(true)
+	}
+	var absolute_path := ProjectSettings.globalize_path(telemetry_path)
+	var telemetry_dir := absolute_path.get_base_dir()
+	if not DirAccess.dir_exists_absolute(telemetry_dir):
+		DirAccess.make_dir_recursive_absolute(telemetry_dir)
+	var file := FileAccess.open(telemetry_path, FileAccess.READ_WRITE)
+	if file == null:
+		file = FileAccess.open(telemetry_path, FileAccess.WRITE)
+	if file == null:
+		push_warning("Match telemetry could not be written: %s" % telemetry_path)
+		return
+	file.seek_end()
+	file.store_line(JSON.stringify(record))
+	file.close()
 
 
 func _spawn_burst(origin: Vector2, color: Color, count: int) -> void:

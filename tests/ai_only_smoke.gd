@@ -8,27 +8,37 @@ func _initialize() -> void:
 func _run() -> void:
 	var first_run: Dictionary = await _run_ai_match("ai_only_first")
 	var second_run: Dictionary = await _run_ai_match("ai_only_second")
+	var mirrored_run: Dictionary = await _run_ai_match("ai_only_mirrored", 1, 0)
 	assert(first_run.log.size() == second_run.log.size() and first_run.log == second_run.log, "same AI matchup should produce identical fixed-tick command logs")
 	assert(first_run.final_hash == second_run.final_hash and first_run.ended, "AI-only match should end reproducibly")
+	assert(first_run.telemetry == second_run.telemetry, "same AI-only replay should produce identical match telemetry")
+	assert(first_run.telemetry.winner != mirrored_run.telemetry.winner, "swapping the same matchup's sides should mirror the winner")
+	assert(_winner_creature(first_run.telemetry) == _winner_creature(mirrored_run.telemetry), "swapping sides should preserve the winning creature in this deterministic matchup")
+	assert(int(first_run.telemetry.metrics.blue_attack_starts) > 0 and int(first_run.telemetry.metrics.red_attack_starts) > 0, "telemetry should count both sides' attack attempts")
+	assert(float(first_run.telemetry.metrics.blue_damage) > 0.0 and float(first_run.telemetry.metrics.red_damage) > 0.0, "telemetry should measure damage dealt by both sides")
+	assert(int(first_run.telemetry.metrics.blue_special_starts) == 0 and int(first_run.telemetry.metrics.red_special_starts) == 0, "the symmetric AI exhibition rules should disable unmatched specials for both bots")
 	assert(first_run.result_text.contains("AI WINS") and first_run.result_text.contains("no profile rewards"), "AI-only result should be explicit and award no progression")
 	assert(first_run.progress_before == first_run.progress_after, "AI-only play must not change player match or XP progression")
-	print("ai_only_smoke: PASS (two roster-driven AIs, match result, no player input/rewards and deterministic replay)")
+	print("ai_only_smoke: PASS (deterministic telemetry=%s; mirrored=%s; no player input/rewards; reproducible replay)" % [JSON.stringify(first_run.telemetry), JSON.stringify(mirrored_run.telemetry)])
 	quit(0)
 
 
-func _run_ai_match(suffix: String) -> Dictionary:
+func _run_ai_match(suffix: String, blue_fighter_index: int = 0, red_fighter_index: int = 1) -> Dictionary:
 	var arena = load("res://scenes/arena.tscn").instantiate()
 	var profile_path := "user://%s_profile.json" % suffix
+	var telemetry_path := "user://%s_telemetry.jsonl" % suffix
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(profile_path))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(profile_path + ".tmp"))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(telemetry_path))
 	arena.profile_path = profile_path
+	arena.telemetry_path = telemetry_path
 	arena.set_process(false)
 	arena.set_physics_process(false)
 	root.add_child(arena)
 	arena.set_process(false)
 	arena.set_physics_process(false)
 	await process_frame
-	arena._set_ai_only_mode()
+	arena._set_ai_only_mode(blue_fighter_index, red_fighter_index)
 	arena.simulation_tick = 0
 	arena.command_log.clear()
 	var progress_before: Dictionary = arena.profile_store.get_progress(str(arena.arena_roster[arena.player_species_index].id)).duplicate(true)
@@ -48,8 +58,11 @@ func _run_ai_match(suffix: String) -> Dictionary:
 		"ended":arena.ended,
 		"result_text":arena.message_label.text,
 		"progress_before":progress_before,
-		"progress_after":arena.profile_store.get_progress(str(arena.arena_roster[arena.player_species_index].id)).duplicate(true)
+		"progress_after":arena.profile_store.get_progress(str(arena.arena_roster[arena.player_species_index].id)).duplicate(true),
+		"telemetry":_read_telemetry(telemetry_path)
 	}
+	assert(result.telemetry != null, "completed match should append one local telemetry record")
+	assert(int(result.telemetry.schema_version) == 1 and str(result.telemetry.simulation) == "fixed_60_hz", "telemetry should carry a versioned simulation contract")
 	assert(arena.ai_only_mode and arena.ui.get_node("ArenaModeButton").text == "AI ONLY", "mode cycle should expose AI ONLY")
 	assert(arena.player_team[0].fighter_index != arena.rival_team[0].fighter_index, "AI-only teams should use separate roster creatures")
 	arena.ui.get_node("ArenaModeButton").pressed.emit()
@@ -61,4 +74,20 @@ func _run_ai_match(suffix: String) -> Dictionary:
 	await create_timer(0.25).timeout
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(profile_path))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(profile_path + ".tmp"))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(telemetry_path))
 	return result
+
+
+func _read_telemetry(path: String) -> Variant:
+	if not FileAccess.file_exists(path):
+		return null
+	var file := FileAccess.open(path, FileAccess.READ)
+	if file == null:
+		return null
+	var record: Variant = JSON.parse_string(file.get_line())
+	file.close()
+	return record
+
+
+func _winner_creature(record: Dictionary) -> String:
+	return str(record.blue_creature if str(record.winner) == "blue" else record.red_creature)
