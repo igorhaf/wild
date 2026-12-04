@@ -39,7 +39,8 @@
     "arena.free_for_all_eight",
     "arena.survival_waves",
     "arena.crowned_rootback_boss_slice",
-    "arena.free_training"
+    "arena.free_training",
+    "arena.cooperative_rootback_boss_slice"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -52,8 +53,8 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "307d20e",
-  "next_action": "Continue arena.multifighter_modes with tournaments and cooperative/competitive arena rule variants as scoped units. The specification still requires at least 16 original bosses, so add 15 more plus exploration and cooperative encounters; then continue all phases and acceptance gates.",
+  "last_checkpoint": "5742d76",
+  "next_action": "Continue arena.multifighter_modes with versioned tournament rules and competitive/casual/free rule variants. This co-op slice is one human plus AI against the first boss; human co-op/network play, AI-only, mixed teams, vacancy bots and full rules remain. The specification still requires at least 16 original bosses (15 more), exploration bosses, broad co-op encounters, then every remaining phase and gate.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -78,7 +79,8 @@
     "make test after adding eight-participant free-for-all, individual targets/knockouts, generic special effects, survivor victory and deterministic FFA replay",
     "make test after survival waves, carry-over health, scaling enemies, wave-one rematch, and deterministic 90-tick replay coverage",
     "make test after first original Crowned Rootback boss, three phases, telegraphs, vulnerability, synthesized boss audio, XP reward and deterministic 90-tick replay",
-    "make test after free training passive dummy, no-damage loop, recovery timer, damage/combo HUD, Enter reset and deterministic 90-tick replay"
+    "make test after free training passive dummy, no-damage loop, recovery timer, damage/combo HUD, Enter reset and deterministic 90-tick replay",
+    "make test after first local cooperative Rootback boss (one human + AI), including nearest-target boss telegraphs and replay determinism"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -132,7 +134,10 @@
     "final make test rerun after correcting FFA rival count and boss telegraph direction: all gameplay, deterministic, asset/provenance and content checks passed",
     "team_arena_smoke: free training transition, passive dummy, player invulnerability, recovery, damage metrics, Enter reset and return to duel",
     "combat_determinism_smoke: two identical 90-tick free training runs with dummy damage and recovery produced equal logs and final hashes",
-    "make test after free training: all gameplay smokes, Godot import, asset/provenance and content validators passed"
+    "make test after free training: all gameplay smokes, Godot import, asset/provenance and content validators passed",
+    "team_arena_smoke: co-op boss setup, teammate offense, boss target selection/hit on ally, nonterminal ally knockout, rematch and mode exit",
+    "combat_determinism_smoke: two identical 90-tick cooperative boss replays produced equal per-tick logs and final hashes",
+    "make test after local cooperative Rootback boss: Godot import, gameplay smokes, asset/provenance and content validators passed"
   ],
   "tests_failed": [
     "Transient GDScript type inference errors, canonical fusion-name key mismatch, evolution level mismatch and autoload identifier resolution in --script were corrected; all final make test checks passed.",
@@ -147,7 +152,8 @@
     "A focused survival assertion exposed wave creation being delayed by hitstop; pending waves now spawn at the next tick boundary even during hitstop, then focused and full make test reruns passed.",
     "The new boss PNG was not yet imported when the first direct script smoke ran; Godot import was executed before the focused/full suite, after which boss load and test passed.",
     "Visual review found the first boss sweep overlay facing away from the player and FFA counting the player as a rival; overlay direction and count were corrected, screenshot reviewed, and focused/full tests passed.",
-    "A focused training recovery check exposed floating-point residual around the one-second timer; recovery now clamps at 0.001 s and the focused/full suite passed."
+    "A focused training recovery check exposed floating-point residual around the one-second timer; recovery now clamps at 0.001 s and the focused/full suite passed.",
+    "Initial cooperative determinism fixture could inherit a frame before controlled simulation; the fixture now disables processing before/after tree insertion and runs fixed ticks without render callbacks. Repeated standalone replay and full make test then passed."
   ],
   "evidence": [
     ".agent/evidence/arena-smoke-test.md",
@@ -222,7 +228,9 @@
     "assets/bosses/provenance.json",
     ".agent/evidence/free-training-smoke.md",
     ".agent/evidence/arena-free-training-1280x720.png",
-    ".agent/checkpoints/0015-free-training.md"
+    ".agent/checkpoints/0015-free-training.md",
+    ".agent/evidence/cooperative-rootback-boss.md",
+    ".agent/checkpoints/0016-cooperative-rootback-boss.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -284,7 +292,7 @@
     ".agent/evidence/arena-fox-special-recovery-1280x720.png": "faf02c22c51b60698d1a2575db22a1fe2bdb6a9336e14b45f795e01c760ecdc7",
     ".agent/evidence/arena-fox-combo-three-1280x720.png": "8ee196b8aa7eb8bc4015332f1e4c73cbe5487ce36c455bb117fe9d958cd3cddd",
     ".agent/evidence/arena-fox-combo-two-1280x720.png": "8a41c15cdc4792950c8dbc54b381f6b28d05a455e47037fead3275140ff4aa51",
-    ".agent/evidence/arena-team-2v2-1280x720.png": "1351ab4561d19559c3f68e5a6e2f69afe265fa739739cecd2bf72ded4e687187",
+    ".agent/evidence/arena-team-2v2-1280x720.png": "8a92d48b08dd5281c4995220f72d1dd9e079ba599fb2ef8cd600d23a7af5e1b9",
     ".agent/evidence/arena-team-4v4-1280x720.png": "eac4854ce9982d980e61ca50b3d378e74da32ffeb854d607041e002110a57936",
     ".agent/evidence/arena-free-for-all-1280x720.png": "8cc72706b4d4272af76cafff27ef997c7964e9a8ba37640669f2a76e2683dbc0",
     ".agent/evidence/arena-survival-wave-1-1280x720.png": "1d7a20dad396938634ff9e824740882cea8f71f595d7ce42a6902369e18eef0b",
@@ -292,6 +300,10 @@
     "assets/audio/rootback_warning.wav": "ede6da4785cf7e3954eabfbb131f5bea26cae5417b09d135dd823c7b79818ddc",
     "assets/audio/rootback_impact.wav": "91aa1eb2a62bb093f2a795db965e2d6dee7a0a2614177c55f122b7a07d1ddba1",
     ".agent/evidence/arena-boss-crowned-rootback-phase-1-1280x720.png": "e99e99bb0e97d4d08f83591fa69b7638741dbbb41d7e222ff3e567c5792d3aca",
-    ".agent/evidence/arena-free-training-1280x720.png": "0d09a84770ae3ece1336598b9c9a9d1eb4b7645f47233f9d2dffc7997649e98b"
+    ".agent/evidence/arena-free-training-1280x720.png": "0d09a84770ae3ece1336598b9c9a9d1eb4b7645f47233f9d2dffc7997649e98b",
+    ".agent/evidence/arena-coop-boss-1280x720.png": "35b51b97934f4cdf844418ceb3feedfd67957956478134c116411a05e24748d3",
+    "scripts/arena.gd": "2c834dae794804c6af88d977f60a0f65849b0c7dea1b7080ce5c8b2faf184448",
+    "tests/team_arena_smoke.gd": "6eeb53efd47b4a36a6a8e598544be21df69a576a52dd7eedb36fc91082f2ac8b",
+    ".agent/evidence/cooperative-rootback-boss.md": "a241661587ed1f6f326a664bde296d138c5d51dc78bf6030bb7e066c18ccccc5"
   }
 }
