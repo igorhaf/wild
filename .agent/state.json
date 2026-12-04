@@ -77,7 +77,8 @@
     "equipment.exploration_shop_ui_v1",
     "quality.gate_progress_snapshot_v1",
     "audio.mosslight_exploration_theme_v1",
-    "minigames.ground_race_v1"
+    "minigames.ground_race_v1",
+    "minigames.treasure_hunt_v1"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -95,8 +96,8 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0057-ground-race-minigame.md",
-  "next_action": "Continue make benchmark-combat-100k in session 44408 until completion, then audit coverage/anomalies and tune without weakening PROJECT_SPEC. Next connect equipment to PvE and Casual/Free, and implement the remaining 11 minigames. Multiplayer, strategic 4x4, community tooling, full audio/UI/accessibility, performance, verified PC packages and all remaining gates stay in scope.",
+  "last_checkpoint": "0058-treasure-hunt-minigame.md",
+  "next_action": "Continue make benchmark-combat-100k in session 44408 until completion, then audit coverage/anomalies and tune without weakening PROJECT_SPEC. Next connect equipment to PvE and Casual/Free, then implement the remaining 10 minigames. Multiplayer, strategic 4x4, community tooling, full audio/UI/accessibility, performance, verified PC packages and all remaining gates stay in scope.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -224,7 +225,13 @@
     "exploration_smoke and exploration_shop_smoke passed after minigame entry integration",
     "Xvfb ground race capture confirmed original start-signal playback and exited without audio resource leaks",
     "ground race and Mosslight original audio regenerated twice with identical hashes; validate_assets.py and validate_content.py passed",
-    "GATE-14 progress delta audited: 1 of 12 minigames delivered; overall status remains partial"
+    "GATE-14 progress delta audited: 1 of 12 minigames delivered; overall status remains partial",
+    "treasure_hunt_smoke passed: deterministic daily cache layout, difficulty, proximity/dig, win/loss, record, idempotent reward and replay",
+    "scene_flow_smoke passed through both minigames with creature selection preserved",
+    "exploration and shop smokes passed after N treasure-hunt entry integration",
+    "Xvfb treasure-hunt capture confirmed animal scene and discovery audio, clean audio shutdown; two captures yielded identical SHA-256",
+    "treasure-found audio generated twice with identical hash; asset and content validators passed",
+    "GATE-14 remains in progress with two of twelve specified minigames delivered"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -602,7 +609,9 @@
     ".agent/evidence/gate-progress-audit-v1.md",
     ".agent/evidence/mosslight-audio-v1.md",
     ".agent/evidence/ground-race-minigame-v1.md",
-    ".agent/evidence/gate-progress-audit-v2.md"
+    ".agent/evidence/gate-progress-audit-v2.md",
+    ".agent/evidence/treasure-hunt-minigame-v1.md",
+    ".agent/evidence/gate-progress-audit-v3.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -829,7 +838,13 @@
     "tools/capture_ground_race.gd": "aa5742acacfd70d3925c0c2c98475472393f38e254c790c393c608ee4af429ec",
     "assets/audio/ground_race_start.wav": "908f2289aaf793b360f0e1b90f09b0d0ee388449d044cb9bc68473b9777cc030",
     ".agent/evidence/ground-race-1280x720.png": "bc608a3deebe5b3dd0b65ce3d10e0f007c36dcf0608b6ff349e28b1edcb0c67a",
-    ".agent/evidence/ground-race-minigame-v1.md": "cb389cb3ff60eb191c7709f7e8e62d9d5c00718a6767fdf19920d6e563dd86ff"
+    ".agent/evidence/ground-race-minigame-v1.md": "cb389cb3ff60eb191c7709f7e8e62d9d5c00718a6767fdf19920d6e563dd86ff",
+    "scripts/minigames/treasure_hunt.gd": "c6396eea212a5dcacfe811ed266c66625b45da56e92db0f3172e417fa7ec10b2",
+    "tests/treasure_hunt_smoke.gd": "9acadc866069db773a287f47d73b97722c5552da43c5dcc822c7c9c2b7a6a1cf",
+    "tools/capture_treasure_hunt.gd": "0505fef77b075767334f94078908b3aaffc5d485c5b6e59175f5ff8443edfd75",
+    "assets/audio/treasure_found.wav": "7f833089945a38923201395556ab05e0d55f5f3375c9bc4d1686133c75efe6ae",
+    ".agent/evidence/treasure-hunt-1280x720.png": "4703ace262d6c62a4b210cf019a77f6bbf06cd541fc09c7b8122890fa06e13ef",
+    ".agent/evidence/treasure-hunt-minigame-v1.md": "cc2c63ab9edb6024b739985ddca57875d8115850dce7d311fdc0ace2f9cc56e0"
   },
   "last_implementation_commit": "2a8c34d",
   "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",
@@ -859,7 +874,13 @@
     "tools/capture_ground_race.gd": "aa5742acacfd70d3925c0c2c98475472393f38e254c790c393c608ee4af429ec",
     "assets/audio/ground_race_start.wav": "908f2289aaf793b360f0e1b90f09b0d0ee388449d044cb9bc68473b9777cc030",
     ".agent/evidence/ground-race-1280x720.png": "bc608a3deebe5b3dd0b65ce3d10e0f007c36dcf0608b6ff349e28b1edcb0c67a",
-    ".agent/evidence/ground-race-minigame-v1.md": "cb389cb3ff60eb191c7709f7e8e62d9d5c00718a6767fdf19920d6e563dd86ff"
+    ".agent/evidence/ground-race-minigame-v1.md": "cb389cb3ff60eb191c7709f7e8e62d9d5c00718a6767fdf19920d6e563dd86ff",
+    "scripts/minigames/treasure_hunt.gd": "c6396eea212a5dcacfe811ed266c66625b45da56e92db0f3172e417fa7ec10b2",
+    "tests/treasure_hunt_smoke.gd": "9acadc866069db773a287f47d73b97722c5552da43c5dcc822c7c9c2b7a6a1cf",
+    "tools/capture_treasure_hunt.gd": "0505fef77b075767334f94078908b3aaffc5d485c5b6e59175f5ff8443edfd75",
+    "assets/audio/treasure_found.wav": "7f833089945a38923201395556ab05e0d55f5f3375c9bc4d1686133c75efe6ae",
+    ".agent/evidence/treasure-hunt-1280x720.png": "4703ace262d6c62a4b210cf019a77f6bbf06cd541fc09c7b8122890fa06e13ef",
+    ".agent/evidence/treasure-hunt-minigame-v1.md": "cc2c63ab9edb6024b739985ddca57875d8115850dce7d311fdc0ace2f9cc56e0"
   },
   "active_execution": {
     "kind": "resumable_combat_lab_100k",
@@ -867,7 +888,7 @@
     "session_id": 44408,
     "manifest": ".agent/evidence/ai-combat-benchmark-progress.json",
     "target_matches": 100000,
-    "last_observed_completed_matches": 54432,
-    "last_observed_utc": "2026-12-04 21:40:20 UTC"
+    "last_observed_completed_matches": 62208,
+    "last_observed_utc": "2026-12-04 21:49:54 UTC"
   }
 }

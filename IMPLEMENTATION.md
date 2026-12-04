@@ -173,3 +173,10 @@ Limites explícitos: matchmaking é local contra IA e usa apenas nível e poder 
 - `M` no bosque abre Sementes no Vento. A corrida 2D tem três faixas, colecionáveis, troncos/raízes, sprint com fôlego, esquiva, rival texugo, três dificuldades, tutorial, placar, fim, recorde local, replay e retorno por Escape. Vitória e participação concedem XP/moeda uma vez por dia por criatura/dificuldade, guardados pela chave idempotente da bolsa.
 - Sprites animais reais e sinal de largada musical original sintetizado. Smokes de corrida, bosque, loja e fluxo completo de cenas passaram; captura 1280×720 inspecionada; validadores passaram. Evidência `.agent/evidence/ground-race-minigame-v1.md`, checkpoint 0057.
 - GATE-14 está `IN_PROGRESS` (1/12); outras onze modalidades, suas artes/sons e a validação integral permanecem obrigatórias. Nenhum gate aprovado.
+
+
+## Minigame 2/12 — Caça às Sementes
+
+- `N` no bosque abre caça diária reproduzível: o animal selecionado percorre o mapa ilustrado, segue pistas de calor/direção/distância, escava caches, compete contra o temporizador e ganha pontos. Três dificuldades escolhem 3–5 caches e tempos diferentes. Há vitória/derrota, recorde local, replay e saída para o bosque.
+- Recompensas diárias de participação/vitória usam claims idempotentes, XP e Grove Tokens; chime original toca ao descobrir sementes. Smokes de regras e fluxo, smokes de bosque/loja, captura OpenGL e validadores passaram. Evidência `.agent/evidence/treasure-hunt-minigame-v1.md`; checkpoint 0058.
+- GATE-14 segue `IN_PROGRESS` (2/12). Dez minigames e validação global continuam pendentes; nenhum gate aprovado.

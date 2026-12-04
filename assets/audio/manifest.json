@@ -1,6 +1,6 @@
 {
   "generator": "tools/generate_audio.py",
-  "generator_sha256": "0e332d7e5a9e7b5bf6c67ad27f2a035c390bbc2123af8535008741d00b687f7b",
+  "generator_sha256": "4bd1fe76ea6f8f0f4446e0fbef04d7c921790c838b7fb537947c89e4e3e0e0d0",
   "version": "1.0",
   "date": "2026-12-04",
   "sample_rate_hz": 22050,
@@ -48,6 +48,13 @@
       "role": "original melodic ground-race start signal",
       "sha256": "908f2289aaf793b360f0e1b90f09b0d0ee388449d044cb9bc68473b9777cc030",
       "size_bytes": 46348,
+      "source": "deterministic local synthesis; no external sample"
+    },
+    {
+      "path": "assets/audio/treasure_found.wav",
+      "role": "soft original chime for discovered seed caches",
+      "sha256": "7f833089945a38923201395556ab05e0d55f5f3375c9bc4d1686133c75efe6ae",
+      "size_bytes": 36206,
       "source": "deterministic local synthesis; no external sample"
     }
   ]

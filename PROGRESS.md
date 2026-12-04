@@ -174,3 +174,10 @@ Integrados seis amuletos emprestados e quatro estratos de nível real ao vetor c
 - Corrida animal acessível pelo bosque, com trilhas de três níveis, manejo de fôlego, esquiva, obstáculos, coleta, placar, vitória/derrota, replay, recorde local e recompensas diárias idempotentes de XP/Grove Tokens.
 - Sinal original de largada reproduzível; geração duas vezes com hash idêntico. Testes de regras e fluxo, smokes adjacentes, validadores e captura OpenGL passaram.
 - `.agent/evidence/ground-race-minigame-v1.md`; checkpoint 0057. GATE-14 mudou conservadoramente para `IN_PROGRESS` (1/12); atualização do snapshot `.agent/evidence/gate-progress-audit-v2.md`. Zero gates aprovados.
+
+
+## 2026-12-04 — Minigame 2/12: caça ao tesouro
+
+- Implementada caça de sementes com mapa diário determinístico, pistas de proximidade direcionais, escavação, temporizador, três dificuldades, placar, vitória/derrota, recorde/replay, recompensa XP/moeda idempotente e chime original. Acesso N no bosque; Escape retorna.
+- Smokes de minigame, fluxo de ambos os jogos, exploração e loja passaram. Captura OpenGL repetiu hash em duas execuções; validadores de assets/conteúdo passaram.
+- `.agent/evidence/treasure-hunt-minigame-v1.md`; checkpoint 0058. GATE-14 em andamento, 2/12. Snapshot conservador v3; nenhum gate aprovado.
