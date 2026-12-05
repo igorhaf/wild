@@ -2587,18 +2587,43 @@
     },
     {
       "id": "arena.primary_movement_projectile_team_state_v1",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "arena.primary_special_team_state_v1"
       ],
       "files": [
         "scripts/arena.gd",
-        "tests/team_arena_smoke.gd"
+        "tests/team_arena_smoke.gd",
+        "IMPLEMENTATION.md",
+        "PROGRESS.md",
+        "RESUME.md"
       ],
       "acceptance": "Migrate primary dash state/invulnerability and projectile cooldown/action state into combatant records with compatibility accessors. Include state in deterministic team signatures; verify two-way sync, reset, dash movement/invulnerability, projectile collision regressions and deterministic replays without changing game rules or claiming full GATE-08 acceptance.",
       "evidence": [
         ".agent/evidence/primary-movement-projectile-team-state-v1.md",
+        ".agent/evidence/primary-movement-projectile-team-smoke-v1.txt",
+        ".agent/evidence/primary-movement-projectile-arena-smoke-v1.txt",
+        ".agent/evidence/primary-movement-projectile-class-mechanics-smoke-v1.txt",
+        ".agent/evidence/primary-movement-projectile-determinism-smoke-v1.txt",
+        ".agent/evidence/primary-movement-projectile-ai-only-smoke-v1.txt",
         ".agent/checkpoints/0114-primary-movement-projectile-team-state.md"
+      ],
+      "verification": "PASS: team_arena_smoke, arena_smoke (dash travel/evasion), class_mechanics_smoke, combat_determinism_smoke and ai_only_smoke (real projectile collisions) via tools/run-godot-check.sh on Godot 4.6.1; logs/hashes preserved. Full make test not run due two preexisting Godot processes; no arena gate approved."
+    },
+    {
+      "id": "arena.primary_locomotion_team_state_v1",
+      "status": "in_progress",
+      "depends_on": [
+        "arena.primary_movement_projectile_team_state_v1"
+      ],
+      "files": [
+        "scripts/arena.gd",
+        "tests/team_arena_smoke.gd"
+      ],
+      "acceptance": "Migrate primary locomotion state (run flag, jump height/velocity/gravity, landing timer, and relevant counter windows/flash if combat state) into primary combatant records with compatibility accessors. Include migrated fields in team signatures; verify two-way sync, reset, run/jump/counter regressions and deterministic replays without changing motion rules or claiming full GATE-08 acceptance.",
+      "evidence": [
+        ".agent/evidence/primary-locomotion-team-state-v1.md",
+        ".agent/checkpoints/0115-primary-locomotion-team-state.md"
       ]
     }
   ]
