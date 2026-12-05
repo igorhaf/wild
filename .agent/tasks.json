@@ -3036,6 +3036,37 @@
         ".agent/checkpoints/0129-local-mixed-teams-3v3-4v4.md"
       ],
       "verification": "PASS: Godot 4.6.1 team_arena_smoke covers local mode progression, AI-filled support slots, independent P1/P2 primary movement at 4v4 and exit; combat_determinism_smoke repeated 3v3/4v4 P1/P2+AI replays with identical per-tick and final hashes. git diff --check PASS. Full make test deferred due preexisting PID 273373; GATE-08/GATE-09 remain open."
+    },
+    {
+      "id": "arena.casual_free_equipment_strata_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.competitive_casual_free_modes",
+        "equipment.inventory_store_v1"
+      ],
+      "files": [
+        "content/arena_matchmaking_rules.json",
+        "scripts/arena.gd",
+        "tests/arena_ruleset_smoke.gd",
+        "tools/validate_content.py",
+        "IMPLEMENTATION.md",
+        "PROGRESS.md",
+        "RESUME.md"
+      ],
+      "acceptance": "Use persisted per-creature equipment rarity and modifier power in deterministic local Casual matchmaking after experience-band distance; apply equipped item capacity modifiers to actual Casual/Free combat stats without the Competitive projection; ensure the AI rival uses its actual profile; expose the relevant gear band/loadout and unnormalized Free warning; include equipment inputs in state hashes and prove persistence, transitions, reproducibility, Competitive isolation, focused regressions, and content validation. Does not complete global balance, online matchmaking, the parent ruleset task, or GATE-08.",
+      "evidence": [
+        ".agent/evidence/arena-casual-free-equipment-v1.md",
+        ".agent/evidence/arena-rulesets-equipment-v1.json",
+        ".agent/evidence/arena-rulesets-equipment-smoke-v8.txt",
+        ".agent/evidence/arena-rulesets-equipment-determinism-v3.txt",
+        ".agent/evidence/arena-rulesets-equipment-arena-regression-v2.txt",
+        ".agent/evidence/arena-rulesets-equipment-competitive-regression-v3.txt",
+        ".agent/evidence/arena-rulesets-equipment-inventory-regression-v2.txt",
+        ".agent/evidence/arena-rulesets-equipment-content-validation-v1.txt",
+        ".agent/checkpoints/0130-arena-casual-free-equipment.md",
+        ".agent/evidence/arena-rulesets-equipment-ai-only-regression-v1.txt"
+      ],
+      "verification": "PASS: arena_ruleset_smoke verifies persistent moon_shell loadout, rarity-band candidate choice, applied health/speed/defense effects, actual AI rival profile, equipment-sensitive/reproducible state hashes, Free warning and XP/profile/inventory persistence. combat_determinism_smoke, arena_smoke, competitive_borrowed_loadout_smoke, equipment_inventory_smoke and validate_content.py passed. Full make test deferred because preexisting PID 273373 remains active; global balance and GATE-08 remain open."
     }
   ]
 }

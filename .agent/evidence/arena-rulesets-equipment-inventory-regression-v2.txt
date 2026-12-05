@@ -1,0 +1,3 @@
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+equipment_inventory_smoke: PASS (persistent ownership, claims, purchase, duplicate conversion, creature equipment and sale)

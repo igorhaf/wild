@@ -321,7 +321,9 @@ def main() -> None:
     assert int(casual_rules["experience_band_size"]) >= 1
     assert 0.0 <= float(casual_rules["maximum_power_difference_fraction"]) <= 1.0
     assert casual_rules["fallback"] == "nearest_available_candidate"
-    assert casual_rules["candidate_order"] == "experience_band_then_power_difference_then_creature_id"
+    assert casual_rules["candidate_order"] == "experience_band_then_equipment_band_then_power_difference_then_creature_id"
+    assert casual_rules["equipment_rarity_bands"] == {"none": 0, "common": 1, "uncommon": 2, "rare": 3, "epic": 4, "legendary": 5}
+    assert float(casual_rules["equipment_power_weight"]) > 0.0
     assert arena_matchmaking["free"]["normalization"] == "none"
     assert arena_matchmaking["free"]["requires_warning_confirmation"] is True
     assert arena_matchmaking["free"]["warning_id"] == "free_arena_unnormalized_progression"

@@ -6,7 +6,7 @@
   "spec_sha256": "a8b8f1972bd850f7b267b602f464a83dbe839c297c5f7f75d656b440d59b0420",
   "overall_status": "in_progress",
   "phase": 8,
-  "current_task": "arena.multifighter_modes",
+  "current_task": "arena.competitive_casual_free_modes",
   "completed_tasks": [
     "specification.persisted",
     "native_goal.activated",
@@ -153,7 +153,8 @@
     "network.authoritative_arena_lobby_integration_v1",
     "network.authoritative_arena_client_scene_v1",
     "audio.mosslight_ambience_loop_v1",
-    "arena.local_mixed_player_bot_teams_v2_3v3_4v4"
+    "arena.local_mixed_player_bot_teams_v2_3v3_4v4",
+    "arena.casual_free_equipment_strata_v1"
   ],
   "pending_tasks": [
     "arena.vertical_slice",
@@ -170,8 +171,8 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0129-local-mixed-teams-3v3-4v4.md",
-  "next_action": "Continue the Section 14 arena audit under arena.multifighter_modes; identify the next incomplete mode/acceptance slice, preserve GATE-08 open, and keep remote online requirements/GATE-09 distinct. PID 273373 is preexisting; defer make test until it exits.",
+  "last_checkpoint": "0130-arena-casual-free-equipment.md",
+  "next_action": "Continue arena.competitive_casual_free_modes with representative deterministic balance validation across progression strata and equipped charms; also retain arena.vertical_slice/multifighter requirements in the critical path. Do not close GATE-08. Preserve preexisting PID 273373 and defer make test until it exits.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -492,7 +493,14 @@
     "Unit 0128: make network-arena-smoke with temporary AW v3 lobby and packaged Linux server; main_menu_smoke; network_protocol_smoke; exploration_smoke; audio ambience validator/Python compile/Xvfb playback; OpenGL 1280x720 scene composition capture; git diff --check. Full make test deferred due preexisting Godot PID 273373.",
     "Unit 0129: Godot 4.6.1 team_arena_smoke; PASS for local mode progression, 4v4 P1/P2 controls and AI slots.",
     "Unit 0129: Godot 4.6.1 combat_determinism_smoke; PASS for repeatable 3v3/4v4 per-tick logs and final hashes.",
-    "Unit 0129: git diff --check; PASS."
+    "Unit 0129: git diff --check; PASS.",
+    "Unit 0130: arena_ruleset_smoke with isolated profile/inventory; PASS.",
+    "Unit 0130: combat_determinism_smoke; PASS.",
+    "Unit 0130: arena_smoke; PASS.",
+    "Unit 0130: competitive_borrowed_loadout_smoke; PASS.",
+    "Unit 0130: equipment_inventory_smoke; PASS.",
+    "Unit 0130: python3 tools/validate_content.py, JSON parse, git diff --check; PASS.",
+    "Unit 0130 final rival-profile branch check: ai_only_smoke; PASS."
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -898,7 +906,11 @@
     "Audio catalogue validator reports 16 music tracks, 32 SFX and 6 ambience loops; parent `audio.full_catalog_v1` and GATE-15 remain incomplete.",
     "Four operational addenda are persisted in `.agent/OPERATING_ADDENDUM_I.md` through `IV.md`; concise operating index is `.agent/OPERATING_ADDENDUM.md`.",
     "Unit 0129 team_arena_smoke: local 1v1/2v2/3v3/4v4 transition, AI supports, independent P1/P2 4v4 movement, and exit.",
-    "Unit 0129 combat_determinism_smoke: paired 3v3 and 4v4 replays produce identical tick hashes and final state."
+    "Unit 0129 combat_determinism_smoke: paired 3v3 and 4v4 replays produce identical tick hashes and final state.",
+    "Unit 0130 Casual matcher selected the same persisted equipment rarity band after nearest experience-band comparison and produced a reproducible equipment-sensitive hash.",
+    "Unit 0130 Casual/Free applied persisted charm effects without enabling unified Competitive normalization; Free warning, profile XP/history and inventory reload verified.",
+    "Unit 0130 Competitive borrowed normalized loadout, arena combat and inventory regression smokes passed.",
+    "Unit 0130 rival profile stats in Casual use the live target rather than the AI-only position snapshot; ai_only_smoke remains deterministic and passes."
   ],
   "tests_failed": [
     "One earlier make test attempt stopped at audio_effects_smoke because short-lived cue players remained active at process exit; test teardown was corrected, focused smoke passed, and subsequent complete make test passed.",
@@ -1344,7 +1356,17 @@
     ".agent/evidence/local-mixed-player-bot-teams-3v3-4v4-v1.md",
     ".agent/evidence/local-mixed-player-bot-teams-3v3-4v4-smoke-v2.txt",
     ".agent/evidence/local-mixed-player-bot-teams-3v3-4v4-determinism-v3.txt",
-    ".agent/checkpoints/0129-local-mixed-teams-3v3-4v4.md"
+    ".agent/checkpoints/0129-local-mixed-teams-3v3-4v4.md",
+    ".agent/evidence/arena-casual-free-equipment-v1.md",
+    ".agent/evidence/arena-rulesets-equipment-v1.json",
+    ".agent/evidence/arena-rulesets-equipment-smoke-v8.txt",
+    ".agent/evidence/arena-rulesets-equipment-determinism-v3.txt",
+    ".agent/evidence/arena-rulesets-equipment-arena-regression-v2.txt",
+    ".agent/evidence/arena-rulesets-equipment-competitive-regression-v3.txt",
+    ".agent/evidence/arena-rulesets-equipment-inventory-regression-v2.txt",
+    ".agent/evidence/arena-rulesets-equipment-content-validation-v1.txt",
+    ".agent/checkpoints/0130-arena-casual-free-equipment.md",
+    ".agent/evidence/arena-rulesets-equipment-ai-only-regression-v1.txt"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -1423,7 +1445,8 @@
     "Unit 0128 efficiency: bounded parallel agents completed separate visual, smoke/route and audio scopes; no prior time/token baseline exists, so no global percentage gain is claimed."
   ],
   "blockers": [
-    "Unit 0129: make test integral deferred because preexisting PID 273373 continues RPG benchmark; preserve process. Focused checks passed."
+    "Unit 0129: make test integral deferred because preexisting PID 273373 continues RPG benchmark; preserve process. Focused checks passed.",
+    "Unit 0130: full make test deferred because preexisting PID 273373 continues RPG benchmark; preserve process. Focused smokes and content validation passed."
   ],
   "content_version": "0.1.0",
   "protocol_version": null,

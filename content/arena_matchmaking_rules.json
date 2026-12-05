@@ -6,7 +6,9 @@
     "experience_band_size": 10,
     "maximum_power_difference_fraction": 0.25,
     "fallback": "nearest_available_candidate",
-    "candidate_order": "experience_band_then_power_difference_then_creature_id"
+    "equipment_rarity_bands": {"none": 0, "common": 1, "uncommon": 2, "rare": 3, "epic": 4, "legendary": 5},
+    "equipment_power_weight": 20.0,
+    "candidate_order": "experience_band_then_equipment_band_then_power_difference_then_creature_id"
   },
   "free": {
     "normalization": "none",

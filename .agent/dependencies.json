@@ -264,11 +264,23 @@
       "depends_on": [
         "arena.local_mixed_player_bot_teams_v1"
       ]
+    },
+    {
+      "id": "arena.competitive_casual_free_modes",
+      "depends_on": [
+        "arena.combat_lab"
+      ]
+    },
+    {
+      "id": "arena.casual_free_equipment_strata_v1",
+      "depends_on": [
+        "arena.competitive_casual_free_modes"
+      ]
     }
   ],
   "operational_focus": {
     "critical_path_next": [
-      "arena.multifighter_modes",
+      "arena.competitive_casual_free_modes",
       "arena.vertical_slice",
       "GATE-08"
     ],
@@ -283,6 +295,6 @@
       "section36_matchmaking_reconnect_bots_teams_spectators_replays",
       "GATE-09"
     ],
-    "note": "Unit 0129 adds deterministic local mixed 3v3/4v4. Continue the Section 14 audit; this does not close arena.multifighter_modes or GATE-08. Other lanes remain candidates only when no shared-file conflict exists."
+    "note": "Unit 0130 connects persistent charm rarity/modifiers to local Casual/Free matching and combat. The parent task remains in progress pending broader equipment/level balance, full regression, and mode-matrix acceptance. PID 273373 is preexisting; do not terminate it."
   }
 }

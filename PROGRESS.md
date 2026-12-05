@@ -439,3 +439,7 @@ PID 273373 segue ativo; `make test` global não foi executado. GATE-08 (matriz d
 ## Unidade 0129 — equipes locais mistas 3v3/4v4
 
 O seletor local P1/P2 agora oferece 1v1, 2v2, 3v3 e 4v4; P1/P2 permanecem nos primários e os outros slots usam suporte IA. Rótulos, retorno ao modo padrão, atribuição de suportes e entrada P1/P2 em 4v4 foram cobertos. Smokes de equipe e replay determinístico repetido passaram: `.agent/evidence/local-mixed-player-bot-teams-3v3-4v4-smoke-v2.txt`, `.agent/evidence/local-mixed-player-bot-teams-3v3-4v4-determinism-v3.txt`. Seleção arbitrária de slots, jogador local adicional, online e matriz total ainda pendem. GATE-08 permanece aberto. PID 273373 continua ativo; `make test` integral adiado.
+
+## Unidade 0130 — faixas Casual/Free com charms equipados
+
+O matchmaking Casual considera, nessa ordem, distância de banda de experiência, banda de raridade do charm persistido, diferença de poder com seus modificadores e ID da criatura. Casual e Free aplicam os efeitos equipados sem normalização Competitiva; o rival da IA também lê seu perfil efetivo. HUD e aviso de Free explicitam as bandas/equipamentos e as vantagens não normalizadas. Smoke do ruleset, replay, arena, loadout Competitivo, inventário, validador de conteúdo e `git diff --check` passaram. Evidência: `.agent/evidence/arena-casual-free-equipment-v1.md`. Teste cobre uma configuração de charms; não fecha equilíbrio global, matchmaking remoto, GATE-08 nem a tarefa ampla de equipamento. `make test` integral segue adiado pelo PID preexistente 273373.

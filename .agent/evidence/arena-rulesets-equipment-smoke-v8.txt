@@ -1,0 +1,3 @@
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+arena_ruleset_smoke: PASS exhibition=7dbf985f41709d2747aca183413101073959be89980f8e63c7924a796f610f78 casual=71cff3e6272f69e8e84f37167271c7e154b554a1e7ee0448b86d0812ae7f9dfb free=2393b73913dc9c34a033848e1381c9d03988aceb0bf859a14fd0406abe2916c7

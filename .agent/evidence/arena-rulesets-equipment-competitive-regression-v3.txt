@@ -1,0 +1,3 @@
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+competitive_borrowed_loadout_smoke: PASS (borrowed equipment, real progression strata, mirrored fused sources, 45-point profiles, human-vs-AI combat and profile isolation)

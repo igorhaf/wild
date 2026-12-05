@@ -11,6 +11,7 @@ const ProfileStoreScript = preload("res://scripts/profile_store.gd")
 const TournamentBracketScript = preload("res://scripts/tournament_bracket.gd")
 const CombatAgentScript = preload("res://scripts/combat_agent.gd")
 const CompetitiveCapacityScript = preload("res://scripts/competitive_capacity.gd")
+const EquipmentInventoryScript = preload("res://scripts/equipment_inventory.gd")
 
 const ARENA_RECT := Rect2(46.0, 136.0, 548.0, 196.0)
 const ENEMY_SPEED := 112.0
@@ -72,7 +73,9 @@ var player_species_index: int:
 		_player_species_index_storage = value
 		_set_primary_combatant_field(player_team, "fighter_index", value)
 var profile_path := "user://anima_wilds_profile.json"
+var equipment_inventory_path := "user://anima_wilds_inventory.json"
 var profile_store
+var equipment_inventory
 var arena_roster: Array = []
 var _base_arena_roster: Array = []
 var player_team: Array[Dictionary] = []
@@ -802,6 +805,7 @@ func _ready() -> void:
 	arena_matchmaking_rules = _read_content_json("res://content/arena_matchmaking_rules.json")
 	controls_settings = get_node("/root/ControlSettings")
 	profile_store = ProfileStoreScript.new(profile_path)
+	equipment_inventory = EquipmentInventoryScript.new(equipment_inventory_path)
 	_load_combat_content()
 	progression_combat_growth = _read_content_json("res://content/progression_rules.json").get("combat_growth_per_level", {})
 	_create_fighters()
@@ -904,8 +908,20 @@ func _current_class_stats() -> Dictionary:
 	if unified_capacity_normalization_enabled and fighter.has("_competitive_class_stats"):
 		return fighter._competitive_class_stats
 	if class_fused:
-		return _class_stats_with_capacity(_current_class_fusion().stats)
-	return _class_stats_with_capacity(class_catalog[fighter.class_id].stats)
+		return _class_stats_with_pve_equipment(fighter, _class_stats_with_capacity(_current_class_fusion().stats))
+	return _class_stats_with_pve_equipment(fighter, _class_stats_with_capacity(class_catalog[fighter.class_id].stats))
+
+
+func _class_stats_with_pve_equipment(fighter: Dictionary, stats: Dictionary) -> Dictionary:
+	if not (casual_arena_mode or free_arena_mode):
+		return stats
+	var modifiers: Dictionary = fighter.get("_pve_equipment_class_modifiers", {})
+	if modifiers.is_empty():
+		return stats
+	var adjusted := stats.duplicate(true)
+	for attribute in modifiers:
+		adjusted[str(attribute)] = float(adjusted.get(str(attribute), 3.0)) + float(modifiers[attribute])
+	return adjusted
 
 
 func _class_stats_with_capacity(stats: Dictionary) -> Dictionary:
@@ -935,7 +951,7 @@ func _class_stats_with_capacity(stats: Dictionary) -> Dictionary:
 func _class_stats_for_fighter(fighter: Dictionary) -> Dictionary:
 	if unified_capacity_normalization_enabled and fighter.has("_competitive_class_stats"):
 		return fighter._competitive_class_stats
-	return _class_stats_with_capacity(class_catalog[str(fighter.class_id)].stats)
+	return _class_stats_with_pve_equipment(fighter, _class_stats_with_capacity(class_catalog[str(fighter.class_id)].stats))
 
 
 func _capacity_output_value(dimension: String, rating: float, rules: Dictionary) -> float:
@@ -1247,7 +1263,7 @@ func _class_attack_multiplier() -> float:
 			if str(mechanic.id) == "precision_mark":
 				multiplier *= float(mechanic.damage_multiplier)
 	var fighter := _current_fighter()
-	return multiplier * float(fighter.get("competitive_dps_multiplier", 1.0)) * float(fighter.get("competitive_unified_dps_multiplier", 1.0)) * float(fighter.get("competitive_unified_synergies_multiplier", 1.0)) * float(fighter.get("competitive_unified_passives_multiplier", 1.0))
+	return multiplier * float(fighter.get("competitive_dps_multiplier", 1.0)) * float(fighter.get("competitive_unified_dps_multiplier", 1.0)) * float(fighter.get("competitive_unified_synergies_multiplier", 1.0)) * float(fighter.get("competitive_unified_passives_multiplier", 1.0)) * float(fighter.get("pve_equipment_dps_multiplier", 1.0)) * float(fighter.get("pve_equipment_synergies_multiplier", 1.0)) * float(fighter.get("pve_equipment_passives_multiplier", 1.0))
 
 
 func _class_movement_multiplier() -> float:
@@ -1280,11 +1296,11 @@ func _class_healing_amount(amount: float, stats: Dictionary) -> float:
 	var neutral := float(tuning.get("neutral_rating", 3.0))
 	var per_point := float(tuning.get("support_healing_change_per_point", 0.05))
 	var multiplier := clampf(1.0 + (float(stats.get("support", neutral)) - neutral) * per_point, float(tuning.get("minimum_effect_multiplier", 0.8)), float(tuning.get("maximum_effect_multiplier", 1.2)))
-	return amount * multiplier * float(stats.get("_capacity_passive_multiplier", 1.0))
+	return amount * multiplier * float(stats.get("_capacity_passive_multiplier", 1.0)) * float(_current_fighter().get("pve_equipment_healing_multiplier", 1.0))
 
 
 func _competitive_invulnerability_multiplier(fighter: Dictionary) -> float:
-	return float(fighter.get("competitive_invulnerability_multiplier", fighter.get("competitive_unified_invulnerability_multiplier", 1.0)))
+	return float(fighter.get("competitive_invulnerability_multiplier", fighter.get("competitive_unified_invulnerability_multiplier", 1.0))) * float(fighter.get("pve_equipment_invulnerability_multiplier", 1.0))
 
 
 func _recovery_invulnerability_duration(fighter: Dictionary) -> float:
@@ -1298,13 +1314,13 @@ func _energy_rules() -> Dictionary:
 func _fighter_for_energy_team(team: String) -> Dictionary:
 	if team == "blue":
 		return _current_fighter()
-	if _uses_competitive_rival_profile() and not rival_team.is_empty():
+	if _uses_rival_profile_stats() and not rival_team.is_empty():
 		return arena_roster[int(rival_team[0].fighter_index)]
 	return {}
 
 
-func _uses_competitive_rival_profile() -> bool:
-	return ai_only_mode or competitive_trial_active
+func _uses_rival_profile_stats() -> bool:
+	return ai_only_mode or competitive_trial_active or casual_arena_mode or free_arena_mode
 
 
 func _maximum_energy_for_team(team: String) -> float:
@@ -1314,12 +1330,12 @@ func _maximum_energy_for_team(team: String) -> float:
 
 func _energy_economy_multiplier(team: String) -> float:
 	var fighter := _fighter_for_energy_team(team)
-	return float(fighter.get("competitive_energy_multiplier", fighter.get("competitive_unified_energy_multiplier", 1.0)))
+	return float(fighter.get("competitive_energy_multiplier", fighter.get("competitive_unified_energy_multiplier", 1.0))) * float(fighter.get("pve_equipment_energy_multiplier", 1.0))
 
 
 func _special_energy_cost(team: String) -> float:
 	var cost := float(_energy_rules().get("special_cost", 30.0)) / maxf(_energy_economy_multiplier(team), 0.000001)
-	if team == "red" and _uses_competitive_rival_profile() and not rival_team.is_empty():
+	if team == "red" and _uses_rival_profile_stats() and not rival_team.is_empty():
 		var fighter: Dictionary = arena_roster[int(rival_team[0].fighter_index)]
 		if rival_class_fused:
 			cost *= float(_rival_class_fusion(fighter).get("resource_cost_multiplier", 1.0))
@@ -1349,7 +1365,7 @@ func _tick_energy_resources(delta: float) -> void:
 	var rules := _energy_rules()
 	if player_hp > 0.0:
 		player_energy = minf(_maximum_energy_for_team("blue"), player_energy + float(rules.get("regeneration_per_second", 8.0)) * _energy_economy_multiplier("blue") * delta)
-	if rival_hp > 0.0 and _uses_competitive_rival_profile():
+	if rival_hp > 0.0 and _uses_rival_profile_stats():
 		rival_energy = minf(_maximum_energy_for_team("red"), rival_energy + float(rules.get("regeneration_per_second", 8.0)) * _energy_economy_multiplier("red") * delta)
 
 
@@ -1811,13 +1827,13 @@ func _simulation_state_hash() -> String:
 		"unified_capacity_rules": combat_tuning.get("unified_competitive_capacity", {}) if unified_capacity_normalization_enabled else {},
 		"loadout_source_rules": competitive_loadout_source_rules if unified_capacity_normalization_enabled else {},
 		"competitive_trial": [competitive_trial_active, competitive_trial_rules],
-		"arena_ruleset": [active_arena_ruleset, casual_arena_mode, free_arena_mode, arena_matchmaking_rules, progression_combat_growth, arena_roster.map(func(profile: Dictionary) -> Array: return [str(profile.get("id", "")), int(profile.get("_arena_progression_level", 1)), float(profile.get("max_hp", 0.0)), float(profile.get("base_damage", 0.0)), float(profile.get("special_damage", 0.0)), float(profile.get("speed", 0.0)), float(profile.get("reach", 0.0))]) if casual_arena_mode or free_arena_mode else []],
+		"arena_ruleset": [active_arena_ruleset, casual_arena_mode, free_arena_mode, arena_matchmaking_rules, progression_combat_growth, arena_roster.map(func(profile: Dictionary) -> Array: return [str(profile.get("id", "")), int(profile.get("_arena_progression_level", 1)), float(profile.get("max_hp", 0.0)), float(profile.get("base_damage", 0.0)), float(profile.get("special_damage", 0.0)), float(profile.get("speed", 0.0)), float(profile.get("reach", 0.0)), str(profile.get("_pve_equipment_id", "")), str(profile.get("_pve_equipment_instance_id", "")), int(profile.get("_pve_equipment_band", 0)), float(profile.get("_pve_equipment_power", 0.0)), profile.get("_pve_equipment_modifiers", {}), profile.get("_pve_equipment_class_modifiers", {})]) if casual_arena_mode or free_arena_mode else []],
 		"capacity_profiles": arena_roster.map(func(profile: Dictionary) -> Array: return [str(profile.get("id", "")), str(profile.get("class_id", "")), str(profile.get("class_partner_id", "")), str(profile.get("element_id", "")), str(profile.get("element_partner_id", "")), profile.get("_competitive_capacity_ratings", {}), profile.get("_competitive_capacity_source_values", {}), profile.get("_competitive_loadout_sources", {}), profile.get("_competitive_class_stats", {}), float(profile.get("competitive_unified_energy_multiplier", 1.0)), float(profile.get("competitive_unified_dps_multiplier", 1.0)), float(profile.get("competitive_unified_invulnerability_multiplier", 1.0)), float(profile.get("competitive_unified_synergies_multiplier", 1.0)), float(profile.get("competitive_unified_passives_multiplier", 1.0))] if unified_capacity_normalization_enabled else []),
 		"energy": [_quantize_sim_value(player_energy), _quantize_sim_value(rival_energy), _maximum_energy_for_team("blue"), _maximum_energy_for_team("red"), float(energy_rules.get("regeneration_per_second", 8.0)), float(energy_rules.get("special_cost", 30.0))],
 		"dash_invulnerability_duration": float(combat_tuning.get("dash_invulnerability_duration", 0.22)),
 		"combat_profiles": [
-			[float(blue_fighter.get("max_hp", 0.0)), float(blue_fighter.get("max_energy", 0.0)), float(blue_fighter.get("competitive_energy_multiplier", 1.0)), float(blue_fighter.get("base_damage", 0.0)), float(blue_fighter.get("special_damage", 0.0)), float(blue_fighter.get("speed", 0.0)), float(blue_fighter.get("reach", 0.0)), float(blue_fighter.get("attack_profile", {}).get("duration", 0.0)), blue_fighter.get("combo_profile", {}).get("damage_scaling", []), float(blue_fighter.get("competitive_dps_multiplier", 1.0)), float(blue_fighter.get("competitive_invulnerability_multiplier", 1.0)), blue_fighter.get("_competitive_capacity_ratings", {}), blue_fighter.get("_competitive_class_stats", {})],
-			[float(red_fighter.get("max_hp", 0.0)), float(red_fighter.get("max_energy", 0.0)), float(red_fighter.get("competitive_energy_multiplier", 1.0)), float(red_fighter.get("base_damage", 0.0)), float(red_fighter.get("special_damage", 0.0)), float(red_fighter.get("speed", 0.0)), float(red_fighter.get("reach", 0.0)), float(red_fighter.get("attack_profile", {}).get("duration", 0.0)), red_fighter.get("combo_profile", {}).get("damage_scaling", []), float(red_fighter.get("competitive_dps_multiplier", 1.0)), float(red_fighter.get("competitive_invulnerability_multiplier", 1.0)), red_fighter.get("_competitive_capacity_ratings", {}), red_fighter.get("_competitive_class_stats", {})]
+			[float(blue_fighter.get("max_hp", 0.0)), float(blue_fighter.get("max_energy", 0.0)), float(blue_fighter.get("competitive_energy_multiplier", 1.0)), float(blue_fighter.get("base_damage", 0.0)), float(blue_fighter.get("special_damage", 0.0)), float(blue_fighter.get("speed", 0.0)), float(blue_fighter.get("reach", 0.0)), float(blue_fighter.get("attack_profile", {}).get("duration", 0.0)), blue_fighter.get("combo_profile", {}).get("damage_scaling", []), float(blue_fighter.get("competitive_dps_multiplier", 1.0)), float(blue_fighter.get("competitive_invulnerability_multiplier", 1.0)), blue_fighter.get("_competitive_capacity_ratings", {}), blue_fighter.get("_competitive_class_stats", {}), blue_fighter.get("_pve_equipment_modifiers", {}), blue_fighter.get("_pve_equipment_class_modifiers", {}), float(blue_fighter.get("pve_equipment_dps_multiplier", 1.0)), float(blue_fighter.get("pve_equipment_energy_multiplier", 1.0))],
+			[float(red_fighter.get("max_hp", 0.0)), float(red_fighter.get("max_energy", 0.0)), float(red_fighter.get("competitive_energy_multiplier", 1.0)), float(red_fighter.get("base_damage", 0.0)), float(red_fighter.get("special_damage", 0.0)), float(red_fighter.get("speed", 0.0)), float(red_fighter.get("reach", 0.0)), float(red_fighter.get("attack_profile", {}).get("duration", 0.0)), red_fighter.get("combo_profile", {}).get("damage_scaling", []), float(red_fighter.get("competitive_dps_multiplier", 1.0)), float(red_fighter.get("competitive_invulnerability_multiplier", 1.0)), red_fighter.get("_competitive_capacity_ratings", {}), red_fighter.get("_competitive_class_stats", {}), red_fighter.get("_pve_equipment_modifiers", {}), red_fighter.get("_pve_equipment_class_modifiers", {}), float(red_fighter.get("pve_equipment_dps_multiplier", 1.0)), float(red_fighter.get("pve_equipment_energy_multiplier", 1.0))]
 		],
 		"evolved": player_is_evolved,
 		"class_fused": class_fused,
@@ -2508,7 +2524,7 @@ func _resolve_ai_only_rival_special() -> void:
 
 
 func _ai_rival_combo_ready() -> bool:
-	if not _uses_competitive_rival_profile() or rival_attack_flash <= 0.0 or not rival_attack_resolved or not rival_attack_connected:
+	if not _uses_rival_profile_stats() or rival_attack_flash <= 0.0 or not rival_attack_resolved or not rival_attack_connected:
 		return false
 	var fighter: Dictionary = arena_roster[int(rival_team[0].fighter_index)]
 	var combo_profile: Dictionary = fighter.combo_profile
@@ -2758,7 +2774,7 @@ func _restore_exhibition_arena() -> void:
 	queue_redraw()
 
 
-func _growth_adjusted_fighter(profile: Dictionary, level: int) -> Dictionary:
+func _growth_adjusted_fighter(profile: Dictionary, level: int, include_equipment: bool = true) -> Dictionary:
 	var adjusted := profile.duplicate(true)
 	var levels := float(clampi(level, 1, ProfileStoreScript.MAX_LEVEL) - 1)
 	adjusted.max_hp = float(profile.max_hp) + float(progression_combat_growth.get("maximum_hp", 0.0)) * levels
@@ -2768,13 +2784,132 @@ func _growth_adjusted_fighter(profile: Dictionary, level: int) -> Dictionary:
 	adjusted.reach = float(profile.reach) + float(progression_combat_growth.get("reach", 0.0)) * levels
 	adjusted["_arena_progression_level"] = int(level)
 	adjusted["_arena_growth_applied"] = levels > 0.0
+	return _apply_pve_equipment(adjusted, _equipped_item_for_creature(str(profile.get("id", "")))) if include_equipment else adjusted
+
+
+func _equipped_item_for_creature(creature_id: String) -> Dictionary:
+	if equipment_inventory == null:
+		return {}
+	var owned_item: Dictionary = equipment_inventory.equipment_for(creature_id)
+	if owned_item.is_empty():
+		return {}
+	for catalog_item in competitive_loadout_source_rules.get("equipment", []):
+		if str(catalog_item.get("id", "")) != str(owned_item.get("equipment_id", "")):
+			continue
+		var equipped: Dictionary = catalog_item.duplicate(true)
+		equipped["instance_id"] = str(owned_item.get("instance_id", ""))
+		return equipped
+	return {}
+
+
+func _equipment_band(rarity: String) -> int:
+	var bands: Dictionary = arena_matchmaking_rules.get("casual", {}).get("equipment_rarity_bands", {})
+	return int(bands.get(rarity, bands.get("none", 0)))
+
+
+func _apply_pve_equipment(profile: Dictionary, item: Dictionary) -> Dictionary:
+	var adjusted := profile.duplicate(true)
+	var equipment_id := str(item.get("id", ""))
+	var rarity := str(item.get("rarity", "none")) if not item.is_empty() else "none"
+	var modifiers: Dictionary = item.get("capacity_modifiers", {}).duplicate(true) if not item.is_empty() else {}
+	var power_weight := float(arena_matchmaking_rules.get("casual", {}).get("equipment_power_weight", 20.0))
+	var equipment_power := 0.0
+	for value in modifiers.values():
+		equipment_power += absf(float(value)) * power_weight
+	adjusted["_pve_equipment_id"] = equipment_id
+	adjusted["_pve_equipment_instance_id"] = str(item.get("instance_id", ""))
+	adjusted["_pve_equipment_rarity"] = rarity
+	adjusted["_pve_equipment_band"] = _equipment_band(rarity)
+	adjusted["_pve_equipment_power"] = equipment_power
+	adjusted["_pve_equipment_modifiers"] = modifiers.duplicate(true)
+	if modifiers.is_empty():
+		return adjusted
+
+	var class_data: Dictionary = class_catalog.get(str(profile.get("class_id", "")), {"stats":{"attack":3.0,"defense":3.0,"mobility":3.0,"control":3.0,"support":3.0}})
+	var class_stats: Dictionary = class_data.get("stats", {})
+	var attack_profile: Dictionary = profile.get("attack_profile", {})
+	var combo_profile: Dictionary = profile.get("combo_profile", {})
+	var energy_rules := _energy_rules()
+	var special_cycle := float(energy_rules.get("special_cost", 30.0)) / maxf(float(energy_rules.get("regeneration_per_second", 8.0)), 0.000001)
+	var class_attack := float(class_stats.get("attack", 3.0))
+	var class_attack_multiplier := 1.0 + (class_attack - 3.0) * 0.035
+	var source_values := {
+		"life":float(profile.get("max_hp", 0.0)),
+		"energy":float(profile.get("max_energy", energy_rules.get("maximum_energy", 100.0))),
+		"strength":float(profile.get("base_damage", 0.0)) + (class_attack - 3.0) * 0.5,
+		"speed":float(profile.get("speed", 0.0)),
+		"mobility":float(class_stats.get("mobility", 3.0)),
+		"defense":float(class_stats.get("defense", 3.0)),
+		"reach":float(profile.get("reach", 0.0)),
+		"control":float(class_stats.get("control", 3.0)),
+		"recovery":_creature_capacity_source_value(profile, "recovery"),
+		"dps":float(profile.get("base_damage", 0.0)) * class_attack_multiplier / maxf(float(attack_profile.get("duration", 0.5)), 0.000001) + float(profile.get("special_damage", 0.0)) * class_attack_multiplier / maxf(special_cycle, 0.000001),
+		"combo_potential":_creature_capacity_source_value(profile, "combo_potential"),
+		"invulnerability":_creature_capacity_source_value(profile, "invulnerability"),
+		"healing":float(class_stats.get("support", 3.0)),
+		"synergies":1.0,
+		"passives":0.0
+	}
+	var capacity_rules: Dictionary = combat_tuning.get("unified_competitive_capacity", {})
+	var base_ratings: Dictionary = CompetitiveCapacityScript.source_ratings(source_values, capacity_rules)
+	var class_modifiers: Dictionary = {}
+	for dimension in modifiers:
+		var key := str(dimension)
+		if not base_ratings.has(key):
+			continue
+		var base_rating := float(base_ratings[key])
+		var adjusted_rating := base_rating + float(modifiers[key])
+		var base_output := _capacity_output_value(key, base_rating, capacity_rules)
+		var adjusted_output := _capacity_output_value(key, adjusted_rating, capacity_rules)
+		var output_delta := adjusted_output - base_output
+		match key:
+			"life":
+				adjusted.max_hp = maxf(1.0, float(adjusted.max_hp) + output_delta)
+			"energy":
+				adjusted.max_energy = maxf(1.0, float(adjusted.get("max_energy", energy_rules.get("maximum_energy", 100.0))) + output_delta)
+				var base_multiplier := _capacity_runtime_multiplier(key, base_rating, capacity_rules)
+				var adjusted_multiplier := _capacity_runtime_multiplier(key, adjusted_rating, capacity_rules)
+				adjusted.pve_equipment_energy_multiplier = adjusted_multiplier / maxf(base_multiplier, 0.000001)
+			"strength":
+				adjusted.base_damage = maxf(0.1, float(adjusted.base_damage) + output_delta)
+				adjusted.special_damage = maxf(0.1, float(adjusted.special_damage) + output_delta)
+			"speed":
+				adjusted.speed = maxf(1.0, float(adjusted.speed) + output_delta)
+			"mobility", "defense", "control", "healing":
+				var class_attribute := "support" if key == "healing" else key
+				class_modifiers[class_attribute] = float(modifiers[key])
+			"reach":
+				adjusted.reach = maxf(1.0, float(adjusted.reach) + output_delta)
+			"recovery":
+				var adjusted_attack := attack_profile.duplicate(true)
+				adjusted_attack.duration = maxf(float(adjusted_attack.get("windup", 0.0)) + float(adjusted_attack.get("impact", 0.0)) + 0.04, float(adjusted_attack.get("duration", 0.5)) + output_delta)
+				adjusted.attack_profile = adjusted_attack
+			"dps", "invulnerability", "synergies", "passives":
+				var base_multiplier := _capacity_runtime_multiplier(key, base_rating, capacity_rules)
+				var adjusted_multiplier := _capacity_runtime_multiplier(key, adjusted_rating, capacity_rules)
+				adjusted["pve_equipment_%s_multiplier" % key] = adjusted_multiplier / maxf(base_multiplier, 0.000001)
+			"combo_potential":
+				var adjusted_combo := combo_profile.duplicate(true)
+				var damage_scaling: Array = adjusted_combo.get("damage_scaling", []).duplicate()
+				if damage_scaling.size() > 1:
+					var chain_window := float(adjusted_combo.get("chain_window", 0.0))
+					var later_total := 0.0
+					for hit_index in range(1, damage_scaling.size()):
+						later_total += float(damage_scaling[hit_index])
+					var target_total := maxf(0.0, float(damage_scaling[0]) + later_total + output_delta / (1.0 + chain_window))
+					var later_multiplier := maxf(0.0, target_total - float(damage_scaling[0])) / maxf(later_total, 0.000001)
+					for hit_index in range(1, damage_scaling.size()):
+						damage_scaling[hit_index] = float(damage_scaling[hit_index]) * later_multiplier
+					adjusted_combo.damage_scaling = damage_scaling
+					adjusted.combo_profile = adjusted_combo
+	adjusted["_pve_equipment_class_modifiers"] = class_modifiers
 	return adjusted
 
 
 func _arena_power_index(profile: Dictionary) -> float:
 	var fighter_class: Dictionary = class_catalog.get(str(profile.class_id), {"stats":{"attack":3.0,"defense":3.0,"mobility":3.0,"control":3.0,"support":3.0}})
 	var stats: Dictionary = fighter_class.get("stats", {})
-	return float(profile.max_hp) * 0.35 + float(profile.base_damage) * 2.5 + float(profile.special_damage) * 1.1 + float(profile.speed) * 0.15 + float(profile.reach) * 0.12 + float(stats.get("attack", 3.0)) * 4.0 + float(stats.get("defense", 3.0)) * 3.0
+	return float(profile.max_hp) * 0.35 + float(profile.base_damage) * 2.5 + float(profile.special_damage) * 1.1 + float(profile.speed) * 0.15 + float(profile.reach) * 0.12 + float(stats.get("attack", 3.0)) * 4.0 + float(stats.get("defense", 3.0)) * 3.0 + float(profile.get("_pve_equipment_power", 0.0))
 
 
 func _casual_rival_for(player_index: int) -> int:
@@ -2784,8 +2919,10 @@ func _casual_rival_for(player_index: int) -> int:
 	var player_level: int = profile_store.level_for(str(arena_roster[player_index].id))
 	var player_band := floori(float(player_level - 1) / float(band_size))
 	var player_power := _arena_power_index(arena_roster[player_index])
+	var player_equipment_band := int(arena_roster[player_index].get("_pve_equipment_band", 0))
 	var best_index := -1
 	var best_band_delta := 2147483647
+	var best_equipment_band_delta := 2147483647
 	var best_power_outside_band := true
 	var best_power_delta := INF
 	for candidate_index in arena_roster.size():
@@ -2795,12 +2932,14 @@ func _casual_rival_for(player_index: int) -> int:
 		var candidate_level: int = profile_store.level_for(str(candidate.id))
 		var candidate_band := floori(float(candidate_level - 1) / float(band_size))
 		var band_delta := absi(candidate_band - player_band)
+		var equipment_band_delta := absi(int(candidate.get("_pve_equipment_band", 0)) - player_equipment_band)
 		var power_delta := absf(_arena_power_index(candidate) - player_power) / maxf(player_power, 0.001)
 		var power_outside_band := power_delta > maximum_power_delta
-		var is_better := band_delta < best_band_delta or (band_delta == best_band_delta and int(power_outside_band) < int(best_power_outside_band)) or (band_delta == best_band_delta and power_outside_band == best_power_outside_band and power_delta < best_power_delta) or (band_delta == best_band_delta and power_outside_band == best_power_outside_band and is_equal_approx(power_delta, best_power_delta) and str(candidate.id) < str(arena_roster[best_index].id))
+		var is_better := band_delta < best_band_delta or (band_delta == best_band_delta and equipment_band_delta < best_equipment_band_delta) or (band_delta == best_band_delta and equipment_band_delta == best_equipment_band_delta and int(power_outside_band) < int(best_power_outside_band)) or (band_delta == best_band_delta and equipment_band_delta == best_equipment_band_delta and power_outside_band == best_power_outside_band and power_delta < best_power_delta) or (band_delta == best_band_delta and equipment_band_delta == best_equipment_band_delta and power_outside_band == best_power_outside_band and is_equal_approx(power_delta, best_power_delta) and str(candidate.id) < str(arena_roster[best_index].id))
 		if is_better:
 			best_index = candidate_index
 			best_band_delta = band_delta
+			best_equipment_band_delta = equipment_band_delta
 			best_power_outside_band = power_outside_band
 			best_power_delta = power_delta
 	assert(best_index >= 0, "casual local matchmaking needs another roster creature")
@@ -2839,7 +2978,10 @@ func _start_arena_ruleset(ruleset_id: String) -> bool:
 	var rival_level := int(arena_roster[rival_index]._arena_progression_level)
 	var band_size := maxi(1, int(arena_matchmaking_rules.get("casual", {}).get("experience_band_size", 10)))
 	var player_band := floori(float(player_level - 1) / float(band_size))
-	tournament_status_label.text = "CASUAL LOCAL AI · EXPERIENCE BAND %02d · %s LEVEL %d" % [player_band + 1, str(arena_roster[rival_index].id).replace("_", " ").to_upper(), rival_level] if casual_arena_mode else "FREE ARENA · UNNORMALIZED LEVEL %d VS %d" % [player_level, rival_level]
+	var player_equipment_band := int(arena_roster[player_species_index].get("_pve_equipment_band", 0))
+	var player_equipment_label := str(arena_roster[player_species_index].get("_pve_equipment_id", "NO CHARM")).replace("_", " ").to_upper()
+	var rival_equipment_label := str(arena_roster[rival_index].get("_pve_equipment_id", "NO CHARM")).replace("_", " ").to_upper()
+	tournament_status_label.text = "CASUAL LOCAL AI · LEVEL BAND %02d · GEAR BAND %d · %s LEVEL %d" % [player_band + 1, player_equipment_band, str(arena_roster[rival_index].id).replace("_", " ").to_upper(), rival_level] if casual_arena_mode else "FREE ARENA · UNNORMALIZED LEVEL %d VS %d · GEAR %s VS %s" % [player_level, rival_level, player_equipment_label, rival_equipment_label]
 	tournament_status_label.visible = true
 	if is_instance_valid(arena_ruleset_option):
 		arena_ruleset_option.disabled = true
@@ -3691,7 +3833,7 @@ func _create_hud() -> void:
 	free_arena_warning = ConfirmationDialog.new()
 	free_arena_warning.name = "FreeArenaUnnormalizedWarning"
 	free_arena_warning.title = "UNNORMALIZED FREE ARENA"
-	free_arena_warning.dialog_text = "Creature levels change combat stats in this mode. A much higher-level opponent can be difficult. The match records normal progression. Continue?"
+	free_arena_warning.dialog_text = "Creature levels and your equipped charm change combat stats without normalization in this mode. A much higher-level or better-equipped opponent can be difficult. The match records normal progression. Continue?"
 	free_arena_warning.get_ok_button().text = "CONTINUE FREE ARENA"
 	free_arena_warning.get_cancel_button().text = "STAY IN EXHIBITION"
 	free_arena_warning.confirmed.connect(_confirm_free_arena)
@@ -4025,11 +4167,11 @@ func _update_rival(delta: float) -> void:
 	var target := _nearest_enemy_combatant(_combatant_for_node(rival), rival.position)
 	if target.is_empty():
 		return
-	var target_position := ai_only_player_snapshot_position if _uses_competitive_rival_profile() and bool(target.primary) else _combatant_position(target)
+	var target_position := ai_only_player_snapshot_position if (ai_only_mode or competitive_trial_active) and bool(target.primary) else _combatant_position(target)
 	var offset: Vector2 = target_position - rival.position
 	var distance := offset.length()
 	var rival_facing := signf(offset.x) if not is_zero_approx(offset.x) else self.rival_facing
-	var rival_reach := float(rival_fighter.reach) if _uses_competitive_rival_profile() else RIVAL_REACH
+	var rival_reach := float(rival_fighter.reach) if _uses_rival_profile_stats() else RIVAL_REACH
 	var attack_box := _make_melee_hitbox(rival.position, rival_facing, rival_reach, 58.0)
 	var target_box := _make_hurtbox(target_position)
 	var can_strike := attack_box.intersects(target_box)
@@ -4037,23 +4179,25 @@ func _update_rival(delta: float) -> void:
 		pass
 	elif (rival_status_timers.has("stagger") or rival_status_timers.has("interrupt") or rival_status_timers.has("root") or rival_status_timers.has("blind")):
 		pass
-	elif distance > 42.0 and (not can_strike or _uses_competitive_rival_profile() and ai_red_agent != null and str(ai_red_agent.style_id) == "long_range" and distance < AI_PROJECTILE_MIN_RANGE):
+	elif distance > 42.0 and (not can_strike or _uses_rival_profile_stats() and ai_red_agent != null and str(ai_red_agent.style_id) == "long_range" and distance < AI_PROJECTILE_MIN_RANGE):
 		var enemy_speed := ENEMY_SPEED
 		var movement: Vector2 = offset.normalized()
-		if _uses_competitive_rival_profile():
+		if _uses_rival_profile_stats():
 			var class_stats: Dictionary = _rival_class_stats(rival_fighter)
 			var mobility_multiplier := clampf(1.0 + (float(class_stats.mobility) - 3.0) * 0.018, 0.94, 1.06)
 			if rival_status_timers.has("adaptive") and str(class_catalog[str(rival_fighter.class_id)].special_mechanic.id) == "adaptive_hide":
 				mobility_multiplier *= float(class_catalog[str(rival_fighter.class_id)].special_mechanic.speed_multiplier)
-			var movement_observation := {"direction":offset, "distance":distance, "in_attack_range":can_strike, "attack_ready":rival_attack_cd <= 0.0, "opponent_attacking":player_attack_flash > 0.0, "opponent_recovering":player_hitstun_timer > 0.0 or player_knockdown_timer > 0.0, "tick":simulation_tick}
-			var movement_decision: Dictionary = ai_red_agent.decide(movement_observation)
-			_record_ai_decision("red", "movement", _combatant_for_node(rival), target, distance, ai_red_agent, movement_decision)
-			var run_multiplier := float(rival_fighter.get("run_multiplier", 1.6)) if bool(movement_decision.run) else 1.0
+			var run_multiplier := 1.0
+			if ai_red_agent != null:
+				var movement_observation := {"direction":offset, "distance":distance, "in_attack_range":can_strike, "attack_ready":rival_attack_cd <= 0.0, "opponent_attacking":player_attack_flash > 0.0, "opponent_recovering":player_hitstun_timer > 0.0 or player_knockdown_timer > 0.0, "tick":simulation_tick}
+				var movement_decision: Dictionary = ai_red_agent.decide(movement_observation)
+				_record_ai_decision("red", "movement", _combatant_for_node(rival), target, distance, ai_red_agent, movement_decision)
+				run_multiplier = float(rival_fighter.get("run_multiplier", 1.6)) if bool(movement_decision.run) else 1.0
+				movement = movement_decision.get("move", offset.normalized())
 			enemy_speed = float(rival_fighter.speed) * mobility_multiplier * run_multiplier
 			enemy_speed *= 0.55 if rival_status_timers.has("slow") else 1.0
-			movement = movement_decision.get("move", offset.normalized())
 		rival.position += movement * enemy_speed * delta
-	elif can_strike and rival_attack_cd <= 0.0 and not _uses_competitive_rival_profile():
+	elif can_strike and rival_attack_cd <= 0.0 and (not _uses_rival_profile_stats() or ai_red_agent == null):
 		rival_attack_cd = 1.25
 		_telemetry_add("red_attack_starts", 1)
 		rival_attack_elapsed = 0.0
@@ -4438,7 +4582,7 @@ func _resolve_rival_melee_impact() -> void:
 	var facing := rival_facing
 	var rival_fighter: Dictionary = arena_roster[int(rival_team[0].fighter_index)]
 	var local_heavy := local_duel_mode and bool(rival_team[0].get("attack_heavy", false))
-	var rival_reach := (float(rival_fighter.reach) if local_duel_mode or _uses_competitive_rival_profile() else RIVAL_REACH) + (18.0 if local_heavy else 0.0)
+	var rival_reach := (float(rival_fighter.reach) if local_duel_mode or _uses_rival_profile_stats() else RIVAL_REACH) + (18.0 if local_heavy else 0.0)
 	var vertical_direction := int(rival_team[0].get("attack_vertical_direction", 0)) if local_duel_mode else 0
 	var attack_box := _make_melee_hitbox(rival.position, facing, rival_reach, 58.0, vertical_direction)
 	var target := _nearest_enemy_combatant(_combatant_for_node(rival), rival.position)
@@ -4453,13 +4597,13 @@ func _resolve_rival_melee_impact() -> void:
 	if bool(target.primary) and player_guarding and counter_window_timer > 0.0 and _is_rival_on_guarded_side():
 		_perform_counterattack(_make_primary_combatant(rival, rival_sprite, "red", 1))
 		return
-	var damage := float(rival_fighter.base_damage) * _class_attack_multiplier_for_fighter(rival_fighter) if local_duel_mode or _uses_competitive_rival_profile() else 8.0
-	var hitstun := float(rival_fighter.combo_profile.hitstun) if local_duel_mode or _uses_competitive_rival_profile() else 0.18
+	var damage := float(rival_fighter.base_damage) * _class_attack_multiplier_for_fighter(rival_fighter) if local_duel_mode or _uses_rival_profile_stats() else 8.0
+	var hitstun := float(rival_fighter.combo_profile.hitstun) if local_duel_mode or _uses_rival_profile_stats() else 0.18
 	var kind := "heavy" if local_heavy else "light"
 	var heavy_multiplier := 1.7 if local_heavy else 1.0
 	_damage_combatant(target, damage * heavy_multiplier * rival_attack_damage_scale * survival_damage_multiplier, 1.35 if local_heavy else 1.0, hitstun * (1.2 if local_heavy else 1.0), kind, rival.position)
 	rival_attack_connected = true
-	if _uses_competitive_rival_profile():
+	if _uses_rival_profile_stats():
 		for mechanic in _rival_class_mechanics(rival_fighter):
 			if str(mechanic.id) == "momentum_rush":
 				rival_berserker_stacks = mini(int(mechanic.max_stacks), rival_berserker_stacks + 1)
@@ -4608,7 +4752,7 @@ func _class_attack_multiplier_for_fighter(fighter: Dictionary) -> float:
 			multiplier *= float(mechanic.damage_multiplier)
 		if str(mechanic.id) == "precision_mark" and player_status_timers.has("reveal"):
 			multiplier *= float(mechanic.damage_multiplier)
-	return multiplier * float(fighter.get("competitive_dps_multiplier", 1.0)) * float(fighter.get("competitive_unified_dps_multiplier", 1.0)) * float(fighter.get("competitive_unified_synergies_multiplier", 1.0)) * float(fighter.get("competitive_unified_passives_multiplier", 1.0))
+	return multiplier * float(fighter.get("competitive_dps_multiplier", 1.0)) * float(fighter.get("competitive_unified_dps_multiplier", 1.0)) * float(fighter.get("competitive_unified_synergies_multiplier", 1.0)) * float(fighter.get("competitive_unified_passives_multiplier", 1.0)) * float(fighter.get("pve_equipment_dps_multiplier", 1.0)) * float(fighter.get("pve_equipment_synergies_multiplier", 1.0)) * float(fighter.get("pve_equipment_passives_multiplier", 1.0))
 
 
 func _rival_class_fusion(fighter: Dictionary) -> Dictionary:
@@ -4619,8 +4763,8 @@ func _rival_class_stats(fighter: Dictionary) -> Dictionary:
 	if unified_capacity_normalization_enabled and fighter.has("_competitive_class_stats"):
 		return fighter._competitive_class_stats
 	if rival_class_fused:
-		return _class_stats_with_capacity(_rival_class_fusion(fighter).stats)
-	return _class_stats_with_capacity(class_catalog[str(fighter.class_id)].stats)
+		return _class_stats_with_pve_equipment(fighter, _class_stats_with_capacity(_rival_class_fusion(fighter).stats))
+	return _class_stats_with_pve_equipment(fighter, _class_stats_with_capacity(class_catalog[str(fighter.class_id)].stats))
 
 
 func _rival_class_mechanics(fighter: Dictionary) -> Array:
@@ -4636,7 +4780,7 @@ func _rival_element_data(fighter: Dictionary) -> Dictionary:
 
 
 func _is_rival_on_guarded_side() -> bool:
-	var rival_reach := float(arena_roster[int(rival_team[0].fighter_index)].reach) if _uses_competitive_rival_profile() else RIVAL_REACH
+	var rival_reach := float(arena_roster[int(rival_team[0].fighter_index)].reach) if _uses_rival_profile_stats() else RIVAL_REACH
 	return signf(rival.position.x - player.position.x) == player_facing and absf(rival.position.x - player.position.x) <= rival_reach * 1.5
 
 
@@ -4931,7 +5075,7 @@ func _player_ranged_attack() -> void:
 
 
 func _rival_ranged_attack() -> void:
-	if not _uses_competitive_rival_profile() or ended or rival_hp <= 0.0 or rival_projectile_cd > 0.0 or rival_hitstun_timer > 0.0:
+	if not _uses_rival_profile_stats() or ended or rival_hp <= 0.0 or rival_projectile_cd > 0.0 or rival_hitstun_timer > 0.0:
 		return
 	var fighter: Dictionary = arena_roster[int(rival_team[0].fighter_index)]
 	var target := _nearest_enemy_combatant(_combatant_for_node(rival), rival.position)

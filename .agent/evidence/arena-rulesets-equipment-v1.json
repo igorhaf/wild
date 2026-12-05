@@ -1,0 +1,22 @@
+{
+	"casual_rival": "river_otter",
+	"equipment_matching": "Casual prefers the same persisted rarity band after experience-band distance; power index includes equipped modifier magnitude; Casual/Free apply unnormalized equipment effects",
+	"equipped_item": "moon_shell",
+	"free_progression_and_equipment_persisted": true,
+	"hashes_distinct": {
+		"casual_free": true,
+		"exhibition_casual": true
+	},
+	"normalization_enabled": false,
+	"profile_levels": {
+		"amber_beetle": 10,
+		"ember_fox": 8,
+		"moss_badger": 9,
+		"river_otter": 9
+	},
+	"rules_sha256": "1e7209ea9dd255cb1a64827e019ddee9b10e975e28d3798a2fb03fb8d6daac34",
+	"schema_version": 2,
+	"scope": "local AI prototype; no network matchmaking",
+	"status": "implementation_verified_local_smoke",
+	"warning_visible_and_cancelable": true
+}

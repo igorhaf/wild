@@ -1,0 +1,1 @@
+validate_content: PASS (12 classes, 12 elements, 66+66 fusions, four arena roster/RPG fighter profiles, six animal-compatible equipment economy entries, versioned tournament rules)

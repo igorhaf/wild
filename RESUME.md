@@ -3,8 +3,8 @@
 ## Estado
 
 - Goal nativo `01a23e5c-67fe-7a61-b23f-4db0c543bf17` permanece ativo.
-- Escopo integral e requisitos: `PROJECT_SPEC.md` (SHA-256 `9735540430b82d34cca8588da594d162914739f03b1c25d7393812a7bfa331b6`). Não declarar gates globais sem evidência.
-- Tarefa atual: `arena.multifighter_modes`; checkpoint mais recente: `0110-primary-attack-timing-team-state.md`. Unidades 0107–0110 moveram HP, energia, cooldowns e tempo/duração de ataque dos primários para os registros de equipe; flags/combos e estados restantes ainda usam aliases por lado e GATE-08 segue aberto. O Goal permanece ativo e a especificação integral não foi reduzida.
+- Escopo integral e requisitos: `PROJECT_SPEC.md` (SHA-256 `a8b8f1972bd850f7b267b602f464a83dbe839c297c5f7f75d656b440d59b0420`). Não declarar gates globais sem evidência.
+- Tarefa atual: `arena.competitive_casual_free_modes`; checkpoint mais recente: `0130-arena-casual-free-equipment.md`. Unidades locais 0123, 0124 e 0129 cobrem P1/P2 com IA até 4v4. Unidade 0130 conecta inventário à faixa de raridade, matching e efeitos não normalizados nos rulesets Casual/Free; o balanceamento abrangente desses rulesets ainda falta. `arena.multifighter_modes` também permanece em progresso, incluindo estados de simulação restantes. GATE-08 segue aberto e a especificação integral não foi reduzida.
 - GATE-14: `VERIFIED` (12/12), relatório `.agent/reports/gate-14-minigames-acceptance-v1.md`; snapshot `.agent/evidence/gate-progress-audit-v14.md`. Esse estado aprova somente o catálogo funcional dos minigames. Outros 15 gates seguem em progresso e 5 não iniciados; Goal ativo.
 
 ## Unidade 0110 — temporização de ataque nos registros de equipe
@@ -240,3 +240,12 @@ Preservar o arquivo preexistente `goal` e o manifesto mutável do laboratório; 
 - O ciclo local atual termina em 4v4; ao avançar a partir dele, retorna à arena padrão 1v1. Não há seleção arbitrária de slots nem P3/P4 humano. Isso não conclui a seção 14 nem aprova GATE-08.
 - PID preexistente 273373 ainda executa `rpg_battle_balance_smoke.gd`; preservar e adiar `make test` integral.
 - Próxima ação: continuar a auditoria incremental de `PROJECT_SPEC.md` seção 14 e selecionar a próxima lacuna funcional do caminho da arena. GATE-08/09/15 continuam abertos.
+
+
+## Retomada — unidade 0130 concluída
+
+- Casual/Free agora carregam inventário persistido e aplicam os modifiers dos charms sem projeção normalizada Competitiva; Casual escolhe rival por experiência, banda de raridade, poder e ID. O perfil real do rival local acompanha progressão/equipamento. Hash, HUD e aviso Free cobrem o loadout.
+- Evidência: `.agent/evidence/arena-casual-free-equipment-v1.md`; checkpoint `.agent/checkpoints/0130-arena-casual-free-equipment.md`.
+- Smokes finais PASS: ruleset, replay determinístico, arena, loadout Competitivo, inventário, validador de conteúdo, JSON e `git diff --check`.
+- Limites: apenas uma combinação de charm validada; balanceamento por matriz/loadout segue pendente. PID 273373 permanece ativo; não iniciar `make test` integral até que termine.
+- Próxima ação: continuar `arena.competitive_casual_free_modes` com validação representativa de equilíbrio entre faixas e itens; manter `arena.multifighter_modes`, GATE-08, GATE-09 e áudio integral abertos.
