@@ -132,7 +132,8 @@
     "arena.ai_mirror_special_interrupt_order_v1",
     "arena.primary_health_team_state_v1",
     "arena.primary_energy_team_state_v1",
-    "arena.primary_attack_cooldown_team_state_v1"
+    "arena.primary_attack_cooldown_team_state_v1",
+    "arena.primary_attack_timing_team_state_v1"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -150,8 +151,8 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0109-primary-attack-cooldown-team-state.md",
-  "next_action": "Continue arena.multifighter_modes: migrate the remaining primary attack phase state (elapsed/duration/windup/impact/pending/resolved/connected) to combatant records, then migrate defensive/status state and verify all relevant modes/replays. Keep GATE-08 open.",
+  "last_checkpoint": "0110-primary-attack-timing-team-state.md",
+  "next_action": "Continue arena.multifighter_modes by migrating primary attack flags/type/combo scale, then defensive and hitstun/status state, preserving determinism and verifying each affected mode. Keep GATE-08 and the complete mode matrix open.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -450,7 +451,8 @@
     "AI-only special interruption order: ai_only_smoke via tools/run-godot-check.sh; three-pair mirror trace twice; full 12-match mirror matrix twice. Identical outputs; see .agent/evidence/ai-mirror-special-interrupt-order-v1.md.",
     "Primary health team-state migration: team_arena_smoke, ai_only_smoke and arena_smoke passed through tools/run-godot-check.sh (Godot 4.6.1); see .agent/evidence/primary-health-team-state-v1.md.",
     "Primary team energy-state migration: team_arena_smoke, class_mechanics_smoke, combat_determinism_smoke and ai_only_smoke passed through tools/run-godot-check.sh (Godot 4.6.1); evidence and per-log hashes in .agent/evidence/primary-energy-team-state-v1.md.",
-    "Primary attack cooldown team-state migration: team_arena_smoke, combat_determinism_smoke and ai_only_smoke passed through tools/run-godot-check.sh; see .agent/evidence/primary-attack-cooldown-team-state-v1.md."
+    "Primary attack cooldown team-state migration: team_arena_smoke, combat_determinism_smoke and ai_only_smoke passed through tools/run-godot-check.sh; see .agent/evidence/primary-attack-cooldown-team-state-v1.md.",
+    "Primary attack timing team-state migration: team_arena_smoke, arena_smoke, combat_determinism_smoke and ai_only_smoke passed through tools/run-godot-check.sh; evidence at .agent/evidence/primary-attack-timing-team-state-v1.md."
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -767,7 +769,11 @@
     "ai_only_smoke after primary energy migration; SHA-256 75fa8718c6d4de29932bcade13f8c5cdddf53f84ca730ed6b7d48bc569f4a01c.",
     "team_arena_smoke after primary attack cooldown migration, including bidirectional sync, reset, hash change and team modes; SHA-256 a94cd6c7083c419d3e2ea20dcec4e79a8c9a3a34d93120827f00871d8d0ec47f.",
     "combat_determinism_smoke after primary attack cooldown migration: fixed 60 Hz; 90-tick local/team/FFA/survival/boss/training/co-op replays; SHA-256 337ae897e2d090bd057ea3cfe951f4d29371f81c317eb54cb2e74ac9782c3e31.",
-    "ai_only_smoke after primary attack cooldown migration; SHA-256 75fa8718c6d4de29932bcade13f8c5cdddf53f84ca730ed6b7d48bc569f4a01c."
+    "ai_only_smoke after primary attack cooldown migration; SHA-256 75fa8718c6d4de29932bcade13f8c5cdddf53f84ca730ed6b7d48bc569f4a01c.",
+    "team_arena_smoke after attack-timing migration: 1v1–4v4, FFA, survival, boss, training, coop and team KO; SHA-256 a94cd6c7083c419d3e2ea20dcec4e79a8c9a3a34d93120827f00871d8d0ec47f.",
+    "arena_smoke after attack-timing migration: combat loop, hitboxes, counters, animation, XP and rematch; SHA-256 e11b9987f9f80eb27525a250a76cf6ebf4ca3d424a3d78c080c55d3331f0bdf9.",
+    "combat_determinism_smoke after attack-timing migration: 90-tick replays across local modes; SHA-256 337ae897e2d090bd057ea3cfe951f4d29371f81c317eb54cb2e74ac9782c3e31.",
+    "ai_only_smoke after attack-timing migration; SHA-256 75fa8718c6d4de29932bcade13f8c5cdddf53f84ca730ed6b7d48bc569f4a01c."
   ],
   "tests_failed": [
     "One earlier make test attempt stopped at audio_effects_smoke because short-lived cue players remained active at process exit; test teardown was corrected, focused smoke passed, and subsequent complete make test passed.",
@@ -1066,7 +1072,13 @@
     ".agent/evidence/primary-attack-cooldown-team-smoke-v1.txt",
     ".agent/evidence/primary-attack-cooldown-determinism-smoke-v1.txt",
     ".agent/evidence/primary-attack-cooldown-ai-only-smoke-v1.txt",
-    ".agent/checkpoints/0109-primary-attack-cooldown-team-state.md"
+    ".agent/checkpoints/0109-primary-attack-cooldown-team-state.md",
+    ".agent/evidence/primary-attack-timing-team-state-v1.md",
+    ".agent/evidence/primary-attack-timing-team-smoke-v1.txt",
+    ".agent/evidence/primary-attack-timing-arena-smoke-v1.txt",
+    ".agent/evidence/primary-attack-timing-determinism-smoke-v1.txt",
+    ".agent/evidence/primary-attack-timing-ai-only-smoke-v1.txt",
+    ".agent/checkpoints/0110-primary-attack-timing-team-state.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -1178,8 +1190,8 @@
     ".agent/evidence/arena-boss-crowned-rootback-phase-1-1280x720.png": "e99e99bb0e97d4d08f83591fa69b7638741dbbb41d7e222ff3e567c5792d3aca",
     ".agent/evidence/arena-free-training-1280x720.png": "0d09a84770ae3ece1336598b9c9a9d1eb4b7645f47233f9d2dffc7997649e98b",
     ".agent/evidence/arena-coop-boss-1280x720.png": "35b51b97934f4cdf844418ceb3feedfd67957956478134c116411a05e24748d3",
-    "scripts/arena.gd": "e4fc6c09befffa648fdfae90c9e875ca47f387e859f9575634094f60da4ac72d",
-    "tests/team_arena_smoke.gd": "e63437c18e9c3f5fe5957fe5788fc861b39ba74ce98328bb613f7055c607f913",
+    "scripts/arena.gd": "29caf6a2a63caa1f4e71af5dd6381f734035a56c4ee12b504b0a75dd98dfbfb8",
+    "tests/team_arena_smoke.gd": "4d099fa1dc4aa100ee17a281e4b3799d2763a8837c56d1025530c920bcdb6db5",
     ".agent/evidence/cooperative-rootback-boss.md": "573184d7c13c02f4ff9bf09401ae5a75712b0f0ae16bcc53cf8e5f312c3ea2d5",
     "content/tournament_rules.json": "03db558c179896f884250b557f63127c48636ec07c7408c50d8693292a130af4",
     "scripts/tournament_bracket.gd": "e1834a2dad367e88611c90de4e7717ec0c2ec52e19eb9452067d1ad0155675a0",
@@ -1208,10 +1220,10 @@
     ".agent/evidence/ai-style-matrix-v1.json": "e6ac3f28e9e5d25de4a4997fa203fd038cc4a6dbe9fd4649b484b44963bfede3",
     ".agent/evidence/ai-style-matrix-v1.md": "22acc037857453c88f0ec3aedb52fef091870f8377639cc88056c218197e50b6",
     ".agent/checkpoints/0024-combat-agent-styles.md": "39fa8f5c6d7ef7e711f468a0ec5a9cbb8923bf6b91c9a83c33ae423bb679790b",
-    "IMPLEMENTATION.md": "7fd3bb577f82073976d465c8d7271c6efef8c0ba83de229d78ff2a12fd278506",
-    "PROGRESS.md": "c08a187090d4c3f7feb8a338b523d74c546f9d156c2555e7c22b92759963dcb7",
-    "RESUME.md": "78764adc04112aa1c5bbdbc23119d2ffb3513fd3fdfea247fb451be98ae912d7",
-    ".agent/tasks.json": "250e4ab4780d4043aa6ee5c96cb30d483eefaa7fff2076884da60bb3303f3931",
+    "IMPLEMENTATION.md": "834c81349d96b653fe99cfa3a658abea177ab513226cfe33f15899c9ad816cf9",
+    "PROGRESS.md": "889a6971215869dc6b5315b1808e937b6d86307cc589f659e3b547775776b77d",
+    "RESUME.md": "da1dda0e0e2eef1c65b25f2b1e8cda26b6382235f386993ab4f9a4b26adc4a4a",
+    ".agent/tasks.json": "dc8e2e3779736b5e01f5ae3b61a05f501ce7bba30cf7cafd201a40b56db0fb93",
     ".agent/checkpoints/0025-combat-agent-styles-v2.md": "06b349a0a5d0709a28a8760b5073629ae8e2a9a92db8cd31b50a79f4df8c907c",
     ".agent/logs/ai-style-matrix.log": "27cb291b0dafa16f263a9d374a517c9c36f0b8765a33276a057cace064a921e7",
     ".agent/checkpoints/0026-combat-agent-class-element-lab.md": "38a8a50a08439edff38b8918993c7dba8646ecdab5cd94e30401dc7807645d01",
@@ -1384,7 +1396,7 @@
     ".agent/evidence/rpg-battle-balance-v4.json": "85a33015a5a82dd759e59a1c03f1d8887b3954214b0227c2a2902d5c608d9b7a",
     "tools/trace_ai_mirror_divergence.gd": "25073fc2f207d91fcde415520a95e4e30586065a89e31a9d664c166cb13801c6"
   },
-  "last_implementation_commit": "693d217",
+  "last_implementation_commit": "99af4f3",
   "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",
   "artifact_hashes": {
     "content/competitive_trial_rules.json": "9d92e13ce765109330a5d3742e8d47e14a5918964e8773df66c6a319cdf06a60",
@@ -1712,7 +1724,13 @@
     ".agent/evidence/primary-attack-cooldown-team-smoke-v1.txt": "a94cd6c7083c419d3e2ea20dcec4e79a8c9a3a34d93120827f00871d8d0ec47f",
     ".agent/evidence/primary-attack-cooldown-determinism-smoke-v1.txt": "337ae897e2d090bd057ea3cfe951f4d29371f81c317eb54cb2e74ac9782c3e31",
     ".agent/evidence/primary-attack-cooldown-ai-only-smoke-v1.txt": "75fa8718c6d4de29932bcade13f8c5cdddf53f84ca730ed6b7d48bc569f4a01c",
-    ".agent/checkpoints/0109-primary-attack-cooldown-team-state.md": "4f48ec9cdb5381f95f3f844e3f7c7ba411ff3e4b35c2d53847caae45ca8eb8d9"
+    ".agent/checkpoints/0109-primary-attack-cooldown-team-state.md": "4f48ec9cdb5381f95f3f844e3f7c7ba411ff3e4b35c2d53847caae45ca8eb8d9",
+    ".agent/evidence/primary-attack-timing-team-state-v1.md": "0f6b55a6ca726d9f574f1b1d06c778bfd325dd4605800b7cd4c7b651637c2903",
+    ".agent/evidence/primary-attack-timing-team-smoke-v1.txt": "a94cd6c7083c419d3e2ea20dcec4e79a8c9a3a34d93120827f00871d8d0ec47f",
+    ".agent/evidence/primary-attack-timing-arena-smoke-v1.txt": "e11b9987f9f80eb27525a250a76cf6ebf4ca3d424a3d78c080c55d3331f0bdf9",
+    ".agent/evidence/primary-attack-timing-determinism-smoke-v1.txt": "337ae897e2d090bd057ea3cfe951f4d29371f81c317eb54cb2e74ac9782c3e31",
+    ".agent/evidence/primary-attack-timing-ai-only-smoke-v1.txt": "75fa8718c6d4de29932bcade13f8c5cdddf53f84ca730ed6b7d48bc569f4a01c",
+    ".agent/checkpoints/0110-primary-attack-timing-team-state.md": "5f4c7fd2078a6fe49f02c65b6ebaf5581abdb75e22c07ce0eed83414e9238f9b"
   },
   "active_execution": null
 }

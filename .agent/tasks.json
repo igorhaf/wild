@@ -2489,6 +2489,27 @@
         ".agent/checkpoints/0109-primary-attack-cooldown-team-state.md"
       ],
       "verification": "PASS: team_arena_smoke, combat_determinism_smoke (90-tick 1v1/team/FFA/survival/boss/training/co-op replays) and ai_only_smoke passed through tools/run-godot-check.sh on Godot 4.6.1. Logs preserved. make test integral not run because preexisting Godot processes remain active; no GATE-08 claim."
+    },
+    {
+      "id": "arena.primary_attack_timing_team_state_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.primary_attack_cooldown_team_state_v1"
+      ],
+      "files": [
+        "scripts/arena.gd",
+        "tests/team_arena_smoke.gd"
+      ],
+      "acceptance": "Store primary attack elapsed time and duration in combatant records, plus blue startup/active windows. Keep legacy properties compatible, include the fields in per-combatant deterministic signatures, and verify both-side sync, reset, phase simulation and replay determinism. Do not change attack timings or claim the overall arena mode matrix complete.",
+      "evidence": [
+        ".agent/evidence/primary-attack-timing-team-state-v1.md",
+        ".agent/evidence/primary-attack-timing-team-smoke-v1.txt",
+        ".agent/evidence/primary-attack-timing-arena-smoke-v1.txt",
+        ".agent/evidence/primary-attack-timing-determinism-smoke-v1.txt",
+        ".agent/evidence/primary-attack-timing-ai-only-smoke-v1.txt",
+        ".agent/checkpoints/0110-primary-attack-timing-team-state.md"
+      ],
+      "verification": "PASS: team_arena_smoke, arena_smoke, combat_determinism_smoke (90-tick local mode replays) and ai_only_smoke passed through tools/run-godot-check.sh on Godot 4.6.1; logs preserved. make test not run because preexisting Godot processes remain active; no GATE-08 claim."
     }
   ]
 }
