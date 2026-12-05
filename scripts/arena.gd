@@ -192,8 +192,26 @@ var berserker_stacks := 0
 var rival_berserker_stacks := 0
 var ai_only_player_snapshot_position := Vector2.ZERO
 var ai_only_rival_snapshot_position := Vector2.ZERO
-var player_attack_cd := 0.0
-var rival_attack_cd := 0.0
+var _player_attack_cd_storage := 0.0
+var _rival_attack_cd_storage := 0.0
+var player_attack_cd: float:
+	get:
+		return float(player_team[0].attack_cooldown) if not player_team.is_empty() else _player_attack_cd_storage
+	set(value):
+		_player_attack_cd_storage = value
+		if not player_team.is_empty():
+			var primary: Dictionary = player_team[0]
+			primary.attack_cooldown = value
+			player_team[0] = primary
+var rival_attack_cd: float:
+	get:
+		return float(rival_team[0].attack_cooldown) if not rival_team.is_empty() else _rival_attack_cd_storage
+	set(value):
+		_rival_attack_cd_storage = value
+		if not rival_team.is_empty():
+			var primary: Dictionary = rival_team[0]
+			primary.attack_cooldown = value
+			rival_team[0] = primary
 var dash_cd := 0.0
 var dash_invulnerability_timer := 0.0
 var player_dash_animation_timer := 0.0

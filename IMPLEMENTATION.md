@@ -525,3 +525,9 @@ A execução AI-only de 100.224 jogos continua válida como baseline de sua pró
 - As reservas dos combatentes primários agora são armazenadas nos registros de equipe; `player_energy`/`rival_energy` seguem como propriedades de compatibilidade. O hash canônico de equipe inclui energia por ator.
 - `team_arena_smoke`, `class_mechanics_smoke`, `combat_determinism_smoke` e `ai_only_smoke` passaram via `tools/run-godot-check.sh` em Godot 4.6.1.
 - `make test` integral permanece sem execução nesta unidade devido aos processos Godot RPG balance e network client que continuam ativos. Ataques, cooldowns e estados restantes ainda dependem de aliases; GATE-08 aberto. Evidência `.agent/evidence/primary-energy-team-state-v1.md`; checkpoint 0108.
+
+## Cooldown de ataque primário em estado de equipe — unidade 0109
+
+- O cooldown de ataque de cada primário agora é armazenado no registro do combatente (`attack_cooldown`); `player_attack_cd` e `rival_attack_cd` mantêm compatibilidade. O hash por equipe já cobre esse campo.
+- Smokes de equipes, determinismo e AI-only passaram via verificador Godot 4.6.1, com logs preservados.
+- Estados de fase de ataque e outros aliases continuam pendentes. `make test` integral não foi executado nesta unidade devido a processos Godot preexistentes; GATE-08 não aprovado. Evidência `.agent/evidence/primary-attack-cooldown-team-state-v1.md`; checkpoint 0109.

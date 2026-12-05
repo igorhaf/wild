@@ -53,8 +53,17 @@ func _run() -> void:
 	arena.player_team[0].energy = 68.0
 	arena.rival_team[0].energy = 57.0
 	assert(arena.player_energy == 68.0 and arena.rival_energy == 57.0, "legacy energy reads should reflect primary combatant records")
+	arena.player_attack_cd = 1.2
+	arena.rival_attack_cd = 0.8
+	assert(arena.player_team[0].attack_cooldown == 1.2 and arena.rival_team[0].attack_cooldown == 0.8, "legacy attack cooldown writes should update primary combatant records")
+	var cooldown_state_hash: String = arena._simulation_state_hash()
+	arena.player_team[0].attack_cooldown = 0.7
+	arena.rival_team[0].attack_cooldown = 0.4
+	assert(arena.player_attack_cd == 0.7 and arena.rival_attack_cd == 0.4, "legacy attack cooldown reads should reflect primary combatant records")
+	assert(arena._simulation_state_hash() != cooldown_state_hash, "primary attack cooldown records should affect deterministic simulation state")
 	arena._reset_match()
 	assert(arena.player_hp == 100.0 and arena.rival_hp == 100.0 and arena.player_energy == 100.0 and arena.rival_energy == 100.0, "reset should restore primary record health and energy through the compatibility properties")
+	assert(arena.player_attack_cd == 0.0 and arena.rival_attack_cd == 0.0, "reset should restore primary attack cooldown records")
 
 	var blue_support: Dictionary = arena.player_team[1]
 	var red_support: Dictionary = arena.rival_team[1]

@@ -4,8 +4,12 @@
 
 - Goal nativo `01a23e5c-67fe-7a61-b23f-4db0c543bf17` permanece ativo.
 - Escopo integral e requisitos: `PROJECT_SPEC.md` (SHA-256 `9735540430b82d34cca8588da594d162914739f03b1c25d7393812a7bfa331b6`). Não declarar gates globais sem evidência.
-- Tarefa atual: `arena.multifighter_modes`; checkpoint mais recente: `0108-primary-energy-team-state.md`. Unidades 0107–0108 moveram HP e energia dos primários para os registros de equipe; ataques e estados restantes ainda usam aliases por lado e GATE-08 segue aberto. O Goal permanece ativo e a especificação integral não foi reduzida.
+- Tarefa atual: `arena.multifighter_modes`; checkpoint mais recente: `0109-primary-attack-cooldown-team-state.md`. Unidades 0107–0109 moveram HP, energia e cooldown de ataque dos primários para os registros de equipe; fases de ataque e estados restantes ainda usam aliases por lado e GATE-08 segue aberto. O Goal permanece ativo e a especificação integral não foi reduzida.
 - GATE-14: `VERIFIED` (12/12), relatório `.agent/reports/gate-14-minigames-acceptance-v1.md`; snapshot `.agent/evidence/gate-progress-audit-v14.md`. Esse estado aprova somente o catálogo funcional dos minigames. Outros 15 gates seguem em progresso e 5 não iniciados; Goal ativo.
+
+## Unidade 0109 — cooldown de ataque nos registros de equipe
+
+- Cooldown primário usa o campo `attack_cooldown` por combatente; aliases de compatibilidade continuam sincronizados e o hash por equipe cobre o valor. `team_arena_smoke`, `combat_determinism_smoke` e `ai_only_smoke` passaram. Fases de ataque e os demais estados por lado continuam por migrar. Evidência `.agent/evidence/primary-attack-cooldown-team-state-v1.md`; sem aprovação de GATE-08.
 
 ## Unidade 0108 — energia primária nos registros de equipe
 
