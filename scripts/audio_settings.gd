@@ -1,0 +1,118 @@
+extends Node
+
+const BUS_NAMES := ["Music", "SFX", "Ambience", "UI"]
+const SETTINGS_PATH := "user://audio_settings.cfg"
+const DEFAULTS := {"Music": 0.72, "SFX": 0.82, "Ambience": 0.68, "UI": 0.85}
+
+var _config := ConfigFile.new()
+var _panel: CanvasLayer
+var _sliders: Dictionary = {}
+
+
+func _ready() -> void:
+	_ensure_buses()
+	_config.load(SETTINGS_PATH)
+	for category in BUS_NAMES:
+		_apply_volume(category, float(_config.get_value("audio", category, DEFAULTS[category])))
+
+
+func _exit_tree() -> void:
+	for bus_index in range(AudioServer.bus_count - 1, 0, -1):
+		if BUS_NAMES.has(AudioServer.get_bus_name(bus_index)):
+			AudioServer.remove_bus(bus_index)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F2:
+		toggle_panel()
+		get_viewport().set_input_as_handled()
+
+
+func set_category_volume(category: String, value: float, persist: bool = true) -> void:
+	if not BUS_NAMES.has(category):
+		return
+	var normalized := clampf(value, 0.0, 1.0)
+	_apply_volume(category, normalized)
+	if _sliders.has(category) and is_instance_valid(_sliders[category]):
+		_sliders[category].set_value_no_signal(normalized)
+	if persist:
+		_config.set_value("audio", category, normalized)
+		_config.save(SETTINGS_PATH)
+
+
+func get_category_volume(category: String) -> float:
+	if not BUS_NAMES.has(category):
+		return 0.0
+	return float(_config.get_value("audio", category, DEFAULTS[category]))
+
+
+func toggle_panel() -> void:
+	if not is_instance_valid(_panel):
+		_build_panel()
+	_panel.visible = not _panel.visible
+
+
+func _ensure_buses() -> void:
+	for bus_name in BUS_NAMES:
+		var bus_index := AudioServer.get_bus_index(bus_name)
+		if bus_index < 0:
+			AudioServer.add_bus()
+			bus_index = AudioServer.bus_count - 1
+			AudioServer.set_bus_name(bus_index, bus_name)
+		AudioServer.set_bus_send(bus_index, "Master")
+
+
+func _apply_volume(category: String, value: float) -> void:
+	var bus_index := AudioServer.get_bus_index(category)
+	if bus_index < 0:
+		return
+	AudioServer.set_bus_mute(bus_index, value <= 0.0)
+	AudioServer.set_bus_volume_db(bus_index, linear_to_db(maxf(value, 0.0001)))
+
+
+func _build_panel() -> void:
+	_panel = CanvasLayer.new()
+	_panel.name = "AudioSettingsOverlay"
+	_panel.layer = 100
+	get_tree().root.add_child(_panel)
+	var backdrop := ColorRect.new()
+	backdrop.color = Color(0.025, 0.055, 0.045, 0.84)
+	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_panel.add_child(backdrop)
+	var card := PanelContainer.new()
+	card.custom_minimum_size = Vector2(360.0, 260.0)
+	card.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	card.position = Vector2(-180.0, -130.0)
+	_panel.add_child(card)
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 10)
+	card.add_child(column)
+	var title := Label.new()
+	title.text = "Sound settings  ·  F2 to close"
+	title.add_theme_color_override("font_color", Color("#f0d69b"))
+	column.add_child(title)
+	for category in BUS_NAMES:
+		var row := HBoxContainer.new()
+		var label := Label.new()
+		label.text = category
+		label.custom_minimum_size.x = 100.0
+		row.add_child(label)
+		var slider := HSlider.new()
+		slider.min_value = 0.0
+		slider.max_value = 1.0
+		slider.step = 0.01
+		slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		slider.value = get_category_volume(category)
+		slider.value_changed.connect(_on_slider_changed.bind(category))
+		_sliders[category] = slider
+		row.add_child(slider)
+		column.add_child(row)
+	var hint := Label.new()
+	hint.text = "Music, effects, ambience and interface are independent."
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	column.add_child(hint)
+	_panel.visible = false
+
+
+func _on_slider_changed(value: float, category: String) -> void:
+	set_category_volume(category, value)

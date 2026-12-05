@@ -254,6 +254,7 @@ func _build_audio() -> void:
 	if DisplayServer.get_name() == "headless":
 		return
 	start_signal = AudioStreamPlayer.new()
+	start_signal.bus = "SFX"
 	start_signal.name = "GroundRaceStartSignal"
 	start_signal.stream = load("res://assets/audio/ground_race_start.wav") as AudioStreamWAV
 	start_signal.volume_db = -8.0

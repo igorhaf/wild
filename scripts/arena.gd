@@ -3,6 +3,7 @@ extends Node2D
 enum FighterAnim { IDLE, MOVE, ATTACK, DASH, HIT, KNOCKOUT, GUARD, CHANNELING, RUN, JUMP, FALL, LAND, COUNTER, KNOCKED_DOWN, RECOVER }
 
 const AMBIENCE_AUDIO: AudioStreamWAV = preload("res://assets/audio/arena_ambience.wav")
+const ARENA_MUSIC_AUDIO: AudioStreamWAV = preload("res://assets/audio/music_arena_verdant_ring.wav")
 const IMPACT_AUDIO: AudioStreamWAV = preload("res://assets/audio/creature_impact.wav")
 const ROOTBACK_WARNING_AUDIO: AudioStreamWAV = preload("res://assets/audio/rootback_warning.wav")
 const ROOTBACK_IMPACT_AUDIO: AudioStreamWAV = preload("res://assets/audio/rootback_impact.wav")
@@ -227,6 +228,7 @@ var loadout_label: Label
 var progress_label: Label
 var combo_label: Label
 var ambience_player: AudioStreamPlayer
+var arena_music_player: AudioStreamPlayer
 var impact_player: AudioStreamPlayer
 var boss_audio_player: AudioStreamPlayer
 
@@ -2782,7 +2784,19 @@ func _damage_combatant(combatant: Dictionary, amount: float, knockback: float, h
 
 
 func _create_audio() -> void:
+	arena_music_player = AudioStreamPlayer.new()
+	arena_music_player.bus = "Music"
+	arena_music_player.name = "VerdantRingMusic"
+	var looping_music: AudioStreamWAV = ARENA_MUSIC_AUDIO.duplicate()
+	looping_music.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	looping_music.loop_begin = 0
+	looping_music.loop_end = int(looping_music.get_length() * looping_music.mix_rate)
+	arena_music_player.stream = looping_music
+	arena_music_player.volume_db = -12.0
+	add_child(arena_music_player)
+	arena_music_player.play()
 	ambience_player = AudioStreamPlayer.new()
+	ambience_player.bus = "Ambience"
 	ambience_player.name = "ArenaAmbience"
 	var looping_ambience: AudioStreamWAV = AMBIENCE_AUDIO.duplicate()
 	looping_ambience.loop_mode = AudioStreamWAV.LOOP_FORWARD
@@ -2793,11 +2807,13 @@ func _create_audio() -> void:
 	add_child(ambience_player)
 	ambience_player.play()
 	impact_player = AudioStreamPlayer.new()
+	impact_player.bus = "SFX"
 	impact_player.name = "CombatImpact"
 	impact_player.stream = IMPACT_AUDIO
 	impact_player.volume_db = -7.0
 	add_child(impact_player)
 	boss_audio_player = AudioStreamPlayer.new()
+	boss_audio_player.bus = "SFX"
 	boss_audio_player.name = "RootbackAudio"
 	boss_audio_player.volume_db = -5.0
 	add_child(boss_audio_player)
@@ -2824,6 +2840,14 @@ func _create_hud() -> void:
 	controls_button.add_theme_font_size_override("font_size", 9)
 	controls_button.pressed.connect(_toggle_controls_panel)
 	ui.add_child(controls_button)
+	var audio_button := Button.new()
+	audio_button.name = "AudioSettingsButton"
+	audio_button.text = "SOUND F2"
+	audio_button.position = Vector2(536.0, 108.0)
+	audio_button.size = Vector2(86.0, 22.0)
+	audio_button.add_theme_font_size_override("font_size", 9)
+	audio_button.pressed.connect(func(): get_node("/root/AudioSettings").toggle_panel())
+	ui.add_child(audio_button)
 	arena_ruleset_option = OptionButton.new()
 	arena_ruleset_option.name = "ArenaRulesetOption"
 	arena_ruleset_option.position = Vector2(17.0, 82.0)

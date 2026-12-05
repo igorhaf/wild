@@ -286,11 +286,13 @@ func _build_audio() -> void:
 	if DisplayServer.get_name() == "headless":
 		return
 	start_signal = AudioStreamPlayer.new()
+	start_signal.bus = "SFX"
 	start_signal.name = "ObstacleCourseStartSignal"
 	start_signal.stream = load("res://assets/audio/obstacle_course_start.wav") as AudioStreamWAV
 	start_signal.volume_db = -9.0
 	add_child(start_signal)
 	clear_signal = AudioStreamPlayer.new()
+	clear_signal.bus = "SFX"
 	clear_signal.name = "ObstacleCourseBerrySignal"
 	clear_signal.stream = load("res://assets/audio/obstacle_clear.wav") as AudioStreamWAV
 	clear_signal.volume_db = -11.0

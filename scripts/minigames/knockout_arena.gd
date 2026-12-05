@@ -389,6 +389,7 @@ func _create_audio() -> void:
 
 func _add_audio(node_name: String, stream: AudioStreamWAV, volume: float) -> AudioStreamPlayer:
 	var player := AudioStreamPlayer.new()
+	player.bus = "SFX"
 	player.name = node_name
 	player.stream = stream
 	player.volume_db = volume

@@ -342,6 +342,7 @@ func _create_audio() -> void:
 		["FootballGoal", preload("res://assets/audio/football_goal.wav"), -6.0]
 	]:
 		var player := AudioStreamPlayer.new()
+		player.bus = "SFX"
 		player.name = spec[0]
 		player.stream = spec[1]
 		player.volume_db = spec[2]

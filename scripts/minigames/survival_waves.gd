@@ -46,11 +46,13 @@ func _ready() -> void:
 	arena.set_physics_process(false)
 	arena.set_process_unhandled_input(false)
 	start_player = AudioStreamPlayer.new()
+	start_player.bus = "SFX"
 	start_player.name = "SurvivalStartAudio"
 	start_player.stream = START_AUDIO
 	start_player.volume_db = -7.0
 	add_child(start_player)
 	wave_player = AudioStreamPlayer.new()
+	wave_player.bus = "SFX"
 	wave_player.name = "SurvivalWaveAudio"
 	wave_player.stream = WAVE_CLEAR_AUDIO
 	wave_player.volume_db = -7.0

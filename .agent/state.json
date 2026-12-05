@@ -93,7 +93,8 @@
     "minigames.full_catalog",
     "audio.gate14_acceptance_v1",
     "audio.catalog_audit_v1",
-    "audio.music_catalog_v1"
+    "audio.music_catalog_v1",
+    "audio.mixer_controls_v1"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -110,8 +111,8 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0071-audio-music-catalog.md",
-  "next_action": "Integrar as novas faixas em cenas/estados e adicionar buses e controles persistentes independentes Music/SFX/Ambience/UI; em seguida completar efeitos da seção 42 e revisar loop/mix antes de auditar GATE-15.",
+  "last_checkpoint": "0072-audio-mixer-controls.md",
+  "next_action": "Integrar as faixas musicais restantes em menu/biomas/eventos/minigames/chefe e completar efeitos de UI, defesa/esquiva, elementos/fusões/evoluções, vocalizações e ambientes da seção 42; então auditar loops/mix e GATE-15.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -302,7 +303,9 @@
     "audio.music_catalog_v1: duas gerações completas de tools/generate_audio.py com hash agregado idêntico 44ad583d7bda75cc13901081c7976e4cd51a53262d75b3202e538ba250146323",
     "python3 tools/validate_audio_catalog.py: PASS, 16 faixas/15 categorias; hashes, formato PCM16 mono 22.05 kHz, duração, pico <= 0.80 e bordas silenciosas",
     "python3 tools/validate_assets.py: PASS com manifesto atualizado de 42 ativos sonoros",
-    "make test: exit 0; import Godot 4.6.1, smokes de arena/progressão/exploração e 12 minigames, scene flow, validadores de assets/áudio/conteúdo e benchmark unitário"
+    "make test: exit 0; import Godot 4.6.1, smokes de arena/progressão/exploração e 12 minigames, scene flow, validadores de assets/áudio/conteúdo e benchmark unitário",
+    "audio_settings_smoke: independência dos quatro buses, persistência, overlay de quatro sliders, botão da arena e reprodução/roteamento Music/Ambience/SFX; PASS",
+    "make test após áudio: exit 0; import, smokes de arena/progressão/exploração e 12 minigames, validadores de assets/áudio/conteúdo e unidade AI benchmark"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -500,7 +503,9 @@
     "make regenerate-audio duas vezes com hashes idênticos",
     "audio_catalog_smoke estrutural: 16 faixas estruturadas em 15 categorias e hashes íntegros",
     "duas regenerações completas do catálogo de áudio idênticas, SHA-256 agregado 44ad583d7bda75cc13901081c7976e4cd51a53262d75b3202e538ba250146323",
-    "make test após catálogo de música: exit 0"
+    "make test após catálogo de música: exit 0",
+    "audio_settings_smoke de runtime: Music/SFX/Ambience/UI independentes, persistência, painel F2 e música de arena com roteamento correto",
+    "make test após implementação de buses e controles: exit 0"
   ],
   "tests_failed": [],
   "evidence": [
@@ -698,7 +703,8 @@
     ".agent/evidence/creature-football-minigame-v1.md",
     ".agent/evidence/creature-football-1280x720.png",
     ".agent/evidence/gate-progress-audit-v11.md",
-    ".agent/evidence/audio-music-catalog-v1.md"
+    ".agent/evidence/audio-music-catalog-v1.md",
+    ".agent/evidence/audio-mixer-controls-v1.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -747,7 +753,7 @@
     "A execução 100k é baseline de hash anterior à alteração de scripts/arena.gd para a modalidade dedicada; nova execução versionada é necessária para o gate de equilíbrio.",
     "GATE-14 está 10/12; faltam Arena de Expulsão de Adversários e Expedição Cooperativa Temporizada.",
     "Benchmark de 100.224 partidas é uma baseline de hashes anteriores à integração da sobrevivência; uma execução nova e versionada é necessária para aceitar a versão atual.",
-    "GATE-15 segue pendente: falta integração por contexto e buses/controles de volume persistentes Music/SFX/Ambience/UI; faltam efeitos de categorias da seção 42 e revisão auditiva de mix/emendas. Catálogo de 16 faixas passou validação estrutural, não avaliação subjetiva."
+    "GATE-15 segue pendente: só Verdant Ring e Mosslight estão selecionados em runtime; faltam integrar os demais temas, atribuir sons ao bus UI, efeitos de defesa/esquiva/elemento/fusão/evolução/vocalização/ambiente e revisar mix/loops auditivamente."
   ],
   "blockers": [],
   "content_version": "0.1.0",

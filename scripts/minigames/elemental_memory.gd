@@ -117,6 +117,7 @@ func _create_audio() -> void:
 	if DisplayServer.get_name() == "headless":
 		return
 	correct_signal = AudioStreamPlayer.new()
+	correct_signal.bus = "SFX"
 	correct_signal.name = "ElementalPatternChime"
 	correct_signal.stream = load("res://assets/audio/precision_hit.wav") as AudioStreamWAV
 	correct_signal.volume_db = -11.0

@@ -272,3 +272,10 @@ Integrados seis amuletos emprestados e quatro estratos de nível real ao vetor c
 - Cada faixa nova tem oito compassos com progressão harmônica, baixo, motivo melódico sincopado e percussão sintetizada. Metadados incluem BPM, nota-raiz MIDI, modo, instrumentação, duração, estrutura e proveniência sem samples externos.
 - Regeração completa duas vezes: hash agregado idêntico `44ad583d7bda75cc13901081c7976e4cd51a53262d75b3202e538ba250146323`. `validate_audio_catalog.py` confirma 16 faixas, WAV mono PCM16/22,05 kHz, duração, hashes, pico <= 0,80 e bordas silenciosas; `validate_assets.py` e `make test` passaram.
 - Evidência `.agent/evidence/audio-music-catalog-v1.md`, checkpoint 0071. GATE-15 permanece pendente: bus/controles independentes, áudio de defesa/esquiva/elementos/fusões/evolução/vocalizações e ambiências específicas ainda não foram implementados ou verificados; loop não recebeu revisão auditiva subjetiva.
+
+## 2026-12-04 — Mixagem e preferências de áudio v1
+
+- Criei buses Music, SFX, Ambience e UI no autoload `AudioSettings`, quatro sliders independentes com persistência em `user://audio_settings.cfg` e painel F2 acessível por botão na arena e no bosque.
+- Roteei todos os players de arena/exploração/minigames; tema Verdant Ring toca em arena no bus Music, arena ambience fica em Ambience e sinais/impactos passam por SFX.
+- `audio_settings_smoke` passou: quatro buses, alteração independente, reload da preferência, painel com quatro sliders, botão e reprodução/roteamento da arena. Suíte `make test` passou após implementação; smoke focal passou novamente após o pequeno ajuste de posição do botão.
+- GATE-15 continua pendente. Temas restantes ainda não são selecionados em suas cenas, o bus UI não tem efeitos próprios e ainda faltam categorias de efeito e revisão auditiva. Evidência `.agent/evidence/audio-mixer-controls-v1.md`, checkpoint 0072.

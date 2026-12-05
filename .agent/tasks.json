@@ -1645,7 +1645,7 @@
         "scripts/exploration.gd"
       ],
       "acceptance": "Audit and implement PROJECT_SPEC.md section 42: all required original interface/combat/element/fusion/evolution/creature/biome/minigame/boss audio, at least 16 structured original music tracks for menu, exploration, biomes, arenas, bosses, events, minigames and community, seamless loops, normalized mix and independent music/SFX/ambience/UI controls. Store deterministic source/provenance and test import, validators, playback and track lengths. Keep GATE-15 pending until every criterion has reproducible evidence.",
-      "evidence": "Initial Mosslight music and original synthesized effects exist; full inventory, 16-track catalog, mixer controls and complete gate evidence are pending."
+      "evidence": "Library: .agent/evidence/audio-music-catalog-v1.md (16 validated tracks); mixer: .agent/evidence/audio-mixer-controls-v1.md (Music/SFX/Ambience/UI persistence and runtime routing). GATE-15 remains pending for missing effect categories, context-specific integration and perceptual review."
     },
     {
       "id": "audio.catalog_audit_v1",
@@ -1680,6 +1680,24 @@
       ],
       "acceptance": "Generate 15 additional original structured local music loops for at least 16 composed tracks, with categories, harmony, bass, melody, rhythm, differentiated synthesized timbres, deterministic provenance, normalized peaks and structural loop-edge validation; integrate validator into make test and verify-assets; retain GATE-15 as in progress until all section 42 requirements are met.",
       "evidence": ".agent/evidence/audio-music-catalog-v1.md; two full generations aggregate SHA-256 44ad583d7bda75cc13901081c7976e4cd51a53262d75b3202e538ba250146323; make test exit 0."
+    },
+    {
+      "id": "audio.mixer_controls_v1",
+      "status": "complete",
+      "depends_on": [
+        "audio.music_catalog_v1"
+      ],
+      "files": [
+        "project.godot",
+        "scripts/audio_settings.gd",
+        "scripts/arena.gd",
+        "scripts/exploration.gd",
+        "scripts/minigames/*.gd",
+        "tests/audio_settings_smoke.gd",
+        "Makefile"
+      ],
+      "acceptance": "Create independent Music/SFX/Ambience/UI buses, persist four independent volume levels, expose a reachable four-slider overlay, route all existing audio players by category and integrate an original arena music track; verify persistence, independent levels, UI visibility and runtime routing.",
+      "evidence": ".agent/evidence/audio-mixer-controls-v1.md; audio_settings_smoke PASS; make test exit 0."
     }
   ]
 }

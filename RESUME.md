@@ -23,11 +23,12 @@
 - `0069-gate14-minigames-verified.md`: matriz formal dos doze jogos, smokes na suíte, entrada/retorno, capturas e escopo de igualdade competitiva; GATE-14 verificado com limitações declaradas.
 - `0070-audio-catalog-audit.md`: 27 WAVs catalogados, mas apenas uma faixa composta e nenhum controle de volume por categoria; GATE-15 segue pendente. Relatório `.agent/evidence/audio-catalog-audit-v1.md`.
 - `0071-audio-music-catalog.md`: 15 composições locais novas + Mosslight = 16 faixas em 15 categorias; síntese reproduzível duas vezes, manifesto enriquecido e validador integrado. `make test` passou. Evidência `.agent/evidence/audio-music-catalog-v1.md`; GATE-15 segue pendente.
+- `0072-audio-mixer-controls.md`: buses Music/SFX/Ambience/UI, preferências persistentes, overlay F2 e roteamento de players atuais; tema Verdant Ring ligado ao bus Music. Smoke focal/runtime e `make test` passaram. Evidência `.agent/evidence/audio-mixer-controls-v1.md`; GATE-15 segue pendente.
 - `make test` e validadores de conteúdo/assets passaram nesta retomada. Capturas `.agent/evidence/flag-capture-1280x720.png`, `.agent/evidence/survival-waves-1280x720.png` e `.agent/evidence/creature-football-1280x720.png`.
 
 ## Próximas ações
 
-1. Implementar integração de reprodução por contexto e buses/controles persistentes separados para música, SFX, ambiente e UI; seguir com a matriz de efeitos da seção 42 e revisão auditiva/loop.
+1. Integrar faixas musicais por contexto, completar efeitos exigidos para interface, guarda/esquiva, elementos/fusões/evolução, vocalizações e ambientes; então verificar reprodução, loops e mix antes da auditoria formal do GATE-15.
 2. Diagnosticar enviesamento do laboratório com amostras pareadas independentes, calibrar controladamente e executar um benchmark novo, versionado.
 3. Prosseguir pelas unidades e pacotes integrais dos 21 gates em `ROADMAP.md` e `ACCEPTANCE_CRITERIA.md`, sem reduzir escopo.
 

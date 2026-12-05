@@ -115,6 +115,7 @@ func _create_audio() -> void:
 	if DisplayServer.get_name() == "headless":
 		return
 	hit_signal = AudioStreamPlayer.new()
+	hit_signal.bus = "SFX"
 	hit_signal.name = "PrecisionHitChime"
 	hit_signal.stream = load("res://assets/audio/precision_hit.wav") as AudioStreamWAV
 	hit_signal.volume_db = -10.0

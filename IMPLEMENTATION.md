@@ -15,6 +15,13 @@
 - Duas regenerações integrais produziram hash agregado idêntico `44ad583d7bda75cc13901081c7976e4cd51a53262d75b3202e538ba250146323`; `make test` passou nesta revisão.
 - A biblioteca está produzida e validada estruturalmente, sem declarar reprodução em runtime ou avaliação auditiva subjetiva. Controles independentes de volume, integração de faixas por contexto, efeitos da matriz pendente e revisão de emenda/mix continuam em aberto; GATE-15 não está aprovado.
 
+## Mixagem e preferências de áudio v1
+
+- `scripts/audio_settings.gd` cria buses independentes Music, SFX, Ambience e UI, carrega/salva níveis em `user://audio_settings.cfg` e oferece painel de quatro sliders por F2. Arena e bosque exibem botão `SOUND F2`.
+- Todos os players encontrados em arena, exploração e doze minigames foram atribuídos a categorias. A arena toca Verdant Ring no bus Music e mantém arena ambience no bus Ambience; impactos/avisos e sinais de minigame passam pelo bus SFX.
+- `audio_settings_smoke.gd` verifica existência e independência dos buses, persistência dos valores, quatro sliders, entrada visível e roteamento runtime da arena; `make test` passou.
+- UI já tem bus/controle, mas ainda não possui efeitos próprios; os temas fora da arena e Mosslight não estão selecionados em runtime. O catálogo de efeitos e a avaliação auditiva de mix/loop continuam incompletos. GATE-15 não está aprovado.
+
 ## Inventário animal — armazenamento e economia v1
 
 - `scripts/equipment_inventory.gd` persiste uma bolsa local versionada separada do XP, com saldo de Grove Tokens, itens únicos, reivindicações idempotentes, instâncias determinísticas e equipamento selecionado por criatura.

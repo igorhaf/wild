@@ -358,10 +358,12 @@ func _create_audio() -> void:
 	if DisplayServer.get_name() == "headless":
 		return
 	start_signal = AudioStreamPlayer.new()
+	start_signal.bus = "SFX"
 	start_signal.stream = load("res://assets/audio/flag_capture_start.wav") as AudioStreamWAV
 	start_signal.volume_db = -9.0
 	add_child(start_signal)
 	capture_signal = AudioStreamPlayer.new()
+	capture_signal.bus = "SFX"
 	capture_signal.stream = load("res://assets/audio/flag_score.wav") as AudioStreamWAV
 	capture_signal.volume_db = -10.0
 	add_child(capture_signal)

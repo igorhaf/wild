@@ -275,11 +275,13 @@ func _build_audio() -> void:
 	if DisplayServer.get_name() == "headless":
 		return
 	start_signal = AudioStreamPlayer.new()
+	start_signal.bus = "SFX"
 	start_signal.name = "AquaticRaceStartSignal"
 	start_signal.stream = load("res://assets/audio/aquatic_race_start.wav") as AudioStreamWAV
 	start_signal.volume_db = -9.0
 	add_child(start_signal)
 	pearl_signal = AudioStreamPlayer.new()
+	pearl_signal.bus = "SFX"
 	pearl_signal.name = "PearlPickupSignal"
 	pearl_signal.stream = load("res://assets/audio/aquatic_pearl.wav") as AudioStreamWAV
 	pearl_signal.volume_db = -12.0

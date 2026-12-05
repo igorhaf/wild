@@ -126,6 +126,7 @@ func _create_audio() -> void:
 	if DisplayServer.get_name() == "headless":
 		return
 	find_signal = AudioStreamPlayer.new()
+	find_signal.bus = "SFX"
 	find_signal.name = "TreasureFoundChime"
 	find_signal.stream = load("res://assets/audio/treasure_found.wav") as AudioStreamWAV
 	find_signal.volume_db = -10.0

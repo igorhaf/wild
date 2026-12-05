@@ -82,6 +82,7 @@ func _create_grove_music() -> void:
 	var music: AudioStreamWAV = load("res://assets/audio/mosslight_theme.wav") as AudioStreamWAV
 	music.loop_mode = AudioStreamWAV.LOOP_FORWARD
 	grove_music = AudioStreamPlayer.new()
+	grove_music.bus = "Music"
 	grove_music.name = "MosslightGroveMusic"
 	grove_music.stream = music
 	grove_music.volume_db = -17.0
@@ -155,6 +156,14 @@ func _create_hud() -> void:
 	shop_label.add_theme_font_size_override("font_size", 10)
 	shop_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	shop_panel.add_child(shop_label)
+	var audio_button := Button.new()
+	audio_button.name = "AudioSettingsButton"
+	audio_button.text = "SOUND F2"
+	audio_button.position = Vector2(532.0, 16.0)
+	audio_button.size = Vector2(92.0, 24.0)
+	audio_button.add_theme_font_size_override("font_size", 9)
+	audio_button.pressed.connect(func(): get_node("/root/AudioSettings").toggle_panel())
+	ui.add_child(audio_button)
 
 
 func _unhandled_input(event: InputEvent) -> void:

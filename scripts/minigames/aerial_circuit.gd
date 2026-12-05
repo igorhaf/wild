@@ -272,11 +272,13 @@ func _build_audio() -> void:
 	if DisplayServer.get_name() == "headless":
 		return
 	start_signal = AudioStreamPlayer.new()
+	start_signal.bus = "SFX"
 	start_signal.name = "AerialCircuitStartSignal"
 	start_signal.stream = load("res://assets/audio/aerial_circuit_start.wav") as AudioStreamWAV
 	start_signal.volume_db = -9.0
 	add_child(start_signal)
 	ring_signal = AudioStreamPlayer.new()
+	ring_signal.bus = "SFX"
 	ring_signal.name = "SkyRingPickupSignal"
 	ring_signal.stream = load("res://assets/audio/aerial_ring.wav") as AudioStreamWAV
 	ring_signal.volume_db = -12.0
