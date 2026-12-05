@@ -157,3 +157,9 @@ Preservar o arquivo preexistente `goal` e o manifesto mutável do laboratório; 
 - `arena.primary_class_stack_team_state_v1` concluída: stacks de classe dos lados azul/vermelho nos registros primários; aliases preservados e assinatura inclui os valores. Gain de stack de Berserker em impacto especial continua coberto.
 - PASS em `team_arena_smoke`, `class_mechanics_smoke`, `arena_smoke`, `combat_determinism_smoke` e `ai_only_smoke`; logs `.agent/evidence/primary-class-stacks-*-smoke-v1.txt`. `make test` integral segue adiado por processos preexistentes.
 - Próxima tarefa: migrar a seleção de forma/evolução e flags de fusão do primário quando forem estado individual do combatente; GATE-08 continua aberto.
+
+## Retomada — unidade 0119
+
+- `arena.primary_loadout_flags_team_state_v1` concluída: flags de forma evoluída azul e fusões de classe/elemento dos primários azul/vermelho armazenadas nos registros; aliases compatíveis, assinatura/hash e reset cobertos.
+- PASS em `team_arena_smoke`, `arena_smoke`, `class_mechanics_smoke`, `combat_determinism_smoke` e `ai_only_smoke`; logs `.agent/evidence/primary-loadout-flags-*-smoke-v1.txt`. `make test` integral segue sem execução por processos preexistentes.
+- Próxima tarefa: migrar o índice da criatura primária azul para o campo `fighter_index` e o marcador de participação para o registro; verificar seleção, persistência de recompensa e reset. GATE-08 continua aberto.

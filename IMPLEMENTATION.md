@@ -585,3 +585,9 @@ A execução AI-only de 100.224 jogos continua válida como baseline de sua pró
 - Stacks de Berserker azul/vermelho agora são campos dos registros primários, com aliases compatíveis e inclusão na assinatura por equipe.
 - `team_arena_smoke` verificou sincronização bidirecional, mudança de hash e reset; `class_mechanics_smoke` passou para as 12 classes e ganho de stack em impacto especial; arena, replay fixo e AI-only também passaram.
 - `make test` integral continua sem execução devido a processos Godot preexistentes ativos. GATE-08 aberto. Evidência `.agent/evidence/primary-class-stacks-team-state-v1.md`; checkpoint 0118.
+
+## Evolução e fusões primárias em estado de equipe — unidade 0119
+
+- Flags `evolved` azul, `class_fused` e `element_fused` dos lados azul/vermelho agora são campos primários; aliases antigos e regras de fusão permanecem. A assinatura de equipe inclui a forma e fusões por combatente.
+- `team_arena_smoke` verificou sync bidirecional/hash/reset; `arena_smoke`, `class_mechanics_smoke`, `combat_determinism_smoke` e `ai_only_smoke` passaram, cobrindo evolução e uso real de fusões.
+- `make test` integral não executado por processos Godot preexistentes ativos. GATE-08 aberto. Evidência `.agent/evidence/primary-loadout-flags-team-state-v1.md`; checkpoint 0119.

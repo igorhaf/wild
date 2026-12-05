@@ -256,6 +256,20 @@ func _run() -> void:
 	arena.rival_team[0].class_stacks = 2
 	assert(arena.berserker_stacks == 1 and arena.rival_berserker_stacks == 2, "class stack reads should reflect primary combatant records")
 	assert(arena._simulation_state_hash() != class_stack_hash, "primary class stacks should affect deterministic simulation state")
+	arena.player_is_evolved = true
+	arena.class_fused = true
+	arena.element_fused = true
+	arena.rival_class_fused = true
+	arena.rival_element_fused = true
+	assert(arena.player_team[0].evolved and arena.player_team[0].class_fused and arena.player_team[0].element_fused and arena.rival_team[0].class_fused and arena.rival_team[0].element_fused, "evolution and fusion writes should update the owning primary combatant records")
+	var loadout_flag_hash: String = arena._simulation_state_hash()
+	arena.player_team[0].evolved = false
+	arena.player_team[0].class_fused = false
+	arena.player_team[0].element_fused = false
+	arena.rival_team[0].class_fused = false
+	arena.rival_team[0].element_fused = false
+	assert(not arena.player_is_evolved and not arena.class_fused and not arena.element_fused and not arena.rival_class_fused and not arena.rival_element_fused, "evolution and fusion reads should reflect primary combatant records")
+	assert(arena._simulation_state_hash() != loadout_flag_hash, "primary evolution and fusion flags should affect deterministic simulation state")
 	arena._reset_match()
 	assert(arena.player_hp == 100.0 and arena.rival_hp == 100.0 and arena.player_energy == 100.0 and arena.rival_energy == 100.0, "reset should restore primary record health and energy through the compatibility properties")
 	assert(arena.player_attack_cd == 0.0 and arena.rival_attack_cd == 0.0, "reset should restore primary attack cooldown records")
@@ -269,6 +283,7 @@ func _run() -> void:
 	assert(arena.player_facing == 1.0 and arena.rival_facing == -1.0 and arena.player_attack_flash == 0.0 and arena.rival_attack_flash == 0.0 and arena.player_hit_flash == 0.0 and arena.rival_hit_flash == 0.0 and arena.player_hit_elapsed == 0.0 and arena.rival_hit_elapsed == 0.0 and arena.player_animation_state == 0 and arena.rival_animation_state == 0 and arena.player_animation_time == 0.0 and arena.rival_animation_time == 0.0, "reset should restore primary facing and animation state")
 	assert(arena.player_burn_tick == 0.0 and arena.rival_burn_tick == 0.0, "reset should clear primary burn tick accumulators")
 	assert(arena.berserker_stacks == 0 and arena.rival_berserker_stacks == 0, "reset should clear both primary class stack counters")
+	assert(not arena.player_is_evolved and not arena.class_fused and not arena.element_fused and not arena.rival_class_fused and not arena.rival_element_fused, "reset should clear primary evolution and fusion flags")
 
 	var blue_support: Dictionary = arena.player_team[1]
 	var red_support: Dictionary = arena.rival_team[1]
