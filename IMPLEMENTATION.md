@@ -301,3 +301,9 @@ A execução AI-only de 100.224 jogos continua válida como baseline de sua pró
 - `AudioSettings` mantém player independente no bus Ambience, troca loops sem sobreposição e deixa seleção headless silenciosa. Corrida aquática escolhe água; circuito aéreo escolhe vento. Arena, bosque e demais minigames limpam o loop contextual anterior; arena mantém sua cama local.
 - `tools/validate_audio_catalog.py` valida os cinco eventos, integridade, duração, formato, teto de pico e bordas silenciosas. `make verify-audio-runtime` verifica playback, loop e substituição dos cinco loops em janela virtual. `make test` passou.
 - Chuva, caverna e festival ainda não têm cenas próprias; seus assets estão produzidos e validados, mas aguardam integração por contexto. Nenhum gate foi promovido e não há aprovação auditiva subjetiva.
+
+## Paleta de cues elementais v1
+
+- Produzi 12 cues sintetizados distintos para os elementos já definidos e liguei o cue do impacto especial ao elemento ativo da criatura. O manifesto e o validador checam cobertura integral, proveniência, integridade e dados de áudio únicos.
+- Smoke focal percorre todos os 12 roteamentos; `make test`, validadores e duas gerações determinísticas passaram. Evidência `.agent/evidence/audio-elemental-cue-palette-v1.md`; checkpoint 0076.
+- GATE-15 continua pendente: mixagem e emendas precisam de revisão auditiva, três camas ainda aguardam cenas próprias e outras variações de defesa/esquiva/fusão são trabalho restante.

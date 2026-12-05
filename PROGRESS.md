@@ -300,3 +300,9 @@ Integrados seis amuletos emprestados e quatro estratos de nível real ao vetor c
 - Player global de Ambience troca/encerra loops sem sobreposição. Água é selecionada na corrida aquática; vento no circuito aéreo; retorno ao bosque e entrada de outros minigames limpam a camada contextual. Contextos ausentes ficam registrados como assets prontos sem seleção fictícia.
 - Duas gerações integrais produziram hash agregado idêntico `6c06747d79c2cf58daea19773eb05b62ba2710464e3de65c54378da0f27a2116`. `make test` exit 0 e `make verify-audio-runtime` passou nos cinco loops com janela virtual.
 - Evidência `.agent/evidence/audio-ambience-loops-v1.md`, checkpoint 0075. GATE-15 segue pendente: chuva/caverna/festival ainda sem cenas, mais variações de efeitos e revisão auditiva continuam necessárias.
+
+## 2026-12-04 — Paleta de cues elementais
+
+- Criados 12 efeitos distintos, um por elemento, com parâmetros e timbres sintetizados próprios; impacto de habilidade especial escolhe o cue do elemento carregado. Manifesto registra variante e hashes.
+- Geração integral duas vezes idêntica (`204ed153fe347cfa8075e9a8905e1c5801b379fe2499b133360ceb969dbc1a53`); validador, smoke com 12 roteamentos e `make test` passaram.
+- Evidência `.agent/evidence/audio-elemental-cue-palette-v1.md`, checkpoint 0076. GATE-15 segue `IN_PROGRESS`: integração de camas sem cenas, variantes adicionais e avaliação auditiva continuam necessárias.

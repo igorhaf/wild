@@ -4,7 +4,7 @@
 
 - Goal nativo `01a23e5c-67fe-7a61-b23f-4db0c543bf17` permanece ativo. Este projeto é separado de Orbit.
 - Escopo integral e requisitos: `PROJECT_SPEC.md` (SHA-256 `9735540430b82d34cca8588da594d162914739f03b1c25d7393812a7bfa331b6`). Não declarar gates globais sem evidência.
-- Tarefa atual: `audio.music_catalog_v1`; checkpoint mais recente: `0070-audio-catalog-audit.md`.
+- Tarefa atual: `audio.full_catalog_v1`; checkpoint mais recente: `0076-audio-elemental-cue-palette.md`.
 - GATE-14: `VERIFIED` (12/12), relatório `.agent/reports/gate-14-minigames-acceptance-v1.md`; snapshot `.agent/evidence/gate-progress-audit-v14.md`. Esse estado aprova somente o catálogo funcional dos minigames. Outros 15 gates seguem em progresso e 5 não iniciados; Goal ativo.
 
 ## Laboratório de combate
@@ -36,3 +36,5 @@
 3. Prosseguir pelas unidades e pacotes integrais dos 21 gates em `ROADMAP.md` e `ACCEPTANCE_CRITERIA.md`, sem reduzir escopo.
 
 Preservar o arquivo preexistente `goal` e o manifesto mutável do laboratório; não os incluir no Git. Não publicar nem distribuir externamente.
+
+- `0076-audio-elemental-cue-palette.md`: 12 cues originais por elemento, selecionados em impactos especiais; geração determinística, validador de variantes, smoke focal e `make test` passaram. Evidência `.agent/evidence/audio-elemental-cue-palette-v1.md`; GATE-15 segue pendente.

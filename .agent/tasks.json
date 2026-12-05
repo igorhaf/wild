@@ -1762,6 +1762,23 @@
       ],
       "acceptance": "Synthesize five original 12-second water/wind/rain/cave/festival ambience loops, record provenance and hashes, validate format/loop edges/normalized peak, route ambience through an independent global bus, integrate water/wind into existing modes, clear stale loops on context changes and verify windowed playback plus full headless regression.",
       "evidence": ".agent/evidence/audio-ambience-loops-v1.md; deterministic aggregate SHA-256 6c06747d79c2cf58daea19773eb05b62ba2710464e3de65c54378da0f27a2116; make test and make verify-audio-runtime PASS."
+    },
+    {
+      "id": "audio.elemental_cue_palette_v1",
+      "status": "complete",
+      "depends_on": [
+        "audio.combat_cues_v1"
+      ],
+      "files": [
+        "tools/generate_audio.py",
+        "tools/validate_audio_catalog.py",
+        "assets/audio/manifest.json",
+        "assets/audio/element_*_cast.wav",
+        "scripts/arena.gd",
+        "tests/audio_effects_smoke.gd"
+      ],
+      "acceptance": "Produce a distinct original cue for every element in content/elements.json, route special-impact playback from the active element, validate complete variant coverage/provenance/hashes and distinct audio bytes, and verify the runtime selection plus full regression.",
+      "evidence": ".agent/evidence/audio-elemental-cue-palette-v1.md; deterministic aggregate 204ed153fe347cfa8075e9a8905e1c5801b379fe2499b133360ceb969dbc1a53; focused smoke and make test PASS."
     }
   ]
 }

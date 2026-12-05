@@ -38,7 +38,12 @@ func _run() -> void:
 	arena._player_special()
 	assert(settings.last_cue_path.ends_with("power_charge.wav"), "valid special should play a power cue")
 	arena._resolve_player_special_impact()
-	assert(settings.last_cue_path.ends_with("element_cast.wav"), "special impact should play an elemental cue")
+	assert(settings.last_cue_path.ends_with("element_fire_cast.wav"), "fire special impact should play its elemental cue")
+	for element_id in ["fire", "water", "earth", "wind", "ice", "electricity", "light", "shadow", "nature", "metal", "spirit", "gravity"]:
+		var expected_element_cue := "element_%s_cast.wav" % element_id
+		assert(arena._element_cast_cue_file(element_id) == expected_element_cue, "each element should map to its authored cue")
+		arena._play_cue(expected_element_cue, -9.0)
+		assert(settings.last_cue_path.ends_with(expected_element_cue), "each element cue should be routed through SFX")
 	arena.special_flash = 0.0
 	arena.player_special_pending = false
 	arena.combat_commands.append({"action": "toggle_class_fusion"})

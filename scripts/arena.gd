@@ -3810,7 +3810,7 @@ func _tick_player_special(delta: float) -> void:
 func _resolve_player_special_impact() -> void:
 	if not player_special_pending:
 		return
-	_play_cue("element_cast.wav", -9.0)
+	_play_cue(_element_cast_cue_file(), -9.0)
 	var special_color := _active_element_color()
 	_spawn_burst(player.position + Vector2(player_facing * 55.0, -58.0), special_color, 22)
 	var target := _nearest_enemy_combatant(_combatant_for_node(player), player.position)
@@ -3825,6 +3825,13 @@ func _resolve_player_special_impact() -> void:
 			_apply_element_status_to_combatant(target, str(status))
 		_spawn_burst(_combatant_position(target) + Vector2(0.0, -60.0), special_color.lightened(0.16), 17)
 	_apply_class_specials(target_hit, target)
+
+
+func _element_cast_cue_file(element_id: String = "") -> String:
+	if element_id.is_empty():
+		element_id = str(_active_element_data().get("id", ""))
+	var cue_file := "element_%s_cast.wav" % element_id
+	return cue_file if ResourceLoader.exists("res://assets/audio/%s" % cue_file) else "element_cast.wav"
 
 
 func _special_damage_multiplier() -> float:

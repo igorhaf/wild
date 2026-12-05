@@ -49,6 +49,18 @@ SFX_CUES = (
     {"file":"dodge_whoosh.wav", "event":"dodge", "title":"Windstep Dodge", "kind":"sweep_down", "duration":0.31, "frequency":720.0},
     {"file":"power_charge.wav", "event":"power", "title":"Wildspark Charge", "kind":"sweep_up", "duration":0.52, "frequency":230.0},
     {"file":"element_cast.wav", "event":"element", "title":"Elemental Bloom", "kind":"chime", "duration":0.38, "notes":[392.0, 587.33, 783.99]},
+    {"file":"element_fire_cast.wav", "event":"element", "variant":"fire", "title":"Cinderwing Cast", "kind":"sweep_up", "duration":0.34, "frequency":286.0},
+    {"file":"element_water_cast.wav", "event":"element", "variant":"water", "title":"Tidepool Cast", "kind":"chime", "duration":0.40, "notes":[392.0, 587.33, 783.99]},
+    {"file":"element_earth_cast.wav", "event":"element", "variant":"earth", "title":"Rootstone Cast", "kind":"metallic", "duration":0.36, "frequency":174.0},
+    {"file":"element_wind_cast.wav", "event":"element", "variant":"wind", "title":"Skydrift Cast", "kind":"sweep_down", "duration":0.31, "frequency":840.0},
+    {"file":"element_ice_cast.wav", "event":"element", "variant":"ice", "title":"Frostglass Cast", "kind":"chime", "duration":0.42, "notes":[659.25, 987.77, 1318.51]},
+    {"file":"element_electricity_cast.wav", "event":"element", "variant":"electricity", "title":"Stormseed Cast", "kind":"beating", "duration":0.32, "notes":[493.88, 523.25, 1046.5]},
+    {"file":"element_light_cast.wav", "event":"element", "variant":"light", "title":"Dawnpetal Cast", "kind":"chime", "duration":0.38, "notes":[587.33, 880.0, 1174.66]},
+    {"file":"element_shadow_cast.wav", "event":"element", "variant":"shadow", "title":"Duskleaf Cast", "kind":"beating", "duration":0.39, "notes":[196.0, 196.8, 392.0]},
+    {"file":"element_nature_cast.wav", "event":"element", "variant":"nature", "title":"Greenheart Cast", "kind":"chime", "duration":0.44, "notes":[329.63, 392.0, 493.88]},
+    {"file":"element_metal_cast.wav", "event":"element", "variant":"metal", "title":"Ironbloom Cast", "kind":"metallic", "duration":0.33, "frequency":247.0},
+    {"file":"element_spirit_cast.wav", "event":"element", "variant":"spirit", "title":"Wispchorus Cast", "kind":"vocal", "duration":0.48, "frequency":392.0},
+    {"file":"element_gravity_cast.wav", "event":"element", "variant":"gravity", "title":"Deeporbit Cast", "kind":"sweep_down", "duration":0.46, "frequency":118.0},
     {"file":"fusion_sync.wav", "event":"fusion", "title":"Twinseed Fusion", "kind":"beating", "duration":0.44, "notes":[349.23, 523.25, 698.46]},
     {"file":"evolution_call.wav", "event":"evolution", "title":"Wildheart Evolution", "kind":"vocal", "duration":0.72, "frequency":147.0},
     {"file":"victory_chime.wav", "event":"victory", "title":"Grove Victory", "kind":"chime", "duration":0.72, "notes":[523.25, 659.25, 783.99]},
@@ -144,6 +156,8 @@ def update_manifest():
         if cue:
             entry.update({"title": cue["title"], "category": "sound_effects", "event": cue["event"],
                           "duration_seconds": cue["duration"], "synthesis_kind": cue["kind"]})
+            if cue.get("variant"):
+                entry["variant"] = cue["variant"]
         ambience_track = next((item for item in AMBIENCE_TRACKS if item["file"] == path.name), None)
         if ambience_track:
             entry.update({"title": ambience_track["title"], "category": "ambience", "event": ambience_track["event"],

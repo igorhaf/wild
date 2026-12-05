@@ -45,6 +45,11 @@ def main():
     required_events = {"ui_confirm", "ui_cancel", "attack", "defense", "dodge", "power", "element", "fusion", "evolution", "victory", "defeat", "creature_vocalization"}
     assert required_events <= {asset.get("event") for asset in effects}, "Required synthesized SFX event missing"
     assert len(effects) >= 15, f"Expected at least 15 synthesized cues, found {len(effects)}"
+    element_ids = {entry["id"] for entry in json.loads((ROOT / "content/elements.json").read_text())["elements"]}
+    element_assets = [asset for asset in effects if asset.get("event") == "element" and asset.get("variant")]
+    element_variants = {asset.get("variant") for asset in element_assets}
+    assert element_ids <= element_variants, f"Missing element sound variants: {sorted(element_ids - element_variants)}"
+    assert len({asset["sha256"] for asset in element_assets}) == len(element_assets), "Elemental cue variants must have distinct audio data"
     for asset in effects:
         for field in ("title", "event", "duration_seconds", "synthesis_kind", "source", "sha256"):
             assert asset.get(field), f"{asset['path']} missing {field}"
