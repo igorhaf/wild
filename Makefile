@@ -1,7 +1,7 @@
 GODOT ?= godot
 PYTHON ?= python3
 
-.PHONY: run import test capture-rpg-battle-ui benchmark-mirror benchmark-styles benchmark-combat-smoke benchmark-combat-100k analyze-competitive-sources trace-team-target regenerate-art regenerate-audio regenerate-evolution-art regenerate-background regenerate-content verify-assets verify-audio-runtime
+.PHONY: run import test capture-rpg-battle-ui benchmark-rpg-balance benchmark-mirror benchmark-styles benchmark-combat-smoke benchmark-combat-100k analyze-competitive-sources trace-team-target regenerate-art regenerate-audio regenerate-evolution-art regenerate-background regenerate-content verify-assets verify-audio-runtime
 
 run:
 	$(GODOT) --path .
@@ -27,6 +27,7 @@ test: import
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/main-menu-smoke.log --headless --path . --script res://tests/main_menu_smoke.gd
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/rpg-battle-ui-smoke.log --headless --path . --script res://tests/rpg_battle_ui_smoke.gd
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/rpg-battle-ledger-smoke.log --headless --path . --script res://tests/rpg_battle_ledger_smoke.gd
+	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/rpg-battle-balance-smoke.log --headless --path . --script res://tests/rpg_battle_balance_smoke.gd
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/rpg-battle-smoke.log --headless --path . --script res://tests/rpg_battle_smoke.gd
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/class-mechanics-smoke.log --headless --path . --script res://tests/class_mechanics_smoke.gd
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/competitive-capacity-smoke.log --headless --path . --script res://tests/competitive_capacity_smoke.gd
@@ -56,6 +57,9 @@ test: import
 
 benchmark-mirror: import
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/ai-mirror-matrix.log --headless --path . --script res://tools/run_ai_mirror_matrix.gd
+
+benchmark-rpg-balance: import
+	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/rpg-battle-balance.log --headless --path . --script res://tools/benchmark_rpg_battle.gd
 
 benchmark-styles: import
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/ai-style-matrix.log --headless --path . --script res://tools/run_ai_style_matrix.gd

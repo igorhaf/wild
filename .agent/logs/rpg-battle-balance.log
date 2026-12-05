@@ -1,0 +1,3 @@
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+benchmark_rpg_battle: matches=3936 timeouts=0 draws=0 blue=2341 red=1595 sha256=4b7daedd1e67aa96de96f54b6d1e398067b7879addce04fff81fd582033b7f7d output=.agent/evidence/rpg-battle-balance-v1.json

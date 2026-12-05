@@ -2003,7 +2003,7 @@
     },
     {
       "id": "rpg.battle_balance_audit_v1",
-      "status": "pending",
+      "status": "complete",
       "depends_on": [
         "rpg.battle_ledger_v1"
       ],
@@ -2017,7 +2017,24 @@
         "tools/benchmark_rpg_battle.py",
         "Makefile"
       ],
-      "acceptance": "Run a deterministic, version-pinned and paired RPG battle matrix across supported team sizes, environments, formation/loadout compositions and both sides. Report completion/timeouts, win rates with uncertainty, battle length and action/KO distribution; reproduce the report exactly and diagnose outliers before tuning. Do not loosen acceptance criteria or claim full RPG balance/GATE-10."
+      "acceptance": "Run a deterministic, version-pinned and paired RPG battle matrix across supported team sizes, environments, formation/loadout compositions and both sides. Report completion/timeouts, win rates with uncertainty, battle length and action/KO distribution; reproduce the report exactly and diagnose outliers before tuning. Do not loosen acceptance criteria or claim full RPG balance/GATE-10.",
+      "evidence": ".agent/evidence/rpg-battle-balance-v1.md; 3,936 deterministic paired matches run twice with identical report hash; rpg_battle_balance_smoke and make test PASS."
+    },
+    {
+      "id": "rpg.battle_tiebreak_side_fairness_v1",
+      "status": "pending",
+      "depends_on": [
+        "rpg.battle_balance_audit_v1"
+      ],
+      "files": [
+        "content/rpg_rules.json",
+        "scripts/rpg_battle.gd",
+        "scripts/rpg_balance_benchmark.gd",
+        "tests/rpg_battle_smoke.gd",
+        "tests/rpg_battle_balance_smoke.gd",
+        "Makefile"
+      ],
+      "acceptance": "Remove systematic Blue-first initiative advantage with a versioned deterministic tie policy that alternates/derives first side across rounds and seeds. Preserve slot determinism, action legality and exact replay hashes. Verify identical-team mirrored battles and the full 1v1–4v4/three-field matrix; target each team-size Blue win share within 45–55% across the exhaustive mirrored schedule. Repeat benchmark with identical digest. Do not infer full RPG balance or approve GATE-10."
     }
   ]
 }

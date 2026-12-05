@@ -4,7 +4,7 @@
 
 - Goal nativo `01a23e5c-67fe-7a61-b23f-4db0c543bf17` permanece ativo.
 - Escopo integral e requisitos: `PROJECT_SPEC.md` (SHA-256 `9735540430b82d34cca8588da594d162914739f03b1c25d7393812a7bfa331b6`). Não declarar gates globais sem evidência.
-- Tarefa atual: `rpg.battle_balance_audit_v1`; checkpoint mais recente: `0087-rpg-battle-ledger.md`. O ledger está concluído; GATE-10 continua parcial.
+- Tarefa atual: `rpg.battle_tiebreak_side_fairness_v1`; checkpoint mais recente: `0088-rpg-battle-balance-baseline.md`. O ledger e a auditoria determinística estão concluídos; GATE-10 continua parcial.
 - GATE-14: `VERIFIED` (12/12), relatório `.agent/reports/gate-14-minigames-acceptance-v1.md`; snapshot `.agent/evidence/gate-progress-audit-v14.md`. Esse estado aprova somente o catálogo funcional dos minigames. Outros 15 gates seguem em progresso e 5 não iniciados; Goal ativo.
 
 ## Laboratório de combate
@@ -31,8 +31,8 @@
 
 ## Próximas ações
 
-1. Executar `rpg.battle_balance_audit_v1`: benchmark pareado, versionado e reproduzível do RPG por tamanho, campo, equipe e política de IA; registrar incerteza e outliers antes de qualquer ajuste.
-2. Retomar `phase1.main_menu_full_access` e os destinos funcionais que faltam na seção 34.
+1. Executar `rpg.battle_tiebreak_side_fairness_v1`: alternar a prioridade determinística de iniciativa e provar simetria por equipe/tamanho/campo com nova matriz pareada.
+2. Só depois da correção do viés, reavaliar composição/atributos do RPG sem tratar Wilson descritivo como inferência. Retomar também `phase1.main_menu_full_access` e os destinos funcionais faltantes da seção 34.
 3. Prosseguir pelas unidades e pacotes integrais dos 21 gates em `ROADMAP.md` e `ACCEPTANCE_CRITERIA.md`, sem reduzir escopo.
 
 Preservar o arquivo preexistente `goal` e o manifesto mutável do laboratório; não os incluir no Git. Não publicar nem distribuir externamente.

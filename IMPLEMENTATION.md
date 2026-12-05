@@ -385,3 +385,10 @@ A execução AI-only de 100.224 jogos continua válida como baseline de sua pró
 - `ProfileStore` migra para schema 2 e persiste claims de recompensa com partidas/vitórias/XP; a mesma partida não recompensa novamente a mesma criatura após reload. A tela de resultado escreve o ledger antes de encerrar o registro local.
 - Smokes de ledger/UI e `make test` passaram. Evidência `.agent/evidence/rpg-battle-ledger-v1.md`, checkpoint `0087-rpg-battle-ledger.md`.
 - GATE-10 segue parcial: validação de equilíbrio, mais conteúdo e critérios restantes do RPG ainda não foram satisfeitos.
+
+## Baseline de equilíbrio do RPG
+
+- `scripts/rpg_balance_benchmark.gd` enumera todas as formações ordenadas do roster atual para 1×1–4×4, três ambientes e orientações pareadas de lado; `tools/benchmark_rpg_battle.gd` grava o relatório JSON com versões dos catálogos e digest SHA-256. `make benchmark-rpg-balance` executa a matriz; smoke curto verifica estratos, resultados e reprodutibilidade.
+- A matriz de 3.936 partidas foi executada duas vezes com digest idêntico `4b7daedd1e67aa96de96f54b6d1e398067b7879addce04fff81fd582033b7f7d`: 0 timeout/empate; lado Azul 59,48%, Azul 63,25% em 4×4; em 192 espelhos de time idêntico, Azul venceu 186. A comparação aponta o desempate de velocidade `team_id` que põe Azul à frente como fonte estrutural de viés.
+- Intervalos Wilson são somente descritivos do conjunto determinístico/exaustivo. Resultados por espécie agregam a vitória do time e não isolam causalidade da criatura, sinergia, slot ou lado. Não foram feitos ajustes de atributos.
+- Evidência `.agent/evidence/rpg-battle-balance-v1.md` e checkpoint `0088-rpg-battle-balance-baseline.md`. GATE-10 segue parcial.
