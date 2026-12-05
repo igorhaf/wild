@@ -13,9 +13,10 @@ func _run() -> void:
 	await process_frame
 	assert(audio._current_music_path.ends_with("music_menu_theme.wav"), "main menu should select its own title theme")
 	assert(audio._current_ambience_path.is_empty(), "main menu should not retain exploration ambience")
-	for action in ["explore", "arena", "race", "minigames", "audio", "quit"]:
+	for action in ["explore", "arena", "race", "minigames", "collection", "audio", "quit"]:
 		assert(menu.buttons.has(action), "main menu action should be available: %s" % action)
 	assert(menu.get_node("CreatureShowcase").find_children("*", "TextureRect", true, false).size() == 4, "showcase should contain all four animal portraits")
+	assert(menu.buttons.collection.position.y + menu.buttons.collection.size.y <= 360.0, "collection entry should fit inside the virtual viewport: %s + %s" % [menu.buttons.collection.position, menu.buttons.collection.size])
 
 	menu.buttons.explore.pressed.emit()
 	await _wait_for_scene()
@@ -62,11 +63,26 @@ func _run() -> void:
 	await _wait_for_scene()
 
 	menu = current_scene
+	var original_selection := str(root.get_node("GameState").selected_creature_id)
+	menu.buttons.collection.pressed.emit()
+	await _wait_for_scene()
+	assert(current_scene.name == "WildCompanyCollection", "collection action should open the living roster screen")
+	assert(current_scene.creature_buttons.size() == 4, "collection should display every roster species")
+	current_scene._select_creature("river_otter")
+	assert(current_scene.detail_title.text.contains("RIVER OTTER"), "collection detail should use the authored roster entry")
+	assert(current_scene.detail_stats.text.contains("LEVEL"), "collection detail should show persisted progression")
+	current_scene._apply_selection()
+	assert(root.get_node("GameState").selected_creature_id == "river_otter", "collection selection should update the shared active creature")
+	root.get_node("GameState").selected_creature_id = original_selection
+	_send_key(current_scene, KEY_ESCAPE)
+	await _wait_for_scene()
+	assert(current_scene.name == "AnimaWildsMainMenu", "Escape from collection should return to menu")
+	menu = current_scene
 	menu.buttons.audio.pressed.emit()
 	assert(audio._panel != null and audio._panel.visible, "audio settings action should open the existing settings panel")
 	audio.toggle_panel()
 	assert(not audio._panel.visible, "audio settings panel should close independently")
-	print("main_menu_smoke: PASS (title music, exploration, arena, race, all twelve hub routes, minigame launch, returns and audio settings)")
+	print("main_menu_smoke: PASS (title music, exploration, arena, race, all twelve hub routes, collection progression/selection, returns and audio settings)")
 	quit(0)
 
 

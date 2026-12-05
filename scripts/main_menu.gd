@@ -5,6 +5,7 @@ const EXPLORATION_SCENE := "res://scenes/exploration.tscn"
 const ARENA_SCENE := "res://scenes/arena.tscn"
 const GROUND_RACE_SCENE := "res://scenes/minigames/ground_race.tscn"
 const MINIGAMES_HUB_SCENE := "res://scenes/minigames_hub.tscn"
+const CREATURE_COLLECTION_SCENE := "res://scenes/creature_collection.tscn"
 const BACKGROUND_TEXTURE := "res://assets/backgrounds/mosslight-grove-background.png"
 const CREATURES := [
 	{"name":"Ember Fox", "texture":"res://assets/creatures/ember_fox.png"},
@@ -76,7 +77,7 @@ func _build_menu() -> void:
 	var roster_card := PanelContainer.new()
 	roster_card.name = "CreatureShowcase"
 	roster_card.position = Vector2(392.0, 112.0)
-	roster_card.size = Vector2(216.0, 222.0)
+	roster_card.size = Vector2(216.0, 214.0)
 	roster_card.add_theme_stylebox_override("panel", _make_panel_style(Color(0.025, 0.09, 0.075, 0.86), Color("#789c80")))
 	add_child(roster_card)
 	var roster_column := VBoxContainer.new()
@@ -112,6 +113,18 @@ func _build_menu() -> void:
 		name_label.add_theme_color_override("font_color", Color("#e8ebd5"))
 		cell.add_child(name_label)
 		roster_grid.add_child(cell)
+	var collection_button := Button.new()
+	collection_button.name = "CollectionButton"
+	collection_button.text = "OPEN CREATURE COLLECTION"
+	collection_button.position = Vector2(392.0, 328.0)
+	collection_button.size = Vector2(216.0, 21.0)
+	collection_button.add_theme_font_size_override("font_size", 9)
+	collection_button.add_theme_color_override("font_color", Color("#f2eddc"))
+	collection_button.add_theme_stylebox_override("normal", _make_panel_style(Color("#1d3b30"), Color("#789c80")))
+	collection_button.add_theme_stylebox_override("hover", _make_panel_style(Color("#d8e9cf"), Color("#f0d69b")))
+	collection_button.pressed.connect(_on_menu_action.bind("collection"))
+	add_child(collection_button)
+	buttons["collection"] = collection_button
 
 func _add_menu_button(parent: VBoxContainer, caption: String, action: String, node_name: String) -> void:
 	var button := Button.new()
@@ -156,6 +169,8 @@ func _on_menu_action(action: String) -> void:
 			get_tree().change_scene_to_file(GROUND_RACE_SCENE)
 		"minigames":
 			get_tree().change_scene_to_file(MINIGAMES_HUB_SCENE)
+		"collection":
+			get_tree().change_scene_to_file(CREATURE_COLLECTION_SCENE)
 		"audio":
 			get_node("/root/AudioSettings").toggle_panel()
 		"quit":
