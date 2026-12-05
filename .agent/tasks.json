@@ -2959,22 +2959,60 @@
     },
     {
       "id": "network.authoritative_arena_client_scene_v1",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "network.authoritative_arena_lobby_integration_v1"
       ],
       "files": [
-        "scenes/",
+        "scenes/network_arena.tscn",
+        "scripts/network_arena_scene.gd",
+        "scripts/network_arena_visual.gd",
+        "scripts/main_menu.gd",
         "scripts/network_client.gd",
-        "tests/",
-        "Makefile",
-        "IMPLEMENTATION.md",
-        "PROGRESS.md",
-        "RESUME.md",
-        ".agent/evidence/"
+        "tests/network_arena_scene_smoke.gd",
+        "tests/main_menu_smoke.gd",
+        "tools/run_network_arena_smoke.sh",
+        "tools/capture_network_arena.gd",
+        "server/packaged/linux-amd64/anima-wilds-lobby.bin",
+        "server/packaged/windows-amd64/anima-wilds-lobby.exe",
+        "Makefile"
       ],
       "acceptance": "Create an actual Godot 4 exclusively-2D online arena scene that consumes NetworkClient AW v3, renders the approved animal combatants, sends host start and per-tick local inputs, presents authoritative snapshots/results, and handles rejection/disconnect without trusting client combat results. Add a reproducible two-client loopback scene smoke. Do not claim GATE-09 until the complete section 36 multiplayer requirements, remote networking conditions, and the rest of the acceptance matrix are verified.",
-      "evidence": []
+      "evidence": [
+        ".agent/evidence/network-authoritative-arena-client-scene-v1.md",
+        ".agent/evidence/network-arena-client-smoke-v1.txt",
+        ".agent/evidence/network-arena-scene-smoke-v1.txt",
+        ".agent/evidence/network-arena-packaged-client-smoke.txt",
+        ".agent/evidence/network-arena-menu-route-v1.txt",
+        ".agent/evidence/network-arena-scene-1280x720.png",
+        ".agent/checkpoints/0128-network-arena-client-scene.md"
+      ],
+      "verification": "PASS: make network-arena-smoke runs focused Go simulation/lobby tests, two actual Godot clients against temporary loopback, two actual scene instances, host-only start rejection, server ACK/input/hash parity and disconnect abort, then repeats through the packaged Linux lobby autostart. Linux/Windows server artifacts rebuilt. Main-menu route, protocol, exploration audio and visual capture also verified. Loopback only; full GATE-09 remains open."
+    },
+    {
+      "id": "audio.mosslight_ambience_loop_v1",
+      "status": "complete",
+      "depends_on": [
+        "audio.full_catalog_v1",
+        "exploration.grove_slice"
+      ],
+      "files": [
+        "tools/generate_audio.py",
+        "tools/validate_audio_catalog.py",
+        "assets/audio/manifest.json",
+        "assets/audio/ambience_mosslight.wav",
+        "scripts/exploration.gd",
+        "tests/audio_ambience_runtime_smoke.gd",
+        "tests/exploration_smoke.gd"
+      ],
+      "acceptance": "Generate one original deterministic 12-second Mosslight Grove ambience loop through the existing audio pipeline, preserve other approved catalog hashes, validate and import it, select it on the Ambience bus in Mosslight exploration, and stop/replace the context on scene exit. This is one verified audio increment; it does not complete section 42/GATE-15.",
+      "evidence": [
+        ".agent/evidence/audio-gap-batch-mosslight-ambience.txt",
+        ".agent/evidence/audio-gap-batch-mosslight-exploration.txt",
+        ".agent/evidence/audio-ambience-validation-v1.txt",
+        ".agent/evidence/audio-ambience-windowed-runtime-v1.txt",
+        ".agent/evidence/audio-mosslight-exploration-smoke-v1.txt"
+      ]
     }
   ]
 }

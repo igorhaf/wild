@@ -426,3 +426,12 @@ Integrados seis amuletos emprestados e quatro estratos de nível real ao vetor c
 **Concluída, somente em loopback.** AW v3 passa pelo lobby existente, a simulação Go comanda o combate e snapshots/results chegam aos dois clientes. Adicionado evento de lotação ao host; compatibilidade cooperativa v2 mantida. `network_arena_client_smoke` comprovou start, envio de um input por cliente, snapshot com hash idêntico e resultado `aborted` após desconexão. Go suite, race, vet, protocolo Godot e regressão v2 passaram. PID preexistente 273373 continua ativo; `make test` integral não foi iniciado. GATE-08/GATE-09 permanecem abertos até a cena visual online e os demais critérios completos.
 
 O proprietário também definiu segurança online proporcional ao risco de um jogo de PC: validar autoridade, sessão, permissões e tráfego comum, sem hardening empresarial, auditoria independente ou operação 24/7. A seção 41 de `PROJECT_SPEC.md`, `goal` e `NETWORK_SPEC.md` registra o escopo; as demais exigências do jogo não foram reduzidas.
+
+
+## Unidade 0128 — cena online 2D; lote paralelo de áudio
+
+**Cena de arena online concluída em loopback.** O menu abre a cena, que usa `NetworkClient`, arte animal do roster, controles, interpolação visual e HUD de resultado. O smoke foi executado contra lobby temporário e novamente com o servidor Linux empacotado; duas cenas confirmaram input ACK/hash igual, rejeição de Start pelo não-host e aborto por desconexão. Servidores Linux e Windows foram recompilados. Captura OpenGL revisada.
+
+**Lote paralelo:** a linha de áudio gerou e integrou uma ambiência Mosslight original determinística (6 loops de catálogo no total); validador, runtime e exploração passaram. A tarefa pai de áudio continua aberta.
+
+PID 273373 segue ativo; `make test` global não foi executado. GATE-08 (matriz de arena), GATE-09 (multiplayer completo e remoto) e GATE-15 (áudio integral) continuam abertos. Próxima prioridade crítica: retomar `arena.multifighter_modes`; trabalhos independentes seguem concorrentes conforme `.agent/dependencies.json`.

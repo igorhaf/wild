@@ -1,36 +1,282 @@
 {
   "nodes": [
-    {"id":"specification.persisted","depends_on":[]},
-    {"id":"foundation.docs.created","depends_on":["specification.persisted"]},
-    {"id":"environment.godot_capabilities","depends_on":["foundation.docs.created"]},
-    {"id":"foundation.git_checkpoint","depends_on":["foundation.docs.created"]},
-    {"id":"foundation.godot_bootstrap","depends_on":["environment.godot_capabilities","foundation.git_checkpoint"]},
-    {"id":"arena.hitbox_system","depends_on":["foundation.godot_bootstrap"]},
-    {"id":"arena.animation_states","depends_on":["arena.hitbox_system"]},
-    {"id":"arena.combat_content_catalog","depends_on":["arena.hitbox_system"]},
-    {"id":"arena.evolution_visuals","depends_on":["arena.combat_content_catalog"]},
-    {"id":"progression.local_xp_levels","depends_on":["arena.combat_content_catalog","arena.evolution_visuals"]},
-    {"id":"exploration.grove_slice","depends_on":["progression.local_xp_levels"]},
-    {"id":"arena.vertical_slice","depends_on":["arena.hitbox_system","arena.animation_states","arena.combat_content_catalog","arena.evolution_visuals","progression.local_xp_levels","exploration.grove_slice","arena.class_signature_mechanics","arena.authored_idle_animation","arena.dual_species_idle_animations","arena.four_species_idle_animations","arena.species_locomotion_profiles","arena.combat_action_phases","arena.heavy_attack_and_guard","arena.directional_lane_attacks","arena.special_cast_phases","arena.combo_chains_hitstun","arena.fixed_timestep_simulation"]},
-    {"id":"arena.class_signature_mechanics","depends_on":["arena.combat_content_catalog"]},
-    {"id":"arena.authored_idle_animation","depends_on":["arena.animation_states","arena.evolution_visuals"]},
-    {"id":"arena.dual_species_idle_animations","depends_on":["arena.authored_idle_animation","arena.animation_states"]},
-    {"id":"arena.four_species_idle_animations","depends_on":["arena.dual_species_idle_animations"]},
-    {"id":"arena.species_locomotion_profiles","depends_on":["arena.four_species_idle_animations"]},
-    {"id":"arena.combat_action_phases","depends_on":["arena.species_locomotion_profiles"]},
-    {"id":"arena.heavy_attack_and_guard","depends_on":["arena.combat_action_phases"]},
-    {"id":"arena.directional_lane_attacks","depends_on":["arena.heavy_attack_and_guard"]},
-    {"id":"arena.special_cast_phases","depends_on":["arena.directional_lane_attacks"]},
-    {"id":"arena.combo_chains_hitstun","depends_on":["arena.special_cast_phases"]},
-    {"id":"arena.fixed_timestep_simulation","depends_on":["arena.combo_chains_hitstun"]},
-    {"id":"minigames.flag_capture_v1","depends_on":["exploration.grove_slice","equipment.inventory_store_v1","minigames.obstacle_course_v1"]},
-    {"id":"arena.combat_lab_100k","depends_on":["arena.combat_lab"]},
-    {"id":"minigames.survival_waves_v1","depends_on":["arena.survival_waves","exploration.grove_slice","equipment.inventory_store_v1"]},
-    {"id":"minigames.creature_football_v1","depends_on":["exploration.grove_slice","equipment.inventory_store_v1","minigames.flag_capture_v1"]},
-    {"id":"minigames.knockout_arena_v1","depends_on":["exploration.grove_slice","equipment.inventory_store_v1","minigames.creature_football_v1"]},
-    {"id":"minigames.cooperative_expedition_v1","depends_on":["exploration.grove_slice","equipment.inventory_store_v1","minigames.knockout_arena_v1"]},
-    {"id":"audio.full_catalog_v1","depends_on":["foundation.godot_bootstrap","arena.combat_content_catalog","exploration.grove_slice","minigames.full_catalog"]},
-    {"id":"audio.catalog_audit_v1","depends_on":["audio.full_catalog_v1"]},
-    {"id":"audio.music_catalog_v1","depends_on":["audio.catalog_audit_v1"]}
-  ]
+    {
+      "id": "specification.persisted",
+      "depends_on": []
+    },
+    {
+      "id": "foundation.docs.created",
+      "depends_on": [
+        "specification.persisted"
+      ]
+    },
+    {
+      "id": "environment.godot_capabilities",
+      "depends_on": [
+        "foundation.docs.created"
+      ]
+    },
+    {
+      "id": "foundation.git_checkpoint",
+      "depends_on": [
+        "foundation.docs.created"
+      ]
+    },
+    {
+      "id": "foundation.godot_bootstrap",
+      "depends_on": [
+        "environment.godot_capabilities",
+        "foundation.git_checkpoint"
+      ]
+    },
+    {
+      "id": "arena.hitbox_system",
+      "depends_on": [
+        "foundation.godot_bootstrap"
+      ]
+    },
+    {
+      "id": "arena.animation_states",
+      "depends_on": [
+        "arena.hitbox_system"
+      ]
+    },
+    {
+      "id": "arena.combat_content_catalog",
+      "depends_on": [
+        "arena.hitbox_system"
+      ]
+    },
+    {
+      "id": "arena.evolution_visuals",
+      "depends_on": [
+        "arena.combat_content_catalog"
+      ]
+    },
+    {
+      "id": "progression.local_xp_levels",
+      "depends_on": [
+        "arena.combat_content_catalog",
+        "arena.evolution_visuals"
+      ]
+    },
+    {
+      "id": "exploration.grove_slice",
+      "depends_on": [
+        "progression.local_xp_levels"
+      ]
+    },
+    {
+      "id": "arena.vertical_slice",
+      "depends_on": [
+        "arena.hitbox_system",
+        "arena.animation_states",
+        "arena.combat_content_catalog",
+        "arena.evolution_visuals",
+        "progression.local_xp_levels",
+        "exploration.grove_slice",
+        "arena.class_signature_mechanics",
+        "arena.authored_idle_animation",
+        "arena.dual_species_idle_animations",
+        "arena.four_species_idle_animations",
+        "arena.species_locomotion_profiles",
+        "arena.combat_action_phases",
+        "arena.heavy_attack_and_guard",
+        "arena.directional_lane_attacks",
+        "arena.special_cast_phases",
+        "arena.combo_chains_hitstun",
+        "arena.fixed_timestep_simulation"
+      ]
+    },
+    {
+      "id": "arena.class_signature_mechanics",
+      "depends_on": [
+        "arena.combat_content_catalog"
+      ]
+    },
+    {
+      "id": "arena.authored_idle_animation",
+      "depends_on": [
+        "arena.animation_states",
+        "arena.evolution_visuals"
+      ]
+    },
+    {
+      "id": "arena.dual_species_idle_animations",
+      "depends_on": [
+        "arena.authored_idle_animation",
+        "arena.animation_states"
+      ]
+    },
+    {
+      "id": "arena.four_species_idle_animations",
+      "depends_on": [
+        "arena.dual_species_idle_animations"
+      ]
+    },
+    {
+      "id": "arena.species_locomotion_profiles",
+      "depends_on": [
+        "arena.four_species_idle_animations"
+      ]
+    },
+    {
+      "id": "arena.combat_action_phases",
+      "depends_on": [
+        "arena.species_locomotion_profiles"
+      ]
+    },
+    {
+      "id": "arena.heavy_attack_and_guard",
+      "depends_on": [
+        "arena.combat_action_phases"
+      ]
+    },
+    {
+      "id": "arena.directional_lane_attacks",
+      "depends_on": [
+        "arena.heavy_attack_and_guard"
+      ]
+    },
+    {
+      "id": "arena.special_cast_phases",
+      "depends_on": [
+        "arena.directional_lane_attacks"
+      ]
+    },
+    {
+      "id": "arena.combo_chains_hitstun",
+      "depends_on": [
+        "arena.special_cast_phases"
+      ]
+    },
+    {
+      "id": "arena.fixed_timestep_simulation",
+      "depends_on": [
+        "arena.combo_chains_hitstun"
+      ]
+    },
+    {
+      "id": "minigames.flag_capture_v1",
+      "depends_on": [
+        "exploration.grove_slice",
+        "equipment.inventory_store_v1",
+        "minigames.obstacle_course_v1"
+      ]
+    },
+    {
+      "id": "arena.combat_lab_100k",
+      "depends_on": [
+        "arena.combat_lab"
+      ]
+    },
+    {
+      "id": "minigames.survival_waves_v1",
+      "depends_on": [
+        "arena.survival_waves",
+        "exploration.grove_slice",
+        "equipment.inventory_store_v1"
+      ]
+    },
+    {
+      "id": "minigames.creature_football_v1",
+      "depends_on": [
+        "exploration.grove_slice",
+        "equipment.inventory_store_v1",
+        "minigames.flag_capture_v1"
+      ]
+    },
+    {
+      "id": "minigames.knockout_arena_v1",
+      "depends_on": [
+        "exploration.grove_slice",
+        "equipment.inventory_store_v1",
+        "minigames.creature_football_v1"
+      ]
+    },
+    {
+      "id": "minigames.cooperative_expedition_v1",
+      "depends_on": [
+        "exploration.grove_slice",
+        "equipment.inventory_store_v1",
+        "minigames.knockout_arena_v1"
+      ]
+    },
+    {
+      "id": "audio.full_catalog_v1",
+      "depends_on": [
+        "foundation.godot_bootstrap",
+        "arena.combat_content_catalog",
+        "exploration.grove_slice",
+        "minigames.full_catalog"
+      ]
+    },
+    {
+      "id": "audio.catalog_audit_v1",
+      "depends_on": [
+        "audio.full_catalog_v1"
+      ]
+    },
+    {
+      "id": "audio.music_catalog_v1",
+      "depends_on": [
+        "audio.catalog_audit_v1"
+      ]
+    },
+    {
+      "id": "network.authoritative_arena_sim_v1",
+      "depends_on": [
+        "network.protocol_contract_v1",
+        "arena.multifighter_modes"
+      ]
+    },
+    {
+      "id": "network.authoritative_arena_protocol_v3_v1",
+      "depends_on": [
+        "network.protocol_contract_v1",
+        "network.authoritative_arena_sim_v1"
+      ]
+    },
+    {
+      "id": "network.authoritative_arena_lobby_integration_v1",
+      "depends_on": [
+        "network.authoritative_arena_sim_v1",
+        "network.authoritative_arena_protocol_v3_v1"
+      ]
+    },
+    {
+      "id": "network.authoritative_arena_client_scene_v1",
+      "depends_on": [
+        "network.authoritative_arena_lobby_integration_v1",
+        "network.local_lobby_server_v1",
+        "arena.four_species_idle_animations"
+      ]
+    },
+    {
+      "id": "audio.mosslight_ambience_loop_v1",
+      "depends_on": [
+        "audio.full_catalog_v1",
+        "exploration.grove_slice"
+      ]
+    }
+  ],
+  "operational_focus": {
+    "critical_path_next": [
+      "arena.multifighter_modes",
+      "arena.vertical_slice",
+      "GATE-08"
+    ],
+    "parallel_lanes": [
+      "audio.full_catalog_v1",
+      "equipment.pve_inventory_economy_v1",
+      "phase3.progression_full"
+    ],
+    "network_gate_followup": [
+      "network.authoritative_arena_client_scene_v1",
+      "section36_remote_dedicated_connectivity",
+      "section36_matchmaking_reconnect_bots_teams_spectators_replays",
+      "GATE-09"
+    ],
+    "note": "Arena modes remain the next priority. Parallel lanes are candidates from current task registry; do not edit shared files concurrently."
+  }
 }

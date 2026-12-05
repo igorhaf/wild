@@ -1,0 +1,3 @@
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+network_protocol_smoke: PASS (AW v1/v2/v3 golden contracts, strict arena schemas, roundtrip and malformed/version/kind/sequence/size rejection)

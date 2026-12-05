@@ -1,0 +1,19 @@
+Audio gap batch: Mosslight Grove ambience
+
+Change
+- Added one original, deterministic 12-second forest ambience loop with a soft harmonic canopy bed and a short repeating three-note birdcall motif.
+- Added `--only FILE` to `tools/generate_audio.py` for incremental regeneration of selected original music, SFX, or ambience without regenerating unrelated WAV resources.
+- Registered the loop in `assets/audio/manifest.json`, added the `grove` category and structural checks in `tools/validate_audio_catalog.py`, and extended the existing runtime smoke.
+
+Evidence
+- Generation command: `python3 tools/generate_audio.py --only ambience_mosslight.wav` (run twice).
+- Both runs produced SHA-256 `6608b1e20c6161260401658be6efdb057e09c02735e29cda9c2e62569233a848`.
+- Existing 79 cataloged audio resources retained their declared and actual hashes across incremental regeneration.
+- Manifest now contains 80 assets; manifest SHA-256 `f702ca56707959e9043d69bc3a993622465afae748cede7cf2271616b5eed7d9`.
+- `python3 tools/validate_audio_catalog.py`: PASS (16 music tracks, 32 SFX, 6 ambience loops).
+- `python3 -m py_compile tools/generate_audio.py tools/validate_audio_catalog.py`: PASS.
+- Godot editor import in headless mode: PASS; imported only the new `ambience_mosslight.wav` in the audio import step. Log SHA-256 `5ce85145d359a0da0fef7c667c1fbf64258f84b0c0c196ba2ed8f83bb067f119`.
+- `tests/audio_ambience_runtime_smoke.gd` under the windowed Godot runtime via Xvfb: PASS; verified the six loops, playback, looping stream, context replacement and independent Ambience bus. Log SHA-256 `61081c9b178aa5d5b00a9562f013bacc4f03f6d7aa4e28373028519982cfdc0c`.
+
+Remaining audio work
+- This batch does not complete the audio task or GATE-15. Runtime selection of the forest loop in Mosslight exploration and contexts for rain, cave and festival ambience are still not integrated across game scenes; full listening/mix review and the remaining section 42 matrix are also pending.

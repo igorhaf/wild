@@ -1,0 +1,7 @@
+Mosslight ambience runtime integration follow-up
+
+- `scripts/exploration.gd` selects `res://assets/audio/ambience_mosslight.wav` through `AudioSettings.play_ambience_track` at -19 dB when Mosslight opens and calls `stop_ambience_track` when the scene exits.
+- `tests/exploration_smoke.gd` verifies the selected Ambience resource path, active player/bus/playback in a windowed runtime, and empty ambience path after scene exit. Headless mode asserts resource selection and cleanup without requiring a playback player.
+- Godot 4.6.1 headless `tests/exploration_smoke.gd`: PASS. Log SHA-256: `1637139b311e1a5b3680c375a2e8911280d42f532cbde75a1fe369709aa52391` (captured at `/tmp/audio-gap-batch-exploration.log`).
+- - Xvfb windowed Godot 4.6.1 `tests/exploration_smoke.gd`: PASS, including active `AudioStreamPlayer` on the Ambience bus and cleanup after scene exit. Log SHA-256: `cbd7ee24c1c217aeac622fd42de16703e5e11f340fc0cead7fea3f47ca8d9ab2`.
+- Audio catalog validator: PASS (16 music tracks, 32 SFX, 6 ambience loops).
