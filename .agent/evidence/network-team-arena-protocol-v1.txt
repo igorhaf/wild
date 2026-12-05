@@ -1,0 +1,7 @@
+Anima Wilds — evidence: network.team_arena_protocol_envelope_v1
+Date: 2026-12-05
+Command: cd server && /home/meada/.local/share/anima-wilds/toolchains/go1.27.4/bin/go test -count=1 ./internal/protocol ./internal/simulation/arena
+Result: PASS — protocol 0.005s; arena 0.043s
+Coverage: AW v4 kind boundaries 20/26 round trip; 19, 27, and kind/version collisions reject; previous v1/v2/v3 envelope tests and team simulation remain passing.
+Docs: NETWORK_SPEC.md reserves v4 kinds as design only and names unsupported payload/client/lobby pieces explicitly.
+Scope: no Godot v4 decoding/validation, lobby routing, four-client E2E, replay transfer, deployment, or gate approval.

@@ -1,0 +1,12 @@
+phase1.community_server_directory_manual_v1 — reproducible evidence
+
+Commands and results:
+- GODOT_BIN=/home/meada/.local/bin/godot tools/run-godot-check.sh .agent/logs/community-server-directory-smoke.log --headless --path . --script res://tests/community_server_directory_smoke.gd — PASS: loopback and wss save; remote plaintext, embedded credentials, duplicates rejected; reload/removal persisted.
+- GODOT_BIN=/home/meada/.local/bin/godot tools/run-godot-check.sh .agent/logs/main-menu-smoke.log --headless --path . --script res://tests/main_menu_smoke.gd — PASS: menu directory saves/removes an address; Open launches NetworkArenaScene with address filled and client disconnected; menu routes and bounds pass.
+- GODOT_BIN=/home/meada/.local/bin/godot tools/run-godot-check.sh .agent/logs/scene-flow-smoke.log --headless --path . --script res://tests/scene_flow_smoke.gd — PASS: return from aquatic race restores Mosslight exploration ambience; arena, exploration and all twelve minigame scene routes pass.
+- git diff --check — PASS.
+- make -n community-server-directory-smoke — exactly one Godot command; the standalone target does not include downstream `test` recipe commands.
+
+No external endpoint was contacted. The community URL was loopback `ws://127.0.0.1:9001/ws` and the network client remained disconnected in the scene-flow smoke. Remote URL policy was exercised by the store unit smoke only.
+
+The earlier accidental full-recipe invocation failed at the stale `scene_flow_smoke.gd:96` assertion, which incorrectly expected the exploration ambience path to be empty. The current authored exploration behavior restores `ambience_mosslight.wav`; the updated focused smoke passes. The accidental invocation is not evidence that the full `make test` suite passed.

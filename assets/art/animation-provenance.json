@@ -92,6 +92,294 @@
         "transparent_background": true,
         "integrated": true
       }
+    },
+    {
+      "asset_id": "ember_fox_bite_attack_v1",
+      "asset": "assets/art/animation_sources/ember-fox-bite-attack-strip-v1.png",
+      "asset_sha256": "a2cc5bcba33316dbcc4caedc93e215ea7fb616e2c42560b2bed08e742a75cb92",
+      "source_reference": "assets/creatures/ember_fox.png",
+      "source_reference_sha256": "a2d18f270e83eeae2b96cc9e45cf9bd5cbcc92ab1ab41f0c4cd71437f5f67c71",
+      "prompt": "Preserve the four-frame fox bite sprite sheet and all four attack poses, but REMOVE the checkerboard entirely. Outside the foxes and flame sparks must be genuinely empty transparent pixels with alpha 0. Do not draw any gray squares, checker pattern, backdrop, shadow, floor, border, cell background, or white pixels. The checkerboard currently visible is only a transparency preview and must not appear in the output file. Keep exactly four clean equal horizontal frames, same fox design and pixel-art style, all paws/tail/ears/sparks fully within each cell with transparent padding and shared baseline. Keep the crouch, leap bite, impact spark, recovery sequence. Four distinct frames only, no duplicates, no overlays or panel backgrounds. Transparent background, no shadow, no environment, no text or watermark. Export a true RGBA transparent sprite sheet.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "bite attack"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "runtime_integrated": true,
+        "visual_review": "four phases inspected in OpenGL arena capture; alpha validated; runtime selection and unchanged simulation signature smoke passed"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-05"
+    },
+    {
+      "asset_id": "moss_badger_shoulder_ram_v1",
+      "asset": "assets/art/animation_sources/moss-badger-shoulder-ram-strip-v1.png",
+      "asset_sha256": "95901aa7c2cf14a0c16c58324602fe394531e181e22811bcba6c68cf71279fa0",
+      "source_reference": "assets/creatures/moss_badger.png",
+      "source_reference_sha256": "e96a20c2b9b9e59ca89005f85d6e10692421bb341a7386d6a2d01a74c4984623",
+      "prompt": "Production-ready 2D videogame sprite sheet for Anima Wilds: exactly four equally sized vertical frames in one horizontal row, a moss badger's unique shoulder-ram attack. Pixel-art finish matching a polished creature-battler: rich earthy browns, cream-and-dark badger facial bands, one amber eye, broad low quadruped body, thick short legs, dense layered green moss and leaves forming a mantle over its back. Same exact badger identity, proportions, markings, three-quarter side view facing right in all four frames. Four readable poses: (1) lower body into a compact brace; (2) push off with hind legs and tuck head/shoulder beneath the leaf mantle; (3) short powerful shoulder charge to the right, leaves sweep backward with a small cluster of leaf motes; (4) return to low stable quadruped stance. Natural animal locomotion, four legs only, no upright pose, no humanlike fists, no tail. Full creature and effects inside each frame, shared paw baseline, consistent scale/centering, at least a small transparent margin around cell content, no frame overlap. Crisp hand-crafted pixel clusters, selective dark outlines, same luminous finish as the game's creature sprites. True transparent alpha outside the animal and a few leaves; no checkerboard pattern, no floor, shadow, scene, UI, text or watermark.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "shoulder ram"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "runtime_integrated": true,
+        "visual_review": "four attack phases inspected in OpenGL arena capture; alpha and 4x1 grid validated; runtime selection smoke passed"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-05"
+    },
+    {
+      "asset_id": "river_otter_water_tail_sweep_v1",
+      "asset": "assets/art/animation_sources/river-otter-water-tail-sweep-strip-v1.png",
+      "asset_sha256": "bf51fb244d826ca8fae50ce3f4c219e053a0d305f5aa7e3ffaf50d1a3207dabb",
+      "source_reference": "assets/creatures/river_otter.png",
+      "source_reference_sha256": "927d9d7ded16d82d3dc5e3c180d9053527e383355d27822f8c37dece6709a3f6",
+      "prompt": "Production-ready 2D videogame sprite sheet for Anima Wilds: exactly four equally sized vertical frames in one horizontal row showing a unique River Otter water-tail sweep attack. Polished pixel art matching a premium fantasy creature battler. Same small sleek low quadruped river otter in all four frames, three-quarter side view facing right; slate-blue fur, pale cream muzzle and chest, expressive blue eye, long whiskers, broad webbed paws, long sweeping finned tail and swept-back translucent blue-lilac aquatic crest. Preserve animal anatomy and identity, four legs only, no humanoid pose or arms. Four readable poses: (1) low coiled stance with paws planted; (2) body twists and the large finned tail curls around in a windup; (3) a fast horizontal tail sweep that sends one compact crescent of bright turquoise water to the right; (4) low recovery with tail returning behind the body. Keep torso elongated, tail clearly attached and expressive, crest and markings consistent. All creature parts and water effect fully inside their own cell, transparent padding, same scale and paw baseline in each frame, no frame overlap. Crisp hand-crafted pixel clusters, selective dark outlines, luminous cool highlights, saturated blue/lilac water accents. True transparent alpha outside the creature/effect; do not draw a checkerboard, background, floor, shadow, border, UI, text or watermark.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "water tail sweep"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "runtime_integrated": true,
+        "visual_review": "four attack phases inspected in OpenGL arena capture; alpha and 4x1 grid validated; runtime selection smoke passed"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-05"
+    },
+    {
+      "asset_id": "amber_beetle_horn_thrust_v1",
+      "asset": "assets/art/animation_sources/amber-beetle-horn-thrust-strip-v1.png",
+      "asset_sha256": "6a787b1bf22d61b310ed4e7939d4228994183fccc14b0544830cb311eafe5d9d",
+      "source_reference": "assets/creatures/amber_beetle.png",
+      "source_reference_sha256": "8566b647bd95bcc4a94982bc628d587cf8e0e72a455af22c7433777111b3f0e2",
+      "prompt": "Production-ready 2D videogame sprite sheet for Anima Wilds: exactly four equally sized vertical frames in one horizontal row showing a unique amber beetle horn-thrust attack. Polished detailed pixel art for a fantasy animal arena game. Same low six-legged amber beetle in every frame, three-quarter side view facing right, large faceted gold-orange carapace, dark brown underbody, one bright amber eye and paired crystalline forward horns. Preserve true insect anatomy and six visible articulated legs; no upright/humanoid pose, no arms, no mammalian body. Four readable poses: (1) lower the carapace and tuck head to aim the horns; (2) plant six legs and coil with a warm amber glow building between the horns; (3) short decisive forward horn thrust to the right, one compact golden impact flare at the horn tips; (4) retract and recover into the original low stance. Keep the shell geometry, eye, horn count and amber palette consistent. Every part and effect fully contained inside its own cell with transparent margin, shared ground baseline, consistent scale, no overlap. Crisp pixel clusters, strong dark outlines, brilliant cut-gem highlights, readable at small game scale. True RGBA alpha transparency outside beetle and compact effect; no checkerboard, background, floor, shadow, frame lines, text, UI or watermark.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "horn thrust"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "runtime_integrated": true,
+        "visual_review": "four attack phases inspected in OpenGL arena capture; alpha and 4x1 grid validated; runtime selection smoke passed"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-05"
+    },
+    {
+      "asset_id": "ember_fox_fireburst_special_v1",
+      "asset": "assets/art/animation_sources/ember-fox-fireburst-special-strip-v1.png",
+      "asset_sha256": "f885bfd58c3ec22b01f32370c08e19676ac51a138e1a8239e24f29621448fe35",
+      "source_reference": "assets/creatures/ember_fox.png",
+      "source_reference_sha256": "a2d18f270e83eeae2b96cc9e45cf9bd5cbcc92ab1ab41f0c4cd71437f5f67c71",
+      "prompt": "Use case: stylized-concept. Asset type: 2D game sprite sheet for Anima Wilds. Primary request: create one original four-frame special attack animation for the same ember fox creature shown in the reference. Make the special distinct from its basic bite: the fox gathers a bright fire orb at its chest, sweeps its flaming tail, then sends a short crescent of fire forward, ending in recovery. Keep the same compact quadrupedal fox anatomy, orange fur, cream muzzle/chest, large flame-shaped tail, pixel-painted high-detail game-art style, outline, proportions, camera, and lighting as the reference. Composition: exactly four equal cells arranged in one horizontal row, each cell the same canvas size; full animal visible at consistent scale and baseline in every cell; no overlap between cells; no borders or cell dividers; leave enough transparent padding for in-game framing. Background: genuinely transparent. Constraints: no text, labels, UI, watermark, humans, humanoids, extra creatures, extra limbs, or scene background. Do not copy the bite motion; this is a special fire sweep.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "species-specific special attack"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "runtime_integrated": true,
+        "visual_review": "Four-frame grid and genuine alpha validated; runtime impact capture inspected at .agent/evidence/arena-ember_fox-special-impact-1280x720.png; player and rival selection and simulation hash isolation passed."
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-05"
+    },
+    {
+      "asset_id": "moss_badger_rootwave_special_v1",
+      "asset": "assets/art/animation_sources/moss-badger-rootwave-special-strip-v1.png",
+      "asset_sha256": "07b9bc05981d2774b5f89329cd1cc368191baafaad748e8f93a30cae17fd4130",
+      "source_reference": "assets/creatures/moss_badger.png",
+      "source_reference_sha256": "e96a20c2b9b9e59ca89005f85d6e10692421bb341a7386d6a2d01a74c4984623",
+      "prompt": "Use case: stylized-concept. Asset type: 2D game sprite sheet for Anima Wilds. Primary request: create one original four-frame special attack animation for the same moss badger creature shown in the reference. Make the special distinct from its basic shoulder ram: the badger braces low, gathers glowing green root energy around its forepaws and leafy back, then stomps and sends a small curling thorn-and-root shockwave forward, ending in recovery. Keep the same stout quadrupedal badger anatomy, dark brown coat, cream stripe and muzzle, leafy moss-covered back, golden eyes, painterly pixel game-art style, outline, proportions, camera, and lighting as the reference. Composition: exactly four equal cells arranged in one horizontal row, each cell the same canvas size; full animal visible at consistent scale and baseline in every cell; no overlap between cells; no borders or cell dividers; leave transparent padding. Background: genuinely transparent. Constraints: no text, labels, UI, watermark, humans, humanoids, extra creatures, extra limbs, or scene background. Do not copy the ram motion; this is a special root shockwave.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "species-specific special attack"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "runtime_integrated": true,
+        "visual_review": "Four-frame grid and genuine alpha validated; runtime impact capture inspected at .agent/evidence/arena-moss_badger-special-impact-1280x720.png; player and rival selection and simulation hash isolation passed."
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-05"
+    },
+    {
+      "asset_id": "river_otter_water_ring_special_v1",
+      "asset": "assets/art/animation_sources/river-otter-water-ring-special-strip-v1.png",
+      "asset_sha256": "f57a374aab81867714f7b6d715b0dc891fb8db097167503cf1bb03f582dda8e0",
+      "source_reference": "assets/creatures/river_otter.png",
+      "source_reference_sha256": "927d9d7ded16d82d3dc5e3c180d9053527e383355d27822f8c37dece6709a3f6",
+      "prompt": "Use case: stylized-concept. Asset type: 2D game sprite sheet for Anima Wilds. Primary request: create one original four-frame special attack animation for the same river otter creature shown in the reference. Make the special distinct from its basic tail sweep: the otter coils, gathers turquoise water around its body, then spins to release a compact curling water ring forward, ending in recovery. Keep the same sleek quadrupedal otter anatomy, blue-violet fur, pale cream chest, large flowing purple-blue tail, bright cyan water markings, expressive blue eyes, painterly pixel game-art style, outline, proportions, camera, and lighting as the reference. Composition: exactly four equal cells arranged in one horizontal row, each cell the same canvas size; full animal visible at consistent scale and baseline in every cell; no overlap between cells; no borders or cell dividers; leave transparent padding. Background: genuinely transparent. Constraints: no text, labels, UI, watermark, humans, humanoids, extra creatures, extra limbs, or scene background. Do not copy the tail sweep motion; this is a special water ring.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "species-specific special attack"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "runtime_integrated": true,
+        "visual_review": "Four-frame grid and genuine alpha validated; runtime impact capture inspected at .agent/evidence/arena-river_otter-special-impact-1280x720.png; player and rival selection and simulation hash isolation passed."
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-05"
+    },
+    {
+      "asset_id": "amber_beetle_amber_pulse_special_v1",
+      "asset": "assets/art/animation_sources/amber-beetle-amber-pulse-special-strip-v1.png",
+      "asset_sha256": "0c14e4be4ccaf02edf56a59b54ccfee1432c129735f2a127c0732b791de4cad5",
+      "source_reference": "assets/creatures/amber_beetle.png",
+      "source_reference_sha256": "8566b647bd95bcc4a94982bc628d587cf8e0e72a455af22c7433777111b3f0e2",
+      "prompt": "Use case: stylized-concept. Asset type: four-frame 2D game sprite sheet for Anima Wilds. Generate the same amber beetle as the reference in a distinct special move. Exactly four evenly sized square animation cells in one horizontal row. Frame 1: low insect crouch; frame 2: six legs draw in and amber light gathers inside the faceted carapace; frame 3: horn emits a short sharp amber crystal pulse directly forward; frame 4: beetle returns to its ready stance. Keep the same anatomy, shell shape, colors, outline and painterly pixel-art style. Keep the beetle centered at the same scale and ground line in each frame. Transparent background with no environmental light or large halo. Keep every glowing effect tight to the beetle or immediately at the horn tip, so effects do not fill the cell or touch neighboring cells. No text, dividers, panels, shadows on the background, background scene, humans, humanoids, added legs, other creatures, or watermarks.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "species-specific special attack"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "runtime_integrated": true,
+        "visual_review": "Four-frame grid and genuine alpha validated; runtime impact capture inspected at .agent/evidence/arena-amber_beetle-special-impact-1280x720.png; player and rival selection and simulation hash isolation passed."
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-05"
+    },
+    {
+      "asset_id": "ember_fox_hit_reaction_v1",
+      "asset": "assets/art/animation_sources/ember-fox-hit-reaction-strip-v1.png",
+      "asset_sha256": "d23de97dea17c5ccdda5e6240655540c90363caca0e5bdd293537e65a4b8743f",
+      "source_reference": "assets/creatures/ember_fox.png",
+      "source_reference_sha256": "a2d18f270e83eeae2b96cc9e45cf9bd5cbcc92ab1ab41f0c4cd71437f5f67c71",
+      "prompt": "Use case: stylized-concept. Asset type: four-frame 2D game sprite sheet for Anima Wilds. Create a non-graphic hit-reaction animation for the same ember fox in the reference. Exactly four equal square cells left to right, transparent background. Frames: (1) neutral brace; (2) a soft impact makes the fox recoil with eyes squeezed and ears back, paws still grounded; (3) it regains balance with a small body shake and tail flame wobble; (4) settled ready stance. Keep the same orange quadrupedal fox, cream muzzle/chest, flame-shaped tail, exact markings and premium pixel-painted style. Full body at consistent scale and shared baseline. Animal anatomy, no blood, wounds, pain realism, humans, humanoids, extra limbs, extra characters, text, divider, border, shadow or background.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "non-graphic hit reaction"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "runtime_integrated": true,
+        "visual_review": ".agent/evidence/arena-ember_fox-hit-reaction-1280x720.png"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-05"
+    },
+    {
+      "asset_id": "moss_badger_hit_reaction_v1",
+      "asset": "assets/art/animation_sources/moss-badger-hit-reaction-strip-v1.png",
+      "asset_sha256": "dcf4bce4027ba7325060af0c239fad2104a274047ce4ed67b8d62bd19de54487",
+      "source_reference": "assets/creatures/moss_badger.png",
+      "source_reference_sha256": "e96a20c2b9b9e59ca89005f85d6e10692421bb341a7386d6a2d01a74c4984623",
+      "prompt": "Use case: stylized-concept. Asset type: four-frame 2D game sprite sheet for Anima Wilds. Create a non-graphic hit-reaction animation for the same moss badger in the reference. Exactly four equal square cells left to right, transparent background. Frames: (1) neutral low stance; (2) a soft impact makes the badger tuck its head and shift its shoulder back, leaves on the mantle ruffle; (3) paws brace and the body recenters with a few settling leaves; (4) settled ready quadruped stance. Keep the same stout brown badger, cream facial stripe, golden eye, leafy green moss mantle, exact proportions and premium pixel-painted style. Full body at consistent scale and shared baseline. Animal anatomy, no blood, wounds, pain realism, humans, humanoids, extra limbs, extra characters, text, divider, border, shadow or background.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "non-graphic hit reaction"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "runtime_integrated": true,
+        "visual_review": ".agent/evidence/arena-moss_badger-hit-reaction-1280x720.png"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-05"
+    },
+    {
+      "asset_id": "river_otter_hit_reaction_v1",
+      "asset": "assets/art/animation_sources/river-otter-hit-reaction-strip-v1.png",
+      "asset_sha256": "58b7969a51749b67b6c8c563a25758c708343ef19ba2e301e841a5320e2ac1b5",
+      "source_reference": "assets/creatures/river_otter.png",
+      "source_reference_sha256": "927d9d7ded16d82d3dc5e3c180d9053527e383355d27822f8c37dece6709a3f6",
+      "prompt": "Use case: stylized-concept. Asset type: four-frame 2D game sprite sheet for Anima Wilds. Create a non-graphic hit-reaction animation for the same river otter in the reference. Exactly four equal square cells left to right, transparent background. Frames: (1) neutral low quadruped stance; (2) a soft impact makes the otter recoil, paws brace, crest and whiskers flutter; (3) long finned tail curls in as the otter regains balance, with only a few tiny water droplets; (4) settled ready stance. Keep the same blue-violet otter, pale cream chest, expressive blue eyes, long tail and cyan water markings, exact proportions and premium pixel-painted style. Full body at consistent scale and shared baseline. Animal anatomy, no blood, wounds, pain realism, humans, humanoids, extra limbs, extra characters, text, divider, border, shadow or background.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "non-graphic hit reaction"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "runtime_integrated": true,
+        "visual_review": ".agent/evidence/arena-river_otter-hit-reaction-1280x720.png"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-05"
+    },
+    {
+      "asset_id": "amber_beetle_hit_reaction_v1",
+      "asset": "assets/art/animation_sources/amber-beetle-hit-reaction-strip-v1.png",
+      "asset_sha256": "72dc6137b63c69add5570336a7c084b1f1f4cc65457d55b31fb1a764bc9eda2a",
+      "source_reference": "assets/creatures/amber_beetle.png",
+      "source_reference_sha256": "8566b647bd95bcc4a94982bc628d587cf8e0e72a455af22c7433777111b3f0e2",
+      "prompt": "Use case: stylized-concept. Asset type: four-frame 2D game sprite sheet for Anima Wilds. Create a non-graphic hit-reaction animation for the same amber beetle in the reference. Exactly four equal square cells left to right, transparent background. Frames: (1) neutral low six-legged stance; (2) a soft impact tilts the faceted shell slightly and the beetle braces its legs; (3) its legs recover symmetry and the amber shell glint settles; (4) settled ready stance. Keep the same small brown insect body, six legs, faceted amber carapace, forward horns, golden eye and premium pixel-painted style. Full body at consistent scale and shared baseline. Animal/insect anatomy only, no blood, wounds, pain realism, humans, humanoids, extra limbs, extra characters, text, divider, border, shadow or background.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "non-graphic hit reaction"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "runtime_integrated": true,
+        "visual_review": ".agent/evidence/arena-amber_beetle-hit-reaction-1280x720.png"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-05"
     }
   ]
 }

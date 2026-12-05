@@ -11,6 +11,9 @@ var status_label: Label
 var result_label: Label
 var grid: GridContainer
 var back_button: Button
+var reconnect_button: Button
+var reconnect_pending: bool = false
+var had_active_match: bool = false
 
 
 func _ready() -> void:
@@ -24,6 +27,9 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if network_client != null:
 		network_client.poll()
+		if had_active_match and network_client.state == "disconnected" and reconnect_button != null:
+			reconnect_button.visible = true
+			status_label.text = "Connection lost · reconnect within 30 seconds to continue this co-op match."
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -93,6 +99,10 @@ func _build_ui() -> void:
 	var join_button := _button("Join Room", "#3b5b48")
 	join_button.pressed.connect(_join_room)
 	room_row.add_child(join_button)
+	reconnect_button = _button("Reconnect", "#775f31")
+	reconnect_button.visible = false
+	reconnect_button.pressed.connect(_reconnect_to_match)
+	room_row.add_child(reconnect_button)
 	var start_button := _button("Start Co-op", "#775f31")
 	start_button.pressed.connect(_start_game)
 	room_row.add_child(start_button)
@@ -150,6 +160,14 @@ func _button(text: String, color: String) -> Button:
 func _connect_to_server() -> void:
 	var connect_error: int = network_client.connect_to_loopback(url_field.text.strip_edges(), "lab-%d" % Time.get_ticks_msec(), "local-lab-nonce-%d" % Time.get_ticks_msec())
 	status_label.text = "Connecting…" if connect_error == OK else "Connection refused: use a valid loopback ws:// URL."
+	if connect_error != OK and had_active_match:
+		reconnect_button.visible = true
+
+
+func _reconnect_to_match() -> void:
+	reconnect_pending = true
+	reconnect_button.visible = false
+	_connect_to_server()
 
 
 func _return_to_menu() -> void:
@@ -186,12 +204,24 @@ func _on_network_event(event: Dictionary) -> void:
 	match kind:
 		2:
 			status_label.text = "Connected as %s · session %s" % [str(payload.client_id), str(payload.session_id).left(8)]
+			if reconnect_pending:
+				var resume_error: int = network_client.resume_active_game()
+				if resume_error != OK:
+					reconnect_pending = false
+					status_label.text = "Connected · active match resume could not be requested."
 		5:
 			room_field.text = str(payload.room_id)
 			status_label.text = "Room %s · %d member(s)%s" % [str(payload.room_id), int(payload.member_count), " · host" if bool(payload.host) else ""]
 		8:
+			had_active_match = true
 			status_label.text = "Authoritative match running · you are animal %d" % (int(payload.player_slot) + 1)
 			result_label.text = "Seed %s · rules %s" % [str(payload.snapshot.seed), str(payload.rules_version)]
+			_render_snapshot(payload.snapshot)
+		14:
+			reconnect_pending = false
+			had_active_match = true
+			status_label.text = "Co-op resumed · tick %d · animal %d" % [int(payload.snapshot.tick), int(payload.player_slot) + 1]
+			result_label.text = "Same authoritative match · reconnect token rotated"
 			_render_snapshot(payload.snapshot)
 		10:
 			status_label.text = "Server tick %d · confirmed inputs %s" % [int(payload.tick), str(payload.input_ids)]
@@ -199,6 +229,9 @@ func _on_network_event(event: Dictionary) -> void:
 		11:
 			result_label.text = "%s · tick %d · state %s" % [str(payload.outcome).to_upper(), int(payload.tick), str(payload.state_hash).left(16)]
 		6:
+			if reconnect_pending:
+				reconnect_pending = false
+				reconnect_button.visible = true
 			status_label.text = "Network error · %s: %s" % [str(payload.get("code", "error")), str(payload.get("message", ""))]
 
 

@@ -1,0 +1,5 @@
+Anima Wilds — evidence: network.team_arena_godot_contract_v1
+Command: GODOT=/home/meada/.local/bin/godot make network-protocol-smoke
+Result: PASS — Godot Engine v4.6.1.stable; network_protocol_smoke reports AW v1/v2/v3/v4 contracts and strict four-slot team schemas.
+Coverage: v4 kinds 20..26 accepted, kinds outside the range rejected, v3 rejects team kinds, exact payload shape, team assignment must match slot, four fighters and input IDs, start/input/reconnect/result/error schemas; NetworkClient preload, v4 event validation and API preconditions. Existing v1/v2/v3 tests retained.
+Limits: no Go lobby route, four-participant room, server snapshot/input/result integration, live WebSocket match, team replay download, or GATE-09 approval.

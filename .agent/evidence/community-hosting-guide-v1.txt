@@ -1,0 +1,11 @@
+Anima Wilds — guia de hosting comunitário
+Data: 2026-12-05
+
+PASS
+- `NETWORK_HOSTING.md` documenta o binário empacotado Linux/Windows, execução em loopback, reverse proxy TLS/WSS, health check, configuração do cliente e limites conhecidos.
+- `make GO=/home/meada/.local/share/anima-wilds/toolchains/go1.27.4/bin/go GODOT=godot local-lobby-server-smoke` passou em Godot 4.6.1: import, binário Linux empacotado, health readiness local e início/parada gerenciados.
+- Linha de comando do pacote com endereço loopback explícito inicializou e `GET /healthz` respondeu 200 `ok`; `.agent/logs/community-hosting-cli-smoke.log` (8787 já estava ocupado, foi usada porta loopback livre). Foi usada porta livre porque 8787 já estava ocupada.
+
+NÃO VERIFICADO
+- Sem host externo, DNS, certificado TLS público, configuração real do proxy, conectividade remota, NAT ou runtime Windows.
+- A documentação não aprova hosting público nem GATE-09; o lobby continua loopback-only e salas/replays continuam voláteis.

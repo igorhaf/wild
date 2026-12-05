@@ -39,7 +39,7 @@ func TestRejectMalformedUnsupportedOversizedAndInvalidSequence(t *testing.T) {
 		{"short", valid[:9], ErrMalformed},
 		{"magic", append([]byte{0, 0}, valid[2:]...), ErrMalformed},
 		{"trailing", append(append([]byte{}, valid...), 0), ErrMalformed},
-		{"unsupported version", append([]byte{0x41, 0x57, 4}, valid[3:]...), ErrUnsupportedVer},
+		{"unsupported version", append([]byte{0x41, 0x57, 5}, valid[3:]...), ErrUnsupportedVer},
 		{"invalid kind", append(append([]byte{}, valid[:3]...), append([]byte{0}, valid[4:]...)...), ErrInvalidKind},
 		{"zero sequence", append(append([]byte{}, valid[:4]...), append([]byte{0, 0, 0, 0}, valid[8:]...)...), ErrInvalidSequence},
 		{"oversized", append(append([]byte{}, valid[:8]...), 0x04, 0x01), ErrPayloadTooLarge},
@@ -55,7 +55,7 @@ func TestRejectMalformedUnsupportedOversizedAndInvalidSequence(t *testing.T) {
 }
 
 func TestVersionTwoGameFrame(t *testing.T) {
-	for _, kind := range []byte{8, 12} {
+	for _, kind := range []byte{8, 12, 13, 14} {
 		frame := Frame{Version: Version2, Kind: kind, Sequence: 1, Payload: []byte("{}")}
 		encoded, err := frame.MarshalBinary()
 		if err != nil {
@@ -69,8 +69,21 @@ func TestVersionTwoGameFrame(t *testing.T) {
 			t.Fatalf("version two round trip mismatch: %#v", decoded)
 		}
 	}
-	if _, err := (Frame{Version: Version, Kind: 8, Sequence: 1}).MarshalBinary(); !errors.Is(err, ErrInvalidKind) {
-		t.Fatalf("version one must reject game-only kinds, got %v", err)
+	for _, kind := range []byte{8, 9} {
+		if _, err := (Frame{Version: Version, Kind: kind, Sequence: 1}).MarshalBinary(); err != nil {
+			t.Fatalf("version one should accept lobby discovery kind %d, got %v", kind, err)
+		}
+	}
+	if _, err := (Frame{Version: Version, Kind: 12, Sequence: 1}).MarshalBinary(); err != nil {
+		t.Fatalf("version one should accept matchmaking cancellation kind, got %v", err)
+	}
+	for _, kind := range []byte{13, 14, 15, 16, 17, 18} {
+		if _, err := (Frame{Version: Version, Kind: kind, Sequence: 1}).MarshalBinary(); err != nil {
+			t.Fatalf("version one should accept spectator/replay kind %d, got %v", kind, err)
+		}
+	}
+	if _, err := (Frame{Version: Version, Kind: 19, Sequence: 1}).MarshalBinary(); !errors.Is(err, ErrInvalidKind) {
+		t.Fatalf("version one must reject kinds outside spectator/replay contract, got %v", err)
 	}
 }
 
@@ -99,10 +112,33 @@ func TestVersionThreeArenaGoldenAndKindRange(t *testing.T) {
 	for _, invalid := range []Frame{
 		{Version: Version3, Kind: MinV3Kind - 1, Sequence: 1},
 		{Version: Version3, Kind: MaxV3Kind + 1, Sequence: 1},
-		{Version: Version2, Kind: MinV3Kind, Sequence: 1},
+		{Version: Version2, Kind: MaxV2Kind + 1, Sequence: 1},
 	} {
 		if _, err := invalid.MarshalBinary(); !errors.Is(err, ErrInvalidKind) {
 			t.Fatalf("invalid arena frame accepted: %#v, err=%v", invalid, err)
+		}
+	}
+}
+
+func TestVersionFourTeamArenaKindRange(t *testing.T) {
+	for _, kind := range []byte{MinV4Kind, MaxV4Kind} {
+		encoded, err := (Frame{Version: Version4, Kind: kind, Sequence: 1, Payload: []byte("{}")}).MarshalBinary()
+		if err != nil {
+			t.Fatalf("version 4 kind %d should be valid: %v", kind, err)
+		}
+		decoded, err := Parse(encoded)
+		if err != nil || decoded.Version != Version4 || decoded.Kind != kind {
+			t.Fatalf("version 4 kind %d round trip failed: %#v %v", kind, decoded, err)
+		}
+	}
+	for _, invalid := range []Frame{
+		{Version: Version4, Kind: MinV4Kind - 1, Sequence: 1},
+		{Version: Version4, Kind: MaxV4Kind + 1, Sequence: 1},
+		{Version: Version3, Kind: MinV4Kind, Sequence: 1},
+		{Version: Version4, Kind: 19, Sequence: 1},
+	} {
+		if _, err := invalid.MarshalBinary(); !errors.Is(err, ErrInvalidKind) {
+			t.Fatalf("versioned team kind was accepted: %#v err=%v", invalid, err)
 		}
 	}
 }
@@ -113,7 +149,7 @@ func TestMarshalRejectsInvalidFields(t *testing.T) {
 		frame Frame
 		want  error
 	}{
-		{"unsupported version", Frame{Version: 4, Kind: 1, Sequence: 1}, ErrUnsupportedVer},
+		{"unsupported version", Frame{Version: 5, Kind: 1, Sequence: 1}, ErrUnsupportedVer},
 		{"invalid kind", Frame{Version: 1, Kind: 0, Sequence: 1}, ErrInvalidKind},
 		{"invalid sequence", Frame{Version: 1, Kind: 1}, ErrInvalidSequence},
 		{"oversized payload", Frame{Version: 1, Kind: 1, Sequence: 1, Payload: bytes.Repeat([]byte{1}, MaxPayload+1)}, ErrPayloadTooLarge},

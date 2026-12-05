@@ -1,6 +1,6 @@
 {
   "generator": "tools/generate_audio.py",
-  "generator_sha256": "3370bdd8009494d13221264920487967d916a8e06492d267661a689310fc639f",
+  "generator_sha256": "3ea7b8c9c4c9abf05af82270f046bfdc3291bc20b73b36d28ccad8446db33886",
   "version": "1.0",
   "date": "2026-12-04",
   "sample_rate_hz": 22050,
@@ -26,14 +26,20 @@
       "role": "Crowned Rootback attack telegraph call",
       "sha256": "ede6da4785cf7e3954eabfbb131f5bea26cae5417b09d135dd823c7b79818ddc",
       "size_bytes": 27386,
-      "source": "deterministic local synthesis; no external sample"
+      "source": "deterministic local synthesis; no external sample",
+      "category": "boss",
+      "event": "warning",
+      "context": "rootback"
     },
     {
       "path": "assets/audio/rootback_impact.wav",
       "role": "Crowned Rootback root sweep and ground impact",
       "sha256": "91aa1eb2a62bb093f2a795db965e2d6dee7a0a2614177c55f122b7a07d1ddba1",
       "size_bytes": 18566,
-      "source": "deterministic local synthesis; no external sample"
+      "source": "deterministic local synthesis; no external sample",
+      "category": "boss",
+      "event": "impact",
+      "context": "rootback"
     },
     {
       "path": "assets/audio/mosslight_theme.wav",
@@ -60,154 +66,223 @@
       "role": "original melodic ground-race start signal",
       "sha256": "908f2289aaf793b360f0e1b90f09b0d0ee388449d044cb9bc68473b9777cc030",
       "size_bytes": 46348,
-      "source": "deterministic local synthesis; no external sample"
+      "source": "deterministic local synthesis; no external sample",
+      "category": "minigame",
+      "event": "start",
+      "context": "ground_race"
     },
     {
       "path": "assets/audio/aquatic_race_start.wav",
       "role": "original bubbling water-race start signal",
       "sha256": "28e519e9fdf9858422b8fefbeda67ccacd31407c091111526320b2dff9782721",
       "size_bytes": 50758,
-      "source": "deterministic local synthesis; no external sample"
+      "source": "deterministic local synthesis; no external sample",
+      "category": "minigame",
+      "event": "start",
+      "context": "aquatic_race"
     },
     {
       "path": "assets/audio/aquatic_pearl.wav",
       "role": "original bright pearl pickup chime for the aquatic race",
       "sha256": "0a34b13356dc854d817a3a7c54a8b0fbec74105140bdccfe10459182233d8294",
       "size_bytes": 25622,
-      "source": "deterministic local synthesis; no external sample"
+      "source": "deterministic local synthesis; no external sample",
+      "category": "minigame",
+      "event": "pickup",
+      "context": "aquatic_race"
     },
     {
       "path": "assets/audio/aerial_circuit_start.wav",
       "role": "original airy ascending start signal for the aerial circuit",
       "sha256": "c28e23616bd00dc1d2e99fd55a52f0a40bd6b6c9ea8b57c956ac67662e721a47",
       "size_bytes": 47672,
-      "source": "deterministic local synthesis; no external sample"
+      "source": "deterministic local synthesis; no external sample",
+      "category": "minigame",
+      "event": "start",
+      "context": "aerial_circuit"
     },
     {
       "path": "assets/audio/aerial_ring.wav",
       "role": "original high shimmer for flying through a sky ring",
       "sha256": "8308704f6a69ee21ddb0089293d91d526c949250d8f00d17d83dadcc208f9ad0",
       "size_bytes": 21212,
-      "source": "deterministic local synthesis; no external sample"
+      "source": "deterministic local synthesis; no external sample",
+      "category": "minigame",
+      "event": "checkpoint",
+      "context": "aerial_circuit"
     },
     {
       "path": "assets/audio/obstacle_course_start.wav",
       "role": "original rhythmic start signal for the obstacle course",
       "sha256": "606da106a9a7507d9876a18da192df0664eba2e146f3333fe14a62a0e19e7cbb",
       "size_bytes": 46348,
-      "source": "deterministic local synthesis; no external sample"
+      "source": "deterministic local synthesis; no external sample",
+      "category": "minigame",
+      "event": "start",
+      "context": "obstacle_course"
     },
     {
       "path": "assets/audio/obstacle_clear.wav",
       "role": "original short pickup sound for course berries",
       "sha256": "ce8dc13c8bc1be2fb89ea143318a3ab5fdd457e8d7dc3ee3fbc3fa92cad830d2",
       "size_bytes": 18566,
-      "source": "deterministic local synthesis; no external sample"
+      "source": "deterministic local synthesis; no external sample",
+      "category": "minigame",
+      "event": "pickup",
+      "context": "obstacle_course"
     },
     {
       "path": "assets/audio/flag_capture_start.wav",
       "role": "original playful start signal for the animal flag match",
       "sha256": "fecb5c7d31a5e7f1f6cc21ea7ff2bd2621dfc035152a2b1a152830d65260759c",
       "size_bytes": 40616,
-      "source": "deterministic local synthesis; no external sample"
+      "source": "deterministic local synthesis; no external sample",
+      "category": "minigame",
+      "event": "start",
+      "context": "flag_capture"
     },
     {
       "path": "assets/audio/flag_score.wav",
       "role": "original paired chime for a successful flag capture",
       "sha256": "cd34d8d15cc96bf8e875017351a2b803db1119c6fe0a0d8d8f18d53f38cd62e2",
       "size_bytes": 27386,
-      "source": "deterministic local synthesis; no external sample"
+      "source": "deterministic local synthesis; no external sample",
+      "category": "minigame",
+      "event": "score",
+      "context": "flag_capture"
     },
     {
       "path": "assets/audio/survival_start.wav",
       "role": "original low-to-high call for the start of the animal survival challenge",
       "sha256": "c151ea0f79b678d3f3ede95d0d1e67a86a126542a4af7252b4d56206f9e94775",
       "size_bytes": 37970,
-      "source": "deterministic local synthesis; no external sample"
+      "source": "deterministic local synthesis; no external sample",
+      "category": "minigame",
+      "event": "start",
+      "context": "survival_waves"
     },
     {
       "path": "assets/audio/survival_wave_clear.wav",
       "role": "original bright chord for clearing an animal survival wave",
       "sha256": "007d5e2292c9d0913d2f9f2542ee52a2e5e4bf77f59d61303204139b0ffc1bc4",
       "size_bytes": 23858,
-      "source": "deterministic local synthesis; no external sample"
+      "source": "deterministic local synthesis; no external sample",
+      "category": "minigame",
+      "event": "wave_clear",
+      "context": "survival_waves"
     },
     {
       "path": "assets/audio/football_start.wav",
       "role": "original whistle-like call for the animal football match",
       "sha256": "fa42c899aa5cda70ec072c4a41de71b9feb1cfad0bffeebdd731b3e78ef86fdf",
       "size_bytes": 31796,
-      "source": "deterministic local synthesis; no external sample"
+      "source": "deterministic local synthesis; no external sample",
+      "category": "minigame",
+      "event": "start",
+      "context": "creature_football"
     },
     {
       "path": "assets/audio/football_kick.wav",
       "role": "original soft impact cue for kicking or passing the football",
       "sha256": "05bfa94e961d4130a52e15a4f415c545cf6af06402cc4469dd9bfc7921279456",
       "size_bytes": 7982,
-      "source": "deterministic local synthesis; no external sample"
+      "source": "deterministic local synthesis; no external sample",
+      "category": "minigame",
+      "event": "kick",
+      "context": "creature_football"
     },
     {
       "path": "assets/audio/football_goal.wav",
       "role": "original bright chord for an animal football goal",
       "sha256": "691590243412e2e1fe093585e1006416f4b91e90c0b4da1af52bfa158877e7a3",
       "size_bytes": 39734,
-      "source": "deterministic local synthesis; no external sample"
+      "source": "deterministic local synthesis; no external sample",
+      "category": "minigame",
+      "event": "goal",
+      "context": "creature_football"
     },
     {
       "path": "assets/audio/knockout_start.wav",
       "role": "original energetic call for the animal ring-out arena",
       "sha256": "8c2967cc4d4e6603d9c3d64fe82cd37dceb0d81d90bdf21848ab913e6f8c90d9",
       "size_bytes": 34442,
-      "source": "deterministic local synthesis; no external sample"
+      "source": "deterministic local synthesis; no external sample",
+      "category": "minigame",
+      "event": "start",
+      "context": "knockout_arena"
     },
     {
       "path": "assets/audio/knockout_hit.wav",
       "role": "original soft woody impact for a non-graphic animal strike",
       "sha256": "97a739f681696fc0e1c6d26189456d65e1c028f4d651feab1dbf8bdf71ef78a4",
       "size_bytes": 6658,
-      "source": "deterministic local synthesis; no external sample"
+      "source": "deterministic local synthesis; no external sample",
+      "category": "minigame",
+      "event": "hit",
+      "context": "knockout_arena"
     },
     {
       "path": "assets/audio/ring_out.wav",
       "role": "original low descending cue for an animal leaving the ring",
       "sha256": "631e15b903af18ee0fe7280e053399c3fd766ff43e713bcf5851c6c492d11864",
       "size_bytes": 21212,
-      "source": "deterministic local synthesis; no external sample"
+      "source": "deterministic local synthesis; no external sample",
+      "category": "minigame",
+      "event": "ring_out",
+      "context": "knockout_arena"
     },
     {
       "path": "assets/audio/expedition_start.wav",
       "role": "original woodland chord for a cooperative animal expedition launch",
       "sha256": "ed4e34fcb22e982d9d5d2091829cf20992702cfd69c576171b9f07c48ba64ba1",
       "size_bytes": 46348,
-      "source": "deterministic local synthesis; no external sample"
+      "source": "deterministic local synthesis; no external sample",
+      "category": "minigame",
+      "event": "start",
+      "context": "cooperative_expedition"
     },
     {
       "path": "assets/audio/expedition_pulse.wav",
       "role": "original gentle pulse while animals cooperate at a shrine",
       "sha256": "062949904160c0cbfc0495d04c259b4ecbd7cc220a47b714d83d26473e3b3763",
       "size_bytes": 9746,
-      "source": "deterministic local synthesis; no external sample"
+      "source": "deterministic local synthesis; no external sample",
+      "category": "minigame",
+      "event": "objective_pulse",
+      "context": "cooperative_expedition"
     },
     {
       "path": "assets/audio/expedition_clear.wav",
       "role": "original bright seed chime for clearing a cooperative expedition shrine",
       "sha256": "51dd991eae22850488b39fc0c4e215162b18fc67d56f26b62dfd321df03e2f58",
       "size_bytes": 39734,
-      "source": "deterministic local synthesis; no external sample"
+      "source": "deterministic local synthesis; no external sample",
+      "category": "minigame",
+      "event": "clear",
+      "context": "cooperative_expedition"
     },
     {
       "path": "assets/audio/treasure_found.wav",
       "role": "soft original chime for discovered seed caches",
       "sha256": "7f833089945a38923201395556ab05e0d55f5f3375c9bc4d1686133c75efe6ae",
       "size_bytes": 36206,
-      "source": "deterministic local synthesis; no external sample"
+      "source": "deterministic local synthesis; no external sample",
+      "category": "minigame",
+      "event": "discovery",
+      "context": "treasure_hunt"
     },
     {
       "path": "assets/audio/precision_hit.wav",
       "role": "short original ping for a seed target hit",
       "sha256": "96dc58db2e49b81d2db31324548f97dd9f904ee432146bf4c725fe918d9369ac",
       "size_bytes": 22094,
-      "source": "deterministic local synthesis; no external sample"
+      "source": "deterministic local synthesis; no external sample",
+      "category": "minigame",
+      "event": "success",
+      "context": [
+        "precision_trial",
+        "elemental_memory"
+      ]
     },
     {
       "path": "assets/audio/music_menu_theme.wav",

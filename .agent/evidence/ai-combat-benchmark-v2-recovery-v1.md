@@ -1,0 +1,7 @@
+# Recuperação do benchmark AI v2 após importação de arte
+
+- A integração visual do ataque adicionou um PNG a `scenes/arena.tscn` via script adaptador. A primeira execução headless do smoke identificou que o asset ainda não tinha sido importado pelo editor. Um lote subsequente do benchmark falhou ao carregar a cena/adapter por falta do sidecar de recurso; a falha manteve o manifesto em `failed_batch`, seed 2045, com exatamente 8.208 partidas anteriormente concluídas.
+- Causa corrigida pelo fluxo oficial `godot --headless --path . --import`, que criou `.import` e o recurso compactado. Smoke visual focado e validador passaram depois da importação.
+- Recuperação: runner original retomado sobre o mesmo manifesto, sem `--reset`, usando o mesmo seed 2045. 432/432 concluídas em 60,5 s, zero unresolved/timeouts; digest do lote `3bcba4f0378b744ff3847989112b02d520275c20aed905766f37cd03051954f3`. Manifesto voltou a `in_progress` com 8.640 jogos em 20 seeds.
+- Todos os arquivos de entrada listados em `rules_sha256` foram revalidados antes da retomada. A cena/adaptador alteram apenas o sprite e o teste prova hash de simulação idêntico. Nenhum combate/conteúdo hashado foi editado. O runner foi retomado para continuar até 100k.
+- Aprendizado operacional: toda imagem ligada por `preload` deve passar por importação Godot antes de iniciar processos headless concorrentes; o smoke de import/resource detecta isso antes de uma matriz longa.

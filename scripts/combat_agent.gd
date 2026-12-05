@@ -23,6 +23,7 @@ func decide(observation: Dictionary) -> Dictionary:
 	var in_special_range := bool(observation.get("in_special_range", false))
 	var opponent_attacking := bool(observation.get("opponent_attacking", false))
 	var opponent_recovering := bool(observation.get("opponent_recovering", false))
+	var retreat_blocked := bool(observation.get("retreat_blocked", false))
 	var ally_needs_support := bool(observation.get("ally_needs_support", false))
 	var combo_ready := bool(observation.get("combo_ready", false))
 	var tick := int(observation.get("tick", 0))
@@ -99,11 +100,11 @@ func decide(observation: Dictionary) -> Dictionary:
 			special = special_ready and in_special_range and tick % 300 == 0
 		"adaptive":
 			if opponent_attacking and not opponent_recovering:
-				move = -direction.normalized()
+				move = Vector2.ZERO if retreat_blocked else -direction.normalized()
 			else:
 				move = direction.normalized() if not in_range else Vector2.ZERO
 				run = distance > 220.0 and not opponent_attacking
-			attack = attack_ready and in_range and (opponent_recovering or (not opponent_attacking and tick % 30 == 0))
+			attack = attack_ready and in_range and (opponent_recovering or (not opponent_attacking and tick % 30 == 0) or (retreat_blocked and tick % 30 == 0))
 			special = special_ready and in_special_range and opponent_recovering
 		"random_controlled":
 			var random_decision := rng.randf()

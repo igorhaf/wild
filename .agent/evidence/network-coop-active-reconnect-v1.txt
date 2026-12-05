@@ -1,0 +1,14 @@
+network.active_coop_reconnect_v1 — evidências
+Data: 2026-12-05; Godot 4.6.1; Go 1.27.4. Os comandos de execução originais usaram uma cópia temporária de Go 1.27.4, pois o binário não estava no PATH. Depois foi localizada a instalação do projeto em `/home/meada/.local/share/anima-wilds/toolchains/go1.27.4/bin`; os comandos abaixo agora apontam para esse caminho reproduzível. A cópia duplicada de /tmp foi removida para não manter 283 MiB redundantes.
+
+PASS: /home/meada/.local/share/anima-wilds/toolchains/go1.27.4/bin/go -C server test ./internal/protocol ./internal/simulation/cooperative -count=1
+PASS: /home/meada/.local/share/anima-wilds/toolchains/go1.27.4/bin/go -C server test ./internal/lobby -run 'Test(AuthoritativeCoop|CooperativeFaultSchedule)' -count=1
+PASS: GODOT_BIN=/home/meada/.local/bin/godot tools/run-godot-check.sh /tmp/anima-network-protocol-coop-active-final.log --headless --path . --script res://tests/network_protocol_smoke.gd
+PASS: GO_BIN=/home/meada/.local/share/anima-wilds/toolchains/go1.27.4/bin/go GODOT_BIN=/home/meada/.local/bin/godot bash tools/run_network_lobby_smoke.sh
+Saída E2E: network_lobby_smoke: PASS (public/private discovery, active co-op reconnect, fixed-tick inputs, authoritative result, shared hash 6958fc54983bd8f5637062e5a09d6adf9f744d67600fb928513abaa4e9d8be99).
+PASS: git diff --check.
+
+Falha de execução abrangente registrada: go test de todo o lobby, sob concorrência com o benchmark, teve timeout em TestAuthoritativeArenaStartInputsSnapshotsAndKnockoutResult ao aguardar inputs [194 194]. Os pacotes protocol/cooperative passaram naquela execução; o conjunto focado de lobby passou depois. Não contabilizar como aprovação da suíte ampla.
+
+Benchmark independente preservado: PID Python 411820; manifesto oficial `.agent/evidence/ai-combat-benchmark-100k-v4-progress.json` tinha 34.992/100.000 (81 lotes), zero timeout, seed final 2106; último lote 65,011 s, média acumulada 63,275 s (~2h39 linear restante). Nenhum arquivo-fonte hashado do benchmark foi alterado. Pacotes rebuilt: `server/packaged/linux-amd64/anima-wilds-lobby.bin` e `server/packaged/windows-amd64/anima-wilds-lobby.exe`; o smoke de ciclo de vida do pacote Linux passou. Logs em `.agent/logs/network-coop-active-*.log`.
+PASS: manifesto oficial v4 validado contra SHA-256 atual de MATRIX_SCRIPT e de cada INPUT_PATHS; todos coincidem. A unidade não alterou nenhuma dessas fontes.

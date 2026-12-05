@@ -1,0 +1,2 @@
+benchmark batch seed=2045 completed=432 total=8640/100000 elapsed=60.5s report_sha256=3bcba4f0378b744ff3847989112b02d520275c20aed905766f37cd03051954f3
+benchmark status=in_progress completed=8640 target=100000 seeds=20 manifest=/home/meada/projetos/wild/.agent/evidence/ai-combat-benchmark-100k-v2-progress.json

@@ -29,6 +29,18 @@ func DecodeArenaInput(payload []byte) (ArenaInput, error) {
 }
 
 func ValidateArenaStart(payload []byte) error {
+	return validateEmptyObject(payload, "arena start request")
+}
+
+func ValidateTeamArenaStart(payload []byte) error {
+	return validateEmptyObject(payload, "team arena start request")
+}
+
+func DecodeTeamArenaInput(payload []byte) (ArenaInput, error) {
+	return DecodeArenaInput(payload)
+}
+
+func validateEmptyObject(payload []byte, label string) error {
 	var value map[string]json.RawMessage
 	decoder := json.NewDecoder(bytes.NewReader(payload))
 	decoder.DisallowUnknownFields()
@@ -39,7 +51,7 @@ func ValidateArenaStart(payload []byte) error {
 		return err
 	}
 	if value == nil || len(value) != 0 {
-		return errors.New("arena start request must be an empty object")
+		return errors.New(label + " must be an empty object")
 	}
 	return nil
 }

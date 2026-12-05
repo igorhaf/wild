@@ -16,7 +16,7 @@
 | GATE-06 Required fusions | IN_PROGRESS | `tools/validate_content.py`; generated 66+66 catalogs | All specified fusion effects implemented, tested and balanced across the full roster |
 | GATE-07 Balance lab | IN_PROGRESS | `.agent/evidence/ai-combat-benchmark-smoke.md`; live `.agent/evidence/ai-combat-benchmark-progress.json` | 100,000 completed combats, anomaly analysis, justified tuning, reruns and gate packet |
 | GATE-08 Arena modes | IN_PROGRESS | Team, FFA, survival, boss, training, tournament and local ruleset evidence in `.agent/evidence/` | Complete mode matrix, rule coverage, equipment/progression integration, usability and regression |
-| GATE-09 Functional multiplayer | NOT_STARTED | No networked match runtime is present | Authoritative server, sessions, direct/network play, reconnect, sync, abuse/security and network tests |
+| GATE-09 Functional multiplayer | IN_PROGRESS | This 2026-12-04 row is superseded by later loopback AW v1/v2/v3 work recorded in the update below | The remaining current gaps are remote hosting/direct connectivity verification, bot fill, teams, spectators, online replays and full section 36 acceptance |
 | GATE-10 Strategic 4×4 RPG | NOT_STARTED | No strategic 4×4 runtime is present | Required turn-based/team rules, roles, conditions, UI, AI and full gameplay verification |
 | GATE-11 Procedural open world | IN_PROGRESS | `.agent/evidence/mosslight-backdrop-v1.md`; deterministic grove smoke | Chunk streaming/persistence, required biomes, traversability, discoveries, ecology and scale/performance proof |
 | GATE-12 Autonomous NPCs | IN_PROGRESS | Wandering Moss Badger behavior and exploration smoke | Required perception, needs, memory, schedules, relationships and population-scale validation |
@@ -31,3 +31,18 @@
 | GATE-21 Full requirement audit | NOT_STARTED | This preliminary status map only | Requirement-by-requirement matrix from the entire specification with independently reproducible evidence |
 
 Do not change any entry to `IMPLEMENTED` or `VERIFIED` based only on these partial records. Each gate still needs its own criteria, commands, results, date, version, artifact hashes, evidence and limitations. Global Goal remains active and incomplete.
+
+## Status correction — 2026-12-05
+
+Subsequent network units supersede the original GATE-09 snapshot: AW v1 room creation/public discovery and FIFO matchmaking, AW v2 authoritative co-op with bounded active reconnect, and AW v3 authoritative arena with bounded active reconnect now have Go/Godot evidence. The server package remains loopback-only and the multiplayer feature set is partial. GATE-09 is therefore `IN_PROGRESS`, not `IMPLEMENTED` or `VERIFIED`. Current details: `.agent/checkpoints/network-active-match-reconnect-v1.md`, `.agent/checkpoints/network-coop-active-reconnect-v1.md`, `.agent/checkpoints/network-basic-fifo-matchmaking-v1.md`.
+
+
+- Atualização 2026-12-05: AW v3 recebeu suporte read-only de espectador ao vivo para arena 1v1 (até seis viewers), com snapshot, pausa/reconexão e resultado. Testes Go e E2E de três cenas passaram. Isso não cobre replay, equipes ou hosting remoto; GATE-09 segue `IN_PROGRESS`. Evidência `.agent/checkpoints/network-live-arena-spectators-v1.md`.
+- Atualização 2026-12-05: AW v3 agora oferece download de replay pós-partida para membros da sala quando a simulação reexecutada confere com o snapshot/resultado terminal. Captura snapshots a 10 Hz e comandos aceitos em páginas dinâmicas ≤1 KiB; cliente Godot inclui playback, seek, velocidade e export JSON. Replay histórico, times online, hosting remoto e aceitação integral da seção 36 continuam pendentes; GATE-09 permanece `IN_PROGRESS`. Evidência `.agent/checkpoints/network-online-arena-replay-v1.md`.
+
+- Atualização 2026-12-05: replay AW v3 agora possui E2E de dois `NetworkClient` Godot contra lobby Go real, incluindo combate terminal, páginas, hashes e export JSON. Continua limitado a 1v1 volátil. Guia `NETWORK_HOSTING.md` documenta proxy TLS/WSS; somente ciclo de vida local do binário Linux foi verificado. Equipes online e hosting remoto operacional permanecem pendentes; GATE-09 fica `IN_PROGRESS`.
+
+
+## Partial combat-art evidence — 2026-12-05
+
+Four base animals now have authored basic-attack and special-attack strips; the special strips are runtime integrated for player/rival, alpha/provenance validated, and impact captures inspected. See `.agent/checkpoints/0138-roster-attack-animations.md` and `.agent/checkpoints/0142-authored-special-attack-roster.md`. This remains partial evidence for GATE-02/03; it does not satisfy the complete 12-family/120-archetype graphic scope or all combat states, and no gate status is upgraded.

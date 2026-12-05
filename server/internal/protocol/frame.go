@@ -1,4 +1,4 @@
-// Package protocol defines the bounded Anima Wilds v1-v3 binary frame contracts.
+// Package protocol defines the bounded Anima Wilds v1-v4 binary frame contracts.
 package protocol
 
 import (
@@ -10,13 +10,16 @@ const (
 	Version        = byte(1)
 	Version2       = byte(2)
 	Version3       = byte(3)
+	Version4       = byte(4)
 	HeaderSize     = 10
 	MaxPayload     = 1024
 	MinMessageKind = byte(1)
-	MaxV1Kind      = byte(7)
-	MaxV2Kind      = byte(12)
+	MaxV1Kind      = byte(18)
+	MaxV2Kind      = byte(14)
 	MinV3Kind      = byte(13)
-	MaxV3Kind      = byte(17)
+	MaxV3Kind      = byte(19)
+	MinV4Kind      = byte(20)
+	MaxV4Kind      = byte(26)
 )
 
 var (
@@ -82,7 +85,7 @@ func Parse(data []byte) (Frame, error) {
 }
 
 func supportedVersion(version byte) bool {
-	return version == Version || version == Version2 || version == Version3
+	return version == Version || version == Version2 || version == Version3 || version == Version4
 }
 
 func validKind(version, kind byte) bool {
@@ -95,5 +98,8 @@ func validKind(version, kind byte) bool {
 	if version == Version2 {
 		return kind <= MaxV2Kind
 	}
-	return version == Version3 && kind >= MinV3Kind && kind <= MaxV3Kind
+	if version == Version3 {
+		return kind >= MinV3Kind && kind <= MaxV3Kind
+	}
+	return version == Version4 && kind >= MinV4Kind && kind <= MaxV4Kind
 }

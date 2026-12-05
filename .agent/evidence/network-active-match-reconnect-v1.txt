@@ -1,0 +1,18 @@
+Anima Wilds — evidência da unidade network.active_arena_reconnect_v1
+Data: 2026-12-05
+
+Verificações aprovadas:
+1. Go 1.27.4: go test ./server/internal/protocol -count=1 — PASS.
+2. Go 1.27.4: go test ./server/internal/simulation/arena ./server/internal/lobby -run 'Test(RebindSession|AuthoritativeArenaReconnect)' -count=1 — PASS. Abrange rebind estável do slot/hash, continuidade da sequência, pausa sem avançar ticks, snapshot ao peer, token rotativo, replay recusado e expiração seguida de aborto.
+3. Godot 4.6.1: tests/network_protocol_smoke.gd — PASS. Schemas AW v3 aceitam Start com token e resume kinds 18/19; rejeitam payload de resume com estado adicional.
+4. Go lobby completo e simulação de arena: PASS no target make network-arena-smoke; inclui os testes de expiração e retomada.
+5. tests/network_arena_client_smoke.gd contra lobby Go local — PASS: dois clientes, inputs/estado compartilhado, aviso de pausa, retoma no mesmo slot e rotação de token.
+6. tests/network_arena_scene_smoke.gd contra lobby Go local — PASS: UI, host-only Start, duas criaturas, reconexão automática e próximo input sequenciado.
+7. A mesma cena com o servidor Linux empacotado — PASS. Hash do binário Linux: 14517d2f38da0b005b4cc35c813b6cdac0034cdbcc42bdf1e00a6bd15a43bbdc. Binário Windows foi recompilado, mas não executado neste host; SHA-256: 7f02ee86382601e40285ecf84a03ee3d2df2f3d1b441571f1e51e12178d1cf11.
+8. git diff --check — PASS após integração.
+
+Uma primeira execução do smoke cliente apontou somente inferência de tipo Variant em variável local; foi corrigida com tipo String explícito e o cliente, as duas cenas e o teste do servidor empacotado passaram na repetição. Esse erro de parse não alterou produção.
+
+Limite de aceitação: reconnect implementado para o duelo de arena em memória no servidor local. Sem validação remota, NAT, reconexão coop v2 ou persistência pós-restart; GATE-09 permanece aberto.
+
+Estado independente do benchmark AI v4 no checkpoint: 28.944/100.000, 67 batches, zero timeout; média observada 63,084 s/lote. Hashes de todos os arquivos em rules_sha256 conferiram.

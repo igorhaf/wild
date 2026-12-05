@@ -1,0 +1,26 @@
+Anima Wilds — evidência da unidade network.public_room_discovery_v1
+Data da execução: 2026-12-05
+
+Implementação:
+- AW v1 kind 3 mantém {} como sala privada e aceita visibility=public.
+- Kinds 8/9 consultam salas públicas disponíveis no servidor conectado; resultado ordenado, limitado a 16, com indicador truncated.
+- network_arena_scene oferece toggle Public, Browse, menu de salas, seleção e entrada.
+- Limite: descoberta por servidor conectado; nenhum host remoto/global, matchmaking ou critério amplo de GATE-09 foi verificado.
+
+Verificações aprovadas:
+1. /home/meada/.local/share/anima-wilds/toolchains/go1.27.4/bin/go test ./internal/protocol -count=1 — PASS.
+2. /home/meada/.local/share/anima-wilds/toolchains/go1.27.4/bin/go test ./internal/lobby -run 'TestPublicRoomDiscoveryExcludesPrivateAndFullRooms|TestLoopbackCreateJoinAndRejectUnknownRoom' -count=1 — PASS.
+2a. /home/meada/.local/share/anima-wilds/toolchains/go1.27.4/bin/go test ./internal/lobby -run TestPublicRoomDiscovery -count=1 — PASS (private/full/started exclusions, stable sort, 16-room cap and truncation flag).
+3. Godot 4.6.1 network_protocol_smoke — PASS (framing AW v1/v2/v3; kinds 8/9 v1 aceitos, kind 10 rejeitado).
+4. tools/run_network_lobby_smoke.sh com Godot 4.6.1 — PASS: host público e privado, consulta de dois clientes, sala privada omitida, sala pública descoberta/ingressada, resultado autoritativo compartilhado.
+5. make network-arena-smoke com Go 1.27.4 e Godot 4.6.1 — PASS: Go simulation/lobby tests, cliente, cena visual de dois clientes com Browse/seleção/Join, rejeição de Start pelo guest, ACK de input/hash e aborto por desconexão.
+6. O mesmo target repetiu a cena com o servidor Linux empacotado — PASS.
+7. git diff --check — PASS após a integração.
+
+Uma primeira execução ampla de `go test ./internal/protocol ./internal/lobby` teve timeout em `TestAuthoritativeArenaStartInputsSnapshotsAndKnockoutResult` (espera de input IDs) sob contenção. A execução focal passou e o target posterior `network-arena-smoke` rodou a suíte de lobby com PASS; a falha transitória permanece registrada, sem declarar essa primeira execução aprovada.
+
+Hashes dos binários reconstruídos nesta unidade:
+- Linux: cfbb6ad71b42a0c9270a8741bfa3a7fc1242387f8fc5f13ae61c7948d1f721e4
+- Windows: a7fd2c2f89272e983947a9d7760d6ab905c1e02d7e9d0f057608bf10c60fb76c
+
+Estado do benchmark independente após checkpoint: manifesto v4 alcançou 23.760/100.000, 55 lotes, zero timeouts, média observada 62,965 s/lote; runner continuava ativo. Hashes atuais das fontes listadas em rules_sha256 conferiram sem divergência.

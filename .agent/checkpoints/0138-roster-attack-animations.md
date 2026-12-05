@@ -1,0 +1,8 @@
+# Checkpoint 0138 — ataques autorais para o elenco inicial
+
+- Produzidas folhas originais de quatro quadros para Moss Badger (investida de ombro), River Otter (varrida aquática de cauda) e Amber Beetle (golpe de chifres), além da mordida Ember Fox da unidade 0137. Cada uma tem grid RGBA horizontal 4×1 de 543×724 por frame, referência de criatura e prompt integral na proveniência.
+- PNGs e alpha foram importados em um único ciclo oficial Godot antes de referenciá-los por `preload`. O adaptador `scripts/arena_attack_visuals.gd` seleciona a tira pela identidade do combatente; não altera regras, estado simulado ou arquivos hashados do benchmark.
+- `arena_attack_visual_smoke` passou para 16 combinações de espécie/quadro, retorno a idle e seleção do sprite rival; o hash de combate permaneceu igual em cada espécie. `tools/validate_assets.py` passou: oito tiras, alpha genuíno, oito integradas.
+- Capturas OpenGL dos quatro impactos reais foram inspecionadas: `.agent/evidence/arena-ember_fox-attack-impact-1280x720.png`, `.agent/evidence/arena-moss_badger-attack-impact-1280x720.png`, `.agent/evidence/arena-river_otter-attack-impact-1280x720.png`, `.agent/evidence/arena-amber_beetle-attack-impact-1280x720.png`.
+- A unidade fecha apenas ataques básicos visuais das quatro espécies iniciais. Estados especiais/defesa/dano/derrubada com arte autoral, outros arquétipos e revisão de qualidade permanecem abertos; `arena.vertical_slice`, GATE-07 e GATE-08 não estão aprovados.
+- A coleta AI v2 continuou no mesmo manifesto sem alteração nos hashes de combate; conferir seu processo e o próximo seed antes de retomar.

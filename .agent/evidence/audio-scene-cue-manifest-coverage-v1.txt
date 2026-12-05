@@ -1,0 +1,21 @@
+audio.scene_cue_manifest_coverage_v1 — evidence
+
+Scope: static minigame cues and Rootback warning/impact metadata plus structural validation. No WAV regeneration.
+
+Commands and results:
+- Manifest-only refresh: import tools/generate_audio.py; call update_manifest(); compare SHA-256 for every assets/audio/*.wav before/after. PASS — 80 WAV hashes unchanged.
+- python3 tools/validate_audio_catalog.py — PASS: 16 music tracks, 15 music categories, 32 SFX, 6 ambience loops, 12 minigame contexts, 2 Rootback cues.
+- python3 tests/audio_scene_cue_manifest_smoke.py — PASS: 12 minigame contexts, Rootback warning/impact, paths/hashes/PCM format.
+
+Coverage represented in manifest:
+- Minigame contexts: ground_race, aquatic_race, aerial_circuit, obstacle_course, flag_capture, survival_waves, creature_football, knockout_arena, cooperative_expedition, treasure_hunt, precision_trial, elemental_memory. `precision_hit.wav` is reused by the latter two contexts.
+- Boss context: rootback, events warning and impact.
+- Each required cue is checked against its exact assets/audio path, SHA-256, and PCM 22050 Hz mono signed-16-bit WAV format.
+
+Final file hashes:
+- tools/generate_audio.py: 3ea7b8c9c4c9abf05af82270f046bfdc3291bc20b73b36d28ccad8446db33886
+- tools/validate_audio_catalog.py: 75afeb9fd6ed1683b5e65ba8af87d7d35ec0113132dbc8f71a63318dae2c38ab
+- tests/audio_scene_cue_manifest_smoke.py: d4f9c3a212d98c7a0baedc0cfe1ee113d836d2c5304333d1d5cad03d5442cedc
+- assets/audio/manifest.json: 0f4e6235f3c8f8b7cbd40013cfde66acf836048155588349371c7f50e0e0b8d9
+
+Limitations: structural validation only; no listening/mix review or scene playback was performed. `arena_ambience.wav` and `creature_impact.wav` remain static manifest entries without category/event/context, as they are outside this minigame/boss cue unit. Broader audio catalog acceptance remains open.

@@ -1,0 +1,19 @@
+network.basic_fifo_matchmaking_v1 — evidências
+
+PASS: `make GO=/home/meada/.local/share/anima-wilds/toolchains/go1.27.4/bin/go network-matchmaking-smoke`
+- `go test ./internal/protocol -count=1`: PASS.
+- `go test ./internal/lobby -run 'TestMatchmaking' -count=10`: PASS; pareamento FIFO/sala privada/host e cancelamento/remoção por disconnect.
+- E2E Godot duas cenas: `network_matchmaking_smoke: PASS (arena UI FIFO queue, private room match, host role, authoritative start and shared state)`.
+
+PASS: Godot `network_protocol_smoke` — contrato v1/v2/v3; v1 kinds 10 e 12 aceitos, 13 rejeitado.
+PASS: `tools/run_network_arena_smoke.sh` — client, cena, retomada e processo do pacote Linux.
+PASS: `tools/run_network_lobby_smoke.sh` — coop de dois clientes, reconexão ativa e resultado autoritativo.
+PASS: `tests/local_lobby_server_smoke.gd` — binário Linux, health/readiness e start/stop.
+PASS: Linux e Windows server binários compilados pelo target `package-local-servers`; Windows apenas cross-compiled.
+PASS: `git diff --check`.
+
+Falha exploratória do harness de cena: a comparação imediata dos hashes observou snapshots de ticks diferentes, pois os clientes processam o frame em momentos distintos. O teste foi corrigido para aguardar convergência em mesmo tick e hash, e o E2E final passou. Isso não alterou a simulação.
+
+Limite do gate: matchmaking apenas FIFO 1v1 no servidor conectado, sem rating/cross-server/bot fill. Servidor permanece loopback-only; não afirmar GATE-09.
+
+AI benchmark v4 still running independently (PID 411820): 39,744/100,000, 92 batches, zero timeouts; last seed 2117, 65.913s; mean 63.341s, linear ETA 8835s. SHA-256 matrix and every rules_sha256 input match the manifest. No benchmark source input was changed.

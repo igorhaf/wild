@@ -101,6 +101,26 @@ func TestInputOwnershipSequenceAndOneCommandPerTick(t *testing.T) {
 	}
 }
 
+func TestRebindSessionPreservesFighterStateAndInputSequence(t *testing.T) {
+	game := newTestGame(t)
+	if err := game.QueueInput(testSessions[0], Input{InputID: 1, Action: "east"}); err != nil {
+		t.Fatal(err)
+	}
+	before, _ := game.Step()
+	if err := game.RebindSession(testSessions[0], "reconnected-session"); err != nil {
+		t.Fatal(err)
+	}
+	if after := game.Snapshot(); after != before {
+		t.Fatalf("session rebind changed authoritative combat state: before=%+v after=%+v", before, after)
+	}
+	if err := game.QueueInput(testSessions[0], Input{InputID: 2, Action: "east"}); !errors.Is(err, ErrInvalidInput) {
+		t.Fatalf("disconnected session retained fighter ownership: %v", err)
+	}
+	if err := game.QueueInput("reconnected-session", Input{InputID: 2, Action: "east"}); err != nil {
+		t.Fatalf("reconnected session did not inherit slot sequence: %v", err)
+	}
+}
+
 func TestMovementBoundsGuardAndHeavyDamage(t *testing.T) {
 	game := newTestGame(t)
 	game.fighters[0].X = 300 * FixedScale
@@ -196,6 +216,31 @@ func TestReplayReproducesMixedActionsAndStateHash(t *testing.T) {
 	}
 	if _, err := Replay(41, testSessions, testCreatures, game.Commands(), MaxTicks+1); err == nil {
 		t.Fatal("replay beyond match tick budget accepted")
+	}
+}
+
+func TestReplayWithAbortReproducesDisconnectedTerminalState(t *testing.T) {
+	seed := uint64(0x9911)
+	ids := [2]string{"abort-replay-slot-0", "abort-replay-slot-1"}
+	creatures := [2]string{"river_otter", "amber_beetle"}
+	game, err := NewGame(seed, ids, creatures)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for tick := 0; tick < 24; tick++ {
+		if _, result := game.Step(); result != nil {
+			t.Fatalf("unexpected terminal match before disconnect: %+v", result)
+		}
+	}
+	game.Abort()
+	got := game.Snapshot()
+	gotSeed, gotCreatures, commands := game.ReplayData()
+	replayed, err := ReplayWithAbort(gotSeed, ids, gotCreatures, commands, got.Tick, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if replayed != got {
+		t.Fatalf("aborted replay diverged: got=%+v want=%+v", replayed, got)
 	}
 }
 

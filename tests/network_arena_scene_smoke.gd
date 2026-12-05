@@ -44,12 +44,22 @@ func _run() -> void:
 		_fail("both scene clients should complete the lobby handshake")
 		_cleanup()
 		return
+	host.public_room_toggle.button_pressed = true
 	if host.create_room() != OK or not await _wait_until(func() -> bool: return not str(host.network_client.room_id).is_empty(), 5000):
 		_fail("host scene should create an arena room")
 		_cleanup()
 		return
 	var room_id := str(host.network_client.room_id)
-	if guest.join_room(room_id) != OK or not await _wait_until(func() -> bool: return not guest_errors.is_empty() or not bool(host.start_button.disabled), 5000):
+	if guest.browse_public_rooms() != OK or not await _wait_until(func() -> bool: return guest.public_rooms_menu.item_count == 1, 5000):
+		_fail("guest scene should discover the host's public room")
+		_cleanup()
+		return
+	guest._on_public_room_selected(0)
+	if str(guest.room_field.text) != room_id:
+		_fail("selecting a public room should fill the join field")
+		_cleanup()
+		return
+	if guest.join_room() != OK or not await _wait_until(func() -> bool: return not guest_errors.is_empty() or not bool(host.start_button.disabled), 5000):
 		_fail("guest scene should join and the host should see a full room")
 		_cleanup()
 		return
@@ -89,18 +99,32 @@ func _run() -> void:
 		_cleanup()
 		return
 	var shared_hash := _common_snapshot_hash()
+	var old_reconnect_token: String = str(host.network_client.reconnect_token)
 	host.network_client.close()
-	if not await _wait_until(func() -> bool: return not guest_result.is_empty(), 5000):
-		_fail("remaining scene should receive an authoritative disconnect result")
+	if not await _wait_until(func() -> bool: return guest.status_label.text.contains("match paused"), 5000):
+		_fail("remaining scene should be told that the match is paused for reconnect")
 		_cleanup()
 		return
-	if str(guest_result.get("outcome", "")) != "aborted" or int(guest_result.get("winner_slot", 0)) != -1:
-		_fail("disconnect should be rendered as a validated aborted result")
+	if host.connect_to(url, "arena-scene-host-reconnected") != OK:
+		_fail("disconnected scene should reconnect through its existing arena client")
+		_cleanup()
+		return
+	if not await _wait_until(func() -> bool: return host.match_started and host.local_slot == 0 and host.last_snapshot.get("state_hash", "") == guest.last_snapshot.get("state_hash", ""), 5000):
+		_fail("scene should automatically resume its saved fighter slot and shared authoritative state")
+		_cleanup()
+		return
+	if host.network_client.reconnect_token == old_reconnect_token:
+		_fail("scene resume should rotate the one-time reconnect token")
+		_cleanup()
+		return
+	var next_input_id := int(host.last_snapshot.input_ids[0]) + 1
+	if host.submit_action("east") != OK or not await _wait_until(func() -> bool: return int(host.last_snapshot.input_ids[0]) >= next_input_id, 5000):
+		_fail("resumed scene should submit the next authoritative input sequence")
 		_cleanup()
 		return
 	guest.network_client.close()
 	_cleanup()
-	print("network_arena_scene_smoke: PASS (%s, host rejection, animal rendering, shared ACK %s, disconnect abort)" % ["bundled packaged server" if bundled_server_mode else "two arena scenes", shared_hash])
+	print("network_arena_scene_smoke: PASS (%s, host rejection, animal rendering, shared ACK %s, paused disconnect and same-slot reconnect)" % ["bundled packaged server" if bundled_server_mode else "two arena scenes", shared_hash])
 	quit(0)
 
 

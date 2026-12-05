@@ -14,6 +14,10 @@ var guest_input_acknowledged := false
 var host_hashes: Dictionary = {}
 var guest_hashes: Dictionary = {}
 var guest_result: Dictionary = {}
+var guest_pause_notified := false
+var reconnecting := false
+var resumed_snapshot: Dictionary = {}
+var peer_resumed_snapshot: Dictionary = {}
 var host_trace: Array[String] = []
 var guest_trace: Array[String] = []
 
@@ -58,23 +62,42 @@ func _run() -> void:
 	if shared_hash.is_empty():
 		_fail("the clients did not observe a matching authoritative snapshot")
 		return
+	var old_reconnect_token: String = str(host.reconnect_token)
 	host.close()
 	deadline = Time.get_ticks_msec() + 5000
-	while Time.get_ticks_msec() < deadline and guest_result.is_empty():
+	while Time.get_ticks_msec() < deadline and not guest_pause_notified and guest_result.is_empty():
 		guest.poll()
 		while not guest.events.is_empty():
-			var event: Dictionary = guest.pop_event()
-			if int(event.get("version", 0)) == 3 and int(event.get("kind", 0)) == 16:
-				guest_result = event.payload
-			elif int(event.get("kind", 0)) == 17:
-				_fail("server rejected arena session: %s" % event.payload)
-				return
+			_handle_guest_event(guest.pop_event())
 		await process_frame
-	if guest_result.is_empty() or str(guest_result.get("outcome", "")) != "aborted" or int(guest_result.get("winner_slot", 0)) != -1:
-		_fail("disconnect did not produce a validated v3 abort result")
+	if not guest_pause_notified or not guest_result.is_empty():
+		_fail("disconnect should pause the match and notify the connected animal")
+		return
+	reconnecting = true
+	if host.connect_to_loopback(url, "arena-client-host-reconnected", "arena-reconnect-nonce-012345") != OK:
+		_fail("host could not reconnect during the grace window")
+		return
+	deadline = Time.get_ticks_msec() + 5000
+	while Time.get_ticks_msec() < deadline and (resumed_snapshot.is_empty() or peer_resumed_snapshot.is_empty()):
+		host.poll()
+		while not host.events.is_empty():
+			_handle_host_event(host.pop_event())
+		guest.poll()
+		while not guest.events.is_empty():
+			_handle_guest_event(guest.pop_event())
+		if not guest_result.is_empty():
+			_fail("match expired while reconnect was within its grace window")
+			return
+		await process_frame
+	if resumed_snapshot.is_empty() or peer_resumed_snapshot.is_empty():
+		_fail("both clients should receive the resumed authoritative snapshot")
+		return
+	if str(resumed_snapshot.state_hash) != str(peer_resumed_snapshot.state_hash) or host.game_slot != 0 or host.reconnect_token == old_reconnect_token:
+		_fail("reconnect should preserve the fighter slot/state and rotate the token")
 		return
 	guest.close()
-	print("network_arena_client_smoke: PASS (two Godot clients, AW v3 start/input/snapshot hash and disconnect result %s)" % shared_hash)
+	host.close()
+	print("network_arena_client_smoke: PASS (two Godot clients, shared AW v3 state, paused disconnect, slot-preserving reconnect and token rotation; %s)" % str(resumed_snapshot.state_hash))
 	quit(0)
 
 
@@ -83,7 +106,10 @@ func _handle_host_event(event: Dictionary) -> void:
 	var version := int(event.get("version", 0))
 	host_trace.append("v%d/k%d %s" % [version, kind, str(event.get("payload", {}))])
 	if version == 1 and kind == 2:
-		if host.create_room() != OK:
+		if reconnecting:
+			if host.resume_arena() != OK:
+				_fail("host could not request arena resume")
+		elif host.create_room() != OK:
 			_fail("host could not create a room")
 	elif version == 1 and kind == 5:
 		room_id = str(event.payload.room_id)
@@ -100,6 +126,8 @@ func _handle_host_event(event: Dictionary) -> void:
 		host_hashes[str(snapshot.tick)] = str(snapshot.state_hash)
 		if int(snapshot.input_ids[0]) >= 1:
 			host_input_acknowledged = true
+	elif version == 3 and kind == 19:
+		resumed_snapshot = event.payload.snapshot
 	elif kind == 17:
 		_fail("host received arena error: %s" % event.payload)
 
@@ -118,12 +146,17 @@ func _handle_guest_event(event: Dictionary) -> void:
 	elif version == 3 and kind == 15:
 		var snapshot: Dictionary = event.payload
 		guest_hashes[str(snapshot.tick)] = str(snapshot.state_hash)
+		if guest_pause_notified:
+			peer_resumed_snapshot = snapshot
 		if int(snapshot.input_ids[1]) >= 1:
 			guest_input_acknowledged = true
 	elif version == 3 and kind == 16:
 		guest_result = event.payload
-	elif kind == 17:
-		_fail("guest received arena error: %s" % event.payload)
+	elif version == 3 and kind == 17:
+		if str(event.payload.get("code", "")) == "opponent_disconnected":
+			guest_pause_notified = true
+		else:
+			_fail("guest received arena error: %s" % event.payload)
 
 
 func _common_hash() -> String:

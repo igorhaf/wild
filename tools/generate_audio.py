@@ -12,6 +12,37 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
+
+# Static minigame/boss cues are authored individually and are not synthesized
+# from the SFX_CUES table. Keep their gameplay metadata beside the manifest
+# generation so the catalog can prove every playable context has audio.
+STATIC_SCENE_CUES = {
+    "ground_race_start.wav": ("ground_race", "start"),
+    "aquatic_race_start.wav": ("aquatic_race", "start"),
+    "aquatic_pearl.wav": ("aquatic_race", "pickup"),
+    "aerial_circuit_start.wav": ("aerial_circuit", "start"),
+    "aerial_ring.wav": ("aerial_circuit", "checkpoint"),
+    "obstacle_course_start.wav": ("obstacle_course", "start"),
+    "obstacle_clear.wav": ("obstacle_course", "pickup"),
+    "flag_capture_start.wav": ("flag_capture", "start"),
+    "flag_score.wav": ("flag_capture", "score"),
+    "survival_start.wav": ("survival_waves", "start"),
+    "survival_wave_clear.wav": ("survival_waves", "wave_clear"),
+    "football_start.wav": ("creature_football", "start"),
+    "football_kick.wav": ("creature_football", "kick"),
+    "football_goal.wav": ("creature_football", "goal"),
+    "knockout_start.wav": ("knockout_arena", "start"),
+    "knockout_hit.wav": ("knockout_arena", "hit"),
+    "ring_out.wav": ("knockout_arena", "ring_out"),
+    "expedition_start.wav": ("cooperative_expedition", "start"),
+    "expedition_pulse.wav": ("cooperative_expedition", "objective_pulse"),
+    "expedition_clear.wav": ("cooperative_expedition", "clear"),
+    "treasure_found.wav": ("treasure_hunt", "discovery"),
+    "precision_hit.wav": (["precision_trial", "elemental_memory"], "success"),
+    "rootback_warning.wav": ("rootback", "warning"),
+    "rootback_impact.wav": ("rootback", "impact"),
+}
+
 RATE = 22050
 
 MUSIC_TRACKS = (
@@ -169,6 +200,11 @@ def update_manifest():
         if ambience_track:
             entry.update({"title": ambience_track["title"], "category": "ambience", "event": ambience_track["event"],
                           "loop_seconds": ambience_track["duration"], "synthesis_kind": ambience_track["kind"]})
+        static_cue = STATIC_SCENE_CUES.get(path.name)
+        if static_cue:
+            context, event = static_cue
+            entry.update({"category": "boss" if path.name.startswith("rootback_") else "minigame",
+                          "event": event, "context": context})
         assets.append(entry)
     manifest = {
         "generator": "tools/generate_audio.py",

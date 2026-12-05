@@ -1,0 +1,15 @@
+network.live_arena_spectators_v1 — evidências
+
+PASS: `make GO=/home/meada/.local/share/anima-wilds/toolchains/go1.27.4/bin/go network-spectator-smoke`.
+- Go protocol: `go test ./internal/protocol -count=1` passou.
+- Go lobby: `go test ./internal/lobby -run 'TestArenaSpectator' -count=10` passou; ambos os casos foram repetidos 10×. Verifica snapshots, igualdade de hash com os fighters, input de espectador rejeitado sem mutar InputIDs, saída do observador sem abortar o jogo, aviso de pausa e envio do snapshot/result abortado aos espectadores restantes.
+- Godot 4.6.1 E2E: três `NetworkArenaScene`; jogador host, segundo fighter e espectador entram na mesma sala ativa. UI exibe ambos os animais, `local_slot == -1`, input local retorna `ERR_UNAVAILABLE`, e os três clientes observam o mesmo tick e hash.
+PASS: `make GODOT=godot network-protocol-smoke`; v1 spectator kinds 13/14 e v3 snapshots abortados têm cobertura de contrato.
+PASS: Go `package-local-servers`: Linux amd64 build e Windows amd64 cross-compile.
+PASS: `local-lobby-server-smoke`: import Godot, servidor Linux empacotado, readiness/start/stop.
+PASS: `tools/run_network_arena_smoke.sh`: client, scene/reconnect e cena contra o servidor Linux empacotado.
+PASS: `git diff --check`.
+
+Limites: apenas arena 1v1 ao vivo no servidor conectado; até seis observadores; sem spectator para equipes/RPG, replay, matchmaking entre servidores, hosting remoto ou gate aprovado. Windows não runtime-testado.
+
+Benchmark oficial v4 independente: 47,952/100.000, 111 lotes, último seed 2136, zero timeouts na última leitura. Média 63.340s/lote, ETA linear ~2h07m. Runner Python PID 411820 segue ativo; hashes de todas as entradas do manifesto conferidos.

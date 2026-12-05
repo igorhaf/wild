@@ -1,0 +1,23 @@
+arena_species_airborne_visuals_v1=PASS
+scope=player-controlled arena fighter only; current rival AI/local slot has no jump action
+smoke=make arena-airborne-visual-smoke
+smoke_result=PASS; four species have distinct jump/fall/landing poses; simulation hash invariant
+capture=make capture-airborne-visuals
+capture_result=PASS; twelve 1280x720 OpenGL captures generated and visually reviewed
+normalization=each pose uses the fighter jump_peak=v^2/(2g)
+test/capture jump height=85% of species jump_peak; fall height=20% of species jump_peak
+jump_peak_px=ember_fox=65.82, moss_badger=55.87, river_otter=69.68, amber_beetle=54.88
+global_gates=GATE-02/GATE-03/GATE-08 remain open
+
+.agent/evidence/arena-ember_fox-jump-1280x720.png sha256=a8d6148df17c5e13c77715a24d6b424aaa558aa9aff4f7de01a45764712a791b
+.agent/evidence/arena-ember_fox-fall-1280x720.png sha256=e23fbe7fe33a95da112e13b5d29696a981fd3ddae6198b62cadac94f4ac8a6c8
+.agent/evidence/arena-ember_fox-landing-1280x720.png sha256=4d9bfeb25246d61c95c95ffd13083d0c972ce5be442933c2c8bba7fb7a526073
+.agent/evidence/arena-moss_badger-jump-1280x720.png sha256=2e6fabd5bac7ddd498d33de98a0d73256b32d208c28e4c6e2b9af8acff635f84
+.agent/evidence/arena-moss_badger-fall-1280x720.png sha256=c9f496706fbd6ac436192ea2981d9b11e6b6a248a1feb5c53b643253e78eb62c
+.agent/evidence/arena-moss_badger-landing-1280x720.png sha256=614b9d33f0dcbdfd51b6ab1a105ceb4555fb886bc1db3826bb216c407a3d09df
+.agent/evidence/arena-river_otter-jump-1280x720.png sha256=e3b5ccc78c2930293c3a765e49fc48329cbc9bae506a66f9d72006259ed2663e
+.agent/evidence/arena-river_otter-fall-1280x720.png sha256=aa8335ad7b9924568ca23f4356f549173ca9d671c2cde57d2f8e1ab712870360
+.agent/evidence/arena-river_otter-landing-1280x720.png sha256=18f5b4aadd85b16e95cffb61c9251ec7ce2f5aee7e776750689eba6794140189
+.agent/evidence/arena-amber_beetle-jump-1280x720.png sha256=c35286c30794ad25db7a7f495fe337b7984d6863a4bda0c0d13767cf35c44be1
+.agent/evidence/arena-amber_beetle-fall-1280x720.png sha256=a8cb0eb4a981f27f852f101bf74b49059b7180ebdb42e6b4ecf03d4bbf96ddf0
+.agent/evidence/arena-amber_beetle-landing-1280x720.png sha256=25dfc6915bafd024729a7f7e3b7c0720d2636c24a5575d59ea7f7b72ede95b93

@@ -1,0 +1,13 @@
+arena_species_heavy_attack_visuals_v1=PASS
+smoke=make arena-heavy-attack-visual-smoke
+smoke_result=PASS; heavy poses differ from light for four species on Blue and Red; simulation hash invariant
+capture=make capture-heavy-attack-visuals
+capture_result=PASS; four 1280x720 OpenGL impact captures generated and visually reviewed
+presentation=species-specific anticipation, drive/impact and recovery transforms overlay authored species-specific basic-attack strips
+limitations=no separate authored heavy sprite strips yet; section 12 remains incomplete
+global_gates=GATE-02/GATE-03/GATE-08 remain open
+
+.agent/evidence/arena-ember_fox-heavy-impact-1280x720.png sha256=b04353e59e151cbab756f8f58a355c7f7ca2f1be0c721bc760c93c44a45111fb
+.agent/evidence/arena-moss_badger-heavy-impact-1280x720.png sha256=77ccb36b625138b51e8a5d0122745ff2e7b287ff5cf065c4a9dc6c30c865b428
+.agent/evidence/arena-river_otter-heavy-impact-1280x720.png sha256=c72ecc5a1696f7035f73c8a6628451a04b4a6819233a708bad40bf2bf5b630ca
+.agent/evidence/arena-amber_beetle-heavy-impact-1280x720.png sha256=2a1a3d2f69124f93aa015229c60a302a30edbb56cf2a11b33962bf58f0fe22b0

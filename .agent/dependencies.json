@@ -85,7 +85,10 @@
         "arena.directional_lane_attacks",
         "arena.special_cast_phases",
         "arena.combo_chains_hitstun",
-        "arena.fixed_timestep_simulation"
+        "arena.fixed_timestep_simulation",
+        "arena.guard_dodge_visual_profiles_v1",
+        "arena.species_heavy_attack_visuals_v1",
+        "arena.species_airborne_visuals_v1"
       ]
     },
     {
@@ -276,12 +279,227 @@
       "depends_on": [
         "arena.competitive_casual_free_modes"
       ]
+    },
+    {
+      "id": "arena.authored_attack_animation_v1",
+      "depends_on": [
+        "arena.authored_idle_animation",
+        "arena.species_locomotion_profiles"
+      ]
+    },
+    {
+      "id": "arena.authored_attack_animation_roster_v1",
+      "depends_on": [
+        "arena.authored_attack_animation_v1",
+        "arena.species_locomotion_profiles"
+      ]
+    },
+    {
+      "id": "network.remote_arena_endpoint_v1",
+      "depends_on": [
+        "network.authoritative_arena_client_scene_v1"
+      ]
+    },
+    {
+      "id": "arena.ai_adaptive_partial_boundary_v1",
+      "depends_on": [
+        "arena.combat_agent_styles_v3",
+        "arena.unified_capacity_runtime_v1"
+      ]
+    },
+    {
+      "id": "audio.scene_cue_manifest_coverage_v1",
+      "depends_on": [
+        "audio.full_catalog_v1",
+        "minigames.full_catalog"
+      ]
+    },
+    {
+      "id": "arena.combat_lab.current_source_100k_v4",
+      "depends_on": [
+        "arena.combat_lab",
+        "arena.ai_adaptive_partial_boundary_v1"
+      ]
+    },
+    {
+      "id": "phase1.community_server_directory_manual_v1",
+      "depends_on": [
+        "phase1.main_menu_entry_v1",
+        "phase1.main_menu_visible_destinations_v1",
+        "network.remote_arena_endpoint_v1"
+      ]
+    },
+    {
+      "id": "network.public_room_discovery_v1",
+      "depends_on": [
+        "network.authoritative_arena_client_scene_v1",
+        "network.remote_arena_endpoint_v1"
+      ]
+    },
+    {
+      "id": "network.active_arena_reconnect_v1",
+      "depends_on": [
+        "network.authoritative_arena_client_scene_v1",
+        "network.public_room_discovery_v1",
+        "network.remote_arena_endpoint_v1"
+      ]
+    },
+    {
+      "id": "network.active_coop_reconnect_v1",
+      "depends_on": [
+        "network.active_arena_reconnect_v1",
+        "network.authoritative_coop_slice_v1",
+        "network.reconnect_and_fault_harness_v1"
+      ]
+    },
+    {
+      "id": "network.basic_fifo_matchmaking_v1",
+      "depends_on": [
+        "network.public_room_discovery_v1",
+        "network.active_arena_reconnect_v1",
+        "network.authoritative_arena_client_scene_v1"
+      ]
+    },
+    {
+      "id": "network.arena_matchmaking_bot_fill_v1",
+      "depends_on": [
+        "network.basic_fifo_matchmaking_v1",
+        "network.authoritative_arena_lobby_integration_v1"
+      ]
+    },
+    {
+      "id": "network.live_arena_spectators_v1",
+      "depends_on": [
+        "network.authoritative_arena_lobby_integration_v1",
+        "network.active_arena_reconnect_v1"
+      ]
+    },
+    {
+      "id": "network.online_arena_replay_v1",
+      "depends_on": [
+        "network.authoritative_arena_lobby_integration_v1",
+        "network.active_arena_reconnect_v1",
+        "network.live_arena_spectators_v1"
+      ]
+    },
+    {
+      "id": "network.community_hosting_guide_v1",
+      "depends_on": [
+        "network.remote_arena_endpoint_v1",
+        "phase1.community_server_directory_manual_v1",
+        "network.authoritative_arena_client_scene_v1"
+      ]
+    },
+    {
+      "id": "network.online_team_arena_v1",
+      "depends_on": [
+        "network.team_arena_sim_v1",
+        "network.team_arena_protocol_envelope_v1",
+        "network.team_arena_godot_contract_v1",
+        "network.authoritative_arena_lobby_integration_v1",
+        "network.live_arena_spectators_v1",
+        "network.online_arena_replay_v1",
+        "network.team_arena_lobby_v1",
+        "network.team_arena_godot_scene_v1"
+      ]
+    },
+    {
+      "id": "network.team_arena_sim_v1",
+      "depends_on": [
+        "network.authoritative_arena_lobby_integration_v1"
+      ]
+    },
+    {
+      "id": "network.team_arena_protocol_envelope_v1",
+      "depends_on": [
+        "network.team_arena_sim_v1"
+      ]
+    },
+    {
+      "id": "network.team_arena_godot_contract_v1",
+      "depends_on": [
+        "network.team_arena_protocol_envelope_v1"
+      ]
+    },
+    {
+      "id": "network.team_arena_lobby_v1",
+      "depends_on": [
+        "network.team_arena_sim_v1",
+        "network.team_arena_protocol_envelope_v1"
+      ]
+    },
+    {
+      "id": "network.team_arena_godot_scene_v1",
+      "depends_on": [
+        "network.team_arena_godot_contract_v1",
+        "network.team_arena_lobby_v1"
+      ]
+    },
+    {
+      "id": "arena.authored_special_attack_animation_roster_v1",
+      "depends_on": [
+        "arena.authored_attack_animation_roster_v1",
+        "arena.special_cast_phases"
+      ]
+    },
+    {
+      "id": "arena.authored_hit_reactions_roster_v1",
+      "depends_on": [
+        "arena.authored_attack_animation_roster_v1",
+        "arena.authored_special_attack_animation_roster_v1",
+        "arena.hitstop_knockdown_recovery"
+      ]
+    },
+    {
+      "id": "phase1.main_menu_sound_controls_settings_v1",
+      "depends_on": [
+        "phase1.main_menu_entry_v1",
+        "arena.controls_remapping",
+        "audio.mixer_controls_v1"
+      ]
+    },
+    {
+      "id": "quality.animation_roster_contact_sheet_v1",
+      "depends_on": [
+        "arena.four_species_idle_animations",
+        "arena.authored_attack_animation_roster_v1",
+        "arena.authored_special_attack_animation_roster_v1",
+        "arena.authored_hit_reactions_roster_v1"
+      ]
+    },
+    {
+      "id": "arena.guard_dodge_visual_profiles_v1",
+      "depends_on": [
+        "arena.authored_hit_reactions_roster_v1",
+        "quality.animation_roster_contact_sheet_v1"
+      ]
+    },
+    {
+      "id": "arena.species_heavy_attack_visuals_v1",
+      "depends_on": [
+        "arena.authored_attack_animation_roster_v1",
+        "arena.guard_dodge_visual_profiles_v1"
+      ]
+    },
+    {
+      "id": "arena.species_airborne_visuals_v1",
+      "depends_on": [
+        "arena.species_locomotion_profiles",
+        "arena.run_jump_counter"
+      ]
+    },
+    {
+      "id": "distribution.local_linux_debug_build_v1",
+      "depends_on": [
+        "foundation.godot_bootstrap"
+      ]
     }
   ],
   "operational_focus": {
     "critical_path_next": [
-      "arena.competitive_casual_free_modes",
       "arena.vertical_slice",
+      "phase1.main_menu_full_access",
+      "arena.combat_lab",
       "GATE-08"
     ],
     "parallel_lanes": [
@@ -290,11 +508,11 @@
       "phase3.progression_full"
     ],
     "network_gate_followup": [
-      "network.authoritative_arena_client_scene_v1",
+      "network.online_team_arena_v1",
       "section36_remote_dedicated_connectivity",
-      "section36_matchmaking_reconnect_bots_teams_spectators_replays",
+      "section36_matchmaking_bots_spectators_replays",
       "GATE-09"
     ],
-    "note": "Unit 0130 connects persistent charm rarity/modifiers to local Casual/Free matching and combat. The parent task remains in progress pending broader equipment/level balance, full regression, and mode-matrix acceptance. PID 273373 is preexisting; do not terminate it."
+    "note": "Owner requested pausing the active Goal once a buildable/testable version exists. Milestone achieved: local Linux/X11 x86_64 debug export passed headless and graphical runtime smokes. Goal remains full Anima Wilds 1.0 and is paused, not complete. Resume from arena.vertical_slice/full 1.0 roadmap; local debug binary is not a release."
   }
 }

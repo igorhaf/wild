@@ -1,0 +1,6191 @@
+{
+	"canonical_comparison": "per-creature; horizontal position and facing reflected by team side; position quantized to 0.01 px to ignore sub-hundredth-pixel float noise",
+	"class_by_creature": {
+		"a": "assassin",
+		"b": "illusionist"
+	},
+	"element_by_creature": {
+		"a": "light",
+		"b": "fire"
+	},
+	"equipment_by_creature": {
+		"a": "gale_thread",
+		"b": "gale_thread"
+	},
+	"max_ticks": 7200,
+	"pairs": [
+		{
+			"combo_trace": [],
+			"context": [
+				{
+					"forward": {
+						"amber_beetle": {
+							"agent_rng": 7488660560139273285,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 99.849,
+							"facing_toward_enemy": 1.0,
+							"hp": 99.349,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-94.85,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						},
+						"ember_fox": {
+							"agent_rng": -4247283653720780157,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 102.013,
+							"facing_toward_enemy": 1.0,
+							"hp": 101.513,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-86.4,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						}
+					},
+					"forward_decisions": [
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 186.653,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 186.653,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						},
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 186.653,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 186.653,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "movement",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						}
+					],
+					"forward_events": {
+
+					},
+					"forward_special_phases": [],
+					"reverse": {
+						"amber_beetle": {
+							"agent_rng": 7488660560139273285,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 99.849,
+							"facing_toward_enemy": 1.0,
+							"hp": 99.349,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-94.85,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						},
+						"ember_fox": {
+							"agent_rng": -4247283653720780157,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 102.013,
+							"facing_toward_enemy": 1.0,
+							"hp": 101.513,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-86.4,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						}
+					},
+					"reverse_decisions": [
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 186.653,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 186.653,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 186.653,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 186.653,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "movement",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						}
+					],
+					"reverse_events": {
+
+					},
+					"reverse_special_phases": [],
+					"tick": 13
+				},
+				{
+					"forward": {
+						"amber_beetle": {
+							"agent_rng": 7488660560139273285,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 99.849,
+							"facing_toward_enemy": 1.0,
+							"hp": 99.349,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-92.52,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						},
+						"ember_fox": {
+							"agent_rng": -4247283653720780157,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 102.013,
+							"facing_toward_enemy": 1.0,
+							"hp": 101.513,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-83.34,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						}
+					},
+					"forward_decisions": [
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 181.254,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 181.254,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						},
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 181.254,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 181.254,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "movement",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						}
+					],
+					"forward_events": {
+
+					},
+					"forward_special_phases": [],
+					"reverse": {
+						"amber_beetle": {
+							"agent_rng": 7488660560139273285,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 99.849,
+							"facing_toward_enemy": 1.0,
+							"hp": 99.349,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-92.52,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						},
+						"ember_fox": {
+							"agent_rng": -4247283653720780157,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 102.013,
+							"facing_toward_enemy": 1.0,
+							"hp": 101.513,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-83.34,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						}
+					},
+					"reverse_decisions": [
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 181.254,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 181.254,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 181.254,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 181.254,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "movement",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						}
+					],
+					"reverse_events": {
+
+					},
+					"reverse_special_phases": [],
+					"tick": 14
+				},
+				{
+					"forward": {
+						"amber_beetle": {
+							"agent_rng": 7488660560139273285,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 99.849,
+							"facing_toward_enemy": 1.0,
+							"hp": 99.349,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-90.18,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						},
+						"ember_fox": {
+							"agent_rng": -4247283653720780157,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 102.013,
+							"facing_toward_enemy": 1.0,
+							"hp": 101.513,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-80.28,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						}
+					},
+					"forward_decisions": [
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 175.855,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 175.855,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						},
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 175.855,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 175.855,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "movement",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						}
+					],
+					"forward_events": {
+
+					},
+					"forward_special_phases": [],
+					"reverse": {
+						"amber_beetle": {
+							"agent_rng": 7488660560139273285,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 99.849,
+							"facing_toward_enemy": 1.0,
+							"hp": 99.349,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-90.18,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						},
+						"ember_fox": {
+							"agent_rng": -4247283653720780157,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 102.013,
+							"facing_toward_enemy": 1.0,
+							"hp": 101.513,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-80.28,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						}
+					},
+					"reverse_decisions": [
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 175.856,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 175.856,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 175.856,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 175.856,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "movement",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						}
+					],
+					"reverse_events": {
+
+					},
+					"reverse_special_phases": [],
+					"tick": 15
+				},
+				{
+					"forward": {
+						"amber_beetle": {
+							"agent_rng": 7488660560139273285,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 99.849,
+							"facing_toward_enemy": 1.0,
+							"hp": 99.349,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-87.84,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						},
+						"ember_fox": {
+							"agent_rng": -4247283653720780157,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 102.013,
+							"facing_toward_enemy": 1.0,
+							"hp": 101.513,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-77.21,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						}
+					},
+					"forward_decisions": [
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 170.457,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 170.457,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						},
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 170.457,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 170.457,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "movement",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						}
+					],
+					"forward_events": {
+
+					},
+					"forward_special_phases": [],
+					"reverse": {
+						"amber_beetle": {
+							"agent_rng": 7488660560139273285,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 99.849,
+							"facing_toward_enemy": 1.0,
+							"hp": 99.349,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-87.84,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						},
+						"ember_fox": {
+							"agent_rng": -4247283653720780157,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 102.013,
+							"facing_toward_enemy": 1.0,
+							"hp": 101.513,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-77.22,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						}
+					},
+					"reverse_decisions": [
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 170.457,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 170.457,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 170.457,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 170.457,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "movement",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						}
+					],
+					"reverse_events": {
+
+					},
+					"reverse_special_phases": [],
+					"tick": 16
+				},
+				{
+					"forward": {
+						"amber_beetle": {
+							"agent_rng": 7488660560139273285,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 99.849,
+							"facing_toward_enemy": 1.0,
+							"hp": 99.349,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-85.51,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						},
+						"ember_fox": {
+							"agent_rng": -4247283653720780157,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 102.013,
+							"facing_toward_enemy": 1.0,
+							"hp": 101.513,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-74.15,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						}
+					},
+					"forward_decisions": [
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 165.058,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 165.058,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						},
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 165.058,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 165.058,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "movement",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						}
+					],
+					"forward_events": {
+
+					},
+					"forward_special_phases": [],
+					"reverse": {
+						"amber_beetle": {
+							"agent_rng": 7488660560139273285,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 99.849,
+							"facing_toward_enemy": 1.0,
+							"hp": 99.349,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-85.51,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						},
+						"ember_fox": {
+							"agent_rng": -4247283653720780157,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 102.013,
+							"facing_toward_enemy": 1.0,
+							"hp": 101.513,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-74.15,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						}
+					},
+					"reverse_decisions": [
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 165.058,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 165.058,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 165.058,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 165.058,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "movement",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						}
+					],
+					"reverse_events": {
+
+					},
+					"reverse_special_phases": [],
+					"tick": 17
+				},
+				{
+					"forward": {
+						"amber_beetle": {
+							"agent_rng": 7488660560139273285,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 99.849,
+							"facing_toward_enemy": 1.0,
+							"hp": 99.349,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-83.17,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						},
+						"ember_fox": {
+							"agent_rng": -4247283653720780157,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 102.013,
+							"facing_toward_enemy": 1.0,
+							"hp": 101.513,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-71.09,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						}
+					},
+					"forward_decisions": [
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 159.659,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 159.659,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						},
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 159.659,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 159.659,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "movement",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						}
+					],
+					"forward_events": {
+
+					},
+					"forward_special_phases": [],
+					"reverse": {
+						"amber_beetle": {
+							"agent_rng": 7488660560139273285,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 99.849,
+							"facing_toward_enemy": 1.0,
+							"hp": 99.349,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-83.17,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						},
+						"ember_fox": {
+							"agent_rng": -4247283653720780157,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 102.013,
+							"facing_toward_enemy": 1.0,
+							"hp": 101.513,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-71.09,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						}
+					},
+					"reverse_decisions": [
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 159.66,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 159.66,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 159.66,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 159.66,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "movement",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						}
+					],
+					"reverse_events": {
+
+					},
+					"reverse_special_phases": [],
+					"tick": 18
+				},
+				{
+					"forward": {
+						"amber_beetle": {
+							"agent_rng": 7488660560139273285,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 99.849,
+							"facing_toward_enemy": 1.0,
+							"hp": 99.349,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-80.83,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						},
+						"ember_fox": {
+							"agent_rng": -4247283653720780157,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 102.013,
+							"facing_toward_enemy": 1.0,
+							"hp": 101.513,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-68.03,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						}
+					},
+					"forward_decisions": [
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 154.261,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 154.261,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						},
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 154.261,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 154.261,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "movement",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						}
+					],
+					"forward_events": {
+
+					},
+					"forward_special_phases": [],
+					"reverse": {
+						"amber_beetle": {
+							"agent_rng": 7488660560139273285,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 99.849,
+							"facing_toward_enemy": 1.0,
+							"hp": 99.349,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-80.83,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						},
+						"ember_fox": {
+							"agent_rng": -4247283653720780157,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 102.013,
+							"facing_toward_enemy": 1.0,
+							"hp": 101.513,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-68.03,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						}
+					},
+					"reverse_decisions": [
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 154.261,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 154.261,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 154.261,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 154.261,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "movement",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						}
+					],
+					"reverse_events": {
+
+					},
+					"reverse_special_phases": [],
+					"tick": 19
+				},
+				{
+					"forward": {
+						"amber_beetle": {
+							"agent_rng": 7488660560139273285,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 99.849,
+							"facing_toward_enemy": 1.0,
+							"hp": 99.349,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-78.5,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						},
+						"ember_fox": {
+							"agent_rng": -4247283653720780157,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 102.013,
+							"facing_toward_enemy": 1.0,
+							"hp": 101.513,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-64.97,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						}
+					},
+					"forward_decisions": [
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 148.862,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 148.862,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						},
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 148.862,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 148.862,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "movement",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						}
+					],
+					"forward_events": {
+
+					},
+					"forward_special_phases": [],
+					"reverse": {
+						"amber_beetle": {
+							"agent_rng": 7488660560139273285,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 99.849,
+							"facing_toward_enemy": 1.0,
+							"hp": 99.349,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-78.5,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						},
+						"ember_fox": {
+							"agent_rng": -4247283653720780157,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 102.013,
+							"facing_toward_enemy": 1.0,
+							"hp": 101.513,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-64.97,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						}
+					},
+					"reverse_decisions": [
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 148.862,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 148.862,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 148.862,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 148.862,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "movement",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						}
+					],
+					"reverse_events": {
+
+					},
+					"reverse_special_phases": [],
+					"tick": 20
+				}
+			],
+			"creature_a": "ember_fox",
+			"creature_b": "amber_beetle",
+			"first_divergence": {
+				"fields": {
+					"ember_fox.position": {
+						"forward": [
+							-77.21,
+							270.0
+						],
+						"reverse": [
+							-77.22,
+							270.0
+						]
+					}
+				},
+				"forward_decisions": [
+					{
+						"attack": false,
+						"creature": "ember_fox",
+						"distance": 170.457,
+						"move": [
+							1.0,
+							0.0
+						],
+						"phase": "movement_input",
+						"ranged": false,
+						"rng": -4247283653720780157,
+						"run": false,
+						"special": false,
+						"target_creature": "amber_beetle"
+					},
+					{
+						"attack": false,
+						"creature": "ember_fox",
+						"distance": 170.457,
+						"move": [
+							1.0,
+							0.0
+						],
+						"phase": "combat_action",
+						"ranged": false,
+						"rng": -4247283653720780157,
+						"run": false,
+						"special": false,
+						"target_creature": "amber_beetle"
+					},
+					{
+						"attack": false,
+						"creature": "amber_beetle",
+						"distance": 170.457,
+						"move": [
+							-1.0,
+							0.0
+						],
+						"phase": "combat_action",
+						"ranged": false,
+						"rng": 7488660560139273285,
+						"run": false,
+						"special": false,
+						"target_creature": "ember_fox"
+					},
+					{
+						"attack": false,
+						"creature": "amber_beetle",
+						"distance": 170.457,
+						"move": [
+							-1.0,
+							0.0
+						],
+						"phase": "movement",
+						"ranged": false,
+						"rng": 7488660560139273285,
+						"run": false,
+						"special": false,
+						"target_creature": "ember_fox"
+					}
+				],
+				"forward_events": {
+
+				},
+				"forward_special_phases": [],
+				"reverse_decisions": [
+					{
+						"attack": false,
+						"creature": "amber_beetle",
+						"distance": 170.457,
+						"move": [
+							1.0,
+							0.0
+						],
+						"phase": "movement_input",
+						"ranged": false,
+						"rng": 7488660560139273285,
+						"run": false,
+						"special": false,
+						"target_creature": "ember_fox"
+					},
+					{
+						"attack": false,
+						"creature": "amber_beetle",
+						"distance": 170.457,
+						"move": [
+							1.0,
+							0.0
+						],
+						"phase": "combat_action",
+						"ranged": false,
+						"rng": 7488660560139273285,
+						"run": false,
+						"special": false,
+						"target_creature": "ember_fox"
+					},
+					{
+						"attack": false,
+						"creature": "ember_fox",
+						"distance": 170.457,
+						"move": [
+							-1.0,
+							0.0
+						],
+						"phase": "combat_action",
+						"ranged": false,
+						"rng": -4247283653720780157,
+						"run": false,
+						"special": false,
+						"target_creature": "amber_beetle"
+					},
+					{
+						"attack": false,
+						"creature": "ember_fox",
+						"distance": 170.457,
+						"move": [
+							-1.0,
+							0.0
+						],
+						"phase": "movement",
+						"ranged": false,
+						"rng": -4247283653720780157,
+						"run": false,
+						"special": false,
+						"target_creature": "amber_beetle"
+					}
+				],
+				"reverse_events": {
+
+				},
+				"reverse_special_phases": [],
+				"tick": 16
+			},
+			"forward_match": {
+				"blue_hp": 50.757,
+				"hash": "369332759dd52ece9dc9f8d5c6c5f105c4d49c1179432278c5abec5a6091a818",
+				"red_hp": 0.0,
+				"ticks": 481,
+				"winner": "blue"
+			},
+			"forward_max_combo": {
+				"blue": 2,
+				"red": 2
+			},
+			"forward_terminal_state": {
+				"amber_beetle": {
+					"agent_rng": 7488660560139273285,
+					"attack": [
+						0.0,
+						0.0,
+						0.42,
+						false,
+						true,
+						true,
+						0,
+						0.66
+					],
+					"energy": 99.849,
+					"facing_toward_enemy": 1.0,
+					"hp": 0.0,
+					"impact": [
+						0.18,
+						0.0,
+						0.0
+					],
+					"metrics": [
+						5,
+						5,
+						0,
+						0
+					],
+					"position": [
+						-241.29,
+						270.0
+					],
+					"profile": [
+						"",
+						1
+					],
+					"special": [
+						0.0,
+						false,
+						0.0
+					],
+					"stagger_meter": 23.38,
+					"statuses": []
+				},
+				"ember_fox": {
+					"agent_rng": -4247283653720780157,
+					"attack": [
+						0.313,
+						0.297,
+						0.133,
+						false,
+						true,
+						true,
+						0,
+						1.0
+					],
+					"energy": 95.206,
+					"facing_toward_enemy": 1.0,
+					"hp": 50.757,
+					"impact": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"metrics": [
+						15,
+						10,
+						1,
+						1
+					],
+					"position": [
+						92.66,
+						270.0
+					],
+					"profile": [
+						"",
+						1
+					],
+					"special": [
+						0.0,
+						false,
+						0.76
+					],
+					"stagger_meter": 3.189,
+					"statuses": []
+				}
+			},
+			"reverse_match": {
+				"blue_hp": 99.349,
+				"hash": "03710d69b52b13fd133802573a5697422c98156122076f06b032398c0a5260dc",
+				"red_hp": 51.744,
+				"ticks": 7200,
+				"winner": "timeout"
+			},
+			"reverse_max_combo": {
+				"blue": 0,
+				"red": 0
+			},
+			"reverse_terminal_state": {
+				"amber_beetle": {
+					"agent_rng": 7488660560139273285,
+					"attack": [
+						0.0,
+						0.0,
+						0.42,
+						false,
+						true,
+						false,
+						0,
+						1.0
+					],
+					"energy": 99.849,
+					"facing_toward_enemy": 1.0,
+					"hp": 99.349,
+					"impact": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"metrics": [
+						3,
+						3,
+						1,
+						1
+					],
+					"position": [
+						249.0,
+						270.0
+					],
+					"profile": [
+						"",
+						1
+					],
+					"special": [
+						0.0,
+						false,
+						0.76
+					],
+					"stagger_meter": 0.0,
+					"statuses": []
+				},
+				"ember_fox": {
+					"agent_rng": -4247283653720780157,
+					"attack": [
+						0.163,
+						0.147,
+						0.283,
+						false,
+						true,
+						false,
+						0,
+						1.0
+					],
+					"energy": 102.013,
+					"facing_toward_enemy": 1.0,
+					"hp": 51.744,
+					"impact": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"metrics": [
+						264,
+						0,
+						0,
+						0
+					],
+					"position": [
+						-118.97,
+						270.0
+					],
+					"profile": [
+						"",
+						1
+					],
+					"special": [
+						0.0,
+						false,
+						0.0
+					],
+					"stagger_meter": 0.0,
+					"statuses": []
+				}
+			},
+			"sampled_states": [
+				{
+					"forward": {
+						"amber_beetle": {
+							"agent_rng": 7488660560139273285,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 99.849,
+							"facing_toward_enemy": 1.0,
+							"hp": 99.349,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-126.87,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						},
+						"ember_fox": {
+							"agent_rng": -4247283653720780157,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 102.013,
+							"facing_toward_enemy": 1.0,
+							"hp": 101.513,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-125.04,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						}
+					},
+					"forward_decisions": [
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 260.0,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": true,
+							"special": false,
+							"target_creature": "amber_beetle"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 260.0,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": true,
+							"special": false,
+							"target_creature": "amber_beetle"
+						},
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 260.0,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": true,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 260.0,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "movement",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": true,
+							"special": false,
+							"target_creature": "ember_fox"
+						}
+					],
+					"forward_events": {
+
+					},
+					"reverse": {
+						"amber_beetle": {
+							"agent_rng": 7488660560139273285,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 99.849,
+							"facing_toward_enemy": 1.0,
+							"hp": 99.349,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-126.87,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						},
+						"ember_fox": {
+							"agent_rng": -4247283653720780157,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 102.013,
+							"facing_toward_enemy": 1.0,
+							"hp": 101.513,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-125.04,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						}
+					},
+					"reverse_decisions": [
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 260.0,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": true,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 260.0,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": true,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 260.0,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": true,
+							"special": false,
+							"target_creature": "amber_beetle"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 260.0,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "movement",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": true,
+							"special": false,
+							"target_creature": "amber_beetle"
+						}
+					],
+					"reverse_events": {
+
+					},
+					"tick": 1
+				},
+				{
+					"forward": {
+						"amber_beetle": {
+							"agent_rng": 7488660560139273285,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 99.849,
+							"facing_toward_enemy": 1.0,
+							"hp": 99.349,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-87.84,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						},
+						"ember_fox": {
+							"agent_rng": -4247283653720780157,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 102.013,
+							"facing_toward_enemy": 1.0,
+							"hp": 101.513,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-77.21,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						}
+					},
+					"forward_decisions": [
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 170.457,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 170.457,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						},
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 170.457,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 170.457,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "movement",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						}
+					],
+					"forward_events": {
+
+					},
+					"reverse": {
+						"amber_beetle": {
+							"agent_rng": 7488660560139273285,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 99.849,
+							"facing_toward_enemy": 1.0,
+							"hp": 99.349,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-87.84,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						},
+						"ember_fox": {
+							"agent_rng": -4247283653720780157,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 102.013,
+							"facing_toward_enemy": 1.0,
+							"hp": 101.513,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-77.22,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						}
+					},
+					"reverse_decisions": [
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 170.457,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 170.457,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 170.457,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 170.457,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "movement",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						}
+					],
+					"reverse_events": {
+
+					},
+					"tick": 16
+				},
+				{
+					"forward": {
+						"amber_beetle": {
+							"agent_rng": 7488660560139273285,
+							"attack": [
+								0.0,
+								0.0,
+								0.42,
+								false,
+								true,
+								true,
+								0,
+								0.66
+							],
+							"energy": 99.849,
+							"facing_toward_enemy": 1.0,
+							"hp": 0.0,
+							"impact": [
+								0.18,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								5,
+								5,
+								0,
+								0
+							],
+							"position": [
+								-241.29,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 23.38,
+							"statuses": []
+						},
+						"ember_fox": {
+							"agent_rng": -4247283653720780157,
+							"attack": [
+								0.313,
+								0.297,
+								0.133,
+								false,
+								true,
+								true,
+								0,
+								1.0
+							],
+							"energy": 95.206,
+							"facing_toward_enemy": 1.0,
+							"hp": 50.757,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								15,
+								10,
+								1,
+								1
+							],
+							"position": [
+								92.66,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.76
+							],
+							"stagger_meter": 3.189,
+							"statuses": []
+						}
+					},
+					"forward_decisions": [],
+					"forward_events": {
+
+					},
+					"reverse": {
+						"amber_beetle": {
+							"agent_rng": 7488660560139273285,
+							"attack": [
+								0.0,
+								0.0,
+								0.42,
+								false,
+								true,
+								false,
+								0,
+								1.0
+							],
+							"energy": 99.849,
+							"facing_toward_enemy": 1.0,
+							"hp": 99.349,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								3,
+								3,
+								1,
+								1
+							],
+							"position": [
+								249.0,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.76
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						},
+						"ember_fox": {
+							"agent_rng": -4247283653720780157,
+							"attack": [
+								0.363,
+								0.347,
+								0.083,
+								true,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 102.013,
+							"facing_toward_enemy": 1.0,
+							"hp": 51.744,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								20,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-118.97,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						}
+					},
+					"reverse_decisions": [
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 130.032,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 130.032,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 130.032,
+							"move": [
+								0.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						}
+					],
+					"reverse_events": {
+
+					},
+					"tick": 600
+				},
+				{
+					"forward": {
+						"amber_beetle": {
+							"agent_rng": 7488660560139273285,
+							"attack": [
+								0.0,
+								0.0,
+								0.42,
+								false,
+								true,
+								true,
+								0,
+								0.66
+							],
+							"energy": 99.849,
+							"facing_toward_enemy": 1.0,
+							"hp": 0.0,
+							"impact": [
+								0.18,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								5,
+								5,
+								0,
+								0
+							],
+							"position": [
+								-241.29,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 23.38,
+							"statuses": []
+						},
+						"ember_fox": {
+							"agent_rng": -4247283653720780157,
+							"attack": [
+								0.313,
+								0.297,
+								0.133,
+								false,
+								true,
+								true,
+								0,
+								1.0
+							],
+							"energy": 95.206,
+							"facing_toward_enemy": 1.0,
+							"hp": 50.757,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								15,
+								10,
+								1,
+								1
+							],
+							"position": [
+								92.66,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.76
+							],
+							"stagger_meter": 3.189,
+							"statuses": []
+						}
+					},
+					"forward_decisions": [],
+					"forward_events": {
+
+					},
+					"reverse": {
+						"amber_beetle": {
+							"agent_rng": 7488660560139273285,
+							"attack": [
+								0.0,
+								0.0,
+								0.42,
+								false,
+								true,
+								false,
+								0,
+								1.0
+							],
+							"energy": 99.849,
+							"facing_toward_enemy": 1.0,
+							"hp": 99.349,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								3,
+								3,
+								1,
+								1
+							],
+							"position": [
+								249.0,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.76
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						},
+						"ember_fox": {
+							"agent_rng": -4247283653720780157,
+							"attack": [
+								0.263,
+								0.247,
+								0.183,
+								false,
+								true,
+								false,
+								0,
+								1.0
+							],
+							"energy": 102.013,
+							"facing_toward_enemy": 1.0,
+							"hp": 51.744,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								42,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-118.97,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						}
+					},
+					"reverse_decisions": [
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 130.032,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 130.032,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 130.032,
+							"move": [
+								0.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						}
+					],
+					"reverse_events": {
+
+					},
+					"tick": 1200
+				},
+				{
+					"forward": {
+						"amber_beetle": {
+							"agent_rng": 7488660560139273285,
+							"attack": [
+								0.0,
+								0.0,
+								0.42,
+								false,
+								true,
+								true,
+								0,
+								0.66
+							],
+							"energy": 99.849,
+							"facing_toward_enemy": 1.0,
+							"hp": 0.0,
+							"impact": [
+								0.18,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								5,
+								5,
+								0,
+								0
+							],
+							"position": [
+								-241.29,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 23.38,
+							"statuses": []
+						},
+						"ember_fox": {
+							"agent_rng": -4247283653720780157,
+							"attack": [
+								0.313,
+								0.297,
+								0.133,
+								false,
+								true,
+								true,
+								0,
+								1.0
+							],
+							"energy": 95.206,
+							"facing_toward_enemy": 1.0,
+							"hp": 50.757,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								15,
+								10,
+								1,
+								1
+							],
+							"position": [
+								92.66,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.76
+							],
+							"stagger_meter": 3.189,
+							"statuses": []
+						}
+					},
+					"forward_decisions": [],
+					"forward_events": {
+
+					},
+					"reverse": {
+						"amber_beetle": {
+							"agent_rng": 7488660560139273285,
+							"attack": [
+								0.0,
+								0.0,
+								0.42,
+								false,
+								true,
+								false,
+								0,
+								1.0
+							],
+							"energy": 99.849,
+							"facing_toward_enemy": 1.0,
+							"hp": 99.349,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								3,
+								3,
+								1,
+								1
+							],
+							"position": [
+								249.0,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.76
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						},
+						"ember_fox": {
+							"agent_rng": -4247283653720780157,
+							"attack": [
+								0.163,
+								0.147,
+								0.283,
+								false,
+								true,
+								false,
+								0,
+								1.0
+							],
+							"energy": 102.013,
+							"facing_toward_enemy": 1.0,
+							"hp": 51.744,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								64,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-118.97,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						}
+					},
+					"reverse_decisions": [
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 130.032,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 130.032,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 130.032,
+							"move": [
+								0.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						}
+					],
+					"reverse_events": {
+
+					},
+					"tick": 1800
+				},
+				{
+					"forward": {
+						"amber_beetle": {
+							"agent_rng": 7488660560139273285,
+							"attack": [
+								0.0,
+								0.0,
+								0.42,
+								false,
+								true,
+								true,
+								0,
+								0.66
+							],
+							"energy": 99.849,
+							"facing_toward_enemy": 1.0,
+							"hp": 0.0,
+							"impact": [
+								0.18,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								5,
+								5,
+								0,
+								0
+							],
+							"position": [
+								-241.29,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 23.38,
+							"statuses": []
+						},
+						"ember_fox": {
+							"agent_rng": -4247283653720780157,
+							"attack": [
+								0.313,
+								0.297,
+								0.133,
+								false,
+								true,
+								true,
+								0,
+								1.0
+							],
+							"energy": 95.206,
+							"facing_toward_enemy": 1.0,
+							"hp": 50.757,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								15,
+								10,
+								1,
+								1
+							],
+							"position": [
+								92.66,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.76
+							],
+							"stagger_meter": 3.189,
+							"statuses": []
+						}
+					},
+					"forward_decisions": [],
+					"forward_events": {
+
+					},
+					"reverse": {
+						"amber_beetle": {
+							"agent_rng": 7488660560139273285,
+							"attack": [
+								0.0,
+								0.0,
+								0.42,
+								false,
+								true,
+								false,
+								0,
+								1.0
+							],
+							"energy": 99.849,
+							"facing_toward_enemy": 1.0,
+							"hp": 99.349,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								3,
+								3,
+								1,
+								1
+							],
+							"position": [
+								249.0,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.76
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						},
+						"ember_fox": {
+							"agent_rng": -4247283653720780157,
+							"attack": [
+								0.063,
+								0.047,
+								0.383,
+								false,
+								true,
+								false,
+								0,
+								1.0
+							],
+							"energy": 102.013,
+							"facing_toward_enemy": 1.0,
+							"hp": 51.744,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								86,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-118.97,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						}
+					},
+					"reverse_decisions": [
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 130.032,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 130.032,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 130.032,
+							"move": [
+								0.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						}
+					],
+					"reverse_events": {
+
+					},
+					"tick": 2400
+				},
+				{
+					"forward": {
+						"amber_beetle": {
+							"agent_rng": 7488660560139273285,
+							"attack": [
+								0.0,
+								0.0,
+								0.42,
+								false,
+								true,
+								true,
+								0,
+								0.66
+							],
+							"energy": 99.849,
+							"facing_toward_enemy": 1.0,
+							"hp": 0.0,
+							"impact": [
+								0.18,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								5,
+								5,
+								0,
+								0
+							],
+							"position": [
+								-241.29,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 23.38,
+							"statuses": []
+						},
+						"ember_fox": {
+							"agent_rng": -4247283653720780157,
+							"attack": [
+								0.313,
+								0.297,
+								0.133,
+								false,
+								true,
+								true,
+								0,
+								1.0
+							],
+							"energy": 95.206,
+							"facing_toward_enemy": 1.0,
+							"hp": 50.757,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								15,
+								10,
+								1,
+								1
+							],
+							"position": [
+								92.66,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.76
+							],
+							"stagger_meter": 3.189,
+							"statuses": []
+						}
+					},
+					"forward_decisions": [],
+					"forward_events": {
+
+					},
+					"reverse": {
+						"amber_beetle": {
+							"agent_rng": 7488660560139273285,
+							"attack": [
+								0.0,
+								0.0,
+								0.42,
+								false,
+								true,
+								false,
+								0,
+								1.0
+							],
+							"energy": 99.849,
+							"facing_toward_enemy": 1.0,
+							"hp": 99.349,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								3,
+								3,
+								1,
+								1
+							],
+							"position": [
+								249.0,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.76
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						},
+						"ember_fox": {
+							"agent_rng": -4247283653720780157,
+							"attack": [
+								0.413,
+								0.397,
+								0.033,
+								true,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 102.013,
+							"facing_toward_enemy": 1.0,
+							"hp": 51.744,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								109,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-118.97,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						}
+					},
+					"reverse_decisions": [
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 130.032,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 130.032,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 130.032,
+							"move": [
+								0.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						}
+					],
+					"reverse_events": {
+
+					},
+					"tick": 3000
+				},
+				{
+					"forward": {
+						"amber_beetle": {
+							"agent_rng": 7488660560139273285,
+							"attack": [
+								0.0,
+								0.0,
+								0.42,
+								false,
+								true,
+								true,
+								0,
+								0.66
+							],
+							"energy": 99.849,
+							"facing_toward_enemy": 1.0,
+							"hp": 0.0,
+							"impact": [
+								0.18,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								5,
+								5,
+								0,
+								0
+							],
+							"position": [
+								-241.29,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 23.38,
+							"statuses": []
+						},
+						"ember_fox": {
+							"agent_rng": -4247283653720780157,
+							"attack": [
+								0.313,
+								0.297,
+								0.133,
+								false,
+								true,
+								true,
+								0,
+								1.0
+							],
+							"energy": 95.206,
+							"facing_toward_enemy": 1.0,
+							"hp": 50.757,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								15,
+								10,
+								1,
+								1
+							],
+							"position": [
+								92.66,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.76
+							],
+							"stagger_meter": 3.189,
+							"statuses": []
+						}
+					},
+					"forward_decisions": [],
+					"forward_events": {
+
+					},
+					"reverse": {
+						"amber_beetle": {
+							"agent_rng": 7488660560139273285,
+							"attack": [
+								0.0,
+								0.0,
+								0.42,
+								false,
+								true,
+								false,
+								0,
+								1.0
+							],
+							"energy": 99.849,
+							"facing_toward_enemy": 1.0,
+							"hp": 99.349,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								3,
+								3,
+								1,
+								1
+							],
+							"position": [
+								249.0,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.76
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						},
+						"ember_fox": {
+							"agent_rng": -4247283653720780157,
+							"attack": [
+								0.313,
+								0.297,
+								0.133,
+								false,
+								true,
+								false,
+								0,
+								1.0
+							],
+							"energy": 102.013,
+							"facing_toward_enemy": 1.0,
+							"hp": 51.744,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								131,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-118.97,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						}
+					},
+					"reverse_decisions": [
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 130.032,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 130.032,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 130.032,
+							"move": [
+								0.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						}
+					],
+					"reverse_events": {
+
+					},
+					"tick": 3600
+				},
+				{
+					"forward": {
+						"amber_beetle": {
+							"agent_rng": 7488660560139273285,
+							"attack": [
+								0.0,
+								0.0,
+								0.42,
+								false,
+								true,
+								true,
+								0,
+								0.66
+							],
+							"energy": 99.849,
+							"facing_toward_enemy": 1.0,
+							"hp": 0.0,
+							"impact": [
+								0.18,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								5,
+								5,
+								0,
+								0
+							],
+							"position": [
+								-241.29,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 23.38,
+							"statuses": []
+						},
+						"ember_fox": {
+							"agent_rng": -4247283653720780157,
+							"attack": [
+								0.313,
+								0.297,
+								0.133,
+								false,
+								true,
+								true,
+								0,
+								1.0
+							],
+							"energy": 95.206,
+							"facing_toward_enemy": 1.0,
+							"hp": 50.757,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								15,
+								10,
+								1,
+								1
+							],
+							"position": [
+								92.66,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.76
+							],
+							"stagger_meter": 3.189,
+							"statuses": []
+						}
+					},
+					"forward_decisions": [],
+					"forward_events": {
+
+					},
+					"reverse": {
+						"amber_beetle": {
+							"agent_rng": 7488660560139273285,
+							"attack": [
+								0.0,
+								0.0,
+								0.42,
+								false,
+								true,
+								false,
+								0,
+								1.0
+							],
+							"energy": 99.849,
+							"facing_toward_enemy": 1.0,
+							"hp": 99.349,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								3,
+								3,
+								1,
+								1
+							],
+							"position": [
+								249.0,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.76
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						},
+						"ember_fox": {
+							"agent_rng": -4247283653720780157,
+							"attack": [
+								0.213,
+								0.197,
+								0.233,
+								false,
+								true,
+								false,
+								0,
+								1.0
+							],
+							"energy": 102.013,
+							"facing_toward_enemy": 1.0,
+							"hp": 51.744,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								153,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-118.97,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						}
+					},
+					"reverse_decisions": [
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 130.032,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 130.032,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 130.032,
+							"move": [
+								0.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						}
+					],
+					"reverse_events": {
+
+					},
+					"tick": 4200
+				},
+				{
+					"forward": {
+						"amber_beetle": {
+							"agent_rng": 7488660560139273285,
+							"attack": [
+								0.0,
+								0.0,
+								0.42,
+								false,
+								true,
+								true,
+								0,
+								0.66
+							],
+							"energy": 99.849,
+							"facing_toward_enemy": 1.0,
+							"hp": 0.0,
+							"impact": [
+								0.18,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								5,
+								5,
+								0,
+								0
+							],
+							"position": [
+								-241.29,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 23.38,
+							"statuses": []
+						},
+						"ember_fox": {
+							"agent_rng": -4247283653720780157,
+							"attack": [
+								0.313,
+								0.297,
+								0.133,
+								false,
+								true,
+								true,
+								0,
+								1.0
+							],
+							"energy": 95.206,
+							"facing_toward_enemy": 1.0,
+							"hp": 50.757,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								15,
+								10,
+								1,
+								1
+							],
+							"position": [
+								92.66,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.76
+							],
+							"stagger_meter": 3.189,
+							"statuses": []
+						}
+					},
+					"forward_decisions": [],
+					"forward_events": {
+
+					},
+					"reverse": {
+						"amber_beetle": {
+							"agent_rng": 7488660560139273285,
+							"attack": [
+								0.0,
+								0.0,
+								0.42,
+								false,
+								true,
+								false,
+								0,
+								1.0
+							],
+							"energy": 99.849,
+							"facing_toward_enemy": 1.0,
+							"hp": 99.349,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								3,
+								3,
+								1,
+								1
+							],
+							"position": [
+								249.0,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.76
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						},
+						"ember_fox": {
+							"agent_rng": -4247283653720780157,
+							"attack": [
+								0.113,
+								0.097,
+								0.333,
+								false,
+								true,
+								false,
+								0,
+								1.0
+							],
+							"energy": 102.013,
+							"facing_toward_enemy": 1.0,
+							"hp": 51.744,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								175,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-118.97,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						}
+					},
+					"reverse_decisions": [
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 130.032,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 130.032,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 130.032,
+							"move": [
+								0.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						}
+					],
+					"reverse_events": {
+
+					},
+					"tick": 4800
+				},
+				{
+					"forward": {
+						"amber_beetle": {
+							"agent_rng": 7488660560139273285,
+							"attack": [
+								0.0,
+								0.0,
+								0.42,
+								false,
+								true,
+								true,
+								0,
+								0.66
+							],
+							"energy": 99.849,
+							"facing_toward_enemy": 1.0,
+							"hp": 0.0,
+							"impact": [
+								0.18,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								5,
+								5,
+								0,
+								0
+							],
+							"position": [
+								-241.29,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 23.38,
+							"statuses": []
+						},
+						"ember_fox": {
+							"agent_rng": -4247283653720780157,
+							"attack": [
+								0.313,
+								0.297,
+								0.133,
+								false,
+								true,
+								true,
+								0,
+								1.0
+							],
+							"energy": 95.206,
+							"facing_toward_enemy": 1.0,
+							"hp": 50.757,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								15,
+								10,
+								1,
+								1
+							],
+							"position": [
+								92.66,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.76
+							],
+							"stagger_meter": 3.189,
+							"statuses": []
+						}
+					},
+					"forward_decisions": [],
+					"forward_events": {
+
+					},
+					"reverse": {
+						"amber_beetle": {
+							"agent_rng": 7488660560139273285,
+							"attack": [
+								0.0,
+								0.0,
+								0.42,
+								false,
+								true,
+								false,
+								0,
+								1.0
+							],
+							"energy": 99.849,
+							"facing_toward_enemy": 1.0,
+							"hp": 99.349,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								3,
+								3,
+								1,
+								1
+							],
+							"position": [
+								249.0,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.76
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						},
+						"ember_fox": {
+							"agent_rng": -4247283653720780157,
+							"attack": [
+								0.013,
+								0.0,
+								0.43,
+								false,
+								true,
+								false,
+								0,
+								1.0
+							],
+							"energy": 102.013,
+							"facing_toward_enemy": 1.0,
+							"hp": 51.744,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								197,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-118.97,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						}
+					},
+					"reverse_decisions": [
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 130.032,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 130.032,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 130.032,
+							"move": [
+								0.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						}
+					],
+					"reverse_events": {
+
+					},
+					"tick": 5400
+				},
+				{
+					"forward": {
+						"amber_beetle": {
+							"agent_rng": 7488660560139273285,
+							"attack": [
+								0.0,
+								0.0,
+								0.42,
+								false,
+								true,
+								true,
+								0,
+								0.66
+							],
+							"energy": 99.849,
+							"facing_toward_enemy": 1.0,
+							"hp": 0.0,
+							"impact": [
+								0.18,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								5,
+								5,
+								0,
+								0
+							],
+							"position": [
+								-241.29,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 23.38,
+							"statuses": []
+						},
+						"ember_fox": {
+							"agent_rng": -4247283653720780157,
+							"attack": [
+								0.313,
+								0.297,
+								0.133,
+								false,
+								true,
+								true,
+								0,
+								1.0
+							],
+							"energy": 95.206,
+							"facing_toward_enemy": 1.0,
+							"hp": 50.757,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								15,
+								10,
+								1,
+								1
+							],
+							"position": [
+								92.66,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.76
+							],
+							"stagger_meter": 3.189,
+							"statuses": []
+						}
+					},
+					"forward_decisions": [],
+					"forward_events": {
+
+					},
+					"reverse": {
+						"amber_beetle": {
+							"agent_rng": 7488660560139273285,
+							"attack": [
+								0.0,
+								0.0,
+								0.42,
+								false,
+								true,
+								false,
+								0,
+								1.0
+							],
+							"energy": 99.849,
+							"facing_toward_enemy": 1.0,
+							"hp": 99.349,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								3,
+								3,
+								1,
+								1
+							],
+							"position": [
+								249.0,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.76
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						},
+						"ember_fox": {
+							"agent_rng": -4247283653720780157,
+							"attack": [
+								0.363,
+								0.347,
+								0.083,
+								true,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 102.013,
+							"facing_toward_enemy": 1.0,
+							"hp": 51.744,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								220,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-118.97,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						}
+					},
+					"reverse_decisions": [
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 130.032,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 130.032,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 130.032,
+							"move": [
+								0.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						}
+					],
+					"reverse_events": {
+
+					},
+					"tick": 6000
+				},
+				{
+					"forward": {
+						"amber_beetle": {
+							"agent_rng": 7488660560139273285,
+							"attack": [
+								0.0,
+								0.0,
+								0.42,
+								false,
+								true,
+								true,
+								0,
+								0.66
+							],
+							"energy": 99.849,
+							"facing_toward_enemy": 1.0,
+							"hp": 0.0,
+							"impact": [
+								0.18,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								5,
+								5,
+								0,
+								0
+							],
+							"position": [
+								-241.29,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 23.38,
+							"statuses": []
+						},
+						"ember_fox": {
+							"agent_rng": -4247283653720780157,
+							"attack": [
+								0.313,
+								0.297,
+								0.133,
+								false,
+								true,
+								true,
+								0,
+								1.0
+							],
+							"energy": 95.206,
+							"facing_toward_enemy": 1.0,
+							"hp": 50.757,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								15,
+								10,
+								1,
+								1
+							],
+							"position": [
+								92.66,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.76
+							],
+							"stagger_meter": 3.189,
+							"statuses": []
+						}
+					},
+					"forward_decisions": [],
+					"forward_events": {
+
+					},
+					"reverse": {
+						"amber_beetle": {
+							"agent_rng": 7488660560139273285,
+							"attack": [
+								0.0,
+								0.0,
+								0.42,
+								false,
+								true,
+								false,
+								0,
+								1.0
+							],
+							"energy": 99.849,
+							"facing_toward_enemy": 1.0,
+							"hp": 99.349,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								3,
+								3,
+								1,
+								1
+							],
+							"position": [
+								249.0,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.76
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						},
+						"ember_fox": {
+							"agent_rng": -4247283653720780157,
+							"attack": [
+								0.263,
+								0.247,
+								0.183,
+								false,
+								true,
+								false,
+								0,
+								1.0
+							],
+							"energy": 102.013,
+							"facing_toward_enemy": 1.0,
+							"hp": 51.744,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								242,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-118.97,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						}
+					},
+					"reverse_decisions": [
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 130.032,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 130.032,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 130.032,
+							"move": [
+								0.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						}
+					],
+					"reverse_events": {
+
+					},
+					"tick": 6600
+				},
+				{
+					"forward": {
+						"amber_beetle": {
+							"agent_rng": 7488660560139273285,
+							"attack": [
+								0.0,
+								0.0,
+								0.42,
+								false,
+								true,
+								true,
+								0,
+								0.66
+							],
+							"energy": 99.849,
+							"facing_toward_enemy": 1.0,
+							"hp": 0.0,
+							"impact": [
+								0.18,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								5,
+								5,
+								0,
+								0
+							],
+							"position": [
+								-241.29,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 23.38,
+							"statuses": []
+						},
+						"ember_fox": {
+							"agent_rng": -4247283653720780157,
+							"attack": [
+								0.313,
+								0.297,
+								0.133,
+								false,
+								true,
+								true,
+								0,
+								1.0
+							],
+							"energy": 95.206,
+							"facing_toward_enemy": 1.0,
+							"hp": 50.757,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								15,
+								10,
+								1,
+								1
+							],
+							"position": [
+								92.66,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.76
+							],
+							"stagger_meter": 3.189,
+							"statuses": []
+						}
+					},
+					"forward_decisions": [],
+					"forward_events": {
+
+					},
+					"reverse": {
+						"amber_beetle": {
+							"agent_rng": 7488660560139273285,
+							"attack": [
+								0.0,
+								0.0,
+								0.42,
+								false,
+								true,
+								false,
+								0,
+								1.0
+							],
+							"energy": 99.849,
+							"facing_toward_enemy": 1.0,
+							"hp": 99.349,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								3,
+								3,
+								1,
+								1
+							],
+							"position": [
+								249.0,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.76
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						},
+						"ember_fox": {
+							"agent_rng": -4247283653720780157,
+							"attack": [
+								0.163,
+								0.147,
+								0.283,
+								false,
+								true,
+								false,
+								0,
+								1.0
+							],
+							"energy": 102.013,
+							"facing_toward_enemy": 1.0,
+							"hp": 51.744,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								264,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-118.97,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"stagger_meter": 0.0,
+							"statuses": []
+						}
+					},
+					"reverse_decisions": [
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 130.032,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "amber_beetle",
+							"distance": 130.032,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": 7488660560139273285,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 130.032,
+							"move": [
+								0.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -4247283653720780157,
+							"run": false,
+							"special": false,
+							"target_creature": "amber_beetle"
+						}
+					],
+					"reverse_events": {
+
+					},
+					"tick": 7200
+				}
+			]
+		}
+	],
+	"progression_level": 11,
+	"ruleset": "competitive",
+	"schema_version": 1,
+	"seed": 2056,
+	"simulation": "fixed_60_hz",
+	"styles_by_creature": {
+		"a": "defensive",
+		"b": "adaptive"
+	}
+}

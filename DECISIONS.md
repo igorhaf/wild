@@ -98,3 +98,39 @@ Para o trial local, um amuleto selecionável e a faixa de nível da criatura sel
 - Decisão: token bucket independente por conexão, capacidade 180, refill 120/s. Excesso retorna erro tipado e fecha a sessão; o idle read timeout de 30 s permanece.
 - Limites: não há quota global por IP, autenticação de conta, TLS nem defesa distribuída. Alterar o ritmo de jogo exige revisar esse orçamento com telemetria e teste.
 - Evidência: `.agent/evidence/network-session-rate-limits-v1.md`.
+
+## ADR-006 — slots e autoridade da primeira arena online em equipe
+
+- Data: 2026-12-05.
+- Estado: aceito para a fatia 2v2; a compatibilidade wire e o lobby ainda serão implementados/verificados.
+- Decisão: quatro clientes humanos, cada qual controla um fighter imutável durante a partida; slots 0–1 formam equipe 0 e 2–3 equipe 1. O servidor valida input/sequence por slot. O ruleset de Go `arena-team-authority-v1` é aditivo e não altera o schema duel AW v3. A seleção de alvo usa distância Manhattan e desempate por slot, seguida de dano simultâneo.
+- Motivação: room atual e `Game` v3 assumem 1v1, então reinterpretá-los como dois clientes que comandam quatro corpos confundiria ownership/inputs e arriscaria replay/reconnect compatível. Quatro sessões tornam a autoridade e reconexão individual explícitas.
+- Evidência parcial: `.agent/checkpoints/network-team-arena-sim-v1.md`. A decisão não afirma adequação final de tick/latência nem satisfaz a seção 36.
+
+## ADR-007 — namespace AW v4 para combate de equipe
+
+- Data: 2026-12-05.
+- Estado: envelope aceito; payloads e runtime ainda em desenvolvimento.
+- Decisão: reservar versão AW 4 kinds 20–26 para `arena-team-authority-v1`, mantendo os intervals de kinds AW 1/2/3 intactos. Kinds compartilhados são sempre interpretados em conjunto com a versão.
+- Evidência: `.agent/checkpoints/network-team-arena-protocol-v1.md`. A reserva não declara compatibilidade cliente/servidor até o contrato estrito Godot e o lobby passarem E2E.
+
+## Nota de implementação — schemas Godot AW v4
+
+Em 2026-12-05, `NetworkProtocol` passou a validar os sete kinds da reserva AW v4 e `NetworkClient` passou a expor start/input/reconnect para slots de equipe. Smoke Godot de contrato PASS. Isso fecha somente validação/API local; servidor ainda não roteia v4, como registrado em `.agent/checkpoints/network-team-arena-godot-contract-v1.md`.
+
+
+## ADR-008 — implementação integrada da arena de equipe AW v4
+
+- Data: 2026-12-05.
+- Estado: fatia 2v2 local verificada; GATE-09 segue em andamento.
+- Decisão: integrar kinds 20–26 com quatro participantes diretos, atribuindo slots pela ordem de entrada; limitar cada sessão ao seu slot; conservar AW v3 para duelo. Reusar o ingresso de espectadores AW v1 e emitir snapshots compactos sob 1 KiB. A recuperação do replay terminal é server-side e determinística; transferência/playback AW v4 fica fora desta fatia.
+- Evidência: `.agent/checkpoints/network-online-team-arena-v1.md`; E2E agregado com clientes/cenas Godot e pacote Linux.
+- Limites: roster fixo, sessões/replays voláteis, sem teste Windows nativo, sem hosting remoto/medição de rede competitiva.
+
+
+## ADR-009 — apresentação especial separada da simulação
+
+- Data: 2026-12-05.
+- Estado: aceito para quatro espécies-base; cobertura ainda parcial.
+- Decisão: reutilizar o relógio especial já autoritativo para escolher uma das quatro frames da strip específica do animal por meio de `arena_attack_visuals.gd`; a apresentação não escreve HP, comandos, timers nem estado hashado. O mesmo adaptador serve player e rival e restaura idle após o especial.
+- Evidência: `arena_special_visual_smoke` confirma os quatro estágios e hash inalterado por cada chamada; quatro capturas OpenGL e proveniência em `.agent/checkpoints/0142-authored-special-attack-roster.md`.

@@ -1,0 +1,17 @@
+arena_guard_dodge_visual_profiles_v1=PASS
+smoke=make arena-guard-dodge-visual-smoke
+smoke_result=PASS; four species unique guard and dodge poses on Blue and Red; simulation state hash invariant
+capture=make capture-guard-dodge-visuals
+capture_result=PASS; eight 1280x720 OpenGL runtime captures; all eight visually reviewed
+warning=initial smoke cleanup warning removed by awaiting scene teardown timer; final smoke log has no ObjectDB warning
+scope=visual presentation only; no combat rules or hitboxes changed
+global_gates=GATE-02/GATE-03/GATE-08 remain open
+
+.agent/evidence/arena-ember_fox-guard-1280x720.png sha256=eb3b87b1bc8b7c5ce7e8c35e671d64ffbbb97424ba172e1a19fd8a8d39d64317
+.agent/evidence/arena-ember_fox-dodge-1280x720.png sha256=939eb25439b9c6a1fc43345a14b7d601ce9543396f9497a01b53d1c0520a6c7a
+.agent/evidence/arena-moss_badger-guard-1280x720.png sha256=082c6f6b499c4905cb3f0bd2bbdfa29bd2b283f18e1b4c5561eb31a18dcfef88
+.agent/evidence/arena-moss_badger-dodge-1280x720.png sha256=8d3a864324d056ce42dab61a8c6bdf4f177dfe459f5ea59a6d632142d3cc3ffc
+.agent/evidence/arena-river_otter-guard-1280x720.png sha256=576454d61f94a6ea205f9677376a9ce81de2df0d9467a1088f11b668c0305762
+.agent/evidence/arena-river_otter-dodge-1280x720.png sha256=b395f37849d25bbf13f8c5a5bc1682565f0bfd06c3fb1c2ac61b1c2985c11ed5
+.agent/evidence/arena-amber_beetle-guard-1280x720.png sha256=b367982768ffc58757cfe4ee801ef33c8f65f2a0648c78aad665dec5bf91a416
+.agent/evidence/arena-amber_beetle-dodge-1280x720.png sha256=0c25fa2c16ecbc615317cde32eaa80f77d83813125b82ec6a2733ce40d796604

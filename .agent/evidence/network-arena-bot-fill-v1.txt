@@ -1,0 +1,17 @@
+network.arena_matchmaking_bot_fill_v1 — evidências
+
+PASS: protocolo Go `go test ./internal/protocol -count=1`.
+PASS: lobby Go focado `go test ./internal/lobby -run 'Test(Matchmaking|AuthoritativeCoopReconnect|CooperativeFaultSchedule)' -count=1`; log `.agent/logs/network-bot-fill-lobby-focused.log`.
+PASS: protocolo Go focado; log `.agent/logs/network-bot-fill-protocol-focused.log`.
+PASS: `make GO=/home/meada/.local/share/anima-wilds/toolchains/go1.27.4/bin/go network-matchmaking-smoke`.
+  - `TestMatchmaking` repetido 10 vezes, incluindo matchmaking humano FIFO, cancelamento/desconexão e `TestMatchmakingBotFillStartsArenaAndUsesAuthoritativeInputs`.
+  - E2E Godot duas cenas: FIFO, sala privada, host e estado inicial autoritativo convergente.
+PASS: assertiva Go comprova preenchimento, slot 0 humano, slot 1 bot, sala privada com um membro humano, primeira entrada autoritativa de ID 1 e tick/hash do jogo atualizado.
+PASS: `make GO=/home/meada/.local/share/anima-wilds/toolchains/go1.27.4/bin/go package-local-servers` (Linux amd64; Windows amd64 cross-compile).
+PASS: `make GO=/home/meada/.local/share/anima-wilds/toolchains/go1.27.4/bin/go local-lobby-server-smoke` (servidor Linux empacotado, readiness e start/stop).
+PASS: Godot 4.6.1 headless/editor import executado pelo target local-lobby-server-smoke.
+PASS: `git diff --check`.
+
+Limites: o atraso de preenchimento padrão é 15 s e é exercitado de forma determinística com delay zero, sem esperar 15 s em tempo de parede. Heurística de IA não está balanceada. Windows não foi executado em runtime. Sem times, espectadores, replay de rede, matchmaking cross-server, hosting remoto ou aprovação de GATE-09.
+
+Benchmark independente v4: manifesto consultado após testes; 43,200/100,000, 100 lotes, último seed concluído 2125, zero timeout. Os 11 arquivos listados em `rules_sha256` conferiram com o manifesto; nenhum foi editado nesta unidade.

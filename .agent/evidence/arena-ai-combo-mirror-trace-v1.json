@@ -1,0 +1,2107 @@
+{
+	"canonical_comparison": "per-creature; horizontal position and facing reflected by team side",
+	"equipment_by_creature": {
+		"a": "none",
+		"b": "none"
+	},
+	"max_ticks": 7200,
+	"pairs": [
+		{
+			"context": [
+				{
+					"forward": {
+						"ember_fox": {
+							"agent_rng": -6750893037615812727,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0
+							],
+							"energy": 70.917,
+							"facing_toward_enemy": 1.0,
+							"hp": 100.0,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								1,
+								0
+							],
+							"position": [
+								-69.253,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								3.817,
+								true,
+								0.2
+							],
+							"statuses": []
+						},
+						"moss_badger": {
+							"agent_rng": -6427213355360889459,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0
+							],
+							"energy": 100.0,
+							"facing_toward_enemy": 1.0,
+							"hp": 100.0,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-60.181,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"statuses": []
+						}
+					},
+					"forward_decisions": [
+						{
+							"attack": true,
+							"creature": "ember_fox",
+							"distance": 131.808,
+							"move": [
+								0.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": -6750893037615812727,
+							"run": false,
+							"special": false,
+							"target_creature": "moss_badger"
+						},
+						{
+							"attack": false,
+							"creature": "moss_badger",
+							"distance": 131.808,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -6427213355360889459,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "moss_badger",
+							"distance": 131.808,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "movement",
+							"ranged": false,
+							"rng": -6427213355360889459,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						}
+					],
+					"forward_events": {
+
+					},
+					"forward_special_phases": [],
+					"reverse": {
+						"ember_fox": {
+							"agent_rng": -6750893037615812727,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0
+							],
+							"energy": 70.917,
+							"facing_toward_enemy": 1.0,
+							"hp": 100.0,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								1,
+								0
+							],
+							"position": [
+								-69.253,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								3.817,
+								true,
+								0.2
+							],
+							"statuses": []
+						},
+						"moss_badger": {
+							"agent_rng": -6427213355360889459,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0
+							],
+							"energy": 100.0,
+							"facing_toward_enemy": 1.0,
+							"hp": 100.0,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-60.181,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"statuses": []
+						}
+					},
+					"reverse_decisions": [
+						{
+							"attack": false,
+							"creature": "moss_badger",
+							"distance": 131.808,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": -6427213355360889459,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "moss_badger",
+							"distance": 131.808,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -6427213355360889459,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						}
+					],
+					"reverse_events": {
+
+					},
+					"reverse_special_phases": [],
+					"tick": 26
+				},
+				{
+					"forward": {
+						"ember_fox": {
+							"agent_rng": -6750893037615812727,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0
+							],
+							"energy": 71.0,
+							"facing_toward_enemy": 1.0,
+							"hp": 100.0,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								1,
+								0
+							],
+							"position": [
+								-69.253,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								3.8,
+								true,
+								0.217
+							],
+							"statuses": []
+						},
+						"moss_badger": {
+							"agent_rng": -6427213355360889459,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0
+							],
+							"energy": 100.0,
+							"facing_toward_enemy": 1.0,
+							"hp": 100.0,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-57.808,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"statuses": []
+						}
+					},
+					"forward_decisions": [
+						{
+							"attack": true,
+							"creature": "ember_fox",
+							"distance": 129.435,
+							"move": [
+								0.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": -6750893037615812727,
+							"run": false,
+							"special": false,
+							"target_creature": "moss_badger"
+						},
+						{
+							"attack": false,
+							"creature": "moss_badger",
+							"distance": 129.435,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -6427213355360889459,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "moss_badger",
+							"distance": 129.435,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "movement",
+							"ranged": false,
+							"rng": -6427213355360889459,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						}
+					],
+					"forward_events": {
+
+					},
+					"forward_special_phases": [],
+					"reverse": {
+						"ember_fox": {
+							"agent_rng": -6750893037615812727,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0
+							],
+							"energy": 71.0,
+							"facing_toward_enemy": 1.0,
+							"hp": 100.0,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								1,
+								0
+							],
+							"position": [
+								-69.253,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								3.8,
+								true,
+								0.217
+							],
+							"statuses": []
+						},
+						"moss_badger": {
+							"agent_rng": -6427213355360889459,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0
+							],
+							"energy": 100.0,
+							"facing_toward_enemy": 1.0,
+							"hp": 100.0,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-57.808,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"statuses": []
+						}
+					},
+					"reverse_decisions": [
+						{
+							"attack": false,
+							"creature": "moss_badger",
+							"distance": 129.435,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": -6427213355360889459,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "moss_badger",
+							"distance": 129.435,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -6427213355360889459,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						}
+					],
+					"reverse_events": {
+
+					},
+					"reverse_special_phases": [],
+					"tick": 27
+				},
+				{
+					"forward": {
+						"ember_fox": {
+							"agent_rng": -6750893037615812727,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0
+							],
+							"energy": 71.083,
+							"facing_toward_enemy": 1.0,
+							"hp": 100.0,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								1,
+								0
+							],
+							"position": [
+								-69.253,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								3.783,
+								true,
+								0.233
+							],
+							"statuses": []
+						},
+						"moss_badger": {
+							"agent_rng": -6427213355360889459,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0
+							],
+							"energy": 100.0,
+							"facing_toward_enemy": 1.0,
+							"hp": 100.0,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-55.435,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"statuses": []
+						}
+					},
+					"forward_decisions": [
+						{
+							"attack": true,
+							"creature": "ember_fox",
+							"distance": 127.062,
+							"move": [
+								0.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": -6750893037615812727,
+							"run": false,
+							"special": false,
+							"target_creature": "moss_badger"
+						},
+						{
+							"attack": false,
+							"creature": "moss_badger",
+							"distance": 127.062,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -6427213355360889459,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "moss_badger",
+							"distance": 127.062,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "movement",
+							"ranged": false,
+							"rng": -6427213355360889459,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						}
+					],
+					"forward_events": {
+
+					},
+					"forward_special_phases": [],
+					"reverse": {
+						"ember_fox": {
+							"agent_rng": -6750893037615812727,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0
+							],
+							"energy": 71.083,
+							"facing_toward_enemy": 1.0,
+							"hp": 100.0,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								1,
+								0
+							],
+							"position": [
+								-69.253,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								3.783,
+								true,
+								0.233
+							],
+							"statuses": []
+						},
+						"moss_badger": {
+							"agent_rng": -6427213355360889459,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0
+							],
+							"energy": 100.0,
+							"facing_toward_enemy": 1.0,
+							"hp": 100.0,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-55.435,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"statuses": []
+						}
+					},
+					"reverse_decisions": [
+						{
+							"attack": false,
+							"creature": "moss_badger",
+							"distance": 127.062,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": -6427213355360889459,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "moss_badger",
+							"distance": 127.062,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -6427213355360889459,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						}
+					],
+					"reverse_events": {
+
+					},
+					"reverse_special_phases": [],
+					"tick": 28
+				},
+				{
+					"forward": {
+						"ember_fox": {
+							"agent_rng": -6750893037615812727,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0
+							],
+							"energy": 71.167,
+							"facing_toward_enemy": 1.0,
+							"hp": 100.0,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								1,
+								1
+							],
+							"position": [
+								-69.253,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								3.767,
+								true,
+								0.25
+							],
+							"statuses": []
+						},
+						"moss_badger": {
+							"agent_rng": -6427213355360889459,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0
+							],
+							"energy": 100.0,
+							"facing_toward_enemy": 1.0,
+							"hp": 72.694,
+							"impact": [
+								0.16,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-109.435,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"statuses": [
+								[
+									"burn",
+									2.833333
+								]
+							]
+						}
+					},
+					"forward_decisions": [
+						{
+							"attack": true,
+							"creature": "ember_fox",
+							"distance": 124.689,
+							"move": [
+								0.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": -6750893037615812727,
+							"run": false,
+							"special": false,
+							"target_creature": "moss_badger"
+						},
+						{
+							"attack": false,
+							"creature": "moss_badger",
+							"distance": 124.689,
+							"move": [
+								0.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -6427213355360889459,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						}
+					],
+					"forward_events": {
+						"ember_fox.special_hits": 1
+					},
+					"forward_special_phases": [
+						{
+							"creature": "ember_fox",
+							"elapsed_after": 0.25,
+							"elapsed_before": 0.233,
+							"pending_after": true,
+							"pending_before": true,
+							"phase": "before_impact",
+							"side": "blue",
+							"tick": 29
+						},
+						{
+							"creature": "ember_fox",
+							"elapsed_after": 0.25,
+							"elapsed_before": 0.233,
+							"pending_after": true,
+							"pending_before": true,
+							"phase": "after_impact",
+							"side": "blue",
+							"tick": 29
+						}
+					],
+					"reverse": {
+						"ember_fox": {
+							"agent_rng": -6750893037615812727,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0
+							],
+							"energy": 71.167,
+							"facing_toward_enemy": 1.0,
+							"hp": 100.0,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								1,
+								1
+							],
+							"position": [
+								-69.253,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								3.767,
+								true,
+								0.25
+							],
+							"statuses": []
+						},
+						"moss_badger": {
+							"agent_rng": -6427213355360889459,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0
+							],
+							"energy": 100.0,
+							"facing_toward_enemy": 1.0,
+							"hp": 72.694,
+							"impact": [
+								0.18,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-109.435,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"statuses": [
+								[
+									"burn",
+									2.833333
+								]
+							]
+						}
+					},
+					"reverse_decisions": [
+						{
+							"attack": false,
+							"creature": "moss_badger",
+							"distance": 124.688,
+							"move": [
+								0.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": -6427213355360889459,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "moss_badger",
+							"distance": 124.688,
+							"move": [
+								0.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -6427213355360889459,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						}
+					],
+					"reverse_events": {
+						"ember_fox.special_hits": 1
+					},
+					"reverse_special_phases": [
+						{
+							"creature": "ember_fox",
+							"elapsed_after": 0.25,
+							"elapsed_before": 0.233,
+							"pending_after": true,
+							"pending_before": true,
+							"phase": "before_impact",
+							"side": "red",
+							"tick": 29
+						},
+						{
+							"creature": "ember_fox",
+							"elapsed_after": 0.25,
+							"elapsed_before": 0.233,
+							"pending_after": true,
+							"pending_before": true,
+							"phase": "after_impact",
+							"side": "red",
+							"tick": 29
+						}
+					],
+					"tick": 29
+				},
+				{
+					"forward": {
+						"ember_fox": {
+							"agent_rng": -6750893037615812727,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0
+							],
+							"energy": 71.167,
+							"facing_toward_enemy": 1.0,
+							"hp": 100.0,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								1,
+								1
+							],
+							"position": [
+								-69.253,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								3.767,
+								true,
+								0.25
+							],
+							"statuses": []
+						},
+						"moss_badger": {
+							"agent_rng": -6427213355360889459,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0
+							],
+							"energy": 100.0,
+							"facing_toward_enemy": 1.0,
+							"hp": 72.694,
+							"impact": [
+								0.16,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-109.435,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"statuses": [
+								[
+									"burn",
+									2.833333
+								]
+							]
+						}
+					},
+					"forward_decisions": [
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 178.689,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": -6750893037615812727,
+							"run": true,
+							"special": false,
+							"target_creature": "moss_badger"
+						}
+					],
+					"forward_events": {
+
+					},
+					"forward_special_phases": [],
+					"reverse": {
+						"ember_fox": {
+							"agent_rng": -6750893037615812727,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0
+							],
+							"energy": 71.167,
+							"facing_toward_enemy": 1.0,
+							"hp": 100.0,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								1,
+								1
+							],
+							"position": [
+								-69.253,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								3.767,
+								true,
+								0.25
+							],
+							"statuses": []
+						},
+						"moss_badger": {
+							"agent_rng": -6427213355360889459,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0
+							],
+							"energy": 100.0,
+							"facing_toward_enemy": 1.0,
+							"hp": 72.694,
+							"impact": [
+								0.18,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-109.435,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"statuses": [
+								[
+									"burn",
+									2.833333
+								]
+							]
+						}
+					},
+					"reverse_decisions": [
+						{
+							"attack": false,
+							"creature": "moss_badger",
+							"distance": 178.688,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": -6427213355360889459,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						}
+					],
+					"reverse_events": {
+
+					},
+					"reverse_special_phases": [],
+					"tick": 30
+				},
+				{
+					"forward": {
+						"ember_fox": {
+							"agent_rng": -6750893037615812727,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0
+							],
+							"energy": 71.167,
+							"facing_toward_enemy": 1.0,
+							"hp": 100.0,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								1,
+								1
+							],
+							"position": [
+								-69.253,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								3.767,
+								true,
+								0.25
+							],
+							"statuses": []
+						},
+						"moss_badger": {
+							"agent_rng": -6427213355360889459,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0
+							],
+							"energy": 100.0,
+							"facing_toward_enemy": 1.0,
+							"hp": 72.694,
+							"impact": [
+								0.16,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-109.435,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"statuses": [
+								[
+									"burn",
+									2.833333
+								]
+							]
+						}
+					},
+					"forward_decisions": [
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 178.689,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": -6750893037615812727,
+							"run": true,
+							"special": false,
+							"target_creature": "moss_badger"
+						}
+					],
+					"forward_events": {
+
+					},
+					"forward_special_phases": [],
+					"reverse": {
+						"ember_fox": {
+							"agent_rng": -6750893037615812727,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0
+							],
+							"energy": 71.167,
+							"facing_toward_enemy": 1.0,
+							"hp": 100.0,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								1,
+								1
+							],
+							"position": [
+								-69.253,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								3.767,
+								true,
+								0.25
+							],
+							"statuses": []
+						},
+						"moss_badger": {
+							"agent_rng": -6427213355360889459,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0
+							],
+							"energy": 100.0,
+							"facing_toward_enemy": 1.0,
+							"hp": 72.694,
+							"impact": [
+								0.18,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-109.435,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"statuses": [
+								[
+									"burn",
+									2.833333
+								]
+							]
+						}
+					},
+					"reverse_decisions": [
+						{
+							"attack": false,
+							"creature": "moss_badger",
+							"distance": 178.688,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": -6427213355360889459,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						}
+					],
+					"reverse_events": {
+
+					},
+					"reverse_special_phases": [],
+					"tick": 31
+				},
+				{
+					"forward": {
+						"ember_fox": {
+							"agent_rng": -6750893037615812727,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0
+							],
+							"energy": 71.167,
+							"facing_toward_enemy": 1.0,
+							"hp": 100.0,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								1,
+								1
+							],
+							"position": [
+								-69.253,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								3.767,
+								true,
+								0.25
+							],
+							"statuses": []
+						},
+						"moss_badger": {
+							"agent_rng": -6427213355360889459,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0
+							],
+							"energy": 100.0,
+							"facing_toward_enemy": 1.0,
+							"hp": 72.694,
+							"impact": [
+								0.16,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-109.435,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"statuses": [
+								[
+									"burn",
+									2.833333
+								]
+							]
+						}
+					},
+					"forward_decisions": [
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 178.689,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": -6750893037615812727,
+							"run": true,
+							"special": false,
+							"target_creature": "moss_badger"
+						}
+					],
+					"forward_events": {
+
+					},
+					"forward_special_phases": [],
+					"reverse": {
+						"ember_fox": {
+							"agent_rng": -6750893037615812727,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0
+							],
+							"energy": 71.167,
+							"facing_toward_enemy": 1.0,
+							"hp": 100.0,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								1,
+								1
+							],
+							"position": [
+								-69.253,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								3.767,
+								true,
+								0.25
+							],
+							"statuses": []
+						},
+						"moss_badger": {
+							"agent_rng": -6427213355360889459,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0
+							],
+							"energy": 100.0,
+							"facing_toward_enemy": 1.0,
+							"hp": 72.694,
+							"impact": [
+								0.18,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-109.435,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"statuses": [
+								[
+									"burn",
+									2.833333
+								]
+							]
+						}
+					},
+					"reverse_decisions": [
+						{
+							"attack": false,
+							"creature": "moss_badger",
+							"distance": 178.688,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": -6427213355360889459,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						}
+					],
+					"reverse_events": {
+
+					},
+					"reverse_special_phases": [],
+					"tick": 32
+				},
+				{
+					"forward": {
+						"ember_fox": {
+							"agent_rng": -6750893037615812727,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0
+							],
+							"energy": 71.167,
+							"facing_toward_enemy": 1.0,
+							"hp": 100.0,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								1,
+								1
+							],
+							"position": [
+								-69.253,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								3.767,
+								true,
+								0.25
+							],
+							"statuses": []
+						},
+						"moss_badger": {
+							"agent_rng": -6427213355360889459,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0
+							],
+							"energy": 100.0,
+							"facing_toward_enemy": 1.0,
+							"hp": 72.694,
+							"impact": [
+								0.16,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-109.435,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"statuses": [
+								[
+									"burn",
+									2.833333
+								]
+							]
+						}
+					},
+					"forward_decisions": [
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 178.689,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": -6750893037615812727,
+							"run": true,
+							"special": false,
+							"target_creature": "moss_badger"
+						}
+					],
+					"forward_events": {
+
+					},
+					"forward_special_phases": [],
+					"reverse": {
+						"ember_fox": {
+							"agent_rng": -6750893037615812727,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0
+							],
+							"energy": 71.25,
+							"facing_toward_enemy": 1.0,
+							"hp": 100.0,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								1,
+								1
+							],
+							"position": [
+								-69.253,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								3.75,
+								true,
+								0.267
+							],
+							"statuses": []
+						},
+						"moss_badger": {
+							"agent_rng": -6427213355360889459,
+							"attack": [
+								0.0,
+								0.0,
+								0.0,
+								false,
+								false,
+								false,
+								0
+							],
+							"energy": 100.0,
+							"facing_toward_enemy": 1.0,
+							"hp": 72.694,
+							"impact": [
+								0.163,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								0,
+								0,
+								0,
+								0
+							],
+							"position": [
+								-109.435,
+								270.0
+							],
+							"profile": [
+								"",
+								1
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"statuses": [
+								[
+									"burn",
+									2.816667
+								]
+							]
+						}
+					},
+					"reverse_decisions": [
+						{
+							"attack": false,
+							"creature": "moss_badger",
+							"distance": 178.688,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": -6427213355360889459,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						}
+					],
+					"reverse_events": {
+
+					},
+					"reverse_special_phases": [],
+					"tick": 33
+				}
+			],
+			"creature_a": "ember_fox",
+			"creature_b": "moss_badger",
+			"first_divergence": {
+				"fields": {
+					"moss_badger.impact": {
+						"forward": [
+							0.16,
+							0.0,
+							0.0
+						],
+						"reverse": [
+							0.18,
+							0.0,
+							0.0
+						]
+					}
+				},
+				"forward_decisions": [
+					{
+						"attack": true,
+						"creature": "ember_fox",
+						"distance": 124.689,
+						"move": [
+							0.0,
+							0.0
+						],
+						"phase": "movement_input",
+						"ranged": false,
+						"rng": -6750893037615812727,
+						"run": false,
+						"special": false,
+						"target_creature": "moss_badger"
+					},
+					{
+						"attack": false,
+						"creature": "moss_badger",
+						"distance": 124.689,
+						"move": [
+							0.0,
+							0.0
+						],
+						"phase": "combat_action",
+						"ranged": false,
+						"rng": -6427213355360889459,
+						"run": false,
+						"special": false,
+						"target_creature": "ember_fox"
+					}
+				],
+				"forward_events": {
+					"ember_fox.special_hits": 1
+				},
+				"forward_special_phases": [
+					{
+						"creature": "ember_fox",
+						"elapsed_after": 0.25,
+						"elapsed_before": 0.233,
+						"pending_after": true,
+						"pending_before": true,
+						"phase": "before_impact",
+						"side": "blue",
+						"tick": 29
+					},
+					{
+						"creature": "ember_fox",
+						"elapsed_after": 0.25,
+						"elapsed_before": 0.233,
+						"pending_after": true,
+						"pending_before": true,
+						"phase": "after_impact",
+						"side": "blue",
+						"tick": 29
+					}
+				],
+				"reverse_decisions": [
+					{
+						"attack": false,
+						"creature": "moss_badger",
+						"distance": 124.688,
+						"move": [
+							0.0,
+							0.0
+						],
+						"phase": "movement_input",
+						"ranged": false,
+						"rng": -6427213355360889459,
+						"run": false,
+						"special": false,
+						"target_creature": "ember_fox"
+					},
+					{
+						"attack": false,
+						"creature": "moss_badger",
+						"distance": 124.688,
+						"move": [
+							0.0,
+							0.0
+						],
+						"phase": "combat_action",
+						"ranged": false,
+						"rng": -6427213355360889459,
+						"run": false,
+						"special": false,
+						"target_creature": "ember_fox"
+					}
+				],
+				"reverse_events": {
+					"ember_fox.special_hits": 1
+				},
+				"reverse_special_phases": [
+					{
+						"creature": "ember_fox",
+						"elapsed_after": 0.25,
+						"elapsed_before": 0.233,
+						"pending_after": true,
+						"pending_before": true,
+						"phase": "before_impact",
+						"side": "red",
+						"tick": 29
+					},
+					{
+						"creature": "ember_fox",
+						"elapsed_after": 0.25,
+						"elapsed_before": 0.233,
+						"pending_after": true,
+						"pending_before": true,
+						"phase": "after_impact",
+						"side": "red",
+						"tick": 29
+					}
+				],
+				"tick": 29
+			},
+			"forward_match": {
+				"blue_hp": 86.49,
+				"hash": "5a31c76883c3e24a1df56d2aea7ac16ff5657ed8ae5958a878f0b78501b54e21",
+				"red_hp": 0.0,
+				"ticks": 320,
+				"winner": "blue"
+			},
+			"forward_max_combo": {
+				"blue": 2,
+				"red": 0
+			},
+			"reverse_match": {
+				"blue_hp": 0.0,
+				"hash": "026529f0ba1395d0e6f943f1df9ac3670650061ff8913988f606b66b67c42789",
+				"red_hp": 78.982,
+				"ticks": 341,
+				"winner": "red"
+			},
+			"reverse_max_combo": {
+				"blue": 0,
+				"red": 2
+			}
+		}
+	],
+	"progression_level": 1,
+	"ruleset": "competitive",
+	"schema_version": 1,
+	"seed": 2026,
+	"simulation": "fixed_60_hz",
+	"styles_by_creature": {
+		"a": "aggressive",
+		"b": "combo_specialist"
+	}
+}

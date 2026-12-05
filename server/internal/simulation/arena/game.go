@@ -154,6 +154,25 @@ func (g *Game) QueueInput(sessionID string, input Input) error {
 	return nil
 }
 
+// RebindSession preserves a fighter slot after a reconnect without changing combat state.
+func (g *Game) RebindSession(previousID, nextID string) error {
+	if g.status != "running" || previousID == "" || nextID == "" || previousID == nextID {
+		return errors.New("arena session cannot be rebound")
+	}
+	for _, id := range g.sessionIDs {
+		if id == nextID {
+			return errors.New("new arena session already owns a fighter slot")
+		}
+	}
+	for slot, id := range g.sessionIDs {
+		if id == previousID {
+			g.sessionIDs[slot] = nextID
+			return nil
+		}
+	}
+	return errors.New("previous arena session does not own a fighter slot")
+}
+
 // Step advances one deterministic authoritative 1/60-second arena tick.
 func (g *Game) Step() (Snapshot, *Result) {
 	if g.status != "running" {
@@ -315,6 +334,12 @@ func (g *Game) StateHash() string {
 func (g *Game) Status() string      { return g.status }
 func (g *Game) Commands() []Command { return append([]Command(nil), g.commands...) }
 
+// ReplayData exports only deterministic public match inputs, never session credentials.
+func (g *Game) ReplayData() (uint64, [2]string, []Command) {
+	creatureIDs := [2]string{g.fighters[0].CreatureID, g.fighters[1].CreatureID}
+	return g.seed, creatureIDs, g.Commands()
+}
+
 func (g *Game) Result() *Result { return g.result() }
 
 func (g *Game) Abort() {
@@ -325,12 +350,33 @@ func (g *Game) Abort() {
 }
 
 func Replay(seed uint64, sessionIDs [2]string, creatureIDs [2]string, commands []Command, finalTick uint64) (Snapshot, error) {
+	game, err := replayGame(seed, sessionIDs, creatureIDs, commands, finalTick)
+	if err != nil {
+		return Snapshot{}, err
+	}
+	return game.Snapshot(), nil
+}
+
+// ReplayWithAbort reproduces a server-terminated match by applying the abort at
+// the same final tick after replaying every accepted player command.
+func ReplayWithAbort(seed uint64, sessionIDs [2]string, creatureIDs [2]string, commands []Command, finalTick uint64, aborted bool) (Snapshot, error) {
+	game, err := replayGame(seed, sessionIDs, creatureIDs, commands, finalTick)
+	if err != nil {
+		return Snapshot{}, err
+	}
+	if aborted {
+		game.Abort()
+	}
+	return game.Snapshot(), nil
+}
+
+func replayGame(seed uint64, sessionIDs [2]string, creatureIDs [2]string, commands []Command, finalTick uint64) (*Game, error) {
 	if finalTick > MaxTicks {
-		return Snapshot{}, errors.New("replay tick exceeds match limit")
+		return nil, errors.New("replay tick exceeds match limit")
 	}
 	game, err := NewGame(seed, sessionIDs, creatureIDs)
 	if err != nil {
-		return Snapshot{}, err
+		return nil, err
 	}
 	ordered := append([]Command(nil), commands...)
 	sort.SliceStable(ordered, func(i, j int) bool {
@@ -345,25 +391,25 @@ func Replay(seed uint64, sessionIDs [2]string, creatureIDs [2]string, commands [
 		for position < len(ordered) && ordered[position].Tick == targetTick {
 			command := ordered[position]
 			if command.Slot < 0 || command.Slot > 1 {
-				return Snapshot{}, errors.New("replay slot is invalid")
+				return nil, errors.New("replay slot is invalid")
 			}
 			if err := game.QueueInput(sessionIDs[command.Slot], Input{InputID: command.InputID, Action: command.Action}); err != nil {
-				return Snapshot{}, err
+				return nil, err
 			}
 			position++
 		}
 		if position < len(ordered) && ordered[position].Tick < targetTick {
-			return Snapshot{}, errors.New("replay command tick is invalid")
+			return nil, errors.New("replay command tick is invalid")
 		}
 		game.Step()
 		if game.status != "running" && game.tick < finalTick {
-			return Snapshot{}, errors.New("replay continues after terminal state")
+			return nil, errors.New("replay continues after terminal state")
 		}
 	}
 	if position != len(ordered) {
-		return Snapshot{}, errors.New("replay contains commands after final tick")
+		return nil, errors.New("replay contains commands after final tick")
 	}
-	return game.Snapshot(), nil
+	return game, nil
 }
 
 func (g *Game) result() *Result {

@@ -1,0 +1,7 @@
+Anima Wilds — evidence: network.team_arena_sim_v1
+Date: 2026-12-05
+Command: cd server && /home/meada/.local/share/anima-wilds/toolchains/go1.27.4/bin/go test -count=1 ./internal/simulation/arena
+Result: PASS — anima-wilds/server/internal/simulation/arena 0.041s
+Coverage: stable fighter slots 0..3/team assignment; one controlled session per slot; strictly sequenced input and one input per tick; unknown-session and duplicate-session rejection; invalid replay slot rejection; canonical initial-state replay reproduces state hash; simultaneous 2v2 knockout resolves as draw.
+First diagnostic: an initial replay assertion failed because its live fixture directly mutated HP and positions, data not included in replay inputs. Replay validation was moved to canonical initialized state; KO remains covered separately by an explicit internal-state fixture. Final command above passed.
+Scope: simulation foundation only. No online protocol/lobby/client/E2E claim. AW v3 duel compatibility preserved by additive Go types/rules version.

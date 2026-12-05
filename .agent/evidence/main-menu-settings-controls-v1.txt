@@ -1,0 +1,11 @@
+Anima Wilds — evidência de phase1.main_menu_sound_controls_settings_v1
+Data: 2026-12-05
+
+1) `GODOT_BIN=/home/meada/.local/bin/godot tools/run-godot-check.sh .agent/logs/main-menu-smoke.log --headless --path . --script res://tests/main_menu_smoke.gd` — PASS. Settings hub abre som e controles; o painel lista todas as 17 ações; iniciar remapeamento e pressionar Escape cancela sem alteração. O restante do smoke conserva rotas dos destinos existentes.
+2) `make GODOT=/home/meada/.local/bin/godot capture-main-menu-settings` — PASS. Capturas de entrada, hub e lista de controles em 1280×720 foram inspecionadas:
+   - `.agent/evidence/main-menu-settings-entry-1280x720.png`
+   - `.agent/evidence/main-menu-settings-1280x720.png`
+   - `.agent/evidence/main-menu-controls-1280x720.png`
+3) `git diff --check` — PASS.
+
+Não se executou ação destrutiva de reset no smoke, para preservar bindings existentes do proprietário. O botão está presente; implementação de remapeamento/reset está no `ControlSettings` já existente. Acessibilidade e outras páginas da seção 34 seguem abertas.

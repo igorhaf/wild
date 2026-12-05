@@ -1,0 +1,10 @@
+Anima Wilds — evidência de quality.animation_roster_contact_sheet_v1
+Data: 2026-12-05
+
+Comando: `make animation-contact-sheet`
+Resultado: PASS — 16 strips agrupados como 4 espécies × 4 estados; origem/hash de cada tira e hash da saída registrados em `.agent/evidence/animation-roster-contact-sheet-v1.json`.
+Saída visual revisada: `.agent/evidence/animation-roster-contact-sheet-v1.png` (1392×868).
+Reprodutibilidade: duas execuções consecutivas com o código final resultaram no SHA-256 `b970aa2be305a96ff78e801f3bb29c92790d2cc1f7f241b2594b3f161215b70f`.
+`git diff --check`: PASS.
+
+Limite: QA visual de panorama do roster-base, não valida animações ausentes, qualidade frame-a-frame ou aceitação integral de arte.

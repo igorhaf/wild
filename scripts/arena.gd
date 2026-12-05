@@ -18,6 +18,7 @@ const ENEMY_SPEED := 112.0
 const RIVAL_REACH := 88.0
 const AI_PROJECTILE_MIN_RANGE := 145.0
 const HURTBOX_SIZE := Vector2(56.0, 82.0)
+const COMBO_FOLLOWUP_REACH_BONUS := 20.0
 const COMBAT_TICK_RATE := 60
 const COMBAT_TICK_DELTA := 1.0 / float(COMBAT_TICK_RATE)
 
@@ -1641,8 +1642,18 @@ func _simulate_tick(delta: float, input_snapshot: Dictionary) -> void:
 	rival_hit_flash = maxf(0.0, rival_hit_flash - delta)
 	player_hit_elapsed += delta if player_hit_flash > 0.0 else 0.0
 	rival_hit_elapsed += delta if rival_hit_flash > 0.0 else 0.0
-	_tick_player_attack_animation(delta)
-	_tick_rival_attack_animation(delta)
+	if ai_only_mode:
+		var blue_fighter_id := str(arena_roster[int(player_team[0].fighter_index)].id)
+		var red_fighter_id := str(arena_roster[int(rival_team[0].fighter_index)].id)
+		if blue_fighter_id.casecmp_to(red_fighter_id) <= 0:
+			_tick_player_attack_animation(delta)
+			_tick_rival_attack_animation(delta)
+		else:
+			_tick_rival_attack_animation(delta)
+			_tick_player_attack_animation(delta)
+	else:
+		_tick_player_attack_animation(delta)
+		_tick_rival_attack_animation(delta)
 	if ai_only_mode:
 		_tick_ai_only_specials(delta)
 	else:
@@ -1752,6 +1763,10 @@ func _consume_rival_combat_commands() -> Array[Dictionary]:
 		var command: Dictionary = rival_combat_commands.pop_front()
 		consumed.append(command.duplicate(true))
 		match str(command.action):
+			"ai_only_light":
+				_start_ai_only_rival_attack(bool(command.get("combo_ready", false)))
+			"ai_only_ranged":
+				_rival_ranged_attack()
 			"light":
 				_start_local_rival_attack(false, int(command.get("vertical", 0)))
 			"heavy":
@@ -2404,7 +2419,8 @@ func _capture_ai_only_input() -> Dictionary:
 		player_facing = signf(offset.x)
 	var attack_box := _make_melee_hitbox(player.position, player_facing, float(_current_fighter().reach), 56.0)
 	var in_attack_range := attack_box.intersects(_make_hurtbox(target_position))
-	var observation := {"direction":offset, "distance":distance, "in_attack_range":in_attack_range, "attack_ready":player_attack_cd <= 0.0 and player_attack_flash <= 0.0, "opponent_attacking":rival_attack_flash > 0.0, "opponent_recovering":rival_hitstun_timer > 0.0 or rival_knockdown_timer > 0.0, "tick":simulation_tick}
+	var retreat_blocked := _ai_retreat_step_blocked(player.position, offset, float(_current_fighter().speed) * _class_movement_multiplier())
+	var observation := {"direction":offset, "distance":distance, "in_attack_range":in_attack_range, "attack_ready":player_attack_cd <= 0.0 and player_attack_flash <= 0.0, "opponent_attacking":rival_attack_flash > 0.0, "opponent_recovering":rival_hitstun_timer > 0.0 or rival_knockdown_timer > 0.0, "retreat_blocked":retreat_blocked, "tick":simulation_tick}
 	var decision: Dictionary = ai_blue_agent.decide(observation)
 	_record_ai_decision("blue", "movement_input", _combatant_for_node(player), target, distance, ai_blue_agent, decision)
 	return {"move":decision.move, "run":decision.run, "guard":decision.guard}
@@ -2423,9 +2439,12 @@ func _queue_ai_only_command() -> void:
 	if target.is_empty():
 		return
 	var target_position := ai_only_rival_snapshot_position if target.node == rival else _combatant_position(target)
-	var attack_box := _make_melee_hitbox(player.position, player_facing, float(_current_fighter().reach), 56.0)
+	var attack_reach := float(_current_fighter().reach) + (COMBO_FOLLOWUP_REACH_BONUS if combo_ready else 0.0)
+	var attack_box := _make_melee_hitbox(player.position, player_facing, attack_reach, 56.0)
 	var distance := player.position.distance_to(target_position)
-	var observation := {"direction":target_position - player.position, "distance":distance, "in_attack_range":attack_box.intersects(_make_hurtbox(target_position)), "attack_ready":(player_attack_cd <= 0.0 and player_attack_flash <= 0.0) or combo_ready, "combo_ready":combo_ready, "special_ready":special_cd <= 0.0 and special_flash <= 0.0 and _can_afford_special("blue"), "in_special_range":distance <= _special_range(), "projectile_ready":player_projectile_cd <= 0.0, "in_projectile_range":distance >= AI_PROJECTILE_MIN_RANGE and distance <= 370.0, "opponent_attacking":rival_attack_flash > 0.0, "opponent_recovering":rival_hitstun_timer > 0.0 or rival_knockdown_timer > 0.0, "tick":simulation_tick}
+	var player_fighter: Dictionary = _current_fighter()
+	var retreat_blocked := _ai_retreat_step_blocked(player.position, target_position - player.position, float(player_fighter.speed) * _class_movement_multiplier())
+	var observation := {"direction":target_position - player.position, "distance":distance, "in_attack_range":attack_box.intersects(_make_hurtbox(target_position)), "attack_ready":(player_attack_cd <= 0.0 and player_attack_flash <= 0.0) or combo_ready, "combo_ready":combo_ready, "special_ready":special_cd <= 0.0 and special_flash <= 0.0 and _can_afford_special("blue"), "in_special_range":distance <= _special_range(), "projectile_ready":player_projectile_cd <= 0.0, "in_projectile_range":distance >= AI_PROJECTILE_MIN_RANGE and distance <= 370.0, "opponent_attacking":rival_attack_flash > 0.0, "opponent_recovering":rival_hitstun_timer > 0.0 or rival_knockdown_timer > 0.0, "retreat_blocked":retreat_blocked, "tick":simulation_tick}
 	var decision: Dictionary = ai_blue_agent.decide(observation)
 	_record_ai_decision("blue", "combat_action", _combatant_for_node(player), target, distance, ai_blue_agent, decision)
 	if bool(decision.ranged):
@@ -2443,6 +2462,18 @@ func _ai_player_combo_ready() -> bool:
 	var chain_start := player_attack_windup + player_attack_impact
 	var chain_end := chain_start + float(combo_profile.chain_window)
 	return player_attack_elapsed >= chain_start and player_attack_elapsed <= chain_end and player_combo_step < int(combo_profile.max_hits) - 1
+
+
+func _ai_retreat_step_blocked(actor_position: Vector2, direction_to_target: Vector2, movement_speed: float) -> bool:
+	if direction_to_target.is_zero_approx():
+		return true
+	var retreat_direction := -direction_to_target.normalized()
+	var candidate := actor_position + retreat_direction * maxf(movement_speed, 0.0) * COMBAT_TICK_DELTA
+	var clamped_candidate := Vector2(
+		clampf(candidate.x, ARENA_RECT.position.x + 25.0, ARENA_RECT.end.x - 25.0),
+		clampf(candidate.y, ARENA_RECT.position.y + 32.0, ARENA_RECT.end.y - 5.0)
+	)
+	return clamped_candidate.distance_squared_to(actor_position) <= 0.000001
 
 
 func _queue_ai_only_rival_command() -> void:
@@ -2463,16 +2494,20 @@ func _queue_ai_only_rival_command() -> void:
 	var target_position := ai_only_player_snapshot_position if target.node == player else _combatant_position(target)
 	var offset := target_position - rival.position
 	var facing := signf(offset.x) if not is_zero_approx(offset.x) else rival_facing
-	var attack_box := _make_melee_hitbox(ai_only_rival_snapshot_position, facing, float(fighter.reach), 56.0)
+	var attack_reach := float(fighter.reach) + (COMBO_FOLLOWUP_REACH_BONUS if combo_ready else 0.0)
+	var attack_box := _make_melee_hitbox(ai_only_rival_snapshot_position, facing, attack_reach, 56.0)
 	var in_attack_range := attack_box.intersects(_make_hurtbox(target_position))
 	var distance := offset.length()
 	var target_attacking := player_attack_flash > 0.0 if bool(target.primary) else float(target.get("attack_windup", 0.0)) > 0.0
 	var target_recovering := player_hitstun_timer > 0.0 or player_knockdown_timer > 0.0 if bool(target.primary) else float(target.get("hitstun", 0.0)) > 0.0 or float(target.get("knockdown", 0.0)) > 0.0
-	var observation := {"direction":offset, "distance":distance, "in_attack_range":in_attack_range, "attack_ready":attack_available, "combo_ready":combo_ready, "special_ready":special_available, "in_special_range":distance <= _rival_special_range(fighter), "projectile_ready":projectile_available, "in_projectile_range":distance >= AI_PROJECTILE_MIN_RANGE and distance <= 370.0, "opponent_attacking":target_attacking, "opponent_recovering":target_recovering, "tick":simulation_tick}
+	var class_stats: Dictionary = _rival_class_stats(fighter) if _uses_rival_profile_stats() else {"mobility":3.0}
+	var mobility_multiplier := clampf(1.0 + (float(class_stats.mobility) - 3.0) * 0.018, 0.94, 1.06)
+	var retreat_blocked := _ai_retreat_step_blocked(rival.position, offset, float(fighter.speed) * mobility_multiplier)
+	var observation := {"direction":offset, "distance":distance, "in_attack_range":in_attack_range, "attack_ready":attack_available, "combo_ready":combo_ready, "special_ready":special_available, "in_special_range":distance <= _rival_special_range(fighter), "projectile_ready":projectile_available, "in_projectile_range":distance >= AI_PROJECTILE_MIN_RANGE and distance <= 370.0, "opponent_attacking":target_attacking, "opponent_recovering":target_recovering, "retreat_blocked":retreat_blocked, "tick":simulation_tick}
 	var decision: Dictionary = ai_red_agent.decide(observation)
 	_record_ai_decision("red", "combat_action", _combatant_for_node(rival), target, distance, ai_red_agent, decision)
 	if bool(decision.ranged) and projectile_available:
-		_rival_ranged_attack()
+		_queue_rival_combat_command({"action":"ai_only_ranged"})
 		return
 	if bool(decision.special) and special_available:
 		if ai_only_mode:
@@ -2489,6 +2524,15 @@ func _queue_ai_only_rival_command() -> void:
 		return
 	if not bool(decision.attack):
 		return
+	_queue_rival_combat_command({"action":"ai_only_light", "combo_ready":combo_ready})
+
+
+func _start_ai_only_rival_attack(combo_ready: bool) -> void:
+	if ended or rival_hp <= 0.0 or rival_hitstun_timer > 0.0 or rival_knockdown_timer > 0.0 or rival_special_pending:
+		return
+	if rival_attack_flash > 0.0 and not combo_ready or rival_attack_cd > 0.0 and not combo_ready:
+		return
+	var fighter: Dictionary = arena_roster[int(rival_team[0].fighter_index)]
 	var combo_profile: Dictionary = fighter.combo_profile
 	if combo_ready:
 		rival_combo_step += 1
@@ -2496,7 +2540,6 @@ func _queue_ai_only_rival_command() -> void:
 		rival_combo_step = 0
 	var damage_scaling: Array = combo_profile.damage_scaling
 	rival_attack_damage_scale = float(damage_scaling[mini(rival_combo_step, damage_scaling.size() - 1)])
-	rival_facing = facing
 	_telemetry_add("red_attack_starts", 1)
 	rival_attack_cd = float(fighter.attack_profile.duration)
 	rival_attack_elapsed = 0.0
@@ -4175,7 +4218,7 @@ func _update_rival(delta: float) -> void:
 	var attack_box := _make_melee_hitbox(rival.position, rival_facing, rival_reach, 58.0)
 	var target_box := _make_hurtbox(target_position)
 	var can_strike := attack_box.intersects(target_box)
-	if rival_knockdown_timer > 0.0 or rival_hitstun_timer > 0.0 or rival_special_pending:
+	if rival_knockdown_timer > 0.0 or rival_hitstun_timer > 0.0 or rival_special_pending or (rival_attack_flash > 0.0 and (ai_only_mode or competitive_trial_active)):
 		pass
 	elif (rival_status_timers.has("stagger") or rival_status_timers.has("interrupt") or rival_status_timers.has("root") or rival_status_timers.has("blind")):
 		pass
@@ -4189,7 +4232,8 @@ func _update_rival(delta: float) -> void:
 				mobility_multiplier *= float(class_catalog[str(rival_fighter.class_id)].special_mechanic.speed_multiplier)
 			var run_multiplier := 1.0
 			if ai_red_agent != null:
-				var movement_observation := {"direction":offset, "distance":distance, "in_attack_range":can_strike, "attack_ready":rival_attack_cd <= 0.0, "opponent_attacking":player_attack_flash > 0.0, "opponent_recovering":player_hitstun_timer > 0.0 or player_knockdown_timer > 0.0, "tick":simulation_tick}
+				var retreat_blocked := _ai_retreat_step_blocked(rival.position, offset, float(rival_fighter.speed) * mobility_multiplier)
+				var movement_observation := {"direction":offset, "distance":distance, "in_attack_range":can_strike, "attack_ready":rival_attack_cd <= 0.0, "opponent_attacking":player_attack_flash > 0.0, "opponent_recovering":player_hitstun_timer > 0.0 or player_knockdown_timer > 0.0, "retreat_blocked":retreat_blocked, "tick":simulation_tick}
 				var movement_decision: Dictionary = ai_red_agent.decide(movement_observation)
 				_record_ai_decision("red", "movement", _combatant_for_node(rival), target, distance, ai_red_agent, movement_decision)
 				run_multiplier = float(rival_fighter.get("run_multiplier", 1.6)) if bool(movement_decision.run) else 1.0
@@ -4526,7 +4570,8 @@ func _tick_player_attack_animation(delta: float) -> void:
 
 func _resolve_player_melee_impact() -> void:
 	var is_aerial := player_air_height > 0.0
-	var attack_box := _make_melee_hitbox(player.position, player_facing, float(_current_fighter().reach) + (18.0 if player_attack_heavy else 0.0), 56.0, player_attack_vertical_direction, player_air_height, is_aerial)
+	var combo_reach_bonus := COMBO_FOLLOWUP_REACH_BONUS if player_combo_step > 0 else 0.0
+	var attack_box := _make_melee_hitbox(player.position, player_facing, float(_current_fighter().reach) + combo_reach_bonus + (18.0 if player_attack_heavy else 0.0), 56.0, player_attack_vertical_direction, player_air_height, is_aerial)
 	var target: Dictionary = {}
 	var best_distance := INF
 	for combatant in _active_enemy_combatants(_combatant_for_node(player)):
@@ -4582,7 +4627,8 @@ func _resolve_rival_melee_impact() -> void:
 	var facing := rival_facing
 	var rival_fighter: Dictionary = arena_roster[int(rival_team[0].fighter_index)]
 	var local_heavy := local_duel_mode and bool(rival_team[0].get("attack_heavy", false))
-	var rival_reach := (float(rival_fighter.reach) if local_duel_mode or _uses_rival_profile_stats() else RIVAL_REACH) + (18.0 if local_heavy else 0.0)
+	var combo_reach_bonus := COMBO_FOLLOWUP_REACH_BONUS if rival_combo_step > 0 else 0.0
+	var rival_reach := (float(rival_fighter.reach) if local_duel_mode or _uses_rival_profile_stats() else RIVAL_REACH) + combo_reach_bonus + (18.0 if local_heavy else 0.0)
 	var vertical_direction := int(rival_team[0].get("attack_vertical_direction", 0)) if local_duel_mode else 0
 	var attack_box := _make_melee_hitbox(rival.position, facing, rival_reach, 58.0, vertical_direction)
 	var target := _nearest_enemy_combatant(_combatant_for_node(rival), rival.position)
@@ -4598,7 +4644,7 @@ func _resolve_rival_melee_impact() -> void:
 		_perform_counterattack(_make_primary_combatant(rival, rival_sprite, "red", 1))
 		return
 	var damage := float(rival_fighter.base_damage) * _class_attack_multiplier_for_fighter(rival_fighter) if local_duel_mode or _uses_rival_profile_stats() else 8.0
-	var hitstun := float(rival_fighter.combo_profile.hitstun) if local_duel_mode or _uses_rival_profile_stats() else 0.18
+	var hitstun := (float(rival_fighter.combo_profile.hitstun) * rival_attack_damage_scale) if local_duel_mode or _uses_rival_profile_stats() else 0.18
 	var kind := "heavy" if local_heavy else "light"
 	var heavy_multiplier := 1.7 if local_heavy else 1.0
 	_damage_combatant(target, damage * heavy_multiplier * rival_attack_damage_scale * survival_damage_multiplier, 1.35 if local_heavy else 1.0, hitstun * (1.2 if local_heavy else 1.0), kind, rival.position)

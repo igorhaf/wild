@@ -666,3 +666,207 @@ A execução AI-only de 100.224 jogos continua válida como baseline de sua pró
 - HUD mostra a banda de equipamento no Casual e os charms de ambos os lados no Free. O aviso Free informa vantagem de progressão/equipamento não normalizados. Identidade, raridade, modificadores e loadout participam do hash determinístico. Inventário permanece salvo pelo sistema existente.
 - Smokes PASS: `arena_ruleset_smoke`, `combat_determinism_smoke`, `arena_smoke`, `competitive_borrowed_loadout_smoke`, `equipment_inventory_smoke` e `tools/validate_content.py`. Evidência composta: `.agent/evidence/arena-casual-free-equipment-v1.md` e logs citados nela.
 - Limites: o teste funcional usa uma composição de roster/charm e não constitui validação global de equilíbrio, matchmaking online ou conclusão da matriz. Suíte integral `make test` adiada pois PID 273373 preexistente continua ativo. `arena.competitive_casual_free_modes`, `equipment.pve_inventory_economy_v1` e GATE-08 seguem em andamento.
+
+## Diagnóstico Casual/Free por progressão e charms — unidade 0131
+
+- `tools/run_arena_pve_balance_matrix.gd` executa uma amostra 60 Hz com crescimento real e modificadores persistentes sem normalização competitiva. O alvo `make benchmark-arena-pve-balance` também gera a análise por estratos.
+- Godot 4.6.1 concluiu 1.512/1.512 lutas (756 Casual, 756 Free), zero timeouts, em 174,84 s. A coleta inclui seis pares de espécies, níveis 1/31/61, seis charms em pares equipados-vs-vazio, três confrontos de estilos e lados espelhados. Smoke curto de oito partidas repetiu o SHA de registros.
+- A amostra encontrou 948 vitórias vermelhas e 564 azuis (62,7% vermelho), consistente com alerta do benchmark AI-only de 100k. A análise não conclui equilíbrio humano nem justifica alteração de stats; investigar primeiro orientação/estado do simulador. Evidência `.agent/evidence/arena-pve-balance-matrix-v1.md` e checkpoint `.agent/checkpoints/0131-arena-pve-balance-matrix.md`.
+- A auditoria dos 756 pares espelhados encontrou o mesmo lado vencedor em 208 pares (27,5%) e forte diferença por estilo. A IA azul e a vermelha ainda passam por métodos distintos de captura/ação/movimento; esse é o próximo alvo para replay de causa-raiz, sem presumir defeito.
+- Unidade diagnóstica encerrada; `arena.competitive_casual_free_modes`, GATE-08 e o laboratório global permanecem abertos. A suíte `make test` integral foi adiada pois o processo preexistente PID 273373 segue ativo.
+
+## Auditoria de viés lateral na IA da arena — unidade 0132
+
+- Trace pareado agora aceita espécie, estilo, regra Casual/Free, nível, equipamento e seed, preservando a configuração competitiva padrão. O estado canônico inclui perfil/progressão, decisões por tick, RNG, eventos e combo.
+- A reprodução revelou ataque AI-only vermelho iniciado um tick antes do equivalente azul. O comando agora entra na fila e começa após redução de cooldown. O rival para durante animações de ataque, impactos AI-only simultâneos resolvem por ID estável, e alcance de follow-up é compartilhado pelos dois lados.
+- Smokes focados v2 de AI-only/combo, determinismo, ruleset, loadout Competitivo e arena passaram (`arena-pve-side-fix-*-smoke-v2.txt`). O hitstun do tick 46 foi isolado e corrigido na unidade 0133; ainda havia divergência residual de posição no tick 80.
+- Matriz repetida: 1.512/1.512 concluídas, 0 timeouts, 182,32 s. Azul 800, vermelho 712 (47,1%), contra 948 vermelhas (62,7%) na v1. Mesmo lado vencedor em 188/756 pares espelhados (24,9%), contra 208/756 (27,5%) na v1. Diagnóstico AI-only, sem aprovação de equilíbrio humano/global ou do GATE-08. Evidências: `.agent/evidence/arena-pve-balance-analysis-v2.md` e `.agent/evidence/arena-pve-mirror-trace-casual-v5.json`.
+- PID 273373 e demais processos preexistentes foram preservados. `make test` integral segue adiado; `arena.competitive_casual_free_modes` e GATE-08 continuam abertos.
+
+## Paridade de hitstun no combo AI-only — unidade 0133
+
+- O trace v5 isolou que o River Otter aplicava hitstun de combo pela escala de ataque no caminho azul, mas não no vermelho: segundo golpe com fator 0,72 resultava em 0,1152 s contra 0,160 s.
+- `_resolve_rival_melee_impact` agora multiplica o hitstun por `rival_attack_damage_scale`, igualando `_resolve_player_melee_impact`. O trace canônico registra a escala. Trace v6 confirmou hitstun igual e deslocou a primeira diferença para posição no tick 80; a paridade integral de movimento ainda não foi demonstrada.
+- `ai_only_smoke`, `combat_determinism_smoke`, `arena_ruleset_smoke` e `arena_smoke` passaram. Matriz v3: 1.512/1.512, 0 timeouts, 178,90 s; vermelho 46,8%, azul 53,2%; pares espelhados no mesmo lado 156/756 (20,6%). Diagnóstico AI-only, sem aprovação de equilíbrio global/humano.
+- Ajustada interpretação direcional do analisador; relatórios v1-v3 regenerados. GATE-08 continua aberto e `make test` integral segue adiado pelo PID 273373.
+
+## Experimento de follow-ups AI-only encerrado — unidade 0134
+
+- Traces adicionais mostraram estados residuais de combo e falta de recuperação automática do rival. As alterações de gameplay experimentais provocaram falha no smoke de dano bilateral (no primeiro caso: azul 99,08, vermelho 0; três inícios de ataque vermelho sem hit) e foram revertidas.
+- O baseline voltou ao SHA da arena registrado na matriz v3; confronto isolado baseline mediu 10/5 hits e 99,28/48,64 dano. Aumentar regras de recuperação e reset sem teste mais delimitado não foi vantajoso. A instrumentação de trace foi mantida, sem mudar gameplay.
+- A falha, as variantes e a decisão estão em `.agent/evidence/arena-ai-mirror-followup-experiment-v1.md`. Unidade encerrada como experimento revertido; nenhuma correção ou aprovação de balanceamento é alegada. GATE-08 continua aberto.
+
+## Benchmark AI-only no baseline atual — unidade 0135 (em andamento)
+
+- O resultado de 100.224 partidas v1 foi produzido com um SHA antigo de `scripts/arena.gd` e não verifica as correções atuais. Foi iniciado um benchmark separado de 100.000 partidas sob `.agent/evidence/ai-combat-benchmark-100k-v2-progress.json`, preservando integralmente v1.
+- Primeiro lote seed 2026: 432/432 partidas concluídas em 57,3 s. Processo segue ativo e o manifesto grava resultados por seed. A unidade está em andamento; não há gate/balanceamento aprovado.
+- Enquanto roda, não modificar arquivos de entrada hashados pelo runner. PID 273373 e outras tarefas preexistentes permanecem preservados.
+- Varredura parcial `.agent/reports/ai-combat-benchmark-v2-interim-anomaly-scan.md`: ao chegar a 4.752 jogos (11 lotes), lado azul/vermelho estava quase simétrico, mas algumas classes e elementos exibiam sinais marginais grandes. São hipóteses parciais, sem correção por comparações múltiplas e sem calibração; revisar os estratos e matchups após a coleta de 100k.
+
+## Destinos do menu visíveis em 1280×720 — unidade 0136
+
+- A captura antiga mostrava somente sete destinos porque o cartão organizava quinze ações em uma coluna. Reorganizei os mesmos botões em duas colunas, sem remover nem renomear rotas.
+- `main_menu_smoke.gd` agora verifica duas colunas e que todos os quinze destinos estão contidos no cartão. Smoke passou em 1,3 s. A captura OpenGL 1280×720 foi inspecionada: todos os botões aparecem legíveis; a coleção permanece acessível. Captura atual `.agent/evidence/main-menu-1280x720.png`; versão anterior preservada como `main-menu-1280x720-v1.png`.
+- O uso de `--headless` não serve para essa captura: o renderizador dummy retorna textura nula. A ferramenta concluiu corretamente com OpenGL; não foi necessário alterar o código do capturador.
+- A tarefa ampla de acesso ao menu continua aberta por destinos/serviços ainda ausentes, incluindo servidores comunitários; esta unidade valida visibilidade e layout, não aprova a seção 34.
+
+## Folha de ataque da Ember Fox — unidade 0137
+
+- Criada uma mordida animal de quatro quadros em PNG RGBA, registrada em `assets/art/animation-provenance.json` com origem, layout e hash. Foi importada pelo pipeline oficial do Godot. Um primeiro refinamento opaco foi descartado antes de integrar.
+- Novo adaptador exclusivamente visual na cena da arena seleciona antecipação, lançamento, impacto e recuperação durante o golpe e volta à tira idle depois. Não escreve dados de combate. As demais espécies preservam seus recursos atuais.
+- Smoke focado passou verificando as quatro fases, restauração, fallback de não-raposa e hash de simulação idêntico. Captura OpenGL inspecionada; `tools/validate_assets.py` passou com validação genérica de grid, alpha genuíno e quadro não vazio.
+- Implementação artística de uma espécie concluída; `arena.vertical_slice` continua aberta para as outras espécies e estados, qualidade geral e verificação integral. Checkpoint `.agent/checkpoints/0137-ember-fox-bite-animation.md`.
+- Nota de recuperação operacional do benchmark: o teste headless de asset foi iniciado antes da importação do PNG, fazendo o seed 2045 falhar. Após `godot --headless --path . --import`, o mesmo seed e manifesto foram retomados e completados sem perder os 8.208 jogos anteriores. Processo completo retomado; `.agent/evidence/ai-combat-benchmark-v2-recovery-v1.md`.
+
+## Ataque básico autoral para quatro espécies — unidade 0138
+
+- Adicionadas folhas de investida do texugo, varrida d'água da lontra e estocada de chifres do besouro. `arena_attack_visuals.gd` agora seleciona cada folha por espécie e mapeia os quatro momentos do golpe; idle original restaura no fim. Não toca `scripts/arena.gd` nem qualquer regra/estado de simulação.
+- Smoke cobre 4 espécies × 4 quadros, recuperação idle, uso no rival e hash de simulação inalterado. Capturas OpenGL de impacto de cada espécie foram inspecionadas. Validador de arte passa para oito folhas transparentes integradas e checagem genérica de grade.
+- Primeiro foram importados os três novos PNGs em um lote Godot e só depois referenciados pelo renderer; isso evita repetir a falha de preload da unidade anterior. Evidências e limites no checkpoint `.agent/checkpoints/0138-roster-attack-animations.md`.
+- Ainda faltam visuais próprios para outros golpes/estados/arquétipos, áudio e revisão audiovisual final; fatia da arena e gates continuam abertos.
+
+
+## Endereço remoto TLS para arena — unidade 0139
+
+- A cena online pode receber endpoint `wss://` remoto; `ws://` fica restrito a loopback. URLs com credenciais embutidas são recusadas. O cliente local continua funcionando pelo wrapper anterior.
+- PASS: smoke de política e `tools/run_network_arena_smoke.sh` (lobby temporário, duas cenas, servidor local empacotado). Comandos e limites em `.agent/evidence/network-arena-remote-endpoint-v1.md`; checkpoint `.agent/checkpoints/0139-remote-arena-endpoint.md`.
+- Nenhum servidor externo foi contatado. O bind loopback, ausência de diretório comunitário e falta de validação de deployment deixam a tarefa de multiplayer remoto e GATE-09 abertos.
+
+## Fuga adaptativa na borda — unidade 0141
+
+- Corrigida a oscilação da IA adaptativa junto à borda: quando fugir está bloqueado durante o ataque rival, ela segura posição em vez de alternar um passo de avanço e outro de fuga. Com espaço disponível, mantém o recuo; no bloqueio, pode contra-atacar.
+- `make ai-adaptive-boundary-smoke` passou em dois confrontos reproduzidos. A matriz diagnóstica do seed 2056 completou 432/432 com zero empates e cobertura de 72 pareamentos de estilo, 48 pares classe/elemento e 66 fusões de classe e elemento.
+- Coleta oficial foi reiniciada em manifesto separado v4, com os hashes atuais. Primeiro lote: seed 2026, 432/432, zero timeout, 60,48 s. Execução rumo a 100.000 partidas permanece em andamento; GATE-07 aberto.
+- Reproduzido oficialmente o antigo seed travado: seed 2056 concluiu 432/432 em 62,875 s sem timeout. V4 alcançou 13.392/100.000 partidas; ainda não fecha a cobertura de 100k nem GATE-07.
+- Detalhes, limites e evidências: `.agent/checkpoints/0141-adaptive-retreat-edge-stall.md`. A matriz seed 2056 e os dois smokes não substituem a coleta e revisão completas.
+
+## Cobertura nominal de cues de minigame e chefe — unidade de áudio
+
+- O manifesto agora declara `category`, `event` e `context` para os cues estáticos dos doze minigames e para `warning`/`impact` do Rootback. O gerador preserva esses campos quando reconstrói o manifesto; não houve regeneração de WAVs.
+- O validador e o smoke focal verificam contexto, caminho exato, SHA-256 e formato PCM16 mono 22.050 Hz. PASS: 16 faixas, 32 SFX, 6 loops de ambiente, 12 contextos de minigame e 2 cues de chefe; os 80 WAVs mantiveram seus hashes.
+- Esta unidade não prova mixagem, audição ou playback em cena; chuva/caverna/festival aguardam seus contextos de bioma/evento. GATE-15 e `audio.full_catalog_v1` continuam abertos. Evidências `.agent/checkpoints/audio-scene-cue-manifest-coverage-v1.md` e `.agent/evidence/audio-scene-cue-manifest-coverage-v1.txt`.
+
+## Diretório manual de servidores comunitários — menu
+
+- Adicionada a rota **Community Servers** ao menu principal. A lista salva até 24 endereços locais e permite abrir a arena com o endereço escolhido preenchido; o jogador ainda clica Connect.
+- O armazenamento reutiliza a política atual de endpoints (`ws://` somente em loopback; remoto via `wss://`) e impede URL com credenciais, duplicata e entradas inválidas. Testes de persistência e fluxo de menu passaram; nenhum servidor externo foi contatado.
+- `scene_flow_smoke` agora exige que a exploração restaure `ambience_mosslight.wav` após a corrida aquática. O diretório cobre acesso manual por endereço, não descoberta ou matchmaking. Seção 34 e GATE-09 seguem em andamento. Evidências `.agent/checkpoints/community-server-directory-manual-v1.md` e `.agent/evidence/community-server-directory-manual-v1.txt`.
+
+## Descoberta local de salas públicas — AW v1
+
+`CreateRoom` continua criando sala privada quando o cliente envia `{}`; o campo opcional `visibility:"public"` permite entrada na descoberta local. Kinds 8/9 consultam e retornam até 16 salas públicas com vaga no servidor conectado, em ordem por ID. A cena da arena expõe o toggle Public, Browse e seleção antes de Join. Não lista salas privadas, cheias ou com partida iniciada. `network.public_room_discovery_v1` tem evidência de teste Go, cliente de dois jogadores e smoke visual com servidor Linux empacotado em `.agent/evidence/network-public-room-discovery-v1.txt`. Limite: descoberta somente no servidor conectado; nenhum matchmaking global/automático ou servidor remoto foi verificado; GATE-09 continua aberto.
+
+## Reconexão de partida ativa — arena AW v3
+
+Cada slot recebe token aleatório de reconexão no ArenaStart. Se um jogador cair, a arena pausa por até 30 segundos; o peer recebe aviso. Kind 18 retoma a sessão e kind 19 devolve snapshot/slot com token rotacionado e atualiza o estado do peer. A biblioteca Go reatribui o ID de sessão ao mesmo fighter, preservando tick e sequência; após expiração o servidor aborta a partida e rejeita o token. O cliente oferece Reconnect e retoma automaticamente após Hello. `network.active_arena_reconnect_v1` passou testes de estado, sequência, replay, expiração, dois clientes e cena com servidor Linux empacotado; evidência `.agent/evidence/network-active-match-reconnect-v1.txt`. Escopo ainda volátil/loopback: reconexão de coop v2, persistência pós-restart e GATE-09 continuam em aberto.
+
+## Reconexão de co-op ativo — AW v2
+
+A unidade `network.active_coop_reconnect_v1` implementa retomada da partida cooperativa em memória. A desconexão mantém o slot, pausa a simulação por até 30 s, avisa o peer e permite rebind da sessão preservando tick, estado e sequência aceita de inputs. O kind 13 solicita a retomada e o kind 14 retorna snapshot e token rotacionado; o peer recebe o snapshot autoritativo. Expiração aborta com snapshot/resultado terminal, preservando a recuperação terminal de kind 12.
+
+Verificações focadas: Go protocol/simulation e testes de lobby co-op passaram; o smoke Godot de protocolo passou; dois clientes Godot retomaram a sessão, continuaram a partida e receberam hash terminal igual. Um `go test` amplo do lobby falhou uma vez por timeout de input numa prova de arena preexistente sob contenção do benchmark; a execução focada das provas co-op passou. Evidência `.agent/checkpoints/network-coop-active-reconnect-v1.md` e `.agent/evidence/network-coop-active-reconnect-v1.txt`. GATE-09 permanece aberto para demais modalidades, hosting e critérios da seção 36.
+
+## Matchmaking FIFO de arena — AW v1
+
+A cena da arena agora oferece Quick Match. O cliente entra numa fila FIFO do lobby local; o primeiro jogador vira host, o segundo recebe o mesmo identificador de sala privada, e ambos seguem pelo fluxo de arena autoritativa AW v3 já existente. O host inicia a partida. Kind 12 cancela enquanto ainda está na fila; desconexão remove a entrada pendente. O matchmaking não usa rating, fila cross-server ou bots.
+
+Verificação: protocolo Go completo, testes Go de pareamento/cancelamento/desconexão repetidos 10 vezes, smoke Godot de protocolo, smoke E2E de duas cenas da arena, smoke da arena empacotada e smoke do co-op com retomada passaram. Os pacotes Linux/Windows foram reconstruídos; o ciclo de vida Linux passou, Windows não foi executado. GATE-09 permanece aberto para bot fill, equipes, espectadores, replay, matchmaking completo, hosting remoto e demais critérios.
+
+
+## Matchmaking com bot de preenchimento
+
+Após 15 segundos sem par humano, o primeiro jogador FIFO recebe uma sala privada de arena 1v1 contra `moss_badger`; o AW v3 inicia automaticamente e recebe inputs do bot pelo mesmo caminho autoritativo dos jogadores. A heurística usa distância, dash/cooldown, energia e ataques; não é balanceada. `network.arena_matchmaking_bot_fill_v1` passou testes Go repetidos 10 vezes, E2E Godot de duas cenas, reconstrução do servidor Linux/Windows e smoke de processo Linux empacotado. Evidências `.agent/checkpoints/network-arena-bot-fill-v1.md` e `.agent/evidence/network-arena-bot-fill-v1.txt`. O atraso de 15 s é coberto deterministamente no Go com relógio de teste em zero; Windows foi só cross-compiled. Times, espectadores, replay, cross-server e hosting remoto seguem pendentes; GATE-09 não foi aprovado.
+
+
+## Espectadores de arenas online
+
+O protocolo AW v1 aceita `JoinActiveSpectator` (kind 13) por ID de sala; a arena ativa responde com papel de espectador e entrega o snapshot AW v3 atual e seguintes. Até seis observadores por sala recebem snapshots, aviso de pausa/reconexão e resultado terminal. Eles não ocupam slots de lutador, não recebem token de reconexão e inputs são rejeitados; a UI Watch exibe os dois animais sem permitir comandos. `network.spectator_smoke` cobre três cenas, tick/hash compartilhado, tentativa de input e remoção sem abortar a partida; Go repete testes 10 vezes, incluindo resultado de abort da arena. Protocolo Godot, smokes online, arena empacotada Linux, ciclo de vida Linux e builds do servidor Linux/Windows passaram. Windows permanece cross-compiled, não runtime. Evidências `.agent/checkpoints/network-live-arena-spectators-v1.md` e `.agent/evidence/network-live-arena-spectators-v1.txt`. Este recorte é espectador ao vivo de arena 1v1 no servidor conectado. Replay básico AW v3 foi adicionado na unidade seguinte; espectadores de times/RPG, hosting remoto e aceitação integral de GATE-09 seguem pendentes.
+
+## Replay online de arena AW v3 — recorte verificado
+
+- Arena concluída armazena snapshots no tick 0, a cada seis ticks (10 Hz) e no terminal; comandos aceitos são reexecutados no servidor e o artefato só é liberado se snapshot e resultado finais coincidirem, inclusive abortos.
+- AW v1 kinds 15–18 oferecem manifesto e páginas dinâmicas de frames/comandos, cada payload sob 1 KiB. O cliente Godot consome páginas ordenadas (smoke de paginação usa transporte simulado; `network_replay_download_smoke.gd` verifica o download real), apresenta playback com seek e 0,5×/1×/2×, e exporta JSON local.
+- `make network-replay-smoke` passou em Go/protocolo, paginação/seek/playback Godot e E2E real de dois clientes Godot baixando replay pelo lobby WebSocket. `network-arena-smoke` também passou após correção de validação por versão/kind. O smoke atual de reconexão e cena empacotada passou. Evidência `.agent/evidence/network-online-arena-replay-v1.txt`.
+- Replay é apenas 1v1 AW v3, membro-only e volátil com a sala. GATE-09 continua `IN_PROGRESS`; times, hosting remoto e replay persistente permanecem obrigatórios.
+
+
+## Guia de hospedagem comunitária — documentação
+
+- `NETWORK_HOSTING.md` agora fornece o procedimento com binário standalone, bind loopback, proxy Caddy/TLS para WSS, health check e endpoint do diretório comunitário. Mantém claros os limites: salas/replays voláteis e ausência de catálogo global, operação externa, NAT traversal ou runtime Windows verificados.
+- `local-lobby-server-smoke` passou no binário Linux empacotado (health/readiness, lifecycle). Isto prova o artefato local, não hosting externo nem GATE-09. Evidência `.agent/checkpoints/community-hosting-guide-v1.md`.
+
+## Núcleo autoritativo de equipe online — simulação v1
+
+`server/internal/simulation/arena/team.go` adiciona um ruleset separado `arena-team-authority-v1`: quatro slots fixos, um dono por sessão, times 0–1/2–3, inputs por slot com sequência estrita, resolução simultânea, alvo estável, KO/timeout por equipe e replay determinístico com hash. O duelo AW v3 continua em suas estruturas anteriores. `go test -count=1 ./internal/simulation/arena` passou; logs e critérios em `.agent/checkpoints/network-team-arena-sim-v1.md`. Esta é somente a camada de simulação: protocolo, lobby, clientes Godot e E2E 2v2 ainda não existem; GATE-09 segue aberto.
+
+## Envelope AW v4 de equipes — contrato inicial
+
+Go `protocol.Frame` agora aceita a versão 4 apenas com kinds 20–26, reservados a start/start result/input/snapshot/result/resume/error do ruleset `arena-team-authority-v1`. AW v1/v2/v3 permanecem com seus intervalos; testes de fronteira e colisões de par versão-kind passaram. `NETWORK_SPEC.md` deixa claro que os schemas payload, lobby e cliente Godot ainda não foram integrados. Evidência `.agent/checkpoints/network-team-arena-protocol-v1.md`; não há claim E2E nem aprovação de GATE-09.
+
+## Contrato cliente Godot da arena em equipe v1
+
+`NetworkProtocol` aceita AW v4 e valida schemas estritos de quatro lutadores/equipes; `NetworkClient` expõe start, input e retomada tipados e recebe eventos v4 com slot/equipe/token. `make network-protocol-smoke` passou em Godot 4.6.1 mantendo cobertura v1–v3. O lobby ainda não roteia versão 4 nem oferece sala 2v2 real. Checkpoint `.agent/checkpoints/network-team-arena-godot-contract-v1.md`; GATE-09 continua aberto.
+
+
+## Arena online 2v2 AW v4 — slice integrado
+
+- O lobby Go agora roteia a simulação `arena-team-authority-v1` por AW v4. Quatro participantes recebem slots estáveis pela ordem de entrada; cada um só envia comandos para seu lutador. O host inicia, o servidor valida sequência/slot, simula e emite snapshots/resultados com hash. AW v3 1v1 e os fluxos AW v1/v2 existentes passaram regressão.
+- Retomada AW v4 pausa até 30 s e gira token ao restaurar o mesmo slot. Espectadores AW v1 recebem o stream de snapshots/resultados v4. Reexecução e verificação do replay terminal são feitas pelo servidor; a transferência/playback de replay de equipe ainda não está implementada.
+- Cliente e cena Godot renderizam quatro criaturas, indicam equipe/slot local, iniciam 2v2 pelo host e permitem espectar. `make network-team-arena-smoke` passou: Go focado, quatro clientes NetworkClient sobre WebSocket, quatro cenas de arena mais espectador e resultado/hash terminal comum. `go test ./...`, regressão `make network-arena-smoke`, `make local-lobby-server-smoke` e importação do projeto passaram. Linux empacotado foi executado; Windows apenas cross-compiled.
+- Evidências reproduzíveis e limites em `.agent/checkpoints/network-online-team-arena-v1.md` e `.agent/evidence/network-online-team-arena-v1.txt`. Isto conclui a fatia de 2v2, não a seção 36 nem GATE-09: hospedagem remota, replay v4 transferível, balanceamento/persistência de loadout e outras exigências online continuam abertas.
+
+
+## Especiais animados para as quatro espécies-base
+
+- Quatro strips especiais 4×1 foram criadas a partir das referências animais existentes: Ember Fox (fireburst), Moss Badger (rootwave), River Otter (water ring) e Amber Beetle (amber pulse). O adaptador visual troca para a tira do especial durante a sequência de carga/lançamento/impacto/recuperação, tanto no lado do jogador quanto no rival, depois restaura a idle. A camada é de apresentação: smoke compara o hash autoritativo antes/depois de cada escolha de frame.
+- `make arena-special-visual-smoke`, `make capture-special-visuals`, regressão `arena_attack_visual_smoke` e `python3 tools/validate_assets.py` passaram. As quatro capturas de impacto foram inspecionadas; proveniência, alpha, grid e hashes em `assets/art/animation-provenance.json`. Evidência `.agent/checkpoints/0142-authored-special-attack-roster.md`.
+- Lacunas restantes: evoluções e demais criaturas/estados, mistura classe/elemento/fusão, revisão de animação em combate completo e aceitação global de arte/arena. GATE-02/03/08 seguem abertos.
+
+## Reações visuais de impacto para o roster-base
+
+Quatro strips 4×1 RGBA adicionam respostas próprias de Ember Fox, Moss Badger, River Otter e Amber Beetle. `arena_attack_visuals.gd` usa a janela de hit existente para selecionar quatro quadros com prioridade temporária sobre ataque/especial e restaurar a apresentação anterior. O adapter não altera o estado de combate. Smokes focal de hit, especiais e ataques, quatro capturas OpenGL revistas e `tools/validate_assets.py` passaram; agora 16 tiras estão integradas e com proveniência/hash válidos. Checkpoint `.agent/checkpoints/0143-authored-hit-reactions-roster.md`; evidência `.agent/evidence/arena-authored-hit-reactions-roster-v1.txt`. A verificação não cobre evoluções nem fecha GATE-02/03/08.
+
+## Configurações do menu principal — som e controles
+
+A entrada `Settings · Sound + Controls` abre um hub no menu principal. Dali, o jogador abre o mixer independente de som existente ou a lista completa dos 17 bindings de teclado/gamepad. É possível solicitar remapeamento, cancelar com Escape, ver colisões rejeitadas e retornar; defaults ficam acessíveis. `main_menu_smoke` passou junto das rotas já cobertas, sem alterar os bindings persistidos do usuário. Capturas OpenGL de entrada/hub/controles foram revistas em 1280×720; veja `.agent/checkpoints/0144-main-menu-settings-controls.md`. Acessibilidade global e outras interfaces da seção 34 continuam pendentes.
+
+## Contact sheet de auditoria do roster animado
+
+`tools/build_animation_contact_sheet.py` gera um painel reproduzível lendo `animation-provenance.json` e exige cobertura exata de quatro animais-base por quatro estados já integrados: idle, ataque básico, especial e hit reaction. A imagem inclui fundo contrastante e é acompanhada de sidecar com os 16 hashes de origem e hash do resultado. `make animation-contact-sheet` foi repetido com saída byte-idêntica; inspectei a grade visualmente. É panorama de QA parcial, não aceitação da seção 12. Evidência `.agent/checkpoints/0145-animation-roster-contact-sheet.md`.
+
+
+## 2026-12-05 — Benchmark AI-only v4, análise concluída
+
+- Coleta oficial: 100.224/100.000 partidas completas, 232 seeds contíguas (2026–2257), 66.816 duelos, 33.408 partidas de equipe e zero timeouts. Os 11 SHA-256 congelados conferem com o manifesto.
+- Repeti o seed 2257: 432/432 e SHA-256 idêntico ao batch oficial (`3d3263fad4428a42c0de667f7a4c3d96fd83496e09ea2b2170f9d92b7e3f0d9a`). `make analyze-combat-100k-v4` gera o relatório a partir do manifesto e falha em caso de coleta incompleta ou hash divergente.
+- Observabilidade: 14,755.625 s de execução Godot acumulada nos batches (média 63.602 s/batch; não inclui intervalos entre processos). Execução serial recuperável foi mantida; não há comparação A/B para alegar benefício de paralelização. O relatório agora automatiza a agregação; economia não mensurada.
+- Global Blue 50,12% (IC95% Wilson 49,81–50,43); modo equipe Blue 16.053 × Red 17.355. Há 2 classes, 6 elementos, 14 fusões de classe e 14 fusões elementais fora da faixa inicial pela regra nominal; estilos têm amplitude forte. Ver `.agent/reports/ai-combat-benchmark-100k-v4.md`.
+- `failed_seed=2212` e `failure_tail` preservam erro transitório de loader PNG, mas o seed 2212 aparece completo e a coleta terminou; isso é histórico, não partida contabilizada como falha final.
+- Fechada apenas a unidade de coleta/relatório. Revisão causal/calibração, testes contra jogadores humanos e GATE-07 permanecem abertos; nenhuma aprovação global. Próxima unidade: decompor anomalias da arena e continuar o vertical slice. Checkpoint `.agent/checkpoints/0146-ai-combat-benchmark-v4-analysis.md`.
+
+
+## 2026-12-05 — Perfis animais de guarda e esquiva
+
+- A camada visual da arena agora distingue guarda/esquiva de Ember Fox, Moss Badger, River Otter e Amber Beetle por compressão, apoio, alongamento e inclinação, sem alterar combate ou hitboxes.
+- `make arena-guard-dodge-visual-smoke` passou em ambos os lados e comprovou pose distinta por espécie com hash de simulação invariável. `make capture-guard-dodge-visuals` gerou oito capturas OpenGL 1280×720, inspecionadas visualmente.
+- A seção 12 permanece incompleta em muitos estados; GATE-02/03/08 e a arena vertical slice continuam abertos. Evidência `.agent/checkpoints/0147-species-guard-dodge-poses.md`.
+
+
+## 2026-12-05 — Ataque pesado visual por espécie
+
+- A arena agora apresenta antecipação, avanço no impacto e recuperação específicos por espécie para ataques pesados das quatro criaturas-base; diferencia visualmente ataques leves e pesados nos dois lados. Reutiliza as tiras de ataque básico autorais com transformações paramétricas, ainda sem strips próprios de ataque pesado.
+- Smoke focado confirmou quatro espécies, ambos os lados e hash de simulação invariável. Quatro capturas OpenGL 1280×720 foram revisadas. `.agent/checkpoints/0148-species-heavy-attack-poses.md`.
+- Persistem lacunas na seção 12 e na aceitação completa audiovisual/fluxo da arena; GATE-02/03/08 continuam abertos.
+
+
+## 2026-12-05 — Estados aéreos paramétricos por espécie
+
+- Salto, queda e aterrissagem agora variam por anatomia nas quatro criaturas-base para o lutador controlado. A altura de teste respeita a trajetória física (pico aproximado 66 px); 12 capturas 1280×720 foram revistas sem cortes.
+- Smoke focal e regressão de ataque pesado, guarda/esquiva, ataque básico, especial e hit reactions passaram; todos os estados mantêm o hash de simulação. Evidência `.agent/checkpoints/0149-species-airborne-poses.md`.
+- O rival ainda não tem ação de salto, os estados não têm strips dedicados e natação/voo permanecem pendentes. GATE-02/03/08 seguem abertos.
+
+
+## 2026-12-05 — Build local de PC de depuração
+
+- Adicionado preset Linux/X11 x86_64 e os alvos `make export-linux-debug` / `make smoke-linux-debug`. Build local `build/anima-wilds-linux-debug.x86_64` (101.575.856 bytes; SHA-256 `5951cb5e6d4af8e0cebb634694e62cdb2eafb2f7fa3054dd62542afdcd670160`) abre o menu e roda 120 frames em runtime headless e OpenGL/Xvfb; ambos exit 0.
+- Esta é uma versão compilável/testável para o marco solicitado pelo proprietário, não um release nem a versão 1.0. Sem distribuição externa. A especificação integral permanece; o Goal foi pausado após registrar esta evidência. Ver `.agent/checkpoints/0150-local-linux-debug-build.md`.

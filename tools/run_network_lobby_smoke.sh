@@ -4,7 +4,9 @@ set -euo pipefail
 repo_root=$(cd "$(dirname "$0")/.." && pwd)
 go_bin=${GO_BIN:-go}
 server_binary="/tmp/anima-wilds-lobby-smoke-$$"
-server_log="$repo_root/.agent/logs/network-lobby-server-smoke.log"
+server_log=${NETWORK_SERVER_LOG:-"$repo_root/.agent/logs/network-lobby-server-smoke.log"}
+godot_test=${NETWORK_GODOT_SCRIPT:-res://tests/network_lobby_smoke.gd}
+godot_log=${NETWORK_GODOT_LOG:-"$repo_root/.agent/logs/network-lobby-smoke.log"}
 mkdir -p "$repo_root/.agent/logs"
 (cd "$repo_root/server" && "$go_bin" build -o "$server_binary" ./cmd/lobby)
 "$server_binary" -addr 127.0.0.1:0 >"$server_log" 2>&1 &
@@ -27,5 +29,5 @@ if [[ -z "$lobby_url" ]]; then
 	exit 1
 fi
 ANIMA_WILDS_LOBBY_URL="$lobby_url" GODOT_BIN=${GODOT_BIN:-godot} \
-	"$repo_root/tools/run-godot-check.sh" "$repo_root/.agent/logs/network-lobby-smoke.log" \
-	--headless --path "$repo_root" --script res://tests/network_lobby_smoke.gd
+	"$repo_root/tools/run-godot-check.sh" "$godot_log" \
+	--headless --path "$repo_root" --script "$godot_test"

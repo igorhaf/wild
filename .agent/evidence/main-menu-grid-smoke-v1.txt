@@ -1,0 +1,4 @@
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+READY ws_url=ws://127.0.0.1:35909/ws
+main_menu_smoke: PASS (Continue/New World, quick/competitive arenas, Combat Lab, local P1/P2, bundled co-op lab and online arena route, RPG, race, twelve minigames, collection, credits, local support and audio)

@@ -1,3 +1,3 @@
 Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
 
-network_arena_scene_smoke: PASS (two arena scenes, host rejection, animal rendering, shared ACK fd02c5e70b1b6b4597a701da3093618f3a5bcc6315fef6143484a9fb0653a8c0, disconnect abort)
+network_arena_scene_smoke: PASS (two arena scenes, host rejection, animal rendering, shared ACK dc0a8cb38ba216e36ea9e15920690e6be326e0fc825709ff4f192176ccd2cfac, paused disconnect and same-slot reconnect)

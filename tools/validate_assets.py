@@ -62,15 +62,29 @@ def main() -> None:
         assert image.getchannel("A").getbbox(), f"{asset['path']} is fully transparent"
         assert (ROOT / asset["reference"]).is_file()
     animation = json.loads((ROOT / "assets/art/animation-provenance.json").read_text())
-    assert len(animation["assets"]) == 4
+    integrated_animation_assets = 0
     for entry in animation["assets"]:
         animation_path = ROOT / entry["asset"]
         animation_image = Image.open(animation_path)
         assert sha256(animation_path) == entry["asset_sha256"], f"{entry['asset']} hash differs from provenance"
-        assert animation_image.mode == "RGBA" and animation_image.size == (2172, 724)
-        assert animation_image.getchannel("A").getbbox(), f"{entry['asset']} is fully transparent"
-        assert entry["layout"] == {"columns": 4, "rows": 1, "frame_width": 543, "frame_height": 724, "animation": "idle breathing loop"}
+        assert animation_image.mode == "RGBA", f"{entry['asset']} must preserve RGBA transparency"
+        layout = entry["layout"]
+        columns = int(layout["columns"])
+        rows = int(layout["rows"])
+        frame_width = int(layout["frame_width"])
+        frame_height = int(layout["frame_height"])
+        assert columns > 0 and rows > 0 and frame_width > 0 and frame_height > 0
+        assert animation_image.size == (columns * frame_width, rows * frame_height), f"{entry['asset']} dimensions do not match its frame grid"
+        alpha = animation_image.getchannel("A")
+        assert alpha.getbbox(), f"{entry['asset']} is fully transparent"
+        assert alpha.getextrema()[0] == 0, f"{entry['asset']} must contain genuinely transparent pixels"
+        for row in range(rows):
+            for column in range(columns):
+                frame = alpha.crop((column * frame_width, row * frame_height, (column + 1) * frame_width, (row + 1) * frame_height))
+                assert frame.getbbox(), f"{entry['asset']} frame {row * columns + column} is empty"
+        assert (ROOT / entry["source_reference"]).is_file()
         assert sha256(ROOT / entry["source_reference"]) == entry["source_reference_sha256"]
+        integrated_animation_assets += int(bool(entry.get("validation", {}).get("runtime_integrated", entry.get("validation", {}).get("integrated", False))))
     background = json.loads((ROOT / "assets/backgrounds/mosslight-grove.provenance.json").read_text())
     assert sha256(ROOT / background["source_file"]) == background["source_sha256"]
     assert sha256(ROOT / background["generator_file"]) == background["generator_sha256"]
@@ -79,7 +93,7 @@ def main() -> None:
     assert background_image.mode == "RGB" and list(background_image.size) == background["dimensions"]
     assert len(background_image.getcolors(maxcolors=257) or []) <= background["palette_colors"]
     assert sha256(background_path) == background["output_sha256"]
-    print(f"validate_assets: PASS ({len(data['derivatives'])} base, {len(evolution['assets'])} evolved, {len(animation['assets'])} animated creature assets, {len(bosses['assets'])} original bosses, {len(audio['assets'])} audio assets including loop-duration validation, Mosslight background, provenance hashes)")
+    print(f"validate_assets: PASS ({len(data['derivatives'])} base, {len(evolution['assets'])} evolved, {len(animation['assets'])} creature animation strips ({integrated_animation_assets} runtime-integrated), {len(bosses['assets'])} original bosses, {len(audio['assets'])} audio assets including loop-duration validation, Mosslight background, provenance hashes)")
 
 
 if __name__ == "__main__":

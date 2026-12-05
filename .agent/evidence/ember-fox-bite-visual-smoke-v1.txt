@@ -1,0 +1,5 @@
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+arena_attack_visual_smoke: PASS (four Ember Fox attack frames, idle restore, no simulation-hash mutation, non-fox fallback)
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2641)

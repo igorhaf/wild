@@ -1,0 +1,5 @@
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+arena_attack_visual_smoke: PASS (four species-specific attack strips, four attack frames each, idle restore, rival selection, unchanged simulation hashes)
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2641)

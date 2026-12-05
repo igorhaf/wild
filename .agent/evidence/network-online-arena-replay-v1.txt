@@ -1,0 +1,17 @@
+Anima Wilds — evidência focada do replay online de arena
+Data: 2026-12-05
+
+PASS
+- `make GO=/home/meada/.local/share/anima-wilds/toolchains/go1.27.4/bin/go GODOT=godot network-replay-smoke`
+- Go arena e protocolo passaram.
+- `TestArenaReplayDownloadsVerifiedFramesAndCommandsInBoundedPages` passou com cliente WebSocket real, incluindo manifesto, páginas <= 1 KiB, contagens, hash terminal e comandos.
+- `TestAuthoritativeArenaStartInputsSnapshotsAndKnockoutResult` passou e verifica que o tick terminal envia exatamente um snapshot e um resultado a cada participante.
+- `network_protocol_smoke.gd` passou: tipos inválidos/resultado inconsistente rejeitados, contratos v1/v2/v3 e schemas de replay válidos.
+- `network_replay_playback_smoke.gd` passou: paginação do `NetworkClient` consome frames em ordem e comandos, valida o terminal e libera playback 2x, seek/pausa e export JSON.
+- `network_replay_download_smoke.gd` passou contra o lobby Go real: dois clientes Godot concluíram partida, baixaram páginas de frames/comandos, conferiram resultado/hash/streams e exportaram JSON.
+- `make GO=... GODOT=godot network-arena-smoke` passou: Go arena/lobby, builds de servidor Linux e Windows (cross-compile), dois clientes Godot com reconexão, duas cenas e ciclo de vida do lobby Linux empacotado.
+- A primeira regressão de reconnect isolou colisão em `NetworkClient._validate_message`: kind 17 AW v3 era interpretado primeiro como página AW v1 e rejeitado. Após separar validação por versão, o smoke de clientes passou.
+
+LIMITES
+- O wire replay foi testado em Go e o download real ponta a ponta foi testado por dois `NetworkClient` Godot. Render/playback/seek visual usa fixture determinística.
+- Salas/replays voláteis e replay limitado à arena AW v3 1v1. Nenhuma aprovação de GATE-09.

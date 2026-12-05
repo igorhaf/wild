@@ -20,6 +20,22 @@ func TestDecodeArenaInputIsStrictAndBoundedByActionSet(t *testing.T) {
 	}
 }
 
+func TestTeamArenaInputAndStartReuseStrictArenaActions(t *testing.T) {
+	if err := ValidateTeamArenaStart([]byte(`{}`)); err != nil {
+		t.Fatal(err)
+	}
+	if err := ValidateTeamArenaStart([]byte(`{"slot":0}`)); err == nil {
+		t.Fatal("team start accepted client-authored slot")
+	}
+	input, err := DecodeTeamArenaInput([]byte(`{"input_id":2,"action":"dash"}`))
+	if err != nil || input.InputID != 2 || input.Action != "dash" {
+		t.Fatalf("team input decode failed: %+v %v", input, err)
+	}
+	if _, err := DecodeTeamArenaInput([]byte(`{"input_id":2,"action":"dash","damage":900}`)); err == nil {
+		t.Fatal("team input accepted an unknown combat field")
+	}
+}
+
 func TestArenaStartRequiresEmptyObject(t *testing.T) {
 	if err := ValidateArenaStart([]byte(`{}`)); err != nil {
 		t.Fatalf("empty start request rejected: %v", err)

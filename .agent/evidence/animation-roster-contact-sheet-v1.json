@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "tool": "tools/build_animation_contact_sheet.py",
+  "source_manifest": "assets/art/animation-provenance.json",
+  "source_manifest_sha256": "2aadb2ca0b80e294bf890960e772f596b42cd1ef48f0b775cf0c4362f96bc991",
+  "matrix": {
+    "species": [
+      "ember_fox",
+      "moss_badger",
+      "river_otter",
+      "amber_beetle"
+    ],
+    "states": [
+      "idle",
+      "attack",
+      "special",
+      "hit"
+    ],
+    "entries": 16
+  },
+  "canvas_size": [
+    1392,
+    868
+  ],
+  "sources": [
+    {
+      "asset_id": "ember_fox_idle_breathing_v1",
+      "path": "assets/art/animation_sources/ember-fox-idle-strip.png",
+      "sha256": "00fbf59732e8e4e451aa506e70fa97347bb37a31eb8f4b6245887f9610aa6ff5"
+    },
+    {
+      "asset_id": "ember_fox_bite_attack_v1",
+      "path": "assets/art/animation_sources/ember-fox-bite-attack-strip-v1.png",
+      "sha256": "a2cc5bcba33316dbcc4caedc93e215ea7fb616e2c42560b2bed08e742a75cb92"
+    },
+    {
+      "asset_id": "ember_fox_fireburst_special_v1",
+      "path": "assets/art/animation_sources/ember-fox-fireburst-special-strip-v1.png",
+      "sha256": "f885bfd58c3ec22b01f32370c08e19676ac51a138e1a8239e24f29621448fe35"
+    },
+    {
+      "asset_id": "ember_fox_hit_reaction_v1",
+      "path": "assets/art/animation_sources/ember-fox-hit-reaction-strip-v1.png",
+      "sha256": "d23de97dea17c5ccdda5e6240655540c90363caca0e5bdd293537e65a4b8743f"
+    },
+    {
+      "asset_id": "moss_badger_idle_breathing_v1",
+      "path": "assets/art/animation_sources/moss-badger-idle-strip.png",
+      "sha256": "cbd9e7fbd1145b0d0c8fe574983157ea6fd4b22e3e1a6d149ba462e0623c4774"
+    },
+    {
+      "asset_id": "moss_badger_shoulder_ram_v1",
+      "path": "assets/art/animation_sources/moss-badger-shoulder-ram-strip-v1.png",
+      "sha256": "95901aa7c2cf14a0c16c58324602fe394531e181e22811bcba6c68cf71279fa0"
+    },
+    {
+      "asset_id": "moss_badger_rootwave_special_v1",
+      "path": "assets/art/animation_sources/moss-badger-rootwave-special-strip-v1.png",
+      "sha256": "07b9bc05981d2774b5f89329cd1cc368191baafaad748e8f93a30cae17fd4130"
+    },
+    {
+      "asset_id": "moss_badger_hit_reaction_v1",
+      "path": "assets/art/animation_sources/moss-badger-hit-reaction-strip-v1.png",
+      "sha256": "dcf4bce4027ba7325060af0c239fad2104a274047ce4ed67b8d62bd19de54487"
+    },
+    {
+      "asset_id": "river_otter_idle_breathing_v1",
+      "path": "assets/art/animation_sources/river-otter-idle-strip.png",
+      "sha256": "3e76a41a47f371c2afbfd9c1ee57ad198c3707abbc2caa5bbf1d5426993eab54"
+    },
+    {
+      "asset_id": "river_otter_water_tail_sweep_v1",
+      "path": "assets/art/animation_sources/river-otter-water-tail-sweep-strip-v1.png",
+      "sha256": "bf51fb244d826ca8fae50ce3f4c219e053a0d305f5aa7e3ffaf50d1a3207dabb"
+    },
+    {
+      "asset_id": "river_otter_water_ring_special_v1",
+      "path": "assets/art/animation_sources/river-otter-water-ring-special-strip-v1.png",
+      "sha256": "f57a374aab81867714f7b6d715b0dc891fb8db097167503cf1bb03f582dda8e0"
+    },
+    {
+      "asset_id": "river_otter_hit_reaction_v1",
+      "path": "assets/art/animation_sources/river-otter-hit-reaction-strip-v1.png",
+      "sha256": "58b7969a51749b67b6c8c563a25758c708343ef19ba2e301e841a5320e2ac1b5"
+    },
+    {
+      "asset_id": "amber_beetle_idle_breathing_v1",
+      "path": "assets/art/animation_sources/amber-beetle-idle-strip.png",
+      "sha256": "3ab077411742dd439345a0d3afd4cb2fac27fff080eb4616123385ff46a1349d"
+    },
+    {
+      "asset_id": "amber_beetle_horn_thrust_v1",
+      "path": "assets/art/animation_sources/amber-beetle-horn-thrust-strip-v1.png",
+      "sha256": "6a787b1bf22d61b310ed4e7939d4228994183fccc14b0544830cb311eafe5d9d"
+    },
+    {
+      "asset_id": "amber_beetle_amber_pulse_special_v1",
+      "path": "assets/art/animation_sources/amber-beetle-amber-pulse-special-strip-v1.png",
+      "sha256": "0c14e4be4ccaf02edf56a59b54ccfee1432c129735f2a127c0732b791de4cad5"
+    },
+    {
+      "asset_id": "amber_beetle_hit_reaction_v1",
+      "path": "assets/art/animation_sources/amber-beetle-hit-reaction-strip-v1.png",
+      "sha256": "72dc6137b63c69add5570336a7c084b1f1f4cc65457d55b31fb1a764bc9eda2a"
+    }
+  ],
+  "output": ".agent/evidence/animation-roster-contact-sheet-v1.png",
+  "output_sha256": "b970aa2be305a96ff78e801f3bb29c92790d2cc1f7f241b2594b3f161215b70f"
+}

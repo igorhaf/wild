@@ -9,14 +9,88 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "assets/audio/manifest.json"
 
+MINIGAME_CUE_CONTEXTS = {
+    "ground_race_start.wav": "ground_race",
+    "aquatic_race_start.wav": "aquatic_race",
+    "aquatic_pearl.wav": "aquatic_race",
+    "aerial_circuit_start.wav": "aerial_circuit",
+    "aerial_ring.wav": "aerial_circuit",
+    "obstacle_course_start.wav": "obstacle_course",
+    "obstacle_clear.wav": "obstacle_course",
+    "flag_capture_start.wav": "flag_capture",
+    "flag_score.wav": "flag_capture",
+    "survival_start.wav": "survival_waves",
+    "survival_wave_clear.wav": "survival_waves",
+    "football_start.wav": "creature_football",
+    "football_kick.wav": "creature_football",
+    "football_goal.wav": "creature_football",
+    "knockout_start.wav": "knockout_arena",
+    "knockout_hit.wav": "knockout_arena",
+    "ring_out.wav": "knockout_arena",
+    "expedition_start.wav": "cooperative_expedition",
+    "expedition_pulse.wav": "cooperative_expedition",
+    "expedition_clear.wav": "cooperative_expedition",
+    "treasure_found.wav": "treasure_hunt",
+    "precision_hit.wav": ("precision_trial", "elemental_memory"),
+}
+REQUIRED_MINIGAME_CONTEXTS = {
+    "ground_race", "aquatic_race", "aerial_circuit", "obstacle_course",
+    "flag_capture", "survival_waves", "creature_football", "knockout_arena",
+    "cooperative_expedition", "treasure_hunt", "precision_trial", "elemental_memory",
+}
+
+
+def validate_scene_cues(manifest):
+    """Check manifest coverage and the on-disk format for fixed scene cues."""
+    by_name = {Path(asset["path"]).name: asset for asset in manifest["assets"]}
+    covered_contexts = set()
+    for filename, expected_contexts in MINIGAME_CUE_CONTEXTS.items():
+        asset = by_name.get(filename)
+        assert asset is not None, f"Missing minigame cue manifest entry: {filename}"
+        assert asset.get("category") == "minigame", f"{filename} must be categorized as minigame"
+        assert asset.get("event"), f"{filename} missing event metadata"
+        contexts = asset.get("context")
+        contexts = [contexts] if isinstance(contexts, str) else contexts
+        assert isinstance(contexts, list), f"{filename} missing context metadata"
+        expected_contexts = (expected_contexts,) if isinstance(expected_contexts, str) else expected_contexts
+        assert set(expected_contexts) <= set(contexts), f"{filename} missing expected context {expected_contexts}"
+        covered_contexts.update(contexts)
+        _validate_scene_cue_file(asset, filename)
+    assert REQUIRED_MINIGAME_CONTEXTS <= covered_contexts, (
+        f"Missing minigame audio contexts: {sorted(REQUIRED_MINIGAME_CONTEXTS - covered_contexts)}"
+    )
+
+    for filename, event in (("rootback_warning.wav", "warning"), ("rootback_impact.wav", "impact")):
+        asset = by_name.get(filename)
+        assert asset is not None, f"Missing Rootback cue manifest entry: {filename}"
+        assert asset.get("category") == "boss", f"{filename} must be categorized as boss"
+        assert asset.get("event") == event, f"{filename} has incorrect boss event metadata"
+        context = asset.get("context")
+        contexts = [context] if isinstance(context, str) else context
+        assert isinstance(contexts, list) and "rootback" in contexts, f"{filename} missing rootback context"
+        _validate_scene_cue_file(asset, filename)
+    return len(REQUIRED_MINIGAME_CONTEXTS), 2
+
+
+def _validate_scene_cue_file(asset, filename):
+    rel_path = asset.get("path")
+    assert rel_path == f"assets/audio/{filename}", f"Unexpected path for scene cue {filename}: {rel_path}"
+    path = ROOT / rel_path
+    assert path.is_file(), f"Missing scene cue file: {path}"
+    assert asset.get("sha256"), f"{filename} missing SHA-256 metadata"
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == asset["sha256"], f"Hash mismatch: {path}"
+    with wave.open(str(path), "rb") as wav:
+        assert (wav.getframerate(), wav.getnchannels(), wav.getsampwidth()) == (22050, 1, 2), path
+
 
 def main():
     manifest = json.loads(MANIFEST.read_text())
+    minigame_contexts, boss_cues = validate_scene_cues(manifest)
     music = [asset for asset in manifest["assets"] if asset.get("category") in {
         "exploration", "menu", "biome_aquatic", "biome_aerial", "biome_cavern",
         "biome_meadow", "biome_marsh", "arena", "boss", "boss_phase", "event",
         "minigame", "community", "cooperative_exploration", "tournament",
-    }]
+    } and "bpm" in asset]
     assert len(music) >= 16, f"Expected 16 music tracks, found {len(music)}"
     categories = {asset["category"] for asset in music}
     assert {"menu", "exploration", "arena", "boss", "event", "minigame", "community"} <= categories
@@ -89,7 +163,7 @@ def main():
         tail_rms = math.sqrt(sum((value / 32768.0) ** 2 for value in values[-edge_count:]) / edge_count)
         assert head_rms < 0.02 and tail_rms < 0.02, f"Ambience loop edge too loud: {path}"
         assert abs(values[0] - values[-1]) <= 500, f"Ambience boundary jump too large: {path}"
-    print(f"audio catalog: PASS ({len(music)} music tracks/{len(categories)} categories, {len(effects)} SFX, {len(ambience)} ambience loops)")
+    print(f"audio catalog: PASS ({len(music)} music tracks/{len(categories)} categories, {len(effects)} SFX, {len(ambience)} ambience loops; {minigame_contexts} minigame contexts/{boss_cues} Rootback cues)")
 
 
 if __name__ == "__main__":

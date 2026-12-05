@@ -1,4 +1,4 @@
 Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
 
-READY ws_url=ws://127.0.0.1:44175/ws
-network_arena_scene_smoke: PASS (bundled packaged server, host rejection, animal rendering, shared ACK 63364f7cee67f73f0fdfd805f8b67dc56076408099d5e5796e53c055f56e4133, disconnect abort)
+READY ws_url=ws://127.0.0.1:42647/ws
+network_arena_scene_smoke: PASS (bundled packaged server, host rejection, animal rendering, shared ACK 2c42ecfe1137b3371f1f5c92f0533d5d93738f2eb7dbc06aa39f4c317233c78e, paused disconnect and same-slot reconnect)

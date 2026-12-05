@@ -1,0 +1,2016 @@
+{
+	"canonical_comparison": "per-creature; horizontal position and facing reflected by team side; position quantized to 0.01 px to ignore sub-hundredth-pixel float noise",
+	"equipment_by_creature": {
+		"a": "ember_seed",
+		"b": "none"
+	},
+	"max_ticks": 7200,
+	"pairs": [
+		{
+			"combo_trace": [],
+			"context": [
+				{
+					"forward": {
+						"ember_fox": {
+							"agent_rng": -1568630646995724626,
+							"attack": [
+								0.362,
+								0.345,
+								0.083,
+								true,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 75.25,
+							"facing_toward_enemy": 1.0,
+							"hp": 107.216,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								1,
+								0,
+								1,
+								0
+							],
+							"position": [
+								-64.26,
+								270.0
+							],
+							"profile": [
+								"ember_seed",
+								31
+							],
+							"special": [
+								2.95,
+								false,
+								0.233
+							],
+							"statuses": []
+						},
+						"river_otter": {
+							"agent_rng": -7687895584865890956,
+							"attack": [
+								0.047,
+								0.03,
+								0.45,
+								false,
+								true,
+								true,
+								2,
+								0.54
+							],
+							"energy": 100.0,
+							"facing_toward_enemy": 1.0,
+							"hp": 137.5,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								3,
+								3,
+								0,
+								0
+							],
+							"position": [
+								-67.54,
+								270.0
+							],
+							"profile": [
+								"",
+								31
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"statuses": []
+						}
+					},
+					"forward_decisions": [
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 131.805,
+							"move": [
+								0.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": -1568630646995724626,
+							"run": false,
+							"special": false,
+							"target_creature": "river_otter"
+						},
+						{
+							"attack": false,
+							"creature": "river_otter",
+							"distance": 131.805,
+							"move": [
+								0.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -7687895584865890956,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						}
+					],
+					"forward_events": {
+
+					},
+					"forward_special_phases": [],
+					"reverse": {
+						"ember_fox": {
+							"agent_rng": -1568630646995724626,
+							"attack": [
+								0.362,
+								0.345,
+								0.083,
+								true,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 75.25,
+							"facing_toward_enemy": 1.0,
+							"hp": 107.216,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								1,
+								0,
+								1,
+								0
+							],
+							"position": [
+								-64.26,
+								270.0
+							],
+							"profile": [
+								"ember_seed",
+								31
+							],
+							"special": [
+								2.95,
+								false,
+								0.233
+							],
+							"statuses": []
+						},
+						"river_otter": {
+							"agent_rng": -7687895584865890956,
+							"attack": [
+								0.047,
+								0.03,
+								0.45,
+								false,
+								true,
+								true,
+								2,
+								0.54
+							],
+							"energy": 100.0,
+							"facing_toward_enemy": 1.0,
+							"hp": 137.5,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								3,
+								3,
+								0,
+								0
+							],
+							"position": [
+								-67.54,
+								270.0
+							],
+							"profile": [
+								"",
+								31
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"statuses": []
+						}
+					},
+					"reverse_decisions": [
+						{
+							"attack": false,
+							"creature": "river_otter",
+							"distance": 131.806,
+							"move": [
+								0.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": -7687895584865890956,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 131.806,
+							"move": [
+								0.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -1568630646995724626,
+							"run": false,
+							"special": false,
+							"target_creature": "river_otter"
+						}
+					],
+					"reverse_events": {
+
+					},
+					"reverse_special_phases": [],
+					"tick": 85
+				},
+				{
+					"forward": {
+						"ember_fox": {
+							"agent_rng": -1568630646995724626,
+							"attack": [
+								0.345,
+								0.329,
+								0.1,
+								true,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 75.333,
+							"facing_toward_enemy": 1.0,
+							"hp": 107.216,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								1,
+								0,
+								1,
+								0
+							],
+							"position": [
+								-64.26,
+								270.0
+							],
+							"profile": [
+								"ember_seed",
+								31
+							],
+							"special": [
+								2.933,
+								false,
+								0.233
+							],
+							"statuses": []
+						},
+						"river_otter": {
+							"agent_rng": -7687895584865890956,
+							"attack": [
+								0.03,
+								0.013,
+								0.467,
+								false,
+								true,
+								true,
+								2,
+								0.54
+							],
+							"energy": 100.0,
+							"facing_toward_enemy": 1.0,
+							"hp": 137.5,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								3,
+								3,
+								0,
+								0
+							],
+							"position": [
+								-67.54,
+								270.0
+							],
+							"profile": [
+								"",
+								31
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"statuses": []
+						}
+					},
+					"forward_decisions": [
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 131.805,
+							"move": [
+								0.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": -1568630646995724626,
+							"run": false,
+							"special": false,
+							"target_creature": "river_otter"
+						},
+						{
+							"attack": false,
+							"creature": "river_otter",
+							"distance": 131.805,
+							"move": [
+								0.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -7687895584865890956,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						}
+					],
+					"forward_events": {
+
+					},
+					"forward_special_phases": [],
+					"reverse": {
+						"ember_fox": {
+							"agent_rng": -1568630646995724626,
+							"attack": [
+								0.345,
+								0.329,
+								0.1,
+								true,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 75.333,
+							"facing_toward_enemy": 1.0,
+							"hp": 107.216,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								1,
+								0,
+								1,
+								0
+							],
+							"position": [
+								-64.26,
+								270.0
+							],
+							"profile": [
+								"ember_seed",
+								31
+							],
+							"special": [
+								2.933,
+								false,
+								0.233
+							],
+							"statuses": []
+						},
+						"river_otter": {
+							"agent_rng": -7687895584865890956,
+							"attack": [
+								0.03,
+								0.013,
+								0.467,
+								false,
+								true,
+								true,
+								2,
+								0.54
+							],
+							"energy": 100.0,
+							"facing_toward_enemy": 1.0,
+							"hp": 137.5,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								3,
+								3,
+								0,
+								0
+							],
+							"position": [
+								-67.54,
+								270.0
+							],
+							"profile": [
+								"",
+								31
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"statuses": []
+						}
+					},
+					"reverse_decisions": [
+						{
+							"attack": false,
+							"creature": "river_otter",
+							"distance": 131.806,
+							"move": [
+								0.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": -7687895584865890956,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 131.806,
+							"move": [
+								0.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -1568630646995724626,
+							"run": false,
+							"special": false,
+							"target_creature": "river_otter"
+						}
+					],
+					"reverse_events": {
+
+					},
+					"reverse_special_phases": [],
+					"tick": 86
+				},
+				{
+					"forward": {
+						"ember_fox": {
+							"agent_rng": -1568630646995724626,
+							"attack": [
+								0.329,
+								0.312,
+								0.117,
+								true,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 75.417,
+							"facing_toward_enemy": 1.0,
+							"hp": 107.216,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								1,
+								0,
+								1,
+								0
+							],
+							"position": [
+								-64.26,
+								270.0
+							],
+							"profile": [
+								"ember_seed",
+								31
+							],
+							"special": [
+								2.917,
+								false,
+								0.233
+							],
+							"statuses": []
+						},
+						"river_otter": {
+							"agent_rng": -7687895584865890956,
+							"attack": [
+								0.013,
+								0.0,
+								0.48,
+								false,
+								true,
+								true,
+								2,
+								0.54
+							],
+							"energy": 100.0,
+							"facing_toward_enemy": 1.0,
+							"hp": 137.5,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								3,
+								3,
+								0,
+								0
+							],
+							"position": [
+								-67.54,
+								270.0
+							],
+							"profile": [
+								"",
+								31
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"statuses": []
+						}
+					},
+					"forward_decisions": [
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 131.805,
+							"move": [
+								0.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": -1568630646995724626,
+							"run": false,
+							"special": false,
+							"target_creature": "river_otter"
+						},
+						{
+							"attack": false,
+							"creature": "river_otter",
+							"distance": 131.805,
+							"move": [
+								0.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -7687895584865890956,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						}
+					],
+					"forward_events": {
+
+					},
+					"forward_special_phases": [],
+					"reverse": {
+						"ember_fox": {
+							"agent_rng": -1568630646995724626,
+							"attack": [
+								0.329,
+								0.312,
+								0.117,
+								true,
+								false,
+								false,
+								0,
+								1.0
+							],
+							"energy": 75.417,
+							"facing_toward_enemy": 1.0,
+							"hp": 107.216,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								1,
+								0,
+								1,
+								0
+							],
+							"position": [
+								-64.26,
+								270.0
+							],
+							"profile": [
+								"ember_seed",
+								31
+							],
+							"special": [
+								2.917,
+								false,
+								0.233
+							],
+							"statuses": []
+						},
+						"river_otter": {
+							"agent_rng": -7687895584865890956,
+							"attack": [
+								0.013,
+								0.0,
+								0.48,
+								false,
+								true,
+								true,
+								2,
+								0.54
+							],
+							"energy": 100.0,
+							"facing_toward_enemy": 1.0,
+							"hp": 137.5,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								3,
+								3,
+								0,
+								0
+							],
+							"position": [
+								-67.54,
+								270.0
+							],
+							"profile": [
+								"",
+								31
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"statuses": []
+						}
+					},
+					"reverse_decisions": [
+						{
+							"attack": false,
+							"creature": "river_otter",
+							"distance": 131.806,
+							"move": [
+								0.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": -7687895584865890956,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 131.806,
+							"move": [
+								0.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -1568630646995724626,
+							"run": false,
+							"special": false,
+							"target_creature": "river_otter"
+						}
+					],
+					"reverse_events": {
+
+					},
+					"reverse_special_phases": [],
+					"tick": 87
+				},
+				{
+					"forward": {
+						"ember_fox": {
+							"agent_rng": -1568630646995724626,
+							"attack": [
+								0.312,
+								0.295,
+								0.133,
+								false,
+								true,
+								true,
+								0,
+								1.0
+							],
+							"energy": 75.5,
+							"facing_toward_enemy": 1.0,
+							"hp": 107.216,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								1,
+								1,
+								1,
+								0
+							],
+							"position": [
+								-64.26,
+								270.0
+							],
+							"profile": [
+								"ember_seed",
+								31
+							],
+							"special": [
+								2.9,
+								false,
+								0.233
+							],
+							"statuses": []
+						},
+						"river_otter": {
+							"agent_rng": -7687895584865890956,
+							"attack": [
+								0.0,
+								0.0,
+								0.48,
+								false,
+								true,
+								true,
+								0,
+								0.54
+							],
+							"energy": 100.0,
+							"facing_toward_enemy": 1.0,
+							"hp": 120.658,
+							"impact": [
+								0.18,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								3,
+								3,
+								0,
+								0
+							],
+							"position": [
+								-85.54,
+								270.0
+							],
+							"profile": [
+								"",
+								31
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"statuses": []
+						}
+					},
+					"forward_decisions": [
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 131.805,
+							"move": [
+								0.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": -1568630646995724626,
+							"run": false,
+							"special": false,
+							"target_creature": "river_otter"
+						},
+						{
+							"attack": false,
+							"creature": "river_otter",
+							"distance": 131.805,
+							"move": [
+								0.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -7687895584865890956,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						}
+					],
+					"forward_events": {
+						"ember_fox.hits": 1
+					},
+					"forward_special_phases": [],
+					"reverse": {
+						"ember_fox": {
+							"agent_rng": -1568630646995724626,
+							"attack": [
+								0.312,
+								0.295,
+								0.133,
+								false,
+								true,
+								true,
+								0,
+								1.0
+							],
+							"energy": 75.5,
+							"facing_toward_enemy": 1.0,
+							"hp": 107.216,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								1,
+								1,
+								1,
+								0
+							],
+							"position": [
+								-64.26,
+								270.0
+							],
+							"profile": [
+								"ember_seed",
+								31
+							],
+							"special": [
+								2.9,
+								false,
+								0.233
+							],
+							"statuses": []
+						},
+						"river_otter": {
+							"agent_rng": -7687895584865890956,
+							"attack": [
+								0.0,
+								0.0,
+								0.48,
+								false,
+								true,
+								false,
+								0,
+								0.54
+							],
+							"energy": 100.0,
+							"facing_toward_enemy": 1.0,
+							"hp": 120.658,
+							"impact": [
+								0.18,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								3,
+								3,
+								0,
+								0
+							],
+							"position": [
+								-85.54,
+								270.0
+							],
+							"profile": [
+								"",
+								31
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"statuses": []
+						}
+					},
+					"reverse_decisions": [
+						{
+							"attack": false,
+							"creature": "river_otter",
+							"distance": 131.806,
+							"move": [
+								0.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": -7687895584865890956,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "river_otter",
+							"distance": 131.806,
+							"move": [
+								0.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -7687895584865890956,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 131.806,
+							"move": [
+								0.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -1568630646995724626,
+							"run": false,
+							"special": false,
+							"target_creature": "river_otter"
+						}
+					],
+					"reverse_events": {
+						"ember_fox.hits": 1
+					},
+					"reverse_special_phases": [],
+					"tick": 88
+				},
+				{
+					"forward": {
+						"ember_fox": {
+							"agent_rng": -1568630646995724626,
+							"attack": [
+								0.312,
+								0.295,
+								0.133,
+								false,
+								true,
+								true,
+								0,
+								1.0
+							],
+							"energy": 75.5,
+							"facing_toward_enemy": 1.0,
+							"hp": 107.216,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								1,
+								1,
+								1,
+								0
+							],
+							"position": [
+								-64.26,
+								270.0
+							],
+							"profile": [
+								"ember_seed",
+								31
+							],
+							"special": [
+								2.9,
+								false,
+								0.233
+							],
+							"statuses": []
+						},
+						"river_otter": {
+							"agent_rng": -7687895584865890956,
+							"attack": [
+								0.0,
+								0.0,
+								0.48,
+								false,
+								true,
+								true,
+								0,
+								0.54
+							],
+							"energy": 100.0,
+							"facing_toward_enemy": 1.0,
+							"hp": 120.658,
+							"impact": [
+								0.18,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								3,
+								3,
+								0,
+								0
+							],
+							"position": [
+								-85.54,
+								270.0
+							],
+							"profile": [
+								"",
+								31
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"statuses": []
+						}
+					},
+					"forward_decisions": [
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 149.805,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": -1568630646995724626,
+							"run": false,
+							"special": false,
+							"target_creature": "river_otter"
+						}
+					],
+					"forward_events": {
+
+					},
+					"forward_special_phases": [],
+					"reverse": {
+						"ember_fox": {
+							"agent_rng": -1568630646995724626,
+							"attack": [
+								0.312,
+								0.295,
+								0.133,
+								false,
+								true,
+								true,
+								0,
+								1.0
+							],
+							"energy": 75.5,
+							"facing_toward_enemy": 1.0,
+							"hp": 107.216,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								1,
+								1,
+								1,
+								0
+							],
+							"position": [
+								-64.26,
+								270.0
+							],
+							"profile": [
+								"ember_seed",
+								31
+							],
+							"special": [
+								2.9,
+								false,
+								0.233
+							],
+							"statuses": []
+						},
+						"river_otter": {
+							"agent_rng": -7687895584865890956,
+							"attack": [
+								0.0,
+								0.0,
+								0.48,
+								false,
+								true,
+								false,
+								0,
+								0.54
+							],
+							"energy": 100.0,
+							"facing_toward_enemy": 1.0,
+							"hp": 120.658,
+							"impact": [
+								0.18,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								3,
+								3,
+								0,
+								0
+							],
+							"position": [
+								-85.54,
+								270.0
+							],
+							"profile": [
+								"",
+								31
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"statuses": []
+						}
+					},
+					"reverse_decisions": [
+						{
+							"attack": false,
+							"creature": "river_otter",
+							"distance": 149.806,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": -7687895584865890956,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						}
+					],
+					"reverse_events": {
+
+					},
+					"reverse_special_phases": [],
+					"tick": 89
+				},
+				{
+					"forward": {
+						"ember_fox": {
+							"agent_rng": -1568630646995724626,
+							"attack": [
+								0.312,
+								0.295,
+								0.133,
+								false,
+								true,
+								true,
+								0,
+								1.0
+							],
+							"energy": 75.5,
+							"facing_toward_enemy": 1.0,
+							"hp": 107.216,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								1,
+								1,
+								1,
+								0
+							],
+							"position": [
+								-64.26,
+								270.0
+							],
+							"profile": [
+								"ember_seed",
+								31
+							],
+							"special": [
+								2.9,
+								false,
+								0.233
+							],
+							"statuses": []
+						},
+						"river_otter": {
+							"agent_rng": -7687895584865890956,
+							"attack": [
+								0.0,
+								0.0,
+								0.48,
+								false,
+								true,
+								true,
+								0,
+								0.54
+							],
+							"energy": 100.0,
+							"facing_toward_enemy": 1.0,
+							"hp": 120.658,
+							"impact": [
+								0.18,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								3,
+								3,
+								0,
+								0
+							],
+							"position": [
+								-85.54,
+								270.0
+							],
+							"profile": [
+								"",
+								31
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"statuses": []
+						}
+					},
+					"forward_decisions": [
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 149.805,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": -1568630646995724626,
+							"run": false,
+							"special": false,
+							"target_creature": "river_otter"
+						}
+					],
+					"forward_events": {
+
+					},
+					"forward_special_phases": [],
+					"reverse": {
+						"ember_fox": {
+							"agent_rng": -1568630646995724626,
+							"attack": [
+								0.312,
+								0.295,
+								0.133,
+								false,
+								true,
+								true,
+								0,
+								1.0
+							],
+							"energy": 75.5,
+							"facing_toward_enemy": 1.0,
+							"hp": 107.216,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								1,
+								1,
+								1,
+								0
+							],
+							"position": [
+								-64.26,
+								270.0
+							],
+							"profile": [
+								"ember_seed",
+								31
+							],
+							"special": [
+								2.9,
+								false,
+								0.233
+							],
+							"statuses": []
+						},
+						"river_otter": {
+							"agent_rng": -7687895584865890956,
+							"attack": [
+								0.0,
+								0.0,
+								0.48,
+								false,
+								true,
+								false,
+								0,
+								0.54
+							],
+							"energy": 100.0,
+							"facing_toward_enemy": 1.0,
+							"hp": 120.658,
+							"impact": [
+								0.18,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								3,
+								3,
+								0,
+								0
+							],
+							"position": [
+								-85.54,
+								270.0
+							],
+							"profile": [
+								"",
+								31
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"statuses": []
+						}
+					},
+					"reverse_decisions": [
+						{
+							"attack": false,
+							"creature": "river_otter",
+							"distance": 149.806,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": -7687895584865890956,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						}
+					],
+					"reverse_events": {
+
+					},
+					"reverse_special_phases": [],
+					"tick": 90
+				},
+				{
+					"forward": {
+						"ember_fox": {
+							"agent_rng": -1568630646995724626,
+							"attack": [
+								0.312,
+								0.295,
+								0.133,
+								false,
+								true,
+								true,
+								0,
+								1.0
+							],
+							"energy": 75.5,
+							"facing_toward_enemy": 1.0,
+							"hp": 107.216,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								1,
+								1,
+								1,
+								0
+							],
+							"position": [
+								-64.26,
+								270.0
+							],
+							"profile": [
+								"ember_seed",
+								31
+							],
+							"special": [
+								2.9,
+								false,
+								0.233
+							],
+							"statuses": []
+						},
+						"river_otter": {
+							"agent_rng": -7687895584865890956,
+							"attack": [
+								0.0,
+								0.0,
+								0.48,
+								false,
+								true,
+								true,
+								0,
+								0.54
+							],
+							"energy": 100.0,
+							"facing_toward_enemy": 1.0,
+							"hp": 120.658,
+							"impact": [
+								0.18,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								3,
+								3,
+								0,
+								0
+							],
+							"position": [
+								-85.54,
+								270.0
+							],
+							"profile": [
+								"",
+								31
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"statuses": []
+						}
+					},
+					"forward_decisions": [
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 149.805,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": -1568630646995724626,
+							"run": false,
+							"special": false,
+							"target_creature": "river_otter"
+						}
+					],
+					"forward_events": {
+
+					},
+					"forward_special_phases": [],
+					"reverse": {
+						"ember_fox": {
+							"agent_rng": -1568630646995724626,
+							"attack": [
+								0.312,
+								0.295,
+								0.133,
+								false,
+								true,
+								true,
+								0,
+								1.0
+							],
+							"energy": 75.5,
+							"facing_toward_enemy": 1.0,
+							"hp": 107.216,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								1,
+								1,
+								1,
+								0
+							],
+							"position": [
+								-64.26,
+								270.0
+							],
+							"profile": [
+								"ember_seed",
+								31
+							],
+							"special": [
+								2.9,
+								false,
+								0.233
+							],
+							"statuses": []
+						},
+						"river_otter": {
+							"agent_rng": -7687895584865890956,
+							"attack": [
+								0.0,
+								0.0,
+								0.48,
+								false,
+								true,
+								false,
+								0,
+								0.54
+							],
+							"energy": 100.0,
+							"facing_toward_enemy": 1.0,
+							"hp": 120.658,
+							"impact": [
+								0.18,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								3,
+								3,
+								0,
+								0
+							],
+							"position": [
+								-85.54,
+								270.0
+							],
+							"profile": [
+								"",
+								31
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"statuses": []
+						}
+					},
+					"reverse_decisions": [
+						{
+							"attack": false,
+							"creature": "river_otter",
+							"distance": 149.806,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": -7687895584865890956,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						}
+					],
+					"reverse_events": {
+
+					},
+					"reverse_special_phases": [],
+					"tick": 91
+				},
+				{
+					"forward": {
+						"ember_fox": {
+							"agent_rng": -1568630646995724626,
+							"attack": [
+								0.295,
+								0.278,
+								0.15,
+								false,
+								true,
+								true,
+								0,
+								1.0
+							],
+							"energy": 75.583,
+							"facing_toward_enemy": 1.0,
+							"hp": 107.216,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								1,
+								1,
+								1,
+								0
+							],
+							"position": [
+								-64.26,
+								270.0
+							],
+							"profile": [
+								"ember_seed",
+								31
+							],
+							"special": [
+								2.883,
+								false,
+								0.233
+							],
+							"statuses": []
+						},
+						"river_otter": {
+							"agent_rng": -7687895584865890956,
+							"attack": [
+								0.0,
+								0.0,
+								0.48,
+								false,
+								true,
+								true,
+								0,
+								0.54
+							],
+							"energy": 100.0,
+							"facing_toward_enemy": 1.0,
+							"hp": 120.658,
+							"impact": [
+								0.163,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								3,
+								3,
+								0,
+								0
+							],
+							"position": [
+								-85.54,
+								270.0
+							],
+							"profile": [
+								"",
+								31
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"statuses": []
+						}
+					},
+					"forward_decisions": [
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 149.805,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": -1568630646995724626,
+							"run": false,
+							"special": false,
+							"target_creature": "river_otter"
+						}
+					],
+					"forward_events": {
+
+					},
+					"forward_special_phases": [],
+					"reverse": {
+						"ember_fox": {
+							"agent_rng": -1568630646995724626,
+							"attack": [
+								0.295,
+								0.278,
+								0.15,
+								false,
+								true,
+								true,
+								0,
+								1.0
+							],
+							"energy": 75.583,
+							"facing_toward_enemy": 1.0,
+							"hp": 107.216,
+							"impact": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								1,
+								1,
+								1,
+								0
+							],
+							"position": [
+								-64.26,
+								270.0
+							],
+							"profile": [
+								"ember_seed",
+								31
+							],
+							"special": [
+								2.883,
+								false,
+								0.233
+							],
+							"statuses": []
+						},
+						"river_otter": {
+							"agent_rng": -7687895584865890956,
+							"attack": [
+								0.0,
+								0.0,
+								0.48,
+								false,
+								true,
+								false,
+								0,
+								0.54
+							],
+							"energy": 100.0,
+							"facing_toward_enemy": 1.0,
+							"hp": 120.658,
+							"impact": [
+								0.163,
+								0.0,
+								0.0
+							],
+							"metrics": [
+								3,
+								3,
+								0,
+								0
+							],
+							"position": [
+								-85.54,
+								270.0
+							],
+							"profile": [
+								"",
+								31
+							],
+							"special": [
+								0.0,
+								false,
+								0.0
+							],
+							"statuses": []
+						}
+					},
+					"reverse_decisions": [
+						{
+							"attack": false,
+							"creature": "river_otter",
+							"distance": 149.806,
+							"move": [
+								1.0,
+								0.0
+							],
+							"phase": "movement_input",
+							"ranged": false,
+							"rng": -7687895584865890956,
+							"run": false,
+							"special": false,
+							"target_creature": "ember_fox"
+						},
+						{
+							"attack": false,
+							"creature": "ember_fox",
+							"distance": 149.806,
+							"move": [
+								-1.0,
+								0.0
+							],
+							"phase": "combat_action",
+							"ranged": false,
+							"rng": -1568630646995724626,
+							"run": false,
+							"special": false,
+							"target_creature": "river_otter"
+						}
+					],
+					"reverse_events": {
+
+					},
+					"reverse_special_phases": [],
+					"tick": 92
+				}
+			],
+			"creature_a": "ember_fox",
+			"creature_b": "river_otter",
+			"first_divergence": {
+				"fields": {
+					"river_otter.attack": {
+						"forward": [
+							0.0,
+							0.0,
+							0.48,
+							false,
+							true,
+							true,
+							0,
+							0.54
+						],
+						"reverse": [
+							0.0,
+							0.0,
+							0.48,
+							false,
+							true,
+							false,
+							0,
+							0.54
+						]
+					}
+				},
+				"forward_decisions": [
+					{
+						"attack": false,
+						"creature": "ember_fox",
+						"distance": 131.805,
+						"move": [
+							0.0,
+							0.0
+						],
+						"phase": "movement_input",
+						"ranged": false,
+						"rng": -1568630646995724626,
+						"run": false,
+						"special": false,
+						"target_creature": "river_otter"
+					},
+					{
+						"attack": false,
+						"creature": "river_otter",
+						"distance": 131.805,
+						"move": [
+							0.0,
+							0.0
+						],
+						"phase": "combat_action",
+						"ranged": false,
+						"rng": -7687895584865890956,
+						"run": false,
+						"special": false,
+						"target_creature": "ember_fox"
+					}
+				],
+				"forward_events": {
+					"ember_fox.hits": 1
+				},
+				"forward_special_phases": [],
+				"reverse_decisions": [
+					{
+						"attack": false,
+						"creature": "river_otter",
+						"distance": 131.806,
+						"move": [
+							0.0,
+							0.0
+						],
+						"phase": "movement_input",
+						"ranged": false,
+						"rng": -7687895584865890956,
+						"run": false,
+						"special": false,
+						"target_creature": "ember_fox"
+					},
+					{
+						"attack": false,
+						"creature": "river_otter",
+						"distance": 131.806,
+						"move": [
+							0.0,
+							0.0
+						],
+						"phase": "combat_action",
+						"ranged": false,
+						"rng": -7687895584865890956,
+						"run": false,
+						"special": false,
+						"target_creature": "ember_fox"
+					},
+					{
+						"attack": false,
+						"creature": "ember_fox",
+						"distance": 131.806,
+						"move": [
+							0.0,
+							0.0
+						],
+						"phase": "combat_action",
+						"ranged": false,
+						"rng": -1568630646995724626,
+						"run": false,
+						"special": false,
+						"target_creature": "river_otter"
+					}
+				],
+				"reverse_events": {
+					"ember_fox.hits": 1
+				},
+				"reverse_special_phases": [],
+				"tick": 88
+			},
+			"forward_match": {
+				"blue_hp": 50.132,
+				"hash": "d97389cc6d6ddbdbd29ecef4b62bbb4ad934f33c33aad7125f78c1025c113daf",
+				"red_hp": 0.0,
+				"ticks": 553,
+				"winner": "blue"
+			},
+			"forward_max_combo": {
+				"blue": 2,
+				"red": 2
+			},
+			"reverse_match": {
+				"blue_hp": 0.0,
+				"hash": "810294b4e7f6938439b7f1f4d8113cab807bb68bcd548fdebb589a3472abd05a",
+				"red_hp": 47.709,
+				"ticks": 502,
+				"winner": "red"
+			},
+			"reverse_max_combo": {
+				"blue": 2,
+				"red": 2
+			}
+		}
+	],
+	"progression_level": 31,
+	"ruleset": "casual",
+	"schema_version": 1,
+	"seed": 2132,
+	"simulation": "fixed_60_hz",
+	"styles_by_creature": {
+		"a": "aggressive",
+		"b": "defensive"
+	}
+}

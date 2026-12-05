@@ -93,7 +93,7 @@ func _run() -> void:
 	await process_frame
 	grove = current_scene
 	assert(grove != null and grove.name == "MosslightGrove", "Escape should return from aquatic race to exploration")
-	assert(audio_settings._current_ambience_path.is_empty(), "exploration should clear the aquatic-only ambience loop")
+	assert(audio_settings._current_ambience_path.ends_with("ambience_mosslight.wav"), "exploration should restore the Mosslight ambience loop after the aquatic race")
 	var aerial_key := InputEventKey.new()
 	aerial_key.keycode = KEY_F
 	aerial_key.physical_keycode = KEY_F

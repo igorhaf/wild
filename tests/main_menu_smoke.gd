@@ -18,8 +18,18 @@ func _run() -> void:
 	await process_frame
 	assert(audio._current_music_path.ends_with("music_menu_theme.wav"), "main menu should select its own title theme")
 	assert(audio._current_ambience_path.is_empty(), "main menu should not retain exploration ambience")
-	for action in ["continue", "new_world", "arena", "competitive_arena", "combat_lab", "multiplayer", "network_coop_lab", "network_arena", "rpg", "race", "minigames", "collection", "credits", "support", "audio", "quit"]:
+	for action in ["continue", "new_world", "arena", "competitive_arena", "combat_lab", "multiplayer", "network_coop_lab", "network_arena", "community_servers", "rpg", "race", "minigames", "collection", "credits", "support", "settings", "quit"]:
 		assert(menu.buttons.has(action), "main menu action should be available: %s" % action)
+	var menu_card: Control = menu.get_node("JourneyMenu")
+	var menu_grid: GridContainer = menu_card.get_child(0)
+	assert(menu_grid.columns == 2, "main menu destinations should use the compact two-column layout")
+	var left_column_x: float = menu.buttons.continue.get_global_rect().position.x
+	var right_column_x: float = menu.buttons.new_world.get_global_rect().position.x
+	assert(right_column_x > left_column_x, "main menu should expose a second destination column")
+	for action in ["continue", "new_world", "arena", "competitive_arena", "combat_lab", "multiplayer", "network_coop_lab", "network_arena", "community_servers", "rpg", "race", "minigames", "credits", "support", "settings", "quit"]:
+		var button_rect: Rect2 = menu.buttons[action].get_global_rect()
+		assert(button_rect.position.y >= menu_card.get_global_rect().position.y, "%s should remain inside the menu card" % action)
+		assert(button_rect.end.y <= menu_card.get_global_rect().end.y, "%s should fit inside the menu card" % action)
 	assert(menu.buttons.continue.disabled, "Continue should stay disabled before a world save exists")
 	assert(menu.get_node("CreatureShowcase").find_children("*", "TextureRect", true, false).size() == 4, "showcase should contain all four animal portraits")
 	assert(menu.buttons.collection.position.y + menu.buttons.collection.size.y <= 360.0, "collection entry should fit inside the virtual viewport: %s + %s" % [menu.buttons.collection.position, menu.buttons.collection.size])
@@ -138,6 +148,28 @@ func _run() -> void:
 		server_still_running = FileAccess.file_exists(server_manager.ready_file_path)
 	assert(local_server_pid > 0 and not server_still_running, "leaving the network co-op lab should stop its local server")
 	menu = current_scene
+	menu.community_server_directory_path = "user://community_servers_menu_smoke.cfg"
+	menu.buttons.community_servers.pressed.emit()
+	await process_frame
+	assert(menu.info_overlay != null and menu.buttons.community_servers_address != null, "Community Servers should open its saved-address directory")
+	var community_panel: Control = menu.info_overlay.get_node("MenuInfoPanel")
+	var community_list: Control = menu.buttons.community_servers_rows.get_parent()
+	assert(community_list.get_global_rect().position.x >= community_panel.get_global_rect().position.x and community_list.get_global_rect().end.x <= community_panel.get_global_rect().end.x, "Community Servers list should fit inside its panel")
+	menu.buttons.community_servers_address.text = "ws://127.0.0.1:9001/ws"
+	menu.buttons.community_servers_save.pressed.emit()
+	assert(menu.community_server_directory.entries().size() == 1, "Community Servers should save a valid loopback address")
+	menu.buttons.community_servers_first_remove.pressed.emit()
+	assert(menu.community_server_directory.entries().is_empty(), "Community Servers should remove a saved address from the menu")
+	menu.buttons.community_servers_address.text = "ws://127.0.0.1:9001/ws"
+	menu.buttons.community_servers_save.pressed.emit()
+	menu.buttons.community_servers_first_open.pressed.emit()
+	await _wait_for_scene()
+	assert(current_scene.name == "NetworkArenaScene", "saved community address should open the online arena")
+	assert(current_scene.url_field.text == "ws://127.0.0.1:9001/ws" and current_scene.network_client.state == "disconnected", "the chosen address should be passed to the arena without contacting it")
+	current_scene.back_button.pressed.emit()
+	await _wait_for_scene()
+	menu = current_scene
+	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://community_servers_menu_smoke.cfg"))
 	OS.set_environment("ANIMA_WILDS_ARENA_URL", "ws://127.0.0.1:1/ws")
 	menu.buttons.network_arena.pressed.emit()
 	await _wait_for_scene()
@@ -212,11 +244,28 @@ func _run() -> void:
 	await _wait_for_scene()
 	assert(current_scene.name == "AnimaWildsMainMenu", "Escape from collection should return to menu")
 	menu = current_scene
-	menu.buttons.audio.pressed.emit()
-	assert(audio._panel != null and audio._panel.visible, "audio settings action should open the existing settings panel")
+	menu.buttons.settings.pressed.emit()
+	await process_frame
+	assert(menu.info_overlay != null and menu.buttons.settings_sound != null and menu.buttons.settings_controls != null, "main-menu Settings should expose sound and controls")
+	menu.buttons.settings_controls.pressed.emit()
+	await process_frame
+	var control_rows: VBoxContainer = menu.buttons.settings_controls_rows
+	assert(control_rows.get_child_count() == root.get_node("ControlSettings").all_actions().size(), "settings should expose every remappable keyboard/gamepad action")
+	menu.buttons.settings_controls_rows.get_child(0).get_child(1).pressed.emit()
+	assert(menu.remap_action_pending == "move_left", "selecting a binding should enter remap capture")
+	var cancel_remap := InputEventKey.new()
+	cancel_remap.keycode = KEY_ESCAPE
+	cancel_remap.pressed = true
+	menu._input(cancel_remap)
+	assert(menu.remap_action_pending.is_empty(), "Escape should cancel a pending remap without changing the binding")
+	menu.buttons.settings_controls_back.pressed.emit()
+	await process_frame
+	assert(menu.info_overlay != null and menu.buttons.settings_sound != null, "controls back should return to the settings hub")
+	menu.buttons.settings_sound.pressed.emit()
+	assert(audio._panel != null and audio._panel.visible and menu.info_overlay == null, "settings sound action should open the existing mixer")
 	audio.toggle_panel()
 	assert(not audio._panel.visible, "audio settings panel should close independently")
-	print("main_menu_smoke: PASS (Continue/New World, quick/competitive arenas, Combat Lab, local P1/P2, bundled co-op lab and online arena route, RPG, race, twelve minigames, collection, credits, local support and audio)")
+	print("main_menu_smoke: PASS (Continue/New World, quick/competitive arenas, Combat Lab, local P1/P2, bundled co-op lab, saved Community Servers route, RPG, race, twelve minigames, collection, credits, local support, sound and remappable controls)")
 	quit(0)
 
 

@@ -120,6 +120,28 @@ func (g *Game) QueueInput(sessionID string, input Input) error {
 	return nil
 }
 
+// RebindSession reconnects a player to the same slot without resetting the
+// authoritative state or the slot's accepted input sequence.
+func (g *Game) RebindSession(oldID, newID string) error {
+	if g.status != "running" || oldID == "" || newID == "" || oldID == newID {
+		return errors.New("invalid cooperative session rebind")
+	}
+	oldSlot := -1
+	for slot, id := range g.playerIDs {
+		if id == newID {
+			return errors.New("new cooperative session is already bound")
+		}
+		if id == oldID {
+			oldSlot = slot
+		}
+	}
+	if oldSlot < 0 {
+		return errors.New("old cooperative session is not bound")
+	}
+	g.playerIDs[oldSlot] = newID
+	return nil
+}
+
 // Step advances exactly one authoritative 1/60-second simulation tick.
 func (g *Game) Step() (Snapshot, *Result) {
 	if g.status != "running" {

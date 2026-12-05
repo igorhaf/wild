@@ -1,0 +1,16 @@
+Anima Wilds — evidência da fatia online 2v2 AW v4
+Data: 2026-12-05
+
+Resultado: PASS local da fatia integrada (não aprovação do GATE-09).
+
+Execuções registradas:
+- make GO=/home/meada/.local/share/anima-wilds/toolchains/go1.27.4/bin/go GODOT=/home/meada/.local/bin/godot network-team-arena-smoke — saída agregada: testes Go focados aprovados; network_team_arena_smoke: PASS (quatro clientes Godot, partida 2v2 autoritativa, inputs por slot, stream espectador e hash terminal); network_team_arena_scene_smoke: PASS (quatro cenas com lutadores animais renderizados, fluxo host 2v2, cena espectadora, hash terminal). Logs individuais: .agent/logs/network-team-arena-godot-smoke.log e .agent/logs/network-team-arena-scene-smoke.log.
+- go test ./... (server/) — PASS, .agent/logs/network-team-arena-go-full-suite-v1.log.
+- make network-arena-smoke — PASS para regressão AW v3 cliente/cena e servidor Linux empacotado.
+- make local-lobby-server-smoke — PASS, .agent/logs/local-lobby-server-smoke.log.
+- Godot 4.6.1 --headless --editor --path . --quit — PASS, .agent/logs/network-team-arena-editor-import-v1.log.
+- make network-protocol-smoke — PASS AW v1–v4, .agent/logs/network-protocol-smoke.log.
+
+Resultado reproduzível de uma execução anterior do E2E de quatro cenas: hash terminal 65085ace7b9cd658b6559b82a8e0cdba5ed62e6615a1bbb592b1eccb385216e3; o smoke compara convergência dentro da partida, não fixa esse hash entre partidas com inputs diferentes.
+
+Limites: sessão/replay voláteis; replay v4 verificado no servidor, sem transferência/playback; roster e parâmetros do 2v2 fixos; Windows cross-compile sem runtime nativo; servidor local/loopback sem hosting remoto. GATE-09 permanece IN_PROGRESS.

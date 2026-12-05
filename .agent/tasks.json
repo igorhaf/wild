@@ -252,7 +252,10 @@
         "arena.fixed_timestep_simulation",
         "arena.controls_remapping",
         "arena.run_jump_counter",
-        "arena.hitstop_knockdown_recovery"
+        "arena.hitstop_knockdown_recovery",
+        "arena.guard_dodge_visual_profiles_v1",
+        "arena.species_heavy_attack_visuals_v1",
+        "arena.species_airborne_visuals_v1"
       ],
       "files": [
         "scripts/arena.gd",
@@ -261,7 +264,7 @@
         "tests/arena_smoke.gd"
       ],
       "acceptance": "Playable 2D arena slice with four selectable creatures, movement, combat loop, AI and inspectable audiovisual evidence; the remaining visual/audio quality criteria and full scene-flow review are pending.",
-      "evidence": ".agent/evidence/arena-smoke-test.md"
+      "evidence": ".agent/evidence/arena-smoke-test.md; unit `arena.authored_attack_animation_v1` adds four Ember Fox bite frames through a presentation-only scene adapter with unchanged simulation signature. Remaining species/state animation, audio and full quality review are still open.; four base species now have art-specific basic attack strips via `arena.authored_attack_animation_roster_v1`; special/defense/damage states and complete art-quality acceptance remain open.; .agent/checkpoints/0142-authored-special-attack-roster.md (partial special animation coverage; full slice remains open); unit `arena.guard_dodge_visual_profiles_v1` adds four-species guard/dodge presentation with hash-isolation smoke and eight reviewed OpenGL captures; remaining section 12 states still pending.; unit `arena.species_heavy_attack_visuals_v1` differentiates heavy anticipation/impact/recovery by species, validated in both teams without simulation-hash changes; it reuses basic-attack strips, and full section 12 remains pending.; `arena.species_airborne_visuals_v1` adds species-specific player jump/fall/landing poses with reachable-height captures; dedicated strips, rival jump and remaining section 12 states are pending."
     },
     {
       "id": "arena.class_signature_mechanics",
@@ -762,7 +765,8 @@
         ".agent/checkpoints/0049-casual-free-local-rulesets.md"
       ],
       "acceptance": "Implement a distinct Arena Casual that uses actual level/equipment strata to form reproducible power/experience bands and a distinct Arena Free that uses unnormalized persisted progression/equipment and presents a clear warning before entry. Keep Competitive fully normalized; preserve the public tournament; verify legal transitions, correct inputs/no rewards, visible warning, profile persistence policy and mode-specific state hashes with focused smokes and full regression suite.",
-      "evidence": "PARTIAL: .agent/evidence/arena-rulesets-local-v1.md/json and tests/arena_ruleset_smoke.gd verify local level-based Casual/Free behavior; equipment strata and balance-lab verification remain pending, so status stays in_progress."
+      "evidence": "PARTIAL: `.agent/evidence/arena-pve-balance-analysis-v3.md` records 1,512 Casual/Free AI-only matches across unnormalized progression/equipment. After runtime parity correction, v3 reports 804 blue / 708 red wins and same-side winners in 156/756 mirrored pairs. The focused Casual trace confirms hitstun parity; follow-up gameplay experiments regressed `ai_only_smoke` and were reverted. This does not establish human/global balance or complete legal transitions/profile persistence policy/full regression; keep parent and GATE-08 open.",
+      "verification": "PASS for measured diagnostic only: v3 completed 1,512/1,512, zero timeouts in 178.903528 s; report hash and stratification recorded. The exact arena source SHA remains the v3 input SHA after reverting exploratory gameplay edits. Focused parity regressions passed before the reverted experiment. `make test` deferred due preserved PID 273373; parent acceptance and GATE-08 remain open."
     },
     {
       "id": "arena.combat_agent_styles_v1",
@@ -1849,7 +1853,10 @@
         "scripts/main_menu.gd"
       ],
       "acceptance": "Satisfy every functional destination in PROJECT_SPEC.md section 34: continue, new world, quick/competitive arena, strategic RPG, minigames, collection, lab, multiplayer, community servers, settings, credits, support and quit. Do not expose inactive placeholder actions.",
-      "evidence": "Entry menu, minigame hub, and current-roster collection are implemented; remaining section 34 gaps are recorded in .agent/evidence/main-menu-entry-v1.md."
+      "evidence": [
+        "Entry menu, minigame hub, and current-roster collection are implemented; remaining section 34 gaps are recorded in .agent/evidence/main-menu-entry-v1.md.; visual layout/visibility verified in `.agent/evidence/main-menu-grid-smoke-v1.txt` and `.agent/evidence/main-menu-1280x720.png` (unit 0136); this does not close missing section 34 destinations.",
+        ".agent/checkpoints/community-server-directory-manual-v1.md"
+      ]
     },
     {
       "id": "phase1.minigames_hub_v1",
@@ -3067,6 +3074,947 @@
         ".agent/evidence/arena-rulesets-equipment-ai-only-regression-v1.txt"
       ],
       "verification": "PASS: arena_ruleset_smoke verifies persistent moon_shell loadout, rarity-band candidate choice, applied health/speed/defense effects, actual AI rival profile, equipment-sensitive/reproducible state hashes, Free warning and XP/profile/inventory persistence. combat_determinism_smoke, arena_smoke, competitive_borrowed_loadout_smoke, equipment_inventory_smoke and validate_content.py passed. Full make test deferred because preexisting PID 273373 remains active; global balance and GATE-08 remain open."
+    },
+    {
+      "id": "arena.pve_balance_matrix_diagnostic_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.competitive_casual_free_modes",
+        "equipment.inventory_store_v1"
+      ],
+      "files": [
+        "tools/run_arena_pve_balance_matrix.gd",
+        "tools/analyze_arena_pve_balance.py",
+        "Makefile",
+        "IMPLEMENTATION.md",
+        "PROGRESS.md",
+        "RESUME.md",
+        ".agent/evidence/arena-pve-balance-matrix-v1.json",
+        ".agent/evidence/arena-pve-balance-analysis-v1.md",
+        ".agent/evidence/arena-pve-balance-matrix-v1.md",
+        ".agent/checkpoints/0131-arena-pve-balance-matrix.md"
+      ],
+      "acceptance": "Add a reusable diagnostic over the real fixed-step arena using unnormalized Casual/Free growth and persistent equipment. Cover all six charms against an unequipped opponent, levels 1/31/61, six current species pairings, three representative AI style pairings, mirrored orientations, both local rulesets, deterministic digest, input hashes, timing, and stratified analysis. Keep global/human balance and GATE-08 open.",
+      "evidence": [
+        ".agent/evidence/arena-pve-balance-matrix-v1.md",
+        ".agent/evidence/arena-pve-balance-matrix-v1.json",
+        ".agent/evidence/arena-pve-balance-analysis-v1.md",
+        ".agent/evidence/arena-pve-balance-matrix-smoke-v1.json",
+        ".agent/evidence/arena-pve-balance-matrix-smoke-repeat-v1.json",
+        ".agent/evidence/ai-mirror-divergence-current-v1.json"
+      ],
+      "verification": "PASS: 1,512/1,512 completed, zero timeouts in 174.84 s; 8-match smoke repeated with identical digest; input hashes and paired analysis recorded; git diff --check PASS. Mirror audit found same-side winner in 208/756 pairs (27.5%) with style-pair variation; reused current mirror tracer: three aggressive/aggressive base pairs started canonically equivalent, first diverged at ticks 24/25 in special/status state, and all ended red wins; PVE-specific cause remains unproven. Full suite deferred due preserved PID 273373; no balance or gate approval."
+    },
+    {
+      "id": "arena.ai_mirror_side_bias_runtime_fix_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.ai_mirror_matrix_diagnostic",
+        "arena.pve_balance_matrix_diagnostic_v1"
+      ],
+      "files": [
+        "scripts/arena.gd",
+        "tools/trace_ai_mirror_divergence.gd",
+        "IMPLEMENTATION.md",
+        "PROGRESS.md",
+        "RESUME.md",
+        ".agent/state.json",
+        ".agent/evidence/arena-ai-side-bias-fix-v1.md",
+        ".agent/evidence/arena-pve-balance-matrix-v2.json",
+        ".agent/evidence/arena-pve-balance-analysis-v2.md",
+        ".agent/evidence/arena-pve-mirror-trace-casual-v5.json"
+      ],
+      "acceptance": "Trace mirrored AI-only Casual/Free runs with configurable creature, style, level, equipment and seed; compare per-creature decisions/state; correct identified side-specific attack scheduling, attack movement and simultaneous hit order; verify focused combat regressions and repeat the full 1512-match diagnostic. Keep unresolved divergence, human/global balance and GATE-08 explicit.",
+      "evidence": [
+        ".agent/evidence/arena-ai-side-bias-fix-v1.md",
+        ".agent/evidence/arena-pve-balance-analysis-v2.md",
+        ".agent/evidence/arena-pve-mirror-trace-casual-v5.json",
+        ".agent/evidence/arena-pve-side-fix-ai-only-smoke-v2.txt",
+        ".agent/evidence/arena-pve-side-fix-determinism-smoke-v2.txt",
+        ".agent/evidence/arena-pve-side-fix-ruleset-smoke-v2.txt",
+        ".agent/evidence/arena-pve-side-fix-competitive-smoke-v2.txt",
+        ".agent/evidence/arena-pve-side-fix-arena-smoke-v2.txt"
+      ],
+      "verification": "PASS: focused smoke checks and 1512/1512 Casual/Free AI matrix; red-side share moved from 62.7% to 47.1%, same-side mirrored winner rate from 27.5% to 24.9%. The configured mirror trace still diverges in hitstun at tick 46. Diagnostic does not establish human/global balance or close GATE-08; full make test deferred because preexisting PID 273373 remains active."
+    },
+    {
+      "id": "arena.ai_mirror_combo_hitstun_parity_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.ai_mirror_side_bias_runtime_fix_v1",
+        "arena.pve_balance_matrix_diagnostic_v1"
+      ],
+      "files": [
+        "scripts/arena.gd",
+        "tools/trace_ai_mirror_divergence.gd",
+        "tools/analyze_arena_pve_balance.py",
+        "IMPLEMENTATION.md",
+        "PROGRESS.md",
+        "RESUME.md",
+        ".agent/state.json",
+        ".agent/evidence/arena-ai-hitstun-parity-v1.md",
+        ".agent/evidence/arena-pve-mirror-trace-casual-v6.json",
+        ".agent/evidence/arena-pve-balance-matrix-v3.json",
+        ".agent/evidence/arena-pve-balance-analysis-v3.md"
+      ],
+      "acceptance": "Isolate and correct side-specific AI combo hitstun scaling; expose attack scale in mirrored state traces; confirm same initial conditions and hitstun parity; run focused regressions and repeat the full Casual/Free diagnostic; interpret side outcomes in the correct direction without changing product acceptance criteria or claiming human/global balance.",
+      "evidence": [
+        ".agent/evidence/arena-ai-hitstun-parity-v1.md",
+        ".agent/evidence/arena-pve-mirror-trace-casual-v6.json",
+        ".agent/evidence/arena-pve-balance-matrix-v3.json",
+        ".agent/evidence/arena-pve-balance-analysis-v3.md",
+        ".agent/evidence/arena-pve-hitstun-parity-ai-only-smoke-v1.txt",
+        ".agent/evidence/arena-pve-hitstun-parity-determinism-smoke-v1.txt",
+        ".agent/evidence/arena-pve-hitstun-parity-ruleset-smoke-v1.txt",
+        ".agent/evidence/arena-pve-hitstun-parity-arena-smoke-v1.txt"
+      ],
+      "verification": "PASS: combo hitstun parity confirmed in the configured trace; first residual divergence is position at tick 80. Four focused regressions passed. Matrix v3 completed 1512/1512 with zero timeouts in 178.903528 s, blue 804/red 708, same-side mirror winner 156/756. Diagnostic only; movement divergence, full arena acceptance and GATE-08 remain open; make test deferred due preexisting PID 273373."
+    },
+    {
+      "id": "arena.ai_mirror_followup_experiment_reverted_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.ai_mirror_side_bias_runtime_fix_v1",
+        "arena.ai_mirror_combo_hitstun_parity_v1"
+      ],
+      "files": [
+        "tools/trace_ai_mirror_divergence.gd",
+        "scripts/arena.gd",
+        "IMPLEMENTATION.md",
+        "PROGRESS.md",
+        "RESUME.md",
+        ".agent/state.json",
+        ".agent/evidence/arena-ai-mirror-followup-experiment-v1.md"
+      ],
+      "acceptance": "Evaluate narrowly scoped AI recovery/attack-state follow-ups against the existing AI-only smoke. If the bilateral damage criterion regresses, revert gameplay edits, retain reproducible failure evidence and restore the verified baseline; do not rerun a full matrix when gameplay SHA is unchanged.",
+      "evidence": [
+        ".agent/evidence/arena-ai-mirror-followup-experiment-v1.md",
+        ".agent/evidence/arena-pve-ai-mirror-followups-ai-only-smoke-v1.txt",
+        ".agent/evidence/arena-pve-hitstun-parity-ai-only-smoke-v1.txt",
+        ".agent/evidence/arena-pve-balance-matrix-v3.json"
+      ],
+      "verification": "PASS for the experiment/recovery procedure: regression was detected, gameplay changes were reverted, and the arena source SHA exactly matches the already measured v3 baseline. The experimental ai_only_smoke run itself FAILED and is recorded, not counted as a pass. No gate closure."
+    },
+    {
+      "id": "arena.combat_lab.current_source_100k_v2",
+      "status": "superseded_incomplete",
+      "depends_on": [
+        "arena.combat_lab"
+      ],
+      "files": [
+        "tools/run_ai_combat_benchmark.py",
+        "tools/run_ai_style_matrix.gd",
+        "scripts/arena.gd",
+        ".agent/evidence/ai-combat-benchmark-100k-v2-progress.json",
+        ".agent/evidence/ai-combat-benchmark-100k-v2.json",
+        ".agent/reports/ai-combat-benchmark-100k-v2.md"
+      ],
+      "acceptance": "Run at least 100,000 complete seeded AI-only duels and team combats against the current hashed arena/combat/content sources, with reproducible seed batches, completion/stall reporting, stratified class/element/fusion/equipment metrics, confidence intervals and anomaly review. Preserve historical v1 evidence and keep GATE-07 open until analysis and any justified reruns are complete.",
+      "evidence": [
+        ".agent/evidence/ai-combat-benchmark-100k-v2-progress.json",
+        ".agent/evidence/ai-combat-benchmark-100k-v2.json",
+        ".agent/reports/ai-combat-benchmark-100k-v2.md",
+        ".agent/reports/ai-combat-benchmark-v2-interim-anomaly-scan.md",
+        ".agent/evidence/ai-combat-benchmark-v2-seed-2056-timeout-v1.md"
+      ],
+      "verification": "INCOMPLETE: preserved 12,960/100,000 valid matches; seed 2056 stalled and was fixed later under changed combat-agent hash. Do not aggregate into newer source benchmark."
+    },
+    {
+      "id": "phase1.main_menu_visible_destinations_v1",
+      "status": "complete",
+      "depends_on": [
+        "phase1.main_menu_entry_v1"
+      ],
+      "files": [
+        "scripts/main_menu.gd",
+        "tests/main_menu_smoke.gd",
+        "tools/capture_main_menu.gd"
+      ],
+      "acceptance": "Show all fifteen active main-menu destinations without clipping at 1280×720 while preserving the collection entry; verify button geometry and inspect a real OpenGL capture.",
+      "evidence": [
+        ".agent/evidence/main-menu-grid-smoke-v1.txt",
+        ".agent/evidence/main-menu-grid-capture-gui-v1.txt",
+        ".agent/evidence/main-menu-1280x720.png",
+        ".agent/checkpoints/0136-main-menu-destination-layout.md"
+      ],
+      "verification": "PASS: focused main-menu smoke; two-column geometry and all fifteen menu button rectangles within JourneyMenu; 1280×720 OpenGL capture inspected. Full section 34 remains open."
+    },
+    {
+      "id": "arena.authored_attack_animation_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.authored_idle_animation",
+        "arena.species_locomotion_profiles"
+      ],
+      "files": [
+        "assets/art/animation_sources/ember-fox-bite-attack-strip-v1.png",
+        "assets/art/animation_sources/ember-fox-bite-attack-strip-v1.png.import",
+        "assets/art/animation-provenance.json",
+        "scripts/arena_attack_visuals.gd",
+        "scenes/arena.tscn",
+        "tests/arena_attack_visual_smoke.gd",
+        "tools/capture_ember_fox_bite_attack.gd",
+        "tools/validate_assets.py",
+        "Makefile"
+      ],
+      "acceptance": "Integrate a four-frame animal-authored Ember Fox bite animation into the real 2D arena presentation; map attack anticipation/launch/impact/recovery and restore idle, preserve other-species fallback, verify deterministic combat signature is unchanged, and inspect a real OpenGL attack capture. This scoped subunit does not complete all species/states or the arena visual gate.",
+      "evidence": [
+        ".agent/evidence/ember-fox-bite-strip-validation-v1.txt",
+        ".agent/evidence/ember-fox-bite-visual-smoke-v1.txt",
+        ".agent/evidence/ember-fox-bite-capture-v1.txt",
+        ".agent/evidence/arena-ember-fox-bite-impact-1280x720.png",
+        ".agent/checkpoints/0137-ember-fox-bite-animation.md"
+      ],
+      "verification": "PASS: official Godot PNG import; arena_attack_visual_smoke checks frames 0–3, return to idle, non-fox fallback, and unchanged _simulation_state_hash; OpenGL 1280x720 runtime attack capture inspected; validate_assets verifies genuine alpha and frame grid. Other species/states and GATE-08 remain open."
+    },
+    {
+      "id": "arena.authored_attack_animation_roster_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.authored_attack_animation_v1",
+        "arena.species_locomotion_profiles"
+      ],
+      "files": [
+        "assets/art/animation_sources/moss-badger-shoulder-ram-strip-v1.png",
+        "assets/art/animation_sources/moss-badger-shoulder-ram-strip-v1.png.import",
+        "assets/art/animation_sources/river-otter-water-tail-sweep-strip-v1.png",
+        "assets/art/animation_sources/river-otter-water-tail-sweep-strip-v1.png.import",
+        "assets/art/animation_sources/amber-beetle-horn-thrust-strip-v1.png",
+        "assets/art/animation_sources/amber-beetle-horn-thrust-strip-v1.png.import",
+        "assets/art/animation-provenance.json",
+        "scripts/arena_attack_visuals.gd",
+        "scenes/arena.tscn",
+        "tests/arena_attack_visual_smoke.gd",
+        "tools/capture_roster_species_attack_visuals.gd",
+        "tools/validate_assets.py",
+        "Makefile"
+      ],
+      "acceptance": "Integrate anatomy-specific four-frame basic attack strips for each of the four selectable base species in the actual 2D arena scene. Map anticipation/launch/impact/recovery on both primary sides, restore each species idle texture, preserve fallbacks, prove deterministic combat hash unchanged, validate genuine alpha/provenance and inspect OpenGL runtime captures.",
+      "evidence": [
+        ".agent/evidence/roster-attack-strips-import-v1.txt",
+        ".agent/evidence/arena-roster-attack-visual-smoke-v1.txt",
+        ".agent/evidence/roster-species-attack-capture-v1.txt",
+        ".agent/evidence/roster-attack-strip-validation-v1.txt",
+        ".agent/evidence/arena-ember_fox-attack-impact-1280x720.png",
+        ".agent/evidence/arena-moss_badger-attack-impact-1280x720.png",
+        ".agent/evidence/arena-river_otter-attack-impact-1280x720.png",
+        ".agent/evidence/arena-amber_beetle-attack-impact-1280x720.png",
+        ".agent/checkpoints/0138-roster-attack-animations.md"
+      ],
+      "verification": "PASS: official import for three new RGBA sheets; focused arena_attack_visual_smoke tests all four species × four frames, idle restore, rival selection and unchanged simulation hash; four real OpenGL impact captures inspected; validate_assets confirms 8 strips with true alpha, grids and provenance. Does not close the wider vertical slice or GATE-08."
+    },
+    {
+      "id": "network.remote_arena_endpoint_v1",
+      "status": "complete",
+      "depends_on": [
+        "network.authoritative_arena_client_scene_v1"
+      ],
+      "files": [
+        "scripts/network_client.gd",
+        "scripts/network_arena_scene.gd",
+        "tests/network_endpoint_policy_smoke.gd",
+        "Makefile",
+        "NETWORK_SPEC.md"
+      ],
+      "acceptance": "Accept explicit remote arena endpoints only over wss:// while restricting plaintext ws:// to loopback; reject malformed/credential-bearing URLs; preserve the local arena flow. External deployment/interoperability is explicitly outside this unit.",
+      "evidence": [
+        ".agent/evidence/network-arena-remote-endpoint-v1.md",
+        ".agent/checkpoints/0139-remote-arena-endpoint.md",
+        ".agent/logs/network-endpoint-policy-smoke.log"
+      ],
+      "verification": "PASS: network_endpoint_policy_smoke and three local network-arena smoke routes, including bundled packaged server. No remote endpoint contacted; full GATE-09 remains open."
+    },
+    {
+      "id": "arena.combat_lab.current_source_100k_v4",
+      "status": "complete",
+      "depends_on": [
+        "arena.combat_lab",
+        "arena.ai_adaptive_partial_boundary_v1"
+      ],
+      "files": [
+        "tools/run_ai_combat_benchmark.py",
+        "tools/run_ai_style_matrix.gd",
+        "scripts/arena.gd",
+        "scripts/combat_agent.gd",
+        ".agent/evidence/ai-combat-benchmark-100k-v4-progress.json",
+        "tools/analyze_ai_combat_benchmark_v4.py",
+        "Makefile"
+      ],
+      "acceptance": "Run at least 100,000 complete seeded AI-only duels and team combats against the currently hashed arena/combat/content sources, with reproducible seed batches, completion/stall reporting, stratified class/element/fusion/equipment metrics, confidence intervals and anomaly review. Keep GATE-07 open until analysis and justified reruns are complete.",
+      "evidence": [
+        ".agent/evidence/ai-combat-benchmark-100k-v4-progress.json",
+        ".agent/evidence/ai-style-matrix-seed2056-fixed-diagnostic.json",
+        ".agent/reports/ai-combat-benchmark-100k-v4.md",
+        ".agent/checkpoints/0141-adaptive-retreat-edge-stall.md",
+        ".agent/evidence/ai-style-matrix-replay-seed-2257.json",
+        "tools/analyze_ai_combat_benchmark_v4.py",
+        ".agent/evidence/ai-combat-benchmark-100k-v4-analysis.txt",
+        ".agent/checkpoints/0146-ai-combat-benchmark-v4-analysis.md"
+      ],
+      "verification": "PASS: manifesto v4 complete, 100,224/100,000 em 232 seeds contíguas (2026–2257), zero timeouts, 66,816 duelos e 33,408 combates de equipe. Os 11 hashes congelados coincidem; seed 2257 repetido com SHA-256 idêntico ao batch oficial. Relatório reproduzível gerado por make analyze-combat-100k-v4. Anomalias revisadas e causa ainda pendente; GATE-07 continua aberto, sem aprovação de balanceamento ou equilíbrio humano."
+    },
+    {
+      "id": "audio.scene_cue_manifest_coverage_v1",
+      "status": "complete",
+      "depends_on": [
+        "audio.full_catalog_v1",
+        "minigames.full_catalog"
+      ],
+      "files": [
+        "tools/generate_audio.py",
+        "assets/audio/manifest.json",
+        "tools/validate_audio_catalog.py",
+        "tests/audio_scene_cue_manifest_smoke.py"
+      ],
+      "acceptance": "Attach category/event/context metadata to static cues for all twelve minigame contexts and Rootback warning/impact; validate exact paths, SHA-256 and PCM format; preserve existing WAV bytes; keep broader GATE-15 acceptance open.",
+      "evidence": [
+        ".agent/checkpoints/audio-scene-cue-manifest-coverage-v1.md",
+        ".agent/evidence/audio-scene-cue-manifest-coverage-v1.txt"
+      ],
+      "verification": "PASS: 80 WAV hashes unchanged; validate_audio_catalog.py passes with 16 tracks, 32 SFX, 6 ambience loops, 12 minigame contexts, 2 Rootback cues; focused smoke passes. Structural coverage only; no listening/mix/playback approval."
+    },
+    {
+      "id": "phase1.community_server_directory_manual_v1",
+      "status": "complete",
+      "depends_on": [
+        "phase1.main_menu_entry_v1",
+        "phase1.main_menu_visible_destinations_v1",
+        "network.remote_arena_endpoint_v1"
+      ],
+      "files": [
+        "scripts/community_server_directory.gd",
+        "scripts/game_state.gd",
+        "scripts/main_menu.gd",
+        "scripts/network_arena_scene.gd",
+        "tests/community_server_directory_smoke.gd",
+        "tests/main_menu_smoke.gd",
+        "tests/scene_flow_smoke.gd",
+        "Makefile"
+      ],
+      "acceptance": "Expose a Community Servers menu route with a local persistent directory of manually entered endpoints, add/remove actions and a route to the online arena. Reuse URL policy (loopback ws or remote wss); pass the selected endpoint to the arena without auto-connecting. Verify persistence, invalid/duplicate rejection, menu geometry and return flow. This is not service discovery, matchmaking or completion of GATE-09.",
+      "evidence": [
+        ".agent/checkpoints/community-server-directory-manual-v1.md",
+        ".agent/evidence/community-server-directory-manual-v1.txt",
+        ".agent/logs/community-server-directory-smoke.log",
+        ".agent/logs/main-menu-smoke.log",
+        ".agent/logs/scene-flow-smoke.log"
+      ],
+      "verification": "PASS: directory unit validates loopback/wss persistence and rejects remote plaintext, embedded credentials and duplicates; menu smoke verifies save/remove, list bounds, URL handoff to a disconnected arena scene, and return; scene-flow smoke passes with Mosslight ambience restoration. No remote server contacted; the parent menu task and GATE-09 remain open."
+    },
+    {
+      "id": "network.public_room_discovery_v1",
+      "status": "complete",
+      "depends_on": [
+        "network.authoritative_arena_client_scene_v1",
+        "network.remote_arena_endpoint_v1"
+      ],
+      "files": [
+        "server/internal/protocol/frame.go",
+        "server/internal/lobby/server.go",
+        "scripts/network_protocol.gd",
+        "scripts/network_client.gd",
+        "scripts/network_arena_scene.gd",
+        "tests/network_protocol_smoke.gd",
+        "tests/network_lobby_smoke.gd",
+        "tests/network_arena_scene_smoke.gd",
+        "NETWORK_SPEC.md"
+      ],
+      "acceptance": "Preserve private room creation as the default; allow a host to opt into a public room; list no more than 16 deterministic joinable public rooms on the connected server; permit the scene to select and join one; hide private, full, and started rooms; retain the 1 KiB frame ceiling and local-only server binding.",
+      "evidence": [
+        ".agent/checkpoints/network-public-room-discovery-v1.md",
+        ".agent/evidence/network-public-room-discovery-v1.txt",
+        ".agent/logs/network-lobby-smoke.log",
+        ".agent/evidence/network-arena-scene-smoke-v1.txt",
+        ".agent/evidence/network-arena-packaged-client-smoke.txt"
+      ],
+      "verification": "PASS: focused Go protocol/lobby tests; Godot protocol smoke; two-client lobby smoke confirms public room discovery, private room exclusion, joining and shared authoritative result; make network-arena-smoke passes scene/UI integration and packaged Linux server. Initial broad lobby run had one contention timeout; later lobby suite passed. No remote endpoint contacted; GATE-09 remains open."
+    },
+    {
+      "id": "network.active_arena_reconnect_v1",
+      "status": "complete",
+      "depends_on": [
+        "network.authoritative_arena_client_scene_v1",
+        "network.public_room_discovery_v1",
+        "network.remote_arena_endpoint_v1"
+      ],
+      "files": [
+        "server/internal/simulation/arena/game.go",
+        "server/internal/simulation/arena/game_test.go",
+        "server/internal/protocol/frame.go",
+        "scripts/network_protocol.gd",
+        "scripts/network_client.gd",
+        "scripts/network_arena_scene.gd",
+        "server/internal/lobby/server.go",
+        "server/internal/lobby/server_test.go",
+        "tests/network_protocol_smoke.gd",
+        "tests/network_arena_client_smoke.gd",
+        "tests/network_arena_scene_smoke.gd",
+        "NETWORK_SPEC.md"
+      ],
+      "acceptance": "Issue per-slot reconnect tokens at arena start; pause active ticks on disconnect for a bounded 30-second window; allow the returning player to reclaim the same fighter slot and deterministic input sequence; notify the remaining peer; rotate one-time tokens; abort and reject resume after expiry. Add Godot scene/client integration and reproducible Go/Godot tests without claiming GATE-09.",
+      "evidence": [
+        ".agent/checkpoints/network-active-match-reconnect-v1.md",
+        ".agent/evidence/network-active-match-reconnect-v1.txt",
+        ".agent/evidence/network-arena-client-smoke-v1.txt",
+        ".agent/evidence/network-arena-scene-smoke-v1.txt",
+        ".agent/evidence/network-arena-packaged-client-smoke.txt"
+      ],
+      "verification": "PASS: Go arena/protocol/lobby tests cover session rebinding, frozen state, slot/input sequence continuity, token rotation/replay rejection and grace expiry/abort. Godot 4.6.1 protocol/client/two-scene smokes pass against temporary lobby and bundled Linux server. Windows server was rebuilt but not runtime-tested; no remote deployment. Co-op reconnect and GATE-09 remain open."
+    },
+    {
+      "id": "network.active_coop_reconnect_v1",
+      "status": "complete",
+      "depends_on": [
+        "network.active_arena_reconnect_v1",
+        "network.authoritative_coop_slice_v1",
+        "network.reconnect_and_fault_harness_v1"
+      ],
+      "files": [
+        "server/internal/simulation/cooperative/game.go",
+        "server/internal/lobby/server.go",
+        "server/internal/lobby/server_test.go",
+        "server/internal/protocol/frame.go",
+        "server/internal/protocol/frame_test.go",
+        "scripts/network_protocol.gd",
+        "scripts/network_client.gd",
+        "scripts/network_coop_lab.gd",
+        "tests/network_protocol_smoke.gd",
+        "tests/network_lobby_smoke.gd",
+        "tests/network_coop_lab_smoke.gd",
+        "NETWORK_SPEC.md",
+        "Makefile",
+        "server/packaged/linux-amd64/anima-wilds-lobby.bin",
+        "server/packaged/windows-amd64/anima-wilds-lobby.exe"
+      ],
+      "acceptance": "Retomar co-op AW v2 em andamento após desconexão dentro de janela de 30 s; congelar a simulação, preservar slot/estado/sequência de input, rotacionar token de uso único, sincronizar snapshot ao peer, abortar na expiração e preservar recuperação terminal. Validar protocolos Go/Godot, dois clientes Godot e binário Linux empacotado sem declarar GATE-09.",
+      "evidence": [
+        ".agent/checkpoints/network-coop-active-reconnect-v1.md",
+        ".agent/evidence/network-coop-active-reconnect-v1.txt",
+        ".agent/logs/network-lobby-smoke.log"
+      ],
+      "verification": "PASS: Go protocol/cooperative suites and focused lobby tests; ten repetitions of active reconnect and existing fault-recovery tests; Godot protocol/lab smokes; two-client active co-op reconnect E2E and bundled Linux process lifecycle. Windows binary cross-compiled, not runtime-tested. Broad lobby run once timed out in unrelated arena input wait under benchmark contention; focused co-op cases pass. GATE-09 remains open."
+    },
+    {
+      "id": "network.basic_fifo_matchmaking_v1",
+      "status": "complete",
+      "depends_on": [
+        "network.public_room_discovery_v1",
+        "network.active_arena_reconnect_v1",
+        "network.authoritative_arena_client_scene_v1"
+      ],
+      "files": [
+        "server/internal/protocol/frame.go",
+        "server/internal/protocol/frame_test.go",
+        "server/internal/lobby/server.go",
+        "server/internal/lobby/server_test.go",
+        "scripts/network_protocol.gd",
+        "scripts/network_client.gd",
+        "scripts/network_arena_scene.gd",
+        "tests/network_protocol_smoke.gd",
+        "tests/network_matchmaking_smoke.gd",
+        "tools/run_network_lobby_smoke.sh",
+        "Makefile",
+        "NETWORK_SPEC.md",
+        "server/packaged/linux-amd64/anima-wilds-lobby.bin",
+        "server/packaged/windows-amd64/anima-wilds-lobby.exe"
+      ],
+      "acceptance": "Implementar matchmaking FIFO básico para arena 1v1 no servidor conectado: entrada, confirmação de espera, pareamento em sala privada com host estável, cancelamento pré-pareamento e remoção de sessões desconectadas; integrar Quick Match na cena e iniciar a arena autoritativa. Verificar Go, repetição de casos, cliente Godot de duas cenas e servidor Linux empacotado. Não reivindicar matchmaking completo ou GATE-09.",
+      "evidence": [
+        ".agent/checkpoints/network-basic-fifo-matchmaking-v1.md",
+        ".agent/evidence/network-basic-fifo-matchmaking-v1.txt",
+        ".agent/logs/network-matchmaking-go-protocol.log",
+        ".agent/logs/network-matchmaking-go-lobby.log",
+        ".agent/logs/network-matchmaking-protocol-smoke.log",
+        ".agent/logs/network-matchmaking-scene-smoke.log",
+        ".agent/logs/network-matchmaking-packaged-server.log"
+      ],
+      "verification": "PASS: Go protocol; matchmaking pair/cancel/disconnect tests repeated 10 times; two Godot arena scenes run FIFO Quick Match, receive same private room/stable host, start authoritative AW v3 and converge on same-tick shared state; existing public-room/arena reconnect/co-op reconnect flows pass; bundled Linux lobby lifecycle passes. Windows binary cross-compiled only. Matchmaking is single-server FIFO; GATE-09 remains open."
+    },
+    {
+      "id": "network.arena_matchmaking_bot_fill_v1",
+      "status": "complete",
+      "depends_on": [
+        "network.basic_fifo_matchmaking_v1",
+        "network.authoritative_arena_lobby_integration_v1"
+      ],
+      "files": [
+        "server/internal/lobby/server.go",
+        "server/internal/lobby/server_test.go",
+        "NETWORK_SPEC.md",
+        "IMPLEMENTATION.md",
+        "PROGRESS.md",
+        "RESUME.md",
+        "ROADMAP.md",
+        "server/packaged/linux-amd64/anima-wilds-lobby.bin",
+        "server/packaged/windows-amd64/anima-wilds-lobby.exe"
+      ],
+      "acceptance": "Após 15 s sem par humano, preencher apenas a cabeça elegível da fila FIFO com sala privada AW v3 1v1; iniciar automaticamente o slot humano 0 e dirigir slot bot 1 por QueueInput da simulação autoritativa; preservar cancelamento/desconexão/limites e não conceder progressão. Evidenciar testes Go, matchmaking E2E Godot e pacotes locais sem declarar GATE-09.",
+      "evidence": [
+        ".agent/checkpoints/network-arena-bot-fill-v1.md",
+        ".agent/evidence/network-arena-bot-fill-v1.txt",
+        ".agent/logs/network-matchmaking-smoke.log",
+        ".agent/logs/local-lobby-server-smoke.log",
+        ".agent/logs/network-bot-fill-protocol-focused.log",
+        ".agent/logs/network-bot-fill-lobby-focused.log"
+      ],
+      "verification": "PASS: protocol Go; lobby focado; TestMatchmaking repetido 10× com bot fill, cancelamento e FIFO; E2E Godot de duas cenas; Go server Linux/Windows builds; Godot import; smoke de ciclo de vida do servidor Linux empacotado; git diff --check. O delay padrão de 15 s é coberto com delay interno zero no teste; heurística não balanceada, Windows sem runtime, GATE-09 aberto."
+    },
+    {
+      "id": "network.live_arena_spectators_v1",
+      "status": "complete",
+      "depends_on": [
+        "network.authoritative_arena_lobby_integration_v1",
+        "network.active_arena_reconnect_v1"
+      ],
+      "files": [
+        "server/internal/protocol/frame.go",
+        "server/internal/protocol/frame_test.go",
+        "server/internal/lobby/server.go",
+        "server/internal/lobby/server_test.go",
+        "scripts/network_protocol.gd",
+        "scripts/network_client.gd",
+        "scripts/network_arena_scene.gd",
+        "tests/network_protocol_smoke.gd",
+        "tests/network_spectator_smoke.gd",
+        "Makefile",
+        "NETWORK_SPEC.md",
+        "server/packaged/linux-amd64/anima-wilds-lobby.bin",
+        "server/packaged/windows-amd64/anima-wilds-lobby.exe"
+      ],
+      "acceptance": "Permitir que até seis clientes assistam a uma arena AW v3 ativa por room ID; entregar snapshot inicial/contínuo, aviso de pause/reconnect e resultado terminal; manter espectadores fora dos slots/input IDs, rejeitar seus inputs e não pausar/abortar a partida ao desconectarem. Integrar Watch read-only no cliente e provar convergência com jogadores por Go e Godot sem reivindicar GATE-09.",
+      "evidence": [
+        ".agent/checkpoints/network-live-arena-spectators-v1.md",
+        ".agent/evidence/network-live-arena-spectators-v1.txt",
+        ".agent/logs/network-spectator-smoke.log",
+        ".agent/logs/network-spectator-protocol-smoke.log",
+        ".agent/logs/network-lobby-smoke.log",
+        ".agent/evidence/network-arena-client-smoke-v1.txt",
+        ".agent/evidence/network-arena-scene-smoke-v1.txt",
+        ".agent/evidence/network-arena-packaged-client-smoke.txt",
+        ".agent/logs/local-lobby-server-smoke.log"
+      ],
+      "verification": "PASS: `make network-spectator-smoke` (protocol + two Go spectator tests ×10 + three-scene Godot E2E); `make network-protocol-smoke`; Linux/Windows server builds; Godot import and bundled Linux lifecycle; `tools/run_network_arena_smoke.sh` (client, reconnect scene, packaged Linux server); `git diff --check`. Only active AW v3 1v1 on connected server. Windows cross-compile only; GATE-09 remains IN_PROGRESS."
+    },
+    {
+      "id": "network.online_arena_replay_v1",
+      "status": "complete",
+      "depends_on": [
+        "network.authoritative_arena_lobby_integration_v1",
+        "network.active_arena_reconnect_v1",
+        "network.live_arena_spectators_v1"
+      ],
+      "files": [
+        "server/internal/simulation/arena/game.go",
+        "server/internal/simulation/arena/game_test.go",
+        "server/internal/protocol/frame.go",
+        "server/internal/protocol/frame_test.go",
+        "server/internal/lobby/server.go",
+        "server/internal/lobby/server_test.go",
+        "scripts/network_protocol.gd",
+        "scripts/network_client.gd",
+        "scripts/network_arena_scene.gd",
+        "tests/network_protocol_smoke.gd",
+        "tests/network_replay_playback_smoke.gd",
+        "tests/network_replay_download_smoke.gd",
+        "tests/network_replay_client_probe.gd",
+        "tools/run_network_lobby_smoke.sh",
+        "Makefile",
+        "NETWORK_SPEC.md",
+        "ACCEPTANCE_CRITERIA.md",
+        "IMPLEMENTATION.md",
+        "PROGRESS.md",
+        "RESUME.md",
+        "ROADMAP.md"
+      ],
+      "acceptance": "Expor replay terminal AW v3 1v1 apenas após reexecução autoritativa equivalente; permitir a membros transferir manifesto, snapshots 10 Hz e comandos em páginas dinâmicas ≤1 KiB; integrar cliente Godot para consumo ordenado, playback visual, seek, velocidades e export JSON; manter salas/replays voláteis e GATE-09 aberto.",
+      "evidence": [
+        ".agent/checkpoints/network-online-arena-replay-v1.md",
+        ".agent/evidence/network-online-arena-replay-v1.txt",
+        ".agent/logs/network-replay-protocol-smoke.log",
+        ".agent/logs/network-replay-playback-smoke.log",
+        ".agent/logs/network-lobby-smoke.log"
+      ],
+      "verification": "PASS: `make network-replay-smoke` passed Go simulation/protocol/lobby wire E2E, strict Godot protocol, downloader pagination, playback/seek/JSON export, and real WebSocket E2E with two Godot NetworkClients against the Go lobby through an authoritative terminal match. `network-arena-smoke` also passed after fixing version/kind collision; final result exactly-once test passed. Replay remains volatile, AW v3 1v1; GATE-09 remains IN_PROGRESS."
+    },
+    {
+      "id": "network.community_hosting_guide_v1",
+      "status": "complete",
+      "depends_on": [
+        "network.remote_arena_endpoint_v1",
+        "phase1.community_server_directory_manual_v1",
+        "network.authoritative_arena_client_scene_v1"
+      ],
+      "files": [
+        "NETWORK_HOSTING.md",
+        "NETWORK_SPEC.md",
+        "IMPLEMENTATION.md",
+        "PROGRESS.md",
+        "RESUME.md",
+        "ROADMAP.md",
+        ".agent/checkpoints/community-hosting-guide-v1.md",
+        ".agent/evidence/community-hosting-guide-v1.txt"
+      ],
+      "acceptance": "Documentar operação de servidor comunitário usando o executável standalone, proxy TLS/WSS, health check e conexão pelo cliente; identificar limites e separar configuração descrita de hosting remoto não verificado, sem publicar servidor.",
+      "evidence": [
+        ".agent/checkpoints/community-hosting-guide-v1.md",
+        ".agent/evidence/community-hosting-guide-v1.txt",
+        ".agent/logs/local-lobby-server-smoke.log",
+        ".agent/logs/community-hosting-cli-smoke.log"
+      ],
+      "verification": "PASS: guia de configuração revisado, binário Linux empacotado passou lifecycle Godot, e execução direta com bind loopback explícito respondeu health 200. 8787 estava previamente ocupado, então o smoke direto usou porta livre. Nenhum DNS/TLS público/proxy/NAT ou runtime Windows testado; GATE-09 segue aberto."
+    },
+    {
+      "id": "network.online_team_arena_v1",
+      "status": "complete",
+      "depends_on": [
+        "network.team_arena_sim_v1",
+        "network.team_arena_protocol_envelope_v1",
+        "network.team_arena_godot_contract_v1",
+        "network.authoritative_arena_lobby_integration_v1",
+        "network.live_arena_spectators_v1",
+        "network.online_arena_replay_v1",
+        "network.team_arena_lobby_v1",
+        "network.team_arena_godot_scene_v1"
+      ],
+      "files": [
+        "server/internal/simulation/arena",
+        "server/internal/protocol",
+        "server/internal/lobby",
+        "scripts/network_client.gd",
+        "scripts/network_arena_scene.gd",
+        "tests",
+        "NETWORK_SPEC.md"
+      ],
+      "acceptance": "Deliver the first integrated online authoritative 2v2 with four connected clients, one stable owned fighter slot per client (0–1 team 0, 2–3 team 1), validated inputs, team KO/result, deterministic server-verified replay/hash, spectator snapshots and Godot presentation. Use explicit AW v4 while retaining AW v3 1v1; verify four-client Godot E2E plus Go contracts. This slice does not require v4 replay transfer; GATE-09 remains open.",
+      "evidence": [
+        ".agent/checkpoints/network-online-team-arena-v1.md",
+        ".agent/evidence/network-online-team-arena-v1.txt"
+      ],
+      "verification": "PASS for local integration: make network-team-arena-smoke (four Godot clients and four rendered arena scenes plus spectator), go test ./..., make network-arena-smoke (AW v3 and packaged Linux runtime), make local-lobby-server-smoke, Godot editor import. Limits: server-verified replay has no v4 download/playback; fixed roster; no remote host; Windows cross-compile only. GATE-09 remains open."
+    },
+    {
+      "id": "network.team_arena_sim_v1",
+      "status": "complete",
+      "depends_on": [
+        "network.authoritative_arena_lobby_integration_v1"
+      ],
+      "files": [
+        "server/internal/simulation/arena/team.go",
+        "server/internal/simulation/arena/team_test.go"
+      ],
+      "acceptance": "Add an isolated deterministic AW team arena ruleset for four human-controlled session slots, 0-1 vs 2-3; validate session ownership and sequenced inputs; resolve simultaneous combat and team knockout; expose canonical state hash and replay reconstruction; retain AW v3 duel schema unchanged.",
+      "evidence": [
+        ".agent/checkpoints/network-team-arena-sim-v1.md",
+        ".agent/evidence/network-team-arena-sim-v1.txt",
+        ".agent/logs/network-team-arena-sim-go-test-v1.log"
+      ],
+      "verification": "PASS: Go arena package test covers four stable slots, per-session ownership and one input per tick, invalid ownership/slot rejection, deterministic replay hash, and simultaneous team knockout. This is simulation foundation only; no lobby, client, wire protocol, spectators/replay transfer, or online E2E."
+    },
+    {
+      "id": "network.team_arena_protocol_envelope_v1",
+      "status": "complete",
+      "depends_on": [
+        "network.team_arena_sim_v1"
+      ],
+      "files": [
+        "server/internal/protocol/frame.go",
+        "server/internal/protocol/frame_test.go",
+        "NETWORK_SPEC.md"
+      ],
+      "acceptance": "Reserve a new versioned binary-frame namespace for the additive team ruleset without changing accepted AW v1/v2/v3 frame-kind pairs; specify the reserved kinds and accurately mark unimplemented payload/client behavior.",
+      "evidence": [
+        ".agent/checkpoints/network-team-arena-protocol-v1.md",
+        ".agent/evidence/network-team-arena-protocol-v1.txt",
+        ".agent/logs/network-team-arena-contract-go-test-v1.log"
+      ],
+      "verification": "PASS: Go frame tests cover AW v4 lower/upper kind boundary roundtrip, reject out-of-range or cross-version kinds, and preserve all prior protocol tests. NETWORK_SPEC.md labels payload/client handling as not implemented."
+    },
+    {
+      "id": "network.team_arena_godot_contract_v1",
+      "status": "complete",
+      "depends_on": [
+        "network.team_arena_protocol_envelope_v1"
+      ],
+      "files": [
+        "scripts/network_protocol.gd",
+        "scripts/network_client.gd",
+        "tests/network_protocol_smoke.gd",
+        "NETWORK_SPEC.md"
+      ],
+      "acceptance": "Add AW v4 Godot frame support and strict four-slot team payload validation for start/input/snapshot/result/reconnect/error; expose typed NetworkClient APIs and preserve v1/v2/v3 contract behavior. Verify focused Godot protocol smoke.",
+      "evidence": [
+        ".agent/checkpoints/network-team-arena-godot-contract-v1.md",
+        ".agent/evidence/network-team-arena-godot-contract-v1.txt",
+        ".agent/logs/network-team-arena-godot-contract-v1.log"
+      ],
+      "verification": "PASS: network-protocol-smoke loads NetworkClient and covers AW v1-v4 frame acceptance, team slot/team consistency, exact schemas, invalid team mismatch, and typed API preconditions. No lobby interoperability claim."
+    },
+    {
+      "id": "network.team_arena_lobby_v1",
+      "status": "complete",
+      "depends_on": [
+        "network.team_arena_sim_v1",
+        "network.team_arena_protocol_envelope_v1"
+      ],
+      "files": [
+        "server/internal/lobby/server.go",
+        "server/internal/lobby/server_test.go",
+        "server/internal/protocol/arena.go",
+        "server/internal/protocol/arena_test.go"
+      ],
+      "acceptance": "Route AW v4 host start/input/tick/snapshot/result for four sessions, preserve AW v3 behavior, support slot reconnect and AW v1 spectators, verify terminal deterministic replay, and enforce compact snapshots within 1 KiB.",
+      "evidence": [
+        ".agent/checkpoints/network-online-team-arena-v1.md",
+        ".agent/evidence/network-online-team-arena-v1.txt",
+        ".agent/logs/network-team-arena-go-full-suite-v1.log"
+      ],
+      "verification": "PASS: Go full suite; four-client lobby test; reconnect restores assigned slot; spectator gets live state; terminal replay is reproduced and hash checked; wire snapshot bounded to 1 KiB."
+    },
+    {
+      "id": "network.team_arena_godot_scene_v1",
+      "status": "complete",
+      "depends_on": [
+        "network.team_arena_godot_contract_v1",
+        "network.team_arena_lobby_v1"
+      ],
+      "files": [
+        "scripts/network_client.gd",
+        "scripts/network_arena_scene.gd",
+        "scripts/network_arena_visual.gd",
+        "tests/network_team_arena_smoke.gd",
+        "tests/network_team_arena_scene_smoke.gd",
+        "Makefile"
+      ],
+      "acceptance": "Present integrated AW v4 2v2 flow in four live Godot clients, render each of four animal fighters, expose host start/control/reconnect and spectator flow, and verify terminal state convergence while retaining AW v3 client/scene.",
+      "evidence": [
+        ".agent/checkpoints/network-online-team-arena-v1.md",
+        ".agent/evidence/network-online-team-arena-v1.txt",
+        ".agent/logs/network-team-arena-godot-smoke.log",
+        ".agent/logs/network-team-arena-scene-smoke.log"
+      ],
+      "verification": "PASS: aggregate team smoke ran four Godot NetworkClients and four arena scenes plus a spectator scene to terminal; host 2v2 control, per-slot ownership, rendered animal fighters and terminal hash convergence verified. AW v3 regression passed separately."
+    },
+    {
+      "id": "arena.authored_special_attack_animation_roster_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.authored_attack_animation_roster_v1",
+        "arena.special_cast_phases"
+      ],
+      "files": [
+        "assets/art/animation_sources/*special-strip-v1.png",
+        "assets/art/animation-provenance.json",
+        "scripts/arena_attack_visuals.gd",
+        "tests/arena_special_visual_smoke.gd",
+        "tools/capture_roster_species_special_visuals.gd",
+        "Makefile"
+      ],
+      "acceptance": "Produce four transparent, distinct species-specific special attack strips for the four base animals; integrate into charge/release/impact/recovery presentation for player and rival without mutating combat simulation; validate frame grid/alpha/provenance and inspect runtime captures.",
+      "evidence": [
+        ".agent/checkpoints/0142-authored-special-attack-roster.md",
+        ".agent/evidence/arena-authored-special-attack-roster-v1.txt",
+        ".agent/logs/arena-special-visual-smoke.log",
+        ".agent/logs/arena-special-visual-capture.log",
+        ".agent/logs/arena-attack-visual-smoke.log"
+      ],
+      "verification": "PASS: special visual smoke covers four animals, four animation phases, player/rival selection, idle restore and unchanged combat hashes; four OpenGL impact captures were inspected; assets/provenance/hash validator passes. Does not complete global art/combat gates."
+    },
+    {
+      "id": "arena.authored_hit_reactions_roster_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.authored_attack_animation_roster_v1",
+        "arena.authored_special_attack_animation_roster_v1",
+        "arena.hitstop_knockdown_recovery"
+      ],
+      "files": [
+        "assets/art/animation_sources/*hit-reaction-strip-v1.png",
+        "assets/art/animation-provenance.json",
+        "scripts/arena_attack_visuals.gd",
+        "tests/arena_hit_reaction_visual_smoke.gd",
+        "tools/capture_roster_species_hit_reactions.gd",
+        "Makefile"
+      ],
+      "acceptance": "Produce four non-graphic, anatomy-specific 4×1 hit-reaction strips for the four base creatures; integrate a timed four-frame recoil and recovery sequence for player/rival with priority over active attack/special, restoring special or idle afterward without mutating combat state; validate alpha/grid/provenance and inspect runtime captures.",
+      "evidence": [
+        ".agent/checkpoints/0143-authored-hit-reactions-roster.md",
+        ".agent/evidence/arena-authored-hit-reactions-roster-v1.txt",
+        ".agent/logs/arena-hit-reaction-visual-smoke.log",
+        ".agent/logs/arena-hit-reaction-visual-capture.log",
+        ".agent/logs/arena-special-visual-smoke.log",
+        ".agent/logs/arena-attack-visual-smoke.log"
+      ],
+      "verification": "PASS: hit, special and attack visual smokes; four reviewed OpenGL hit captures; validator reports 16 runtime-integrated strips. No global art/combat gate approval."
+    },
+    {
+      "id": "phase1.main_menu_sound_controls_settings_v1",
+      "status": "complete",
+      "depends_on": [
+        "phase1.main_menu_entry_v1",
+        "arena.controls_remapping",
+        "audio.mixer_controls_v1"
+      ],
+      "files": [
+        "scripts/main_menu.gd",
+        "tests/main_menu_smoke.gd",
+        "Makefile",
+        ".agent/checkpoints/0144-main-menu-settings-controls.md",
+        ".agent/evidence/main-menu-settings-controls-v1.txt"
+      ],
+      "acceptance": "Expose a functional Settings route from the main menu with the independent sound mixer and every existing keyboard/gamepad remappable action; allow conflict-safe rebinding, cancellation, reset defaults, and return navigation. Verify in the full main-menu route smoke without changing user bindings.",
+      "evidence": [
+        ".agent/checkpoints/0144-main-menu-settings-controls.md",
+        ".agent/evidence/main-menu-settings-controls-v1.txt",
+        ".agent/logs/main-menu-smoke.log",
+        ".agent/logs/main-menu-settings-capture.log",
+        ".agent/evidence/main-menu-settings-entry-1280x720.png",
+        ".agent/evidence/main-menu-settings-1280x720.png",
+        ".agent/evidence/main-menu-controls-1280x720.png"
+      ],
+      "verification": "PASS: full main-menu smoke verifies Settings route, all remappable rows, Escape cancellation and working mixer; OpenGL captures of menu, hub and controls reviewed at 1280x720. User bindings were not reset."
+    },
+    {
+      "id": "quality.animation_roster_contact_sheet_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.four_species_idle_animations",
+        "arena.authored_attack_animation_roster_v1",
+        "arena.authored_special_attack_animation_roster_v1",
+        "arena.authored_hit_reactions_roster_v1"
+      ],
+      "files": [
+        "tools/build_animation_contact_sheet.py",
+        "Makefile",
+        ".agent/evidence/animation-roster-contact-sheet-v1.png",
+        ".agent/evidence/animation-roster-contact-sheet-v1.json"
+      ],
+      "acceptance": "Generate and review a deterministic species-by-state contact sheet for all runtime-integrated base-roster animation strips; record source/output hashes and report limits without implying full animation acceptance.",
+      "evidence": [
+        ".agent/checkpoints/0145-animation-roster-contact-sheet.md",
+        ".agent/evidence/animation-roster-contact-sheet-v1.txt"
+      ],
+      "verification": "PASS: exact 4×4 coverage enforced by generator; two consecutive outputs byte-identical; contact sheet reviewed. Scope is only four base species and four existing states."
+    },
+    {
+      "id": "arena.guard_dodge_visual_profiles_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.authored_hit_reactions_roster_v1",
+        "quality.animation_roster_contact_sheet_v1"
+      ],
+      "files": [
+        "scripts/arena_attack_visuals.gd",
+        "tests/arena_guard_dodge_visual_smoke.gd",
+        "tools/capture_guard_dodge_visuals.gd",
+        "Makefile"
+      ],
+      "acceptance": "Apply anatomy-specific guard and dodge presentation to all four base creatures without changing simulation state; exercise player and rival sprites, assert four distinct poses per state and side, and inspect reproducible OpenGL captures.",
+      "evidence": [
+        ".agent/checkpoints/0147-species-guard-dodge-poses.md",
+        ".agent/evidence/arena-guard-dodge-visual-profiles-v1.txt",
+        ".agent/logs/arena-guard-dodge-visual-smoke.log",
+        ".agent/logs/arena-guard-dodge-visual-capture.log",
+        ".agent/evidence/arena-ember_fox-guard-1280x720.png",
+        ".agent/evidence/arena-ember_fox-dodge-1280x720.png",
+        ".agent/evidence/arena-moss_badger-guard-1280x720.png",
+        ".agent/evidence/arena-moss_badger-dodge-1280x720.png",
+        ".agent/evidence/arena-river_otter-guard-1280x720.png",
+        ".agent/evidence/arena-river_otter-dodge-1280x720.png",
+        ".agent/evidence/arena-amber_beetle-guard-1280x720.png",
+        ".agent/evidence/arena-amber_beetle-dodge-1280x720.png"
+      ],
+      "verification": "PASS: focused smoke verifies four distinct guard and dodge profiles for Blue and Red and unchanged simulation hash; eight 1280x720 OpenGL captures generated and visually inspected. Presentation only; GATE-02/03/08 remain open."
+    },
+    {
+      "id": "arena.species_heavy_attack_visuals_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.authored_attack_animation_roster_v1",
+        "arena.guard_dodge_visual_profiles_v1"
+      ],
+      "files": [
+        "scripts/arena_attack_visuals.gd",
+        "tests/arena_heavy_attack_visual_smoke.gd",
+        "tools/capture_heavy_attack_visuals.gd",
+        "Makefile"
+      ],
+      "acceptance": "Add anatomy-specific heavy attack anticipation/impact/recovery overlays for four base creatures, distinct from light attacks on Blue and Red, with simulation-hash isolation and reviewed runtime captures. Reuse existing authored species attack strips and keep the lack of separate heavy strips explicit.",
+      "evidence": [
+        ".agent/checkpoints/0148-species-heavy-attack-poses.md",
+        ".agent/evidence/arena-heavy-attack-visuals-v1.txt",
+        ".agent/logs/arena-heavy-attack-visual-smoke.log",
+        ".agent/logs/arena-heavy-attack-visual-capture.log",
+        ".agent/evidence/arena-ember_fox-heavy-impact-1280x720.png",
+        ".agent/evidence/arena-moss_badger-heavy-impact-1280x720.png",
+        ".agent/evidence/arena-river_otter-heavy-impact-1280x720.png",
+        ".agent/evidence/arena-amber_beetle-heavy-impact-1280x720.png",
+        ".agent/logs/arena-attack-visual-smoke.log",
+        ".agent/logs/arena-special-visual-smoke.log",
+        ".agent/logs/arena-hit-reaction-visual-smoke.log",
+        ".agent/logs/arena-guard-dodge-visual-smoke.log"
+      ],
+      "verification": "PASS: heavy/light comparison for four species on Blue and Red, simulation-hash isolation, four reviewed 1280x720 OpenGL captures; regression smokes for guard/dodge, basic attack, special and hit reactions all pass. Heavy reuses existing species basic-attack strips; full section 12 and GATE-02/03/08 remain open."
+    },
+    {
+      "id": "arena.species_airborne_visuals_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.species_locomotion_profiles",
+        "arena.run_jump_counter"
+      ],
+      "files": [
+        "scripts/arena_attack_visuals.gd",
+        "tests/arena_airborne_visual_smoke.gd",
+        "tools/capture_airborne_visuals.gd",
+        "Makefile"
+      ],
+      "acceptance": "Add species-specific jump, fall and landing presentation for the player-controlled arena creature; prove four distinct profiles and unchanged simulation hash; capture within physically reachable jump height and inspect runtime evidence. Explicitly scope the current lack of rival jump action and lack of dedicated authored airborne strips.",
+      "evidence": [
+        ".agent/checkpoints/0149-species-airborne-poses.md",
+        ".agent/evidence/arena-airborne-visuals-v1.txt",
+        ".agent/logs/arena-airborne-visual-smoke.log",
+        ".agent/logs/arena-airborne-visual-capture.log",
+        ".agent/evidence/arena-ember_fox-jump-1280x720.png",
+        ".agent/evidence/arena-ember_fox-fall-1280x720.png",
+        ".agent/evidence/arena-ember_fox-landing-1280x720.png",
+        ".agent/evidence/arena-moss_badger-jump-1280x720.png",
+        ".agent/evidence/arena-moss_badger-fall-1280x720.png",
+        ".agent/evidence/arena-moss_badger-landing-1280x720.png",
+        ".agent/evidence/arena-river_otter-jump-1280x720.png",
+        ".agent/evidence/arena-river_otter-fall-1280x720.png",
+        ".agent/evidence/arena-river_otter-landing-1280x720.png",
+        ".agent/evidence/arena-amber_beetle-jump-1280x720.png",
+        ".agent/evidence/arena-amber_beetle-fall-1280x720.png",
+        ".agent/evidence/arena-amber_beetle-landing-1280x720.png",
+        ".agent/logs/arena-heavy-attack-visual-smoke.log",
+        ".agent/logs/arena-guard-dodge-visual-smoke.log",
+        ".agent/logs/arena-attack-visual-smoke.log",
+        ".agent/logs/arena-special-visual-smoke.log",
+        ".agent/logs/arena-hit-reaction-visual-smoke.log"
+      ],
+      "verification": "PASS: four distinct jump/fall/landing profiles use each species jump peak v²/(2g), tested at 85% peak and 20% fall height; hash isolation and twelve reviewed 1280x720 OpenGL captures. Focused animation regressions pass. Player-controlled arena only; no dedicated strips or rival jump; full section 12/GATE-02/03/08 remain open."
+    },
+    {
+      "id": "distribution.local_linux_debug_build_v1",
+      "status": "complete",
+      "depends_on": [
+        "foundation.godot_bootstrap"
+      ],
+      "files": [
+        "export_presets.cfg",
+        "Makefile",
+        "README.md",
+        "project.godot"
+      ],
+      "acceptance": "Export a local x86_64 Linux/X11 debug executable with embedded project resources, then prove the packaged runtime starts and runs both headless and graphical smoke windows; do not claim release/distribution or global game acceptance.",
+      "evidence": [
+        ".agent/checkpoints/0150-local-linux-debug-build.md",
+        ".agent/evidence/local-linux-debug-build-v1.txt",
+        ".agent/logs/export-linux-debug.log",
+        ".agent/logs/local-linux-debug-headless-smoke.log",
+        ".agent/logs/local-linux-debug-graphical-smoke.log"
+      ],
+      "verification": "PASS: make smoke-linux-debug exported and ran the x86_64 Linux/X11 debug binary for 120 frames headless and under Xvfb/OpenGL, both exit 0. SHA-256 5951cb5e6d4af8e0cebb634694e62cdb2eafb2f7fa3054dd62542afdcd670160; debug-only local artifact, no public distribution, Goal remains incomplete."
     }
   ]
 }

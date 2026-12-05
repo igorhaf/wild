@@ -1,0 +1,15 @@
+Anima Wilds — evidência de arena.authored_hit_reactions_roster_v1
+Data: 2026-12-05
+
+- make GODOT=/home/meada/.local/bin/godot arena-hit-reaction-visual-smoke — PASS. Quatro espécies, quatro quadros temporizados, prioridade sobre ataques/especiais, restauração, player/rival e invariância dos hashes de combate. Log: .agent/logs/arena-hit-reaction-visual-smoke.log.
+- make GODOT=/home/meada/.local/bin/godot arena-special-visual-smoke — PASS (regressão). Log: .agent/logs/arena-special-visual-smoke.log.
+- Godot 4.6.1 arena_attack_visual_smoke — PASS (regressão). Log: .agent/logs/arena-attack-visual-smoke.log.
+- make GODOT=/home/meada/.local/bin/godot capture-hit-reaction-visuals — PASS; capturas OpenGL revisadas: .agent/evidence/arena-ember_fox-hit-reaction-1280x720.png, .agent/evidence/arena-moss_badger-hit-reaction-1280x720.png, .agent/evidence/arena-river_otter-hit-reaction-1280x720.png, .agent/evidence/arena-amber_beetle-hit-reaction-1280x720.png.
+- python3 tools/validate_assets.py — PASS: 16 tiras runtime-integradas, hashes/proveniência/alpha/grid válidos.
+- git diff --check — PASS.
+
+Benchmark v4: 80.352/100.000 válidas (186 lotes, seeds 2026–2211), zero timeouts. Seed 2212 foi executado com 432/432, mas falhou no carregamento dos quatro PNG por import headless pendente; não foi agregado ao total. Erro registrado em failure_tail do manifesto. Retomada após make import mantém o mesmo manifesto e as 11 entradas hashadas congeladas, com hash revalidado. Nenhuma regra/simulador do benchmark foi modificada nesta unidade.
+
+Nenhum gate global aprovado; hit reactions de espécies evoluídas e roster integral continuam pendentes.
+
+Recuperação benchmark v4 pós-import: os 11 hashes congelados conferiram; retomada do manifesto existente completou seed 2212 (432/432, 63,4 s, report SHA-256 cd1e8c0f37149ccf003c74e5f266179b5100a86bdb9b7236563670e7ae5ad023). Seed 2213 também completou (64,842 s). Última leitura: 81.216/100.000 em 188 lotes, zero timeouts; runner contínuo ativo.

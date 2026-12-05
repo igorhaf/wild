@@ -32,14 +32,15 @@ func _process(delta: float) -> void:
 
 
 func apply_snapshot(snapshot: Dictionary, local_slot: int) -> void:
-	local_player_slot = local_slot if local_slot in [0, 1] else -1
-	if not _snapshot_has_two_fighters(snapshot):
+	var fighter_count := int(snapshot.get("fighters", []).size()) if snapshot.get("fighters", []) is Array else 0
+	local_player_slot = local_slot if local_slot >= 0 and local_slot < fighter_count else -1
+	if not _snapshot_has_supported_fighters(snapshot):
 		return
 	_load_roster()
 	var fighters: Array = snapshot.fighters
 	_ensure_fighter_views(fighters)
 	snapshot_tick = int(snapshot.get("tick", snapshot_tick))
-	for slot in 2:
+	for slot in fighters.size():
 		var fighter: Dictionary = fighters[slot]
 		var fighter_view: Dictionary = fighter_views[slot]
 		var root: Node2D = fighter_view.root
@@ -51,6 +52,7 @@ func apply_snapshot(snapshot: Dictionary, local_slot: int) -> void:
 		fighter_view["energy"] = int(fighter.get("energy", 0))
 		fighter_view["creature_id"] = str(fighter.get("creature_id", ""))
 		fighter_view["facing"] = facing
+		fighter_view["team"] = int(fighter.get("team", slot))
 		fighter_views[slot] = fighter_view
 	queue_redraw()
 
@@ -89,26 +91,26 @@ func _load_roster() -> void:
 		roster_by_id[creature_id] = fighter.duplicate(true)
 
 
-func _snapshot_has_two_fighters(snapshot: Dictionary) -> bool:
-	if not snapshot.has("fighters") or not snapshot.fighters is Array or snapshot.fighters.size() != 2:
+func _snapshot_has_supported_fighters(snapshot: Dictionary) -> bool:
+	if not snapshot.has("fighters") or not snapshot.fighters is Array or not [2, 4].has(snapshot.fighters.size()):
 		return false
-	for index in 2:
+	for index in snapshot.fighters.size():
 		if not snapshot.fighters[index] is Dictionary:
 			return false
 	return true
 
 
 func _ensure_fighter_views(fighters: Array) -> void:
-	if fighter_views.size() == 2:
+	if fighter_views.size() == fighters.size():
 		var unchanged := true
-		for slot in 2:
+		for slot in fighters.size():
 			if str(fighter_views[slot].creature_id) != str(fighters[slot].get("creature_id", "")):
 				unchanged = false
 				break
 		if unchanged:
 			return
 	clear_match()
-	for slot in 2:
+	for slot in fighters.size():
 		var data: Dictionary = fighters[slot]
 		var creature_id := str(data.get("creature_id", ""))
 		var profile: Dictionary = roster_by_id.get(creature_id, {})
@@ -138,6 +140,7 @@ func _ensure_fighter_views(fighters: Array) -> void:
 			"energy": int(data.get("energy", 100000)),
 			"facing": int(data.get("facing", 1)),
 			"slot": slot,
+			"team": int(data.get("team", slot)),
 		})
 
 
@@ -183,23 +186,24 @@ func _draw_fighter_bars() -> void:
 	for fighter_view in fighter_views:
 		var slot := int(fighter_view.slot)
 		var pos: Vector2 = fighter_view.root.position
-		var side := -1.0 if slot == 0 else 1.0
+		var team := int(fighter_view.get("team", slot))
+		var side := -1.0 if team == 0 else 1.0
 		var center := pos.x
-		var width := 70.0
+		var width := 70.0 if fighter_views.size() == 2 else 52.0
 		var left := center - width * 0.5
 		var hp_ratio := clampf(float(fighter_view.hp) / 100.0, 0.0, 1.0)
 		var energy_ratio := clampf(float(fighter_view.energy) / 100000.0, 0.0, 1.0)
 		var bar_y := pos.y - 120.0
 		draw_rect(Rect2(left - 2.0, bar_y - 2.0, width + 4.0, 8.0), Color("#091a16", 0.88))
 		draw_rect(Rect2(left, bar_y, width, 4.0), Color("#684c43"))
-		var hp_color := Color("#e58862") if slot == 1 else Color("#de966d")
+		var hp_color := Color("#87c98e") if team == 0 else Color("#e58862")
 		draw_rect(Rect2(left, bar_y, width * hp_ratio, 4.0), hp_color)
 		draw_rect(Rect2(left, bar_y + 6.0, width, 2.0), Color("#24372f"))
 		draw_rect(Rect2(left, bar_y + 6.0, width * energy_ratio, 2.0), Color("#d6c878"))
 		var title := str(fighter_view.title)
 		var font := ThemeDB.fallback_font
 		if font != null:
-			draw_string(font, Vector2(center - 78.0, bar_y - 5.0), title, HORIZONTAL_ALIGNMENT_CENTER, 156.0, 9, Color("#f2e6c5"))
+			draw_string(font, Vector2(center - width, bar_y - 5.0), title, HORIZONTAL_ALIGNMENT_CENTER, width * 2.0, 8 if fighter_views.size() == 4 else 9, Color("#f2e6c5"))
 		if slot == local_player_slot:
 			var halo_color := Color("#8ee2bc", 0.72)
 			draw_arc(Vector2(center, pos.y - 4.0), 36.0, 0.0, TAU, 32, halo_color, 1.5, true)

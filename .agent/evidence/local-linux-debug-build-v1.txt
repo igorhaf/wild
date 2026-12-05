@@ -1,0 +1,13 @@
+status=PASS
+preset=Linux/X11 (Godot 4.6.1 stable, debug, x86_64, embedded PCK)
+export_command=make smoke-linux-debug
+artifact=build/anima-wilds-linux-debug.x86_64
+artifact_bytes=101575856
+artifact_sha256=5951cb5e6d4af8e0cebb634694e62cdb2eafb2f7fa3054dd62542afdcd670160
+export_log=.agent/logs/export-linux-debug.log
+headless_runtime_smoke=.agent/logs/local-linux-debug-headless-smoke.log (120 frames, exit 0)
+graphical_runtime_smoke=.agent/logs/local-linux-debug-graphical-smoke.log (Xvfb/OpenGL, 120 frames, exit 0)
+graphical_warnings=non-fatal XCreateIC/VSync warnings and ObjectDB shutdown leak warning; no SCRIPT ERROR, Parse Error or ERROR
+project_testable=true; exported executable opens the main scene and runs
+release_or_1_0=false
+external_distribution=false

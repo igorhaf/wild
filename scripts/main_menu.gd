@@ -7,6 +7,8 @@ const RPG_SCENE := "res://scenes/rpg_battle.tscn"
 const GROUND_RACE_SCENE := "res://scenes/minigames/ground_race.tscn"
 const MINIGAMES_HUB_SCENE := "res://scenes/minigames_hub.tscn"
 const CREATURE_COLLECTION_SCENE := "res://scenes/creature_collection.tscn"
+const COMMUNITY_SERVERS_SCENE := "res://scenes/network_arena.tscn"
+const CommunityServerDirectoryScript = preload("res://scripts/community_server_directory.gd")
 const BACKGROUND_TEXTURE := "res://assets/backgrounds/mosslight-grove-background.png"
 const CREATURES := [
 	{"name":"Ember Fox", "texture":"res://assets/creatures/ember_fox.png"},
@@ -20,6 +22,9 @@ var info_overlay: Control
 var feedback_input: TextEdit
 var feedback_status: Label
 var last_feedback_path := ""
+var community_server_directory_path := CommunityServerDirectoryScript.DEFAULT_PATH
+var community_server_directory
+var remap_action_pending := ""
 
 
 func _ready() -> void:
@@ -69,24 +74,27 @@ func _build_menu() -> void:
 	menu_card.size = Vector2(330.0, 250.0)
 	menu_card.add_theme_stylebox_override("panel", _make_panel_style(Color(0.025, 0.09, 0.075, 0.92), Color("#a1c292")))
 	add_child(menu_card)
-	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 0)
-	menu_card.add_child(column)
-	_add_menu_button(column, "Continue", "continue", "ContinueButton")
-	_add_menu_button(column, "New World", "new_world", "NewWorldButton")
-	_add_menu_button(column, "Quick Arena", "arena", "ArenaButton")
-	_add_menu_button(column, "Competitive Arena", "competitive_arena", "CompetitiveArenaButton")
-	_add_menu_button(column, "Combat Lab", "combat_lab", "CombatLabButton")
-	_add_menu_button(column, "Multiplayer · Local Co-op", "multiplayer", "MultiplayerButton")
-	_add_menu_button(column, "Network Co-op Lab · Local", "network_coop_lab", "NetworkCoopLabButton")
-	_add_menu_button(column, "Network Arena · Local", "network_arena", "NetworkArenaButton")
-	_add_menu_button(column, "Tactical RPG  ·  4×4", "rpg", "RpgButton")
-	_add_menu_button(column, "Ground Race", "race", "GroundRaceButton")
-	_add_menu_button(column, "Mini-games  ·  12 trails", "minigames", "MinigamesButton")
-	_add_menu_button(column, "Credits", "credits", "CreditsButton")
-	_add_menu_button(column, "Support the project", "support", "SupportButton")
-	_add_menu_button(column, "Sound Settings  ·  F2", "audio", "AudioButton")
-	_add_menu_button(column, "Quit", "quit", "QuitButton")
+	var menu_grid := GridContainer.new()
+	menu_grid.columns = 2
+	menu_grid.add_theme_constant_override("h_separation", 4)
+	menu_grid.add_theme_constant_override("v_separation", 2)
+	menu_card.add_child(menu_grid)
+	_add_menu_button(menu_grid, "Continue", "continue", "ContinueButton")
+	_add_menu_button(menu_grid, "New World", "new_world", "NewWorldButton")
+	_add_menu_button(menu_grid, "Quick Arena", "arena", "ArenaButton")
+	_add_menu_button(menu_grid, "Competitive Arena", "competitive_arena", "CompetitiveArenaButton")
+	_add_menu_button(menu_grid, "Combat Lab", "combat_lab", "CombatLabButton")
+	_add_menu_button(menu_grid, "Multiplayer · Local Co-op", "multiplayer", "MultiplayerButton")
+	_add_menu_button(menu_grid, "Network Co-op Lab · Local", "network_coop_lab", "NetworkCoopLabButton")
+	_add_menu_button(menu_grid, "Network Arena · Local", "network_arena", "NetworkArenaButton")
+	_add_menu_button(menu_grid, "Community Servers", "community_servers", "CommunityServersButton")
+	_add_menu_button(menu_grid, "Tactical RPG  ·  4×4", "rpg", "RpgButton")
+	_add_menu_button(menu_grid, "Ground Race", "race", "GroundRaceButton")
+	_add_menu_button(menu_grid, "Mini-games  ·  12 trails", "minigames", "MinigamesButton")
+	_add_menu_button(menu_grid, "Credits", "credits", "CreditsButton")
+	_add_menu_button(menu_grid, "Support the project", "support", "SupportButton")
+	_add_menu_button(menu_grid, "Settings  ·  Sound + Controls", "settings", "SettingsButton")
+	_add_menu_button(menu_grid, "Quit", "quit", "QuitButton")
 	var world_session := get_node_or_null("/root/WorldSession")
 	buttons["continue"].disabled = world_session == null or not world_session.has_saved_world()
 	buttons["continue"].tooltip_text = "Continue your saved world" if not buttons["continue"].disabled else "Create a world to enable Continue"
@@ -143,11 +151,11 @@ func _build_menu() -> void:
 	add_child(collection_button)
 	buttons["collection"] = collection_button
 
-func _add_menu_button(parent: VBoxContainer, caption: String, action: String, node_name: String) -> void:
+func _add_menu_button(parent: Container, caption: String, action: String, node_name: String) -> void:
 	var button := Button.new()
 	button.name = node_name
 	button.text = caption
-	button.custom_minimum_size = Vector2(294.0, 15.5)
+	button.custom_minimum_size = Vector2(142.0, 15.5)
 	button.focus_mode = Control.FOCUS_ALL
 	button.add_theme_font_size_override("font_size", 9)
 	button.add_theme_color_override("font_color", Color("#f2eddc"))
@@ -206,6 +214,8 @@ func _on_menu_action(action: String) -> void:
 			get_tree().change_scene_to_file("res://scenes/network_coop_lab.tscn")
 		"network_arena":
 			get_tree().change_scene_to_file("res://scenes/network_arena.tscn")
+		"community_servers":
+			_open_community_servers()
 		"rpg":
 			get_tree().change_scene_to_file(RPG_SCENE)
 		"race":
@@ -218,8 +228,8 @@ func _on_menu_action(action: String) -> void:
 			_open_credits()
 		"support":
 			_open_support()
-		"audio":
-			get_node("/root/AudioSettings").toggle_panel()
+		"settings":
+			_open_settings()
 		"quit":
 			get_tree().quit()
 
@@ -276,6 +286,116 @@ func _start_new_world() -> void:
 		get_tree().change_scene_to_file(EXPLORATION_SCENE)
 
 
+func _open_community_servers() -> void:
+	_clear_info_overlay()
+	community_server_directory = CommunityServerDirectoryScript.new(community_server_directory_path)
+	var content := VBoxContainer.new()
+	content.add_theme_constant_override("separation", 5)
+	content.add_child(_dialog_title("COMMUNITY SERVERS"))
+	var explanation := Label.new()
+	explanation.text = "Save community server addresses on this computer. Use ws:// for loopback and wss:// for remote servers."
+	explanation.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	explanation.custom_minimum_size = Vector2(420.0, 32.0)
+	explanation.add_theme_color_override("font_color", Color("#d8e9cf"))
+	content.add_child(explanation)
+	var add_row := HBoxContainer.new()
+	add_row.add_theme_constant_override("separation", 6)
+	var address_input := LineEdit.new()
+	address_input.name = "CommunityServerAddress"
+	address_input.placeholder_text = "wss://server.example/ws"
+	address_input.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	add_row.add_child(address_input)
+	var save_button := _make_dialog_button("Save address", "CommunityServerSaveButton")
+	save_button.pressed.connect(_save_community_server.bind(address_input))
+	add_row.add_child(save_button)
+	content.add_child(add_row)
+	var status := Label.new()
+	status.name = "CommunityServerStatus"
+	status.add_theme_color_override("font_color", Color("#d8e9cf"))
+	content.add_child(status)
+	var server_scroll := ScrollContainer.new()
+	server_scroll.name = "CommunityServerList"
+	server_scroll.custom_minimum_size = Vector2(430.0, 126.0)
+	server_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var server_rows := VBoxContainer.new()
+	server_rows.name = "CommunityServerRows"
+	server_rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	server_scroll.add_child(server_rows)
+	content.add_child(server_scroll)
+	var close_button := _make_dialog_button("Back", "CloseCommunityServersButton")
+	close_button.pressed.connect(_clear_info_overlay)
+	content.add_child(close_button)
+	_show_info_overlay(content, "")
+	buttons["community_servers_save"] = save_button
+	buttons["community_servers_address"] = address_input
+	buttons["community_servers_status"] = status
+	buttons["community_servers_rows"] = server_rows
+	buttons["community_servers_close"] = close_button
+	_refresh_community_server_rows()
+
+
+func _save_community_server(address_input: LineEdit) -> void:
+	var result: Dictionary = community_server_directory.add_server(address_input.text)
+	var status: Label = buttons.get("community_servers_status")
+	if status != null:
+		status.text = "Address saved." if bool(result.get("ok", false)) else str(result.get("error", "Could not save address."))
+	if bool(result.get("ok", false)):
+		address_input.clear()
+		_refresh_community_server_rows()
+
+
+func _refresh_community_server_rows() -> void:
+	var rows: VBoxContainer = buttons.get("community_servers_rows")
+	if rows == null or not is_instance_valid(rows):
+		return
+	buttons.erase("community_servers_first_open")
+	buttons.erase("community_servers_first_remove")
+	for child in rows.get_children():
+		child.queue_free()
+	var entries: Array[Dictionary] = community_server_directory.entries()
+	if entries.is_empty():
+		var empty := Label.new()
+		empty.text = "No saved servers yet. Add a loopback or secure remote address above."
+		empty.add_theme_color_override("font_color", Color("#bed1b7"))
+		rows.add_child(empty)
+		return
+	for index in entries.size():
+		var server: Dictionary = entries[index]
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 5)
+		var address := Label.new()
+		address.text = str(server.url)
+		address.tooltip_text = address.text
+		address.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		address.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		address.add_theme_color_override("font_color", Color("#e8ebd5"))
+		row.add_child(address)
+		var use_button := _make_dialog_button("Open", "CommunityServerOpen%d" % index)
+		use_button.pressed.connect(_use_community_server.bind(str(server.url)))
+		row.add_child(use_button)
+		var remove_button := _make_dialog_button("Remove", "CommunityServerRemove%d" % index)
+		remove_button.pressed.connect(_remove_community_server.bind(index))
+		row.add_child(remove_button)
+		rows.add_child(row)
+		if index == 0:
+			buttons["community_servers_first_open"] = use_button
+			buttons["community_servers_first_remove"] = remove_button
+
+
+func _remove_community_server(index: int) -> void:
+	if community_server_directory.remove_server(index):
+		var status: Label = buttons.get("community_servers_status")
+		if status != null:
+			status.text = "Saved address removed."
+		_refresh_community_server_rows()
+
+
+func _use_community_server(url: String) -> void:
+	get_node("/root/GameState").pending_network_arena_url = url
+	_clear_info_overlay()
+	get_tree().change_scene_to_file(COMMUNITY_SERVERS_SCENE)
+
+
 func _open_credits() -> void:
 	_clear_info_overlay()
 	var copy := VBoxContainer.new()
@@ -288,6 +408,138 @@ func _open_credits() -> void:
 	details.add_theme_color_override("font_color", Color("#e8ebd5"))
 	copy.add_child(details)
 	_show_info_overlay(copy, "CloseCreditsButton")
+
+
+func _open_settings() -> void:
+	_clear_info_overlay()
+	var content := VBoxContainer.new()
+	content.add_theme_constant_override("separation", 8)
+	content.add_child(_dialog_title("SETTINGS"))
+	var description := Label.new()
+	description.text = "Adjust the sound mix or remap keyboard and gamepad controls. Bindings are saved locally."
+	description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	description.custom_minimum_size = Vector2(420.0, 32.0)
+	content.add_child(description)
+	var sound_button := _make_dialog_button("Sound mixer", "OpenSoundSettingsButton")
+	sound_button.pressed.connect(_open_sound_settings)
+	content.add_child(sound_button)
+	var controls_button := _make_dialog_button("Keyboard + gamepad controls", "OpenControlSettingsButton")
+	controls_button.pressed.connect(_open_control_settings)
+	content.add_child(controls_button)
+	_show_info_overlay(content, "CloseSettingsButton")
+	buttons["settings_sound"] = sound_button
+	buttons["settings_controls"] = controls_button
+
+
+func _open_sound_settings() -> void:
+	_clear_info_overlay()
+	get_node("/root/AudioSettings").toggle_panel()
+
+
+func _open_control_settings() -> void:
+	_clear_info_overlay()
+	remap_action_pending = ""
+	var content := VBoxContainer.new()
+	content.add_theme_constant_override("separation", 4)
+	content.add_child(_dialog_title("KEYBOARD + GAMEPAD"))
+	var controls_settings: Node = get_node("/root/ControlSettings")
+	var scroll := ScrollContainer.new()
+	scroll.name = "ControlSettingsScroll"
+	scroll.custom_minimum_size = Vector2(430.0, 190.0)
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	content.add_child(scroll)
+	var rows := VBoxContainer.new()
+	rows.name = "ControlSettingsRows"
+	rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(rows)
+	for action in controls_settings.all_actions():
+		var row := HBoxContainer.new()
+		var label := Label.new()
+		label.text = controls_settings.label_for(action)
+		label.custom_minimum_size = Vector2(132.0, 0.0)
+		label.add_theme_font_size_override("font_size", 9)
+		row.add_child(label)
+		var binding := Button.new()
+		binding.name = "Binding_%s" % action
+		binding.text = controls_settings.binding_summary(action)
+		binding.custom_minimum_size = Vector2(260.0, 22.0)
+		binding.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		binding.add_theme_font_size_override("font_size", 8)
+		binding.pressed.connect(_begin_control_remap.bind(action))
+		row.add_child(binding)
+		rows.add_child(row)
+	var footer := HBoxContainer.new()
+	footer.alignment = BoxContainer.ALIGNMENT_CENTER
+	var reset_button := _make_dialog_button("Reset defaults", "ResetControlSettingsButton")
+	reset_button.pressed.connect(_reset_control_settings)
+	footer.add_child(reset_button)
+	var back_button := _make_dialog_button("Back", "BackControlSettingsButton")
+	back_button.pressed.connect(_open_settings)
+	footer.add_child(back_button)
+	content.add_child(footer)
+	var status := Label.new()
+	status.name = "ControlSettingsStatus"
+	status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	status.add_theme_font_size_override("font_size", 9)
+	status.add_theme_color_override("font_color", Color("#d8e9cf"))
+	content.add_child(status)
+	_show_info_overlay(content, "")
+	buttons["settings_controls_rows"] = rows
+	buttons["settings_controls_status"] = status
+	buttons["settings_controls_reset"] = reset_button
+	buttons["settings_controls_back"] = back_button
+
+
+func _begin_control_remap(action: String) -> void:
+	remap_action_pending = action
+	var rows: VBoxContainer = buttons.get("settings_controls_rows")
+	if rows == null:
+		return
+	var binding: Button = rows.find_child("Binding_%s" % action, true, false)
+	if binding != null:
+		binding.text = "PRESS INPUT (Esc cancels)"
+
+
+func _reset_control_settings() -> void:
+	get_node("/root/ControlSettings").reset_defaults()
+	remap_action_pending = ""
+	_open_control_settings()
+
+
+func _input(event: InputEvent) -> void:
+	if remap_action_pending.is_empty():
+		return
+	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
+		var canceled_action := remap_action_pending
+		remap_action_pending = ""
+		_refresh_control_binding(canceled_action)
+		get_viewport().set_input_as_handled()
+		return
+	var axis_input := event is InputEventJoypadMotion and absf(event.axis_value) >= 0.65
+	if not ((event is InputEventKey and event.pressed and not event.echo) or (event is InputEventJoypadButton and event.pressed) or axis_input):
+		return
+	var action := remap_action_pending
+	if get_node("/root/ControlSettings").remap_action(action, event):
+		remap_action_pending = ""
+		_refresh_control_binding(action)
+		var status: Label = buttons.get("settings_controls_status")
+		if status != null:
+			status.text = "Binding saved on this computer."
+		get_viewport().set_input_as_handled()
+	else:
+		var status: Label = buttons.get("settings_controls_status")
+		if status != null:
+			status.text = "That input is unavailable or already assigned."
+
+
+func _refresh_control_binding(action: String) -> void:
+	var rows: VBoxContainer = buttons.get("settings_controls_rows")
+	if rows == null:
+		return
+	var binding: Button = rows.find_child("Binding_%s" % action, true, false)
+	if binding != null:
+		binding.text = get_node("/root/ControlSettings").binding_summary(action)
 
 
 func _open_support() -> void:
@@ -405,8 +657,10 @@ func _clear_info_overlay() -> void:
 	info_overlay = null
 	feedback_input = null
 	feedback_status = null
-	for key in ["credits_close", "support_save", "support_close", "support_input", "support_status", "new_world_confirm", "new_world_cancel"]:
+	for key in ["credits_close", "support_save", "support_close", "support_input", "support_status", "new_world_confirm", "new_world_cancel", "community_servers_save", "community_servers_address", "community_servers_status", "community_servers_rows", "community_servers_close", "community_servers_first_open", "community_servers_first_remove", "settings_sound", "settings_controls", "settings_controls_rows", "settings_controls_status", "settings_controls_reset", "settings_controls_back"]:
 		buttons.erase(key)
+	community_server_directory = null
+	remap_action_pending = ""
 
 
 func _unhandled_key_input(event: InputEvent) -> void:

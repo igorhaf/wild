@@ -1,0 +1,14 @@
+status=PASS
+manifest=.agent/evidence/ai-combat-benchmark-100k-v4-progress.json
+actual=100224
+target=100000
+seeds=2026..2257 (232 contiguous batches)
+timeouts=0
+frozen_input_hashes=11/11 PASS
+final_seed_replay=2257; matches=432; completed=432; unresolved=0
+final_seed_sha256_expected_and_replayed=3d3263fad4428a42c0de667f7a4c3d96fd83496e09ea2b2170f9d92b7e3f0d9a
+report_sha256=29deb4d014e93f030bfd46635b599b4ab9036e67f1a575e8cd69fe0a50b18c18
+gate07=OPEN; causal balance review pending
+execution_seconds_batch_sum=14755.625
+execution_seconds_batch_mean=63.602
+parallel_speedup_claim=none (no A/B measurement)

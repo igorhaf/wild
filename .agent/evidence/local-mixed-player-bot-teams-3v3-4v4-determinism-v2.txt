@@ -1,0 +1,15 @@
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+SCRIPT ERROR: Invalid access of index '1' on a base object of type: 'Array[Dictionary]'.
+          at: _run_local_duel_scenario (res://tests/combat_determinism_smoke.gd:158)
+          GDScript backtrace (most recent call first):
+              [0] _run_local_duel_scenario (res://tests/combat_determinism_smoke.gd:158)
+SCRIPT ERROR: Invalid access of index '1' on a base object of type: 'Array[Dictionary]'.
+          at: _run_local_duel_scenario (res://tests/combat_determinism_smoke.gd:158)
+          GDScript backtrace (most recent call first):
+              [0] _run_local_duel_scenario (res://tests/combat_determinism_smoke.gd:158)
+SCRIPT ERROR: Invalid access to property or key 'log' on a base object of type 'Dictionary'.
+          at: _run (res://tests/combat_determinism_smoke.gd:33)
+          GDScript backtrace (most recent call first):
+              [0] _run (res://tests/combat_determinism_smoke.gd:33)
+              [1] _run_local_duel_scenario (res://tests/combat_determinism_smoke.gd:158)

@@ -1,0 +1,3 @@
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+combat_determinism_smoke: PASS (fixed 60 Hz, 90-tick 1v1-team, local P1/P2 and mixed 2v2–4v4, FFA, survival, boss, training and co-op boss replays, per-tick SHA-256)

@@ -4,7 +4,7 @@ RPG original de criaturas animais, exclusivamente 2D. O escopo obrigatório est�
 
 ## Estado atual
 
-A cena inicial agora é um menu 2D em pixel art, com acesso funcional à exploração de Mosslight, arena rápida, corrida terrestre, hub com os doze minigames, coleção das quatro espécies do elenco e configurações de áudio. A coleção mostra progresso local por criatura e permite escolher a ativa. O jogo ainda é uma fatia inicial, não a versão 1.0, e o Goal único permanece ativo.
+A cena inicial agora é um menu 2D em pixel art, com acesso funcional à exploração de Mosslight, arena rápida, corrida terrestre, hub com os doze minigames, coleção das quatro espécies do elenco e configurações de áudio. A coleção mostra progresso local por criatura e permite escolher a ativa. O jogo ainda é uma fatia inicial, não a versão 1.0; o Goal único está pausado pelo proprietário após o marco da primeira build testável.
 
 ## Executar
 
@@ -22,6 +22,8 @@ Requisitos de ferramenta: Godot 4.6.1 e Python 3.12; Pillow 10.2.0 é usado some
 - `make regenerate-content` reconstrói as 66 fusões de classe e as 66 elementais.
 - `make regenerate-evolution-art` reconstrói os dois sprites evoluídos a partir das fontes preservadas.
 
-Consulte [`AGENTS.md`](AGENTS.md), [`ROADMAP.md`](ROADMAP.md) e [`RESUME.md`](RESUME.md). Não há executáveis distribuíveis nesta etapa.
+Consulte [`AGENTS.md`](AGENTS.md), [`ROADMAP.md`](ROADMAP.md) e [`RESUME.md`](RESUME.md). Ainda não há release distribuível da versão 1.0.
+
+Para gerar uma build local de depuração Linux/X11, execute `make export-linux-debug`; o arquivo sai em `build/anima-wilds-linux-debug.x86_64` (diretório ignorado pelo Git). `make smoke-linux-debug` exporta e abre o executável em modo headless por 120 frames. Essa build confirma compilação e inicialização do runtime, não é release nem distribuição final.
 
 A especificação integral da seção 34 ainda exige destinos e sistemas que não aparecem no menu atual; consulte `RESUME.md` para a próxima unidade.

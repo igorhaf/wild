@@ -1,0 +1,1 @@
+validate_assets: PASS (4 base, 2 evolved, 8 creature animation strips (8 runtime-integrated), 1 original bosses, 80 audio assets including loop-duration validation, Mosslight background, provenance hashes)
