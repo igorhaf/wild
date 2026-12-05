@@ -7,6 +7,8 @@ const TEAM := ["ember_fox", "moss_badger", "river_otter", "amber_beetle"]
 func _initialize() -> void:
 	var rules: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://content/rpg_rules.json"))
 	assert(rules.team_sizes.size() == 4 and int(rules.priority_team_size) == 4, "RPG rules must expose 1v1 through priority 4v4")
+	var profile_catalog: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://content/rpg_fighter_profiles.json"))
+	assert(profile_catalog.catalog_version == "0.1.0" and profile_catalog.fighters.size() == 4, "RPG stats should live in a separate versioned profile for each roster species")
 	for i in range(4):
 		assert(int(rules.team_sizes[i]) == i + 1, "RPG team sizes must be contiguous from 1 to 4")
 	_test_guard_and_heal()

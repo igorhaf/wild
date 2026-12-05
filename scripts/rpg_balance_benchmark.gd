@@ -33,18 +33,20 @@ func run_matrix(team_sizes: Array[int] = [1, 2, 3, 4], environment_ids: Array[St
 					next_seed += 1
 	var report := {
 		"schema_version": 1,
-		"benchmark_id": "rpg_balance_exhaustive_mirrored_v2",
+		"benchmark_id": "rpg_balance_exhaustive_mirrored_v3",
 		"policy_version": POLICY_VERSION,
 		"rules_version": str(seed_battle.rules.get("rules_version", "")),
 		"synergy_catalog_version": str(seed_battle.synergy_catalog.get("catalog_version", "")),
 		"environment_catalog_version": seed_battle.environment_catalog_version,
 		"roster_content_version": _roster_content_version(),
+		"fighter_profile_catalog_version": seed_battle.fighter_profile_catalog_version,
 		"team_sizes": team_sizes.duplicate(), "environment_ids": fields,
 		"roster_ids": species_ids, "schedule_kind": "all_ordered_formation_pairs_with_side_swap",
 		"schedule_count": schedule.size(), "matches": {"total": 0, "completed": 0, "timeouts": 0, "draws": 0, "blue_wins": 0, "red_wins": 0},
 		"action_count": 0, "knockouts": 0, "rounds_sum": 0, "rounds_min": null, "rounds_max": 0,
 		"damage_sum": 0, "action_distribution": {}, "by_team_size": {}, "by_environment": {},
-		"by_matchup": {}, "paired_matchups": {}, "by_species": {}, "by_species_position": {}, "records": []
+		"by_matchup": {}, "paired_matchups": {}, "by_species": {}, "by_species_position": {},
+		"by_species_size": {}, "by_species_environment": {}, "records": []
 	}
 	for item in schedule:
 		var match_result := _simulate_match(item)
@@ -188,6 +190,14 @@ func _aggregate_match(report: Dictionary, item: Dictionary, result: Dictionary) 
 			var species_stats: Dictionary = report.by_species.get(species_id, _new_counts())
 			_add_exposure(species_stats, won)
 			report.by_species[species_id] = species_stats
+			var species_size_key := "%s|size_%d" % [species_id, int(item.team_size)]
+			var species_size_stats: Dictionary = report.by_species_size.get(species_size_key, _new_counts())
+			_add_exposure(species_size_stats, won)
+			report.by_species_size[species_size_key] = species_size_stats
+			var species_environment_key := "%s|%s|size_%d" % [species_id, item.environment_id, int(item.team_size)]
+			var species_environment_stats: Dictionary = report.by_species_environment.get(species_environment_key, _new_counts())
+			_add_exposure(species_environment_stats, won)
+			report.by_species_environment[species_environment_key] = species_environment_stats
 			var position_key := "%s|size_%d|slot_%d" % [species_id, int(item.team_size), slot]
 			var position_stats: Dictionary = report.by_species_position.get(position_key, _new_counts())
 			_add_exposure(position_stats, won)
@@ -226,7 +236,7 @@ func _finalize_report(report: Dictionary) -> void:
 		for key in group:
 			var stats: Dictionary = group[key]
 			stats["blue_win_rate_wilson_descriptive"] = _wilson(int(stats.blue_wins), int(stats.completed))
-	for group in [report.by_species, report.by_species_position]:
+	for group in [report.by_species, report.by_species_position, report.by_species_size, report.by_species_environment]:
 		for key in group:
 			var stats: Dictionary = group[key]
 			stats["win_rate_wilson_descriptive"] = _wilson(int(stats.wins), int(stats.exposures))

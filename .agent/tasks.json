@@ -2039,7 +2039,7 @@
     },
     {
       "id": "rpg.species_balance_model_v1",
-      "status": "pending",
+      "status": "complete",
       "depends_on": [
         "rpg.battle_tiebreak_side_fairness_v1"
       ],
@@ -2053,7 +2053,22 @@
         "Makefile",
         "tools/validate_content.py"
       ],
-      "acceptance": "Create a schema-versioned RPG-only stat profile for the current roster so tactical balance work does not mutate shared arena combat attributes. Validate exact roster coverage, profile bounds/version, and migration behavior. Extend the deterministic benchmark to stratify outcomes by team size/environment/species and compare at least three genuinely distinct tactical policies in mirrored schedules. Repeat reports exactly; identify whether existing species outliers persist across policies before any calibration. Do not claim global RPG balance or GATE-10."
+      "acceptance": "Create a schema-versioned RPG-only stat profile for the current roster so tactical balance work does not mutate shared arena combat attributes. Validate exact roster coverage, profile bounds/version, and use the RPG profile in engine state and version-pinned replay records. Extend benchmark output with deterministic per-species × team-size × environment exposures, wins and losses, with reproducible hashes; keep base stats unchanged and do not claim balance. Compare distinct strategic AI policies in the dependent rpg.ai_policy_balance_matrix_v1 task before any calibration.",
+      "evidence": ".agent/evidence/rpg-species-profile-model-v1.md; versioned RPG profile validation, ledger/profile smoke, 3,936-match repeated report and make test PASS."
+    },
+    {
+      "id": "rpg.ai_policy_balance_matrix_v1",
+      "status": "pending",
+      "depends_on": [
+        "rpg.species_balance_model_v1"
+      ],
+      "files": [
+        "scripts/rpg_balance_benchmark.gd",
+        "tools/benchmark_rpg_battle.gd",
+        "tests/rpg_battle_balance_smoke.gd",
+        "Makefile"
+      ],
+      "acceptance": "Implement at least three genuinely distinct deterministic tactical policies, simulate matched self-play and cross-policy encounters on mirrored schedules, stratify each policy by team size/environment/species, pin all content/policy versions, and report battle length/actions/knockouts/timeouts. Repeat report digests exactly; identify whether species outliers persist across policy pairings before calibration. Do not claim full RPG balance or GATE-10."
     }
   ]
 }

@@ -1,6 +1,6 @@
 extends RefCounted
 
-const SCHEMA_VERSION := 1
+const SCHEMA_VERSION := 2
 const DEFAULT_SAVE_PATH := "user://anima_wilds_rpg_battle_ledger.json"
 const BattleScript := preload("res://scripts/rpg_battle.gd")
 const ACTIONS := ["strike", "guard", "protect", "swap", "heal", "synergy", "pass"]
@@ -90,6 +90,7 @@ func _build_record(state: Dictionary) -> Dictionary:
 	var stable_record := {
 		"seed": int(state.seed),
 		"rules_version": str(state.rules_version),
+		"fighter_profile_catalog_version": str(state.fighter_profile_catalog_version),
 		"synergy_catalog_version": str(state.synergy_catalog_version),
 		"environment_catalog_version": str(state.environment_catalog_version),
 		"environment_id": str(state.environment_id),
@@ -137,14 +138,15 @@ func _validate_record(record: Dictionary) -> String:
 			return "invalid_event_actor"
 	if not bool(record.result.get("finished", false)) or str(record.result.get("winner", "")) not in ["blue", "red"]:
 		return "invalid_match_result"
-	if str(record.get("environment_id", "")).is_empty() or str(record.get("rules_version", "")).is_empty() or str(record.get("synergy_catalog_version", "")).is_empty() or str(record.get("environment_catalog_version", "")).is_empty():
+	if str(record.get("environment_id", "")).is_empty() or str(record.get("rules_version", "")).is_empty() or str(record.get("fighter_profile_catalog_version", "")).is_empty() or str(record.get("synergy_catalog_version", "")).is_empty() or str(record.get("environment_catalog_version", "")).is_empty():
 		return "missing_rules_or_environment"
 	var rules := _read_catalog(RULES_PATH)
+	var fighter_profiles := _read_catalog(BattleScript.FIGHTER_PROFILE_PATH)
 	var synergies := _read_catalog(SYNERGY_PATH)
 	var environments := _read_catalog(ENVIRONMENT_PATH)
-	if rules.is_empty() or synergies.is_empty() or environments.is_empty():
+	if rules.is_empty() or fighter_profiles.is_empty() or synergies.is_empty() or environments.is_empty():
 		return "current_catalog_unavailable"
-	if str(record.rules_version) != str(rules.get("rules_version", "")) or str(record.synergy_catalog_version) != str(synergies.get("catalog_version", "")) or str(record.environment_catalog_version) != str(environments.get("catalog_version", "")):
+	if str(record.rules_version) != str(rules.get("rules_version", "")) or str(record.fighter_profile_catalog_version) != str(fighter_profiles.get("catalog_version", "")) or str(record.synergy_catalog_version) != str(synergies.get("catalog_version", "")) or str(record.environment_catalog_version) != str(environments.get("catalog_version", "")):
 		return "record_catalog_version_mismatch"
 	var environment_ids: Array[String] = []
 	for environment in environments.get("environments", []):
@@ -168,6 +170,7 @@ func _match_id_for(record: Dictionary) -> String:
 	var stable_record := {
 		"seed": int(record.seed),
 		"rules_version": str(record.rules_version),
+		"fighter_profile_catalog_version": str(record.fighter_profile_catalog_version),
 		"synergy_catalog_version": str(record.synergy_catalog_version),
 		"environment_catalog_version": str(record.environment_catalog_version),
 		"environment_id": str(record.environment_id),

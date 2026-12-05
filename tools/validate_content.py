@@ -32,6 +32,7 @@ def main() -> None:
     class_data = read("content/classes.json")
     element_data = read("content/elements.json")
     roster_data = read("content/arena_roster.json")
+    rpg_fighter_profiles = read("content/rpg_fighter_profiles.json")
     fusion_data = read("content/fusions.generated.json")
     combat_tuning = read("content/combat_tuning.json")
     competitive_trial = read("content/competitive_trial_rules.json")
@@ -72,6 +73,14 @@ def main() -> None:
     class_ids = {item["id"] for item in classes}
     element_ids = {item["id"] for item in elements}
     assert len(roster_data["fighters"]) == 4
+    validate_unique_ids(rpg_fighter_profiles["fighters"], "RPG fighter profile")
+    roster_ids = {fighter["id"] for fighter in roster_data["fighters"]}
+    assert rpg_fighter_profiles["schema_version"] == 1 and rpg_fighter_profiles["catalog_version"]
+    assert {fighter["id"] for fighter in rpg_fighter_profiles["fighters"]} == roster_ids, "RPG profile must exactly cover the arena roster"
+    for fighter_profile in rpg_fighter_profiles["fighters"]:
+        assert 1 <= int(fighter_profile["attack"]) <= 100
+        assert 1 <= int(fighter_profile["max_hp"]) <= 1000
+        assert 0.0 < float(fighter_profile["speed"]) <= 1000.0
     assert all(80.0 <= float(fighter.get("max_energy", 0.0)) <= 120.0 for fighter in roster_data["fighters"]), "each roster fighter needs a bounded base energy reserve"
     evolution_ids = {evolution["id"] for evolution in roster_data["evolutions"]}
     assert len(evolution_ids) == len(roster_data["evolutions"]), "evolution ids must be unique"
@@ -323,7 +332,7 @@ def main() -> None:
     assert fusion_data["generator_sha256"] == sha256(ROOT / "tools/generate_fusions.py")
     assert fusion_data["sources"]["classes.json"] == sha256(ROOT / "content/classes.json")
     assert fusion_data["sources"]["elements.json"] == sha256(ROOT / "content/elements.json")
-    print("validate_content: PASS (12 classes, 12 elements, 66+66 fusions, four roster entries, six animal-compatible equipment economy entries, versioned tournament rules)")
+    print("validate_content: PASS (12 classes, 12 elements, 66+66 fusions, four arena roster/RPG fighter profiles, six animal-compatible equipment economy entries, versioned tournament rules)")
 
 
 if __name__ == "__main__":

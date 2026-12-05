@@ -1,6 +1,7 @@
 extends RefCounted
 
 const ROSTER_PATH := "res://content/arena_roster.json"
+const FIGHTER_PROFILE_PATH := "res://content/rpg_fighter_profiles.json"
 const RULES_PATH := "res://content/rpg_rules.json"
 const SYNERGY_PATH := "res://content/rpg_synergies.json"
 const ENVIRONMENT_PATH := "res://content/rpg_environments.json"
@@ -8,6 +9,8 @@ const MAX_TEAM_SIZE := 4
 
 var rules: Dictionary = {}
 var roster: Dictionary = {}
+var fighter_profiles: Dictionary = {}
+var fighter_profile_catalog_version := ""
 var synergy_catalog: Dictionary = {}
 var synergy_recipes: Array = []
 var environment_catalog: Dictionary = {}
@@ -26,18 +29,23 @@ func _init(seed: int = 1) -> void:
 	seed_value = seed
 	var rules_file := FileAccess.open(RULES_PATH, FileAccess.READ)
 	var roster_file := FileAccess.open(ROSTER_PATH, FileAccess.READ)
+	var fighter_profiles_file := FileAccess.open(FIGHTER_PROFILE_PATH, FileAccess.READ)
 	var synergy_file := FileAccess.open(SYNERGY_PATH, FileAccess.READ)
 	var environment_file := FileAccess.open(ENVIRONMENT_PATH, FileAccess.READ)
-	assert(rules_file != null and roster_file != null and synergy_file != null and environment_file != null, "RPG battle requires authored rule, roster, synergy and environment catalogs")
+	assert(rules_file != null and roster_file != null and fighter_profiles_file != null and synergy_file != null and environment_file != null, "RPG battle requires authored rule, roster, RPG fighter profile, synergy and environment catalogs")
 	var parsed_rules: Variant = JSON.parse_string(rules_file.get_as_text())
 	var parsed_roster: Variant = JSON.parse_string(roster_file.get_as_text())
+	var parsed_fighter_profiles: Variant = JSON.parse_string(fighter_profiles_file.get_as_text())
 	var parsed_synergies: Variant = JSON.parse_string(synergy_file.get_as_text())
 	var parsed_environments: Variant = JSON.parse_string(environment_file.get_as_text())
 	assert(parsed_rules is Dictionary and int(parsed_rules.get("schema_version", 0)) == 1, "RPG rules schema must be version 1")
 	assert(parsed_roster is Dictionary and parsed_roster.get("fighters", []) is Array, "RPG roster catalog must be valid")
+	assert(parsed_fighter_profiles is Dictionary and int(parsed_fighter_profiles.get("schema_version", 0)) == 1 and parsed_fighter_profiles.get("fighters", []) is Array, "RPG fighter profile catalog must be valid")
 	assert(parsed_synergies is Dictionary and int(parsed_synergies.get("schema_version", 0)) == 1, "RPG synergy catalog schema must be version 1")
 	assert(parsed_environments is Dictionary and int(parsed_environments.get("schema_version", 0)) == 1, "RPG environment catalog schema must be version 1")
 	rules = parsed_rules
+	fighter_profile_catalog_version = str(parsed_fighter_profiles.get("catalog_version", ""))
+	assert(not fighter_profile_catalog_version.is_empty(), "RPG fighter profile catalog version is required")
 	synergy_catalog = parsed_synergies
 	synergy_recipes = parsed_synergies.get("recipes", [])
 	environment_catalog_version = str(parsed_environments.get("catalog_version", ""))
@@ -45,6 +53,16 @@ func _init(seed: int = 1) -> void:
 		environment_catalog[str(field.id)] = field
 	for fighter in parsed_roster.fighters:
 		roster[str(fighter.id)] = fighter
+	for profile_value in parsed_fighter_profiles.fighters:
+		assert(profile_value is Dictionary, "RPG fighter profile entries must be objects")
+		var profile: Dictionary = profile_value
+		var profile_id := str(profile.get("id", ""))
+		assert(not profile_id.is_empty() and roster.has(profile_id) and not fighter_profiles.has(profile_id), "RPG fighter profiles must uniquely match roster species")
+		assert(int(profile.get("attack", 0)) >= 1 and int(profile.get("attack", 0)) <= 100, "RPG fighter attack is outside authored bounds")
+		assert(int(profile.get("max_hp", 0)) >= 1 and int(profile.get("max_hp", 0)) <= 1000, "RPG fighter HP is outside authored bounds")
+		assert(is_finite(float(profile.get("speed", 0.0))) and float(profile.get("speed", 0.0)) > 0.0 and float(profile.get("speed", 0.0)) <= 1000.0, "RPG fighter speed is outside authored bounds")
+		fighter_profiles[profile_id] = profile
+	assert(fighter_profiles.size() == roster.size(), "RPG fighter profiles must cover the complete roster exactly")
 
 
 func start_match(team_size: int, blue_ids: Array[String], red_ids: Array[String], environment_id: String = "") -> Dictionary:
@@ -64,12 +82,12 @@ func start_match(team_size: int, blue_ids: Array[String], red_ids: Array[String]
 		for slot in range(team_size):
 			var species_id := ids[slot]
 			assert(roster.has(species_id), "unknown RPG roster species: %s" % species_id)
-			var fighter: Dictionary = roster[species_id]
+			var fighter: Dictionary = fighter_profiles[species_id]
 			var unit_id := "%s:%d" % [side, slot]
 			combatants[unit_id] = {
 				"unit_id": unit_id, "team_id": side, "slot": slot, "species_id": species_id,
-				"class_id": str(fighter.class_id), "element_id": str(fighter.element_id),
-				"speed": float(fighter.speed), "attack": int(fighter.base_damage),
+				"class_id": str(roster[species_id].class_id), "element_id": str(roster[species_id].element_id),
+				"speed": float(fighter.speed), "attack": int(fighter.attack),
 				"max_hp": int(fighter.max_hp), "hp": int(fighter.max_hp),
 				"formation_slot": slot, "guard": 0, "protected_by": "", "protect_target": "",
 				"heal_charges": int(rules.actions.heal.charges_per_battle),
@@ -254,7 +272,7 @@ func state_hash() -> String:
 
 func get_state() -> Dictionary:
 	return {
-		"rules_version": str(rules.get("rules_version", "")), "seed": seed_value,
+		"rules_version": str(rules.get("rules_version", "")), "fighter_profile_catalog_version": fighter_profile_catalog_version, "seed": seed_value,
 		"environment_id": str(environment.get("id", "")),
 		"round": round_number, "initiative": initiative.duplicate(), "turn_index": turn_index,
 		"current_actor": current_actor_id(), "combatants": combatants.duplicate(true),

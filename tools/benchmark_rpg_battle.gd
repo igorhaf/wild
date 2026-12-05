@@ -5,7 +5,7 @@ const BenchmarkScript := preload("res://scripts/rpg_balance_benchmark.gd")
 
 func _initialize() -> void:
 	var args := OS.get_cmdline_user_args()
-	var output_path := ".agent/evidence/rpg-battle-balance-v2.json"
+	var output_path := ".agent/evidence/rpg-battle-balance-v3.json"
 	if not args.is_empty():
 		output_path = args[0]
 	var benchmark = BenchmarkScript.new()

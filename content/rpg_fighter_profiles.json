@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "catalog_version": "0.1.0",
+  "fighters": [
+    {"id": "ember_fox", "attack": 13, "max_hp": 100, "speed": 170},
+    {"id": "moss_badger", "attack": 14, "max_hp": 100, "speed": 145},
+    {"id": "river_otter", "attack": 11, "max_hp": 100, "speed": 205},
+    {"id": "amber_beetle", "attack": 16, "max_hp": 100, "speed": 132}
+  ]
+}
