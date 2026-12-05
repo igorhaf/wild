@@ -4,8 +4,12 @@
 
 - Goal nativo `01a23e5c-67fe-7a61-b23f-4db0c543bf17` permanece ativo.
 - Escopo integral e requisitos: `PROJECT_SPEC.md` (SHA-256 `9735540430b82d34cca8588da594d162914739f03b1c25d7393812a7bfa331b6`). Não declarar gates globais sem evidência.
-- Tarefa atual: `arena.multifighter_modes`; checkpoint mais recente: `0107-primary-health-team-state.md`. Unidade 0107 moveu o HP dos primários para os registros de equipe; o restante do estado de combate ainda usa aliases por lado e GATE-08 segue aberto. O Goal permanece ativo e a especificação integral não foi reduzida.
+- Tarefa atual: `arena.multifighter_modes`; checkpoint mais recente: `0108-primary-energy-team-state.md`. Unidades 0107–0108 moveram HP e energia dos primários para os registros de equipe; ataques e estados restantes ainda usam aliases por lado e GATE-08 segue aberto. O Goal permanece ativo e a especificação integral não foi reduzida.
 - GATE-14: `VERIFIED` (12/12), relatório `.agent/reports/gate-14-minigames-acceptance-v1.md`; snapshot `.agent/evidence/gate-progress-audit-v14.md`. Esse estado aprova somente o catálogo funcional dos minigames. Outros 15 gates seguem em progresso e 5 não iniciados; Goal ativo.
+
+## Unidade 0108 — energia primária nos registros de equipe
+
+- Energia de cada primário está no registro do lutador; os aliases antigos ficam sincronizados e o hash por equipe inclui a reserva. `team_arena_smoke`, `class_mechanics_smoke`, `combat_determinism_smoke` e `ai_only_smoke` passaram. A suíte integral não foi executada porque processos Godot de RPG balance e network client permanecem ativos. Evidência `.agent/evidence/primary-energy-team-state-v1.md`; GATE-08 aberto.
 
 ## Unidade 0107 — HP primário nos registros de equipe
 

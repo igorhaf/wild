@@ -519,3 +519,9 @@ A execução AI-only de 100.224 jogos continua válida como baseline de sua pró
 - O HP dos lutadores primários passou a ser armazenado no registro do combatente nas equipes. `player_hp` e `rival_hp` são propriedades de compatibilidade sincronizadas com esse registro; a consulta genérica `_combatant_hp` não distingue ator por nó Blue/Red.
 - `team_arena_smoke`, `ai_only_smoke` e `arena_smoke` passaram via verificador Godot. Cobertura inclui sincronização bidirecional, reset, tamanhos locais e eliminação/rematch.
 - A suíte completa não foi executada nesta unidade por processos Godot preexistentes ainda ativos. Esta alteração é parcial: outros estados seguem em aliases, e GATE-08 permanece aberto. Evidência `.agent/evidence/primary-health-team-state-v1.md`; checkpoint 0107.
+
+## Energia primária autoritativa por combatente — unidade 0108
+
+- As reservas dos combatentes primários agora são armazenadas nos registros de equipe; `player_energy`/`rival_energy` seguem como propriedades de compatibilidade. O hash canônico de equipe inclui energia por ator.
+- `team_arena_smoke`, `class_mechanics_smoke`, `combat_determinism_smoke` e `ai_only_smoke` passaram via `tools/run-godot-check.sh` em Godot 4.6.1.
+- `make test` integral permanece sem execução nesta unidade devido aos processos Godot RPG balance e network client que continuam ativos. Ataques, cooldowns e estados restantes ainda dependem de aliases; GATE-08 aberto. Evidência `.agent/evidence/primary-energy-team-state-v1.md`; checkpoint 0108.

@@ -44,8 +44,26 @@ var rival_hp: float:
 			var primary: Dictionary = rival_team[0]
 			primary.hp = value
 			rival_team[0] = primary
-var player_energy := 100.0
-var rival_energy := 100.0
+var _player_energy_storage := 100.0
+var _rival_energy_storage := 100.0
+var player_energy: float:
+	get:
+		return float(player_team[0].energy) if not player_team.is_empty() else _player_energy_storage
+	set(value):
+		_player_energy_storage = value
+		if not player_team.is_empty():
+			var primary: Dictionary = player_team[0]
+			primary.energy = value
+			player_team[0] = primary
+var rival_energy: float:
+	get:
+		return float(rival_team[0].energy) if not rival_team.is_empty() else _rival_energy_storage
+	set(value):
+		_rival_energy_storage = value
+		if not rival_team.is_empty():
+			var primary: Dictionary = rival_team[0]
+			primary.energy = value
+			rival_team[0] = primary
 var player_species_index := 0
 var profile_path := "user://anima_wilds_profile.json"
 var profile_store
@@ -1226,6 +1244,7 @@ func _team_state_signature(team: Array[Dictionary]) -> Array:
 		signature.append([
 			str(combatant.id), str(combatant.team), int(combatant.fighter_index), _quantize_sim_value(position.x), _quantize_sim_value(position.y),
 			_quantize_sim_value(_combatant_hp(combatant)), _quantize_sim_value(float(combatant.max_hp)),
+			_quantize_sim_value(float(combatant.get("energy", 0.0))),
 			_quantize_sim_value(float(combatant.attack_cooldown)),
 			_quantize_sim_value(float(combatant.attack_windup)),
 			_quantize_sim_value(float(combatant.hitstun)),
@@ -2563,8 +2582,10 @@ func _refresh_combatant_registry() -> void:
 
 func _make_primary_combatant(node: Node2D, sprite: Sprite2D, team_id: String, fighter_index: int) -> Dictionary:
 	var facing := 1.0 if team_id == "blue" else -1.0
-	var maximum_hp := float(arena_roster[fighter_index].get("max_hp", 100.0))
-	return {"id":str(arena_roster[fighter_index].id), "team":team_id, "fighter_index":fighter_index, "node":node, "sprite":sprite, "primary":true, "hp":maximum_hp, "max_hp":maximum_hp, "spawn_position":node.position, "initial_facing":facing, "attack_cooldown":0.0, "attack_windup":0.0, "hitstun":0.0, "knockdown":0.0, "recovery_invulnerability":0.0, "facing":facing}
+	var fighter: Dictionary = arena_roster[fighter_index]
+	var maximum_hp := float(fighter.get("max_hp", 100.0))
+	var maximum_energy := float(fighter.get("max_energy", _energy_rules().get("maximum_energy", 100.0)))
+	return {"id":str(fighter.id), "team":team_id, "fighter_index":fighter_index, "node":node, "sprite":sprite, "primary":true, "hp":maximum_hp, "max_hp":maximum_hp, "energy":maximum_energy, "spawn_position":node.position, "initial_facing":facing, "attack_cooldown":0.0, "attack_windup":0.0, "hitstun":0.0, "knockdown":0.0, "recovery_invulnerability":0.0, "facing":facing}
 
 
 func _create_support_combatant(fighter_index: int, team_id: String, spawn: Vector2, faces_left: bool) -> Dictionary:

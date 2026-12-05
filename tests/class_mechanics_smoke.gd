@@ -156,6 +156,7 @@ func _run() -> void:
 	arena.player_energy = 100.0
 	arena._player_special()
 	assert(is_equal_approx(arena.player_energy, 70.0) and arena.player_special_pending, "player Element Burst should spend its configured energy cost on start")
+	assert(is_equal_approx(float(arena.player_team[0].energy), 70.0), "special energy cost should update the blue primary combatant record")
 	arena.player_special_pending = false
 	arena.special_flash = 0.0
 	arena.player_energy = 20.0
@@ -168,6 +169,7 @@ func _run() -> void:
 	assert(is_equal_approx(arena.player_energy, 100.0), "energy regeneration must not exceed the configured maximum")
 	arena.rival_energy = 100.0
 	assert(arena._spend_special_energy("red") and is_equal_approx(arena.rival_energy, 70.0), "red-side AI specials should spend the same base energy cost")
+	assert(is_equal_approx(float(arena.rival_team[0].energy), 70.0), "red special energy cost should update the red primary combatant record")
 	print("class_mechanics_smoke: PASS (12 unique signatures; Warrior, Guardian, Assassin, Elementalist, Mystic, Healer, Summoner, Berserker, Illusionist, Controller, Sharpshooter, Shapeshifter)")
 	arena.ambience_player.stop()
 	arena.impact_player.stop()

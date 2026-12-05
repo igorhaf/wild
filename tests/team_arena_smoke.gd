@@ -47,8 +47,14 @@ func _run() -> void:
 	arena.player_team[0].hp = 68.0
 	arena.rival_team[0].hp = 57.0
 	assert(arena.player_hp == 68.0 and arena.rival_hp == 57.0, "legacy health reads should reflect primary combatant records")
+	arena.player_energy = 73.0
+	arena.rival_energy = 61.0
+	assert(arena.player_team[0].energy == 73.0 and arena.rival_team[0].energy == 61.0, "legacy energy writes should update primary combatant records")
+	arena.player_team[0].energy = 68.0
+	arena.rival_team[0].energy = 57.0
+	assert(arena.player_energy == 68.0 and arena.rival_energy == 57.0, "legacy energy reads should reflect primary combatant records")
 	arena._reset_match()
-	assert(arena.player_hp == 100.0 and arena.rival_hp == 100.0, "reset should restore primary record health through the compatibility properties")
+	assert(arena.player_hp == 100.0 and arena.rival_hp == 100.0 and arena.player_energy == 100.0 and arena.rival_energy == 100.0, "reset should restore primary record health and energy through the compatibility properties")
 
 	var blue_support: Dictionary = arena.player_team[1]
 	var red_support: Dictionary = arena.rival_team[1]
