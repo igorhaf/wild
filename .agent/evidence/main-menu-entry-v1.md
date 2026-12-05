@@ -10,7 +10,7 @@
 - `xvfb-run -a godot --path . --script res://tools/capture_main_menu.gd`: PASS; produziu a captura 1280×720.
 - `make test`: exit 0 com main-menu smoke incluído; smokes de arena/exploração/minigames e validadores de assets, áudio, conteúdo e benchmark passaram.
 - `git diff --check`: PASS.
-- SHA-256: `project.godot` `7fd4a2afd35db38c177b3315da4ef9483ced8f36052e4b2252057c02c5b47d31`; `scripts/main_menu.gd` `a1744be1fc4524cd25fee321a95b35bdf5a7e2d8bb2535f06b27b8c605399766`; `tests/main_menu_smoke.gd` `79457655b488e378f8b4c34f962dc27440f7e82e730c11eda2a4787860e70ccc`.
+- SHA-256: `project.godot` `7fd4a2afd35db38c177b3315da4ef9483ced8f36052e4b2252057c02c5b47d31`; `scripts/main_menu.gd` `6068822f6699f597c7ca805a1770af6e931e56255094bae16ed67f10ee2cf63b`; `tests/main_menu_smoke.gd` `79457655b488e378f8b4c34f962dc27440f7e82e730c11eda2a4787860e70ccc`.
 
 ## Escopo ainda pendente
 

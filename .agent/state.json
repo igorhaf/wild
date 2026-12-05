@@ -6,7 +6,7 @@
   "spec_sha256": "9735540430b82d34cca8588da594d162914739f03b1c25d7393812a7bfa331b6",
   "overall_status": "in_progress",
   "phase": 1,
-  "current_task": "audio.full_catalog_v1",
+  "current_task": "phase1.main_menu_full_access",
   "completed_tasks": [
     "specification.persisted",
     "native_goal.activated",
@@ -100,7 +100,8 @@
     "audio.ambience_loops_v1",
     "audio.elemental_cue_palette_v1",
     "audio.fusion_cues_v1",
-    "audio.defense_dodge_variants_v1"
+    "audio.defense_dodge_variants_v1",
+    "phase1.main_menu_entry_v1"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -110,15 +111,16 @@
     "arena.combat_lab",
     "arena.competitive_casual_free_modes",
     "equipment.pve_inventory_economy_v1",
-    "audio.full_catalog_v1"
+    "audio.full_catalog_v1",
+    "phase1.main_menu_full_access"
   ],
   "dependencies": [
     "Godot 4.6.1 stable runtime",
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0078-audio-defense-dodge-variants.md",
-  "next_action": "Integrar as camas ambientais faltantes em cenas/contextos reais, verificar se cada faixa prevista possui contexto de seleção e consolidar auditoria auditiva de mix, espacialização e emendas. Atualizar a matriz do GATE-15 somente com evidências correspondentes.",
+  "last_checkpoint": "0079-main-menu-entry.md",
+  "next_action": "Expand the menu and implemented game systems to meet each functional destination in PROJECT_SPEC.md section 34; continue with complete arena modes, 4x4 RPG, progression, procedural world/NPCs, multiplayer/community and remaining acceptance gates. Keep unavailable destinations hidden; do not present placeholders.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -340,7 +342,10 @@
     "duas execuções de tools/generate_audio.py após cues de defesa/esquiva: hash agregado idêntico 6eb070958a8a72b76afd92a0386bb472c30dc5daa7d6081958fd16d219d1045f",
     "python3 tools/validate_audio_catalog.py PASS: 16 músicas, 32 SFX, cinco camas ambientais; variantes de contra-ataque e esquiva vertical validadas",
     "audio_effects_smoke PASS: contra-ataque e esquivas lateral/superior/inferior selecionam cues próprios",
-    "make test após cues de defesa/esquiva: exit 0; smokes e validadores completos"
+    "make test após cues de defesa/esquiva: exit 0; smokes e validadores completos",
+    "main_menu_smoke PASS: title music, exploration, quick arena, ground race, escape returns and audio settings",
+    "xvfb-run OpenGL capture 1280x720 produced and visually inspected",
+    "make test after replacing the application entry scene: exit 0; main menu, arena, exploration, 12 minigames and validators"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -560,7 +565,10 @@
     "python3 tools/validate_audio_catalog.py após validação de hashes distintos das duas fusões: PASS",
     "python3 tools/validate_audio_catalog.py PASS: 16 músicas, 32 SFX, cinco camas ambientais; variantes de contra-ataque e esquiva vertical validadas",
     "audio_effects_smoke PASS: contra-ataque e esquivas lateral/superior/inferior selecionam cues próprios",
-    "make test após cues de defesa/esquiva: exit 0; smokes e validadores completos"
+    "make test após cues de defesa/esquiva: exit 0; smokes e validadores completos",
+    "main_menu_smoke PASS: title music, exploration, quick arena, ground race, escape returns and audio settings",
+    "xvfb-run OpenGL capture 1280x720 produced and visually inspected",
+    "make test after replacing the application entry scene: exit 0; main menu, arena, exploration, 12 minigames and validators"
   ],
   "tests_failed": [],
   "evidence": [
@@ -765,7 +773,9 @@
     ".agent/evidence/audio-ambience-loops-v1.md",
     ".agent/evidence/audio-elemental-cue-palette-v1.md",
     ".agent/evidence/audio-fusion-cues-v1.md",
-    ".agent/evidence/audio-defense-dodge-variants-v1.md"
+    ".agent/evidence/audio-defense-dodge-variants-v1.md",
+    ".agent/evidence/main-menu-entry-v1.md",
+    ".agent/evidence/main-menu-1280x720.png"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -814,7 +824,7 @@
     "A execução 100k é baseline de hash anterior à alteração de scripts/arena.gd para a modalidade dedicada; nova execução versionada é necessária para o gate de equilíbrio.",
     "GATE-14 está 10/12; faltam Arena de Expulsão de Adversários e Expedição Cooperativa Temporizada.",
     "Benchmark de 100.224 partidas é uma baseline de hashes anteriores à integração da sobrevivência; uma execução nova e versionada é necessária para aceitar a versão atual.",
-    "GATE-15 segue pendente: chuva/caverna/festival e algumas faixas de menu/evento/comunidade aguardam cenas ou contextos reais de seleção; mix, espacialização e emendas ainda não receberam avaliação auditiva."
+    "Seção 34 UX ainda parcial: menu não possui destinos funcionais de novo mundo, arena competitiva, RPG estratégico, hub de minigames, coleção, laboratório, multiplayer, servidores comunitários, créditos e apoio; sistemas ausentes não são representados por placeholders."
   ],
   "blockers": [],
   "content_version": "0.1.0",
@@ -920,7 +930,7 @@
     "tools/trace_ai_team_target.gd": "df6db251f3ad65630fb80d8bfec90c916527be793a6d3a2b299f5ce548f1d770",
     ".agent/evidence/ai-team-nearest-target-trace-v1.json": "e2ca274c0b417af9ef7443eed999de4f5fd1e1b3249dabb0d18f5b36d00cc13a",
     "tests/progression_pvp_isolation_smoke.gd": "144b5cca94a3896ec3519d673e1777f8027f8481fe47f99b2b080abfcb8f85b1",
-    "Makefile": "0e5c37f297bb1fbc693e5159f3b4066c737c90f4a42cdd2ac06bebc26aed7794",
+    "Makefile": "3bdda00ad6d633d302ed41b9b8674afcc44df59628c2e7a4e60dd8296d7f7092",
     ".agent/evidence/progression-pvp-isolation-v1.json": "fe1982ce7f12aa3045bdb7bfc946b3ee2bbb5c6afba30ff9e4f7f74498fa1e04",
     ".agent/evidence/progression-pvp-isolation-v1.md": "3ae274c3311ceef5e453915a30255fea4c52670b7326344cca971d871c55f832",
     ".agent/logs/progression-pvp-isolation-smoke.log": "1994a49ed03e1f31392c702c00d19dfebb1798d94257517ca3b95cc5f5b4f9f4",
@@ -1023,9 +1033,18 @@
     ".agent/checkpoints/0077-audio-fusion-cues.md": "3ac23bcd35bdeae2f972124d76d12c13bf983c6ce6be91692280c9a8b3a3e0b5",
     "ROADMAP.md": "23015579acabe4a7d50b0ebbd46b10fbe93b903d774dcfacbb9a02e5302d7f59",
     ".agent/evidence/audio-defense-dodge-variants-v1.md": "ee6041729b84f074852383e90b7d73aafe5e5de7511e9d5812b3431c9853f0b8",
-    ".agent/checkpoints/0078-audio-defense-dodge-variants.md": "3df90306f7e36b6c5eb078096450468743d753cae7dc0ecc1bb87901e7fbd9a7"
+    ".agent/checkpoints/0078-audio-defense-dodge-variants.md": "3df90306f7e36b6c5eb078096450468743d753cae7dc0ecc1bb87901e7fbd9a7",
+    ".agent/evidence/main-menu-entry-v1.md": "4dc3fa8e793d8758106fb199f432791ee2b2cfa21b961979d2be29feab951da9",
+    ".agent/evidence/main-menu-1280x720.png": "aa394d0a9875c50e3bd94da561aebe195cc0d90cf1992b2b5d0ac669826b99c9",
+    "project.godot": "7fd4a2afd35db38c177b3315da4ef9483ced8f36052e4b2252057c02c5b47d31",
+    "scripts/main_menu.gd": "6068822f6699f597c7ca805a1770af6e931e56255094bae16ed67f10ee2cf63b",
+    "scripts/exploration.gd": "10584362f49fac25774a1394f00cf2b0d0864874d6d17b248569804dbd52bcc5",
+    "tests/main_menu_smoke.gd": "79457655b488e378f8b4c34f962dc27440f7e82e730c11eda2a4787860e70ccc",
+    "tools/capture_main_menu.gd": "48d7fba846b30e2956548e52d81484d7e361742a91e809ecdc5da1bb908c7c43",
+    "README.md": "700eace3733015ed1354cae45508b947e5e58bdbdb5805af369058f0eca1ff31",
+    ".agent/checkpoints/0079-main-menu-entry.md": "efa9467d56d34c27baa82ec35d8b766c7e7f4c2f97782c7a1c2d8417d916380b"
   },
-  "last_implementation_commit": "6a06004",
+  "last_implementation_commit": "4dfc0f6",
   "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",
   "artifact_hashes": {
     "content/competitive_trial_rules.json": "9d92e13ce765109330a5d3742e8d47e14a5918964e8773df66c6a319cdf06a60",
