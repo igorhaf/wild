@@ -2760,7 +2760,7 @@
     },
     {
       "id": "arena.primary_runtime_state_inventory_v1",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "arena.primary_species_engagement_team_state_v1"
       ],
@@ -2773,6 +2773,25 @@
       "evidence": [
         ".agent/evidence/primary-runtime-state-inventory-v1.md",
         ".agent/checkpoints/0121-primary-runtime-state-inventory.md"
+      ],
+      "verification": "Static audit of arena.gd declarations, consumers, per-tick command logging and simulation hash completed. Identified guard_input_held as a persistent guard-edge latch outside the primary record/hash; GATE-08 remains open."
+    },
+    {
+      "id": "arena.primary_guard_input_latch_team_state_v1",
+      "status": "in_progress",
+      "depends_on": [
+        "arena.primary_runtime_state_inventory_v1"
+      ],
+      "files": [
+        "scripts/arena.gd",
+        "tests/team_arena_smoke.gd",
+        ".agent/evidence/primary-guard-input-latch-team-state-v1.md",
+        ".agent/checkpoints/0122-primary-guard-input-latch-team-state.md"
+      ],
+      "acceptance": "Store the persistent blue guard-input edge latch on the primary combatant record, include it in deterministic team signatures and reset it through the existing compatibility property. Preserve the current tick order including latch updates during hitstop. Verify hold/release/repress, hitstop, reset and fixed replays; do not alter GATE-08 status.",
+      "evidence": [
+        ".agent/evidence/primary-guard-input-latch-team-state-v1.md",
+        ".agent/checkpoints/0122-primary-guard-input-latch-team-state.md"
       ]
     }
   ]
