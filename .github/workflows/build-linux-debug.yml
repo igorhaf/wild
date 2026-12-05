@@ -42,7 +42,29 @@ jobs:
           sudo apt-get install --yes xvfb libfontconfig1 libgl1 libx11-6 libxcursor1 libxinerama1 libxrandr2 libxi6
 
       - name: Export and run the packaged executable
-        run: make smoke-linux-debug GODOT="$HOME/.local/bin/godot"
+        run: |
+          set +e
+          make smoke-linux-debug GODOT="$HOME/.local/bin/godot"
+          build_status=$?
+          set -e
+          if (( build_status != 0 )); then
+            failure_summary="$(for log in \
+              .agent/logs/editor-import.log \
+              .agent/logs/export-linux-debug.log \
+              .agent/logs/local-linux-debug-headless-smoke.log \
+              .agent/logs/local-linux-debug-graphical-smoke.log; do
+                if [[ -f "$log" ]]; then
+                  printf '\n--- %s ---\n' "$log"
+                  tail -n 35 "$log"
+                fi
+              done)"
+            echo "::group::Godot build diagnostics"
+            printf '%s\n' "$failure_summary"
+            echo "::endgroup::"
+            encoded_summary="$(printf '%s' "$failure_summary" | python3 -c 'import sys; print(sys.stdin.read().replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A"))')"
+            echo "::error title=Godot build diagnostics::${encoded_summary}"
+            exit "$build_status"
+          fi
 
       - name: Write build checksum and manifest
         env:

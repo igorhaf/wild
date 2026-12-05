@@ -4033,7 +4033,7 @@
         ".agent/checkpoints/0151-cloud-and-github-actions-build.md",
         ".agent/evidence/cloud-github-actions-build-v1.txt"
       ],
-      "verification": "PASS locally: workflow YAML parses; installer bash -n and idempotence pass; make smoke-linux-debug exports and runs the packaged build for 120 frames headless and under Xvfb/OpenGL; git diff --check passes. Awaiting first remote Actions run and publication of the prepared Cloud environment through the Codex account UI."
+      "verification": "Local YAML/Bash parsing, installer idempotence, and make smoke-linux-debug all pass (120 frames headless and Xvfb/OpenGL). First GitHub Actions run reached the export/smoke step but returned make exit 2; workflow now emits the last relevant Godot logs as a check annotation to make remote diagnosis reproducible. Awaiting rerun; Cloud environment recipe still needs publication in account UI."
     }
   ]
 }
