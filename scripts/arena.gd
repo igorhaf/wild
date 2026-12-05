@@ -167,13 +167,55 @@ var player_is_moving := false
 var player_has_engaged := false
 var player_input_direction := Vector2.ZERO
 var player_run_requested := false
-var player_is_running := false
-var player_air_height := 0.0
-var player_jump_velocity := 0.0
-var player_jump_gravity := 920.0
-var player_landing_timer := 0.0
-var counter_window_timer := 0.0
-var counter_attack_flash := 0.0
+var _player_is_running_storage := false
+var _player_air_height_storage := 0.0
+var _player_jump_velocity_storage := 0.0
+var _player_jump_gravity_storage := 920.0
+var _player_landing_timer_storage := 0.0
+var _counter_window_timer_storage := 0.0
+var _counter_attack_flash_storage := 0.0
+var player_is_running: bool:
+	get:
+		return bool(_primary_combatant_field(player_team, "is_running", _player_is_running_storage))
+	set(value):
+		_player_is_running_storage = value
+		_set_primary_combatant_field(player_team, "is_running", value)
+var player_air_height: float:
+	get:
+		return float(_primary_combatant_field(player_team, "air_height", _player_air_height_storage))
+	set(value):
+		_player_air_height_storage = value
+		_set_primary_combatant_field(player_team, "air_height", value)
+var player_jump_velocity: float:
+	get:
+		return float(_primary_combatant_field(player_team, "jump_velocity", _player_jump_velocity_storage))
+	set(value):
+		_player_jump_velocity_storage = value
+		_set_primary_combatant_field(player_team, "jump_velocity", value)
+var player_jump_gravity: float:
+	get:
+		return float(_primary_combatant_field(player_team, "jump_gravity", _player_jump_gravity_storage))
+	set(value):
+		_player_jump_gravity_storage = value
+		_set_primary_combatant_field(player_team, "jump_gravity", value)
+var player_landing_timer: float:
+	get:
+		return float(_primary_combatant_field(player_team, "landing_timer", _player_landing_timer_storage))
+	set(value):
+		_player_landing_timer_storage = value
+		_set_primary_combatant_field(player_team, "landing_timer", value)
+var counter_window_timer: float:
+	get:
+		return float(_primary_combatant_field(player_team, "counter_window", _counter_window_timer_storage))
+	set(value):
+		_counter_window_timer_storage = value
+		_set_primary_combatant_field(player_team, "counter_window", value)
+var counter_attack_flash: float:
+	get:
+		return float(_primary_combatant_field(player_team, "counter_flash", _counter_attack_flash_storage))
+	set(value):
+		_counter_attack_flash_storage = value
+		_set_primary_combatant_field(player_team, "counter_flash", value)
 var hitstop_ticks_remaining := 0
 var _player_stagger_meter_storage := 0.0
 var _rival_stagger_meter_storage := 0.0
@@ -1581,6 +1623,13 @@ func _team_state_signature(team: Array[Dictionary]) -> Array:
 			_quantize_sim_value(dash_direction.y),
 			bool(combatant.get("dash_move_pending", false)),
 			_quantize_sim_value(float(combatant.get("projectile_cooldown", 0.0))),
+			bool(combatant.get("is_running", false)),
+			_quantize_sim_value(float(combatant.get("air_height", 0.0))),
+			_quantize_sim_value(float(combatant.get("jump_velocity", 0.0))),
+			_quantize_sim_value(float(combatant.get("jump_gravity", 920.0))),
+			_quantize_sim_value(float(combatant.get("landing_timer", 0.0))),
+			_quantize_sim_value(float(combatant.get("counter_window", 0.0))),
+			_quantize_sim_value(float(combatant.get("counter_flash", 0.0))),
 			_quantize_sim_value(float(combatant.get("stagger_meter", 0.0))),
 			bool(combatant.get("guarding", false)),
 			_quantize_sim_value(float(combatant.hitstun)),
@@ -2921,7 +2970,7 @@ func _make_primary_combatant(node: Node2D, sprite: Sprite2D, team_id: String, fi
 	var fighter: Dictionary = arena_roster[fighter_index]
 	var maximum_hp := float(fighter.get("max_hp", 100.0))
 	var maximum_energy := float(fighter.get("max_energy", _energy_rules().get("maximum_energy", 100.0)))
-	return {"id":str(fighter.id), "team":team_id, "fighter_index":fighter_index, "node":node, "sprite":sprite, "primary":true, "hp":maximum_hp, "max_hp":maximum_hp, "energy":maximum_energy, "spawn_position":node.position, "initial_facing":facing, "attack_cooldown":0.0, "attack_windup":0.0, "attack_elapsed":0.0, "attack_duration":0.0, "attack_startup":0.0, "attack_active":0.0, "attack_pending":false, "attack_resolved":false, "attack_connected":false, "attack_heavy":false, "attack_vertical_direction":0, "attack_damage_scale":1.0, "attack_combo_step":0, "special_cooldown":0.0, "special_elapsed":0.0, "special_duration":0.0, "special_startup":0.0, "special_active":0.0, "special_pending":false, "special_flash":0.0, "dash_cooldown":0.0, "dash_invulnerability":0.0, "dash_animation_remaining":0.0, "dash_elapsed":0.0, "dash_direction":Vector2.ZERO, "dash_move_pending":false, "projectile_cooldown":0.0, "hitstun":0.0, "knockdown":0.0, "recovery_invulnerability":0.0, "stagger_meter":0.0, "guarding":false, "status_timers":{}, "facing":facing}
+	return {"id":str(fighter.id), "team":team_id, "fighter_index":fighter_index, "node":node, "sprite":sprite, "primary":true, "hp":maximum_hp, "max_hp":maximum_hp, "energy":maximum_energy, "spawn_position":node.position, "initial_facing":facing, "attack_cooldown":0.0, "attack_windup":0.0, "attack_elapsed":0.0, "attack_duration":0.0, "attack_startup":0.0, "attack_active":0.0, "attack_pending":false, "attack_resolved":false, "attack_connected":false, "attack_heavy":false, "attack_vertical_direction":0, "attack_damage_scale":1.0, "attack_combo_step":0, "special_cooldown":0.0, "special_elapsed":0.0, "special_duration":0.0, "special_startup":0.0, "special_active":0.0, "special_pending":false, "special_flash":0.0, "dash_cooldown":0.0, "dash_invulnerability":0.0, "dash_animation_remaining":0.0, "dash_elapsed":0.0, "dash_direction":Vector2.ZERO, "dash_move_pending":false, "projectile_cooldown":0.0, "is_running":false, "air_height":0.0, "jump_velocity":0.0, "jump_gravity":920.0, "landing_timer":0.0, "counter_window":0.0, "counter_flash":0.0, "hitstun":0.0, "knockdown":0.0, "recovery_invulnerability":0.0, "stagger_meter":0.0, "guarding":false, "status_timers":{}, "facing":facing}
 
 
 func _create_support_combatant(fighter_index: int, team_id: String, spawn: Vector2, faces_left: bool) -> Dictionary:

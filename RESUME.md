@@ -133,3 +133,9 @@ Preservar o arquivo preexistente `goal` e o manifesto mutável do laboratório; 
 - `arena.primary_movement_projectile_team_state_v1` concluída: cooldown/invulnerabilidade/tempo/direção/pendência do dash azul e cooldown de projétil azul/vermelho são campos dos registros primários; aliases preservados. A assinatura inclui esses estados e os projéteis dinâmicos seguem hashados.
 - PASS em `team_arena_smoke`, `arena_smoke`, `class_mechanics_smoke`, `combat_determinism_smoke` e `ai_only_smoke`; este último verifica colisões reais de projéteis nas duas orientações. Logs `.agent/evidence/primary-movement-projectile-*-smoke-v1.txt`. `make test` integral segue adiado por processos preexistentes.
 - Próxima tarefa: migrar estado de locomoção/jump primário e verificar run/jump/counters e replay. GATE-08 permanece aberto.
+
+## Retomada — unidade 0115
+
+- `arena.primary_locomotion_team_state_v1` concluída: corrida ativa, altura/velocidade/gravidade do salto, timer de aterrissagem e janela/flash do contra armazenados no registro primário azul. Aliases compatíveis e assinatura hash atualizada.
+- PASS em `team_arena_smoke`, `arena_smoke` (corrida, salto, ataques aéreos e counters), `combat_determinism_smoke` e `ai_only_smoke`; logs `.agent/evidence/primary-locomotion-*-smoke-v1.txt`. `make test` integral segue adiado por processos preexistentes.
+- Próxima tarefa: inventariar e migrar orientação/facing e estados de animação/hit-flash por combatente. GATE-08 permanece aberto.

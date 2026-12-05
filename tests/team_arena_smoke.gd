@@ -186,6 +186,24 @@ func _run() -> void:
 	arena.rival_team[0].projectile_cooldown = 1.3
 	assert(arena.dash_cd == 0.7 and arena.dash_invulnerability_timer == 0.12 and arena.player_dash_animation_timer == 0.1 and arena.player_dash_animation_elapsed == 0.08 and arena.player_dash_direction == Vector2(-1.0, 0.0) and not arena.player_dash_move_pending and arena.player_projectile_cd == 1.2 and arena.rival_projectile_cd == 1.3, "dash and projectile cooldown reads should reflect primary combatant records")
 	assert(arena._simulation_state_hash() != movement_state_hash, "primary dash and projectile state should affect deterministic simulation state")
+	arena.player_is_running = true
+	arena.player_air_height = 22.0
+	arena.player_jump_velocity = 155.0
+	arena.player_jump_gravity = 860.0
+	arena.player_landing_timer = 0.08
+	arena.counter_window_timer = 0.12
+	arena.counter_attack_flash = 0.2
+	assert(arena.player_team[0].is_running and arena.player_team[0].air_height == 22.0 and arena.player_team[0].jump_velocity == 155.0 and arena.player_team[0].jump_gravity == 860.0 and arena.player_team[0].landing_timer == 0.08 and arena.player_team[0].counter_window == 0.12 and arena.player_team[0].counter_flash == 0.2, "locomotion and counter writes should update the primary combatant record")
+	var locomotion_state_hash: String = arena._simulation_state_hash()
+	arena.player_team[0].is_running = false
+	arena.player_team[0].air_height = 18.0
+	arena.player_team[0].jump_velocity = -40.0
+	arena.player_team[0].jump_gravity = 900.0
+	arena.player_team[0].landing_timer = 0.04
+	arena.player_team[0].counter_window = 0.05
+	arena.player_team[0].counter_flash = 0.1
+	assert(not arena.player_is_running and arena.player_air_height == 18.0 and arena.player_jump_velocity == -40.0 and arena.player_jump_gravity == 900.0 and arena.player_landing_timer == 0.04 and arena.counter_window_timer == 0.05 and arena.counter_attack_flash == 0.1, "locomotion and counter reads should reflect the primary combatant record")
+	assert(arena._simulation_state_hash() != locomotion_state_hash, "primary locomotion and counter records should affect deterministic simulation state")
 	arena._reset_match()
 	assert(arena.player_hp == 100.0 and arena.rival_hp == 100.0 and arena.player_energy == 100.0 and arena.rival_energy == 100.0, "reset should restore primary record health and energy through the compatibility properties")
 	assert(arena.player_attack_cd == 0.0 and arena.rival_attack_cd == 0.0, "reset should restore primary attack cooldown records")
@@ -195,6 +213,7 @@ func _run() -> void:
 	assert(not arena.player_guarding and arena.player_hitstun_timer == 0.0 and arena.rival_hitstun_timer == 0.0 and arena.player_stagger_meter == 0.0 and arena.rival_stagger_meter == 0.0 and arena.player_knockdown_timer == 0.0 and arena.rival_knockdown_timer == 0.0 and arena.player_recovery_invulnerability_timer == 0.0 and arena.rival_recovery_invulnerability_timer == 0.0 and arena.player_status_timers.is_empty() and arena.rival_status_timers.is_empty(), "reset should restore primary defense, impact and status state")
 	assert(arena.special_cd == 0.0 and arena.rival_special_cd == 0.0 and arena.player_special_elapsed == 0.0 and arena.player_special_duration == 0.0 and arena.player_special_windup == 0.0 and arena.player_special_impact == 0.0 and not arena.player_special_pending and arena.special_flash == 0.0 and arena.rival_special_elapsed == 0.0 and arena.rival_special_duration == 0.0 and not arena.rival_special_pending, "reset should restore primary special phase state")
 	assert(arena.dash_cd == 0.0 and arena.dash_invulnerability_timer == 0.0 and arena.player_dash_animation_timer == 0.0 and arena.player_dash_animation_elapsed == 0.0 and arena.player_dash_direction == Vector2.ZERO and not arena.player_dash_move_pending and arena.player_projectile_cd == 0.0 and arena.rival_projectile_cd == 0.0, "reset should restore primary dash and projectile state")
+	assert(not arena.player_is_running and arena.player_air_height == 0.0 and arena.player_jump_velocity == 0.0 and arena.player_jump_gravity == 920.0 and arena.player_landing_timer == 0.0 and arena.counter_window_timer == 0.0 and arena.counter_attack_flash == 0.0, "reset should restore primary locomotion and counter state")
 
 	var blue_support: Dictionary = arena.player_team[1]
 	var red_support: Dictionary = arena.rival_team[1]
