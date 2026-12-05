@@ -8,6 +8,7 @@ func _initialize() -> void:
 
 func _run() -> void:
 	var lab: Control = LabScene.instantiate()
+	lab.set_meta("suppress_server_autostart", true)
 	root.add_child(lab)
 	await process_frame
 	assert(lab.grid.get_child_count() == 64, "2D network lab should display its bounded 8x8 board")

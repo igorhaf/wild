@@ -117,6 +117,27 @@ func _run() -> void:
 	await _wait_for_scene()
 	assert(current_scene.name == "AnimaWildsMainMenu", "local multiplayer should return to the menu")
 	menu = current_scene
+	menu.buttons.network_coop_lab.pressed.emit()
+	await _wait_for_scene()
+	assert(current_scene.name == "NetworkCoopLab", "network co-op lab should be reachable from the menu")
+	var server_manager: Node = root.get_node("LocalLobbyServer")
+	var server_deadline := Time.get_ticks_msec() + 6000
+	while str(current_scene.url_field.text).is_empty() and Time.get_ticks_msec() < server_deadline:
+		await process_frame
+	assert(str(current_scene.url_field.text).begins_with("ws://127.0.0.1:"), "menu route should start the bundled loopback server and publish its address")
+	var local_server_pid := int(server_manager.process_id)
+	current_scene.back_button.pressed.emit()
+	var menu_return_deadline := Time.get_ticks_msec() + 3000
+	while (current_scene == null or current_scene.name != "AnimaWildsMainMenu") and Time.get_ticks_msec() < menu_return_deadline:
+		await process_frame
+	assert(current_scene.name == "AnimaWildsMainMenu", "network co-op lab should return to the menu")
+	var server_still_running := FileAccess.file_exists(server_manager.ready_file_path)
+	var server_stop_deadline := Time.get_ticks_msec() + 2000
+	while server_still_running and Time.get_ticks_msec() < server_stop_deadline:
+		await process_frame
+		server_still_running = FileAccess.file_exists(server_manager.ready_file_path)
+	assert(local_server_pid > 0 and not server_still_running, "leaving the network co-op lab should stop its local server")
+	menu = current_scene
 	menu.buttons.competitive_arena.pressed.emit()
 	await _wait_for_scene()
 	assert(current_scene.name == "AnimaWildsArena" and current_scene.competitive_loadout_popup.visible, "Competitive Arena should enter the real normalized loadout draft directly")
@@ -187,7 +208,7 @@ func _run() -> void:
 	assert(audio._panel != null and audio._panel.visible, "audio settings action should open the existing settings panel")
 	audio.toggle_panel()
 	assert(not audio._panel.visible, "audio settings panel should close independently")
-	print("main_menu_smoke: PASS (Continue/New World, quick/competitive arenas, Combat Lab, local P1/P2 multiplayer, RPG, race, twelve minigames, collection, credits, local support and audio)")
+	print("main_menu_smoke: PASS (Continue/New World, quick/competitive arenas, Combat Lab, local P1/P2 and bundled network lab, RPG, race, twelve minigames, collection, credits, local support and audio)")
 	quit(0)
 
 

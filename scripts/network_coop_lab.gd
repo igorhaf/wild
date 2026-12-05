@@ -10,12 +10,15 @@ var room_field: LineEdit
 var status_label: Label
 var result_label: Label
 var grid: GridContainer
+var back_button: Button
 
 
 func _ready() -> void:
 	_build_ui()
 	network_client = Client.new()
 	network_client.event_received.connect(_on_network_event)
+	if not bool(get_meta("suppress_server_autostart", false)):
+		_start_local_server()
 
 
 func _process(_delta: float) -> void:
@@ -62,7 +65,7 @@ func _build_ui() -> void:
 	title.add_theme_color_override("font_color", Color("#f4d99d"))
 	column.add_child(title)
 	var notice := Label.new()
-	notice.text = "Loopback test only · no saves or rewards · requires the Go lobby process running locally"
+	notice.text = "Loopback only · no saves or rewards · this lab starts the bundled local server"
 	notice.add_theme_color_override("font_color", Color("#a9c7b5"))
 	column.add_child(notice)
 
@@ -70,7 +73,7 @@ func _build_ui() -> void:
 	connect_row.add_theme_constant_override("separation", 8)
 	column.add_child(connect_row)
 	url_field = LineEdit.new()
-	url_field.placeholder_text = "Copy the ws_url printed by server/cmd/lobby"
+	url_field.placeholder_text = "Local server address (or paste another local player's address)"
 	url_field.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	connect_row.add_child(url_field)
 	var connect_button := _button("Connect", "#315947")
@@ -93,12 +96,12 @@ func _build_ui() -> void:
 	var start_button := _button("Start Co-op", "#775f31")
 	start_button.pressed.connect(_start_game)
 	room_row.add_child(start_button)
-	var back_button := _button("Close", "#4b4540")
-	back_button.pressed.connect(func() -> void: get_tree().quit())
+	back_button = _button("Back to Menu", "#4b4540")
+	back_button.pressed.connect(_return_to_menu)
 	room_row.add_child(back_button)
 
 	status_label = Label.new()
-	status_label.text = "Start the loopback server and connect two local clients."
+	status_label.text = "Starting the bundled loopback server…"
 	status_label.add_theme_color_override("font_color", Color("#d6e5db"))
 	column.add_child(status_label)
 	result_label = Label.new()
@@ -121,6 +124,15 @@ func _build_ui() -> void:
 	column.add_child(controls)
 
 
+func _start_local_server() -> void:
+	var result: Dictionary = await get_node("/root/LocalLobbyServer").start_server()
+	if bool(result.get("ok", false)):
+		url_field.text = str(result.get("url", ""))
+		status_label.text = "Local server ready · Connect to create or join a room."
+	else:
+		status_label.text = "Local server unavailable · %s" % str(result.get("error", "unknown error"))
+
+
 func _button(text: String, color: String) -> Button:
 	var button := Button.new()
 	button.text = text
@@ -138,6 +150,19 @@ func _button(text: String, color: String) -> Button:
 func _connect_to_server() -> void:
 	var connect_error: int = network_client.connect_to_loopback(url_field.text.strip_edges(), "lab-%d" % Time.get_ticks_msec(), "local-lab-nonce-%d" % Time.get_ticks_msec())
 	status_label.text = "Connecting…" if connect_error == OK else "Connection refused: use a valid loopback ws:// URL."
+
+
+func _return_to_menu() -> void:
+	if network_client != null:
+		network_client.close()
+	await get_node("/root/LocalLobbyServer").stop_server()
+	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+
+
+func _exit_tree() -> void:
+	if network_client != null:
+		network_client.close()
+	get_node("/root/LocalLobbyServer").stop_server()
 
 
 func _create_room() -> void:

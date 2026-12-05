@@ -12,6 +12,7 @@ GameState="*res://scripts/game_state.gd"
 ControlSettings="*res://scripts/control_settings.gd"
 AudioSettings="*res://scripts/audio_settings.gd"
 WorldSession="*res://scripts/world_session.gd"
+LocalLobbyServer="*res://scripts/local_lobby_server.gd"
 
 [display]
 window/size/viewport_width=640

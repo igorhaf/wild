@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"crypto/rand"
+	"crypto/subtle"
 	"encoding/binary"
 	"encoding/hex"
 	"encoding/json"
@@ -13,6 +14,7 @@ import (
 	"net"
 	"net/http"
 	"regexp"
+	"strings"
 	"sync"
 	"time"
 
@@ -93,15 +95,22 @@ type delivery struct {
 
 // Server owns volatile lobby and cooperative match state; it grants no profile rewards.
 type Server struct {
-	mu          sync.Mutex
-	rooms       map[string]*room
-	sessions    map[string]*clientSession
-	nextRoom    uint64
-	connections int
+	mu                sync.Mutex
+	rooms             map[string]*room
+	sessions          map[string]*clientSession
+	nextRoom          uint64
+	connections       int
+	shutdownToken     string
+	shutdownRequested chan struct{}
+	shutdownOnce      sync.Once
 }
 
-func NewServer() *Server {
-	return &Server{rooms: make(map[string]*room), sessions: make(map[string]*clientSession)}
+func NewServer(shutdownToken ...string) *Server {
+	token := ""
+	if len(shutdownToken) > 0 {
+		token = shutdownToken[0]
+	}
+	return &Server{rooms: make(map[string]*room), sessions: make(map[string]*clientSession), shutdownToken: token, shutdownRequested: make(chan struct{})}
 }
 
 func NewHandler() http.Handler { return NewServer().Handler() }
@@ -113,8 +122,19 @@ func (s *Server) Handler() http.Handler {
 		_, _ = io.WriteString(w, "ok\n")
 	})
 	mux.HandleFunc("GET /ws", s.handleWebSocket)
+	mux.HandleFunc("POST /shutdown", func(w http.ResponseWriter, r *http.Request) {
+		provided := strings.TrimPrefix(r.Header.Get("Authorization"), "Bearer ")
+		if s.shutdownToken == "" || len(provided) != len(s.shutdownToken) || subtle.ConstantTimeCompare([]byte(provided), []byte(s.shutdownToken)) != 1 {
+			http.Error(w, "forbidden", http.StatusForbidden)
+			return
+		}
+		s.shutdownOnce.Do(func() { close(s.shutdownRequested) })
+		w.WriteHeader(http.StatusAccepted)
+	})
 	return mux
 }
+
+func (s *Server) ShutdownRequested() <-chan struct{} { return s.shutdownRequested }
 
 // Listen rejects public and wildcard bind addresses; this prototype is loopback-only.
 func Listen(address string) (net.Listener, error) {

@@ -71,3 +71,12 @@ Para o trial local, um amuleto selecionável e a faixa de nível da criatura sel
 - Decisão: ampliar o envelope para `AW` v2, sem mudar cabeçalho nem kinds v1, com Start/Input/Snapshot/Result tipados. Validar slot pela sessão WebSocket, sequência da conexão, ID monotônico do comando, ação e cadência. Rodar apenas a expedição `coop-seed-grove-v1` a 60 Hz no servidor Go; enviar snapshots a 10 Hz e registrar inputs suficientes para reconstruir hash final.
 - Restrições: partida de exatamente dois participantes, seed aleatória por servidor e PRNG explícito para estado determinístico, loopback-only, sem persistência/recompensa e com aborto em desconexão. A cena 2D é ferramenta isolada. A escolha de WebSocket ainda não foi medida para arena e não implica adequação ao combate.
 - Evidência: `.agent/evidence/network-authoritative-coop-v1.md`; `go test -race`, dois clientes Godot e suíte integral passaram. Próximo: ciclo de vida de servidor local empacotado e rota real no menu; depois resolver os requisitos remotos de segurança/serviço, autoridade dos modos completos, medição e compatibilidade das plataformas.
+
+## ADR-003 — ciclo de vida do laboratório loopback empacotado
+
+- Data: 2026-12-05.
+- Estado: aceito para protótipo local; sem alegação de validação de cliente distribuído ou Windows nativo.
+- Contexto: a seção 36 exige iniciar servidor local automaticamente quando necessário e não exigir Go do jogador; a seção 55 pede servidor incluído para Linux/Windows. O protótipo ainda precisa limitar-se ao loopback.
+- Decisão: compilar artefatos Go estáticos para Linux/Windows amd64 e incluí-los como recursos Godot; extrair para `user://` antes de executar porque PCK não é um caminho executável. O autoload inicia em `127.0.0.1:0`, valida a prontidão por HTTP e encerra pelo endpoint loopback usando token de 256 bits gerado pelo cliente; parada do Go fecha tick loop e servidor HTTP. O runtime não invoca o toolchain.
+- Limites: build PE foi inspecionado/cross-compiled, mas não executado num Windows nativo. Sem empacotamento dos próprios clientes, installer/AppImage, segurança de sessão remota, NAT/matchmaking/reconexão ou autoridade da arena/RPG. Não aprova GATE-07.
+- Evidência: `.agent/evidence/network-coop-lab-menu-packaging-v1.md`.

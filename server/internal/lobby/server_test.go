@@ -3,6 +3,7 @@ package lobby
 import (
 	"context"
 	"encoding/json"
+	"net/http"
 	"net/http/httptest"
 	"strings"
 	"testing"
@@ -54,6 +55,38 @@ func TestLoopbackCreateJoinAndRejectUnknownRoom(t *testing.T) {
 	failed := sendAndRead(t, guest, protocol.Frame{Version: 1, Kind: 4, Sequence: 3, Payload: missingPayload})
 	if failed.Kind != 6 || !strings.Contains(string(failed.Payload), "join_failed") {
 		t.Fatalf("missing room should return typed Error, got %#v", failed)
+	}
+}
+
+func TestLocalProcessShutdownRequiresToken(t *testing.T) {
+	server := NewServer("secret-token")
+	httpServer := httptest.NewServer(server.Handler())
+	defer httpServer.Close()
+	unauthorized, err := http.Post(httpServer.URL+"/shutdown", "text/plain", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	unauthorized.Body.Close()
+	if unauthorized.StatusCode != 403 {
+		t.Fatalf("unauthorized shutdown status = %d, want 403", unauthorized.StatusCode)
+	}
+	request, err := http.NewRequest(http.MethodPost, httpServer.URL+"/shutdown", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	request.Header.Set("Authorization", "Bearer secret-token")
+	response, err := http.DefaultClient.Do(request)
+	if err != nil {
+		t.Fatal(err)
+	}
+	response.Body.Close()
+	if response.StatusCode != 202 {
+		t.Fatalf("authorized shutdown status = %d, want 202", response.StatusCode)
+	}
+	select {
+	case <-server.ShutdownRequested():
+	case <-time.After(time.Second):
+		t.Fatal("authorized shutdown request did not notify the process lifecycle")
 	}
 }
 

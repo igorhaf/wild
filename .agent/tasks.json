@@ -2256,23 +2256,53 @@
     },
     {
       "id": "network.coop_lab_menu_and_packaged_server_v1",
-      "status": "pending",
+      "status": "complete",
       "depends_on": [
         "network.authoritative_coop_slice_v1",
         "phase1.main_menu_entry_v1"
       ],
       "files": [
+        "project.godot",
         "scripts/main_menu.gd",
+        "scripts/local_lobby_server.gd",
+        "scripts/network_coop_lab.gd",
         "scenes/main_menu.tscn",
-        "scripts/network_client.gd",
-        "server/cmd/lobby",
+        "scenes/network_coop_lab.tscn",
+        "server/cmd/lobby/main.go",
+        "server/internal/lobby/server.go",
+        "server/internal/lobby/server_test.go",
+        "server/packaged/linux-amd64/anima-wilds-lobby.bin",
+        "server/packaged/windows-amd64/anima-wilds-lobby.exe",
         "Makefile",
-        "project.godot"
+        "tests/local_lobby_server_smoke.gd",
+        "tests/main_menu_smoke.gd"
       ],
       "acceptance": "Expose the local cooperative development slice through a real menu route, provide a project-controlled local Go server lifecycle (start, health/readiness, error reporting and clean stop), and build/package a platform-specific server binary so players do not need Go installed. Validate the launch path, lobby/game roundtrip, return navigation and cleanup. Keep the server loopback-only; do not mark GATE-07 or remote multiplayer complete.",
       "evidence": [
         ".agent/evidence/network-coop-lab-menu-packaging-v1.md",
-        ".agent/checkpoints/0100-coop-lab-menu-packaging.md"
+        ".agent/checkpoints/0100-coop-lab-menu-packaging.md",
+        ".agent/logs/local-lobby-server-smoke.log",
+        ".agent/logs/main-menu-smoke.log"
+      ],
+      "verification": "PASS: make test GO=/home/meada/.local/share/anima-wilds/toolchains/go1.27.4/bin/go; cd server && /home/meada/.local/share/anima-wilds/toolchains/go1.27.4/bin/go test -race -count=1 ./...; Linux server start/health/stop; Windows PE cross-build (not run natively)"
+    },
+    {
+      "id": "network.reconnect_and_fault_harness_v1",
+      "status": "pending",
+      "depends_on": [
+        "network.coop_lab_menu_and_packaged_server_v1"
+      ],
+      "files": [
+        "server/internal/lobby",
+        "server/internal/simulation/cooperative",
+        "scripts/network_client.gd",
+        "tests/network_lobby_smoke.gd",
+        "Makefile"
+      ],
+      "acceptance": "Build a reproducible two-client resilience harness for the authoritative co-op slice. Exercise bounded latency/jitter, dropped or delayed input, abrupt disconnect, reconnect/resume or a clearly authoritative abort/restart, duplicate packets after reconnect, and cleanup. Assert both clients converge on the same terminal hash or both report the same explicit abort; repeat schedules deterministically. Keep all addresses loopback-only and do not claim remote security, complete multiplayer, or GATE-07.",
+      "evidence": [
+        ".agent/evidence/network-reconnect-fault-harness-v1.md",
+        ".agent/checkpoints/0101-network-resilience.md"
       ]
     }
   ]

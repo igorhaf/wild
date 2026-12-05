@@ -2,7 +2,7 @@ GODOT ?= godot
 PYTHON ?= python3
 GO ?= go
 
-.PHONY: run run-network-coop-lab import test network-protocol-smoke network-lobby-smoke network-coop-lab-smoke capture-rpg-battle-ui benchmark-rpg-balance benchmark-mirror benchmark-styles benchmark-combat-smoke benchmark-combat-100k analyze-competitive-sources trace-team-target regenerate-art regenerate-audio regenerate-evolution-art regenerate-background regenerate-content verify-assets verify-audio-runtime
+.PHONY: run run-network-coop-lab import test package-local-servers network-protocol-smoke network-lobby-smoke network-coop-lab-smoke local-lobby-server-smoke capture-rpg-battle-ui benchmark-rpg-balance benchmark-mirror benchmark-styles benchmark-combat-smoke benchmark-combat-100k analyze-competitive-sources trace-team-target regenerate-art regenerate-audio regenerate-evolution-art regenerate-background regenerate-content verify-assets verify-audio-runtime
 
 run:
 	$(GODOT) --path .
@@ -16,9 +16,10 @@ capture-rpg-battle-ui:
 import:
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/editor-import.log --headless --editor --path . --quit
 
-test: import
+test: import package-local-servers
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/network-protocol-smoke.log --headless --path . --script res://tests/network_protocol_smoke.gd
 	cd server && $(GO) test ./...
+	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/local-lobby-server-smoke.log --headless --path . --script res://tests/local_lobby_server_smoke.gd
 	GO_BIN="$(GO)" bash tools/run_network_lobby_smoke.sh
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/network-coop-lab-smoke.log --headless --path . --script res://tests/network_coop_lab_smoke.gd
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/arena-smoke.log --headless --path . --script res://tests/arena_smoke.gd
@@ -73,6 +74,21 @@ network-lobby-smoke:
 
 network-coop-lab-smoke:
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/network-coop-lab-smoke.log --headless --path . --script res://tests/network_coop_lab_smoke.gd
+
+SERVER_GO_SOURCES := $(shell find server -name '*.go' -type f)
+
+package-local-servers: server/packaged/linux-amd64/anima-wilds-lobby.bin server/packaged/windows-amd64/anima-wilds-lobby.exe
+
+server/packaged/linux-amd64/anima-wilds-lobby.bin: $(SERVER_GO_SOURCES) server/go.mod server/go.sum
+	mkdir -p server/packaged/linux-amd64
+	CGO_ENABLED=0 GOOS=linux GOARCH=amd64 $(GO) -C server build -trimpath -ldflags "-s -w" -o packaged/linux-amd64/anima-wilds-lobby.bin ./cmd/lobby
+
+server/packaged/windows-amd64/anima-wilds-lobby.exe: $(SERVER_GO_SOURCES) server/go.mod server/go.sum
+	mkdir -p server/packaged/windows-amd64
+	CGO_ENABLED=0 GOOS=windows GOARCH=amd64 $(GO) -C server build -trimpath -ldflags "-s -w" -o packaged/windows-amd64/anima-wilds-lobby.exe ./cmd/lobby
+
+local-lobby-server-smoke: package-local-servers import
+	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/local-lobby-server-smoke.log --headless --path . --script res://tests/local_lobby_server_smoke.gd
 
 benchmark-mirror: import
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/ai-mirror-matrix.log --headless --path . --script res://tools/run_ai_mirror_matrix.gd

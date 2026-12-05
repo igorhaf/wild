@@ -78,6 +78,7 @@ func _build_menu() -> void:
 	_add_menu_button(column, "Competitive Arena", "competitive_arena", "CompetitiveArenaButton")
 	_add_menu_button(column, "Combat Lab", "combat_lab", "CombatLabButton")
 	_add_menu_button(column, "Multiplayer · Local Co-op", "multiplayer", "MultiplayerButton")
+	_add_menu_button(column, "Network Co-op Lab · Local", "network_coop_lab", "NetworkCoopLabButton")
 	_add_menu_button(column, "Tactical RPG  ·  4×4", "rpg", "RpgButton")
 	_add_menu_button(column, "Ground Race", "race", "GroundRaceButton")
 	_add_menu_button(column, "Mini-games  ·  12 trails", "minigames", "MinigamesButton")
@@ -200,6 +201,8 @@ func _on_menu_action(action: String) -> void:
 		"multiplayer":
 			get_node("/root/GameState").pending_multiplayer_entry = "local_cooperative_expedition"
 			get_tree().change_scene_to_file("res://scenes/minigames/cooperative_expedition.tscn")
+		"network_coop_lab":
+			get_tree().change_scene_to_file("res://scenes/network_coop_lab.tscn")
 		"rpg":
 			get_tree().change_scene_to_file(RPG_SCENE)
 		"race":

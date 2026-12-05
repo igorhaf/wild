@@ -67,4 +67,6 @@ Go `1.27.4`, Linux x86-64, foi obtido da página oficial de downloads e instalad
 
 ## Cliente de desenvolvimento 2D
 
-`scenes/network_coop_lab.tscn` mostra as coordenadas autoritativas num tabuleiro 8×8, posições dos dois animais, sementes restantes, tick confirmado e resultado final. WASD/setas enviam ações pelo `NetworkClient`. A cena serve para validação do recorte e não está ligada ao menu nem inicia o servidor; `network_coop_lab_smoke.gd` valida a tradução de snapshot/result em UI sem substituir o teste de dois clientes real.
+`scenes/network_coop_lab.tscn` mostra as coordenadas autoritativas num tabuleiro 8×8, posições dos dois animais, sementes restantes, tick confirmado e resultado final. WASD/setas enviam ações pelo `NetworkClient`. `network_coop_lab_smoke.gd` valida a tradução de snapshot/result em UI sem substituir o teste de dois clientes real. A rota pelo menu e o processo empacotado têm smoke próprio.
+
+Desde a unidade 0100, a rota “Network Co-op Lab · Local” no menu chama `LocalLobbyServer`: ele escolhe o executável incluído conforme Linux/Windows amd64, extrai a cópia executável para `user://network_server`, inicia com bind loopback e aguarda `/healthz`. O servidor recebe um token aleatório efêmero para `POST /shutdown`; só o detentor do token pode pedir encerramento, com comparação em tempo constante. O cliente grava log e remove o arquivo de readiness em parada normal. `make package-local-servers` compila os alvos; o jogo não chama o toolchain Go. O executável Windows foi somente cross-compiled no host Linux.
