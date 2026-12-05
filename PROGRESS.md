@@ -253,3 +253,9 @@ Integrados seis amuletos emprestados e quatro estratos de nível real ao vetor c
 - Smoke focal cobriu seed diário, modo assistido, P1/P2, vitória, timeout, recorde e não duplicação de bônus. Entrada `J`, retorno Escape; fluxo de cena cobre doze minigames.
 - `make test` passou com os smokes dos doze minigames, regressão geral e validadores. Captura OpenGL repetida duas vezes, SHA-256 idêntico e revisada; três sons regenerados duas vezes com hashes idênticos. Evidência `.agent/evidence/cooperative-expedition-minigame-v1.md`; checkpoint 0068.
 - GATE-14 agora tem cobertura individual de 12/12, mas segue `IN_PROGRESS` até auditar requisitos transversais de competitividade, qualidade e balanceamento. Nenhum gate foi aprovado.
+
+## 2026-12-04 — GATE-14: minigames verificados
+
+- Relatório formal mapeia critérios da especificação, os doze smokes, fluxo de cenas, arte/áudio, vantagem anatômica e aplicabilidade condicional de normalização competitiva.
+- `make test` passou com exit code 0 e log arquivado. Doze capturas OpenGL e relatórios individuais estão referenciados com SHA-256.
+- GATE-14 foi marcado `VERIFIED`; evidência `.agent/reports/gate-14-minigames-acceptance-v1.md`, snapshot `.agent/evidence/gate-progress-audit-v14.md`, checkpoint 0069. Restam 15 gates em progresso e 5 não iniciados; Goal continua ativo.

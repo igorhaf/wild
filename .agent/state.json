@@ -6,7 +6,7 @@
   "spec_sha256": "9735540430b82d34cca8588da594d162914739f03b1c25d7393812a7bfa331b6",
   "overall_status": "in_progress",
   "phase": 1,
-  "current_task": "minigames.full_catalog",
+  "current_task": "audio.full_catalog_v1",
   "completed_tasks": [
     "specification.persisted",
     "native_goal.activated",
@@ -89,7 +89,9 @@
     "minigames.survival_waves_v1",
     "minigames.creature_football_v1",
     "minigames.knockout_arena_v1",
-    "minigames.cooperative_expedition_v1"
+    "minigames.cooperative_expedition_v1",
+    "minigames.full_catalog",
+    "audio.gate14_acceptance_v1"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -99,15 +101,15 @@
     "arena.combat_lab",
     "arena.competitive_casual_free_modes",
     "equipment.pve_inventory_economy_v1",
-    "minigames.full_catalog"
+    "audio.full_catalog_v1"
   ],
   "dependencies": [
     "Godot 4.6.1 stable runtime",
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0068-cooperative-expedition-minigame.md",
-  "next_action": "Auditar critérios transversais de GATE-14 para as doze modalidades, especialmente competitividade aplicável, balanceamento e qualidade visual/sonora; manter IN_PROGRESS até evidência suficiente. Prosseguir depois pelas fases e gates restantes do Goal.",
+  "last_checkpoint": "0069-gate14-minigames-verified.md",
+  "next_action": "Auditar a seção 42 de PROJECT_SPEC.md. Inventariar efeitos e música existentes; decompor em unidades pequenas para completar áudio original, 16 faixas estruturadas, loops, normalização e controles de categorias; manter GATE-15 pendente até validar todos os requisitos.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -289,7 +291,10 @@
     "cooperative_expedition_smoke: deterministic daily route, solo AI partner, local two-player controls, cooperative objective, success, timeout, record, daily reward idempotency and replay",
     "scene_flow_smoke: J enters cooperative expedition, Escape returns; twelve minigames",
     "OpenGL/Xvfb cooperative expedition capture twice at 1280x720, identical SHA-256 and visually inspected",
-    "make test after cooperative expedition: focused smokes for all twelve minigames, scene flow, validators and benchmark unit tests (exit 0)"
+    "make test after cooperative expedition: focused smokes for all twelve minigames, scene flow, validators and benchmark unit tests (exit 0)",
+    "make test after adding all twelve minigame smokes: exit 0; full regression, scene flow, validators and benchmark unit tests",
+    "Gate-14 acceptance audit: all twelve minigame smokes, OpenGL screenshots and local/unranked competitive scope documented; only GATE-14 marked VERIFIED",
+    "sha256sum of twelve 1280x720 minigame captures recorded in gate-14-minigames-acceptance-v1.md"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -1005,7 +1010,7 @@
     ".agent/checkpoints/0061-aquatic-race-minigame.md": "4954f24dbdb0f84ac183bcaf584e050c56663c66f8d64f8b4a1617bfb2207581",
     ".agent/logs/aquatic-race-smoke.log": "68a6a5d071de9e4644f3b92b2748b258e406bbc8d6eb1680fdad4d202662625c",
     ".agent/logs/aquatic-race-capture.log": "aa3e21156748c55b1d9f00bc389c4ef961891abd623c6763323816fefd01b056",
-    "RESUME.md": "1a6953531ac7ca0ce320c8d516e77702c2655cc0bab8ffb290d058033bfec7d7",
+    "RESUME.md": "89d9adac19be50f812ba8fabb568e3216ca727bc53ccc450557e0b47e0a75193",
     "assets/audio/aerial_circuit_start.wav": "c28e23616bd00dc1d2e99fd55a52f0a40bd6b6c9ea8b57c956ac67662e721a47",
     "assets/audio/aerial_circuit_start.wav.import": "6d1c68e8b76d85651551dae6a906ea43024331fbc811f19ba28516d35b538761",
     "assets/audio/aerial_ring.wav": "8308704f6a69ee21ddb0089293d91d526c949250d8f00d17d83dadcc208f9ad0",
@@ -1046,11 +1051,11 @@
     ".agent/evidence/ai-combat-benchmark-100k-v1.json": "543ac07584e756d58dfd1f4dcf432f0c54a2d725db0004b62fd72fb05bef6fbb",
     ".agent/evidence/gate-progress-audit-v9.md": "c32c2d279fb20636ca8e6ae2cc0915ab16e59b4390d113e50496a5afad712848",
     ".agent/checkpoints/0064-flag-capture-minigame.md": "8c35570d227ec0dc142f8ad96ac9b77760b2ee2ce8c2f2e6724092c001c7a09b",
-    "ACCEPTANCE_CRITERIA.md": "d3b64faa23b100c632dd41782b624eb8cb958111d6059ee85dc7cef21b8c3528",
-    "IMPLEMENTATION.md": "e50f6dfa7efe6303aa8e356fcee97c17b91d4c231d91042daafe69aa5ecd6b83",
-    "PROGRESS.md": "4f0829bd49d336b466c6d71866592e235c07ab8665cdf9be60c92df6e963b965",
-    ".agent/tasks.json": "c043762b84e787811c2e994bd46c12939f4dfbd4a8e62357d1676fc3be0af5ab",
-    ".agent/dependencies.json": "d48dcbd724102589c5603c32cfbc6b0cefbe43bd737490ec22a6b56d79ec1bfa",
+    "ACCEPTANCE_CRITERIA.md": "5c42fe5dd4ccc6cf14d14b957bc07c1af59147f90074d813b80439fcd241b3f0",
+    "IMPLEMENTATION.md": "e1f90cc777aca64df31cdf77f16f11dbc6d7c354851e421b61a20bbf88c25ff1",
+    "PROGRESS.md": "42a6392c5ec9531e4db5fe1dedc1b94b8bd4d9792834f7095710f4bcef2bca1b",
+    ".agent/tasks.json": "5e9895e011c40c8783806edda753caed117e198e76533ba1c9a2d8881784b72d",
+    ".agent/dependencies.json": "d9627a93866dc0570d2af6c8d3ddd94fc89ce13e1a8b6f393f86d9fb23678c02",
     "assets/audio/flag_capture_start.wav": "fecb5c7d31a5e7f1f6cc21ea7ff2bd2621dfc035152a2b1a152830d65260759c",
     "assets/audio/flag_score.wav": "cd34d8d15cc96bf8e875017351a2b803db1119c6fe0a0d8d8f18d53f38cd62e2",
     "scenes/minigames/flag_capture.tscn": "ea9ced9f3f10ba8f0107c09fa1c8c360c6e917cabd60125b26073637a3720203",
@@ -1096,7 +1101,7 @@
     "tests/knockout_arena_smoke.gd.uid": "c7976da55541aac915c33af0bbb7061abd2cdfbeba3256cd407662a200b89cfb",
     "tools/capture_knockout_arena.gd": "68a6056d3a617f9f4a9bc3ad507b027a97d40eee4ea05e27d0e0facb06e1173f",
     "tools/capture_knockout_arena.gd.uid": "c987aa78426f410cfc43c580439eb12f9c1f3ff30122a96c9ab0be91297e0d0c",
-    "ROADMAP.md": "b65418143109645851608e7dfabdbf7f461f80562695ae8e4da423ebda53a9cf",
+    "ROADMAP.md": "a53081fe178d19b23bd2be23fd233e1bdb7454961ef0f54eb4da20b51805f6d7",
     ".agent/evidence/cooperative-expedition-minigame-v1.md": "9eb5d0ede60edbf0b89c0fb313de5c0b2fbf0127af3ee771063b766472fa94c4",
     ".agent/evidence/cooperative-expedition-1280x720.png": "43511842b39476f45a77214b401277314a9fbf3708f8b7a36d4c68498ed755c6",
     ".agent/evidence/gate-progress-audit-v13.md": "03c361fbebae7e7bb0a20eb735ffb9e3d643f8c4cbd3a44a5b330bb21889fd23",
@@ -1117,7 +1122,11 @@
     "tests/cooperative_expedition_smoke.gd": "932a0f0452a122b50488152de93fd0423862af1fe06443031905efb1b4cb219b",
     "tests/cooperative_expedition_smoke.gd.uid": "a63ee08986d704f4ba157a936e3fa4e142e11d2af0f95eaa00b926a2873b0d0b",
     "tools/capture_cooperative_expedition.gd": "52964c378f068708b2a3fc0f137faf3239474200d5c4d027c91df233445549c0",
-    "tools/capture_cooperative_expedition.gd.uid": "a284b3987dc75d088233bd343dc392154c743b5925a96049634961c9085d5459"
+    "tools/capture_cooperative_expedition.gd.uid": "a284b3987dc75d088233bd343dc392154c743b5925a96049634961c9085d5459",
+    ".agent/reports/gate-14-minigames-acceptance-v1.md": "df11838320ee92a5d914de4e2762d32ee86a1245bfa474332ce54dd0ab29f936",
+    ".agent/logs/gate14-minigames-make-test.log": "c84d9a67b5883c97f123da718703895a04de565b681fac0ef103f8aba58a3d79",
+    ".agent/evidence/gate-progress-audit-v14.md": "9641ade610cb2d1a2fb49ddfad2e0d488d4c8a1432da763ed08d42292fa27384",
+    ".agent/checkpoints/0069-gate14-minigames-verified.md": "5aa61046eec04352e16722b49165ae6bfc508f235d713321db10affeb1ccceb5"
   },
   "active_execution": null
 }

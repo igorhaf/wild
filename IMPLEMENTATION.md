@@ -261,3 +261,9 @@ A execução AI-only de 100.224 jogos continua válida como baseline de sua pró
 - Incluídos modo solo com parceiro IA e modo local para dois jogadores (P1 WASD/E; P2 setas/Enter), três dificuldades, vitória/retirada, recorde, replay e recompensas diárias idempotentes. Entrada `J`, retorno Escape, fundo Mosslight e três sons originais.
 - Corrigida a suíte de regressão para executar os 12 smokes de minigame. `make test` passou com fluxo de doze cenas, validadores de conteúdo/assets e unit tests; captura OpenGL repetível e revisada. `.agent/evidence/cooperative-expedition-minigame-v1.md`; checkpoint 0068.
 - GATE-14 agora tem 12/12 fatias com evidência. Permanece `IN_PROGRESS` até a revisão transversal de qualidade, competitividade e balanceamento; nenhum gate aprovado.
+
+## 2026-12-04 — GATE-14 verificado
+
+- Produzida matriz formal para as 12 modalidades da seção 33, referenciando relatórios, smokes e capturas 1280×720 com SHA-256. `make test` executa os doze smokes e passou com exit code 0; log reproduzível arquivado em `.agent/logs/gate14-minigames-make-test.log`.
+- Revisão condicional de competitividade: catálogo sem partidas ranqueadas/matchmaking humano. Provas são locais contra IA, puzzles individuais ou cooperação. Registros são locais por criatura/dificuldade; não foi alegada igualdade competitiva online.
+- GATE-14 marcado `VERIFIED` no pacote `.agent/reports/gate-14-minigames-acceptance-v1.md`. Auditoria v14: 1 verificado, 15 em progresso, 5 não iniciados. Limitadores (playtest subjetivo, multiplayer online e balanceamento geral) continuam associados a outros requisitos/gates.

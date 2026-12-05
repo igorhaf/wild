@@ -1304,7 +1304,7 @@
     },
     {
       "id": "minigames.full_catalog",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "minigames.ground_race_v1"
       ],
@@ -1313,7 +1313,10 @@
         ".agent/checkpoints/0068-cooperative-expedition-minigame.md",
         ".agent/evidence/cooperative-expedition-minigame-v1.md",
         ".agent/evidence/gate-progress-audit-v13.md",
+        ".agent/evidence/gate-progress-audit-v14.md",
         ".agent/evidence/knockout-arena-minigame-v1.md",
+        ".agent/logs/gate14-minigames-make-test.log",
+        ".agent/reports/gate-14-minigames-acceptance-v1.md",
         "PROJECT_SPEC.md",
         "assets/audio/knockout_hit.wav",
         "assets/audio/knockout_start.wav",
@@ -1332,7 +1335,7 @@
         "tools/generate_audio.py"
       ],
       "acceptance": "Implement and validate all 12 complete minigames named in PROJECT_SPEC.md, with rules, tutorial, win conditions, scoring, progression rewards, UI, audio, artwork, appropriate bots, adjustable difficulty and quick replay; verify anatomical advantages and competitive normalization.",
-      "evidence": "12/12 feature slices have focused smoke/evidence and are covered by make test; GATE-14 remains IN_PROGRESS pending its cross-catalog quality, competitive-normalization and balance audit. See .agent/evidence/gate-progress-audit-v13.md."
+      "evidence": "VERIFIED: .agent/reports/gate-14-minigames-acceptance-v1.md; 12/12 focused smokes, scene flow, OpenGL captures, full make test and validators. Gate limitations are explicit."
     },
     {
       "id": "minigames.treasure_hunt_v1",
@@ -1624,6 +1627,25 @@
       ],
       "acceptance": "Deliver a timed daily animal co-op expedition through three shrines, with a local AI companion and optional local two-player input, three difficulties, deterministic routes, cooperative progress, scoring, win/timeout, best record, quick replay and idempotent daily progression rewards. Integrate entry/return, Mosslight art, original deterministic audio, capture and scene smoke; run all twelve minigame smokes, full regression and content/asset validators. Keep GATE-14 in progress pending cross-catalog quality, competitive normalization where applicable, and balance evidence.",
       "evidence": ".agent/evidence/cooperative-expedition-minigame-v1.md; .agent/evidence/cooperative-expedition-1280x720.png; focused smoke, scene flow, full test suite and validators"
+    },
+    {
+      "id": "audio.full_catalog_v1",
+      "status": "in_progress",
+      "depends_on": [
+        "foundation.godot_bootstrap",
+        "arena.combat_content_catalog",
+        "exploration.grove_slice",
+        "minigames.full_catalog"
+      ],
+      "files": [
+        "PROJECT_SPEC.md",
+        "tools/generate_audio.py",
+        "assets/audio/",
+        "scripts/arena.gd",
+        "scripts/exploration.gd"
+      ],
+      "acceptance": "Audit and implement PROJECT_SPEC.md section 42: all required original interface/combat/element/fusion/evolution/creature/biome/minigame/boss audio, at least 16 structured original music tracks for menu, exploration, biomes, arenas, bosses, events, minigames and community, seamless loops, normalized mix and independent music/SFX/ambience/UI controls. Store deterministic source/provenance and test import, validators, playback and track lengths. Keep GATE-15 pending until every criterion has reproducible evidence.",
+      "evidence": "Initial Mosslight music and original synthesized effects exist; full inventory, 16-track catalog, mixer controls and complete gate evidence are pending."
     }
   ]
 }
