@@ -1638,6 +1638,8 @@ func _capture_ai_only_input() -> Dictionary:
 	var target_position := ai_only_rival_snapshot_position if target.node == rival else _combatant_position(target)
 	var offset := target_position - player.position
 	var distance := offset.length()
+	if absf(offset.x) > 1.0:
+		player_facing = signf(offset.x)
 	var attack_box := _make_melee_hitbox(player.position, player_facing, float(_current_fighter().reach), 56.0)
 	var in_attack_range := attack_box.intersects(_make_hurtbox(target_position))
 	var observation := {"direction":offset, "distance":distance, "in_attack_range":in_attack_range, "attack_ready":player_attack_cd <= 0.0 and player_attack_flash <= 0.0, "opponent_attacking":rival_attack_flash > 0.0, "opponent_recovering":rival_hitstun_timer > 0.0 or rival_knockdown_timer > 0.0, "tick":simulation_tick}

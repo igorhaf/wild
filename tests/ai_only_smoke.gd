@@ -7,6 +7,7 @@ func _initialize() -> void:
 
 func _run() -> void:
 	const CombatAgentScript = preload("res://scripts/combat_agent.gd")
+	await _test_ai_target_facing()
 	var first_run: Dictionary = await _run_ai_match("ai_only_first")
 	var second_run: Dictionary = await _run_ai_match("ai_only_second")
 	var fast_run: Dictionary = await _run_ai_match("ai_only_fast", 0, 1, "aggressive", "aggressive", true)
@@ -60,6 +61,42 @@ func _run() -> void:
 	assert(fused_run.telemetry.blue_element_fusion_id == "earth__fire" and fused_run.telemetry.red_element_fusion_id == "earth__fire", "fused element identity should be recorded for both AI sides")
 	print("ai_only_smoke: PASS (deterministic telemetry=%s; mirrored=%s; mixed styles=%s; no profile rewards)" % [JSON.stringify(first_run.telemetry), JSON.stringify(mirrored_run.telemetry), JSON.stringify(style_run.telemetry)])
 	quit(0)
+
+
+func _test_ai_target_facing() -> void:
+	var arena = load("res://scenes/arena.tscn").instantiate()
+	arena.profile_path = "user://ai_only_facing_profile.json"
+	arena.telemetry_path = "user://ai_only_facing_telemetry.jsonl"
+	arena.set_process(false)
+	arena.set_physics_process(false)
+	root.add_child(arena)
+	arena.set_process(false)
+	arena.set_physics_process(false)
+	await process_frame
+	arena._set_ai_only_mode(0, 1)
+	arena.player.position = Vector2(410.0, 270.0)
+	arena.rival.position = Vector2(300.0, 270.0)
+	arena.ai_only_player_snapshot_position = arena.player.position
+	arena.ai_only_rival_snapshot_position = arena.rival.position
+	arena.player_facing = 1.0
+	arena._capture_ai_only_input()
+	assert(arena.player_facing == -1.0, "blue AI must face its current target after actors cross")
+	arena.player.position = Vector2(300.0, 270.0)
+	arena.rival.position = Vector2(410.0, 270.0)
+	arena.ai_only_player_snapshot_position = arena.player.position
+	arena.ai_only_rival_snapshot_position = arena.rival.position
+	arena.player_facing = -1.0
+	arena._capture_ai_only_input()
+	assert(arena.player_facing == 1.0, "blue AI must face right again when the target crosses back")
+	var profile_path := str(arena.profile_path)
+	var telemetry_path := str(arena.telemetry_path)
+	arena.ambience_player.stop()
+	arena.impact_player.stop()
+	arena.queue_free()
+	await process_frame
+	await create_timer(0.25).timeout
+	for path in [profile_path, profile_path + ".tmp", telemetry_path]:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(str(path)))
 
 
 func _run_ai_match(suffix: String, blue_fighter_index: int = 0, red_fighter_index: int = 1, blue_style: String = "aggressive", red_style: String = "aggressive", fast_mode: bool = false, class_fusion_id: String = "", element_fusion_id: String = "") -> Dictionary:

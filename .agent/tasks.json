@@ -2341,6 +2341,45 @@
         ".agent/checkpoints/0102-network-session-rate-limits.md"
       ],
       "verification": "PASS: make network-session-rate-limit-smoke ×10; go test ./...; go test -race ./...; two-client Godot network-lobby-smoke; package-local-servers Linux/Windows amd64 (Windows cross-build only); full make test passed."
+    },
+    {
+      "id": "arena.ai_target_facing_after_cross_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.multifighter_modes",
+        "arena.ai_attack_event_trace"
+      ],
+      "files": [
+        "scripts/arena.gd",
+        "tests/ai_only_smoke.gd",
+        "tools/run_ai_mirror_matrix.gd",
+        ".agent/evidence/ai-mirror-matrix-v2.json"
+      ],
+      "acceptance": "Make the AI-only primary fighter update horizontal facing from the current target before evaluating melee reach/attacks, including when opponents have crossed. Verify both left/right target crossings in ai_only_smoke; rerun the current 12-match mirrored base-roster diagnostic twice and record unchanged or improved side outcomes without claiming balance. Run full make test and keep GATE-05 pending while measured mismatches remain.",
+      "evidence": [
+        ".agent/evidence/ai-mirror-matrix-v2.md",
+        ".agent/evidence/ai-mirror-matrix-v2.json",
+        ".agent/checkpoints/0103-ai-only-target-facing.md"
+      ],
+      "verification": "PASS: ai_only_smoke; current mirror runner twice, byte-identical SHA-256 ae6d721a50c839ac0788d22bd1b110c80d0a48380c80f5ce9f6d98867dafa77f; make test exit 0. Three of six matchup pairs still have Red win both orientations."
+    },
+    {
+      "id": "arena.ai_mirror_actor_schedule_trace_v1",
+      "status": "pending",
+      "depends_on": [
+        "arena.ai_target_facing_after_cross_v1"
+      ],
+      "files": [
+        "tools/trace_ai_mirror_divergence.gd",
+        "Makefile",
+        "scripts/arena.gd",
+        ".agent/evidence/ai-mirror-divergence-trace-v1.json"
+      ],
+      "acceptance": "Run both orientations of a selected base-creature matchup side by side and compare per-creature canonical state, movement/attack decisions, attack startup, active hitbox contact, interruption, cooldown and post-tick state. Record the first divergent tick and owning phase/event for Ember Fox/Amber Beetle and at least one additional mismatch. Repeat byte-identically; explain only what evidence supports, make no balance claim, and preserve PROJECT_SPEC criteria.",
+      "evidence": [
+        ".agent/evidence/ai-mirror-divergence-trace-v1.md",
+        ".agent/checkpoints/0104-ai-mirror-divergence-trace.md"
+      ]
     }
   ]
 }

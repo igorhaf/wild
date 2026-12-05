@@ -6,7 +6,7 @@
   "spec_sha256": "9735540430b82d34cca8588da594d162914739f03b1c25d7393812a7bfa331b6",
   "overall_status": "in_progress",
   "phase": 9,
-  "current_task": "arena.multifighter_modes",
+  "current_task": "arena.ai_mirror_actor_schedule_trace_v1",
   "completed_tasks": [
     "specification.persisted",
     "native_goal.activated",
@@ -125,7 +125,8 @@
     "network.authoritative_coop_slice_v1",
     "network.coop_lab_menu_and_packaged_server_v1",
     "network.reconnect_and_fault_harness_v1",
-    "network.session_rate_limits_v1"
+    "network.session_rate_limits_v1",
+    "arena.ai_target_facing_after_cross_v1"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -136,15 +137,16 @@
     "arena.competitive_casual_free_modes",
     "equipment.pve_inventory_economy_v1",
     "audio.full_catalog_v1",
-    "phase1.main_menu_full_access"
+    "phase1.main_menu_full_access",
+    "arena.ai_mirror_actor_schedule_trace_v1"
   ],
   "dependencies": [
     "Godot 4.6.1 stable runtime",
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0102-network-session-rate-limits.md",
-  "next_action": "Continue the canonical local arena mode matrix in small verified slices, beginning with remaining multi-fighter criteria. Preserve the 2D animal-only scope and keep each gate partial until its full acceptance evidence exists.",
+  "last_checkpoint": "0103-ai-only-target-facing.md",
+  "next_action": "Build a deterministic paired-orientation trace that compares per-creature AI decisions and combat state at every fixed tick; identify the first divergence in the Red-biased base matchups before changing combat values. Keep the full mirror matrix and acceptance criteria active.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -429,7 +431,10 @@
     "make network-lobby-smoke GO=<Go 1.27.4> — PASS; two Godot clients completed authoritative co-op with shared result hash 1adaf4984c3a460a5ef4d2d1717acd94a3509154ba777baf998f8d17417bf469",
     "make package-local-servers GO=<Go 1.27.4> — PASS; Linux/Windows amd64 rebuilt; Windows cross-build only",
     "make test GO=/tmp/anima-go/go/bin/go GODOT=/home/meada/.local/bin/godot — PASS exit 0 after units 0101/0102; Godot import, Go network tests, all gameplay/RPG/menu/minigame smokes, scene flow, asset/audio/content validators and benchmark unit",
-    "tracked .agent/logs files were restored byte-for-byte after make test to preserve their pre-run worktree contents"
+    "tracked .agent/logs files were restored byte-for-byte after make test to preserve their pre-run worktree contents",
+    "ai_only_smoke — PASS after target-facing update; bilateral crossed-target orientation assertion and full style/loadout/replay coverage",
+    "Godot mirror matrix v2 twice before and twice after AI facing update — PASS deterministic; 12/12 complete, 3/6 side-mismatch pairs, SHA-256 ae6d721a50c839ac0788d22bd1b110c80d0a48380c80f5ce9f6d98867dafa77f; no measured improvement from facing change",
+    "make test GO=/tmp/anima-go/go/bin/go GODOT=/home/meada/.local/bin/godot — PASS exit 0 after unit 0103; all registered gameplay, menu, RPG, minigame, network smokes and asset/audio/content validators"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -725,7 +730,10 @@
     "two-client Godot lobby/co-op smoke passed with default rate limit active",
     "Linux and Windows amd64 server binaries rebuilt; Windows binary not run natively",
     "make test: full regression PASS after network resilience and per-session rate limiting, including every registered smoke and validator",
-    "full regression completed while tracked logs were backed up and restored without losing pre-existing worktree changes"
+    "full regression completed while tracked logs were backed up and restored without losing pre-existing worktree changes",
+    "AI-only crossed-target facing assertion passed for targets on both horizontal sides",
+    "current 12-match mirrored matrix repeated deterministically before/after the facing fix; no side-outcome improvement; balance remains open",
+    "full make test passed after AI-only facing update"
   ],
   "tests_failed": [
     "One earlier make test attempt stopped at audio_effects_smoke because short-lived cue players remained active at process exit; test teardown was corrected, focused smoke passed, and subsequent complete make test passed.",
@@ -991,7 +999,12 @@
     "DECISIONS.md",
     ".agent/evidence/network-session-rate-limits-v1.md",
     ".agent/checkpoints/0102-network-session-rate-limits.md",
-    "SECURITY.md"
+    "SECURITY.md",
+    ".agent/evidence/ai-mirror-matrix-v2.md",
+    ".agent/evidence/ai-mirror-matrix-v2.json",
+    ".agent/checkpoints/0103-ai-only-target-facing.md",
+    "scripts/arena.gd",
+    "tests/ai_only_smoke.gd"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -1008,9 +1021,9 @@
     "Crowned Rootback is the first of at least 16 required original bosses; 15 bosses, exploration bosses and cooperative encounters remain.",
     "Free training is a first local practice slice; configurable dummy behavior, frame data, hitbox visualization, combo trials and training replay tools remain absent.",
     "Local tournament v1.1 remains an unranked single-human/three-bot exhibition without normalization, ratings, matchmaking or human multiplayer.",
-    "AI-only baseline matrix has only six base-creature pairs and one mirror mismatch (Ember Fox vs Amber Beetle); sample wins are Ember 5, Amber 5, River Otter 2, Moss Badger 0. It has no classes/loadout/fusion-style matrix, confidence intervals or large-sample evidence, and does not satisfy the combat-lab or 100,000-match requirement.",
+    "Current refreshed 12-match base-creature mirror matrix is deterministic with 0 timeouts but only 3/6 pairs side-invariant; all three mismatches have Red win both orientations. This is a small AI-only diagnostic, not balance evidence; classes/loadouts/styles remain broader and the 100,000-match requirement is not satisfied by this matrix.",
     "AI-only mirror matrix disables special/guard equally and is only a diagnostic. Its 12 bouts are not evidence of ranked or overall game balance.",
-    "A tick-start position snapshot removed sequential target movement from the AI decision comparison but did not change the one remaining Ember Fox/Amber Beetle mirror mismatch; actor attack/damage scheduling needs deeper tracing.",
+    "Tick-start snapshots and queued attacks did not resolve the measured side asymmetry. A refreshed paired-run trace is required to locate the first per-creature decision/attack-resolution divergence before any tuning.",
     "The shared AI-only attack queue and tick trace did not remove the Ember Fox/Amber Beetle mirror mismatch; startup, interruption, cooldown and KO ordering need deeper combat-resolution analysis.",
     "The 12 named policy identifiers now exist, but support is not connected to team-context observations; long_range has no projectile action; technical/control/adaptive are initial heuristics only.",
     "Latest 144-match baseline recorded 66 Amber, 47 Ember, 28 River and 3 Moss wins, with 14/72 mirrored pairs divergent. Four-species default-loadout sample is not a statistically supported balance result.",
@@ -1317,7 +1330,7 @@
     ".agent/evidence/competitive-loadout-source-analysis-v1.json": "b700d44d4f8cb8ef0f112d1f4cb45de64c101e5e72d59aa227cd57054eb4c312",
     "content/arena_matchmaking_rules.json": "b8cfbfc1b2b58c6949789c146c25a5b2ba3c15a778f211fe26985c484993e572",
     "content/progression_rules.json": "17254ffebd5dbfc0416e81249c4a383ca1cd48d1a3707f3bb303f5e542b63073",
-    "scripts/arena.gd": "1e085ce44156f0424e2cab741792268f35a63725e89c21da0aaf12f4184d799a",
+    "scripts/arena.gd": "5a86cbe21a3bf102ab8ba8b908df898f1087e5b3880206cde88a2e0fd4c58bb8",
     "tests/arena_ruleset_smoke.gd": "eede1e9b175bf0608307f343452080e7b3af52a26489ad8eca3ccd9dc78f2c90",
     "tools/validate_content.py": "80f802dd4f41a2c4caa793371fbed51bd06dee5506ae0fe18451e1b8cc7d5568",
     "Makefile": "ef7f097efcb2db4b13a35748a8a25190281fde0a0634995de5352d7658d1b5a6",
@@ -1381,7 +1394,7 @@
     ".agent/checkpoints/0061-aquatic-race-minigame.md": "4954f24dbdb0f84ac183bcaf584e050c56663c66f8d64f8b4a1617bfb2207581",
     ".agent/logs/aquatic-race-smoke.log": "68a6a5d071de9e4644f3b92b2748b258e406bbc8d6eb1680fdad4d202662625c",
     ".agent/logs/aquatic-race-capture.log": "aa3e21156748c55b1d9f00bc389c4ef961891abd623c6763323816fefd01b056",
-    "RESUME.md": "3eeb1e3f6c887f5e7d5412f65608c97e81d6c48c16d1afce34fa0a949d38af04",
+    "RESUME.md": "cb237a4d7702c4f836fb8bd12d87ae60670e4615bc14e0b77d9454aa1c0a317c",
     "assets/audio/aerial_circuit_start.wav": "c28e23616bd00dc1d2e99fd55a52f0a40bd6b6c9ea8b57c956ac67662e721a47",
     "assets/audio/aerial_circuit_start.wav.import": "6d1c68e8b76d85651551dae6a906ea43024331fbc811f19ba28516d35b538761",
     "assets/audio/aerial_ring.wav": "8308704f6a69ee21ddb0089293d91d526c949250d8f00d17d83dadcc208f9ad0",
@@ -1423,8 +1436,8 @@
     ".agent/evidence/gate-progress-audit-v9.md": "c32c2d279fb20636ca8e6ae2cc0915ab16e59b4390d113e50496a5afad712848",
     ".agent/checkpoints/0064-flag-capture-minigame.md": "8c35570d227ec0dc142f8ad96ac9b77760b2ee2ce8c2f2e6724092c001c7a09b",
     "ACCEPTANCE_CRITERIA.md": "5c42fe5dd4ccc6cf14d14b957bc07c1af59147f90074d813b80439fcd241b3f0",
-    "IMPLEMENTATION.md": "7881512c29dcfd6e47d9f7502dcbe3668d31c644f23b631d013df05f9b5b43e8",
-    "PROGRESS.md": "af482793ae7fe49af354ea2aa1c703c8ffb48478242f4f4cd0d7777bae6d16bb",
+    "IMPLEMENTATION.md": "f937e12a772a79f7c634d0f63868a05c93a865bc2703c4bef7041bef00178402",
+    "PROGRESS.md": "cb07fd56e7f1d1bbddb56fe72088bd4ce18710c13996f2196dcad098f18452a3",
     ".agent/tasks.json": "8d5b812b605becb85acff69951cce73dbfcf76b2e2317e0df51803f4fc8eef8c",
     ".agent/dependencies.json": "88c9d6869079f23fb395c297481d8d69cf694ace0b484757bd2cd5db8f5f6ed8",
     "assets/audio/flag_capture_start.wav": "fecb5c7d31a5e7f1f6cc21ea7ff2bd2621dfc035152a2b1a152830d65260759c",
@@ -1599,7 +1612,11 @@
     "DECISIONS.md": "cd27945afba69c610669c166b4bc742b1dfd15972da49521ae550a56052b261b",
     ".agent/evidence/network-session-rate-limits-v1.md": "9300d06f94d401c400bef71f3300db01263333d6a8f5b681afc1641fee50e0e4",
     ".agent/checkpoints/0102-network-session-rate-limits.md": "1b84933165978d2c1c581d71749f452f86d45d995a940a8940d8130f69fc2f54",
-    "SECURITY.md": "2d9df79ec1c8e574e63c2a74a0e18941e45392fda35da27d9337730ac03a149d"
+    "SECURITY.md": "2d9df79ec1c8e574e63c2a74a0e18941e45392fda35da27d9337730ac03a149d",
+    ".agent/evidence/ai-mirror-matrix-v2.md": "051f57cc648d0bdfe7930536204f4cde5e785fcb566008468aca2fb2035c8cdf",
+    ".agent/evidence/ai-mirror-matrix-v2.json": "ae6d721a50c839ac0788d22bd1b110c80d0a48380c80f5ce9f6d98867dafa77f",
+    ".agent/checkpoints/0103-ai-only-target-facing.md": "38aef6605143a320529e9629fdc91a5af72a4e7f710c05d5d575482e1f804aec",
+    "tests/ai_only_smoke.gd": "535a474a1176a7fcc8389f3616a1324524925270901342901d3087f8b2fbfa46"
   },
   "active_execution": null
 }
