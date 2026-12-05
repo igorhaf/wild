@@ -2801,6 +2801,38 @@
         ".agent/checkpoints/0122-primary-guard-input-latch-team-state.md"
       ],
       "verification": "PASS: team_arena_smoke verifies bidirectional latch sync/hash/reset; arena_smoke verifies held guard through hitstop does not retrigger counter, while release/repress does; combat_determinism_smoke, class_mechanics_smoke and ai_only_smoke passed on Godot 4.6.1. make test deferred due preexisting Godot processes; GATE-08 remains open."
+    },
+    {
+      "id": "arena.local_two_player_duel_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.multifighter_modes"
+      ],
+      "files": [
+        "scripts/arena.gd",
+        "tests/team_arena_smoke.gd",
+        "tests/arena_smoke.gd",
+        ".agent/evidence/local-two-player-arena-v1.md",
+        ".agent/checkpoints/0123-local-two-player-arena.md",
+        "tests/combat_determinism_smoke.gd",
+        "tools/capture_local_duel_arena.gd",
+        ".agent/evidence/arena-local-duel-1280x720.png",
+        "IMPLEMENTATION.md",
+        "PROGRESS.md",
+        "RESUME.md"
+      ],
+      "acceptance": "Add an immediately accessible local 1v1 arena mode with independent P1/P2 keyboard control, movement, guard, light/heavy attacks, special, hit resolution, end/rematch and reproducible input/state evidence. Avoid recording single-player profile rewards for a two-human duel. Keep online PvP and the full GATE-08 matrix open.",
+      "evidence": [
+        ".agent/evidence/local-two-player-arena-v1.md",
+        ".agent/evidence/local-two-player-arena-team-smoke-v1.txt",
+        ".agent/evidence/local-two-player-arena-arena-smoke-v1.txt",
+        ".agent/evidence/local-two-player-arena-determinism-smoke-v1.txt",
+        ".agent/evidence/local-two-player-arena-class-mechanics-smoke-v1.txt",
+        ".agent/evidence/local-two-player-arena-ai-only-smoke-v1.txt",
+        ".agent/evidence/arena-local-duel-1280x720.png",
+        ".agent/checkpoints/0123-local-two-player-arena.md"
+      ],
+      "verification": "PASS: team_arena_smoke, arena_smoke, combat_determinism_smoke (90-tick replay), class_mechanics_smoke (12 classes) and ai_only_smoke on Godot 4.6.1. OpenGL 1280×720 capture inspected. Hardware P2 input not validated; make test deferred due preexisting PID 273373; online/tournament matrix and GATE-08 remain open."
     }
   ]
 }

@@ -145,7 +145,8 @@
     "arena.primary_loadout_flags_team_state_v1",
     "arena.primary_species_engagement_team_state_v1",
     "arena.primary_runtime_state_inventory_v1",
-    "arena.primary_guard_input_latch_team_state_v1"
+    "arena.primary_guard_input_latch_team_state_v1",
+    "arena.local_two_player_duel_v1"
   ],
   "pending_tasks": [
     "arena.vertical_slice",
@@ -162,8 +163,8 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0122-primary-guard-input-latch-team-state.md",
-  "next_action": "Resume arena.multifighter_modes: inspect the remaining specified local arena modes and implement the next bounded playable mode with focused evidence; GATE-08 remains open.",
+  "last_checkpoint": "0123-local-two-player-arena.md",
+  "next_action": "Continue arena.multifighter_modes against PROJECT_SPEC.md section 14; select the next missing local mode slice, maintain deterministic tests/evidence, and keep GATE-08 open.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -475,7 +476,8 @@
     "Primary evolution/fusion team-state migration: team_arena_smoke, arena_smoke, class_mechanics_smoke, combat_determinism_smoke and ai_only_smoke passed via tools/run-godot-check.sh on Godot 4.6.1; logs/hashes in .agent/evidence/primary-loadout-flags-team-state-v1.md.",
     "Primary species/engagement state migration: team_arena_smoke, arena_smoke, combat_determinism_smoke, class_mechanics_smoke and ai_only_smoke passed on Godot 4.6.1; outputs and SHA-256 values in .agent/evidence/primary-species-engagement-team-state-v1.md.",
     "Unit 0121 static audit: inspected arena.gd state declarations, input latch consumers, command logging, reset and deterministic signature; no runtime test applicable to this documentation-only inventory.",
-    "Primary guard-input latch migration: team_arena_smoke, arena_smoke, combat_determinism_smoke, class_mechanics_smoke and ai_only_smoke passed on Godot 4.6.1; output logs and hashes in .agent/evidence/primary-guard-input-latch-team-state-v1.md."
+    "Primary guard-input latch migration: team_arena_smoke, arena_smoke, combat_determinism_smoke, class_mechanics_smoke and ai_only_smoke passed on Godot 4.6.1; output logs and hashes in .agent/evidence/primary-guard-input-latch-team-state-v1.md.",
+    "Unit 0123 local P1/P2 duel: team_arena_smoke, arena_smoke, combat_determinism_smoke (90-tick replay twice), class_mechanics_smoke (12 classes) and ai_only_smoke passed through tools/run-godot-check.sh on Godot 4.6.1; OpenGL 1280x720 capture inspected; make test deferred because preexisting PID 273373 remains active."
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -848,7 +850,13 @@
     "arena_smoke after guard edge latch migration: hold through hitstop does not create a second counter edge; release/repress opens a new counter window; SHA-256 e11b9987f9f80eb27525a250a76cf6ebf4ca3d424a3d78c080c55d3331f0bdf9.",
     "combat_determinism_smoke after primary guard-input latch migration: fixed 60 Hz replay matrix; SHA-256 337ae897e2d090bd057ea3cfe951f4d29371f81c317eb54cb2e74ac9782c3e31.",
     "class_mechanics_smoke after primary guard-input latch migration: all 12 classes; SHA-256 380e0d9b20b8027d8b38ae5c3e27f0743766a38009208e41d6b627e84532cb52.",
-    "ai_only_smoke after primary guard-input latch migration: deterministic AI telemetry; SHA-256 75fa8718c6d4de29932bcade13f8c5cdddf53f84ca730ed6b7d48bc569f4a01c."
+    "ai_only_smoke after primary guard-input latch migration: deterministic AI telemetry; SHA-256 75fa8718c6d4de29932bcade13f8c5cdddf53f84ca730ed6b7d48bc569f4a01c.",
+    "Unit 0123 team_arena_smoke: P1/P2 mode entry/exit, independent movement, P2 light/heavy/special/dash, guard damage, result/rematch and no single-player XP; SHA-256 a160f6cac933ed4fedf308ebbbb81474b0e1ac3cb07c646069f8c01e06a26baf.",
+    "Unit 0123 arena_smoke: existing arena flow/regression passed; SHA-256 e11b9987f9f80eb27525a250a76cf6ebf4ca3d424a3d78c080c55d3331f0bdf9.",
+    "Unit 0123 combat_determinism_smoke: repeated local duel replay hashes match; SHA-256 eeb8a5692b6e4824b787263ae5ec27849dd0520b97204d620f5896694ddbb0d2.",
+    "Unit 0123 class_mechanics_smoke: 12 classes passed; SHA-256 380e0d9b20b8027d8b38ae5c3e27f0743766a38009208e41d6b627e84532cb52.",
+    "Unit 0123 ai_only_smoke regression passed; SHA-256 75fa8718c6d4de29932bcade13f8c5cdddf53f84ca730ed6b7d48bc569f4a01c.",
+    "Unit 0123 local duel OpenGL capture 1280x720 visually inspected; SHA-256 d71fbbd8687e525d745775b4f9d6b3ddde774e93090efce83cb3f1f834da0c6f."
   ],
   "tests_failed": [
     "One earlier make test attempt stopped at audio_effects_smoke because short-lived cue players remained active at process exit; test teardown was corrected, focused smoke passed, and subsequent complete make test passed.",
@@ -857,7 +865,8 @@
     "Initial unit 0113 team_arena_smoke reset assertion failed because special startup/active windows were not reset; reset code was updated and the full smoke passed on rerun.",
     "Initial unit 0116 multirate replay diverged at tick 0 because animation_time, advanced by render frames, had entered the team simulation hash; retained it for visuals, removed it from the deterministic hash, and the 60/144 Hz replay suite passed.",
     "Initial unit 0117 team_arena_smoke did not parse because type inference could not resolve player_hp_before_burn/rival_hp_before_burn from the untyped arena instance; variables were explicitly typed float and the smoke passed on rerun.",
-    "Initial unit 0120 team_arena_smoke parse failed because original_species_index lacked an explicit type; annotated it as int and reran the focused smoke successfully."
+    "Initial unit 0120 team_arena_smoke parse failed because original_species_index lacked an explicit type; annotated it as int and reran the focused smoke successfully.",
+    "Unit 0123 attempted synthetic P2 keyboard validation using Input.parse_input_event, but headless Input.is_key_pressed did not reflect injected events. The invalid approach was removed; simulator command/state coverage passed. Physical keyboard/gamepad P2 remains unvalidated."
   ],
   "evidence": [
     ".agent/evidence/arena-smoke-test.md",
@@ -1234,7 +1243,15 @@
     ".agent/evidence/primary-guard-input-latch-class-mechanics-smoke-v1.txt",
     ".agent/evidence/primary-guard-input-latch-determinism-smoke-v1.txt",
     ".agent/evidence/primary-guard-input-latch-team-smoke-v1.txt",
-    ".agent/checkpoints/0122-primary-guard-input-latch-team-state.md"
+    ".agent/checkpoints/0122-primary-guard-input-latch-team-state.md",
+    ".agent/evidence/local-two-player-arena-v1.md",
+    ".agent/evidence/local-two-player-arena-team-smoke-v1.txt",
+    ".agent/evidence/local-two-player-arena-arena-smoke-v1.txt",
+    ".agent/evidence/local-two-player-arena-determinism-smoke-v1.txt",
+    ".agent/evidence/local-two-player-arena-class-mechanics-smoke-v1.txt",
+    ".agent/evidence/local-two-player-arena-ai-only-smoke-v1.txt",
+    ".agent/evidence/arena-local-duel-1280x720.png",
+    ".agent/checkpoints/0123-local-two-player-arena.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -1300,7 +1317,8 @@
     "Full make test was not run in unit 0118 because preexisting Godot RPG-balance and network-client processes remain active; no GATE-08 approval.",
     "Full make test was not run in unit 0119 because preexisting Godot RPG-balance and network-client processes remain active; no GATE-08 approval.",
     "Full make test was not run in unit 0120 because preexisting Godot RPG-balance and network-client processes remain active; no GATE-08 approval.",
-    "Full make test was not run in unit 0122 because preexisting Godot RPG-balance and network-client processes remain active; no GATE-08 approval."
+    "Full make test was not run in unit 0122 because preexisting Godot RPG-balance and network-client processes remain active; no GATE-08 approval.",
+    "Unit 0123: make test deferred while preexisting Godot PID 273373 (rpg_battle_balance_smoke.gd) remains active. Local P2 keyboard/gamepad not validated on hardware; online PvP and mixed human/bot arena teams remain pending. GATE-08 remains open."
   ],
   "blockers": [],
   "content_version": "0.1.0",
@@ -1357,8 +1375,8 @@
     ".agent/evidence/arena-boss-crowned-rootback-phase-1-1280x720.png": "e99e99bb0e97d4d08f83591fa69b7638741dbbb41d7e222ff3e567c5792d3aca",
     ".agent/evidence/arena-free-training-1280x720.png": "0d09a84770ae3ece1336598b9c9a9d1eb4b7645f47233f9d2dffc7997649e98b",
     ".agent/evidence/arena-coop-boss-1280x720.png": "35b51b97934f4cdf844418ceb3feedfd67957956478134c116411a05e24748d3",
-    "scripts/arena.gd": "5427ac1e797cb86036f98abbb36071631abe05c4d4b1619d05198cf73b4fe0d7",
-    "tests/team_arena_smoke.gd": "051fcab40db0af9b591b92c16baf88e2344b4a2c0dfba07181a35e79d9f3e3c6",
+    "scripts/arena.gd": "12e4bda9689dd6848d89c7157df61a1a95651f11547ee4ead5b983ebfe452789",
+    "tests/team_arena_smoke.gd": "a696422122e2e9da352852ef6bfc319a3745ea53ccafd59002e2c3d1d75f14f3",
     ".agent/evidence/cooperative-rootback-boss.md": "573184d7c13c02f4ff9bf09401ae5a75712b0f0ae16bcc53cf8e5f312c3ea2d5",
     "content/tournament_rules.json": "03db558c179896f884250b557f63127c48636ec07c7408c50d8693292a130af4",
     "scripts/tournament_bracket.gd": "e1834a2dad367e88611c90de4e7717ec0c2ec52e19eb9452067d1ad0155675a0",
@@ -1387,9 +1405,9 @@
     ".agent/evidence/ai-style-matrix-v1.json": "e6ac3f28e9e5d25de4a4997fa203fd038cc4a6dbe9fd4649b484b44963bfede3",
     ".agent/evidence/ai-style-matrix-v1.md": "22acc037857453c88f0ec3aedb52fef091870f8377639cc88056c218197e50b6",
     ".agent/checkpoints/0024-combat-agent-styles.md": "39fa8f5c6d7ef7e711f468a0ec5a9cbb8923bf6b91c9a83c33ae423bb679790b",
-    "IMPLEMENTATION.md": "a15ac3ba06c4ec8345cd3671429cb45940c469704a64a4c1436401c06b2c9329",
-    "PROGRESS.md": "69638bbc117eb5285856ad3c4c0ac9098a526033b9f21e8ad79f9003b5045ca7",
-    "RESUME.md": "9fe0665668823f1369da14797ed5422c265dd1353ab20d741c9ad840c2b8062f",
+    "IMPLEMENTATION.md": "cabe50310776e8b9504ff060c8632078befac1004b2fbd20a4d2666c9662836d",
+    "PROGRESS.md": "ad3383bf718f3226f1213fdbcc7774fd26ad1d0d4d16ef205bbea4ea7c4a72e8",
+    "RESUME.md": "1c954194837c2a64a81cdcf482a2986d7fc9c0782a7cdebbce94caeb832552ef",
     ".agent/tasks.json": "dc8e2e3779736b5e01f5ae3b61a05f501ce7bba30cf7cafd201a40b56db0fb93",
     ".agent/checkpoints/0025-combat-agent-styles-v2.md": "06b349a0a5d0709a28a8760b5073629ae8e2a9a92db8cd31b50a79f4df8c907c",
     ".agent/logs/ai-style-matrix.log": "27cb291b0dafa16f263a9d374a517c9c36f0b8765a33276a057cace064a921e7",
@@ -1637,9 +1655,19 @@
     ".agent/evidence/primary-guard-input-latch-arena-smoke-v1.txt": "e11b9987f9f80eb27525a250a76cf6ebf4ca3d424a3d78c080c55d3331f0bdf9",
     ".agent/evidence/primary-guard-input-latch-class-mechanics-smoke-v1.txt": "380e0d9b20b8027d8b38ae5c3e27f0743766a38009208e41d6b627e84532cb52",
     ".agent/evidence/primary-guard-input-latch-determinism-smoke-v1.txt": "337ae897e2d090bd057ea3cfe951f4d29371f81c317eb54cb2e74ac9782c3e31",
-    ".agent/evidence/primary-guard-input-latch-team-smoke-v1.txt": "a94cd6c7083c419d3e2ea20dcec4e79a8c9a3a34d93120827f00871d8d0ec47f"
+    ".agent/evidence/primary-guard-input-latch-team-smoke-v1.txt": "a94cd6c7083c419d3e2ea20dcec4e79a8c9a3a34d93120827f00871d8d0ec47f",
+    ".agent/evidence/local-two-player-arena-v1.md": "fc492e7a4b2af3c9dcf48c7394951e9c4513a7898ea0465f4043c1becd0061f2",
+    ".agent/evidence/local-two-player-arena-team-smoke-v1.txt": "a160f6cac933ed4fedf308ebbbb81474b0e1ac3cb07c646069f8c01e06a26baf",
+    ".agent/evidence/local-two-player-arena-arena-smoke-v1.txt": "e11b9987f9f80eb27525a250a76cf6ebf4ca3d424a3d78c080c55d3331f0bdf9",
+    ".agent/evidence/local-two-player-arena-determinism-smoke-v1.txt": "eeb8a5692b6e4824b787263ae5ec27849dd0520b97204d620f5896694ddbb0d2",
+    ".agent/evidence/local-two-player-arena-class-mechanics-smoke-v1.txt": "380e0d9b20b8027d8b38ae5c3e27f0743766a38009208e41d6b627e84532cb52",
+    ".agent/evidence/local-two-player-arena-ai-only-smoke-v1.txt": "75fa8718c6d4de29932bcade13f8c5cdddf53f84ca730ed6b7d48bc569f4a01c",
+    ".agent/evidence/arena-local-duel-1280x720.png": "d71fbbd8687e525d745775b4f9d6b3ddde774e93090efce83cb3f1f834da0c6f",
+    ".agent/checkpoints/0123-local-two-player-arena.md": "f545edf75a4611b78f79de65df1d2313478d08aec26331ce473692d884c5a399",
+    "tests/combat_determinism_smoke.gd": "e19a2e172d53c012a3579fc1886383eea6aa1bbf5898bb562d73c9a15c3a9fc9",
+    "tools/capture_local_duel_arena.gd": "4cfd2ba555adb8c0bfd1d7a014deddc0a70a95c3c1a998e4c29e67afcb4023ec"
   },
-  "last_implementation_commit": "38dd4f1",
+  "last_implementation_commit": "60be1bc",
   "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",
   "artifact_hashes": {
     "content/competitive_trial_rules.json": "9d92e13ce765109330a5d3742e8d47e14a5918964e8773df66c6a319cdf06a60",
@@ -1650,7 +1678,7 @@
     ".agent/evidence/competitive-loadout-source-analysis-v1.json": "b700d44d4f8cb8ef0f112d1f4cb45de64c101e5e72d59aa227cd57054eb4c312",
     "content/arena_matchmaking_rules.json": "b8cfbfc1b2b58c6949789c146c25a5b2ba3c15a778f211fe26985c484993e572",
     "content/progression_rules.json": "17254ffebd5dbfc0416e81249c4a383ca1cd48d1a3707f3bb303f5e542b63073",
-    "scripts/arena.gd": "5427ac1e797cb86036f98abbb36071631abe05c4d4b1619d05198cf73b4fe0d7",
+    "scripts/arena.gd": "12e4bda9689dd6848d89c7157df61a1a95651f11547ee4ead5b983ebfe452789",
     "tests/arena_ruleset_smoke.gd": "eede1e9b175bf0608307f343452080e7b3af52a26489ad8eca3ccd9dc78f2c90",
     "tools/validate_content.py": "80f802dd4f41a2c4caa793371fbed51bd06dee5506ae0fe18451e1b8cc7d5568",
     "Makefile": "5b6be1f4e3bb9703503ceae9bc8494920e86462c3bb8af6f3a4f4682b8eed3a0",
@@ -1714,7 +1742,7 @@
     ".agent/checkpoints/0061-aquatic-race-minigame.md": "4954f24dbdb0f84ac183bcaf584e050c56663c66f8d64f8b4a1617bfb2207581",
     ".agent/logs/aquatic-race-smoke.log": "68a6a5d071de9e4644f3b92b2748b258e406bbc8d6eb1680fdad4d202662625c",
     ".agent/logs/aquatic-race-capture.log": "aa3e21156748c55b1d9f00bc389c4ef961891abd623c6763323816fefd01b056",
-    "RESUME.md": "9fe0665668823f1369da14797ed5422c265dd1353ab20d741c9ad840c2b8062f",
+    "RESUME.md": "1c954194837c2a64a81cdcf482a2986d7fc9c0782a7cdebbce94caeb832552ef",
     "assets/audio/aerial_circuit_start.wav": "c28e23616bd00dc1d2e99fd55a52f0a40bd6b6c9ea8b57c956ac67662e721a47",
     "assets/audio/aerial_circuit_start.wav.import": "6d1c68e8b76d85651551dae6a906ea43024331fbc811f19ba28516d35b538761",
     "assets/audio/aerial_ring.wav": "8308704f6a69ee21ddb0089293d91d526c949250d8f00d17d83dadcc208f9ad0",
@@ -1756,8 +1784,8 @@
     ".agent/evidence/gate-progress-audit-v9.md": "c32c2d279fb20636ca8e6ae2cc0915ab16e59b4390d113e50496a5afad712848",
     ".agent/checkpoints/0064-flag-capture-minigame.md": "8c35570d227ec0dc142f8ad96ac9b77760b2ee2ce8c2f2e6724092c001c7a09b",
     "ACCEPTANCE_CRITERIA.md": "5c42fe5dd4ccc6cf14d14b957bc07c1af59147f90074d813b80439fcd241b3f0",
-    "IMPLEMENTATION.md": "a15ac3ba06c4ec8345cd3671429cb45940c469704a64a4c1436401c06b2c9329",
-    "PROGRESS.md": "69638bbc117eb5285856ad3c4c0ac9098a526033b9f21e8ad79f9003b5045ca7",
+    "IMPLEMENTATION.md": "cabe50310776e8b9504ff060c8632078befac1004b2fbd20a4d2666c9662836d",
+    "PROGRESS.md": "ad3383bf718f3226f1213fdbcc7774fd26ad1d0d4d16ef205bbea4ea7c4a72e8",
     ".agent/tasks.json": "b98617d798441484295e3b16c5442c7e0118d1e57802710c5a2b1b836d991d48",
     ".agent/dependencies.json": "88c9d6869079f23fb395c297481d8d69cf694ace0b484757bd2cd5db8f5f6ed8",
     "assets/audio/flag_capture_start.wav": "fecb5c7d31a5e7f1f6cc21ea7ff2bd2621dfc035152a2b1a152830d65260759c",
@@ -1974,7 +2002,7 @@
     ".agent/evidence/primary-attack-timing-determinism-smoke-v1.txt": "337ae897e2d090bd057ea3cfe951f4d29371f81c317eb54cb2e74ac9782c3e31",
     ".agent/evidence/primary-attack-timing-ai-only-smoke-v1.txt": "75fa8718c6d4de29932bcade13f8c5cdddf53f84ca730ed6b7d48bc569f4a01c",
     ".agent/checkpoints/0110-primary-attack-timing-team-state.md": "5f4c7fd2078a6fe49f02c65b6ebaf5581abdb75e22c07ce0eed83414e9238f9b",
-    "tests/team_arena_smoke.gd": "051fcab40db0af9b591b92c16baf88e2344b4a2c0dfba07181a35e79d9f3e3c6",
+    "tests/team_arena_smoke.gd": "a696422122e2e9da352852ef6bfc319a3745ea53ccafd59002e2c3d1d75f14f3",
     ".agent/evidence/primary-attack-flags-team-state-v1.md": "9a1d983a1f2249095cd71cda39ef52e3222400613e6200c0eb8a97041c2f6d0e",
     ".agent/evidence/primary-attack-flags-team-smoke-v1.txt": "a94cd6c7083c419d3e2ea20dcec4e79a8c9a3a34d93120827f00871d8d0ec47f",
     ".agent/evidence/primary-attack-flags-arena-smoke-v1.txt": "e11b9987f9f80eb27525a250a76cf6ebf4ca3d424a3d78c080c55d3331f0bdf9",
@@ -2051,7 +2079,18 @@
     ".agent/evidence/primary-guard-input-latch-arena-smoke-v1.txt": "e11b9987f9f80eb27525a250a76cf6ebf4ca3d424a3d78c080c55d3331f0bdf9",
     ".agent/evidence/primary-guard-input-latch-class-mechanics-smoke-v1.txt": "380e0d9b20b8027d8b38ae5c3e27f0743766a38009208e41d6b627e84532cb52",
     ".agent/evidence/primary-guard-input-latch-determinism-smoke-v1.txt": "337ae897e2d090bd057ea3cfe951f4d29371f81c317eb54cb2e74ac9782c3e31",
-    ".agent/evidence/primary-guard-input-latch-team-smoke-v1.txt": "a94cd6c7083c419d3e2ea20dcec4e79a8c9a3a34d93120827f00871d8d0ec47f"
+    ".agent/evidence/primary-guard-input-latch-team-smoke-v1.txt": "a94cd6c7083c419d3e2ea20dcec4e79a8c9a3a34d93120827f00871d8d0ec47f",
+    ".agent/evidence/local-two-player-arena-v1.md": "fc492e7a4b2af3c9dcf48c7394951e9c4513a7898ea0465f4043c1becd0061f2",
+    ".agent/evidence/local-two-player-arena-team-smoke-v1.txt": "a160f6cac933ed4fedf308ebbbb81474b0e1ac3cb07c646069f8c01e06a26baf",
+    ".agent/evidence/local-two-player-arena-arena-smoke-v1.txt": "e11b9987f9f80eb27525a250a76cf6ebf4ca3d424a3d78c080c55d3331f0bdf9",
+    ".agent/evidence/local-two-player-arena-determinism-smoke-v1.txt": "eeb8a5692b6e4824b787263ae5ec27849dd0520b97204d620f5896694ddbb0d2",
+    ".agent/evidence/local-two-player-arena-class-mechanics-smoke-v1.txt": "380e0d9b20b8027d8b38ae5c3e27f0743766a38009208e41d6b627e84532cb52",
+    ".agent/evidence/local-two-player-arena-ai-only-smoke-v1.txt": "75fa8718c6d4de29932bcade13f8c5cdddf53f84ca730ed6b7d48bc569f4a01c",
+    ".agent/evidence/arena-local-duel-1280x720.png": "d71fbbd8687e525d745775b4f9d6b3ddde774e93090efce83cb3f1f834da0c6f",
+    ".agent/checkpoints/0123-local-two-player-arena.md": "f545edf75a4611b78f79de65df1d2313478d08aec26331ce473692d884c5a399",
+    "tests/combat_determinism_smoke.gd": "e19a2e172d53c012a3579fc1886383eea6aa1bbf5898bb562d73c9a15c3a9fc9",
+    "tools/capture_local_duel_arena.gd": "4cfd2ba555adb8c0bfd1d7a014deddc0a70a95c3c1a998e4c29e67afcb4023ec",
+    "PROJECT_SPEC.md": "9735540430b82d34cca8588da594d162914739f03b1c25d7393812a7bfa331b6"
   },
   "active_execution": null
 }
