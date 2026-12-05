@@ -436,3 +436,9 @@ A execução AI-only de 100.224 jogos continua válida como baseline de sua pró
 - “Combat Lab” entra diretamente no Free Training já implementado, com dummy real, recuperação e HUD de treino; sai para exploração e menu. Nenhuma recompensa é concedida e o perfil permanece inalterado.
 - `main_menu_smoke`, `team_arena_smoke`, `make test` e captura OpenGL revisada passaram. Evidência `.agent/evidence/combat-lab-entry-v1.md`, imagem `.agent/evidence/main-menu-combat-lab-1280x720.png`, checkpoint `0095-menu-combat-lab-entry.md`.
 - A rota pública do treino está pronta; isso não conclui a automação integral da seção 25. Multiplayer e servidores comunitários continuam ausentes.
+
+## Multiplayer local pelo menu
+
+- “Multiplayer · Local Co-op” inicia a expedição já existente em Local Duo; P1 usa WASD/E e P2 setas/Enter. O tutorial fica visível antes de começar, e Escape mantém o retorno por exploração/menu.
+- Smokes de menu e expedição, `make test` e captura OpenGL revisada passaram. Evidência `.agent/evidence/local-multiplayer-entry-v1.md`, captura `.agent/evidence/main-menu-local-multiplayer-1280x720.png`, checkpoint `0096-main-menu-local-multiplayer.md`.
+- Entrega somente local; sala privada online, endereço, matchmaking, reconexão e servidores comunitários continuam ausentes. Não aprovar GATE-07.

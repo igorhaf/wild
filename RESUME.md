@@ -25,7 +25,8 @@
 - Unidade 0093 implementou Continue/New World pelo autoload `WorldSession`: sessão local versionada, seed/posição retomadas, confirmação ao substituir e perfil preservado. Smokes e `make test` passaram; `.agent/evidence/continue-new-world-v1.md` registra também que isso não constitui mundo aberto integral.
 - Unidade 0094 conectou “Competitive Arena” diretamente ao rascunho normalizado e trial local existente. Smoke cobre entrada/início/saída; `make test` passou. Evidência `.agent/evidence/competitive-arena-menu-entry-v1.md`.
 - Unidade 0095 conectou “Combat Lab” ao treino livre com dummy, sem XP, e verificou o perfil antes/depois. `make test` passou. Isso não substitui a seção 25 de laboratório automatizado.
-- `phase1.main_menu_full_access` segue em progresso. Próximos destinos: Multiplayer e Servidores comunitários; não expor rotas até que cada uma tenha sistema funcional.
+- Unidade 0096 adicionou “Multiplayer · Local Co-op” para a expedição P1/P2, com controles e tutorial reais. Smokes e `make test` passaram; `.agent/evidence/local-multiplayer-entry-v1.md` registra o limite local.
+- `phase1.main_menu_full_access` segue em progresso. Próxima unidade: lobby online em protocolo versionado e servidor local; depois servidor comunitário. Não apresentar os modos online como entregues.
 
 ## Unidade mais recente
 

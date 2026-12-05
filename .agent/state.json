@@ -118,7 +118,8 @@
     "phase1.credits_support_routes_v1",
     "phase1.continue_new_world_v1",
     "phase1.competitive_arena_entry_v1",
-    "phase1.combat_lab_menu_entry_v1"
+    "phase1.combat_lab_menu_entry_v1",
+    "phase1.local_multiplayer_entry_v1"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -136,8 +137,8 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0095-menu-combat-lab-entry.md",
-  "next_action": "Implement functional multiplayer and community-server entry paths grounded in the existing local arena and versioned replay/tournament systems; verify hosting/clients without external services.",
+  "last_checkpoint": "0096-main-menu-local-multiplayer.md",
+  "next_action": "Implement a versioned local-host multiplayer lobby and direct-address connection path with deterministic session validation; only then consider a public/community server destination.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -681,7 +682,10 @@
     "make test after direct competitive menu route: full Godot import and smoke suite plus asset/audio/content validators",
     "main_menu_smoke: Combat Lab route opened real free-training mode with training dummy, returned through exploration and left creature progression unchanged",
     "team_arena_smoke: free training dummy, recovery, mode transitions and deterministic state behavior",
-    "make test after direct Combat Lab menu route: full Godot gameplay/RPG/menu/minigame suites and asset/audio/content validators"
+    "make test after direct Combat Lab menu route: full Godot gameplay/RPG/menu/minigame suites and asset/audio/content validators",
+    "main_menu_smoke: dedicated Multiplayer route selected Local Duo, showed P1/P2 tutorial, started co-op expedition and returned through exploration/menu",
+    "cooperative_expedition_smoke: P2 input, movement and shrine cooperation with victory/timeout, record, replay and idempotent rewards",
+    "make test after local multiplayer menu integration: full Godot import, gameplay/RPG/menu/minigame smokes, asset/audio/content validation"
   ],
   "tests_failed": [
     "One earlier make test attempt stopped at audio_effects_smoke because short-lived cue players remained active at process exit; test teardown was corrected, focused smoke passed, and subsequent complete make test passed.",
@@ -924,7 +928,10 @@
     ".agent/checkpoints/0094-menu-competitive-arena-entry.md",
     ".agent/evidence/combat-lab-entry-v1.md",
     ".agent/evidence/main-menu-combat-lab-1280x720.png",
-    ".agent/checkpoints/0095-menu-combat-lab-entry.md"
+    ".agent/checkpoints/0095-menu-combat-lab-entry.md",
+    ".agent/evidence/local-multiplayer-entry-v1.md",
+    ".agent/evidence/main-menu-local-multiplayer-1280x720.png",
+    ".agent/checkpoints/0096-main-menu-local-multiplayer.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -976,7 +983,8 @@
     "Seção 34 UX ainda parcial: menu não possui destinos funcionais de novo mundo, arena competitiva, RPG estratégico, hub de minigames, coleção, laboratório, multiplayer, servidores comunitários, créditos e apoio; sistemas ausentes não são representados por placeholders.",
     "The 792-match RPG policy matrix is a deterministic heuristic diagnostic with small cross-policy samples; species win rates vary by policy/pairing and no global RPG balance or GATE-10 acceptance is established.",
     "The main menu still does not expose several section 34 destinations: Continue/New World, competitive arena, laboratory, multiplayer and community servers. The local support form saves feedback only on this device.",
-    "WorldSession currently stores only the Mosslight seed, region identifier and player position. NPC, quest, chunk, settlement and other-region persistence needed for the specified open world remain unimplemented."
+    "WorldSession currently stores only the Mosslight seed, region identifier and player position. NPC, quest, chunk, settlement and other-region persistence needed for the specified open world remain unimplemented.",
+    "Only local co-op is available. Private online rooms, address-based joins, matchmaking, reconnection, spectators and dedicated/community servers remain unimplemented."
   ],
   "blockers": [],
   "content_version": "0.1.0",
@@ -1420,7 +1428,7 @@
     "assets/audio/expedition_clear.wav": "51dd991eae22850488b39fc0c4e215162b18fc67d56f26b62dfd321df03e2f58",
     "assets/audio/expedition_clear.wav.import": "e5c915f96666a204e4bc72d1108f9f9cd28b7f0fd127b46cd2330b72c537ca37",
     "scenes/minigames/cooperative_expedition.tscn": "907b7066b24a5ebe5484653673c264baee2753419b5ffb932c3f1e98189bae8b",
-    "scripts/minigames/cooperative_expedition.gd": "f62b7bedff6b391e5a486cb60b5b533d5ddc909d2e68b8ac200956f552314c75",
+    "scripts/minigames/cooperative_expedition.gd": "0dfcbe582495bff45bee97bd7d3fb0ca216d3af6ccb99212a5a87ad273483efa",
     "scripts/minigames/cooperative_expedition.gd.uid": "a85bd7b7bcc73d8242c7f2823bcc99c0600c04edc7a4f81436555d3a92130159",
     "tests/cooperative_expedition_smoke.gd": "932a0f0452a122b50488152de93fd0423862af1fe06443031905efb1b4cb219b",
     "tests/cooperative_expedition_smoke.gd.uid": "a63ee08986d704f4ba157a936e3fa4e142e11d2af0f95eaa00b926a2873b0d0b",
@@ -1432,9 +1440,9 @@
     ".agent/checkpoints/0069-gate14-minigames-verified.md": "5aa61046eec04352e16722b49165ae6bfc508f235d713321db10affeb1ccceb5",
     ".agent/evidence/audio-catalog-audit-v1.md": "22cf75c1ee4837a254d7973db3a097ef9ec2c990057ef44aafe5c5211885b205",
     ".agent/checkpoints/0070-audio-catalog-audit.md": "3682550278edaa77ea15a4077783b210ac02c97620c34ee31b48109dd448953f",
-    "scripts/main_menu.gd": "9feab9d9d98f1a5af7e7d5171438d41b671b4da9620a8d04e56a604b31464980",
+    "scripts/main_menu.gd": "80abd77c810065445393b9e43af9265e1ba8362a14d2a83c8eb44dd86b6e87ce",
     "scripts/minigames_hub.gd": "dd1a75aacf5a449b997ddc1b3159ebb7421bfdbb707118e5ae41400289fed34d",
-    "tests/main_menu_smoke.gd": "b13cce81ea8ffcd7bcb8e7d4fd95e4b1038dbddb6811bf0a00ce2db94bda7cac",
+    "tests/main_menu_smoke.gd": "0e41461815d2f56d542ef116f3a37b07b0ccd17e9877cf3ed6b7291e897d5274",
     "scenes/minigames_hub.tscn": "311ab583c634cc05f38457510f3997964c4b791958d61094923f3213257a130e",
     "project.godot": "c6d0f05f03e54e9b9d4b6ec2c9dfbb910bcdd154a3fe55676daa1af638647f79",
     ".agent/evidence/main-menu-1280x720.png": "48a4339d256d530581630609f58bcd4bdce70cc46c55103b334302bdf9905224",
@@ -1506,13 +1514,16 @@
     ".agent/evidence/continue-new-world-v1.md": "46e05b0527f388915968ebecdc2c693a225f896453681de22b8f00af1376344f",
     ".agent/evidence/main-menu-continue-new-world-1280x720.png": "ef20ccb7d8895ef7b2583e7ccff3ef784e6047af8c462fd310ced00ad0ecb1d7",
     ".agent/checkpoints/0093-menu-continue-new-world.md": "e427f78c65d7cd3e28701755076ceed26d2ac1b0674a4ad71fac257ecbd21dc9",
-    "scripts/game_state.gd": "ff53e6ec9ff8dc8d27ed30a421d06f69c47590a9d0e02c8cb30eb1361a97f454",
+    "scripts/game_state.gd": "5879d71f4c5e9f17b13d05864dffc6add62e227f36d4f1820cb2c1e10c4c29fd",
     ".agent/evidence/competitive-arena-menu-entry-v1.md": "31d7ac562319447af4da34c57f2f8c95b91c1d7a0669e4045d2dfd3f984f30ba",
     ".agent/evidence/main-menu-competitive-arena-1280x720.png": "ae199252f71ba558ed1a8190ce3adf0bdec2cadab51aa78fc2cb541f2be620ec",
     ".agent/checkpoints/0094-menu-competitive-arena-entry.md": "94d96a38e89f40e1bc9dff2378bf88b62bee38cbffd709513e0d88a0f15b2f43",
     ".agent/evidence/combat-lab-entry-v1.md": "9107dc5a946cd238d573884f5c41f73ae9ee9cc9c181a64b2ddac4300afd0d56",
     ".agent/evidence/main-menu-combat-lab-1280x720.png": "b84472c7d03729b5f51445754df1bcbc7c3608d455e23c5c630e9e97ec479d63",
-    ".agent/checkpoints/0095-menu-combat-lab-entry.md": "f77de9c088e9cd7315a153d631fa1f1afd03a21c18d92aea1f2d15389cd95b7b"
+    ".agent/checkpoints/0095-menu-combat-lab-entry.md": "f77de9c088e9cd7315a153d631fa1f1afd03a21c18d92aea1f2d15389cd95b7b",
+    ".agent/evidence/local-multiplayer-entry-v1.md": "9d1ae34cbbd56f38758d0b2a64fe36e80dc0d458a7eb0bb0137bff883238a0d6",
+    ".agent/evidence/main-menu-local-multiplayer-1280x720.png": "9b93d17c9beabd835412bf280f371bf27eb422d035e4c07c7c6f6e5a99916b87",
+    ".agent/checkpoints/0096-main-menu-local-multiplayer.md": "6d432dd58cd46ae9640babe9d824f5a1c1ee98a23269fd01493a435630786d78"
   },
   "active_execution": null
 }

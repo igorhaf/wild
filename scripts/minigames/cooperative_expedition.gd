@@ -59,6 +59,9 @@ func _ready() -> void:
 	var game_state := get_node_or_null("/root/GameState")
 	if game_state != null:
 		selected_creature_id = str(game_state.selected_creature_id)
+		if str(game_state.pending_multiplayer_entry) == "local_cooperative_expedition":
+			local_coop = true
+			game_state.pending_multiplayer_entry = ""
 	selected_creature_name = _creature_name(selected_creature_id)
 	daily_seed = Time.get_date_string_from_system().hash()
 	profile_store = ProfileStoreScript.new(profile_path)

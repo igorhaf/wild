@@ -77,6 +77,7 @@ func _build_menu() -> void:
 	_add_menu_button(column, "Quick Arena", "arena", "ArenaButton")
 	_add_menu_button(column, "Competitive Arena", "competitive_arena", "CompetitiveArenaButton")
 	_add_menu_button(column, "Combat Lab", "combat_lab", "CombatLabButton")
+	_add_menu_button(column, "Multiplayer · Local Co-op", "multiplayer", "MultiplayerButton")
 	_add_menu_button(column, "Tactical RPG  ·  4×4", "rpg", "RpgButton")
 	_add_menu_button(column, "Ground Race", "race", "GroundRaceButton")
 	_add_menu_button(column, "Mini-games  ·  12 trails", "minigames", "MinigamesButton")
@@ -144,7 +145,7 @@ func _add_menu_button(parent: VBoxContainer, caption: String, action: String, no
 	var button := Button.new()
 	button.name = node_name
 	button.text = caption
-	button.custom_minimum_size = Vector2(294.0, 16.5)
+	button.custom_minimum_size = Vector2(294.0, 15.5)
 	button.focus_mode = Control.FOCUS_ALL
 	button.add_theme_font_size_override("font_size", 9)
 	button.add_theme_color_override("font_color", Color("#f2eddc"))
@@ -196,6 +197,9 @@ func _on_menu_action(action: String) -> void:
 		"combat_lab":
 			get_node("/root/GameState").pending_arena_entry_mode = "combat_lab"
 			get_tree().change_scene_to_file(ARENA_SCENE)
+		"multiplayer":
+			get_node("/root/GameState").pending_multiplayer_entry = "local_cooperative_expedition"
+			get_tree().change_scene_to_file("res://scenes/minigames/cooperative_expedition.tscn")
 		"rpg":
 			get_tree().change_scene_to_file(RPG_SCENE)
 		"race":

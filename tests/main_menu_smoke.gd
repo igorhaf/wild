@@ -18,7 +18,7 @@ func _run() -> void:
 	await process_frame
 	assert(audio._current_music_path.ends_with("music_menu_theme.wav"), "main menu should select its own title theme")
 	assert(audio._current_ambience_path.is_empty(), "main menu should not retain exploration ambience")
-	for action in ["continue", "new_world", "arena", "competitive_arena", "combat_lab", "rpg", "race", "minigames", "collection", "credits", "support", "audio", "quit"]:
+	for action in ["continue", "new_world", "arena", "competitive_arena", "combat_lab", "multiplayer", "rpg", "race", "minigames", "collection", "credits", "support", "audio", "quit"]:
 		assert(menu.buttons.has(action), "main menu action should be available: %s" % action)
 	assert(menu.buttons.continue.disabled, "Continue should stay disabled before a world save exists")
 	assert(menu.get_node("CreatureShowcase").find_children("*", "TextureRect", true, false).size() == 4, "showcase should contain all four animal portraits")
@@ -100,6 +100,23 @@ func _run() -> void:
 	assert(current_scene.name == "AnimaWildsMainMenu", "Combat Lab should retain the route back through exploration")
 	assert(lab_profile_store.get_progress(lab_creature_id) == lab_profile_before, "entering and leaving the lab should not award progression")
 	menu = current_scene
+	menu.buttons.multiplayer.pressed.emit()
+	await _wait_for_scene()
+	assert(current_scene.name == "WildseedCooperativeExpedition" and current_scene.local_coop, "Multiplayer should enter the real local two-player cooperative mode")
+	assert(current_scene.mode_button.text.contains("LOCAL DUO") and current_scene.tutorial_panel.visible, "local multiplayer should show P1/P2 controls before starting")
+	var expedition_buttons: Array = current_scene.tutorial_panel.find_children("*", "Button", true, false)
+	for expedition_button in expedition_buttons:
+		if str(expedition_button.text) == "ENTER · EXPEDITION":
+			expedition_button.pressed.emit()
+			break
+	await process_frame
+	assert(current_scene.started and current_scene.local_coop, "Multiplayer route should launch the playable two-player expedition")
+	_send_key(current_scene, KEY_ESCAPE)
+	await _wait_for_scene()
+	_send_key(current_scene, KEY_ESCAPE)
+	await _wait_for_scene()
+	assert(current_scene.name == "AnimaWildsMainMenu", "local multiplayer should return to the menu")
+	menu = current_scene
 	menu.buttons.competitive_arena.pressed.emit()
 	await _wait_for_scene()
 	assert(current_scene.name == "AnimaWildsArena" and current_scene.competitive_loadout_popup.visible, "Competitive Arena should enter the real normalized loadout draft directly")
@@ -170,7 +187,7 @@ func _run() -> void:
 	assert(audio._panel != null and audio._panel.visible, "audio settings action should open the existing settings panel")
 	audio.toggle_panel()
 	assert(not audio._panel.visible, "audio settings panel should close independently")
-	print("main_menu_smoke: PASS (Continue/New World, quick/competitive arenas, Combat Lab, normalized trial entry/exit, RPG, race, twelve minigames, collection, credits, local support and audio settings)")
+	print("main_menu_smoke: PASS (Continue/New World, quick/competitive arenas, Combat Lab, local P1/P2 multiplayer, RPG, race, twelve minigames, collection, credits, local support and audio)")
 	quit(0)
 
 

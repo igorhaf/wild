@@ -60,3 +60,5 @@ Fases não encerram nem substituem o Goal persistente.
 - Atualização 2026-12-05: menu da Arena Competitiva agora abre diretamente a seleção de loadout/tentativa normalizada e inicia partida local real; captura e suíte revisadas (`.agent/evidence/competitive-arena-menu-entry-v1.md`). Laboratório comunitário, multiplayer e servidores continuam ausentes; seção 34 permanece aberta.
 
 - Atualização 2026-12-05: “Combat Lab” abre treino livre local com dummy, sem recompensa, e rota de retorno; smoke e suíte completa aprovados (`.agent/evidence/combat-lab-entry-v1.md`). Isso cobre a entrada lúdica, não a totalidade do laboratório automatizado da seção 25. Multiplayer/Servidores ainda sem rota funcional.
+
+- Atualização 2026-12-05: o menu agora oferece multiplayer local explícito na expedição P1/P2, testado com controles/tutorial/retorno (`.agent/evidence/local-multiplayer-entry-v1.md`). A seção 36 ainda exige rede privada/pública e servidores dedicados/comunitários; não aceitar o gate por esta modalidade isolada.

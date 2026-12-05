@@ -2154,6 +2154,26 @@
         ".agent/evidence/main-menu-combat-lab-1280x720.png",
         ".agent/checkpoints/0095-menu-combat-lab-entry.md"
       ]
+    },
+    {
+      "id": "phase1.local_multiplayer_entry_v1",
+      "status": "complete",
+      "depends_on": [
+        "phase1.main_menu_entry_v1",
+        "minigames.cooperative_expedition_v1"
+      ],
+      "files": [
+        "scripts/main_menu.gd",
+        "scripts/game_state.gd",
+        "scripts/minigames/cooperative_expedition.gd",
+        "tests/main_menu_smoke.gd"
+      ],
+      "acceptance": "Expose an explicit local Multiplayer route from the main menu that enters a real two-player co-op mode with P1/P2 controls, not a simulated or network placeholder. Verify duo mode, tutorial/launch, return navigation, and preserve separate evidence that online/community servers remain pending.",
+      "evidence": [
+        ".agent/evidence/local-multiplayer-entry-v1.md",
+        ".agent/evidence/main-menu-local-multiplayer-1280x720.png",
+        ".agent/checkpoints/0096-main-menu-local-multiplayer.md"
+      ]
     }
   ]
 }
