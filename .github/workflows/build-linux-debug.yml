@@ -43,6 +43,7 @@ jobs:
 
       - name: Export and run the packaged executable
         run: |
+          mkdir -p build
           set +e
           make smoke-linux-debug GODOT="$HOME/.local/bin/godot" > build/github-actions-build.log 2>&1
           build_status=$?
