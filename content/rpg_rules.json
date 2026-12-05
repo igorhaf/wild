@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "rules_version": "0.3.0",
+  "rules_version": "0.4.0",
   "team_sizes": [1, 2, 3, 4],
   "priority_team_size": 4,
   "formation": {
@@ -13,13 +13,18 @@
     "order": "descending",
     "tie_break": ["team_id", "slot"]
   },
+  "environment": {
+    "activation_order": ["field_effect", "status_effect"],
+    "damage_modifiers": "elemental_by_field",
+    "healing": "declared_affinity_and_hp_cap"
+  },
   "actions": {
     "strike": {"target": "enemy_single", "formula": "max(1, base_damage - guard)"},
     "guard": {"target": "self", "guard_points": 8, "duration": "until_hit_or_next_activation"},
     "protect": {"target": "ally_single", "redirect": "next_enemy_strike", "duration": "until_protector_next_activation"},
     "swap": {"target": "living_ally_single", "effect": "exchange_formation_positions"},
     "heal": {"target": "ally_single", "amount": 18, "charges_per_battle": 2},
-    "synergy": {"target": "recipe_defined_single", "energy": 100, "charges_per_creature": 1},
+    "synergy": {"target": "recipe_defined_single", "energy": 100, "charges_per_creature": 1, "participants": 2, "cost_and_charge_from_each_participant": true, "partner_position_policy": "any_living_ally_in_formation", "resolution_order": "validate_both_then_spend_then_resolve_target_then_status_then_check_victory"},
     "pass": {"target": "none", "effect": "end_turn"}
   },
   "conditions": {

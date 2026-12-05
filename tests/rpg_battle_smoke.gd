@@ -13,6 +13,7 @@ func _initialize() -> void:
 	_test_formation_protection_and_swap()
 	_test_elemental_status_synergy()
 	_test_class_support_synergy()
+	_test_environment_and_joint_resources()
 	for team_size in [1, 2, 3, 4]:
 		var first := _play_match(team_size, 8421)
 		var replay := _play_match(team_size, 8421)
@@ -136,6 +137,7 @@ func _run_cinder_synergy_scenario(seed: int) -> String:
 	assert(battle.submit_action("blue:0", "synergy", "red:0", "cinder_squall").ok, "catalogued elemental synergy should resolve")
 	assert(int(battle.combatants["red:0"].hp) == hp_before - 18, "elemental synergy should apply base attack plus catalogued bonus")
 	assert(int(battle.combatants["blue:0"].energy) == 75 and int(battle.combatants["blue:0"].synergy_charges) == 0, "synergy should spend its declared energy and charge")
+	assert(int(battle.combatants["blue:3"].energy) == 75 and int(battle.combatants["blue:3"].synergy_charges) == 0, "partner should contribute and pay the same declared cost")
 	assert(battle.combatants["red:0"].statuses.size() == 1 and str(battle.combatants["red:0"].statuses[0].id) == "burn", "elemental synergy should apply its declared status")
 	while battle.current_actor_id() != "red:0":
 		var current := battle.current_actor_id()
@@ -172,6 +174,80 @@ func _test_class_support_synergy() -> void:
 	assert(battle.submit_action("blue:0", "synergy", "blue:0", "roottide_bulwark").ok, "class synergy should heal and reinforce an allied target")
 	assert(int(battle.combatants["blue:0"].hp) == mini(100, damaged_hp + 12), "class synergy should heal by its declared amount")
 	assert(int(battle.combatants["blue:0"].guard) == 6, "class synergy should grant its declared guard")
+	assert(int(battle.combatants["blue:1"].energy) == 70 and int(battle.combatants["blue:1"].synergy_charges) == 0, "class-synergy partner should also pay and consume its charge")
+
+
+func _test_environment_and_joint_resources() -> void:
+	assert(_run_environment_joint_action(110) == _run_environment_joint_action(110), "field-modified joint actions should reproduce the same state hash")
+	var battle = BattleScript.new(106)
+	var blue_team: Array[String] = ["ember_fox", "moss_badger", "river_otter", "amber_beetle"]
+	var red_team: Array[String] = ["amber_beetle", "river_otter", "moss_badger", "ember_fox"]
+	battle.start_match(4, blue_team, red_team, "ember_cairn")
+	assert(str(battle.get_state().environment_id) == "ember_cairn", "field identity should be part of the deterministic match state")
+	while battle.current_actor_id() != "blue:0":
+		var current := battle.current_actor_id()
+		assert(not current.is_empty(), "field battle should reach the fire creature activation")
+		assert(battle.submit_action(current, "pass").ok, "field setup actors should pass")
+	var target_hp := int(battle.combatants["red:0"].hp)
+	assert(battle.submit_action("blue:0", "synergy", "red:0", "cinder_squall").ok, "joint elemental action should resolve in an elemental field")
+	assert(int(battle.combatants["red:0"].hp) == target_hp - 21, "ember cairn should apply its declared fire damage modifier")
+	assert(battle.history.back().participants == ["blue:0", "blue:3"], "joint action history should list both contributors")
+	assert(int(battle.combatants["blue:0"].energy) == 75 and int(battle.combatants["blue:3"].energy) == 75, "both contributors should pay the declared joint-action cost")
+
+	battle = BattleScript.new(108)
+	var elemental_blue: Array[String] = ["ember_fox", "moss_badger"]
+	var elemental_red: Array[String] = ["river_otter", "amber_beetle"]
+	battle.start_match(2, elemental_blue, elemental_red, "ember_cairn")
+	assert(battle.submit_action("red:0", "strike", "blue:0").ok, "water attacker should resolve in Ember Cairn")
+	assert(int(battle.combatants["blue:0"].hp) == 91, "Ember Cairn should apply its declared water damage penalty")
+	assert(battle.submit_action("blue:0", "strike", "red:0").ok, "fire attacker should resolve in Ember Cairn")
+	assert(int(battle.combatants["red:0"].hp) == 84, "fire field modifier should also affect ordinary strikes")
+
+	battle = BattleScript.new(109)
+	var flood_blue: Array[String] = ["river_otter", "ember_fox"]
+	var flood_red: Array[String] = ["ember_fox", "amber_beetle"]
+	battle.start_match(2, flood_blue, flood_red, "floodplain")
+	assert(battle.submit_action("blue:0", "strike", "red:0").ok, "water attacker should resolve in the Floodplain")
+	assert(int(battle.combatants["red:0"].hp) == 86, "Floodplain should apply its declared water damage bonus")
+	assert(battle.submit_action("blue:1", "pass").ok, "remaining faster allied actor should pass before the enemy")
+	assert(battle.submit_action("red:0", "strike", "blue:0").ok, "fire attacker should resolve in the Floodplain")
+	assert(int(battle.combatants["blue:0"].hp) == 89, "Floodplain should apply its declared fire damage penalty")
+	assert(battle.submit_action("red:1", "pass").ok, "last actor should close the first Floodplain round")
+	assert(battle.current_actor_id() == "blue:0" and int(battle.combatants["blue:0"].hp) == 90, "Floodplain should restore one health to water creatures before their next action")
+
+	battle = BattleScript.new(111)
+	var finish_blue: Array[String] = ["ember_fox", "amber_beetle"]
+	var finish_red: Array[String] = ["moss_badger", "amber_beetle"]
+	battle.start_match(2, finish_blue, finish_red, "ember_cairn")
+	battle.combatants["red:0"].hp = 15
+	battle.combatants["red:1"].hp = 0
+	assert(battle.submit_action("blue:0", "synergy", "red:0", "cinder_squall").ok, "joint synergy should resolve when it is a terminal action")
+	assert(battle.result.finished and battle.result.winner == "blue" and battle.current_actor_id().is_empty(), "terminal synergy should end the battle before advancing initiative")
+
+	battle = BattleScript.new(107)
+	var small_blue: Array[String] = ["ember_fox", "moss_badger"]
+	var small_red: Array[String] = ["river_otter", "amber_beetle"]
+	battle.start_match(2, small_blue, small_red, "mosslight_grove")
+	assert(battle.current_actor_id() == "red:0", "river otter should act first in the grove test")
+	assert(battle.submit_action("red:0", "strike", "blue:1").ok, "water creature should damage its mosslight opponent")
+	assert(int(battle.combatants["blue:1"].hp) == 89, "initial river strike should create a missing-health target")
+	assert(battle.submit_action("blue:0", "pass").ok, "ember fox should pass before mosslight activation")
+	assert(battle.current_actor_id() == "blue:1", "wounded water creature should now activate")
+	assert(int(battle.combatants["blue:1"].hp) == 91, "mosslight should restore its declared two health before action")
+	assert(str(battle.history.back().action) == "environment_heal" and int(battle.history.back().amount) == 2, "environment healing should be explicit in battle history")
+
+
+func _run_environment_joint_action(seed: int) -> String:
+	var battle = BattleScript.new(seed)
+	var blue_team: Array[String] = ["ember_fox", "moss_badger", "river_otter", "amber_beetle"]
+	var red_team: Array[String] = ["amber_beetle", "river_otter", "moss_badger", "ember_fox"]
+	battle.start_match(4, blue_team, red_team, "ember_cairn")
+	while battle.current_actor_id() != "blue:0":
+		var current := battle.current_actor_id()
+		assert(not current.is_empty(), "environment replay should reach its joint-action actor")
+		assert(battle.submit_action(current, "pass").ok, "environment replay setup actions should resolve")
+	assert(battle.submit_action("blue:0", "synergy", "red:0", "cinder_squall").ok, "environment replay joint action should resolve")
+	return battle.state_hash()
 
 
 func _play_match(team_size: int, seed: int) -> Array[String]:

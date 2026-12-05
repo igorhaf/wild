@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "catalog_version": "0.1.0",
+  "default_environment": "mosslight_grove",
+  "environments": [
+    {
+      "id": "mosslight_grove",
+      "name": "Mosslight Grove",
+      "activation_heal_elements": ["water", "nature"],
+      "activation_heal": 2,
+      "damage_modifier_by_element": {}
+    },
+    {
+      "id": "ember_cairn",
+      "name": "Ember Cairn",
+      "activation_heal_elements": [],
+      "activation_heal": 0,
+      "damage_modifier_by_element": {"fire": 3, "water": -2}
+    },
+    {
+      "id": "floodplain",
+      "name": "Floodplain",
+      "activation_heal_elements": ["water"],
+      "activation_heal": 1,
+      "damage_modifier_by_element": {"water": 3, "fire": -2}
+    }
+  ]
+}

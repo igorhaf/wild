@@ -24,6 +24,7 @@
       "target_side": "enemy",
       "energy_cost": 25,
       "charges_per_battle": 1,
+      "participant_count": 2,
       "damage_bonus": 5,
       "status_id": "burn"
     },
@@ -35,6 +36,7 @@
       "target_side": "enemy",
       "energy_cost": 25,
       "charges_per_battle": 1,
+      "participant_count": 2,
       "damage_bonus": 3,
       "status_id": "dampened"
     },
@@ -46,6 +48,7 @@
       "target_side": "ally",
       "energy_cost": 30,
       "charges_per_battle": 1,
+      "participant_count": 2,
       "heal_amount": 12,
       "guard_points": 6
     }
