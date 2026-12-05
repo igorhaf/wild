@@ -2563,18 +2563,42 @@
     },
     {
       "id": "arena.primary_special_team_state_v1",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "arena.primary_defense_status_team_state_v1"
       ],
       "files": [
         "scripts/arena.gd",
-        "tests/team_arena_smoke.gd"
+        "tests/team_arena_smoke.gd",
+        "IMPLEMENTATION.md",
+        "PROGRESS.md",
+        "RESUME.md"
       ],
       "acceptance": "Store primary special-cast phase, pending flag and cooldown state in the blue/red primary combatant records with compatibility accessors. Include these fields in deterministic team signatures; verify two-way sync, reset, special interruption/resolution regressions and replay parity without changing special rules or claiming full GATE-08 acceptance.",
       "evidence": [
         ".agent/evidence/primary-special-team-state-v1.md",
+        ".agent/evidence/primary-special-team-smoke-v1.txt",
+        ".agent/evidence/primary-special-arena-smoke-v1.txt",
+        ".agent/evidence/primary-special-determinism-smoke-v1.txt",
+        ".agent/evidence/primary-special-ai-only-smoke-v1.txt",
         ".agent/checkpoints/0113-primary-special-team-state.md"
+      ],
+      "verification": "PASS: team_arena_smoke, arena_smoke (special resolution/interruption), combat_determinism_smoke and ai_only_smoke via tools/run-godot-check.sh on Godot 4.6.1. Initial reset assertion exposed unreset startup/active windows; added reset and repeated successfully. Logs and hashes preserved. Full make test not run due two preexisting Godot processes; no arena gate approved."
+    },
+    {
+      "id": "arena.primary_movement_projectile_team_state_v1",
+      "status": "in_progress",
+      "depends_on": [
+        "arena.primary_special_team_state_v1"
+      ],
+      "files": [
+        "scripts/arena.gd",
+        "tests/team_arena_smoke.gd"
+      ],
+      "acceptance": "Migrate primary dash state/invulnerability and projectile cooldown/action state into combatant records with compatibility accessors. Include state in deterministic team signatures; verify two-way sync, reset, dash movement/invulnerability, projectile collision regressions and deterministic replays without changing game rules or claiming full GATE-08 acceptance.",
+      "evidence": [
+        ".agent/evidence/primary-movement-projectile-team-state-v1.md",
+        ".agent/checkpoints/0114-primary-movement-projectile-team-state.md"
       ]
     }
   ]
