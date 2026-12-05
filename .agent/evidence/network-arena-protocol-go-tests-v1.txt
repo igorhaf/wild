@@ -1,0 +1,86 @@
+?   	anima-wilds/server/cmd/lobby	[no test files]
+=== RUN   TestLoopbackCreateJoinAndRejectUnknownRoom
+--- PASS: TestLoopbackCreateJoinAndRejectUnknownRoom (0.00s)
+=== RUN   TestLocalProcessShutdownRequiresToken
+--- PASS: TestLocalProcessShutdownRequiresToken (0.00s)
+=== RUN   TestSequenceReplayClosesConnection
+--- PASS: TestSequenceReplayClosesConnection (0.00s)
+=== RUN   TestSessionMessageTokenBucketBurstRefillAndIsolation
+--- PASS: TestSessionMessageTokenBucketBurstRefillAndIsolation (0.00s)
+=== RUN   TestOverLimitSessionGetsErrorThenCloses
+--- PASS: TestOverLimitSessionGetsErrorThenCloses (0.00s)
+=== RUN   TestListenAllowsLoopbackAndRejectsWildcard
+--- PASS: TestListenAllowsLoopbackAndRejectsWildcard (0.00s)
+=== RUN   TestRejectsMalformedHelloAndCapsConnections
+--- PASS: TestRejectsMalformedHelloAndCapsConnections (0.03s)
+=== RUN   TestAuthoritativeCoopStartInputSnapshotAndDisconnectResult
+--- PASS: TestAuthoritativeCoopStartInputSnapshotAndDisconnectResult (0.01s)
+=== RUN   TestCooperativeFaultScheduleAndReconnectRejectsReplayedSequence
+    server_test.go:412: fault-schedule tick-six hash=7fd1a834afb203a74ca32e1445aa00017d4ca291017f93d7755cb9c697b97463
+--- PASS: TestCooperativeFaultScheduleAndReconnectRejectsReplayedSequence (0.16s)
+PASS
+ok  	anima-wilds/server/internal/lobby	0.219s
+=== RUN   TestDecodeArenaInputIsStrictAndBoundedByActionSet
+--- PASS: TestDecodeArenaInputIsStrictAndBoundedByActionSet (0.00s)
+=== RUN   TestArenaStartRequiresEmptyObject
+--- PASS: TestArenaStartRequiresEmptyObject (0.00s)
+=== RUN   TestGoldenFrameAndRoundTrip
+--- PASS: TestGoldenFrameAndRoundTrip (0.00s)
+=== RUN   TestRejectMalformedUnsupportedOversizedAndInvalidSequence
+=== RUN   TestRejectMalformedUnsupportedOversizedAndInvalidSequence/short
+=== RUN   TestRejectMalformedUnsupportedOversizedAndInvalidSequence/magic
+=== RUN   TestRejectMalformedUnsupportedOversizedAndInvalidSequence/trailing
+=== RUN   TestRejectMalformedUnsupportedOversizedAndInvalidSequence/unsupported_version
+=== RUN   TestRejectMalformedUnsupportedOversizedAndInvalidSequence/invalid_kind
+=== RUN   TestRejectMalformedUnsupportedOversizedAndInvalidSequence/zero_sequence
+=== RUN   TestRejectMalformedUnsupportedOversizedAndInvalidSequence/oversized
+--- PASS: TestRejectMalformedUnsupportedOversizedAndInvalidSequence (0.00s)
+    --- PASS: TestRejectMalformedUnsupportedOversizedAndInvalidSequence/short (0.00s)
+    --- PASS: TestRejectMalformedUnsupportedOversizedAndInvalidSequence/magic (0.00s)
+    --- PASS: TestRejectMalformedUnsupportedOversizedAndInvalidSequence/trailing (0.00s)
+    --- PASS: TestRejectMalformedUnsupportedOversizedAndInvalidSequence/unsupported_version (0.00s)
+    --- PASS: TestRejectMalformedUnsupportedOversizedAndInvalidSequence/invalid_kind (0.00s)
+    --- PASS: TestRejectMalformedUnsupportedOversizedAndInvalidSequence/zero_sequence (0.00s)
+    --- PASS: TestRejectMalformedUnsupportedOversizedAndInvalidSequence/oversized (0.00s)
+=== RUN   TestVersionTwoGameFrame
+--- PASS: TestVersionTwoGameFrame (0.00s)
+=== RUN   TestVersionThreeArenaGoldenAndKindRange
+--- PASS: TestVersionThreeArenaGoldenAndKindRange (0.00s)
+=== RUN   TestMarshalRejectsInvalidFields
+=== RUN   TestMarshalRejectsInvalidFields/unsupported_version
+=== RUN   TestMarshalRejectsInvalidFields/invalid_kind
+=== RUN   TestMarshalRejectsInvalidFields/invalid_sequence
+=== RUN   TestMarshalRejectsInvalidFields/oversized_payload
+--- PASS: TestMarshalRejectsInvalidFields (0.00s)
+    --- PASS: TestMarshalRejectsInvalidFields/unsupported_version (0.00s)
+    --- PASS: TestMarshalRejectsInvalidFields/invalid_kind (0.00s)
+    --- PASS: TestMarshalRejectsInvalidFields/invalid_sequence (0.00s)
+    --- PASS: TestMarshalRejectsInvalidFields/oversized_payload (0.00s)
+PASS
+ok  	anima-wilds/server/internal/protocol	0.007s
+=== RUN   TestNewGameRequiresUniqueSessionsAndApprovedCreatures
+--- PASS: TestNewGameRequiresUniqueSessionsAndApprovedCreatures (0.00s)
+=== RUN   TestApprovedProfilesMatchProjectRoster
+--- PASS: TestApprovedProfilesMatchProjectRoster (0.00s)
+=== RUN   TestInputOwnershipSequenceAndOneCommandPerTick
+--- PASS: TestInputOwnershipSequenceAndOneCommandPerTick (0.00s)
+=== RUN   TestMovementBoundsGuardAndHeavyDamage
+--- PASS: TestMovementBoundsGuardAndHeavyDamage (0.00s)
+=== RUN   TestSpecialCostDashInvulnerabilityAndCooldown
+--- PASS: TestSpecialCostDashInvulnerabilityAndCooldown (0.00s)
+=== RUN   TestSimultaneousKnockoutIsDraw
+--- PASS: TestSimultaneousKnockoutIsDraw (0.00s)
+=== RUN   TestReplayReproducesMixedActionsAndStateHash
+--- PASS: TestReplayReproducesMixedActionsAndStateHash (0.00s)
+=== RUN   TestTimeoutProducesTerminalResult
+--- PASS: TestTimeoutProducesTerminalResult (0.05s)
+PASS
+ok  	anima-wilds/server/internal/simulation/arena	0.055s
+=== RUN   TestSeededWorldAndHashAreDeterministic
+--- PASS: TestSeededWorldAndHashAreDeterministic (0.00s)
+=== RUN   TestInputOwnershipSequenceAndSingleInputPerTick
+--- PASS: TestInputOwnershipSequenceAndSingleInputPerTick (0.00s)
+=== RUN   TestCooperativeObjectiveAndReplayHash
+--- PASS: TestCooperativeObjectiveAndReplayHash (0.00s)
+PASS
+ok  	anima-wilds/server/internal/simulation/cooperative	0.006s

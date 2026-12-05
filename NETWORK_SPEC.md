@@ -1,6 +1,6 @@
 # Contrato de rede Anima Wilds
 
-Este documento implementa incrementos iniciais das seções 36, 37 e 41 de `PROJECT_SPEC.md`. O envelope v1 e o recorte cooperativo v2 têm smoke local ponta a ponta. O servidor segue preso ao loopback; ainda não há multiplayer remoto, autoridade de combate principal ou serviço de produção.
+Este documento implementa incrementos iniciais das seções 36, 37 e 41 de `PROJECT_SPEC.md`. O envelope v1 e o recorte cooperativo v2 têm smoke local ponta a ponta; v3 e a simulação autoritativa de arena estão em etapa de protocolo/integração. O servidor segue preso ao loopback; não há multiplayer remoto, autoridade de combate ligada ao cliente nem serviço de produção.
 
 ## Envelope `AW` versão 1
 
@@ -42,6 +42,21 @@ Regras `coop-seed-grove-v1`: tabuleiro aberto 8×8, dois animais nas posições 
 O cliente envia sequências 1, 2, 3… em ordem, sem saltos/repetições; o servidor conta sua direção de forma independente começando em 1. `Hello` precisa ser a primeira mensagem. O nonce é escolhido pelo cliente e não é segredo nem credencial. `client_id` é apenas rótulo. `session_id` usa bytes aleatórios criptográficos do servidor; ele é efêmero e não permite reautenticação ou retomada.
 
 Go define `protocol.Frame` e `Parse` em `server/internal/protocol/frame.go`; o cliente Godot define `NetworkProtocol.encode/decode` em `scripts/network_protocol.gd`. O vetor de contrato comum para Kind 2, sequência 1 e payload `abc` é `41570102000000010003616263`. O smoke Godot e o teste Go precisam continuar verificando esse vetor literal.
+
+### Contrato AW v3 para arena (framing e payloads)
+
+O envelope v3 mantém o cabeçalho/binário e o limite de 1024 bytes. O cliente primeiro usa o lobby existente em v1; após criar/entrar numa sala, a sessão de arena passa a v3. V2 e kinds 8..12 continuam exclusivos da cooperação `coop-seed-grove-v1`. V3 reserva somente kinds 13..16:
+
+| Kind | Direção | Payload JSON exato |
+| ---: | --- | --- |
+| 13 `ArenaStart` | host → servidor; resposta servidor → cada participante | pedido `{}`; resposta `{"rules_version":"arena-duel-authority-v1","player_slot":0,"snapshot":{...}}` |
+| 14 `ArenaInput` | cliente → servidor | `{"input_id":1,"action":"light"}`; ações permitidas `north`, `south`, `east`, `west`, `light`, `heavy`, `special`, `guard`, `dash`, `wait` |
+| 15 `ArenaSnapshot` | servidor → participantes | snapshot da biblioteca `simulation/arena`: regra, seed, tick, status, dois fighters, input IDs e hash |
+| 16 `ArenaResult` | servidor → participantes | `{"rules_version":"arena-duel-authority-v1","seed":"0000000000000029","tick":60,"outcome":"slot_0_wins","winner_slot":0,"state_hash":"<64 hex>"}` |
+
+Start response tem slot 0 ou 1; `snapshot` possui exatamente `rules_version`, seed hexadecimal de 16 dígitos, tick, status, `fighters[2]`, `input_ids[2]` e hash hexadecimal de 64 dígitos. Cada fighter contém slot, creature ID aprovado, posição fixa escalada por 1000, HP/energia/facing, input ID, guarda, contadores de dash/invulnerabilidade/cooldowns e resto da regeneração. Snapshot e resultado são produzidos pelo servidor. Start e input de cliente rejeitam campos extras; IDs fora de ordem, duplicados, inputs desconhecidos e segundo input pendente por slot/tick são inválidos.
+
+O vetor compartilhado para kind 14, sequência `0x01020304` e payload `{"input_id":1,"action":"light"}` é `4157030e01020304001f7b22696e7075745f6964223a312c22616374696f6e223a226c69676874227d`. Go `protocol.Frame` e GDScript `NetworkProtocol` verificam o vetor. O cliente GDScript fornece `start_arena`/`send_arena_input` e valida estritamente snapshots/resultados recebidos. O lobby ainda não trata v3, não cria partidas de arena nem liga o contrato à simulação; reconexão, desconexão, controle de sala e cliente visual pertencem a etapas posteriores.
 
 Frames inválidos (magic/cabeçalho/trailing bytes), versões e tipos não suportados, sequência zero e payload maior que 1024 são rejeitados antes de entregar payload ao chamador. O lobby fecha uma conexão diante de sequência ausente, repetida ou fora de ordem. Este controle por conexão não autentica participantes e não substitui tokens/proteção anti-replay entre sessões.
 

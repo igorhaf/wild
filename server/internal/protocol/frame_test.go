@@ -39,7 +39,7 @@ func TestRejectMalformedUnsupportedOversizedAndInvalidSequence(t *testing.T) {
 		{"short", valid[:9], ErrMalformed},
 		{"magic", append([]byte{0, 0}, valid[2:]...), ErrMalformed},
 		{"trailing", append(append([]byte{}, valid...), 0), ErrMalformed},
-		{"unsupported version", append([]byte{0x41, 0x57, 3}, valid[3:]...), ErrUnsupportedVer},
+		{"unsupported version", append([]byte{0x41, 0x57, 4}, valid[3:]...), ErrUnsupportedVer},
 		{"invalid kind", append(append([]byte{}, valid[:3]...), append([]byte{0}, valid[4:]...)...), ErrInvalidKind},
 		{"zero sequence", append(append([]byte{}, valid[:4]...), append([]byte{0, 0, 0, 0}, valid[8:]...)...), ErrInvalidSequence},
 		{"oversized", append(append([]byte{}, valid[:8]...), 0x04, 0x01), ErrPayloadTooLarge},
@@ -74,13 +74,46 @@ func TestVersionTwoGameFrame(t *testing.T) {
 	}
 }
 
+func TestVersionThreeArenaGoldenAndKindRange(t *testing.T) {
+	want, err := hex.DecodeString("4157030e01020304001f7b22696e7075745f6964223a312c22616374696f6e223a226c69676874227d")
+	if err != nil {
+		t.Fatal(err)
+	}
+	frame := Frame{Version: Version3, Kind: 14, Sequence: 0x01020304, Payload: []byte(`{"input_id":1,"action":"light"}`)}
+	encoded, err := frame.MarshalBinary()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(encoded, want) {
+		t.Fatalf("version 3 arena golden mismatch: got %x want %x", encoded, want)
+	}
+	decoded, err := Parse(want)
+	if err != nil || decoded.Version != Version3 || decoded.Kind != 14 {
+		t.Fatalf("version 3 arena vector failed to decode: %#v %v", decoded, err)
+	}
+	for _, kind := range []byte{MinV3Kind, MaxV3Kind} {
+		if _, err := (Frame{Version: Version3, Kind: kind, Sequence: 1, Payload: []byte("{}")}).MarshalBinary(); err != nil {
+			t.Fatalf("version 3 kind %d should be valid: %v", kind, err)
+		}
+	}
+	for _, invalid := range []Frame{
+		{Version: Version3, Kind: MinV3Kind - 1, Sequence: 1},
+		{Version: Version3, Kind: MaxV3Kind + 1, Sequence: 1},
+		{Version: Version2, Kind: MinV3Kind, Sequence: 1},
+	} {
+		if _, err := invalid.MarshalBinary(); !errors.Is(err, ErrInvalidKind) {
+			t.Fatalf("invalid arena frame accepted: %#v, err=%v", invalid, err)
+		}
+	}
+}
+
 func TestMarshalRejectsInvalidFields(t *testing.T) {
 	cases := []struct {
 		name  string
 		frame Frame
 		want  error
 	}{
-		{"unsupported version", Frame{Version: 3, Kind: 1, Sequence: 1}, ErrUnsupportedVer},
+		{"unsupported version", Frame{Version: 4, Kind: 1, Sequence: 1}, ErrUnsupportedVer},
 		{"invalid kind", Frame{Version: 1, Kind: 0, Sequence: 1}, ErrInvalidKind},
 		{"invalid sequence", Frame{Version: 1, Kind: 1}, ErrInvalidSequence},
 		{"oversized payload", Frame{Version: 1, Kind: 1, Sequence: 1, Payload: bytes.Repeat([]byte{1}, MaxPayload+1)}, ErrPayloadTooLarge},

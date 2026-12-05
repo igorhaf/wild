@@ -21,6 +21,8 @@ var _send_sequence: int = 1
 var _receive_sequence: int = 1
 var _next_game_input_id: int = 1
 var _pending_game_input_id: int = 0
+var _next_arena_input_id: int = 1
+var _pending_arena_input_id: int = 0
 
 
 func connect_to_loopback(url: String, requested_client_id: String, client_nonce: String) -> Error:
@@ -43,6 +45,8 @@ func connect_to_loopback(url: String, requested_client_id: String, client_nonce:
 	_receive_sequence = 1
 	_next_game_input_id = 1
 	_pending_game_input_id = 0
+	_next_arena_input_id = 1
+	_pending_arena_input_id = 0
 	return socket.connect_to_url(url)
 
 
@@ -69,7 +73,7 @@ func poll() -> void:
 			_fail(str(result.get("error", "malformed frame")))
 			return
 		var frame: Dictionary = result.frame
-		if int(frame.version) != Protocol.VERSION and int(frame.version) != Protocol.GAME_VERSION:
+		if int(frame.version) != Protocol.VERSION and int(frame.version) != Protocol.GAME_VERSION and int(frame.version) != Protocol.ARENA_VERSION:
 			_fail("unsupported protocol version")
 			return
 		if int(frame.sequence) != _receive_sequence:
@@ -106,6 +110,15 @@ func poll() -> void:
 				if game_slot >= 0 and int(input_ids[game_slot]) >= _pending_game_input_id:
 					_pending_game_input_id = 0
 			_emit_event({"version": int(frame.version), "kind": kind, "payload": payload})
+		elif int(frame.version) == Protocol.ARENA_VERSION and (kind == 13 or kind == 15 or kind == 16):
+			if kind == 13:
+				game_slot = int(payload.player_slot)
+			if kind == 13 or kind == 15:
+				var snapshot: Dictionary = payload.snapshot if kind == 13 else payload
+				var input_ids: Array = snapshot.input_ids
+				if game_slot >= 0 and int(input_ids[game_slot]) >= _pending_arena_input_id:
+					_pending_arena_input_id = 0
+			_emit_event({"version": int(frame.version), "kind": kind, "payload": payload})
 		else:
 			_fail("unexpected server message kind")
 			return
@@ -135,6 +148,12 @@ func start_game() -> Error:
 	return OK if _send_json(8, {}, Protocol.GAME_VERSION) else ERR_CONNECTION_ERROR
 
 
+func start_arena() -> Error:
+	if not _hello_acked:
+		return ERR_UNAUTHORIZED
+	return OK if _send_json(13, {}, Protocol.ARENA_VERSION) else ERR_CONNECTION_ERROR
+
+
 func send_game_input(action: String) -> Error:
 	if not _hello_acked or game_slot < 0 or _pending_game_input_id > 0 or not ["north", "south", "east", "west", "wait"].has(action):
 		return ERR_INVALID_PARAMETER
@@ -142,6 +161,17 @@ func send_game_input(action: String) -> Error:
 	if result:
 		_pending_game_input_id = _next_game_input_id
 		_next_game_input_id += 1
+	return OK if result else ERR_CONNECTION_ERROR
+
+
+func send_arena_input(action: String) -> Error:
+	var payload := {"input_id": _next_arena_input_id, "action": action}
+	if not _hello_acked or game_slot < 0 or _pending_arena_input_id > 0 or not Protocol.validate_arena_payload(14, payload):
+		return ERR_INVALID_PARAMETER
+	var result := _send_json(14, payload, Protocol.ARENA_VERSION)
+	if result:
+		_pending_arena_input_id = _next_arena_input_id
+		_next_arena_input_id += 1
 	return OK if result else ERR_CONNECTION_ERROR
 
 
@@ -193,6 +223,8 @@ func _validate_message(kind: int, payload: Dictionary, version: int) -> bool:
 			return version == Protocol.GAME_VERSION and _valid_snapshot(payload)
 		11:
 			return version == Protocol.GAME_VERSION and str(payload.get("rules_version", "")) == "coop-seed-grove-v1" and ["success", "timeout", "aborted"].has(str(payload.get("outcome", ""))) and str(payload.get("state_hash", "")).length() == 64
+		13, 15, 16:
+			return version == Protocol.ARENA_VERSION and Protocol.validate_arena_payload(kind, payload)
 	return false
 
 

@@ -628,3 +628,9 @@ A execução AI-only de 100.224 jogos continua válida como baseline de sua pró
 - Novo pacote Go `server/internal/simulation/arena` implementa um ruleset 1v1 server-owned de 60 Hz com roster aprovado, sequência por sessão, um input por tick, movimento, ataques leves/pesados/especiais, guarda, dash, KO/timeout, snapshots hasheados e replay.
 - O smoke verifica os perfis contra `content/arena_roster.json`; suíte Go completa, teste com race detector e `go vet` passaram.
 - Trata-se de engine sem transporte: protocolo, lobby, integração Godot, desconexão/reconexão, regras avançadas e equipes ainda não estão ligados. Arena online não está entregue; GATE-08/GATE-09 abertos. Evidência `.agent/evidence/network-authoritative-arena-sim-v1.md`; checkpoint `.agent/checkpoints/0125-authoritative-arena-simulation.md`.
+
+## Contrato AW v3 para arena — unidade 0126
+
+- Adicionados framing/kinds AW v3 (13–16) e schemas de start, input, snapshot e resultado. Go e GDScript compartilham vetor golden; payloads de input rejeitam atributos enviados pelo cliente. `NetworkClient` tem métodos base para start e input de arena.
+- PASS: suíte Go, `go vet`, `network_protocol_smoke` e smoke de regressão v2 com dois clientes.
+- O lobby ainda não integra v3; a arena continua indisponível online e GATE-09 permanece aberto. Evidência `.agent/evidence/network-authoritative-arena-protocol-v3-v1.md`; checkpoint `.agent/checkpoints/0126-authoritative-arena-protocol-v3.md`.

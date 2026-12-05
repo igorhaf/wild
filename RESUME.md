@@ -207,3 +207,8 @@ Preservar o arquivo preexistente `goal` e o manifesto mutável do laboratório; 
 - `network.authoritative_arena_sim_v1` implementou o núcleo Go server-owned de combate 1v1. Suíte Go, race detector e vet passaram; perfis estão verificados contra o roster local.
 - Ainda não é online jogável: falta protocolo AW de arena, ligação ao lobby, cliente Godot/UI, snapshots, desconexão e integração da mecânica completa. GATE-08/GATE-09 continuam abertos.
 - Próxima ação: definir o contrato AW para arena (start/input/snapshot/result) e preservar interoperabilidade com o protocolo cooperativo v2.
+
+## Retomada — unidade 0126 concluída
+
+- `network.authoritative_arena_protocol_v3_v1`: kinds 13–16 e schemas estritos em Go/GDScript; vetor golden compartilhado. Go, vet, smoke de protocolo e lobby v2 regressivo passaram.
+- Próxima tarefa: integrar v3 e a simulação autoritativa ao servidor de sala; não há arena online jogável ainda. GATE-09 permanece aberto.

@@ -3,6 +3,7 @@ class_name NetworkProtocol
 
 const VERSION: int = 1
 const GAME_VERSION: int = 2
+const ARENA_VERSION: int = 3
 const HEADER_SIZE: int = 10
 const MAX_PAYLOAD: int = 1024
 const MIN_MESSAGE_KIND: int = 1
@@ -29,7 +30,7 @@ static func decode(data: PackedByteArray) -> Dictionary:
 	if data.size() < HEADER_SIZE or data[0] != 0x41 or data[1] != 0x57:
 		return _failure("malformed frame")
 	var version := int(data[2])
-	if version != VERSION and version != GAME_VERSION:
+	if version != VERSION and version != GAME_VERSION and version != ARENA_VERSION:
 		return _failure("unsupported protocol version")
 	var kind := int(data[3])
 	if not _valid_kind(version, kind):
@@ -63,4 +64,73 @@ static func _valid_kind(version: int, kind: int) -> bool:
 		return kind <= MAX_MESSAGE_KIND
 	if version == GAME_VERSION:
 		return kind <= 12
+	if version == ARENA_VERSION:
+		return kind >= 13 and kind <= 16
 	return false
+
+
+static func validate_arena_payload(kind: int, payload: Dictionary) -> bool:
+	match kind:
+		13:
+			return _has_exact_keys(payload, ["rules_version", "player_slot", "snapshot"]) and str(payload.rules_version) == "arena-duel-authority-v1" and typeof(payload.player_slot) == TYPE_INT and int(payload.player_slot) in [0, 1] and _valid_arena_snapshot(payload.snapshot)
+		14:
+			return _has_exact_keys(payload, ["input_id", "action"]) and typeof(payload.input_id) == TYPE_INT and int(payload.input_id) > 0 and ["north", "south", "east", "west", "light", "heavy", "special", "guard", "dash", "wait"].has(str(payload.action))
+		15:
+			return _valid_arena_snapshot(payload)
+		16:
+			if not _has_exact_keys(payload, ["rules_version", "seed", "tick", "outcome", "winner_slot", "state_hash"]):
+				return false
+			var outcome := str(payload.outcome)
+			var winner := int(payload.winner_slot)
+			if str(payload.rules_version) != "arena-duel-authority-v1" or typeof(payload.seed) != TYPE_STRING or not _is_hex_string(str(payload.seed), 16) or typeof(payload.tick) != TYPE_INT or int(payload.tick) < 0 or not ["slot_0_wins", "slot_1_wins", "draw", "timeout"].has(outcome) or typeof(payload.winner_slot) != TYPE_INT or winner not in [-1, 0, 1] or typeof(payload.state_hash) != TYPE_STRING or not _is_hex_string(str(payload.state_hash), 64):
+				return false
+			if outcome == "slot_0_wins":
+				return winner == 0
+			if outcome == "slot_1_wins":
+				return winner == 1
+			return outcome == "draw" and winner == -1 or outcome == "timeout"
+	return false
+
+
+static func _valid_arena_snapshot(value: Variant) -> bool:
+	if not value is Dictionary:
+		return false
+	var snapshot: Dictionary = value
+	if not _has_exact_keys(snapshot, ["rules_version", "seed", "tick", "status", "fighters", "input_ids", "state_hash"]):
+		return false
+	if str(snapshot.rules_version) != "arena-duel-authority-v1" or typeof(snapshot.seed) != TYPE_STRING or not _is_hex_string(str(snapshot.seed), 16) or typeof(snapshot.tick) != TYPE_INT or int(snapshot.tick) < 0 or not ["running", "slot_0_wins", "slot_1_wins", "draw", "timeout"].has(str(snapshot.status)) or typeof(snapshot.state_hash) != TYPE_STRING or not _is_hex_string(str(snapshot.state_hash), 64):
+		return false
+	if not snapshot.fighters is Array or snapshot.fighters.size() != 2 or not snapshot.input_ids is Array or snapshot.input_ids.size() != 2:
+		return false
+	for index in 2:
+		if typeof(snapshot.input_ids[index]) != TYPE_INT or int(snapshot.input_ids[index]) < 0:
+			return false
+		var fighter: Variant = snapshot.fighters[index]
+		if not fighter is Dictionary or not _has_exact_keys(fighter, ["slot", "creature_id", "x", "y", "hp", "energy", "facing", "input_id", "guarding", "dash_ticks", "dash_cooldown_ticks", "invulnerability_ticks", "attack_cooldown_ticks", "special_cooldown_ticks", "energy_remainder"]):
+			return false
+		if typeof(fighter.slot) != TYPE_INT or int(fighter.slot) != index or not ["ember_fox", "moss_badger", "river_otter", "amber_beetle"].has(str(fighter.creature_id)):
+			return false
+		for field in ["x", "y", "hp", "energy", "facing", "input_id", "dash_ticks", "dash_cooldown_ticks", "invulnerability_ticks", "attack_cooldown_ticks", "special_cooldown_ticks", "energy_remainder"]:
+			if typeof(fighter[field]) != TYPE_INT:
+				return false
+		if typeof(fighter.guarding) != TYPE_BOOL or int(fighter.x) < 40_000 or int(fighter.x) > 600_000 or int(fighter.y) < 136_000 or int(fighter.y) > 332_000 or int(fighter.hp) < 0 or int(fighter.hp) > 100 or int(fighter.energy) < 0 or int(fighter.energy) > 100_000 or int(fighter.facing) not in [-1, 1] or int(fighter.energy_remainder) < 0 or int(fighter.energy_remainder) >= 60_000:
+			return false
+	return true
+
+
+static func _has_exact_keys(value: Dictionary, required: Array) -> bool:
+	if value.size() != required.size():
+		return false
+	for key in required:
+		if not value.has(key):
+			return false
+	return true
+
+
+static func _is_hex_string(value: String, expected_length: int) -> bool:
+	if value.length() != expected_length:
+		return false
+	for character in value.to_lower():
+		if not "0123456789abcdef".contains(character):
+			return false
+	return true
