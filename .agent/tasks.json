@@ -2778,21 +2778,29 @@
     },
     {
       "id": "arena.primary_guard_input_latch_team_state_v1",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "arena.primary_runtime_state_inventory_v1"
       ],
       "files": [
         "scripts/arena.gd",
         "tests/team_arena_smoke.gd",
-        ".agent/evidence/primary-guard-input-latch-team-state-v1.md",
-        ".agent/checkpoints/0122-primary-guard-input-latch-team-state.md"
+        "tests/arena_smoke.gd",
+        "IMPLEMENTATION.md",
+        "PROGRESS.md",
+        "RESUME.md"
       ],
       "acceptance": "Store the persistent blue guard-input edge latch on the primary combatant record, include it in deterministic team signatures and reset it through the existing compatibility property. Preserve the current tick order including latch updates during hitstop. Verify hold/release/repress, hitstop, reset and fixed replays; do not alter GATE-08 status.",
       "evidence": [
         ".agent/evidence/primary-guard-input-latch-team-state-v1.md",
+        ".agent/evidence/primary-guard-input-latch-ai-only-smoke-v1.txt",
+        ".agent/evidence/primary-guard-input-latch-arena-smoke-v1.txt",
+        ".agent/evidence/primary-guard-input-latch-class-mechanics-smoke-v1.txt",
+        ".agent/evidence/primary-guard-input-latch-determinism-smoke-v1.txt",
+        ".agent/evidence/primary-guard-input-latch-team-smoke-v1.txt",
         ".agent/checkpoints/0122-primary-guard-input-latch-team-state.md"
-      ]
+      ],
+      "verification": "PASS: team_arena_smoke verifies bidirectional latch sync/hash/reset; arena_smoke verifies held guard through hitstop does not retrigger counter, while release/repress does; combat_determinism_smoke, class_mechanics_smoke and ai_only_smoke passed on Godot 4.6.1. make test deferred due preexisting Godot processes; GATE-08 remains open."
     }
   ]
 }
