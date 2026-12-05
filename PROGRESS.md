@@ -327,3 +327,6 @@ Integrados seis amuletos emprestados e quatro estratos de nível real ao vetor c
 
 
 - Unidade 0080 concluída: hub acessível pelo menu com doze cenas reais, lançamento e retorno validados; capturas inspecionadas e `make test` integral aprovado. Evidência `.agent/evidence/minigames-hub-v1.md`. `phase1.main_menu_full_access` segue em progresso para os destinos e sistemas restantes da seção 34.
+
+
+- Unidade 0081 concluída: coleção local acessível pelo menu, com registros de progressão/evolução e seleção da criatura ativa entre quatro entradas reais. Smoke, suíte completa, validadores e capturas passaram. Evidência `.agent/evidence/creature-collection-v1.md`; tarefa ampla da seção 34 continua em progresso.

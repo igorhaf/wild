@@ -26,3 +26,6 @@ Fases não encerram nem substituem o Goal persistente.
 
 
 - Atualização 2026-12-04: o menu oferece hub local para os doze minigames existentes (unidade 0080, `.agent/evidence/minigames-hub-v1.md`). Isso não conclui a seção 34 nem outros gates.
+
+
+- Atualização 2026-12-04: após o hub de minigames, o menu também abre a coleção local do elenco atual (4 espécies), com seleção e progressão persistida (`.agent/evidence/creature-collection-v1.md`). Isto não completa o bestiário integral ou a seção 34.

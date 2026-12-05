@@ -47,3 +47,6 @@ Preservar o arquivo preexistente `goal` e o manifesto mutável do laboratório; 
 
 
 - `0080-minigames-hub.md`: o hub do menu conecta os doze minigames a cenas existentes; smoke de todos os caminhos, lançamento real, retornos, suíte completa e validadores passaram. Captura `.agent/evidence/minigames-hub-1280x720.png` inspecionada; evidência `.agent/evidence/minigames-hub-v1.md`. `phase1.main_menu_full_access` continua aberta; próximo passo é implementar um destino real pendente e seu sistema, em unidade pequena.
+
+
+- `0081-creature-collection.md`: coleção de quatro espécies lê o catálogo/perfil, apresenta evolução e progressão, e altera a criatura ativa compartilhada. Smoke, `make test`, validadores e capturas do menu/coleção passaram. Evidência `.agent/evidence/creature-collection-v1.md`. `phase1.main_menu_full_access` segue aberta: implementar próximos destinos e sistemas reais, sem placeholders.

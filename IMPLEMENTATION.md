@@ -332,3 +332,10 @@ A execução AI-only de 100.224 jogos continua válida como baseline de sua pró
 - O menu ganhou acesso a um hub com doze destinos para cenas existentes; cada rota é validada e o smoke inicia Bluecurrent Race, depois retorna ao hub e ao menu.
 - Capturas OpenGL 1280×720 do menu e do hub revisadas; `main_menu_smoke`, suíte integral `make test`, validadores e `git diff --check` passaram. Evidência `.agent/evidence/minigames-hub-v1.md`, checkpoint `0080-minigames-hub.md`.
 - Isto fecha a navegação local para os minigames. A seção 34 ainda está incompleta; não implica aprovação de gate adicional.
+
+
+## Coleção local das criaturas v1
+
+- O menu abre uma coleção derivada do catálogo real de quatro espécies e do `ProfileStore`: retratos, classe/elemento, nível, XP, partidas, vitórias e nível do caminho evolutivo. A escolha altera o `GameState` compartilhado.
+- Smoke verifica navegação, quatro espécies, progresso, seleção, retorno e limite do botão na viewport. `make test`, validadores e captura OpenGL passaram; capturas do menu e coleção revisadas. Evidência `.agent/evidence/creature-collection-v1.md`, checkpoint `0081-creature-collection.md`.
+- Escopo é o roster atual de quatro espécies. Bestiário completo e destinos restantes da seção 34 seguem pendentes.
