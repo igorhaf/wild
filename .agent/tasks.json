@@ -2660,18 +2660,43 @@
     },
     {
       "id": "arena.primary_status_damage_ticks_team_state_v1",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "arena.primary_orientation_animation_team_state_v1"
       ],
       "files": [
         "scripts/arena.gd",
-        "tests/team_arena_smoke.gd"
+        "tests/team_arena_smoke.gd",
+        "IMPLEMENTATION.md",
+        "PROGRESS.md",
+        "RESUME.md"
       ],
       "acceptance": "Move blue/red primary burn tick accumulators into combatant records while preserving public aliases and current damage/status timing. Verify two-way synchronization, reset, burn application/removal/tick damage, team signature and deterministic replay without changing status balance or claiming full arena gate acceptance.",
       "evidence": [
         ".agent/evidence/primary-status-damage-ticks-team-state-v1.md",
+        ".agent/evidence/primary-status-damage-ticks-team-smoke-v1.txt",
+        ".agent/evidence/primary-status-damage-ticks-arena-smoke-v1.txt",
+        ".agent/evidence/primary-status-damage-ticks-class-mechanics-smoke-v1.txt",
+        ".agent/evidence/primary-status-damage-ticks-determinism-smoke-v1.txt",
+        ".agent/evidence/primary-status-damage-ticks-ai-only-smoke-v1.txt",
         ".agent/checkpoints/0117-primary-status-damage-ticks-team-state.md"
+      ],
+      "verification": "PASS: team_arena_smoke verifies sync/hash/reset and one-second burn cadence for both sides; arena_smoke, class_mechanics_smoke, combat_determinism_smoke and ai_only_smoke passed on Godot 4.6.1. Initial test parse inference error corrected and repeated. Full make test not run due two preexisting Godot processes; no gate approved."
+    },
+    {
+      "id": "arena.primary_class_stack_team_state_v1",
+      "status": "in_progress",
+      "depends_on": [
+        "arena.primary_status_damage_ticks_team_state_v1"
+      ],
+      "files": [
+        "scripts/arena.gd",
+        "tests/team_arena_smoke.gd"
+      ],
+      "acceptance": "Migrate blue/red primary Berserker/class combat stacks to combatant records with compatibility aliases; include them in per-team deterministic signatures. Verify stat gain/reset, two-way sync, class combat regression and deterministic replay without changing balance or claiming full GATE-08 acceptance.",
+      "evidence": [
+        ".agent/evidence/primary-class-stacks-team-state-v1.md",
+        ".agent/checkpoints/0118-primary-class-stacks-team-state.md"
       ]
     }
   ]
