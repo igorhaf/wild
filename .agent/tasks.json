@@ -1968,18 +1968,37 @@
     },
     {
       "id": "rpg.playable_battle_flow_v1",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "rpg.turn_engine_tactical_depth_v1"
       ],
       "files": [
         "scenes/rpg_battle.tscn",
         "scripts/rpg_battle_ui.gd",
-        "scripts/game_state.gd",
+        "scripts/main_menu.gd",
+        "scripts/profile_store.gd",
+        "tests/main_menu_smoke.gd",
         "tests/rpg_battle_ui_smoke.gd",
+        "tools/capture_rpg_battle_ui.gd",
         "Makefile"
       ],
-      "acceptance": "Integrate the deterministic 1v1–4v4 tactical engine into a playable local 2D flow with team and environment selection, turn/formation/status display, legal action/target controls, result and return navigation; verify keyboard/gamepad flow, deterministic outcomes and full regression. Keep tactical AI and battle-profile persistence as explicit follow-up criteria; do not claim full GATE-10."
+      "acceptance": "Integrate the deterministic 1v1–4v4 engine into a playable local 2D flow with unique player/opponent teams, environment selection, formation/turn/status display, legal action/target controls, deterministic tactical AI, result and return navigation. Persist per-creature match/win/XP records through ProfileStore once per result. Verify keyboard/controller focus, terminal match, save/reload/idempotency, inspected 1280x720 captures and full regression; leave detailed replay ledger, balance validation and the remainder of GATE-10 open.",
+      "evidence": ".agent/evidence/rpg-playable-battle-flow-v1.md; main_menu_smoke, rpg_battle_ui_smoke, make test, validators and inspected captures PASS."
+    },
+    {
+      "id": "rpg.battle_ledger_v1",
+      "status": "in_progress",
+      "depends_on": [
+        "rpg.playable_battle_flow_v1"
+      ],
+      "files": [
+        "scripts/rpg_battle_ledger.gd",
+        "scripts/rpg_battle_ui.gd",
+        "tests/rpg_battle_ledger_smoke.gd",
+        "tools/validate_content.py",
+        "Makefile"
+      ],
+      "acceptance": "Persist completed tactical matches as schema-versioned records containing stable match ID, seed, rules/content versions, environment, both teams, ordered events, outcome and final state hash. Reload and validate records, reject malformed/version-mismatched data, deduplicate result rewards across re-entry, and reproduce final hashes by replay. Verify with isolated save paths and full regression; do not claim GATE-10 balance or acceptance."
     }
   ]
 }

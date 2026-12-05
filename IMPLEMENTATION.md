@@ -368,3 +368,12 @@ A execução AI-only de 100.224 jogos continua válida como baseline de sua pró
 - Sinergias exigem participante e parceiro vivos, compatíveis, com recursos/carga disponíveis e slot de formação válido. Ambos pagam energia e uma carga; o histórico e o hash registram os participantes. Smoke combina sinergia/ambiente com interceptação, redução por guarda e tick de status; a vitória é conferida antes de avançar o turno.
 - Smokes cobrem todos os modificadores/cura catalogados, custo dos dois aliados, participantes, ação terminal e replay de sinergia em ambiente. `make test` passou integralmente. Evidência `.agent/evidence/rpg-environment-joint-actions-v1.md`, checkpoint `0085-rpg-environment-joint-actions.md`.
 - A amostra de ambientes/receitas ainda é pequena e sem balanceamento estratégico validado. IA, interface, seleção/persistência e GATE-10 completo seguem pendentes.
+
+
+## Fluxo local jogável do RPG v1
+
+- O menu abre `scenes/rpg_battle.tscn`: setup permite escolher tamanho 1×1–4×4, roster único de até quatro criaturas para cada lado e campo. A tela mostra as duas formações 2×2, HP/energia/status, iniciativa e ações/alvos legais; sinergias apontam parceiro e alvo.
+- O jogador comanda Blue; Red usa política determinística de prioridade por sinergia, cura, ataque, reposicionamento, guarda e passagem. Alvos legais recebem foco navegável. Resultado tem saída para menu e novo setup.
+- Ao terminar, `ProfileStore` registra partida/vitória da equipe azul e XP de quem participou; contribuidores de sinergia contam como participantes. Uma guarda impede repetição por redesenho. Smoke isolou e recarregou o perfil e verificou a recompensa de 125 XP numa vitória ativa 1×1.
+- `main_menu_smoke`, `rpg_battle_ui_smoke`, `make test` e validadores passaram. Capturas do menu/setup/formação em 1280×720 foram revisadas. Evidência `.agent/evidence/rpg-playable-battle-flow-v1.md`, checkpoint `0086-rpg-playable-battle-flow.md`.
+- Ainda faltam arquivo versionado de replay/histórico, avaliação de equilíbrio da IA, mais espécies/receitas e critérios restantes do GATE-10.
