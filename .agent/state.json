@@ -2818,7 +2818,7 @@
     "status": "in_progress",
     "scope": "Codex Cloud setup recipe and GitHub Actions Linux debug build automation; game Goal remains paused",
     "cloud_environment_status": "prepared_pending_account_ui_publish",
-    "github_actions_status": "diagnostic_wrapper_fixed_after_clean_runner_missing_build_directory; next_run_pending",
+    "github_actions_status": "xvfb_audio_driver_set_to_dummy; remote_rerun_pending",
     "evidence": [
       ".agent/checkpoints/0151-cloud-and-github-actions-build.md",
       ".agent/evidence/cloud-github-actions-build-v1.txt"
@@ -2830,6 +2830,7 @@
     "tools/setup_godot_4_6_1.sh": "9974bb461b04fe7b731769aac1051e6a3accabf5dc2edfee8dcb69f58905e998",
     ".codex/CLOUD_ENVIRONMENT.md": "08487b101b9983509bba20af5ac74af3ae52f9705d26d47bdffecebcb4e0526a",
     ".agent/checkpoints/0151-cloud-and-github-actions-build.md": "c6730c5fec597e6e541a93e978831157205b0292f1b7be4b71c055dd1487ca82",
-    ".agent/evidence/cloud-github-actions-build-v1.txt": "c409e928c95956737e1f61138886ce4456ab4b249923fdb49a34c488fe23e9bc"
+    ".agent/evidence/cloud-github-actions-build-v1.txt": "c409e928c95956737e1f61138886ce4456ab4b249923fdb49a34c488fe23e9bc",
+    "Makefile": "eba5472b4a13f3eae8e777b1d4883b5f4ed4f147b8b0e78160b5818b4bd8dd32"
   }
 }

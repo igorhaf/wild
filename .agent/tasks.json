@@ -4026,14 +4026,15 @@
         ".github/workflows/build-linux-debug.yml",
         "tools/setup_godot_4_6_1.sh",
         ".codex/CLOUD_ENVIRONMENT.md",
-        "README.md"
+        "README.md",
+        "Makefile"
       ],
       "acceptance": "Provide a reusable Codex Cloud environment recipe for this Godot project and automate the pinned Linux/X11 x86_64 debug export on main pushes, pull requests and manual dispatch; smoke-run the packaged executable; upload executable, SHA-256 and build manifest as an Actions artifact. Keep the game Goal paused and do not claim a public release.",
       "evidence": [
         ".agent/checkpoints/0151-cloud-and-github-actions-build.md",
         ".agent/evidence/cloud-github-actions-build-v1.txt"
       ],
-      "verification": "Local smoke passes. GitHub Actions attempt 1 failed in the make step; attempt 2 exposed oversized diagnostics, and attempt 3 found the diagnostic wrapper redirected to build/ before creating that directory. The workflow now creates the directory first and will emit concise Godot/make errors on failure. Awaiting next run; Codex Cloud still needs account UI publication."
+      "verification": "Local smoke passes. Remote run identified an unavailable audio device in Xvfb; the graphical smoke now selects Godot Dummy audio while keeping OpenGL/Xvfb. The updated local `make smoke-linux-debug` passes. Awaiting remote rerun and Cloud environment publication in account UI."
     }
   ]
 }

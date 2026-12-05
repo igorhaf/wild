@@ -13,7 +13,7 @@ export-linux-debug: import
 
 smoke-linux-debug: export-linux-debug
 	GODOT_BIN="$(CURDIR)/build/anima-wilds-linux-debug.x86_64" tools/run-godot-check.sh .agent/logs/local-linux-debug-headless-smoke.log --headless --quit-after 120
-	xvfb-run -a env GODOT_BIN="$(CURDIR)/build/anima-wilds-linux-debug.x86_64" tools/run-godot-check.sh .agent/logs/local-linux-debug-graphical-smoke.log --quit-after 120
+	xvfb-run -a env GODOT_BIN="$(CURDIR)/build/anima-wilds-linux-debug.x86_64" tools/run-godot-check.sh .agent/logs/local-linux-debug-graphical-smoke.log --audio-driver Dummy --quit-after 120
 
 run-network-coop-lab:
 	$(GODOT) --path . res://scenes/network_coop_lab.tscn
