@@ -72,7 +72,8 @@ func _test_formation_protection_and_swap() -> void:
 	assert(not battle.legal_targets("blue:2", "strike").has("red:2"), "melee creature should not bypass a living enemy frontline")
 	assert(battle.legal_targets("blue:3", "strike").has("red:2"), "elementalist should be able to target the enemy backline")
 	var first_actor := battle.current_actor_id()
-	var swap_target := "blue:0" if first_actor != "blue:0" else "blue:1"
+	var first_actor_side := first_actor.split(":")[0]
+	var swap_target := "%s:0" % first_actor_side if first_actor != "%s:0" % first_actor_side else "%s:1" % first_actor_side
 	var before_slot := int(battle.combatants[first_actor].formation_slot)
 	var target_slot := int(battle.combatants[swap_target].formation_slot)
 	assert(battle.submit_action(first_actor, "swap", swap_target).ok, "living allies should exchange formation positions")
@@ -155,7 +156,7 @@ func _run_cinder_synergy_scenario(seed: int) -> String:
 
 
 func _test_class_support_synergy() -> void:
-	var battle = BattleScript.new(104)
+	var battle = BattleScript.new(105)
 	var blue_team: Array[String] = ["moss_badger", "river_otter"]
 	var red_team: Array[String] = ["ember_fox", "river_otter"]
 	battle.start_match(2, blue_team, red_team)
@@ -165,8 +166,9 @@ func _test_class_support_synergy() -> void:
 		if str(recipe.id) == "roottide_bulwark" and str(recipe.partner_id) == "blue:1":
 			bulwark_ready = true
 	assert(bulwark_ready, "guardian and mystic allies should expose their class synergy")
+	assert(battle.current_actor_id() == "blue:1", "seed parity should give the Blue river otter first equal-speed priority")
 	assert(battle.submit_action("blue:1", "pass").ok, "mystic should pass so the guardian can act after its ally is attacked")
-	assert(battle.current_actor_id() == "red:1", "equal-speed river otters should use deterministic side tie-break")
+	assert(battle.current_actor_id() == "red:1", "equal-speed river otters should swap priority by seed")
 	assert(battle.submit_action("red:1", "strike", "blue:0").ok, "enemy should create a real missing-health state")
 	assert(battle.submit_action("red:0", "pass").ok, "faster enemy should pass before the guardian's support action")
 	assert(battle.current_actor_id() == "blue:0", "guardian should act after the incoming strike")

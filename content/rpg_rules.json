@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "rules_version": "0.4.0",
+  "rules_version": "0.5.0",
   "team_sizes": [1, 2, 3, 4],
   "priority_team_size": 4,
   "formation": {
@@ -11,7 +11,13 @@
   "initiative": {
     "stat": "speed",
     "order": "descending",
-    "tie_break": ["team_id", "slot"]
+    "tie_break": ["seeded_alternating_side_priority", "slot"],
+    "tie_policy": {
+      "policy_id": "seeded_alternating_side_priority_v1",
+      "first_side_from_seed_parity": true,
+      "alternate_priority_each_round": true,
+      "slot_order": "ascending"
+    }
   },
   "environment": {
     "activation_order": ["field_effect", "status_effect"],

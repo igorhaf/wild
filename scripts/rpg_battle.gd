@@ -267,6 +267,7 @@ func get_state() -> Dictionary:
 func _begin_round() -> void:
 	round_number += 1
 	initiative.clear()
+	var preferred_side := "blue" if posmod(seed_value + round_number, 2) == 0 else "red"
 	var living: Array[Dictionary] = []
 	for unit_id in combatants:
 		var unit: Dictionary = combatants[unit_id]
@@ -276,7 +277,7 @@ func _begin_round() -> void:
 		if not is_equal_approx(float(a.speed), float(b.speed)):
 			return float(a.speed) > float(b.speed)
 		if str(a.team_id) != str(b.team_id):
-			return str(a.team_id) < str(b.team_id)
+			return str(a.team_id) == preferred_side
 		return int(a.slot) < int(b.slot)
 	)
 	for unit in living:

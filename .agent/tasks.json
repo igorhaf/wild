@@ -2022,7 +2022,7 @@
     },
     {
       "id": "rpg.battle_tiebreak_side_fairness_v1",
-      "status": "pending",
+      "status": "complete",
       "depends_on": [
         "rpg.battle_balance_audit_v1"
       ],
@@ -2034,7 +2034,26 @@
         "tests/rpg_battle_balance_smoke.gd",
         "Makefile"
       ],
-      "acceptance": "Remove systematic Blue-first initiative advantage with a versioned deterministic tie policy that alternates/derives first side across rounds and seeds. Preserve slot determinism, action legality and exact replay hashes. Verify identical-team mirrored battles and the full 1v1–4v4/three-field matrix; target each team-size Blue win share within 45–55% across the exhaustive mirrored schedule. Repeat benchmark with identical digest. Do not infer full RPG balance or approve GATE-10."
+      "acceptance": "Remove systematic Blue-first initiative advantage with a versioned deterministic tie policy that alternates/derives first side across rounds and seeds. Preserve slot determinism, action legality and exact replay hashes. Verify identical-team mirrored battles and the full 1v1–4v4/three-field matrix; target each team-size Blue win share within 45–55% across the exhaustive mirrored schedule. Repeat benchmark with identical digest. Do not infer full RPG balance or approve GATE-10.",
+      "evidence": ".agent/evidence/rpg-battle-side-fairness-v1.md; RPG smokes, repeated 3,936-match digest and make test PASS."
+    },
+    {
+      "id": "rpg.species_balance_model_v1",
+      "status": "pending",
+      "depends_on": [
+        "rpg.battle_tiebreak_side_fairness_v1"
+      ],
+      "files": [
+        "content/rpg_fighter_profiles.json",
+        "scripts/rpg_battle.gd",
+        "scripts/rpg_balance_benchmark.gd",
+        "tests/rpg_battle_smoke.gd",
+        "tests/rpg_battle_balance_smoke.gd",
+        "tools/benchmark_rpg_battle.gd",
+        "Makefile",
+        "tools/validate_content.py"
+      ],
+      "acceptance": "Create a schema-versioned RPG-only stat profile for the current roster so tactical balance work does not mutate shared arena combat attributes. Validate exact roster coverage, profile bounds/version, and migration behavior. Extend the deterministic benchmark to stratify outcomes by team size/environment/species and compare at least three genuinely distinct tactical policies in mirrored schedules. Repeat reports exactly; identify whether existing species outliers persist across policies before any calibration. Do not claim global RPG balance or GATE-10."
     }
   ]
 }

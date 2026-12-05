@@ -51,7 +51,7 @@ func _run() -> void:
 	assert(bool(saved.ok) and bool(saved.recorded), "terminal match should persist to the local ledger")
 	var record: Dictionary = saved.record
 	assert(ledger._validate_record(record).is_empty(), "newly built records should validate before persistence")
-	assert(str(record.rules_version) == "0.4.0" and str(record.environment_id) == "ember_cairn", "record should pin tactical rules and environment")
+	assert(str(record.rules_version) == "0.5.0" and str(record.environment_id) == "ember_cairn", "record should pin tactical rules and environment")
 	assert(record.events.size() == battle.history.size() and str(record.final_state_hash) == battle.state_hash(), "record should keep ordered engine events and final state hash")
 	var replay: Dictionary = ledger.replay_record(record)
 	if not bool(replay.get("ok", false)):

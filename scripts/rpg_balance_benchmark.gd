@@ -33,7 +33,7 @@ func run_matrix(team_sizes: Array[int] = [1, 2, 3, 4], environment_ids: Array[St
 					next_seed += 1
 	var report := {
 		"schema_version": 1,
-		"benchmark_id": "rpg_balance_exhaustive_mirrored_v1",
+		"benchmark_id": "rpg_balance_exhaustive_mirrored_v2",
 		"policy_version": POLICY_VERSION,
 		"rules_version": str(seed_battle.rules.get("rules_version", "")),
 		"synergy_catalog_version": str(seed_battle.synergy_catalog.get("catalog_version", "")),
@@ -50,6 +50,7 @@ func run_matrix(team_sizes: Array[int] = [1, 2, 3, 4], environment_ids: Array[St
 		var match_result := _simulate_match(item)
 		_aggregate_match(report, item, match_result)
 	_finalize_report(report)
+	report["side_fairness_screen"] = _side_fairness_screen(report)
 	var overall: Dictionary = report.matches
 	report["blue_win_rate_wilson_descriptive"] = _wilson(int(overall.blue_wins), int(overall.completed))
 	report["interval_warning"] = "Wilson intervals describe this deterministic finite matrix; they are not inferential confidence intervals for randomized play."
@@ -241,6 +242,18 @@ func _finalize_report(report: Dictionary) -> void:
 			stats["lineup_a_win_rate"] = float(stats.lineup_a_wins) / float(completed)
 			stats["lineup_b_win_rate"] = float(stats.lineup_b_wins) / float(completed)
 			stats["paired_win_margin_a_minus_b"] = stats.lineup_a_win_rate - stats.lineup_b_win_rate
+
+
+func _side_fairness_screen(report: Dictionary) -> Dictionary:
+	var by_size := {}
+	var overall_pass := true
+	for size_key in report.by_team_size:
+		var stats: Dictionary = report.by_team_size[size_key]
+		var rate := float(stats.blue_wins) / float(maxi(1, int(stats.completed)))
+		var passed := rate >= 0.45 and rate <= 0.55
+		by_size[size_key] = {"blue_win_rate": rate, "lower_target": 0.45, "upper_target": 0.55, "pass": passed}
+		overall_pass = overall_pass and passed
+	return {"description": "screen across this deterministic mirrored schedule only", "by_team_size": by_size, "pass": overall_pass}
 
 
 func _team_formations(species_ids: Array[String], size: int) -> Array[Array]:

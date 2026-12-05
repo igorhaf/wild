@@ -392,3 +392,9 @@ A execução AI-only de 100.224 jogos continua válida como baseline de sua pró
 - A matriz de 3.936 partidas foi executada duas vezes com digest idêntico `4b7daedd1e67aa96de96f54b6d1e398067b7879addce04fff81fd582033b7f7d`: 0 timeout/empate; lado Azul 59,48%, Azul 63,25% em 4×4; em 192 espelhos de time idêntico, Azul venceu 186. A comparação aponta o desempate de velocidade `team_id` que põe Azul à frente como fonte estrutural de viés.
 - Intervalos Wilson são somente descritivos do conjunto determinístico/exaustivo. Resultados por espécie agregam a vitória do time e não isolam causalidade da criatura, sinergia, slot ou lado. Não foram feitos ajustes de atributos.
 - Evidência `.agent/evidence/rpg-battle-balance-v1.md` e checkpoint `0088-rpg-battle-balance-baseline.md`. GATE-10 segue parcial.
+
+## Equidade determinística da iniciativa RPG
+
+- `content/rpg_rules.json` está em `0.5.0`. Em empates de velocidade, a primeira prioridade é derivada da paridade da seed e alterna entre lados a cada rodada; slots mantêm ordem crescente. Replay inclui versão/seed e reexecuta o mesmo estado.
+- A matriz de 3.936 confrontos 1×1–4×4 em três ambientes foi repetida com digest `4f399efa6cf3b6e6e6ae2c14db7caad887a59d16a9b0074ca43cbef8b02a077a`. Sem timeout/empate; taxa Azul por tamanho: 50,00%, 49,07%, 50,58%, 49,42% (triagem operacional 45–55%). O baseline anterior permanece versionado em `rpg-battle-balance-v1.json`.
+- Evidência `.agent/evidence/rpg-battle-side-fairness-v1.md`, checkpoint `0089-rpg-battle-side-fairness.md`. GATE-10 segue parcial; as diferenças de species/time ainda precisam de políticas variadas e parâmetros RPG separados antes de qualquer calibração.

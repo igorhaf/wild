@@ -6,7 +6,7 @@
   "spec_sha256": "9735540430b82d34cca8588da594d162914739f03b1c25d7393812a7bfa331b6",
   "overall_status": "in_progress",
   "phase": 8,
-  "current_task": "rpg.battle_tiebreak_side_fairness_v1",
+  "current_task": "rpg.species_balance_model_v1",
   "completed_tasks": [
     "specification.persisted",
     "native_goal.activated",
@@ -111,7 +111,8 @@
     "rpg.environment_joint_actions_v1",
     "rpg.playable_battle_flow_v1",
     "rpg.battle_ledger_v1",
-    "rpg.battle_balance_audit_v1"
+    "rpg.battle_balance_audit_v1",
+    "rpg.battle_tiebreak_side_fairness_v1"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -123,15 +124,15 @@
     "equipment.pve_inventory_economy_v1",
     "audio.full_catalog_v1",
     "phase1.main_menu_full_access",
-    "rpg.battle_tiebreak_side_fairness_v1"
+    "rpg.species_balance_model_v1"
   ],
   "dependencies": [
     "Godot 4.6.1 stable runtime",
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0088-rpg-battle-balance-baseline.md",
-  "next_action": "Remover o viés de lado do desempate de iniciativa com política determinística versionada, alternar prioridade entre lados e turnos, preservar replay exato; repetir a matriz completa pareada. Não ajustar atributos de criaturas antes de validar a simetria.",
+  "last_checkpoint": "0089-rpg-battle-side-fairness.md",
+  "next_action": "Separar os atributos táticos num catálogo RPG versionado, sem alterar o roster de arena; estratificar resultados por espécie/tamanho/campo e comparar ao menos três políticas determinísticas espelhadas. Não calibrar espécies até confirmar outliers robustos entre políticas.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -386,7 +387,10 @@
     "make test após ledger RPG: import Godot, smokes de jogo/RPG, validadores de assets/áudio/conteúdo e benchmark unitário; exit code 0",
     "rpg_battle_balance_smoke: all four team sizes, three environments, deterministic hash and species/slot/pair strata",
     "benchmark-rpg-balance twice: 3,936 matches each, all ordered roster formations and sides, identical SHA-256 4b7daedd1e67aa96de96f54b6d1e398067b7879addce04fff81fd582033b7f7d",
-    "make test after RPG balance harness: Godot import, RPG and gameplay smokes, content/asset/audio validation; exit code 0"
+    "make test after RPG balance harness: Godot import, RPG and gameplay smokes, content/asset/audio validation; exit code 0",
+    "rpg_battle_smoke, rpg_battle_ledger_smoke, rpg_battle_balance_smoke and rpg_battle_ui_smoke after versioned seeded alternating initiative",
+    "benchmark-rpg-balance twice after RPG rules 0.5.0: 3,936 complete matches each, identical SHA-256 4f399efa6cf3b6e6e6ae2c14db7caad887a59d16a9b0074ca43cbef8b02a077a; each size side screen passed 45–55%",
+    "make test after seeded alternating initiative and balance report screen: exit code 0"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -639,6 +643,12 @@
     "make test",
     "rpg_battle_balance_smoke",
     "benchmark-rpg-balance repeated digest match",
+    "make test",
+    "rpg_battle_smoke under RPG rules 0.5.0",
+    "rpg_battle_ledger_smoke under RPG rules 0.5.0",
+    "rpg_battle_balance_smoke under RPG rules 0.5.0",
+    "rpg_battle_ui_smoke under RPG rules 0.5.0",
+    "benchmark-rpg-balance v2 repeated digest match",
     "make test"
   ],
   "tests_failed": [
@@ -862,7 +872,9 @@
     ".agent/evidence/rpg-status-synergy-v1.md",
     ".agent/evidence/rpg-battle-ledger-v1.md",
     ".agent/evidence/rpg-battle-balance-v1.md",
-    ".agent/evidence/rpg-battle-balance-v1.json"
+    ".agent/evidence/rpg-battle-balance-v1.json",
+    ".agent/evidence/rpg-battle-side-fairness-v1.md",
+    ".agent/evidence/rpg-battle-balance-v2.json"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -1137,31 +1149,36 @@
     "tools/capture_creature_collection.gd": "3cb22b0e18e391f46734122aabf9fa0b65753372be301934ae85a5da96eeb126",
     "scenes/creature_collection.tscn": "42c72d214986e77722de1649557aa0014374e13743580932b2e29b6d2fb59e2e",
     ".agent/evidence/creature-collection-1280x720.png": "d6348e8feaea742184206f95fefbc674e1b09efdb2cede844dd80d40c069eaf2",
-    "content/rpg_rules.json": "cdc03ae105dcfa7f21556de4e965ca8a223482e9b8b016937321c1668e99e7c8",
-    "scripts/rpg_battle.gd": "c1ee1231251d091d1bf772eab2985482c3f983caa0fd40b8c7509af1341ebf3e",
-    "tests/rpg_battle_smoke.gd": "40d77cf9e96221dbb6a6e797e14d29e94960eccf8849b11be1cce85392abc72d",
+    "content/rpg_rules.json": "586b132fe6e15e659e55535a8ef8b2f7a98bfb4a559637232cc8d940f92896ee",
+    "scripts/rpg_battle.gd": "63c114910597b6bfef3f53202bfe5f8dc66016a3a1cc2551d1533ca57c48f132",
+    "tests/rpg_battle_smoke.gd": "6182623639ea84948cd9505e111f44b3c421eb01105098e7b25d97664e2f2c86",
     "tests/audio_effects_smoke.gd": "10a9384b6a1a064b2aca21ce03c713929d163856c4271f5a7fa7ac0c61493e25",
     "content/rpg_synergies.json": "e13137574e4d87c7c447005368c3c3d8d959256b2488062f6567f60fd74c1a4b",
     "scripts/rpg_battle_ledger.gd": "e60bb4618a3d4db4d9263d3bf8c4a5b22173fbb027e5659cb4d86712cb9d2a6e",
     "scripts/rpg_battle_ui.gd": "88c3317c723d27977654bd05c588f64b2576f8b4e285b84074b3f532dfe2f793",
-    "tests/rpg_battle_ledger_smoke.gd": "aa3763aa522b27b7ce5aa2a63734f26758fac10e84fd8f433d094d91b3b2a3b3",
+    "tests/rpg_battle_ledger_smoke.gd": "4b73a56ad22a519720286b453eb87a2e46121b55b1914d5492eb0f10cb41d062",
     ".agent/evidence/rpg-battle-ledger-v1.md": "ad95033240791f3946165f4fde081d8d7d57411735ccf1e1606f5583bc320cc6",
     ".agent/checkpoints/0087-rpg-battle-ledger.md": "99ade484df614da055645a981d9ef30c2b7ea587af0520915ba39a74891c9b08",
     ".agent/logs/rpg-battle-ledger-smoke.log": "b28ccc21800c626fbc453ca9b7fe4918fd0fa35e81adeced05dbe6865614db8e",
     ".agent/logs/rpg-battle-ui-smoke.log": "2bdbe5dbef8d29bde8b4c55c005adeb9eca34b2ac9ece566e41155a69aef18b8",
     ".agent/logs/rpg-battle-ledger-make-test.log": "7eda09db48c32440eff084413bf779c6adab16a513db5f7e9ea8f40f433b7a54",
-    "scripts/rpg_balance_benchmark.gd": "d4297796068c6efbca84ab9520f3806549173cae65b2946b579799f4444bd88e",
-    "tools/benchmark_rpg_battle.gd": "86f11aa3c11bb5c4020d6501ef05f6c5650fd6ac509550c92babbd2b2c21bd35",
-    "tests/rpg_battle_balance_smoke.gd": "71310ec8c2a57b9157227b8d5403947868f64a6d4cb1bbe1465c847eb770f114",
+    "scripts/rpg_balance_benchmark.gd": "ceea21fa46d8f50dc342ac13058d25276d6980bba49827dad9590f67eb9bc6df",
+    "tools/benchmark_rpg_battle.gd": "b6f1264dfe85e379fdf3b26c17792ffef5ec0e6c9f89933dfaaf2ce16cd5f6a5",
+    "tests/rpg_battle_balance_smoke.gd": "5baa55ecf3abcc72d243908929d7e8416a93fade549ee5945c9292eac661f9dc",
     ".agent/evidence/rpg-battle-balance-v1.md": "3d5b454acf49f2dc0018f7fd9e1dba62c7824716159337bf83ab382e5f42296e",
     ".agent/evidence/rpg-battle-balance-v1.json": "e56884f76bc6d9a81066187471aad9649bf6d4f8c1e5d75b5fa31d6dd1c9b736",
     ".agent/checkpoints/0088-rpg-battle-balance-baseline.md": "d7b8d03591a82cf0d363e63133bad67cc3ae9ca7911af1e4607297ca54697f3c",
     ".agent/logs/rpg-battle-balance-smoke.log": "ac6c5081ad17a6d977364f64e140794cdcf26ca2a3b91a9ad4be59946ae98b0a",
-    ".agent/logs/rpg-battle-balance.log": "756f6977b9514a922e6ba7582ab3fc4fc128b91e8ae9f0a6fa836ed5b3cd2d23",
+    ".agent/logs/rpg-battle-balance.log": "7e94ea209d6623fb773a5c922c154521536a9eefc356e0fed6438b274dc7c63a",
     ".agent/logs/rpg-battle-balance-repeat.log": "0dfc4d6afa8af8abff5e74c1bb559c6b694fce5e9550d8e76efe8febda9aa4ea",
-    ".agent/logs/rpg-battle-balance-make-test.log": "4e56df2568f6e62d6075fec32835f8de1c01bbc36473669eeba5f98c2ffe6d67"
+    ".agent/logs/rpg-battle-balance-make-test.log": "4e56df2568f6e62d6075fec32835f8de1c01bbc36473669eeba5f98c2ffe6d67",
+    ".agent/evidence/rpg-battle-balance-v2.json": "3883750df39affeac7863352c1a00a876bbd44736444401a22f132ab261fb4ea",
+    ".agent/evidence/rpg-battle-side-fairness-v1.md": "69578f85356415772eebce1ed96c1c0c0861f86190bbe9df1057c06c81b12eef",
+    ".agent/checkpoints/0089-rpg-battle-side-fairness.md": "d9db5d13b88c634b2935490356c4b37df4cf9e61dfa8b2a05b14f5f5b2ff7d28",
+    ".agent/logs/rpg-battle-balance-v2-repeat.log": "abc186b17f5856d3d584f2f38a9e9ead9915507cbb9b29916905c59513c326e3",
+    ".agent/logs/rpg-tiebreak-make-test.log": "4e56df2568f6e62d6075fec32835f8de1c01bbc36473669eeba5f98c2ffe6d67"
   },
-  "last_implementation_commit": "c739b08",
+  "last_implementation_commit": "f7b2a68",
   "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",
   "artifact_hashes": {
     "content/competitive_trial_rules.json": "9d92e13ce765109330a5d3742e8d47e14a5918964e8773df66c6a319cdf06a60",
@@ -1366,9 +1383,9 @@
     "tools/capture_creature_collection.gd": "3cb22b0e18e391f46734122aabf9fa0b65753372be301934ae85a5da96eeb126",
     "scenes/creature_collection.tscn": "42c72d214986e77722de1649557aa0014374e13743580932b2e29b6d2fb59e2e",
     ".agent/evidence/creature-collection-1280x720.png": "d6348e8feaea742184206f95fefbc674e1b09efdb2cede844dd80d40c069eaf2",
-    "content/rpg_rules.json": "2082b393cc9cc9e1c087d9bc141d1734688c0ea1515a76964a3c3fee7e4ca932",
-    "scripts/rpg_battle.gd": "c1ee1231251d091d1bf772eab2985482c3f983caa0fd40b8c7509af1341ebf3e",
-    "tests/rpg_battle_smoke.gd": "3f17e6a51156370e4681e99c4ea74fae692dfa41f01ce1e898f646516a40c0b4",
+    "content/rpg_rules.json": "586b132fe6e15e659e55535a8ef8b2f7a98bfb4a559637232cc8d940f92896ee",
+    "scripts/rpg_battle.gd": "63c114910597b6bfef3f53202bfe5f8dc66016a3a1cc2551d1533ca57c48f132",
+    "tests/rpg_battle_smoke.gd": "6182623639ea84948cd9505e111f44b3c421eb01105098e7b25d97664e2f2c86",
     "tests/audio_effects_smoke.gd": "10a9384b6a1a064b2aca21ce03c713929d163856c4271f5a7fa7ac0c61493e25",
     "content/rpg_synergies.json": "06cb6c92bad3b03ca27a6116bceab84bfed5464cc1b6444a6fb2a0008846684f",
     "content/rpg_environments.json": "9835d6756021daf7e1caae4fbe7b2c747b7b4d643242e7d945c3ddf6afecf4a4",
@@ -1393,21 +1410,26 @@
     ".agent/logs/rpg-battle-ui-capture.log": "f2eab770b513b7ba234d02322bb16621a3ee2125776755ad90916c91f8bc75b0",
     "scripts/rpg_battle_ledger.gd": "e60bb4618a3d4db4d9263d3bf8c4a5b22173fbb027e5659cb4d86712cb9d2a6e",
     "scripts/profile_store.gd": "29205e8f9b388ff841884d9ae43dff2981b83ded6c91a44cb69c0191d7ff1bb8",
-    "tests/rpg_battle_ledger_smoke.gd": "aa3763aa522b27b7ce5aa2a63734f26758fac10e84fd8f433d094d91b3b2a3b3",
+    "tests/rpg_battle_ledger_smoke.gd": "4b73a56ad22a519720286b453eb87a2e46121b55b1914d5492eb0f10cb41d062",
     ".agent/evidence/rpg-battle-ledger-v1.md": "ad95033240791f3946165f4fde081d8d7d57411735ccf1e1606f5583bc320cc6",
     ".agent/checkpoints/0087-rpg-battle-ledger.md": "99ade484df614da055645a981d9ef30c2b7ea587af0520915ba39a74891c9b08",
     ".agent/logs/rpg-battle-ledger-smoke.log": "b28ccc21800c626fbc453ca9b7fe4918fd0fa35e81adeced05dbe6865614db8e",
     ".agent/logs/rpg-battle-ledger-make-test.log": "7eda09db48c32440eff084413bf779c6adab16a513db5f7e9ea8f40f433b7a54",
-    "scripts/rpg_balance_benchmark.gd": "d4297796068c6efbca84ab9520f3806549173cae65b2946b579799f4444bd88e",
-    "tools/benchmark_rpg_battle.gd": "86f11aa3c11bb5c4020d6501ef05f6c5650fd6ac509550c92babbd2b2c21bd35",
-    "tests/rpg_battle_balance_smoke.gd": "71310ec8c2a57b9157227b8d5403947868f64a6d4cb1bbe1465c847eb770f114",
+    "scripts/rpg_balance_benchmark.gd": "ceea21fa46d8f50dc342ac13058d25276d6980bba49827dad9590f67eb9bc6df",
+    "tools/benchmark_rpg_battle.gd": "b6f1264dfe85e379fdf3b26c17792ffef5ec0e6c9f89933dfaaf2ce16cd5f6a5",
+    "tests/rpg_battle_balance_smoke.gd": "5baa55ecf3abcc72d243908929d7e8416a93fade549ee5945c9292eac661f9dc",
     ".agent/evidence/rpg-battle-balance-v1.md": "3d5b454acf49f2dc0018f7fd9e1dba62c7824716159337bf83ab382e5f42296e",
     ".agent/evidence/rpg-battle-balance-v1.json": "e56884f76bc6d9a81066187471aad9649bf6d4f8c1e5d75b5fa31d6dd1c9b736",
     ".agent/checkpoints/0088-rpg-battle-balance-baseline.md": "d7b8d03591a82cf0d363e63133bad67cc3ae9ca7911af1e4607297ca54697f3c",
     ".agent/logs/rpg-battle-balance-smoke.log": "ac6c5081ad17a6d977364f64e140794cdcf26ca2a3b91a9ad4be59946ae98b0a",
-    ".agent/logs/rpg-battle-balance.log": "756f6977b9514a922e6ba7582ab3fc4fc128b91e8ae9f0a6fa836ed5b3cd2d23",
+    ".agent/logs/rpg-battle-balance.log": "7e94ea209d6623fb773a5c922c154521536a9eefc356e0fed6438b274dc7c63a",
     ".agent/logs/rpg-battle-balance-repeat.log": "0dfc4d6afa8af8abff5e74c1bb559c6b694fce5e9550d8e76efe8febda9aa4ea",
-    ".agent/logs/rpg-battle-balance-make-test.log": "4e56df2568f6e62d6075fec32835f8de1c01bbc36473669eeba5f98c2ffe6d67"
+    ".agent/logs/rpg-battle-balance-make-test.log": "4e56df2568f6e62d6075fec32835f8de1c01bbc36473669eeba5f98c2ffe6d67",
+    ".agent/evidence/rpg-battle-balance-v2.json": "3883750df39affeac7863352c1a00a876bbd44736444401a22f132ab261fb4ea",
+    ".agent/evidence/rpg-battle-side-fairness-v1.md": "69578f85356415772eebce1ed96c1c0c0861f86190bbe9df1057c06c81b12eef",
+    ".agent/checkpoints/0089-rpg-battle-side-fairness.md": "d9db5d13b88c634b2935490356c4b37df4cf9e61dfa8b2a05b14f5f5b2ff7d28",
+    ".agent/logs/rpg-battle-balance-v2-repeat.log": "abc186b17f5856d3d584f2f38a9e9ead9915507cbb9b29916905c59513c326e3",
+    ".agent/logs/rpg-tiebreak-make-test.log": "4e56df2568f6e62d6075fec32835f8de1c01bbc36473669eeba5f98c2ffe6d67"
   },
   "active_execution": null
 }
