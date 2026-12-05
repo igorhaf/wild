@@ -13,7 +13,7 @@ func _run() -> void:
 	await process_frame
 	assert(audio._current_music_path.ends_with("music_menu_theme.wav"), "main menu should select its own title theme")
 	assert(audio._current_ambience_path.is_empty(), "main menu should not retain exploration ambience")
-	for action in ["explore", "arena", "race", "minigames", "collection", "audio", "quit"]:
+	for action in ["explore", "arena", "rpg", "race", "minigames", "collection", "audio", "quit"]:
 		assert(menu.buttons.has(action), "main menu action should be available: %s" % action)
 	assert(menu.get_node("CreatureShowcase").find_children("*", "TextureRect", true, false).size() == 4, "showcase should contain all four animal portraits")
 	assert(menu.buttons.collection.position.y + menu.buttons.collection.size.y <= 360.0, "collection entry should fit inside the virtual viewport: %s + %s" % [menu.buttons.collection.position, menu.buttons.collection.size])
@@ -25,6 +25,13 @@ func _run() -> void:
 	_send_key(current_scene, KEY_ESCAPE)
 	await _wait_for_scene()
 	assert(current_scene.name == "AnimaWildsMainMenu", "Escape from exploration should return to the main menu")
+	menu = current_scene
+	menu.buttons.rpg.pressed.emit()
+	await _wait_for_scene()
+	assert(current_scene.name == "WildTactics" and current_scene.setup_mode, "tactical RPG should open its playable team setup")
+	current_scene._return_to_menu()
+	await _wait_for_scene()
+	assert(current_scene.name == "AnimaWildsMainMenu", "tactical setup should return to the main menu")
 	menu = current_scene
 
 	menu.buttons.arena.pressed.emit()
@@ -82,7 +89,7 @@ func _run() -> void:
 	assert(audio._panel != null and audio._panel.visible, "audio settings action should open the existing settings panel")
 	audio.toggle_panel()
 	assert(not audio._panel.visible, "audio settings panel should close independently")
-	print("main_menu_smoke: PASS (title music, exploration, arena, race, all twelve hub routes, collection progression/selection, returns and audio settings)")
+	print("main_menu_smoke: PASS (title music, exploration, arena, tactical RPG entry, race, all twelve hub routes, collection progression/selection, returns and audio settings)")
 	quit(0)
 
 

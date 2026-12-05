@@ -3,6 +3,7 @@ extends Control
 const MENU_MUSIC := "res://assets/audio/music_menu_theme.wav"
 const EXPLORATION_SCENE := "res://scenes/exploration.tscn"
 const ARENA_SCENE := "res://scenes/arena.tscn"
+const RPG_SCENE := "res://scenes/rpg_battle.tscn"
 const GROUND_RACE_SCENE := "res://scenes/minigames/ground_race.tscn"
 const MINIGAMES_HUB_SCENE := "res://scenes/minigames_hub.tscn"
 const CREATURE_COLLECTION_SCENE := "res://scenes/creature_collection.tscn"
@@ -65,10 +66,11 @@ func _build_menu() -> void:
 	menu_card.add_theme_stylebox_override("panel", _make_panel_style(Color(0.025, 0.09, 0.075, 0.92), Color("#a1c292")))
 	add_child(menu_card)
 	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 8)
+	column.add_theme_constant_override("separation", 4)
 	menu_card.add_child(column)
 	_add_menu_button(column, "Explore Mosslight", "explore", "ExploreButton")
 	_add_menu_button(column, "Quick Arena", "arena", "ArenaButton")
+	_add_menu_button(column, "Tactical RPG  ·  4×4", "rpg", "RpgButton")
 	_add_menu_button(column, "Ground Race", "race", "GroundRaceButton")
 	_add_menu_button(column, "Mini-games  ·  12 trails", "minigames", "MinigamesButton")
 	_add_menu_button(column, "Sound Settings  ·  F2", "audio", "AudioButton")
@@ -130,7 +132,7 @@ func _add_menu_button(parent: VBoxContainer, caption: String, action: String, no
 	var button := Button.new()
 	button.name = node_name
 	button.text = caption
-	button.custom_minimum_size = Vector2(294.0, 32.0)
+	button.custom_minimum_size = Vector2(294.0, 29.0)
 	button.focus_mode = Control.FOCUS_ALL
 	button.add_theme_font_size_override("font_size", 13)
 	button.add_theme_color_override("font_color", Color("#f2eddc"))
@@ -165,6 +167,8 @@ func _on_menu_action(action: String) -> void:
 			get_tree().change_scene_to_file(EXPLORATION_SCENE)
 		"arena":
 			get_tree().change_scene_to_file(ARENA_SCENE)
+		"rpg":
+			get_tree().change_scene_to_file(RPG_SCENE)
 		"race":
 			get_tree().change_scene_to_file(GROUND_RACE_SCENE)
 		"minigames":
