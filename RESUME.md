@@ -163,3 +163,9 @@ Preservar o arquivo preexistente `goal` e o manifesto mutável do laboratório; 
 - `arena.primary_loadout_flags_team_state_v1` concluída: flags de forma evoluída azul e fusões de classe/elemento dos primários azul/vermelho armazenadas nos registros; aliases compatíveis, assinatura/hash e reset cobertos.
 - PASS em `team_arena_smoke`, `arena_smoke`, `class_mechanics_smoke`, `combat_determinism_smoke` e `ai_only_smoke`; logs `.agent/evidence/primary-loadout-flags-*-smoke-v1.txt`. `make test` integral segue sem execução por processos preexistentes.
 - Próxima tarefa: migrar o índice da criatura primária azul para o campo `fighter_index` e o marcador de participação para o registro; verificar seleção, persistência de recompensa e reset. GATE-08 continua aberto.
+
+## Retomada — unidade 0120
+
+- `arena.primary_species_engagement_team_state_v1` concluída: espécie azul é alias de `fighter_index`, participação é campo `engaged` no primário, ambos incluídos na assinatura determinística e no reset correspondente.
+- PASS em `team_arena_smoke`, `arena_smoke`, `combat_determinism_smoke`, `class_mechanics_smoke` e `ai_only_smoke`; evidências `.agent/evidence/primary-species-engagement-*-smoke-v1.txt`. `make test` integral segue adiado por processos Godot preexistentes. GATE-08 aberto.
+- Próxima ação: inventariar estado global restante por lado para definir uma migração pequena e independente.

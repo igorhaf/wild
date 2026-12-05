@@ -591,3 +591,9 @@ A execução AI-only de 100.224 jogos continua válida como baseline de sua pró
 - Flags `evolved` azul, `class_fused` e `element_fused` dos lados azul/vermelho agora são campos primários; aliases antigos e regras de fusão permanecem. A assinatura de equipe inclui a forma e fusões por combatente.
 - `team_arena_smoke` verificou sync bidirecional/hash/reset; `arena_smoke`, `class_mechanics_smoke`, `combat_determinism_smoke` e `ai_only_smoke` passaram, cobrindo evolução e uso real de fusões.
 - `make test` integral não executado por processos Godot preexistentes ativos. GATE-08 aberto. Evidência `.agent/evidence/primary-loadout-flags-team-state-v1.md`; checkpoint 0119.
+
+## Espécie ativa e participação do primário em estado de equipe — unidade 0120
+
+- `player_species_index` agora é um alias para `fighter_index` do combatente primário azul, com fallback durante o setup antes da criação da equipe. `player_has_engaged` agora é um alias para `engaged` no mesmo registro. A seleção e a participação entram na assinatura determinística.
+- `team_arena_smoke` verificou fallback, sync nos dois sentidos, hash e reset. Também passaram `arena_smoke` (seleção/evolução, XP e registro de vitória), `combat_determinism_smoke`, `class_mechanics_smoke` e `ai_only_smoke` em Godot 4.6.1.
+- O primeiro parse do smoke falhou por inferência de tipo no novo teste; o índice foi tipado explicitamente e a repetição passou. `make test` integral não executado com processos Godot preexistentes ativos. GATE-08 permanece aberto. Evidência `.agent/evidence/primary-species-engagement-team-state-v1.md`; checkpoint `.agent/checkpoints/0120-primary-species-engagement-team-state.md`.

@@ -29,6 +29,9 @@ func _run() -> void:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(probe_profile + ".tmp"))
 
 	var arena = load("res://scenes/arena.tscn").instantiate()
+	arena.player_species_index = 2
+	assert(arena.player_team.is_empty() and arena.player_species_index == 2, "species selection should retain its fallback value before primary team creation")
+	arena.player_species_index = 0
 	var profile_path := "user://team_arena_smoke_profile.json"
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(profile_path))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(profile_path + ".tmp"))
@@ -39,6 +42,21 @@ func _run() -> void:
 	arena.set_physics_process(false)
 	assert(arena.player_team.size() == 2 and arena.rival_team.size() == 2, "the arena should initialize two independent combatants per team")
 	assert(arena.player_team[0].primary and not arena.player_team[1].primary, "each team should retain one primary fighter and one autonomous teammate")
+	assert(arena.player_species_index == int(arena.player_team[0].fighter_index), "species index reads should alias the primary combatant record")
+	var species_state_hash: String = arena._simulation_state_hash()
+	var original_species_index: int = arena.player_species_index
+	arena.player_species_index = (original_species_index + 1) % arena.arena_roster.size()
+	assert(int(arena.player_team[0].fighter_index) == arena.player_species_index, "species index writes should update the primary combatant record")
+	assert(arena._simulation_state_hash() != species_state_hash, "primary species selection should affect deterministic simulation state")
+	arena.player_team[0].fighter_index = original_species_index
+	assert(arena.player_species_index == original_species_index, "primary combatant species writes should be reflected by the compatibility property")
+	assert(not arena.player_has_engaged and not arena.player_team[0].engaged, "primary engagement should start false in the combatant record")
+	var engagement_state_hash: String = arena._simulation_state_hash()
+	arena.player_has_engaged = true
+	assert(arena.player_team[0].engaged and arena.player_has_engaged, "engagement property writes should update the primary combatant record")
+	assert(arena._simulation_state_hash() != engagement_state_hash, "primary engagement should affect deterministic simulation state")
+	arena.player_team[0].engaged = false
+	assert(not arena.player_has_engaged, "primary engagement record writes should be reflected by the compatibility property")
 	assert(arena._team_total_health(arena.player_team) == 200.0 and arena._team_total_health(arena.rival_team) == 200.0, "team health should aggregate four independent health pools")
 	assert(arena._combatant_hp(arena.player_team[0]) == arena.player_hp and arena._combatant_hp(arena.rival_team[0]) == arena.rival_hp, "primary combatant records should be the health source for team totals")
 	arena.player_hp = 73.0
@@ -284,6 +302,7 @@ func _run() -> void:
 	assert(arena.player_burn_tick == 0.0 and arena.rival_burn_tick == 0.0, "reset should clear primary burn tick accumulators")
 	assert(arena.berserker_stacks == 0 and arena.rival_berserker_stacks == 0, "reset should clear both primary class stack counters")
 	assert(not arena.player_is_evolved and not arena.class_fused and not arena.element_fused and not arena.rival_class_fused and not arena.rival_element_fused, "reset should clear primary evolution and fusion flags")
+	assert(not arena.player_has_engaged and not arena.player_team[0].engaged, "reset should clear primary engagement state")
 
 	var blue_support: Dictionary = arena.player_team[1]
 	var red_support: Dictionary = arena.rival_team[1]
