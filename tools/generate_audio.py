@@ -7,6 +7,7 @@ import json
 import random
 import struct
 import wave
+import argparse
 from pathlib import Path
 
 
@@ -77,6 +78,7 @@ SFX_CUES = (
 )
 
 AMBIENCE_TRACKS = (
+    {"file":"ambience_mosslight.wav", "event":"grove", "title":"Mosslight Birdsong and Fern Air", "duration":12.0, "kind":"looping birdcall motif over softly modulated fern-canopy air"},
     {"file":"ambience_water.wav", "event":"water", "title":"Reedwater Lapping", "duration":12.0, "kind":"periodic water resonance with soft bubbles"},
     {"file":"ambience_wind.wav", "event":"wind", "title":"Skycanopy Wind", "duration":12.0, "kind":"slow modulated harmonic air bed"},
     {"file":"ambience_rain.wav", "event":"rain", "title":"Rainroot Canopy", "duration":12.0, "kind":"periodic synthesized droplets over tonal patter"},
@@ -422,7 +424,7 @@ def synthesized_ambience(track):
             if age < 0.65:
                 envelope = min(1.0, age * 10.0) * math.exp(-4.2 * age)
                 value += 0.11 * envelope * (math.sin(2.0 * math.pi * 420.0 * age) + 0.3 * math.sin(2.0 * math.pi * 840.0 * age))
-        else:  # soft, animal-free bell air for a festival setting
+        elif event == "festival":  # soft, animal-free bell air for a festival setting
             value = 0.024 * math.sin(2.0 * math.pi * 130.81 * t) + 0.018 * math.sin(2.0 * math.pi * 196.0 * t + 0.25)
             for onset, frequency in ((0.1, 659.25), (0.8, 783.99), (1.6, 987.77), (2.7, 783.99)):
                 age = (t % 4.0) - onset
@@ -430,6 +432,25 @@ def synthesized_ambience(track):
                     envelope = min(1.0, age * 90.0) * math.exp(-5.0 * age)
                     phase = 2.0 * math.pi * frequency * age
                     value += 0.07 * envelope * (math.sin(phase) + 0.22 * math.sin(phase * 2.01))
+        elif event == "grove":
+            breath = math.sin(2.0 * math.pi * 0.17 * t)
+            value = 0.028 * math.sin(2.0 * math.pi * 82.41 * t + 0.48 * breath)
+            value += 0.018 * math.sin(2.0 * math.pi * 123.47 * t + 0.29 * breath)
+            value += 0.011 * math.sin(2.0 * math.pi * 164.81 * t + 0.14 * breath)
+            # A small, pitched three-note animal call repeats as a recognizable
+            # Mosslight cue. Envelopes meet silence smoothly at every onset.
+            for cycle, phrase in ((0.24, (659.25, 783.99, 987.77)), (1.73, (783.99, 659.25, 587.33)), (3.61, (987.77, 880.0, 783.99))):
+                phrase_age = t % 4.0 - cycle
+                if phrase_age >= 0.0:
+                    note_index = int(phrase_age / 0.16)
+                    if note_index < len(phrase):
+                        age = phrase_age - note_index * 0.16
+                        envelope = min(1.0, age * 60.0) * max(0.0, (0.135 - age) / 0.035)
+                        frequency = phrase[note_index] * (1.0 + 0.012 * math.sin(2.0 * math.pi * 8.0 * age))
+                        phase = 2.0 * math.pi * frequency * age
+                        value += 0.044 * envelope * (math.sin(phase) + 0.17 * math.sin(phase * 2.01))
+        else:
+            raise ValueError(f"Unknown ambience event: {event}")
         samples.append(value)
     # Identical short fades on both ends suppress quantization clicks at loop boundaries.
     edge = int(0.03 * RATE)
@@ -925,6 +946,29 @@ def rootback_impact():
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--only", nargs="+", metavar="FILE", help="generate only the requested original music/effect/ambience files and refresh their manifest")
+    arguments = parser.parse_args()
+    if arguments.only:
+        selected = set(arguments.only)
+        known = set()
+        for track in MUSIC_TRACKS:
+            if track["file"] in selected:
+                write_wav(ROOT / "assets/audio" / track["file"], structured_music(track), loop=True)
+                known.add(track["file"])
+        for cue in SFX_CUES:
+            if cue["file"] in selected:
+                write_wav(ROOT / "assets/audio" / cue["file"], synthesized_cue(cue))
+                known.add(cue["file"])
+        for track in AMBIENCE_TRACKS:
+            if track["file"] in selected:
+                write_wav(ROOT / "assets/audio" / track["file"], synthesized_ambience(track), loop=True)
+                known.add(track["file"])
+        missing = selected - known
+        if missing:
+            parser.error("unknown or unsupported selected audio file(s): " + ", ".join(sorted(missing)))
+        update_manifest()
+        raise SystemExit(0)
     write_wav(ROOT / "assets/audio/arena_ambience.wav", ambience())
     write_wav(ROOT / "assets/audio/mosslight_theme.wav", mosslight_theme())
     for music_track in MUSIC_TRACKS:

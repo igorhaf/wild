@@ -70,8 +70,8 @@ def main():
         peak = max(abs(int.from_bytes(samples[i:i + 2], "little", signed=True)) for i in range(0, len(samples), 2)) / 32768.0
         assert peak <= 0.80, f"Peak {peak:.3f} exceeds normalized ceiling: {path}"
     ambience = [asset for asset in manifest["assets"] if asset.get("category") == "ambience"]
-    assert {"water", "wind", "rain", "cave", "festival"} <= {asset.get("event") for asset in ambience}, "Required ambience loop missing"
-    assert len(ambience) >= 5, f"Expected five original ambience loops, found {len(ambience)}"
+    assert {"grove", "water", "wind", "rain", "cave", "festival"} <= {asset.get("event") for asset in ambience}, "Required ambience loop missing"
+    assert len(ambience) >= 6, f"Expected six original ambience loops, found {len(ambience)}"
     for asset in ambience:
         for field in ("title", "event", "loop_seconds", "synthesis_kind", "source", "sha256"):
             assert asset.get(field), f"{asset['path']} missing {field}"

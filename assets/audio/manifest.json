@@ -1,6 +1,6 @@
 {
   "generator": "tools/generate_audio.py",
-  "generator_sha256": "2d97ed105317b99f990eea303feb8fb1047abc8dc6f52702dcbe5190adbd2111",
+  "generator_sha256": "3370bdd8009494d13221264920487967d916a8e06492d267661a689310fc639f",
   "version": "1.0",
   "date": "2026-12-04",
   "sample_rate_hz": 22050,
@@ -924,6 +924,18 @@
       "event": "creature_vocalization",
       "duration_seconds": 0.36,
       "synthesis_kind": "vocal"
+    },
+    {
+      "path": "assets/audio/ambience_mosslight.wav",
+      "role": "original synthesized grove ambience loop",
+      "sha256": "6608b1e20c6161260401658be6efdb057e09c02735e29cda9c2e62569233a848",
+      "size_bytes": 529244,
+      "source": "deterministic local synthesis; no external sample",
+      "title": "Mosslight Birdsong and Fern Air",
+      "category": "ambience",
+      "event": "grove",
+      "loop_seconds": 12.0,
+      "synthesis_kind": "looping birdcall motif over softly modulated fern-canopy air"
     },
     {
       "path": "assets/audio/ambience_water.wav",

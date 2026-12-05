@@ -15,6 +15,9 @@ cleanup() {
 }
 trap cleanup EXIT
 
+evidence_dir="$repo_root/.agent/evidence"
+mkdir -p "$evidence_dir"
+
 (cd "$repo_root/server" && "$go_bin" build -o "$temp_dir/lobby" ./cmd/lobby)
 "$temp_dir/lobby" -addr 127.0.0.1:0 >"$temp_dir/server.log" 2>&1 &
 server_pid=$!
@@ -35,6 +38,14 @@ if [[ -z "$lobby_url" ]]; then
 	exit 1
 fi
 ANIMA_WILDS_ARENA_URL="$lobby_url" GODOT_BIN="$godot_bin" \
-	"$repo_root/tools/run-godot-check.sh" "$temp_dir/godot.log" \
+	"$repo_root/tools/run-godot-check.sh" "$evidence_dir/network-arena-client-smoke-v1.txt" \
 	--headless --path "$repo_root" --script res://tests/network_arena_client_smoke.gd
-grep -q 'network_arena_client_smoke: PASS' "$temp_dir/godot.log"
+grep -q 'network_arena_client_smoke: PASS' "$evidence_dir/network-arena-client-smoke-v1.txt"
+ANIMA_WILDS_ARENA_URL="$lobby_url" GODOT_BIN="$godot_bin" \
+	"$repo_root/tools/run-godot-check.sh" "$evidence_dir/network-arena-scene-smoke-v1.txt" \
+	--headless --path "$repo_root" --script res://tests/network_arena_scene_smoke.gd
+grep -q 'network_arena_scene_smoke: PASS' "$evidence_dir/network-arena-scene-smoke-v1.txt"
+ANIMA_WILDS_ARENA_URL="" GODOT_BIN="$godot_bin" \
+	"$repo_root/tools/run-godot-check.sh" "$evidence_dir/network-arena-packaged-client-smoke.txt" \
+	--headless --path "$repo_root" --script res://tests/network_arena_scene_smoke.gd
+grep -q 'network_arena_scene_smoke: PASS (bundled packaged server' "$evidence_dir/network-arena-packaged-client-smoke.txt"

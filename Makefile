@@ -74,7 +74,7 @@ network-lobby-smoke:
 	cd server && $(GO) test ./...
 	GO_BIN="$(GO)" bash tools/run_network_lobby_smoke.sh
 
-network-arena-smoke:
+network-arena-smoke: package-local-servers
 	cd server && $(GO) test ./internal/simulation/arena ./internal/lobby
 	GO_BIN="$(GO)" GODOT_BIN="$(GODOT)" bash tools/run_network_arena_smoke.sh
 

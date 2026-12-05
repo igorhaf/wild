@@ -8,6 +8,7 @@ const BACKGROUND_PATH := "res://assets/backgrounds/mosslight-grove-background.pn
 const BACKGROUND_HALF_SIZE := Vector2(320.0, 180.0)
 const ARENA_GATE := Vector2(232.0, -100.0)
 const ROSTER_PATH := "res://content/arena_roster.json"
+const MOSS_LIGHT_AMBIENCE_PATH := "res://assets/audio/ambience_mosslight.wav"
 
 var roster: Array = []
 var evolutions: Dictionary = {}
@@ -23,6 +24,7 @@ var ui: CanvasLayer
 var hint_label: Label
 var creature_label: Label
 var grove_music: AudioStreamPlayer
+var grove_ambience: AudioStreamPlayer
 var profile_store
 var equipment_inventory
 var profile_path := "user://anima_wilds_profile.json"
@@ -39,7 +41,9 @@ var exploration_notice_timer := 0.0
 
 
 func _ready() -> void:
-	get_node("/root/AudioSettings").stop_ambience_track()
+	var audio_settings := get_node("/root/AudioSettings")
+	audio_settings.stop_ambience_track()
+	grove_ambience = audio_settings.play_ambience_track(MOSS_LIGHT_AMBIENCE_PATH, -19.0)
 	profile_store = ProfileStoreScript.new(profile_path)
 	equipment_inventory = EquipmentInventoryScript.new(inventory_path)
 	var file := FileAccess.open(ROSTER_PATH, FileAccess.READ)
@@ -72,6 +76,7 @@ func _exit_tree() -> void:
 	if is_instance_valid(grove_music):
 		grove_music.stop()
 		grove_music.stream = null
+	get_node("/root/AudioSettings").stop_ambience_track()
 
 
 func _create_background() -> void:

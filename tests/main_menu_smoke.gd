@@ -18,7 +18,7 @@ func _run() -> void:
 	await process_frame
 	assert(audio._current_music_path.ends_with("music_menu_theme.wav"), "main menu should select its own title theme")
 	assert(audio._current_ambience_path.is_empty(), "main menu should not retain exploration ambience")
-	for action in ["continue", "new_world", "arena", "competitive_arena", "combat_lab", "multiplayer", "rpg", "race", "minigames", "collection", "credits", "support", "audio", "quit"]:
+	for action in ["continue", "new_world", "arena", "competitive_arena", "combat_lab", "multiplayer", "network_coop_lab", "network_arena", "rpg", "race", "minigames", "collection", "credits", "support", "audio", "quit"]:
 		assert(menu.buttons.has(action), "main menu action should be available: %s" % action)
 	assert(menu.buttons.continue.disabled, "Continue should stay disabled before a world save exists")
 	assert(menu.get_node("CreatureShowcase").find_children("*", "TextureRect", true, false).size() == 4, "showcase should contain all four animal portraits")
@@ -138,6 +138,14 @@ func _run() -> void:
 		server_still_running = FileAccess.file_exists(server_manager.ready_file_path)
 	assert(local_server_pid > 0 and not server_still_running, "leaving the network co-op lab should stop its local server")
 	menu = current_scene
+	OS.set_environment("ANIMA_WILDS_ARENA_URL", "ws://127.0.0.1:1/ws")
+	menu.buttons.network_arena.pressed.emit()
+	await _wait_for_scene()
+	assert(current_scene.name == "NetworkArenaScene", "Network Arena menu route should open the authored online arena scene")
+	OS.set_environment("ANIMA_WILDS_ARENA_URL", "")
+	change_scene_to_file("res://scenes/main_menu.tscn")
+	await _wait_for_scene()
+	menu = current_scene
 	menu.buttons.competitive_arena.pressed.emit()
 	await _wait_for_scene()
 	assert(current_scene.name == "AnimaWildsArena" and current_scene.competitive_loadout_popup.visible, "Competitive Arena should enter the real normalized loadout draft directly")
@@ -208,7 +216,7 @@ func _run() -> void:
 	assert(audio._panel != null and audio._panel.visible, "audio settings action should open the existing settings panel")
 	audio.toggle_panel()
 	assert(not audio._panel.visible, "audio settings panel should close independently")
-	print("main_menu_smoke: PASS (Continue/New World, quick/competitive arenas, Combat Lab, local P1/P2 and bundled network lab, RPG, race, twelve minigames, collection, credits, local support and audio)")
+	print("main_menu_smoke: PASS (Continue/New World, quick/competitive arenas, Combat Lab, local P1/P2, bundled co-op lab and online arena route, RPG, race, twelve minigames, collection, credits, local support and audio)")
 	quit(0)
 
 

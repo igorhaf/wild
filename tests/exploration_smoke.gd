@@ -15,6 +15,12 @@ func _run() -> void:
 	assert(scene.player != null and scene.npc != null and scene.camera.is_current(), "exploration should create player, autonomous animal and camera")
 	assert(scene.roster.size() == 4 and scene.player_index == 1, "exploration should share the four-creature roster and current selection")
 	assert(scene.player_sprite.texture.resource_path.ends_with("moss_badger.png"), "selected creature should keep the same visual across scenes")
+	var audio_settings: Node = root.get_node("AudioSettings")
+	assert(audio_settings._current_ambience_path == "res://assets/audio/ambience_mosslight.wav", "Mosslight should select its forest ambience on the independent Ambience bus")
+	if DisplayServer.get_name() == "headless":
+		assert(scene.grove_ambience == null, "headless checks should not create an ambience playback resource")
+	else:
+		assert(scene.grove_ambience is AudioStreamPlayer and scene.grove_ambience.bus == "Ambience" and scene.grove_ambience.playing, "Mosslight ambience should play on the Ambience bus")
 	var backdrop: Sprite2D = scene.get_node("MosslightGroveBackground")
 	assert(backdrop.texture.resource_path.ends_with("mosslight-grove-background.png"), "Mosslight should use its authored 2D backdrop")
 	assert(backdrop.texture_filter == CanvasItem.TEXTURE_FILTER_NEAREST, "the backdrop should use nearest-neighbor sampling")
@@ -39,6 +45,7 @@ func _run() -> void:
 	print("exploration_smoke: PASS (deterministic grove, movement, shared roster, arena gate, autonomous animal)")
 	scene.queue_free()
 	await process_frame
+	assert(audio_settings._current_ambience_path.is_empty(), "leaving Mosslight should stop and clear its forest ambience")
 	await create_timer(0.1).timeout
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(profile_path))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(profile_path + ".tmp"))
