@@ -2685,18 +2685,43 @@
     },
     {
       "id": "arena.primary_class_stack_team_state_v1",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "arena.primary_status_damage_ticks_team_state_v1"
       ],
       "files": [
         "scripts/arena.gd",
-        "tests/team_arena_smoke.gd"
+        "tests/team_arena_smoke.gd",
+        "IMPLEMENTATION.md",
+        "PROGRESS.md",
+        "RESUME.md"
       ],
       "acceptance": "Migrate blue/red primary Berserker/class combat stacks to combatant records with compatibility aliases; include them in per-team deterministic signatures. Verify stat gain/reset, two-way sync, class combat regression and deterministic replay without changing balance or claiming full GATE-08 acceptance.",
       "evidence": [
         ".agent/evidence/primary-class-stacks-team-state-v1.md",
+        ".agent/evidence/primary-class-stacks-team-smoke-v1.txt",
+        ".agent/evidence/primary-class-stacks-class-mechanics-smoke-v1.txt",
+        ".agent/evidence/primary-class-stacks-arena-smoke-v1.txt",
+        ".agent/evidence/primary-class-stacks-determinism-smoke-v1.txt",
+        ".agent/evidence/primary-class-stacks-ai-only-smoke-v1.txt",
         ".agent/checkpoints/0118-primary-class-stacks-team-state.md"
+      ],
+      "verification": "PASS: team_arena_smoke verifies two-way alias/record sync, hash and reset; class_mechanics_smoke checks all 12 classes and Berserker stack gain; arena_smoke, combat_determinism_smoke and ai_only_smoke pass on Godot 4.6.1. Logs/hashes preserved. Full make test not run due two preexisting Godot processes; no arena gate approved."
+    },
+    {
+      "id": "arena.primary_loadout_flags_team_state_v1",
+      "status": "in_progress",
+      "depends_on": [
+        "arena.primary_class_stack_team_state_v1"
+      ],
+      "files": [
+        "scripts/arena.gd",
+        "tests/team_arena_smoke.gd"
+      ],
+      "acceptance": "Migrate the blue primary evolution/form flag and active class/element fusion flags for both sides into combatant records with compatibility accessors. Include them in deterministic team signatures; verify two-way sync, reset, evolution/fusion combat regression and deterministic replay without changing loadout rules or claiming full GATE-08 acceptance.",
+      "evidence": [
+        ".agent/evidence/primary-loadout-flags-team-state-v1.md",
+        ".agent/checkpoints/0119-primary-loadout-flags-team-state.md"
       ]
     }
   ]
