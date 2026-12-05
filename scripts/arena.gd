@@ -54,6 +54,12 @@ var ai_blue_agent
 var ai_red_agent
 var ai_decision_trace_enabled := false
 var ai_decision_trace: Array = []
+var ai_special_phase_trace_enabled := false
+var ai_special_phase_trace: Array[Dictionary] = []
+var ai_only_blue_special_due_this_tick := false
+var ai_only_red_special_due_this_tick := false
+var ai_only_blue_special_elapsed_before_tick := 0.0
+var ai_only_red_special_elapsed_before_tick := 0.0
 var free_training_mode := false
 var casual_arena_mode := false
 var free_arena_mode := false
@@ -1058,8 +1064,11 @@ func _simulate_tick(delta: float, input_snapshot: Dictionary) -> void:
 	rival_hit_elapsed += delta if rival_hit_flash > 0.0 else 0.0
 	_tick_player_attack_animation(delta)
 	_tick_rival_attack_animation(delta)
-	_tick_player_special(delta)
-	_tick_rival_special(delta)
+	if ai_only_mode:
+		_tick_ai_only_specials(delta)
+	else:
+		_tick_player_special(delta)
+		_tick_rival_special(delta)
 	_tick_statuses(delta)
 	if not ended:
 		_update_player(delta)
@@ -1632,6 +1641,25 @@ func _record_ai_decision(side: String, phase: String, actor: Dictionary, target:
 	])
 
 
+func _record_ai_special_phase(side: String, phase: String, pending_before: bool, elapsed_before: float) -> void:
+	if not ai_only_mode or not ai_special_phase_trace_enabled:
+		return
+	var blue := side == "blue"
+	var fighter_id := str(arena_roster[player_species_index].id) if blue else str(rival_team[0].id)
+	var pending_after := player_special_pending if blue else rival_special_pending
+	var elapsed_after := player_special_elapsed if blue else rival_special_elapsed
+	ai_special_phase_trace.append({
+		"tick":simulation_tick,
+		"creature":fighter_id,
+		"side":side,
+		"phase":phase,
+		"pending_before":pending_before,
+		"elapsed_before":snappedf(elapsed_before,0.001),
+		"pending_after":pending_after,
+		"elapsed_after":snappedf(elapsed_after,0.001)
+	})
+
+
 func _capture_ai_only_input() -> Dictionary:
 	if player_knockdown_timer > 0.0:
 		return {"move":Vector2.ZERO, "run":false, "guard":false}
@@ -1760,6 +1788,7 @@ func _resolve_ai_only_rival_special() -> void:
 	rival_special_elapsed = 0.0
 	rival_special_duration = 0.76
 	rival_special_pending = true
+	_record_ai_special_phase("red", "started", false, 0.0)
 	_telemetry_add("red_special_starts", 1)
 
 
@@ -3641,15 +3670,47 @@ func _rival_special_range(fighter: Dictionary) -> float:
 	return 160.0 * multiplier
 
 
-func _tick_rival_special(delta: float) -> void:
+func _tick_rival_special(delta: float) -> bool:
 	if not rival_special_pending:
-		return
+		return false
 	var previous_elapsed := rival_special_elapsed
 	rival_special_elapsed = minf(rival_special_duration, rival_special_elapsed + delta)
-	if previous_elapsed < 0.24 and rival_special_elapsed >= 0.24:
-		_resolve_rival_special_impact()
+	var impact_due := previous_elapsed < 0.24 and rival_special_elapsed >= 0.24
+	if impact_due:
+		_record_ai_special_phase("red", "before_impact", true, previous_elapsed)
+		if not ai_only_mode:
+			_resolve_rival_special_impact()
+			_record_ai_special_phase("red", "after_impact", true, previous_elapsed)
 	if rival_special_elapsed >= rival_special_duration:
 		rival_special_pending = false
+	return impact_due
+
+
+func _tick_ai_only_specials(delta: float) -> void:
+	ai_only_blue_special_elapsed_before_tick = player_special_elapsed
+	ai_only_red_special_elapsed_before_tick = rival_special_elapsed
+	ai_only_blue_special_due_this_tick = _tick_player_special(delta, true)
+	ai_only_red_special_due_this_tick = _tick_rival_special(delta)
+	var blue_id := str(arena_roster[int(player_team[0].fighter_index)].id)
+	var red_id := str(arena_roster[int(rival_team[0].fighter_index)].id)
+	var resolve_blue_first := blue_id.casecmp_to(red_id) <= 0
+	if resolve_blue_first:
+		_resolve_ai_only_special_impact("blue")
+		_resolve_ai_only_special_impact("red")
+	else:
+		_resolve_ai_only_special_impact("red")
+		_resolve_ai_only_special_impact("blue")
+	ai_only_blue_special_due_this_tick = false
+	ai_only_red_special_due_this_tick = false
+
+
+func _resolve_ai_only_special_impact(side: String) -> void:
+	if side == "blue" and ai_only_blue_special_due_this_tick:
+		_resolve_player_special_impact()
+		_record_ai_special_phase("blue", "after_impact", true, ai_only_blue_special_elapsed_before_tick)
+	elif side == "red" and ai_only_red_special_due_this_tick:
+		_resolve_rival_special_impact()
+		_record_ai_special_phase("red", "after_impact", true, ai_only_red_special_elapsed_before_tick)
 
 
 func _resolve_rival_special_impact() -> void:
@@ -3818,25 +3879,31 @@ func _player_special() -> void:
 	player_special_elapsed = 0.0
 	player_special_pending = true
 	special_flash = player_special_duration
+	_record_ai_special_phase("blue", "started", false, 0.0)
 	_play_cue("power_charge.wav", -11.0)
 
 
-func _tick_player_special(delta: float) -> void:
+func _tick_player_special(delta: float, defer_impact: bool = false) -> bool:
 	if not player_special_pending:
-		return
+		return false
 	if player_status_timers.has("stagger") or player_status_timers.has("interrupt") or player_status_timers.has("root") or player_status_timers.has("blind"):
 		player_special_pending = false
 		special_flash = 0.0
-		return
+		return false
 	var previous_elapsed := player_special_elapsed
 	player_special_elapsed = minf(player_special_duration, player_special_elapsed + delta)
-	if previous_elapsed < player_special_windup and player_special_elapsed >= player_special_windup:
-		_resolve_player_special_impact()
+	var impact_due := previous_elapsed < player_special_windup and player_special_elapsed >= player_special_windup
+	if impact_due:
+		_record_ai_special_phase("blue", "before_impact", true, previous_elapsed)
+		if not defer_impact:
+			_resolve_player_special_impact()
+			_record_ai_special_phase("blue", "after_impact", true, previous_elapsed)
 	if player_special_elapsed >= player_special_duration:
 		player_special_pending = false
 		special_flash = 0.0
 	else:
 		special_flash = player_special_duration - player_special_elapsed
+	return impact_due
 
 
 func _resolve_player_special_impact() -> void:
@@ -3969,9 +4036,10 @@ func _update_player_appearance() -> void:
 func _damage_rival(amount: float, knockback: float, hitstun: float = 0.16, impact_kind: String = "light") -> void:
 	if rival_hp <= 0.0:
 		return
-	if rival_special_pending:
+	if rival_special_pending and not ai_only_red_special_due_this_tick:
 		_telemetry_add("red_special_interruptions", 1)
 		rival_special_pending = false
+		_record_ai_special_phase("red", "interrupted_by_blue_hit", true, rival_special_elapsed)
 	if free_training_mode and training_dummy_recovery_timer > 0.0:
 		return
 	if rival_knockdown_timer > 0.0 or rival_recovery_invulnerability_timer > 0.0:
@@ -4094,10 +4162,11 @@ func _damage_player(amount: float, source_position: Vector2 = Vector2.INF, knock
 	if dash_invulnerability_timer > 0.0 or player_knockdown_timer > 0.0 or player_recovery_invulnerability_timer > 0.0:
 		return
 	amount *= _class_defense_multiplier(_current_class_stats())
-	if player_special_pending:
+	if player_special_pending and not ai_only_blue_special_due_this_tick:
 		_telemetry_add("blue_special_interruptions", 1)
 		player_special_pending = false
 		special_flash = 0.0
+		_record_ai_special_phase("blue", "interrupted_by_red_hit", true, player_special_elapsed)
 	var source_is_rival := source_position == Vector2.INF or source_position == rival.position
 	var rival_on_guarded_side := _is_rival_on_guarded_side() if source_is_rival else signf(source_position.x - player.position.x) == player_facing and absf(source_position.x - player.position.x) <= RIVAL_REACH * 1.5
 	if player_guarding and rival_on_guarded_side:

@@ -1,0 +1,1498 @@
+{
+	"completed_match_count": 12,
+	"match_count": 12,
+	"max_ticks_per_match": 7200,
+	"pairs": [
+		{
+			"a_blue": {
+				"blue_creature": "ember_fox",
+				"blue_hp": 13.053,
+				"final_hash": "43013d5726f3ffa6a6b7f0858b1b8b470c174d8d31896670d1cec77c8d00c255",
+				"metrics": {
+					"blue_attack_starts": 16,
+					"blue_damage": 99.8972,
+					"blue_guard_ticks": 0,
+					"blue_healing": 0.0,
+					"blue_hits": 14,
+					"blue_projectile_hits": 0,
+					"blue_projectile_starts": 0,
+					"blue_special_energy_spent": 60,
+					"blue_special_hits": 1,
+					"blue_special_interruptions": 1,
+					"blue_special_starts": 2,
+					"blue_support_actions": 0,
+					"red_attack_starts": 10,
+					"red_damage": 86.9465,
+					"red_healing": 0.0,
+					"red_hits": 6,
+					"red_projectile_hits": 0,
+					"red_projectile_starts": 0,
+					"red_special_energy_spent": 60,
+					"red_special_hits": 1,
+					"red_special_interruptions": 1,
+					"red_special_starts": 2,
+					"red_support_actions": 0,
+					"ticks": 518
+				},
+				"red_creature": "moss_badger",
+				"red_hp": 0.0,
+				"ticks": 518,
+				"winner": "blue"
+			},
+			"b_blue": {
+				"blue_creature": "moss_badger",
+				"blue_hp": 0.0,
+				"final_hash": "aa43be46a31af3479e6a3c887ad4d53e7da18c7b5a999bd355de42f37a27488a",
+				"metrics": {
+					"blue_attack_starts": 6,
+					"blue_damage": 48.0377,
+					"blue_guard_ticks": 0,
+					"blue_healing": 0.0,
+					"blue_hits": 2,
+					"blue_projectile_hits": 0,
+					"blue_projectile_starts": 0,
+					"blue_special_energy_spent": 60,
+					"blue_special_hits": 1,
+					"blue_special_interruptions": 0,
+					"blue_special_starts": 2,
+					"blue_support_actions": 0,
+					"red_attack_starts": 12,
+					"red_damage": 99.338635,
+					"red_healing": 0.0,
+					"red_hits": 11,
+					"red_projectile_hits": 0,
+					"red_projectile_starts": 0,
+					"red_special_energy_spent": 60,
+					"red_special_hits": 1,
+					"red_special_interruptions": 1,
+					"red_special_starts": 2,
+					"red_support_actions": 0,
+					"ticks": 383
+				},
+				"red_creature": "ember_fox",
+				"red_hp": 51.962,
+				"ticks": 383,
+				"winner": "red"
+			},
+			"creature_a": "ember_fox",
+			"creature_b": "moss_badger",
+			"winner_creature_side_invariant": true,
+			"winner_side_flipped": true
+		},
+		{
+			"a_blue": {
+				"blue_creature": "ember_fox",
+				"blue_hp": 0.0,
+				"final_hash": "d4d915378ae7dc148bc4c8bc49d30fae8dcc5bd7154ce67f83f473d052685c96",
+				"metrics": {
+					"blue_attack_starts": 11,
+					"blue_damage": 74.73,
+					"blue_guard_ticks": 0,
+					"blue_healing": 0.0,
+					"blue_hits": 5,
+					"blue_projectile_hits": 0,
+					"blue_projectile_starts": 0,
+					"blue_special_energy_spent": 60,
+					"blue_special_hits": 1,
+					"blue_special_interruptions": 1,
+					"blue_special_starts": 2,
+					"blue_support_actions": 0,
+					"red_attack_starts": 14,
+					"red_damage": 96.44,
+					"red_healing": 0.0,
+					"red_hits": 14,
+					"red_projectile_hits": 0,
+					"red_projectile_starts": 0,
+					"red_special_energy_spent": 60,
+					"red_special_hits": 0,
+					"red_special_interruptions": 1,
+					"red_special_starts": 2,
+					"red_support_actions": 0,
+					"ticks": 434
+				},
+				"red_creature": "river_otter",
+				"red_hp": 24.59,
+				"ticks": 434,
+				"winner": "red"
+			},
+			"b_blue": {
+				"blue_creature": "river_otter",
+				"blue_hp": 0.0,
+				"final_hash": "391aaa8883334e31133865c8895d586e1647a63f91472f5c5b79cf2593b3b246",
+				"metrics": {
+					"blue_attack_starts": 15,
+					"blue_damage": 80.92,
+					"blue_guard_ticks": 0,
+					"blue_healing": 0.0,
+					"blue_hits": 13,
+					"blue_projectile_hits": 0,
+					"blue_projectile_starts": 0,
+					"blue_special_energy_spent": 60,
+					"blue_special_hits": 0,
+					"blue_special_interruptions": 1,
+					"blue_special_starts": 2,
+					"blue_support_actions": 0,
+					"red_attack_starts": 12,
+					"red_damage": 98.41,
+					"red_healing": 0.0,
+					"red_hits": 8,
+					"red_projectile_hits": 0,
+					"red_projectile_starts": 0,
+					"red_special_energy_spent": 60,
+					"red_special_hits": 1,
+					"red_special_interruptions": 1,
+					"red_special_starts": 2,
+					"red_support_actions": 0,
+					"ticks": 452
+				},
+				"red_creature": "ember_fox",
+				"red_hp": 17.491,
+				"ticks": 452,
+				"winner": "red"
+			},
+			"creature_a": "ember_fox",
+			"creature_b": "river_otter",
+			"winner_creature_side_invariant": false,
+			"winner_side_flipped": false
+		},
+		{
+			"a_blue": {
+				"anomaly_trace": [
+					{
+						"blue_attack_elapsed": 0.017,
+						"blue_hitstun": 0.0,
+						"blue_hp": 72.334,
+						"blue_position": [
+							300.327,
+							270.0
+						],
+						"event": "blue_attack_starts",
+						"red_attack_elapsed": 0.0,
+						"red_hitstun": 0.0,
+						"red_hp": 100.0,
+						"red_position": [
+							432.312,
+							270.0
+						],
+						"tick": 55
+					},
+					{
+						"blue_attack_elapsed": 0.033,
+						"blue_hitstun": 0.0,
+						"blue_hp": 72.334,
+						"blue_position": [
+							300.327,
+							270.0
+						],
+						"event": "red_attack_starts",
+						"red_attack_elapsed": 0.017,
+						"red_hitstun": 0.0,
+						"red_hp": 100.0,
+						"red_position": [
+							432.312,
+							270.0
+						],
+						"tick": 56
+					},
+					{
+						"blue_attack_elapsed": 0.133,
+						"blue_hitstun": 0.0,
+						"blue_hp": 72.334,
+						"blue_position": [
+							300.327,
+							270.0
+						],
+						"event": "blue_hits",
+						"red_attack_elapsed": 0.1,
+						"red_hitstun": 0.18,
+						"red_hp": 85.534,
+						"red_position": [
+							450.312,
+							270.0
+						],
+						"tick": 62
+					},
+					{
+						"blue_attack_elapsed": 0.017,
+						"blue_hitstun": 0.0,
+						"blue_hp": 72.334,
+						"blue_position": [
+							303.16,
+							270.0
+						],
+						"event": "blue_attack_starts",
+						"red_attack_elapsed": 0.017,
+						"red_hitstun": 0.0,
+						"red_hp": 85.534,
+						"red_position": [
+							434.912,
+							270.0
+						],
+						"tick": 85
+					},
+					{
+						"blue_attack_elapsed": 0.017,
+						"blue_hitstun": 0.0,
+						"blue_hp": 72.334,
+						"blue_position": [
+							303.16,
+							270.0
+						],
+						"event": "red_attack_starts",
+						"red_attack_elapsed": 0.017,
+						"red_hitstun": 0.0,
+						"red_hp": 85.534,
+						"red_position": [
+							434.912,
+							270.0
+						],
+						"tick": 85
+					},
+					{
+						"blue_attack_elapsed": 0.117,
+						"blue_hitstun": 0.0,
+						"blue_hp": 55.774,
+						"blue_position": [
+							285.16,
+							270.0
+						],
+						"event": "red_hits",
+						"red_attack_elapsed": 0.117,
+						"red_hitstun": 0.0,
+						"red_hp": 85.534,
+						"red_position": [
+							434.912,
+							270.0
+						],
+						"tick": 91
+					},
+					{
+						"blue_attack_elapsed": 0.117,
+						"blue_hitstun": 0.0,
+						"blue_hp": 55.774,
+						"blue_position": [
+							285.16,
+							270.0
+						],
+						"event": "red_attack_starts",
+						"red_attack_elapsed": 0.017,
+						"red_hitstun": 0.0,
+						"red_hp": 85.534,
+						"red_position": [
+							419.512,
+							270.0
+						],
+						"tick": 102
+					},
+					{
+						"blue_attack_elapsed": 0.117,
+						"blue_hitstun": 0.0,
+						"blue_hp": 55.774,
+						"blue_position": [
+							287.993,
+							270.0
+						],
+						"event": "red_hits",
+						"red_attack_elapsed": 0.117,
+						"red_hitstun": 0.0,
+						"red_hp": 85.534,
+						"red_position": [
+							419.512,
+							270.0
+						],
+						"tick": 108
+					},
+					{
+						"blue_attack_elapsed": 0.117,
+						"blue_hitstun": 0.0,
+						"blue_hp": 55.774,
+						"blue_position": [
+							287.993,
+							270.0
+						],
+						"event": "red_attack_starts",
+						"red_attack_elapsed": 0.017,
+						"red_hitstun": 0.0,
+						"red_hp": 85.534,
+						"red_position": [
+							419.512,
+							270.0
+						],
+						"tick": 114
+					},
+					{
+						"blue_attack_elapsed": 0.017,
+						"blue_hitstun": 0.0,
+						"blue_hp": 55.774,
+						"blue_position": [
+							287.993,
+							270.0
+						],
+						"event": "blue_attack_starts",
+						"red_attack_elapsed": 0.033,
+						"red_hitstun": 0.0,
+						"red_hp": 85.534,
+						"red_position": [
+							419.512,
+							270.0
+						],
+						"tick": 115
+					},
+					{
+						"blue_attack_elapsed": 0.1,
+						"blue_hitstun": 0.2,
+						"blue_hp": 44.845,
+						"blue_position": [
+							269.993,
+							270.0
+						],
+						"event": "red_hits",
+						"red_attack_elapsed": 0.117,
+						"red_hitstun": 0.0,
+						"red_hp": 85.534,
+						"red_position": [
+							419.512,
+							270.0
+						],
+						"tick": 120
+					},
+					{
+						"blue_attack_elapsed": 0.1,
+						"blue_hitstun": 0.0,
+						"blue_hp": 44.845,
+						"blue_position": [
+							272.827,
+							270.0
+						],
+						"event": "red_attack_starts",
+						"red_attack_elapsed": 0.017,
+						"red_hitstun": 0.0,
+						"red_hp": 85.534,
+						"red_position": [
+							404.112,
+							270.0
+						],
+						"tick": 143
+					},
+					{
+						"blue_attack_elapsed": 0.017,
+						"blue_hitstun": 0.0,
+						"blue_hp": 44.845,
+						"blue_position": [
+							272.827,
+							270.0
+						],
+						"event": "blue_attack_starts",
+						"red_attack_elapsed": 0.05,
+						"red_hitstun": 0.0,
+						"red_hp": 85.534,
+						"red_position": [
+							404.112,
+							270.0
+						],
+						"tick": 145
+					},
+					{
+						"blue_attack_elapsed": 0.083,
+						"blue_hitstun": 0.2,
+						"blue_hp": 28.285,
+						"blue_position": [
+							254.827,
+							270.0
+						],
+						"event": "red_hits",
+						"red_attack_elapsed": 0.117,
+						"red_hitstun": 0.0,
+						"red_hp": 85.534,
+						"red_position": [
+							404.112,
+							270.0
+						],
+						"tick": 149
+					},
+					{
+						"blue_attack_elapsed": 0.083,
+						"blue_hitstun": 0.067,
+						"blue_hp": 28.285,
+						"blue_position": [
+							254.827,
+							270.0
+						],
+						"event": "red_attack_starts",
+						"red_attack_elapsed": 0.017,
+						"red_hitstun": 0.0,
+						"red_hp": 85.534,
+						"red_position": [
+							388.712,
+							270.0
+						],
+						"tick": 160
+					},
+					{
+						"blue_attack_elapsed": 0.083,
+						"blue_hitstun": 0.0,
+						"blue_hp": 14.706,
+						"blue_position": [
+							239.66,
+							270.0
+						],
+						"event": "red_hits",
+						"red_attack_elapsed": 0.117,
+						"red_hitstun": 0.0,
+						"red_hp": 85.534,
+						"red_position": [
+							388.712,
+							270.0
+						],
+						"tick": 166
+					},
+					{
+						"blue_attack_elapsed": 0.083,
+						"blue_hitstun": 0.0,
+						"blue_hp": 14.706,
+						"blue_position": [
+							239.66,
+							270.0
+						],
+						"event": "red_attack_starts",
+						"red_attack_elapsed": 0.017,
+						"red_hitstun": 0.0,
+						"red_hp": 85.534,
+						"red_position": [
+							375.512,
+							270.0
+						],
+						"tick": 176
+					},
+					{
+						"blue_attack_elapsed": 0.017,
+						"blue_hitstun": 0.0,
+						"blue_hp": 14.706,
+						"blue_position": [
+							245.327,
+							270.0
+						],
+						"event": "blue_attack_starts",
+						"red_attack_elapsed": 0.083,
+						"red_hitstun": 0.0,
+						"red_hp": 85.534,
+						"red_position": [
+							375.512,
+							270.0
+						],
+						"tick": 180
+					},
+					{
+						"blue_attack_elapsed": 0.05,
+						"blue_hitstun": 0.0,
+						"blue_hp": 14.706,
+						"blue_position": [
+							245.327,
+							270.0
+						],
+						"event": "red_hits",
+						"red_attack_elapsed": 0.117,
+						"red_hitstun": 0.0,
+						"red_hp": 85.534,
+						"red_position": [
+							375.512,
+							270.0
+						],
+						"tick": 182
+					},
+					{
+						"blue_attack_elapsed": 0.133,
+						"blue_hitstun": 0.0,
+						"blue_hp": 14.706,
+						"blue_position": [
+							245.327,
+							270.0
+						],
+						"event": "blue_hits",
+						"red_attack_elapsed": 0.2,
+						"red_hitstun": 0.18,
+						"red_hp": 71.067,
+						"red_position": [
+							393.512,
+							270.0
+						],
+						"tick": 187
+					},
+					{
+						"blue_attack_elapsed": 0.417,
+						"blue_hitstun": 0.0,
+						"blue_hp": 14.706,
+						"blue_position": [
+							245.327,
+							270.0
+						],
+						"event": "red_attack_starts",
+						"red_attack_elapsed": 0.017,
+						"red_hitstun": 0.0,
+						"red_hp": 71.067,
+						"red_position": [
+							380.312,
+							270.0
+						],
+						"tick": 207
+					},
+					{
+						"blue_attack_elapsed": 0.017,
+						"blue_hitstun": 0.0,
+						"blue_hp": 14.706,
+						"blue_position": [
+							250.993,
+							270.0
+						],
+						"event": "blue_attack_starts",
+						"red_attack_elapsed": 0.067,
+						"red_hitstun": 0.0,
+						"red_hp": 71.067,
+						"red_position": [
+							380.312,
+							270.0
+						],
+						"tick": 210
+					},
+					{
+						"blue_attack_elapsed": 0.067,
+						"blue_hitstun": 0.2,
+						"blue_hp": 0.0,
+						"blue_position": [
+							232.993,
+							270.0
+						],
+						"event": "red_hits",
+						"red_attack_elapsed": 0.117,
+						"red_hitstun": 0.0,
+						"red_hp": 71.067,
+						"red_position": [
+							380.312,
+							270.0
+						],
+						"tick": 213
+					}
+				],
+				"blue_creature": "ember_fox",
+				"blue_hp": 0.0,
+				"final_hash": "deec7cfb20fbb555dba11f1f84306dae2175e9e2918074bcab1267c3c23e34f2",
+				"metrics": {
+					"blue_attack_starts": 6,
+					"blue_damage": 28.9328,
+					"blue_guard_ticks": 0,
+					"blue_healing": 0.0,
+					"blue_hits": 2,
+					"blue_projectile_hits": 0,
+					"blue_projectile_starts": 0,
+					"blue_special_energy_spent": 30,
+					"blue_special_hits": 0,
+					"blue_special_interruptions": 1,
+					"blue_special_starts": 1,
+					"blue_support_actions": 0,
+					"red_attack_starts": 8,
+					"red_damage": 100.0,
+					"red_healing": 0.0,
+					"red_hits": 7,
+					"red_projectile_hits": 0,
+					"red_projectile_starts": 0,
+					"red_special_energy_spent": 30,
+					"red_special_hits": 1,
+					"red_special_interruptions": 0,
+					"red_special_starts": 1,
+					"red_support_actions": 0,
+					"ticks": 213
+				},
+				"red_creature": "amber_beetle",
+				"red_hp": 71.067,
+				"ticks": 213,
+				"winner": "red"
+			},
+			"b_blue": {
+				"anomaly_trace": [
+					{
+						"blue_attack_elapsed": 0.0,
+						"blue_hitstun": 0.0,
+						"blue_hp": 100.0,
+						"blue_position": [
+							207.688,
+							270.0
+						],
+						"event": "red_attack_starts",
+						"red_attack_elapsed": 0.017,
+						"red_hitstun": 0.0,
+						"red_hp": 72.334,
+						"red_position": [
+							339.673,
+							270.0
+						],
+						"tick": 58
+					},
+					{
+						"blue_attack_elapsed": 0.017,
+						"blue_hitstun": 0.0,
+						"blue_hp": 100.0,
+						"blue_position": [
+							207.688,
+							270.0
+						],
+						"event": "blue_attack_starts",
+						"red_attack_elapsed": 0.033,
+						"red_hitstun": 0.0,
+						"red_hp": 72.334,
+						"red_position": [
+							339.673,
+							270.0
+						],
+						"tick": 59
+					},
+					{
+						"blue_attack_elapsed": 0.117,
+						"blue_hitstun": 0.0,
+						"blue_hp": 100.0,
+						"blue_position": [
+							207.688,
+							270.0
+						],
+						"event": "blue_hits",
+						"red_attack_elapsed": 0.117,
+						"red_hitstun": 0.0,
+						"red_hp": 55.774,
+						"red_position": [
+							357.673,
+							270.0
+						],
+						"tick": 65
+					},
+					{
+						"blue_attack_elapsed": 0.017,
+						"blue_hitstun": 0.0,
+						"blue_hp": 100.0,
+						"blue_position": [
+							223.088,
+							270.0
+						],
+						"event": "blue_attack_starts",
+						"red_attack_elapsed": 0.117,
+						"red_hitstun": 0.0,
+						"red_hp": 55.774,
+						"red_position": [
+							357.673,
+							270.0
+						],
+						"tick": 94
+					},
+					{
+						"blue_attack_elapsed": 0.117,
+						"blue_hitstun": 0.0,
+						"blue_hp": 100.0,
+						"blue_position": [
+							223.088,
+							270.0
+						],
+						"event": "blue_hits",
+						"red_attack_elapsed": 0.117,
+						"red_hitstun": 0.0,
+						"red_hp": 55.774,
+						"red_position": [
+							357.673,
+							270.0
+						],
+						"tick": 100
+					},
+					{
+						"blue_attack_elapsed": 0.017,
+						"blue_hitstun": 0.0,
+						"blue_hp": 100.0,
+						"blue_position": [
+							223.088,
+							270.0
+						],
+						"event": "blue_attack_starts",
+						"red_attack_elapsed": 0.117,
+						"red_hitstun": 0.0,
+						"red_hp": 55.774,
+						"red_position": [
+							357.673,
+							270.0
+						],
+						"tick": 106
+					},
+					{
+						"blue_attack_elapsed": 0.117,
+						"blue_hitstun": 0.0,
+						"blue_hp": 100.0,
+						"blue_position": [
+							223.088,
+							270.0
+						],
+						"event": "blue_hits",
+						"red_attack_elapsed": 0.117,
+						"red_hitstun": 0.0,
+						"red_hp": 55.774,
+						"red_position": [
+							354.84,
+							270.0
+						],
+						"tick": 112
+					},
+					{
+						"blue_attack_elapsed": 0.133,
+						"blue_hitstun": 0.0,
+						"blue_hp": 100.0,
+						"blue_position": [
+							223.088,
+							270.0
+						],
+						"event": "red_attack_starts",
+						"red_attack_elapsed": 0.017,
+						"red_hitstun": 0.0,
+						"red_hp": 55.774,
+						"red_position": [
+							354.84,
+							270.0
+						],
+						"tick": 113
+					},
+					{
+						"blue_attack_elapsed": 0.017,
+						"blue_hitstun": 0.0,
+						"blue_hp": 100.0,
+						"blue_position": [
+							223.088,
+							270.0
+						],
+						"event": "blue_attack_starts",
+						"red_attack_elapsed": 0.1,
+						"red_hitstun": 0.0,
+						"red_hp": 55.774,
+						"red_position": [
+							354.84,
+							270.0
+						],
+						"tick": 118
+					},
+					{
+						"blue_attack_elapsed": 0.05,
+						"blue_hitstun": 0.18,
+						"blue_hp": 85.534,
+						"blue_position": [
+							205.088,
+							270.0
+						],
+						"event": "red_hits",
+						"red_attack_elapsed": 0.133,
+						"red_hitstun": 0.0,
+						"red_hp": 55.774,
+						"red_position": [
+							354.84,
+							270.0
+						],
+						"tick": 120
+					},
+					{
+						"blue_attack_elapsed": 0.05,
+						"blue_hitstun": 0.047,
+						"blue_hp": 85.534,
+						"blue_position": [
+							205.088,
+							270.0
+						],
+						"event": "red_attack_starts",
+						"red_attack_elapsed": 0.017,
+						"red_hitstun": 0.0,
+						"red_hp": 55.774,
+						"red_position": [
+							335.007,
+							270.0
+						],
+						"tick": 131
+					},
+					{
+						"blue_attack_elapsed": 0.05,
+						"blue_hitstun": 0.18,
+						"blue_hp": 74.684,
+						"blue_position": [
+							187.088,
+							270.0
+						],
+						"event": "red_hits",
+						"red_attack_elapsed": 0.133,
+						"red_hitstun": 0.0,
+						"red_hp": 55.774,
+						"red_position": [
+							335.007,
+							270.0
+						],
+						"tick": 138
+					},
+					{
+						"blue_attack_elapsed": 0.05,
+						"blue_hitstun": 0.063,
+						"blue_hp": 74.684,
+						"blue_position": [
+							187.088,
+							270.0
+						],
+						"event": "red_attack_starts",
+						"red_attack_elapsed": 0.017,
+						"red_hitstun": 0.0,
+						"red_hp": 55.774,
+						"red_position": [
+							318.006,
+							270.0
+						],
+						"tick": 148
+					},
+					{
+						"blue_attack_elapsed": 0.017,
+						"blue_hitstun": 0.0,
+						"blue_hp": 74.684,
+						"blue_position": [
+							187.088,
+							270.0
+						],
+						"event": "blue_attack_starts",
+						"red_attack_elapsed": 0.1,
+						"red_hitstun": 0.0,
+						"red_hp": 55.774,
+						"red_position": [
+							318.006,
+							270.0
+						],
+						"tick": 153
+					},
+					{
+						"blue_attack_elapsed": 0.05,
+						"blue_hitstun": 0.18,
+						"blue_hp": 66.293,
+						"blue_position": [
+							169.088,
+							270.0
+						],
+						"event": "red_hits",
+						"red_attack_elapsed": 0.133,
+						"red_hitstun": 0.0,
+						"red_hp": 55.774,
+						"red_position": [
+							318.006,
+							270.0
+						],
+						"tick": 155
+					},
+					{
+						"blue_attack_elapsed": 0.05,
+						"blue_hitstun": 0.0,
+						"blue_hp": 66.293,
+						"blue_position": [
+							169.088,
+							270.0
+						],
+						"event": "red_attack_starts",
+						"red_attack_elapsed": 0.017,
+						"red_hitstun": 0.0,
+						"red_hp": 55.774,
+						"red_position": [
+							301.006,
+							270.0
+						],
+						"tick": 177
+					},
+					{
+						"blue_attack_elapsed": 0.017,
+						"blue_hitstun": 0.0,
+						"blue_hp": 66.293,
+						"blue_position": [
+							169.088,
+							270.0
+						],
+						"event": "blue_attack_starts",
+						"red_attack_elapsed": 0.117,
+						"red_hitstun": 0.0,
+						"red_hp": 55.774,
+						"red_position": [
+							301.006,
+							270.0
+						],
+						"tick": 183
+					},
+					{
+						"blue_attack_elapsed": 0.033,
+						"blue_hitstun": 0.0,
+						"blue_hp": 51.827,
+						"blue_position": [
+							151.088,
+							270.0
+						],
+						"event": "red_hits",
+						"red_attack_elapsed": 0.133,
+						"red_hitstun": 0.0,
+						"red_hp": 55.774,
+						"red_position": [
+							301.006,
+							270.0
+						],
+						"tick": 184
+					},
+					{
+						"blue_attack_elapsed": 0.033,
+						"blue_hitstun": 0.0,
+						"blue_hp": 51.827,
+						"blue_position": [
+							151.088,
+							270.0
+						],
+						"event": "red_attack_starts",
+						"red_attack_elapsed": 0.017,
+						"red_hitstun": 0.0,
+						"red_hp": 55.774,
+						"red_position": [
+							281.173,
+							270.0
+						],
+						"tick": 195
+					},
+					{
+						"blue_attack_elapsed": 0.033,
+						"blue_hitstun": 0.0,
+						"blue_hp": 51.827,
+						"blue_position": [
+							151.088,
+							270.0
+						],
+						"event": "red_hits",
+						"red_attack_elapsed": 0.133,
+						"red_hitstun": 0.0,
+						"red_hp": 55.774,
+						"red_position": [
+							281.173,
+							270.0
+						],
+						"tick": 202
+					},
+					{
+						"blue_attack_elapsed": 0.033,
+						"blue_hitstun": 0.0,
+						"blue_hp": 51.827,
+						"blue_position": [
+							151.088,
+							270.0
+						],
+						"event": "red_attack_starts",
+						"red_attack_elapsed": 0.017,
+						"red_hitstun": 0.0,
+						"red_hp": 55.774,
+						"red_position": [
+							281.173,
+							270.0
+						],
+						"tick": 208
+					},
+					{
+						"blue_attack_elapsed": 0.017,
+						"blue_hitstun": 0.0,
+						"blue_hp": 51.827,
+						"blue_position": [
+							151.088,
+							270.0
+						],
+						"event": "blue_attack_starts",
+						"red_attack_elapsed": 0.1,
+						"red_hitstun": 0.0,
+						"red_hp": 55.774,
+						"red_position": [
+							281.173,
+							270.0
+						],
+						"tick": 213
+					},
+					{
+						"blue_attack_elapsed": 0.05,
+						"blue_hitstun": 0.18,
+						"blue_hp": 43.436,
+						"blue_position": [
+							133.088,
+							270.0
+						],
+						"event": "red_hits",
+						"red_attack_elapsed": 0.133,
+						"red_hitstun": 0.0,
+						"red_hp": 55.774,
+						"red_position": [
+							281.173,
+							270.0
+						],
+						"tick": 215
+					},
+					{
+						"blue_attack_elapsed": 0.05,
+						"blue_hitstun": 0.0,
+						"blue_hp": 43.436,
+						"blue_position": [
+							133.088,
+							270.0
+						],
+						"event": "red_attack_starts",
+						"red_attack_elapsed": 0.017,
+						"red_hitstun": 0.0,
+						"red_hp": 55.774,
+						"red_position": [
+							264.173,
+							270.0
+						],
+						"tick": 237
+					},
+					{
+						"blue_attack_elapsed": 0.017,
+						"blue_hitstun": 0.0,
+						"blue_hp": 43.436,
+						"blue_position": [
+							133.088,
+							270.0
+						],
+						"event": "blue_attack_starts",
+						"red_attack_elapsed": 0.117,
+						"red_hitstun": 0.0,
+						"red_hp": 55.774,
+						"red_position": [
+							264.173,
+							270.0
+						],
+						"tick": 243
+					},
+					{
+						"blue_attack_elapsed": 0.033,
+						"blue_hitstun": 0.18,
+						"blue_hp": 28.97,
+						"blue_position": [
+							115.088,
+							270.0
+						],
+						"event": "red_hits",
+						"red_attack_elapsed": 0.133,
+						"red_hitstun": 0.0,
+						"red_hp": 55.774,
+						"red_position": [
+							264.173,
+							270.0
+						],
+						"tick": 244
+					},
+					{
+						"blue_attack_elapsed": 0.033,
+						"blue_hitstun": 0.047,
+						"blue_hp": 28.97,
+						"blue_position": [
+							115.088,
+							270.0
+						],
+						"event": "red_attack_starts",
+						"red_attack_elapsed": 0.017,
+						"red_hitstun": 0.0,
+						"red_hp": 55.774,
+						"red_position": [
+							244.34,
+							270.0
+						],
+						"tick": 255
+					},
+					{
+						"blue_attack_elapsed": 0.033,
+						"blue_hitstun": 0.18,
+						"blue_hp": 18.12,
+						"blue_position": [
+							97.088,
+							270.0
+						],
+						"event": "red_hits",
+						"red_attack_elapsed": 0.133,
+						"red_hitstun": 0.0,
+						"red_hp": 55.774,
+						"red_position": [
+							244.34,
+							270.0
+						],
+						"tick": 262
+					},
+					{
+						"blue_attack_elapsed": 0.033,
+						"blue_hitstun": 0.063,
+						"blue_hp": 18.12,
+						"blue_position": [
+							97.088,
+							270.0
+						],
+						"event": "red_attack_starts",
+						"red_attack_elapsed": 0.017,
+						"red_hitstun": 0.0,
+						"red_hp": 55.774,
+						"red_position": [
+							227.34,
+							270.0
+						],
+						"tick": 272
+					},
+					{
+						"blue_attack_elapsed": 0.017,
+						"blue_hitstun": 0.0,
+						"blue_hp": 18.12,
+						"blue_position": [
+							97.088,
+							270.0
+						],
+						"event": "blue_attack_starts",
+						"red_attack_elapsed": 0.1,
+						"red_hitstun": 0.0,
+						"red_hp": 55.774,
+						"red_position": [
+							227.34,
+							270.0
+						],
+						"tick": 277
+					},
+					{
+						"blue_attack_elapsed": 0.05,
+						"blue_hitstun": 0.0,
+						"blue_hp": 9.73,
+						"blue_position": [
+							79.088,
+							270.0
+						],
+						"event": "red_hits",
+						"red_attack_elapsed": 0.133,
+						"red_hitstun": 0.0,
+						"red_hp": 55.774,
+						"red_position": [
+							227.34,
+							270.0
+						],
+						"tick": 279
+					},
+					{
+						"blue_attack_elapsed": 0.05,
+						"blue_hitstun": 0.0,
+						"blue_hp": 9.73,
+						"blue_position": [
+							79.088,
+							270.0
+						],
+						"event": "red_attack_starts",
+						"red_attack_elapsed": 0.017,
+						"red_hitstun": 0.0,
+						"red_hp": 28.109,
+						"red_position": [
+							210.57,
+							270.0
+						],
+						"tick": 336
+					},
+					{
+						"blue_attack_elapsed": 0.017,
+						"blue_hitstun": 0.18,
+						"blue_hp": 0.0,
+						"blue_position": [
+							71.0,
+							270.0
+						],
+						"event": "blue_attack_starts",
+						"red_attack_elapsed": 0.133,
+						"red_hitstun": 0.0,
+						"red_hp": 28.109,
+						"red_position": [
+							210.57,
+							270.0
+						],
+						"tick": 343
+					},
+					{
+						"blue_attack_elapsed": 0.017,
+						"blue_hitstun": 0.18,
+						"blue_hp": 0.0,
+						"blue_position": [
+							71.0,
+							270.0
+						],
+						"event": "red_hits",
+						"red_attack_elapsed": 0.133,
+						"red_hitstun": 0.0,
+						"red_hp": 28.109,
+						"red_position": [
+							210.57,
+							270.0
+						],
+						"tick": 343
+					}
+				],
+				"blue_creature": "amber_beetle",
+				"blue_hp": 0.0,
+				"final_hash": "017ec0cc4f169484a25179cb04d7ee35d02d91b2fcae622cac145b84f4304d39",
+				"metrics": {
+					"blue_attack_starts": 10,
+					"blue_damage": 71.8911,
+					"blue_guard_ticks": 0,
+					"blue_healing": 0.0,
+					"blue_hits": 3,
+					"blue_projectile_hits": 0,
+					"blue_projectile_starts": 0,
+					"blue_special_energy_spent": 60,
+					"blue_special_hits": 2,
+					"blue_special_interruptions": 0,
+					"blue_special_starts": 2,
+					"blue_support_actions": 0,
+					"red_attack_starts": 11,
+					"red_damage": 100.0,
+					"red_healing": 0.0,
+					"red_hits": 10,
+					"red_projectile_hits": 0,
+					"red_projectile_starts": 0,
+					"red_special_energy_spent": 60,
+					"red_special_hits": 0,
+					"red_special_interruptions": 2,
+					"red_special_starts": 2,
+					"red_support_actions": 0,
+					"ticks": 343
+				},
+				"red_creature": "ember_fox",
+				"red_hp": 28.109,
+				"ticks": 343,
+				"winner": "red"
+			},
+			"creature_a": "ember_fox",
+			"creature_b": "amber_beetle",
+			"winner_creature_side_invariant": false,
+			"winner_side_flipped": false
+		},
+		{
+			"a_blue": {
+				"blue_creature": "moss_badger",
+				"blue_hp": 0.0,
+				"final_hash": "feea9f328987eecf833919f3c81ddbdd902c1a0c46ed6e0c7ba4e264ff56f673",
+				"metrics": {
+					"blue_attack_starts": 9,
+					"blue_damage": 69.0554,
+					"blue_guard_ticks": 0,
+					"blue_healing": 0.0,
+					"blue_hits": 3,
+					"blue_projectile_hits": 0,
+					"blue_projectile_starts": 0,
+					"blue_special_energy_spent": 90,
+					"blue_special_hits": 2,
+					"blue_special_interruptions": 1,
+					"blue_special_starts": 3,
+					"blue_support_actions": 0,
+					"red_attack_starts": 21,
+					"red_damage": 100.0,
+					"red_healing": 0.0,
+					"red_hits": 20,
+					"red_projectile_hits": 0,
+					"red_projectile_starts": 0,
+					"red_special_energy_spent": 60,
+					"red_special_hits": 0,
+					"red_special_interruptions": 1,
+					"red_special_starts": 2,
+					"red_support_actions": 0,
+					"ticks": 609
+				},
+				"red_creature": "river_otter",
+				"red_hp": 30.945,
+				"ticks": 609,
+				"winner": "red"
+			},
+			"b_blue": {
+				"blue_creature": "river_otter",
+				"blue_hp": 11.49,
+				"final_hash": "e51dd4d864a95b56c613cbd9e5d9e7cdc4c1ae64bbf50ec8e792b69dbd510ff8",
+				"metrics": {
+					"blue_attack_starts": 23,
+					"blue_damage": 100.0,
+					"blue_guard_ticks": 0,
+					"blue_healing": 0.0,
+					"blue_hits": 21,
+					"blue_projectile_hits": 0,
+					"blue_projectile_starts": 0,
+					"blue_special_energy_spent": 90,
+					"blue_special_hits": 1,
+					"blue_special_interruptions": 2,
+					"blue_special_starts": 3,
+					"blue_support_actions": 0,
+					"red_attack_starts": 12,
+					"red_damage": 88.5098,
+					"red_healing": 0.0,
+					"red_hits": 5,
+					"red_projectile_hits": 0,
+					"red_projectile_starts": 0,
+					"red_special_energy_spent": 90,
+					"red_special_hits": 2,
+					"red_special_interruptions": 2,
+					"red_special_starts": 3,
+					"red_support_actions": 0,
+					"ticks": 745
+				},
+				"red_creature": "moss_badger",
+				"red_hp": 0.0,
+				"ticks": 745,
+				"winner": "blue"
+			},
+			"creature_a": "moss_badger",
+			"creature_b": "river_otter",
+			"winner_creature_side_invariant": true,
+			"winner_side_flipped": true
+		},
+		{
+			"a_blue": {
+				"blue_creature": "moss_badger",
+				"blue_hp": 0.0,
+				"final_hash": "2fa951faace4eb2c896d72722fad0f5ff8359e475a03e13089e4dd864236ba73",
+				"metrics": {
+					"blue_attack_starts": 4,
+					"blue_damage": 35.908808,
+					"blue_guard_ticks": 0,
+					"blue_healing": 0.0,
+					"blue_hits": 1,
+					"blue_projectile_hits": 0,
+					"blue_projectile_starts": 0,
+					"blue_special_energy_spent": 30,
+					"blue_special_hits": 1,
+					"blue_special_interruptions": 1,
+					"blue_special_starts": 1,
+					"blue_support_actions": 0,
+					"red_attack_starts": 12,
+					"red_damage": 100.0,
+					"red_healing": 0.0,
+					"red_hits": 11,
+					"red_projectile_hits": 0,
+					"red_projectile_starts": 0,
+					"red_special_energy_spent": 60,
+					"red_special_hits": 1,
+					"red_special_interruptions": 1,
+					"red_special_starts": 2,
+					"red_support_actions": 0,
+					"ticks": 340
+				},
+				"red_creature": "amber_beetle",
+				"red_hp": 64.091,
+				"ticks": 340,
+				"winner": "red"
+			},
+			"b_blue": {
+				"blue_creature": "amber_beetle",
+				"blue_hp": 4.517,
+				"final_hash": "9ee3121c382ef03a6c61de1fb09668a12a7aea93bd134f1ef2fde921ae14e70c",
+				"metrics": {
+					"blue_attack_starts": 16,
+					"blue_damage": 100.0,
+					"blue_guard_ticks": 0,
+					"blue_healing": 0.0,
+					"blue_hits": 13,
+					"blue_projectile_hits": 0,
+					"blue_projectile_starts": 0,
+					"blue_special_energy_spent": 60,
+					"blue_special_hits": 1,
+					"blue_special_interruptions": 1,
+					"blue_special_starts": 2,
+					"blue_support_actions": 0,
+					"red_attack_starts": 10,
+					"red_damage": 95.482504,
+					"red_healing": 0.0,
+					"red_hits": 7,
+					"red_projectile_hits": 0,
+					"red_projectile_starts": 0,
+					"red_special_energy_spent": 60,
+					"red_special_hits": 1,
+					"red_special_interruptions": 1,
+					"red_special_starts": 2,
+					"red_support_actions": 0,
+					"ticks": 503
+				},
+				"red_creature": "moss_badger",
+				"red_hp": 0.0,
+				"ticks": 503,
+				"winner": "blue"
+			},
+			"creature_a": "moss_badger",
+			"creature_b": "amber_beetle",
+			"winner_creature_side_invariant": true,
+			"winner_side_flipped": true
+		},
+		{
+			"a_blue": {
+				"blue_creature": "river_otter",
+				"blue_hp": 0.0,
+				"final_hash": "69338fd2b3c9404949b5c9dcf03db6977351b32afb069bc55c3db6b5d3516cdc",
+				"metrics": {
+					"blue_attack_starts": 15,
+					"blue_damage": 91.0624,
+					"blue_guard_ticks": 0,
+					"blue_healing": 0.0,
+					"blue_hits": 14,
+					"blue_projectile_hits": 0,
+					"blue_projectile_starts": 0,
+					"blue_special_energy_spent": 60,
+					"blue_special_hits": 0,
+					"blue_special_interruptions": 2,
+					"blue_special_starts": 2,
+					"blue_support_actions": 0,
+					"red_attack_starts": 13,
+					"red_damage": 100.0,
+					"red_healing": 0.0,
+					"red_hits": 6,
+					"red_projectile_hits": 0,
+					"red_projectile_starts": 0,
+					"red_special_energy_spent": 60,
+					"red_special_hits": 1,
+					"red_special_interruptions": 1,
+					"red_special_starts": 2,
+					"red_support_actions": 0,
+					"ticks": 470
+				},
+				"red_creature": "amber_beetle",
+				"red_hp": 8.938,
+				"ticks": 470,
+				"winner": "red"
+			},
+			"b_blue": {
+				"blue_creature": "amber_beetle",
+				"blue_hp": 0.0,
+				"final_hash": "6c612c081e41c70a74efbdfd39000d6469db74121c359a1fa1efc4a9ec750a6d",
+				"metrics": {
+					"blue_attack_starts": 13,
+					"blue_damage": 93.90555,
+					"blue_guard_ticks": 0,
+					"blue_healing": 0.0,
+					"blue_hits": 8,
+					"blue_projectile_hits": 0,
+					"blue_projectile_starts": 0,
+					"blue_special_energy_spent": 60,
+					"blue_special_hits": 1,
+					"blue_special_interruptions": 1,
+					"blue_special_starts": 2,
+					"blue_support_actions": 0,
+					"red_attack_starts": 14,
+					"red_damage": 100.0,
+					"red_healing": 0.0,
+					"red_hits": 13,
+					"red_projectile_hits": 0,
+					"red_projectile_starts": 0,
+					"red_special_energy_spent": 60,
+					"red_special_hits": 0,
+					"red_special_interruptions": 2,
+					"red_special_starts": 2,
+					"red_support_actions": 0,
+					"ticks": 433
+				},
+				"red_creature": "river_otter",
+				"red_hp": 6.094,
+				"ticks": 433,
+				"winner": "red"
+			},
+			"creature_a": "river_otter",
+			"creature_b": "amber_beetle",
+			"winner_creature_side_invariant": false,
+			"winner_side_flipped": false
+		}
+	],
+	"schema_version": 1,
+	"side_invariant_pair_count": 3,
+	"side_mismatch_pair_count": 3,
+	"simulation": "fixed_60_hz",
+	"unresolved_match_count": 0
+}

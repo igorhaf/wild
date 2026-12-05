@@ -10,6 +10,7 @@ func _run() -> void:
 	await _test_ai_target_facing()
 	await _test_mirrored_wind_push()
 	await _test_mirrored_special_range_boundary()
+	await _test_mirrored_special_phase_order()
 	var first_run: Dictionary = await _run_ai_match("ai_only_first")
 	var second_run: Dictionary = await _run_ai_match("ai_only_second")
 	var fast_run: Dictionary = await _run_ai_match("ai_only_fast", 0, 1, "aggressive", "aggressive", true)
@@ -139,6 +140,34 @@ func _test_mirrored_special_range_boundary() -> void:
 	red_amber._resolve_rival_special_impact()
 	assert(int(red_amber.match_telemetry.red_special_hits) == 1, "red special must hit at its inclusive range boundary")
 	await _free_ai_push_arena(red_amber)
+
+
+func _test_mirrored_special_phase_order() -> void:
+	await _assert_simultaneous_special_impacts("ai_special_order_amber_blue", 3, 0)
+	await _assert_simultaneous_special_impacts("ai_special_order_amber_red", 0, 3)
+
+
+func _assert_simultaneous_special_impacts(suffix: String, blue_index: int, red_index: int) -> void:
+	var arena = await _make_ai_push_arena(suffix, blue_index, red_index)
+	arena.ai_special_phase_trace_enabled = true
+	arena.player.position = Vector2(240.0, 270.0)
+	arena.rival.position = Vector2(340.0, 270.0)
+	arena.player_status_timers.clear()
+	arena.rival_status_timers.clear()
+	arena.player_special_pending = true
+	arena.player_special_elapsed = 0.233
+	arena.player_special_windup = 0.24
+	arena.player_special_duration = 0.76
+	arena.rival_special_pending = true
+	arena.rival_special_elapsed = 0.233
+	arena.rival_special_duration = 0.76
+	arena._tick_ai_only_specials(1.0 / 60.0)
+	assert(arena.ai_special_phase_trace.size() == 4, "paired specials must record both windups before their impacts")
+	assert(str(arena.ai_special_phase_trace[0].phase) == "before_impact" and str(arena.ai_special_phase_trace[1].phase) == "before_impact", "both paired specials must reach impact before either resolves: %s" % JSON.stringify(arena.ai_special_phase_trace))
+	assert(str(arena.ai_special_phase_trace[2].phase) == "after_impact" and str(arena.ai_special_phase_trace[3].phase) == "after_impact", "both paired impacts must resolve after both windups")
+	assert(int(arena.match_telemetry.blue_special_hits) == 1 and int(arena.match_telemetry.red_special_hits) == 1, "simultaneous paired specials must both connect in either team orientation")
+	assert(int(arena.match_telemetry.blue_special_interruptions) == 0 and int(arena.match_telemetry.red_special_interruptions) == 0, "same-tick impacts must not interrupt each other")
+	await _free_ai_push_arena(arena)
 
 
 func _make_ai_push_arena(suffix: String, blue_index: int, red_index: int):

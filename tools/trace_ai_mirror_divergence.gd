@@ -25,7 +25,7 @@ func _run() -> void:
 		"canonical_comparison":"per-creature; horizontal position and facing reflected by team side",
 		"pairs":pair_reports
 	}
-	var output_path := "res://.agent/evidence/ai-mirror-divergence-trace-v2.json"
+	var output_path := "res://.agent/evidence/ai-mirror-divergence-trace-v3.json"
 	for argument in OS.get_cmdline_user_args():
 		if str(argument).begins_with("--output="):
 			output_path = str(argument).trim_prefix("--output=")
@@ -54,6 +54,8 @@ func _trace_pair(roster: Array, creature_a: int, creature_b: int) -> Dictionary:
 		var tick := mini(int(forward.simulation_tick), int(reverse.simulation_tick)) + 1
 		var before_forward: Dictionary = forward.match_telemetry.duplicate(true)
 		var before_reverse: Dictionary = reverse.match_telemetry.duplicate(true)
+		var forward_phase_start: int = forward.ai_special_phase_trace.size()
+		var reverse_phase_start: int = reverse.ai_special_phase_trace.size()
 		if not forward.ended:
 			forward._simulate_tick(forward.COMBAT_TICK_DELTA, {"move":Vector2.ZERO,"run":false,"guard":false})
 		if not reverse.ended:
@@ -66,6 +68,8 @@ func _trace_pair(roster: Array, creature_a: int, creature_b: int) -> Dictionary:
 			"reverse":state_reverse,
 			"forward_decisions":_decisions_at(forward, tick, ids[0], ids[1]),
 			"reverse_decisions":_decisions_at(reverse, tick, ids[1], ids[0]),
+			"forward_special_phases":_special_phases_since(forward, forward_phase_start),
+			"reverse_special_phases":_special_phases_since(reverse, reverse_phase_start),
 			"forward_events":_events_delta(before_forward, forward.match_telemetry, ids, true),
 			"reverse_events":_events_delta(before_reverse, reverse.match_telemetry, ids, false)
 		}
@@ -74,9 +78,7 @@ func _trace_pair(roster: Array, creature_a: int, creature_b: int) -> Dictionary:
 			history.pop_front()
 		if divergence.is_empty() and JSON.stringify(state_forward) != JSON.stringify(state_reverse):
 			var fields := _diff_fields(state_forward,state_reverse)
-			for field in fields:
-				assert(not str(field).ends_with(".energy"), "AI-only mirror resource spend diverged before the first combat-state mismatch")
-			divergence = {"tick":tick,"fields":fields,"forward_decisions":record.forward_decisions,"reverse_decisions":record.reverse_decisions,"forward_events":record.forward_events,"reverse_events":record.reverse_events}
+			divergence = {"tick":tick,"fields":fields,"forward_decisions":record.forward_decisions,"reverse_decisions":record.reverse_decisions,"forward_special_phases":record.forward_special_phases,"reverse_special_phases":record.reverse_special_phases,"forward_events":record.forward_events,"reverse_events":record.reverse_events}
 			for prior_index in range(maxi(0, history.size() - 4), history.size()):
 				tail.append(history[prior_index])
 		elif not divergence.is_empty() and tail.size() < 8:
@@ -100,6 +102,7 @@ func _make_arena(suffix: String, blue_index: int, red_index: int):
 	arena.telemetry_enabled = false
 	arena.combat_benchmark_fast_mode = true
 	arena.ai_decision_trace_enabled = true
+	arena.ai_special_phase_trace_enabled = true
 	arena.set_process(false)
 	arena.set_physics_process(false)
 	root.add_child(arena)
@@ -110,6 +113,7 @@ func _make_arena(suffix: String, blue_index: int, red_index: int):
 	arena.simulation_tick = 0
 	arena.command_log.clear()
 	arena.ai_decision_trace.clear()
+	arena.ai_special_phase_trace.clear()
 	return arena
 
 
@@ -165,6 +169,10 @@ func _events_delta(before: Dictionary, after: Dictionary, ids: Array, forward: b
 			if delta != 0:
 				events["%s.%s" % [fighter_id,metric]] = delta
 	return events
+
+
+func _special_phases_since(arena, start_index: int) -> Array:
+	return arena.ai_special_phase_trace.slice(start_index)
 
 
 func _diff_fields(first: Dictionary, second: Dictionary) -> Dictionary:

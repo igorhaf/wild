@@ -4,8 +4,12 @@
 
 - Goal nativo `01a23e5c-67fe-7a61-b23f-4db0c543bf17` permanece ativo.
 - Escopo integral e requisitos: `PROJECT_SPEC.md` (SHA-256 `9735540430b82d34cca8588da594d162914739f03b1c25d7393812a7bfa331b6`). Não declarar gates globais sem evidência.
-- Tarefa atual: `arena.ai_mirror_special_interrupt_order_v1`; checkpoint mais recente: `0105-ai-special-mirror-parity.md`. O Goal permanece ativo e a especificação integral não foi reduzida.
+- Tarefa atual: `arena.multifighter_modes`; checkpoint mais recente: `0106-ai-mirror-special-interrupt-order.md`. Unidade 0106 comprovou e corrigiu cancelamento assimétrico de especiais com impacto simultâneo em AI-only; a matriz ainda tem 3/6 pares Red/Red e GATE-05 permanece aberto. O Goal permanece ativo e a especificação integral não foi reduzida.
 - GATE-14: `VERIFIED` (12/12), relatório `.agent/reports/gate-14-minigames-acceptance-v1.md`; snapshot `.agent/evidence/gate-progress-audit-v14.md`. Esse estado aprova somente o catálogo funcional dos minigames. Outros 15 gates seguem em progresso e 5 não iniciados; Goal ativo.
+
+## Unidade 0106 — resolução simultânea de especiais AI-only
+
+- Em AI-only, os dois relógios de especiais avançam antes de resolver. Se ambos cruzam impacto no mesmo tick, os dois ataques conectam sem interrupção mútua. `ai_only_smoke` passou; trace e matriz completos repetidos duas vezes, idênticos. Matriz: 12/12, zero unresolved, 3/6 pares invariantes, 3/6 Red/Red. `make test` integral ficou pendente por processos Godot preexistentes de RPG/network ainda ativos no workspace. Ver `.agent/evidence/ai-mirror-special-interrupt-order-v1.md`; não declarar GATE-05.
 
 ## Laboratório de combate
 
@@ -13,7 +17,7 @@
 - Auditoria curada `.agent/evidence/ai-combat-benchmark-100k-v1.md/json`: Azul 43.613, Vermelho 56.611; desequilíbrio e outliers por estilo/loadout permanecem. A execução AI-only não aprova equilíbrio ou GATE-07.
 - `scripts/arena.gd` mudou depois daquela coleta para o minigame de sobrevivência. A execução permanece baseline da versão hashada, mas não se deve agregar lotes novos ao manifesto antigo; novo benchmark versionado é necessário antes da aceitação do gate. Não afrouxar critérios.
 
-## Unidade mais recente — RPG
+## Retrospectiva — RPG
 
 - `rpg.ai_policy_balance_matrix_v1` comparou três políticas versionadas, com self-play estratificado e partidas cruzadas pareadas/espelhadas: 792 partidas, nenhum timeout/empate, side screen entre 48,48% e 51,01% por tamanho. Repetição integral idêntica, digest `85a33015a5a82dd759e59a1c03f1d8887b3954214b0227c2a2902d5c608d9b7a`.
 - As taxas de espécie mudam com política/oponente; não calibrar atributos a partir desta matriz determinística pequena. Evidência `.agent/evidence/rpg-ai-policy-balance-v1.md`, relatório `.agent/evidence/rpg-battle-balance-v4.json`.
@@ -28,7 +32,7 @@
 - Unidade 0096 adicionou “Multiplayer · Local Co-op” para a expedição P1/P2, com controles e tutorial reais. Smokes e `make test` passaram; `.agent/evidence/local-multiplayer-entry-v1.md` registra o limite local.
 - `phase1.main_menu_full_access` segue em progresso. Próxima unidade: lobby online em protocolo versionado e servidor local; depois servidor comunitário. Não apresentar os modos online como entregues.
 
-## Unidade mais recente
+## Histórico de unidades
 
 - `0064-flag-capture-minigame.md`: modo local 2×2 com captura/retorno de bandeiras, IA runner/defender, dash, três pontos, recorde, replay, recompensas idempotentes e sons originais. Smoke focal, fluxo das oito cenas e `make test` passaram; evidência `.agent/evidence/flag-capture-minigame-v1.md`.
 - `0065-survival-waves-minigame.md`: entrada dedicada `V` com tutorial, três dificuldades, 10 ondas finitas na arena real, saúde persistente, vitória/derrota, recorde, replay e prêmio idempotente. `make test`, fluxo de nove cenas, validadores e captura repetível passaram; evidência `.agent/evidence/survival-waves-minigame-v1.md`.
