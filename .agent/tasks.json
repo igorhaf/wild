@@ -4034,7 +4034,7 @@
         ".agent/checkpoints/0151-cloud-and-github-actions-build.md",
         ".agent/evidence/cloud-github-actions-build-v1.txt"
       ],
-      "verification": "Local smoke passes. Remote run identified an unavailable audio device in Xvfb; the graphical smoke now selects Godot Dummy audio while keeping OpenGL/Xvfb. The updated local `make smoke-linux-debug` passes. Awaiting remote rerun and Cloud environment publication in account UI."
+      "verification": "PASS locally: workflow YAML and installer syntax/idempotence; `make smoke-linux-debug` exported and ran 120 frames headless and under Xvfb/OpenGL. PASS remotely: GitHub Actions run 47558923128 completed all steps and uploaded artifact `anima-wilds-linux-debug-61f87b3b69e874a711047446ab6541aa7c92884b`, size 56,143,071 bytes, expires 2027-01-04. Codex Cloud recipe is prepared, but account environment publication remains pending in the Codex UI."
     }
   ]
 }

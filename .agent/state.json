@@ -2811,26 +2811,33 @@
     "graphical_runtime_smoke": "PASS: Xvfb/OpenGL 120 frames, exit 0",
     "updated_at_epoch_seconds": 1796492539
   },
-  "updated_at": 1796492595,
+  "updated_at": 1796498513,
   "latest_operational_checkpoint": ".agent/checkpoints/0151-cloud-and-github-actions-build.md",
   "operational_task": {
     "id": "distribution.github_actions_linux_debug_v1",
     "status": "in_progress",
     "scope": "Codex Cloud setup recipe and GitHub Actions Linux debug build automation; game Goal remains paused",
     "cloud_environment_status": "prepared_pending_account_ui_publish",
-    "github_actions_status": "xvfb_audio_driver_set_to_dummy; remote_rerun_pending",
+    "github_actions_status": "success",
     "evidence": [
       ".agent/checkpoints/0151-cloud-and-github-actions-build.md",
       ".agent/evidence/cloud-github-actions-build-v1.txt"
     ],
-    "local_smoke": "PASS: make smoke-linux-debug, 120 frames headless and Xvfb/OpenGL"
+    "local_smoke": "PASS: make smoke-linux-debug, 120 frames headless and Xvfb/OpenGL",
+    "github_actions_run": "https://github.com/igorhaf/wild/actions/runs/47558923128",
+    "github_actions_artifact": "anima-wilds-linux-debug-61f87b3b69e874a711047446ab6541aa7c92884b",
+    "github_actions_artifact_expires_at": "2027-01-04T19:20:36Z"
   },
   "operational_hashes": {
     ".github/workflows/build-linux-debug.yml": "8cbff834538ad28b82b67bff48558e798bc943f72945b39050fdccd79495c152",
     "tools/setup_godot_4_6_1.sh": "9974bb461b04fe7b731769aac1051e6a3accabf5dc2edfee8dcb69f58905e998",
-    ".codex/CLOUD_ENVIRONMENT.md": "08487b101b9983509bba20af5ac74af3ae52f9705d26d47bdffecebcb4e0526a",
-    ".agent/checkpoints/0151-cloud-and-github-actions-build.md": "c6730c5fec597e6e541a93e978831157205b0292f1b7be4b71c055dd1487ca82",
-    ".agent/evidence/cloud-github-actions-build-v1.txt": "c409e928c95956737e1f61138886ce4456ab4b249923fdb49a34c488fe23e9bc",
-    "Makefile": "eba5472b4a13f3eae8e777b1d4883b5f4ed4f147b8b0e78160b5818b4bd8dd32"
+    ".codex/CLOUD_ENVIRONMENT.md": "2bbdca792be93a074051d37a829865c9606a3b7c8d90ee13e9ab74a391a26476",
+    ".agent/checkpoints/0151-cloud-and-github-actions-build.md": "bee9e16e58e56efd43f42a61f7c8470f5ab6dd3792d44b3b250923f28aa4e396",
+    ".agent/evidence/cloud-github-actions-build-v1.txt": "97903e137352b0c420d8e2e049be41bc351a7d1ebd62e0c625bd5f3bbd8c0893",
+    "Makefile": "eba5472b4a13f3eae8e777b1d4883b5f4ed4f147b8b0e78160b5818b4bd8dd32",
+    "README.md": "3503534657f8b370b00a2ac28d040949efb7638fe6c1708b66c67f0424d75785",
+    "IMPLEMENTATION.md": "9ce0cb0b6b2703c2f1d82a0430d916e1fcfe1acf6cee537b8767be879e3add23",
+    "PROGRESS.md": "71110da93a1366fe3017b982c504e07f8dbabb5b40be943ebc1679b21fe5076c",
+    "RESUME.md": "104c51584fb4aa1ae568bc5a6a3b62969dca171630ed355d4da01226cb3e65fe"
   }
 }

@@ -569,4 +569,4 @@ O matchmaking Casual considera, nessa ordem, distância de banda de experiência
 
 - Preparados `.codex/CLOUD_ENVIRONMENT.md` e o instalador `tools/setup_godot_4_6_1.sh` com Godot 4.6.1 stable e template Linux x86_64 fixados. A publicação do ambiente reutilizável ainda requer a interface Cloud da conta.
 - Adicionado workflow que exporta e smoke-testa a build debug Linux em push para `main`, pull request ou disparo manual; executável, manifesto e checksum são guardados no artefato da execução por 30 dias.
-- Validações locais: YAML, sintaxe Bash, instalador idempotente e whitespace passaram. Execução remota está pendente do push; nenhuma mudança de gameplay ou avanço do Goal pausado foi feito. Evidência `.agent/evidence/cloud-github-actions-build-v1.txt`.
+- Validações locais: YAML, sintaxe Bash, instalador idempotente e whitespace passaram. A execução GitHub Actions `47558923128` passou em todos os passos e anexou o artefato por 30 dias. Falta publicar o ambiente reutilizável pela interface da conta Codex Cloud; nenhuma mudança de gameplay ou avanço do Goal pausado foi feita. Evidência `.agent/evidence/cloud-github-actions-build-v1.txt`.
