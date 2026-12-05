@@ -1,0 +1,3 @@
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+arena_smoke: PASS (roster, combat/fusions/statuses, XP save-load, AI, run/jump/aerial hits, timed counters, hitboxes, animation states, rematch)

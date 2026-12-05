@@ -137,6 +137,34 @@ func _run() -> void:
 	assert(not arena.player_guarding and arena.player_hitstun_timer == 0.15 and arena.player_stagger_meter == 3.0 and arena.player_knockdown_timer == 0.2 and arena.player_recovery_invulnerability_timer == 0.1 and arena.player_status_timers.root == 0.5, "blue defense, impact and status reads should reflect the primary combatant record")
 	assert(arena.rival_hitstun_timer == 0.18 and arena.rival_stagger_meter == 4.0 and arena.rival_knockdown_timer == 0.25 and arena.rival_recovery_invulnerability_timer == 0.12 and arena.rival_status_timers.slow == 0.6, "red impact and status reads should reflect the primary combatant record")
 	assert(arena._simulation_state_hash() != defense_state_hash, "primary defense and status records should affect deterministic simulation state")
+	arena.special_cd = 3.5
+	arena.player_special_elapsed = 0.15
+	arena.player_special_duration = 0.8
+	arena.player_special_windup = 0.24
+	arena.player_special_impact = 0.09
+	arena.player_special_pending = true
+	arena.special_flash = 0.65
+	arena.rival_special_cd = 2.5
+	arena.rival_special_elapsed = 0.16
+	arena.rival_special_duration = 0.76
+	arena.rival_special_pending = true
+	assert(arena.player_team[0].special_cooldown == 3.5 and arena.player_team[0].special_elapsed == 0.15 and arena.player_team[0].special_duration == 0.8 and arena.player_team[0].special_startup == 0.24 and arena.player_team[0].special_active == 0.09 and arena.player_team[0].special_pending and arena.player_team[0].special_flash == 0.65, "blue special phase writes should update the primary combatant record")
+	assert(arena.rival_team[0].special_cooldown == 2.5 and arena.rival_team[0].special_elapsed == 0.16 and arena.rival_team[0].special_duration == 0.76 and arena.rival_team[0].special_pending, "red special phase writes should update the primary combatant record")
+	var special_state_hash: String = arena._simulation_state_hash()
+	arena.player_team[0].special_cooldown = 1.5
+	arena.player_team[0].special_elapsed = 0.2
+	arena.player_team[0].special_duration = 0.9
+	arena.player_team[0].special_startup = 0.25
+	arena.player_team[0].special_active = 0.1
+	arena.player_team[0].special_pending = false
+	arena.player_team[0].special_flash = 0.7
+	arena.rival_team[0].special_cooldown = 1.25
+	arena.rival_team[0].special_elapsed = 0.22
+	arena.rival_team[0].special_duration = 0.85
+	arena.rival_team[0].special_pending = false
+	assert(arena.special_cd == 1.5 and arena.player_special_elapsed == 0.2 and arena.player_special_duration == 0.9 and arena.player_special_windup == 0.25 and arena.player_special_impact == 0.1 and not arena.player_special_pending and arena.special_flash == 0.7, "blue special phase reads should reflect the primary combatant record")
+	assert(arena.rival_special_cd == 1.25 and arena.rival_special_elapsed == 0.22 and arena.rival_special_duration == 0.85 and not arena.rival_special_pending, "red special phase reads should reflect the primary combatant record")
+	assert(arena._simulation_state_hash() != special_state_hash, "primary special records should affect deterministic simulation state")
 	arena._reset_match()
 	assert(arena.player_hp == 100.0 and arena.rival_hp == 100.0 and arena.player_energy == 100.0 and arena.rival_energy == 100.0, "reset should restore primary record health and energy through the compatibility properties")
 	assert(arena.player_attack_cd == 0.0 and arena.rival_attack_cd == 0.0, "reset should restore primary attack cooldown records")
@@ -144,6 +172,7 @@ func _run() -> void:
 	assert(not arena.player_attack_pending and not arena.player_attack_resolved and not arena.player_attack_connected and not arena.player_attack_heavy and arena.player_attack_vertical_direction == 0 and arena.player_attack_damage_scale == 1.0 and arena.player_combo_step == 0, "reset should restore blue attack flags and combo state")
 	assert(not arena.rival_attack_pending and not arena.rival_attack_resolved and not arena.rival_attack_connected and arena.rival_attack_damage_scale == 1.0 and arena.rival_combo_step == 0, "reset should restore red attack flags and combo state")
 	assert(not arena.player_guarding and arena.player_hitstun_timer == 0.0 and arena.rival_hitstun_timer == 0.0 and arena.player_stagger_meter == 0.0 and arena.rival_stagger_meter == 0.0 and arena.player_knockdown_timer == 0.0 and arena.rival_knockdown_timer == 0.0 and arena.player_recovery_invulnerability_timer == 0.0 and arena.rival_recovery_invulnerability_timer == 0.0 and arena.player_status_timers.is_empty() and arena.rival_status_timers.is_empty(), "reset should restore primary defense, impact and status state")
+	assert(arena.special_cd == 0.0 and arena.rival_special_cd == 0.0 and arena.player_special_elapsed == 0.0 and arena.player_special_duration == 0.0 and arena.player_special_windup == 0.0 and arena.player_special_impact == 0.0 and not arena.player_special_pending and arena.special_flash == 0.0 and arena.rival_special_elapsed == 0.0 and arena.rival_special_duration == 0.0 and not arena.rival_special_pending, "reset should restore primary special phase state")
 
 	var blue_support: Dictionary = arena.player_team[1]
 	var red_support: Dictionary = arena.rival_team[1]

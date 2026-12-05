@@ -121,3 +121,9 @@ Preservar o arquivo preexistente `goal` e o manifesto mutável do laboratório; 
 - `arena.primary_defense_status_team_state_v1` concluída: `player_guarding`, timers de status, stagger, hitstun, knockdown e invulnerabilidade de recuperação dos primários são armazenados nos registros de equipe; aliases continuam compatíveis. Hash de equipe e reset cobertos.
 - PASS em `team_arena_smoke`, `impact_state_smoke`, `arena_smoke`, `class_mechanics_smoke`, `combat_determinism_smoke` e `ai_only_smoke`. Logs em `.agent/evidence/primary-defense-status-*-smoke-v1.txt`. Um parse inicial falhou por indentação no novo setter, foi corrigido e a repetição passou. `make test` integral não foi executado enquanto os processos preexistentes seguem ativos.
 - Próxima tarefa: mapear e migrar os demais estados especiais/movimento dos combatentes primários ao estado por equipe; manter `arena.multifighter_modes` e GATE-08 abertos.
+
+## Retomada — unidade 0113
+
+- `arena.primary_special_team_state_v1` concluída: cooldown, elapsed/duration, startup/active azul, flags pending e flash azul, além de elapsed/duration/pending/cooldown vermelho, agora ficam nos registros primários. Aliases preservados; assinatura determinística inclui estado de especial.
+- PASS em `team_arena_smoke`, `arena_smoke`, `combat_determinism_smoke` e `ai_only_smoke`; logs em `.agent/evidence/primary-special-*-smoke-v1.txt`. O smoke detectou inicialmente reset incompleto de startup/active; foi corrigido e repetido com PASS. `make test` integral segue adiado por processos preexistentes ativos.
+- Próxima tarefa: migrar temporizadores e estado primário de dash/projétil, verificando movimento, invulnerabilidade e replay. GATE-08 e a matriz completa continuam em aberto.

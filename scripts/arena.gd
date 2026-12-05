@@ -269,21 +269,82 @@ var player_dash_animation_timer := 0.0
 var player_dash_animation_elapsed := 0.0
 var player_dash_direction := Vector2.ZERO
 var player_dash_move_pending := false
-var special_cd := 0.0
+var _special_cd_storage := 0.0
+var _rival_special_cd_storage := 0.0
+var _player_special_elapsed_storage := 0.0
+var _player_special_duration_storage := 0.0
+var _player_special_windup_storage := 0.0
+var _player_special_impact_storage := 0.0
+var _player_special_pending_storage := false
+var _rival_special_elapsed_storage := 0.0
+var _rival_special_duration_storage := 0.0
+var _rival_special_pending_storage := false
+var _special_flash_storage := 0.0
+var special_cd: float:
+	get:
+		return float(_primary_combatant_field(player_team, "special_cooldown", _special_cd_storage))
+	set(value):
+		_special_cd_storage = value
+		_set_primary_combatant_field(player_team, "special_cooldown", value)
 var player_projectile_cd := 0.0
 var rival_projectile_cd := 0.0
 var projectiles: Array[Dictionary] = []
 var player_attack_flash := 0.0
 var rival_attack_flash := 0.0
-var player_special_elapsed := 0.0
-var player_special_duration := 0.0
-var player_special_windup := 0.0
-var player_special_impact := 0.0
-var player_special_pending := false
-var rival_special_cd := 0.0
-var rival_special_elapsed := 0.0
-var rival_special_duration := 0.0
-var rival_special_pending := false
+var player_special_elapsed: float:
+	get:
+		return float(_primary_combatant_field(player_team, "special_elapsed", _player_special_elapsed_storage))
+	set(value):
+		_player_special_elapsed_storage = value
+		_set_primary_combatant_field(player_team, "special_elapsed", value)
+var player_special_duration: float:
+	get:
+		return float(_primary_combatant_field(player_team, "special_duration", _player_special_duration_storage))
+	set(value):
+		_player_special_duration_storage = value
+		_set_primary_combatant_field(player_team, "special_duration", value)
+var player_special_windup: float:
+	get:
+		return float(_primary_combatant_field(player_team, "special_startup", _player_special_windup_storage))
+	set(value):
+		_player_special_windup_storage = value
+		_set_primary_combatant_field(player_team, "special_startup", value)
+var player_special_impact: float:
+	get:
+		return float(_primary_combatant_field(player_team, "special_active", _player_special_impact_storage))
+	set(value):
+		_player_special_impact_storage = value
+		_set_primary_combatant_field(player_team, "special_active", value)
+var player_special_pending: bool:
+	get:
+		return bool(_primary_combatant_field(player_team, "special_pending", _player_special_pending_storage))
+	set(value):
+		_player_special_pending_storage = value
+		_set_primary_combatant_field(player_team, "special_pending", value)
+var rival_special_cd: float:
+	get:
+		return float(_primary_combatant_field(rival_team, "special_cooldown", _rival_special_cd_storage))
+	set(value):
+		_rival_special_cd_storage = value
+		_set_primary_combatant_field(rival_team, "special_cooldown", value)
+var rival_special_elapsed: float:
+	get:
+		return float(_primary_combatant_field(rival_team, "special_elapsed", _rival_special_elapsed_storage))
+	set(value):
+		_rival_special_elapsed_storage = value
+		_set_primary_combatant_field(rival_team, "special_elapsed", value)
+var rival_special_duration: float:
+	get:
+		return float(_primary_combatant_field(rival_team, "special_duration", _rival_special_duration_storage))
+	set(value):
+		_rival_special_duration_storage = value
+		_set_primary_combatant_field(rival_team, "special_duration", value)
+var rival_special_pending: bool:
+	get:
+		return bool(_primary_combatant_field(rival_team, "special_pending", _rival_special_pending_storage))
+	set(value):
+		_rival_special_pending_storage = value
+		_set_primary_combatant_field(rival_team, "special_pending", value)
 var player_hitstun_timer: float:
 	get:
 		return float(_primary_combatant_field(player_team, "hitstun", _player_hitstun_timer_storage))
@@ -437,7 +498,12 @@ var player_animation_state: FighterAnim = FighterAnim.IDLE
 var rival_animation_state: FighterAnim = FighterAnim.IDLE
 var player_animation_time := 0.0
 var rival_animation_time := 0.0
-var special_flash := 0.0
+var special_flash: float:
+	get:
+		return float(_primary_combatant_field(player_team, "special_flash", _special_flash_storage))
+	set(value):
+		_special_flash_storage = value
+		_set_primary_combatant_field(player_team, "special_flash", value)
 var elapsed := 0.0
 var ended := false
 var particles: Array[Dictionary] = []
@@ -1450,6 +1516,13 @@ func _team_state_signature(team: Array[Dictionary]) -> Array:
 			int(combatant.get("attack_vertical_direction", 0)),
 			_quantize_sim_value(float(combatant.get("attack_damage_scale", 1.0))),
 			int(combatant.get("attack_combo_step", 0)),
+			_quantize_sim_value(float(combatant.get("special_cooldown", 0.0))),
+			_quantize_sim_value(float(combatant.get("special_elapsed", 0.0))),
+			_quantize_sim_value(float(combatant.get("special_duration", 0.0))),
+			_quantize_sim_value(float(combatant.get("special_startup", 0.0))),
+			_quantize_sim_value(float(combatant.get("special_active", 0.0))),
+			bool(combatant.get("special_pending", false)),
+			_quantize_sim_value(float(combatant.get("special_flash", 0.0))),
 			_quantize_sim_value(float(combatant.get("stagger_meter", 0.0))),
 			bool(combatant.get("guarding", false)),
 			_quantize_sim_value(float(combatant.hitstun)),
@@ -2790,7 +2863,7 @@ func _make_primary_combatant(node: Node2D, sprite: Sprite2D, team_id: String, fi
 	var fighter: Dictionary = arena_roster[fighter_index]
 	var maximum_hp := float(fighter.get("max_hp", 100.0))
 	var maximum_energy := float(fighter.get("max_energy", _energy_rules().get("maximum_energy", 100.0)))
-	return {"id":str(fighter.id), "team":team_id, "fighter_index":fighter_index, "node":node, "sprite":sprite, "primary":true, "hp":maximum_hp, "max_hp":maximum_hp, "energy":maximum_energy, "spawn_position":node.position, "initial_facing":facing, "attack_cooldown":0.0, "attack_windup":0.0, "attack_elapsed":0.0, "attack_duration":0.0, "attack_startup":0.0, "attack_active":0.0, "attack_pending":false, "attack_resolved":false, "attack_connected":false, "attack_heavy":false, "attack_vertical_direction":0, "attack_damage_scale":1.0, "attack_combo_step":0, "hitstun":0.0, "knockdown":0.0, "recovery_invulnerability":0.0, "stagger_meter":0.0, "guarding":false, "status_timers":{}, "facing":facing}
+	return {"id":str(fighter.id), "team":team_id, "fighter_index":fighter_index, "node":node, "sprite":sprite, "primary":true, "hp":maximum_hp, "max_hp":maximum_hp, "energy":maximum_energy, "spawn_position":node.position, "initial_facing":facing, "attack_cooldown":0.0, "attack_windup":0.0, "attack_elapsed":0.0, "attack_duration":0.0, "attack_startup":0.0, "attack_active":0.0, "attack_pending":false, "attack_resolved":false, "attack_connected":false, "attack_heavy":false, "attack_vertical_direction":0, "attack_damage_scale":1.0, "attack_combo_step":0, "special_cooldown":0.0, "special_elapsed":0.0, "special_duration":0.0, "special_startup":0.0, "special_active":0.0, "special_pending":false, "special_flash":0.0, "hitstun":0.0, "knockdown":0.0, "recovery_invulnerability":0.0, "stagger_meter":0.0, "guarding":false, "status_timers":{}, "facing":facing}
 
 
 func _create_support_combatant(fighter_index: int, team_id: String, spawn: Vector2, faces_left: bool) -> Dictionary:
@@ -4616,6 +4689,8 @@ func _reset_match() -> void:
 	rival_hitstun_timer = 0.0
 	player_special_elapsed = 0.0
 	player_special_duration = 0.0
+	player_special_windup = 0.0
+	player_special_impact = 0.0
 	player_special_pending = false
 	special_flash = 0.0
 	rival_special_cd = 0.0
