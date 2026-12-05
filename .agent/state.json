@@ -6,7 +6,7 @@
   "spec_sha256": "9735540430b82d34cca8588da594d162914739f03b1c25d7393812a7bfa331b6",
   "overall_status": "in_progress",
   "phase": 9,
-  "current_task": "arena.multifighter_modes",
+  "current_task": "network.authoritative_arena_protocol_v3_v1",
   "completed_tasks": [
     "specification.persisted",
     "native_goal.activated",
@@ -147,7 +147,8 @@
     "arena.primary_runtime_state_inventory_v1",
     "arena.primary_guard_input_latch_team_state_v1",
     "arena.local_two_player_duel_v1",
-    "arena.local_mixed_player_bot_teams_v1"
+    "arena.local_mixed_player_bot_teams_v1",
+    "network.authoritative_arena_sim_v1"
   ],
   "pending_tasks": [
     "arena.vertical_slice",
@@ -164,8 +165,8 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0124-local-mixed-player-bot-teams.md",
-  "next_action": "Continue arena.multifighter_modes against PROJECT_SPEC.md section 14. Select the next missing mode slice, with online arena and configurable player/bot roster slots still outstanding; keep GATE-08 open.",
+  "last_checkpoint": "0125-authoritative-arena-simulation.md",
+  "next_action": "Define AW protocol v3 frame kinds for authoritative arena start/input/snapshot/result, preserve v1 lobby and v2 cooperative wire behavior, and verify shared Go/Godot golden vectors and payload bounds. Do not claim online play until lobby and Godot integration.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -479,7 +480,8 @@
     "Unit 0121 static audit: inspected arena.gd state declarations, input latch consumers, command logging, reset and deterministic signature; no runtime test applicable to this documentation-only inventory.",
     "Primary guard-input latch migration: team_arena_smoke, arena_smoke, combat_determinism_smoke, class_mechanics_smoke and ai_only_smoke passed on Godot 4.6.1; output logs and hashes in .agent/evidence/primary-guard-input-latch-team-state-v1.md.",
     "Unit 0123 local P1/P2 duel: team_arena_smoke, arena_smoke, combat_determinism_smoke (90-tick replay twice), class_mechanics_smoke (12 classes) and ai_only_smoke passed through tools/run-godot-check.sh on Godot 4.6.1; OpenGL 1280x720 capture inspected; make test deferred because preexisting PID 273373 remains active.",
-    "Unit 0124 local mixed 2v2: team_arena_smoke and combat_determinism_smoke passed through tools/run-godot-check.sh on Godot 4.6.1; repeated 90-tick P1/P2 + AI-support replay logs and final hashes matched; OpenGL 1280x720 screenshot captured and inspected. Full make test deferred due preexisting PID 273373."
+    "Unit 0124 local mixed 2v2: team_arena_smoke and combat_determinism_smoke passed through tools/run-godot-check.sh on Godot 4.6.1; repeated 90-tick P1/P2 + AI-support replay logs and final hashes matched; OpenGL 1280x720 screenshot captured and inspected. Full make test deferred due preexisting PID 273373.",
+    "Unit 0125 authoritative arena engine: Go 1.27.4 go test ./... -count=1 -v, go test -race ./... -count=1, and go vet ./... all passed; server profile values tested against content/arena_roster.json."
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -861,7 +863,10 @@
     "Unit 0123 local duel OpenGL capture 1280x720 visually inspected; SHA-256 d71fbbd8687e525d745775b4f9d6b3ddde774e93090efce83cb3f1f834da0c6f.",
     "Unit 0124 team_arena_smoke: local P1/P2 1v1→2v2 transition, both AI supports engage, independent movement, no single-player profile progression, reset/rematch; SHA-256 e6c2cfdf04dfdd71d8509c4615db06dea3c82aa3fb314df3b672aef7def5091a.",
     "Unit 0124 combat_determinism_smoke: repeated 90-tick mixed 2v2 command log/final hash are identical; SHA-256 eeb8a5692b6e4824b787263ae5ec27849dd0520b97204d620f5896694ddbb0d2.",
-    "Unit 0124 local mixed arena screenshot visually inspected at 1280x720; SHA-256 26b9f4f74c645ef000297e8c65cf3a3fa0998442e4b96b0184dcdcb057af3c82."
+    "Unit 0124 local mixed arena screenshot visually inspected at 1280x720; SHA-256 26b9f4f74c645ef000297e8c65cf3a3fa0998442e4b96b0184dcdcb057af3c82.",
+    "Unit 0125 authoritative arena Go suite ./... passed, including authority/sequence, combat action, KO/timeout, roster parity and deterministic replay; output SHA-256 54fe8a896e46ec4d74888fb875e5851919fed9ff131f032c87c95e445d0d0150.",
+    "Unit 0125 server race suite ./... passed; output SHA-256 16bd2351bbd7c0678b636e2fb99d1a2f6e79cac257ecb47679dc3fe1b053acfb.",
+    "Unit 0125 go vet ./... passed; evidence SHA-256 8798848f336700a7cb8a1d10616a5c74dc23c6bf4fb7fc3c90338f2828992d45."
   ],
   "tests_failed": [
     "One earlier make test attempt stopped at audio_effects_smoke because short-lived cue players remained active at process exit; test teardown was corrected, focused smoke passed, and subsequent complete make test passed.",
@@ -873,7 +878,9 @@
     "Initial unit 0120 team_arena_smoke parse failed because original_species_index lacked an explicit type; annotated it as int and reran the focused smoke successfully.",
     "Unit 0123 attempted synthetic P2 keyboard validation using Input.parse_input_event, but headless Input.is_key_pressed did not reflect injected events. The invalid approach was removed; simulator command/state coverage passed. Physical keyboard/gamepad P2 remains unvalidated.",
     "Unit 0124 initial team smoke parse failed because blue_support already existed in the function scope; renamed mixed-team locals and reran PASS.",
-    "Unit 0124 a team smoke assertion retained the previous long mode label after the UI label was shortened; updated it and reran PASS. Initial screenshot showed cramped button labels; shortened the mode label and inspected a fresh capture."
+    "Unit 0124 a team smoke assertion retained the previous long mode label after the UI label was shortened; updated it and reran PASS. Initial screenshot showed cramped button labels; shortened the mode label and inspected a fresh capture.",
+    "Unit 0125 initial special-damage test expected the opposing fighter profile damage instead of the acting Ember Fox profile; corrected expectation from 22 to 24 damage and reran PASS.",
+    "Unit 0125 simultaneous KO test initially assigned HP inconsistent with the two roster damage values; corrected HP to produce an actual mutual knockout and reran PASS. A replay-after-terminal assertion used test-only mutated HP absent from replay inputs and was removed as an invalid test setup."
   ],
   "evidence": [
     ".agent/evidence/arena-smoke-test.md",
@@ -1263,7 +1270,12 @@
     ".agent/evidence/local-mixed-team-team-smoke-v1.txt",
     ".agent/evidence/local-mixed-team-determinism-smoke-v1.txt",
     ".agent/evidence/arena-local-mixed-teams-1280x720.png",
-    ".agent/checkpoints/0124-local-mixed-player-bot-teams.md"
+    ".agent/checkpoints/0124-local-mixed-player-bot-teams.md",
+    ".agent/evidence/network-authoritative-arena-sim-v1.md",
+    ".agent/evidence/network-authoritative-arena-go-test-v1.txt",
+    ".agent/evidence/network-authoritative-arena-race-test-v1.txt",
+    ".agent/evidence/network-authoritative-arena-vet-v1.txt",
+    ".agent/checkpoints/0125-authoritative-arena-simulation.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -1331,7 +1343,8 @@
     "Full make test was not run in unit 0120 because preexisting Godot RPG-balance and network-client processes remain active; no GATE-08 approval.",
     "Full make test was not run in unit 0122 because preexisting Godot RPG-balance and network-client processes remain active; no GATE-08 approval.",
     "Unit 0123: make test deferred while preexisting Godot PID 273373 (rpg_battle_balance_smoke.gd) remains active. Local P2 keyboard/gamepad not validated on hardware; online PvP and mixed human/bot arena teams remain pending. GATE-08 remains open.",
-    "Unit 0124: full make test deferred while preexisting Godot PID 273373 (rpg_battle_balance_smoke.gd) remains active. Mixed local mode supports one human primary per side with one AI teammate, but arbitrary human/bot slot assignment, physical P2/gamepad validation, and online mixed arena are not implemented; GATE-08 remains open."
+    "Unit 0124: full make test deferred while preexisting Godot PID 273373 (rpg_battle_balance_smoke.gd) remains active. Mixed local mode supports one human primary per side with one AI teammate, but arbitrary human/bot slot assignment, physical P2/gamepad validation, and online mixed arena are not implemented; GATE-08 remains open.",
+    "Unit 0125 engine-only arena ruleset is not wired to AW transport/lobby/client. It lacks advanced local combat systems (hitstop, combos, statuses, classes, elements, fusions, competitive loadouts, mixed teams). Go tests/vet pass, but online play and GATE-09 remain unverified; GATE-08 remains open."
   ],
   "blockers": [],
   "content_version": "0.1.0",
@@ -1418,9 +1431,9 @@
     ".agent/evidence/ai-style-matrix-v1.json": "e6ac3f28e9e5d25de4a4997fa203fd038cc4a6dbe9fd4649b484b44963bfede3",
     ".agent/evidence/ai-style-matrix-v1.md": "22acc037857453c88f0ec3aedb52fef091870f8377639cc88056c218197e50b6",
     ".agent/checkpoints/0024-combat-agent-styles.md": "39fa8f5c6d7ef7e711f468a0ec5a9cbb8923bf6b91c9a83c33ae423bb679790b",
-    "IMPLEMENTATION.md": "17202bb8f6fc3589befba551d8817a1828cda8b9564fcfbf3dd8815e116f2b6d",
-    "PROGRESS.md": "c17aaca501c66274590c375e8566504270d091c292275a2c27e63a18630d712b",
-    "RESUME.md": "9d043fb4eec5f4dbc898a469f868d44c542f4c346269bd0915234d04a54e5845",
+    "IMPLEMENTATION.md": "2ff2c762082ca6a37ddabfc11060581c3f947f6d9d0b0a9670275d09c0d9ca82",
+    "PROGRESS.md": "c94d557c31136c5225a4ebdf40d8c86fc327de4d2c3b7e0cd066491772f403f0",
+    "RESUME.md": "735818e5ebc9a7b1e2239ae3f1d333413469e4f153cbf37f358e6d41d05b733a",
     ".agent/tasks.json": "dc8e2e3779736b5e01f5ae3b61a05f501ce7bba30cf7cafd201a40b56db0fb93",
     ".agent/checkpoints/0025-combat-agent-styles-v2.md": "06b349a0a5d0709a28a8760b5073629ae8e2a9a92db8cd31b50a79f4df8c907c",
     ".agent/logs/ai-style-matrix.log": "27cb291b0dafa16f263a9d374a517c9c36f0b8765a33276a057cace064a921e7",
@@ -1684,9 +1697,17 @@
     ".agent/evidence/local-mixed-team-determinism-smoke-v1.txt": "eeb8a5692b6e4824b787263ae5ec27849dd0520b97204d620f5896694ddbb0d2",
     ".agent/evidence/arena-local-mixed-teams-1280x720.png": "26b9f4f74c645ef000297e8c65cf3a3fa0998442e4b96b0184dcdcb057af3c82",
     ".agent/checkpoints/0124-local-mixed-player-bot-teams.md": "b808c513175d4623b74c4671feadea18c5d4dd18e29e2a930e0387ac2a8bb5f0",
-    "tools/capture_local_mixed_arena.gd": "63463151f16ef8db1ed2e012f151db57841ea957db522e15ec00a934256e5834"
+    "tools/capture_local_mixed_arena.gd": "63463151f16ef8db1ed2e012f151db57841ea957db522e15ec00a934256e5834",
+    ".agent/evidence/network-authoritative-arena-sim-v1.md": "316f039ca20717ae371d2ef70e49f18b6e1d8891ad823557f12acfc5ca51b30d",
+    ".agent/evidence/network-authoritative-arena-go-test-v1.txt": "54fe8a896e46ec4d74888fb875e5851919fed9ff131f032c87c95e445d0d0150",
+    ".agent/evidence/network-authoritative-arena-race-test-v1.txt": "16bd2351bbd7c0678b636e2fb99d1a2f6e79cac257ecb47679dc3fe1b053acfb",
+    ".agent/evidence/network-authoritative-arena-vet-v1.txt": "8798848f336700a7cb8a1d10616a5c74dc23c6bf4fb7fc3c90338f2828992d45",
+    ".agent/checkpoints/0125-authoritative-arena-simulation.md": "e1da38a4686846679d925aa974c2825ce2b4ba6f0192bc46eaab54a96984dac8",
+    "server/internal/simulation/arena/game.go": "8c8bf646097c88a978f12624e8e7583bd85714b50792df5b49cdac0b1cbf1835",
+    "server/internal/simulation/arena/game_test.go": "fee6b78812fa8c34a3566c36de73aa0105af13a1f327312e0f6faa92569bf200",
+    "NETWORK_SPEC.md": "819abfca06db53031d2555e974689e907c6984b3c145073ad88f19689e4800c0"
   },
-  "last_implementation_commit": "6ccc323",
+  "last_implementation_commit": "aa29d7b",
   "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",
   "artifact_hashes": {
     "content/competitive_trial_rules.json": "9d92e13ce765109330a5d3742e8d47e14a5918964e8773df66c6a319cdf06a60",
@@ -1761,7 +1782,7 @@
     ".agent/checkpoints/0061-aquatic-race-minigame.md": "4954f24dbdb0f84ac183bcaf584e050c56663c66f8d64f8b4a1617bfb2207581",
     ".agent/logs/aquatic-race-smoke.log": "68a6a5d071de9e4644f3b92b2748b258e406bbc8d6eb1680fdad4d202662625c",
     ".agent/logs/aquatic-race-capture.log": "aa3e21156748c55b1d9f00bc389c4ef961891abd623c6763323816fefd01b056",
-    "RESUME.md": "9d043fb4eec5f4dbc898a469f868d44c542f4c346269bd0915234d04a54e5845",
+    "RESUME.md": "735818e5ebc9a7b1e2239ae3f1d333413469e4f153cbf37f358e6d41d05b733a",
     "assets/audio/aerial_circuit_start.wav": "c28e23616bd00dc1d2e99fd55a52f0a40bd6b6c9ea8b57c956ac67662e721a47",
     "assets/audio/aerial_circuit_start.wav.import": "6d1c68e8b76d85651551dae6a906ea43024331fbc811f19ba28516d35b538761",
     "assets/audio/aerial_ring.wav": "8308704f6a69ee21ddb0089293d91d526c949250d8f00d17d83dadcc208f9ad0",
@@ -1803,8 +1824,8 @@
     ".agent/evidence/gate-progress-audit-v9.md": "c32c2d279fb20636ca8e6ae2cc0915ab16e59b4390d113e50496a5afad712848",
     ".agent/checkpoints/0064-flag-capture-minigame.md": "8c35570d227ec0dc142f8ad96ac9b77760b2ee2ce8c2f2e6724092c001c7a09b",
     "ACCEPTANCE_CRITERIA.md": "5c42fe5dd4ccc6cf14d14b957bc07c1af59147f90074d813b80439fcd241b3f0",
-    "IMPLEMENTATION.md": "17202bb8f6fc3589befba551d8817a1828cda8b9564fcfbf3dd8815e116f2b6d",
-    "PROGRESS.md": "c17aaca501c66274590c375e8566504270d091c292275a2c27e63a18630d712b",
+    "IMPLEMENTATION.md": "2ff2c762082ca6a37ddabfc11060581c3f947f6d9d0b0a9670275d09c0d9ca82",
+    "PROGRESS.md": "c94d557c31136c5225a4ebdf40d8c86fc327de4d2c3b7e0cd066491772f403f0",
     ".agent/tasks.json": "b98617d798441484295e3b16c5442c7e0118d1e57802710c5a2b1b836d991d48",
     ".agent/dependencies.json": "88c9d6869079f23fb395c297481d8d69cf694ace0b484757bd2cd5db8f5f6ed8",
     "assets/audio/flag_capture_start.wav": "fecb5c7d31a5e7f1f6cc21ea7ff2bd2621dfc035152a2b1a152830d65260759c",
@@ -1975,7 +1996,7 @@
     "tests/network_protocol_smoke.gd": "9654844468796904978996c2c3eecd65e485437e8013e328fe450a1f5b83ba88",
     "server/packaged/linux-amd64/anima-wilds-lobby.bin": "fee3edbf6e90be27c0f5930cb26ec48a8e02641962aa757e86de7b26cba5d577",
     "server/packaged/windows-amd64/anima-wilds-lobby.exe": "50733523976ce4225dce3d62f3995a1e3bedd90ec5ddd9c7b2e1489655926726",
-    "NETWORK_SPEC.md": "e891e4912272e1888767854109fce7eb4aba9bb416d767fefa32fb1bb04b39c5",
+    "NETWORK_SPEC.md": "819abfca06db53031d2555e974689e907c6984b3c145073ad88f19689e4800c0",
     "DECISIONS.md": "cd27945afba69c610669c166b4bc742b1dfd15972da49521ae550a56052b261b",
     ".agent/evidence/network-session-rate-limits-v1.md": "9300d06f94d401c400bef71f3300db01263333d6a8f5b681afc1641fee50e0e4",
     ".agent/checkpoints/0102-network-session-rate-limits.md": "1b84933165978d2c1c581d71749f452f86d45d995a940a8940d8130f69fc2f54",
@@ -2115,7 +2136,14 @@
     ".agent/evidence/local-mixed-team-determinism-smoke-v1.txt": "eeb8a5692b6e4824b787263ae5ec27849dd0520b97204d620f5896694ddbb0d2",
     ".agent/evidence/arena-local-mixed-teams-1280x720.png": "26b9f4f74c645ef000297e8c65cf3a3fa0998442e4b96b0184dcdcb057af3c82",
     ".agent/checkpoints/0124-local-mixed-player-bot-teams.md": "b808c513175d4623b74c4671feadea18c5d4dd18e29e2a930e0387ac2a8bb5f0",
-    "tools/capture_local_mixed_arena.gd": "63463151f16ef8db1ed2e012f151db57841ea957db522e15ec00a934256e5834"
+    "tools/capture_local_mixed_arena.gd": "63463151f16ef8db1ed2e012f151db57841ea957db522e15ec00a934256e5834",
+    ".agent/evidence/network-authoritative-arena-sim-v1.md": "316f039ca20717ae371d2ef70e49f18b6e1d8891ad823557f12acfc5ca51b30d",
+    ".agent/evidence/network-authoritative-arena-go-test-v1.txt": "54fe8a896e46ec4d74888fb875e5851919fed9ff131f032c87c95e445d0d0150",
+    ".agent/evidence/network-authoritative-arena-race-test-v1.txt": "16bd2351bbd7c0678b636e2fb99d1a2f6e79cac257ecb47679dc3fe1b053acfb",
+    ".agent/evidence/network-authoritative-arena-vet-v1.txt": "8798848f336700a7cb8a1d10616a5c74dc23c6bf4fb7fc3c90338f2828992d45",
+    ".agent/checkpoints/0125-authoritative-arena-simulation.md": "e1da38a4686846679d925aa974c2825ce2b4ba6f0192bc46eaab54a96984dac8",
+    "server/internal/simulation/arena/game.go": "8c8bf646097c88a978f12624e8e7583bd85714b50792df5b49cdac0b1cbf1835",
+    "server/internal/simulation/arena/game_test.go": "fee6b78812fa8c34a3566c36de73aa0105af13a1f327312e0f6faa92569bf200"
   },
   "active_execution": null
 }

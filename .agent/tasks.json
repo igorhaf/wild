@@ -507,7 +507,7 @@
         "tools/validate_content.py"
       ],
       "acceptance": "Replace hard-coded player/rival references with deterministic fighter/team collections and deliver a playable local 2v2 prototype with independent targeting, movement, attacks, hitboxes, team knockout and rematch coverage. This is the foundation for the full specified mode matrix, not approval of it.",
-      "evidence": ".agent/evidence/team-arena-smoke.md; .agent/evidence/local-team-sizes.md; .agent/evidence/free-for-all-smoke.md; .agent/evidence/survival-waves-smoke.md; .agent/evidence/boss-challenge-smoke.md (verified subunits; full mode matrix remains open); .agent/evidence/free-training-smoke.md (verified subunit; full mode matrix remains open); .agent/evidence/cooperative-rootback-boss.md (verified local human + AI boss subunit; full mode matrix remains open); .agent/evidence/tournament-bracket-v1.md (verified public rules/bracket engine subunit; tournament mode/UI remains open); .agent/evidence/ai-only-duel.md (verified local AI-only 1v1 subunit; teams/tournament integration remain open); .agent/evidence/tournament-flow-v1_1.md (playable local human + AI bracket; no ranked balance or multiplayer); .agent/evidence/ai-side-symmetry-telemetry.md (mirrored baseline for one base-creature pair only); .agent/evidence/ai-mirror-matrix-v1.md (12-match base-creature mirror diagnostic; one side mismatch remains); .agent/evidence/ai-mirror-divergence-trace-v1.md (diagnostic subunit only; full mode matrix remains open); .agent/evidence/ai-special-mirror-parity-v1.md (AI-only parity diagnostic subunit; full mode matrix remains open); .agent/evidence/local-mixed-player-bot-teams-v1.md (local P1/P2 + AI-support 2v2 subunit; online/arbitrary slots and full mode matrix remain open)"
+      "evidence": ".agent/evidence/team-arena-smoke.md; .agent/evidence/local-team-sizes.md; .agent/evidence/free-for-all-smoke.md; .agent/evidence/survival-waves-smoke.md; .agent/evidence/boss-challenge-smoke.md (verified subunits; full mode matrix remains open); .agent/evidence/free-training-smoke.md (verified subunit; full mode matrix remains open); .agent/evidence/cooperative-rootback-boss.md (verified local human + AI boss subunit; full mode matrix remains open); .agent/evidence/tournament-bracket-v1.md (verified public rules/bracket engine subunit; tournament mode/UI remains open); .agent/evidence/ai-only-duel.md (verified local AI-only 1v1 subunit; teams/tournament integration remain open); .agent/evidence/tournament-flow-v1_1.md (playable local human + AI bracket; no ranked balance or multiplayer); .agent/evidence/ai-side-symmetry-telemetry.md (mirrored baseline for one base-creature pair only); .agent/evidence/ai-mirror-matrix-v1.md (12-match base-creature mirror diagnostic; one side mismatch remains); .agent/evidence/ai-mirror-divergence-trace-v1.md (diagnostic subunit only; full mode matrix remains open); .agent/evidence/ai-special-mirror-parity-v1.md (AI-only parity diagnostic subunit; full mode matrix remains open); .agent/evidence/local-mixed-player-bot-teams-v1.md (local P1/P2 + AI-support 2v2 subunit; online/arbitrary slots and full mode matrix remain open); server-side arena-authority rule core now exists, but remains disconnected from local mode matrix and online transport"
     },
     {
       "id": "arena.free_for_all_eight",
@@ -2861,6 +2861,49 @@
         ".agent/checkpoints/0124-local-mixed-player-bot-teams.md"
       ],
       "verification": "PASS: team_arena_smoke covers local 1v1-to-mixed-2v2 transition, P1/P2 controls, both support agents, no single-player progression and rematch. combat_determinism_smoke repeats the mixed 90-tick replay with identical command log and final hash. OpenGL 1280x720 capture inspected. Full make test deferred due preexisting PID 273373; online arena and arbitrary slot assignment remain open."
+    },
+    {
+      "id": "network.authoritative_arena_sim_v1",
+      "status": "complete",
+      "depends_on": [
+        "network.protocol_contract_v1",
+        "arena.multifighter_modes"
+      ],
+      "files": [
+        "server/internal/simulation/arena/game.go",
+        "server/internal/simulation/arena/game_test.go",
+        "NETWORK_SPEC.md",
+        "IMPLEMENTATION.md",
+        "PROGRESS.md",
+        "RESUME.md",
+        ".agent/evidence/network-authoritative-arena-sim-v1.md",
+        ".agent/checkpoints/0125-authoritative-arena-simulation.md"
+      ],
+      "acceptance": "Implement a server-owned fixed-60-Hz offline-testable 1v1 arena combat simulation using an immutable approved roster, sequenced per-session inputs, deterministic movement/light/heavy/special/guard/dash resolution, snapshots, terminal outcomes and replay verification. Validate ownership/sequence/rate-per-tick, prevent client-provided stats, and prove deterministic replay. This engine-only slice is a dependency for a future networked client and does not claim online arena completion or GATE-09.",
+      "evidence": [
+        ".agent/evidence/network-authoritative-arena-sim-v1.md",
+        ".agent/evidence/network-authoritative-arena-go-test-v1.txt",
+        ".agent/evidence/network-authoritative-arena-race-test-v1.txt",
+        ".agent/evidence/network-authoritative-arena-vet-v1.txt",
+        ".agent/checkpoints/0125-authoritative-arena-simulation.md"
+      ],
+      "verification": "PASS: Go suite ./... -count=1, race suite ./... -count=1, and go vet ./...; tests validate roster/content parity, authority, sequence, movement, guard, attacks, special, dash, KO, timeout and deterministic replay. Engine-only; no network integration or GATE-09 claim."
+    },
+    {
+      "id": "network.authoritative_arena_protocol_v3_v1",
+      "status": "in_progress",
+      "depends_on": [
+        "network.authoritative_arena_sim_v1",
+        "network.protocol_contract_v1"
+      ],
+      "files": [
+        "server/internal/protocol/frame.go",
+        "server/internal/protocol/frame_test.go",
+        "scripts/network_protocol.gd",
+        "tests/network_protocol_smoke.gd",
+        "NETWORK_SPEC.md"
+      ],
+      "acceptance": "Define and verify a versioned AW wire contract for authoritative arena start/input/snapshot/result messages while preserving v1 lobby and v2 cooperative compatibility. Cross-check Go and Godot framing with golden vectors and validate bounded kinds/payload. This protocol-only step does not claim room/server/client integration or playable online arena."
     }
   ]
 }
