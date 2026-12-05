@@ -129,7 +129,8 @@
     "arena.ai_target_facing_after_cross_v1",
     "arena.ai_mirror_actor_schedule_trace_v1",
     "arena.ai_mirror_special_resolution_trace_v2",
-    "arena.ai_mirror_special_interrupt_order_v1"
+    "arena.ai_mirror_special_interrupt_order_v1",
+    "arena.primary_health_team_state_v1"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -147,8 +148,8 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0106-ai-mirror-special-interrupt-order.md",
-  "next_action": "Retomar arena.multifighter_modes: auditar e completar a matriz especificada de 1v1, equipes e FFA com targeting/KO/rematch determinísticos; manter GATE-05 e o Combat Lab abertos até que a matriz e o balanceamento integral tenham evidência.",
+  "last_checkpoint": "0107-primary-health-team-state.md",
+  "next_action": "Continue arena.multifighter_modes: migrate remaining primary combat state (attack phases, energy, hitstun/status/defense) toward per-combatant records with deterministic 1v1–4v4/FFA checks. Keep full mode matrix, multiplayer and GATE-08 open.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -444,7 +445,8 @@
     "AI mirror divergence trace v2: three paired matchups, two identical terminal runs",
     "AI mirror matrix v3: 12 matches, two identical complete runs; 0 unresolved",
     "make test GO=/tmp/anima-go/go/bin/go GODOT=/home/meada/.local/bin/godot — PASS exit 0 after unit 0105",
-    "AI-only special interruption order: ai_only_smoke via tools/run-godot-check.sh; three-pair mirror trace twice; full 12-match mirror matrix twice. Identical outputs; see .agent/evidence/ai-mirror-special-interrupt-order-v1.md."
+    "AI-only special interruption order: ai_only_smoke via tools/run-godot-check.sh; three-pair mirror trace twice; full 12-match mirror matrix twice. Identical outputs; see .agent/evidence/ai-mirror-special-interrupt-order-v1.md.",
+    "Primary health team-state migration: team_arena_smoke, ai_only_smoke and arena_smoke passed through tools/run-godot-check.sh (Godot 4.6.1); see .agent/evidence/primary-health-team-state-v1.md."
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -751,7 +753,10 @@
     "AI mirror trace v2 — PASS twice, byte-identical outputs; JSON SHA-256 14a383311a0c69b7a431b527e8e97c322274620f28cd1f65c71aa5737315d11e",
     "AI mirror matrix v3 — PASS twice, 12/12 complete, 0 unresolved, 3 invariant pairs, 3 side mismatches; JSON SHA-256 4df2d478b0987a5ebb5291de65f13d9fc33ca40880888c512c485f90ecbc7b08",
     "make test GO=/tmp/anima-go/go/bin/go GODOT=/home/meada/.local/bin/godot — PASS exit 0 after unit 0105",
-    "AI-only simultaneous special smoke: both mirrored Amber Beetle/Ember Fox orientations advanced both impacts before resolution, landed both specials, recorded zero mutual interruptions; log SHA-256 75fa8718c6d4de29932bcade13f8c5cdddf53f84ca730ed6b7d48bc569f4a01c."
+    "AI-only simultaneous special smoke: both mirrored Amber Beetle/Ember Fox orientations advanced both impacts before resolution, landed both specials, recorded zero mutual interruptions; log SHA-256 75fa8718c6d4de29932bcade13f8c5cdddf53f84ca730ed6b7d48bc569f4a01c.",
+    "team_arena_smoke: 1v1–4v4, FFA, survival, boss, free training, co-op boss and 2v2 team state; log SHA-256 a94cd6c7083c419d3e2ea20dcec4e79a8c9a3a34d93120827f00871d8d0ec47f.",
+    "ai_only_smoke after primary health authority migration; log SHA-256 75fa8718c6d4de29932bcade13f8c5cdddf53f84ca730ed6b7d48bc569f4a01c.",
+    "arena_smoke after primary health authority migration; log SHA-256 e11b9987f9f80eb27525a250a76cf6ebf4ca3d424a3d78c080c55d3331f0bdf9."
   ],
   "tests_failed": [
     "One earlier make test attempt stopped at audio_effects_smoke because short-lived cue players remained active at process exit; test teardown was corrected, focused smoke passed, and subsequent complete make test passed.",
@@ -1034,7 +1039,12 @@
     ".agent/evidence/ai-only-special-order-smoke-v1.txt",
     ".agent/evidence/ai-mirror-divergence-trace-v3.json",
     ".agent/evidence/ai-mirror-matrix-v4.json",
-    ".agent/checkpoints/0106-ai-mirror-special-interrupt-order.md"
+    ".agent/checkpoints/0106-ai-mirror-special-interrupt-order.md",
+    ".agent/evidence/primary-health-team-state-v1.md",
+    ".agent/evidence/primary-health-team-smoke-v1.txt",
+    ".agent/evidence/primary-health-ai-only-smoke-v1.txt",
+    ".agent/evidence/primary-health-arena-smoke-v1.txt",
+    ".agent/checkpoints/0107-primary-health-team-state.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -1146,8 +1156,8 @@
     ".agent/evidence/arena-boss-crowned-rootback-phase-1-1280x720.png": "e99e99bb0e97d4d08f83591fa69b7638741dbbb41d7e222ff3e567c5792d3aca",
     ".agent/evidence/arena-free-training-1280x720.png": "0d09a84770ae3ece1336598b9c9a9d1eb4b7645f47233f9d2dffc7997649e98b",
     ".agent/evidence/arena-coop-boss-1280x720.png": "35b51b97934f4cdf844418ceb3feedfd67957956478134c116411a05e24748d3",
-    "scripts/arena.gd": "eeece89302d696a63ce15824432f66ed52938a13a71958c5d800fa8750539dae",
-    "tests/team_arena_smoke.gd": "225ee33217a3393cc03a87bf6e765da0e5ee217697ca4265cd89ea1c5714c317",
+    "scripts/arena.gd": "251f2ada69c868018097ecf4a5757722ee869e501b6de2a699fd1e793acc81e2",
+    "tests/team_arena_smoke.gd": "7db6044888646fba2b5ae62b3a7213c4023bbccc171b56751491dbd9edfad499",
     ".agent/evidence/cooperative-rootback-boss.md": "573184d7c13c02f4ff9bf09401ae5a75712b0f0ae16bcc53cf8e5f312c3ea2d5",
     "content/tournament_rules.json": "03db558c179896f884250b557f63127c48636ec07c7408c50d8693292a130af4",
     "scripts/tournament_bracket.gd": "e1834a2dad367e88611c90de4e7717ec0c2ec52e19eb9452067d1ad0155675a0",
@@ -1176,10 +1186,10 @@
     ".agent/evidence/ai-style-matrix-v1.json": "e6ac3f28e9e5d25de4a4997fa203fd038cc4a6dbe9fd4649b484b44963bfede3",
     ".agent/evidence/ai-style-matrix-v1.md": "22acc037857453c88f0ec3aedb52fef091870f8377639cc88056c218197e50b6",
     ".agent/checkpoints/0024-combat-agent-styles.md": "39fa8f5c6d7ef7e711f468a0ec5a9cbb8923bf6b91c9a83c33ae423bb679790b",
-    "IMPLEMENTATION.md": "376a90de79a38814a70267087e42f472cdcab8034374f76d6d71f6db6f5d178b",
-    "PROGRESS.md": "c17906215044f00ce90b6bc87b1b867cbf21228dcf69232460aec93a270b988d",
-    "RESUME.md": "13608c5d7633464e58848fa315380338b198deaed7f4de78e89854b94120eb7a",
-    ".agent/tasks.json": "0a4b72b3e889e25f255a86a248dcc02401f0585e13d05cc94322b59967de913b",
+    "IMPLEMENTATION.md": "22e5d0100c515a189f4e79b115149bd627bcebf34e77067f7dfb3bfbb72df9a6",
+    "PROGRESS.md": "436aee691390d8645db6161ddabc79cab8b5b26e0c704a55b85703d91f70d2c4",
+    "RESUME.md": "1211f6b22086bae9cd90aed28645fa42e05281ac7dc28cc2e7c9d88eacfa654d",
+    ".agent/tasks.json": "0edbd9ab1df3f3a0bd206b2a3b14d5fa7491b1a03a1491024c9727ef9de1d502",
     ".agent/checkpoints/0025-combat-agent-styles-v2.md": "06b349a0a5d0709a28a8760b5073629ae8e2a9a92db8cd31b50a79f4df8c907c",
     ".agent/logs/ai-style-matrix.log": "27cb291b0dafa16f263a9d374a517c9c36f0b8765a33276a057cace064a921e7",
     ".agent/checkpoints/0026-combat-agent-class-element-lab.md": "38a8a50a08439edff38b8918993c7dba8646ecdab5cd94e30401dc7807645d01",
@@ -1352,7 +1362,7 @@
     ".agent/evidence/rpg-battle-balance-v4.json": "85a33015a5a82dd759e59a1c03f1d8887b3954214b0227c2a2902d5c608d9b7a",
     "tools/trace_ai_mirror_divergence.gd": "25073fc2f207d91fcde415520a95e4e30586065a89e31a9d664c166cb13801c6"
   },
-  "last_implementation_commit": "e8817a9",
+  "last_implementation_commit": "9dfb30c",
   "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",
   "artifact_hashes": {
     "content/competitive_trial_rules.json": "9d92e13ce765109330a5d3742e8d47e14a5918964e8773df66c6a319cdf06a60",
@@ -1664,7 +1674,12 @@
     ".agent/evidence/ai-only-special-order-smoke-v1.txt": "75fa8718c6d4de29932bcade13f8c5cdddf53f84ca730ed6b7d48bc569f4a01c",
     ".agent/evidence/ai-mirror-divergence-trace-v3.json": "a77f5ecbaeab89f0f4d3988785def758ba8ced64ffe0719fb221599934a8fee3",
     ".agent/evidence/ai-mirror-matrix-v4.json": "e1ced04516e4d9d758241b84a7402f25df59c6b0ef2c2d0bf880e1d62fb8835f",
-    ".agent/checkpoints/0106-ai-mirror-special-interrupt-order.md": "800431585caa37e07a792fd2a93738f3b8ba75a39f7f47bd320eadee68fd1b4b"
+    ".agent/checkpoints/0106-ai-mirror-special-interrupt-order.md": "800431585caa37e07a792fd2a93738f3b8ba75a39f7f47bd320eadee68fd1b4b",
+    ".agent/evidence/primary-health-team-state-v1.md": "14cb06c493a2234ef388ae3b8c90823e2f6c12e982ce37d9d1332eb5597d708d",
+    ".agent/evidence/primary-health-team-smoke-v1.txt": "a94cd6c7083c419d3e2ea20dcec4e79a8c9a3a34d93120827f00871d8d0ec47f",
+    ".agent/evidence/primary-health-ai-only-smoke-v1.txt": "75fa8718c6d4de29932bcade13f8c5cdddf53f84ca730ed6b7d48bc569f4a01c",
+    ".agent/evidence/primary-health-arena-smoke-v1.txt": "e11b9987f9f80eb27525a250a76cf6ebf4ca3d424a3d78c080c55d3331f0bdf9",
+    ".agent/checkpoints/0107-primary-health-team-state.md": "2271770e33288226870065bdcf7401fd5117952eb34cc67280d181c635128795"
   },
   "active_execution": null
 }

@@ -2427,6 +2427,26 @@
         ".agent/checkpoints/0106-ai-mirror-special-interrupt-order.md"
       ],
       "verification": "PASS: ai_only_smoke through tools/run-godot-check.sh; trace of three pairs twice, identical output (JSON SHA-256 a77f5ecbaeab89f0f4d3988785def758ba8ced64ffe0719fb221599934a8fee3); full 12-match mirror matrix twice, identical output (JSON SHA-256 e1ced04516e4d9d758241b84a7402f25df59c6b0ef2c2d0bf880e1d62fb8835f; 12/12, 0 unresolved, 3 invariant and 3 Red/Red). make test was not run because preexisting Godot balance/network processes remained active; no GATE-05 or balance claim."
+    },
+    {
+      "id": "arena.primary_health_team_state_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.multifighter_modes"
+      ],
+      "files": [
+        "scripts/arena.gd",
+        "tests/team_arena_smoke.gd"
+      ],
+      "acceptance": "Make each primary fighter’s combatant record the authoritative source of health while preserving existing player_hp/rival_hp access as compatibility properties. Remove node-identity branching from generic combatant health reads and verify getter/setter synchronization plus team knockout/rematch behavior. This is an architectural subunit only; retain all arena mode and gate requirements.",
+      "evidence": [
+        ".agent/evidence/primary-health-team-state-v1.md",
+        ".agent/evidence/primary-health-team-smoke-v1.txt",
+        ".agent/evidence/primary-health-ai-only-smoke-v1.txt",
+        ".agent/evidence/primary-health-arena-smoke-v1.txt",
+        ".agent/checkpoints/0107-primary-health-team-state.md"
+      ],
+      "verification": "PASS: team_arena_smoke (1v1–4v4, FFA, survival, boss, free training, coop and 2v2), ai_only_smoke and arena_smoke all passed through tools/run-godot-check.sh on Godot 4.6.1; focused logs preserved. make test integral was not run due preexisting Godot RPG-balance and network-client processes; no GATE-08 claim."
     }
   ]
 }
