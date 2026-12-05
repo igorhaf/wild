@@ -412,3 +412,9 @@ A execução AI-only de 100.224 jogos continua válida como baseline de sua pró
 - Matriz de 792 partidas nos quatro tamanhos, três campos e quatro espécies: 0 timeout/empate; 50.113 ações; 2.947 nocautes; média 17,4 rodadas. Taxa Azul por tamanho entre 48,48% e 51,01%. Duas execuções deram digest `85a33015a5a82dd759e59a1c03f1d8887b3954214b0227c2a2902d5c608d9b7a`.
 - Resultados por espécie variam entre políticas e pareamentos, e três heurísticas fixas não representam jogo humano. Nenhum atributo foi alterado; evidência insuficiente para calibrar equilíbrio global. Consulte `.agent/evidence/rpg-ai-policy-balance-v1.md`, relatório `.agent/evidence/rpg-battle-balance-v4.json` e checkpoint `0091-rpg-ai-policy-balance-matrix.md`.
 - `rpg_battle_balance_smoke`, `rpg_battle_smoke` (paridade de hash normal/rápido) e `make test` passaram. GATE-10 permanece parcial.
+
+## Menu: créditos e apoio local
+
+- O menu abre créditos com a versão real do Godot e proveniência do conteúdo do repositório; “Support the project” salva notas de feedback sob `user://community/feedback/`, sem conexão externa.
+- `main_menu_smoke` valida painel, fechamento por Escape e gravação/leitura do texto; `make test` e captura 1280×720 passaram. Evidência `.agent/evidence/menu-credits-support-v1.md`, imagem `.agent/evidence/main-menu-credits-support-1280x720.png`, checkpoint `0092-menu-credits-support.md`.
+- Esta unidade não encerra a seção 34: continuar/novo mundo, arena competitiva, laboratório e multiplayer/servidores comunitários permanecem pendentes.

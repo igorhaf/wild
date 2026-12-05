@@ -13,10 +13,28 @@ func _run() -> void:
 	await process_frame
 	assert(audio._current_music_path.ends_with("music_menu_theme.wav"), "main menu should select its own title theme")
 	assert(audio._current_ambience_path.is_empty(), "main menu should not retain exploration ambience")
-	for action in ["explore", "arena", "rpg", "race", "minigames", "collection", "audio", "quit"]:
+	for action in ["explore", "arena", "rpg", "race", "minigames", "collection", "credits", "support", "audio", "quit"]:
 		assert(menu.buttons.has(action), "main menu action should be available: %s" % action)
 	assert(menu.get_node("CreatureShowcase").find_children("*", "TextureRect", true, false).size() == 4, "showcase should contain all four animal portraits")
 	assert(menu.buttons.collection.position.y + menu.buttons.collection.size.y <= 360.0, "collection entry should fit inside the virtual viewport: %s + %s" % [menu.buttons.collection.position, menu.buttons.collection.size])
+	menu.buttons.credits.pressed.emit()
+	await process_frame
+	assert(menu.info_overlay != null and menu.info_overlay.find_child("CreditsDetails", true, false) != null, "credits should open a populated project attribution panel")
+	assert(menu.info_overlay.find_child("CreditsDetails", true, false).text.contains("Godot Engine 4.6.1"), "credits should report the engine version actually used")
+	_send_key(menu, KEY_ESCAPE)
+	await process_frame
+	assert(menu.info_overlay == null, "Escape should close the credits panel")
+	menu.buttons.support.pressed.emit()
+	await process_frame
+	assert(menu.info_overlay != null and menu.buttons.support_input != null, "support should open a working local feedback form")
+	menu.buttons.support_input.text = "Please add more forest creatures."
+	menu.buttons.support_save.pressed.emit()
+	assert(not menu.last_feedback_path.is_empty() and FileAccess.file_exists(menu.last_feedback_path), "support action should persist feedback locally")
+	var saved_feedback := FileAccess.get_file_as_string(menu.last_feedback_path)
+	assert(saved_feedback.contains("Please add more forest creatures."), "saved support feedback should retain the entered message")
+	menu.buttons.support_close.pressed.emit()
+	await process_frame
+	assert(menu.info_overlay == null, "support panel should close without replacing the menu")
 
 	menu.buttons.explore.pressed.emit()
 	await _wait_for_scene()
@@ -89,7 +107,7 @@ func _run() -> void:
 	assert(audio._panel != null and audio._panel.visible, "audio settings action should open the existing settings panel")
 	audio.toggle_panel()
 	assert(not audio._panel.visible, "audio settings panel should close independently")
-	print("main_menu_smoke: PASS (title music, exploration, arena, tactical RPG entry, race, all twelve hub routes, collection progression/selection, returns and audio settings)")
+	print("main_menu_smoke: PASS (title music, exploration, arena, tactical RPG, race, twelve minigames, collection, credits, local feedback support, returns and audio settings)")
 	quit(0)
 
 

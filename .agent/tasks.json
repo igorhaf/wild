@@ -2076,6 +2076,24 @@
         ".agent/evidence/rpg-battle-balance-v4.json",
         ".agent/checkpoints/0091-rpg-ai-policy-balance-matrix.md"
       ]
+    },
+    {
+      "id": "phase1.credits_support_routes_v1",
+      "status": "complete",
+      "depends_on": [
+        "phase1.main_menu_entry_v1"
+      ],
+      "files": [
+        "scripts/main_menu.gd",
+        "tests/main_menu_smoke.gd",
+        "scenes/main_menu.tscn"
+      ],
+      "acceptance": "Add working, accessible credits and project-support destinations to the 2D main menu. Credits must identify real project contributions/tools without fabricated claims. Support must offer a useful local action and persist feedback without requiring an external service. Smoke-test open/close and persistence; preserve other menu routes.",
+      "evidence": [
+        ".agent/evidence/menu-credits-support-v1.md",
+        ".agent/evidence/main-menu-credits-support-1280x720.png",
+        ".agent/checkpoints/0092-menu-credits-support.md"
+      ]
     }
   ]
 }

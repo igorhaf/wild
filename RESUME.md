@@ -19,6 +19,11 @@
 - As taxas de espécie mudam com política/oponente; não calibrar atributos a partir desta matriz determinística pequena. Evidência `.agent/evidence/rpg-ai-policy-balance-v1.md`, relatório `.agent/evidence/rpg-battle-balance-v4.json`.
 - `rpg_battle_balance_smoke`, `rpg_battle_smoke` e `make test` passaram. GATE-10 continua parcial; progresso do RPG não aprova balanceamento global.
 
+## Continuidade do menu
+
+- Checkpoint 0092 (`phase1.credits_support_routes_v1`) adicionou créditos verificáveis e formulário que salva feedback localmente. Smoke e suíte completa passaram; captura `.agent/evidence/main-menu-credits-support-1280x720.png` revisada.
+- `phase1.main_menu_full_access` segue em progresso. Próxima tarefa: implementar “Continuar” e “Novo mundo” com perfil/mundo reais, depois completar arena competitiva, laboratório, multiplayer e servidores comunitários. Não expor opções sem sistema funcional.
+
 ## Unidade mais recente
 
 - `0064-flag-capture-minigame.md`: modo local 2×2 com captura/retorno de bandeiras, IA runner/defender, dash, três pontos, recorde, replay, recompensas idempotentes e sons originais. Smoke focal, fluxo das oito cenas e `make test` passaram; evidência `.agent/evidence/flag-capture-minigame-v1.md`.
@@ -38,7 +43,7 @@
 ## Próximas ações
 
 1. Planejar uma validação adicional de equilíbrio com política/oponente mais representativos e mais amostras antes de calibrar atributos; nunca tratar Wilson descritivo como inferência.
-2. Retomar `phase1.main_menu_full_access` e destinos funcionais faltantes da seção 34, mais as demais fases/gates obrigatórios.
+2. Continuar `phase1.main_menu_full_access` a partir de “Continuar”/“Novo mundo”, depois concluir os demais destinos funcionais da seção 34 e as outras fases/gates obrigatórios.
 3. Prosseguir pelas unidades e pacotes integrais dos 21 gates em `ROADMAP.md` e `ACCEPTANCE_CRITERIA.md`, sem reduzir escopo.
 
 Preservar o arquivo preexistente `goal` e o manifesto mutável do laboratório; não os incluir no Git. Não publicar nem distribuir externamente.

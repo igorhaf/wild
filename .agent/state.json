@@ -114,7 +114,8 @@
     "rpg.battle_balance_audit_v1",
     "rpg.battle_tiebreak_side_fairness_v1",
     "rpg.species_balance_model_v1",
-    "rpg.ai_policy_balance_matrix_v1"
+    "rpg.ai_policy_balance_matrix_v1",
+    "phase1.credits_support_routes_v1"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -132,8 +133,8 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0091-rpg-ai-policy-balance-matrix.md",
-  "next_action": "Continue phase1.main_menu_full_access by wiring the remaining specification-required destinations to complete systems; maintain gate evidence and keep GATE-10 partial until all RPG acceptance criteria are independently verified.",
+  "last_checkpoint": "0092-menu-credits-support.md",
+  "next_action": "Implement Continue and New World with actual profile/world semantics, then build the remaining section 34 destinations without exposing inactive placeholders.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -664,10 +665,14 @@
     "rpg_battle_balance_smoke: three deterministic policies, mirrored self/cross schedules, per-policy/species/team-size/environment strata, terminal matches and exact repeated report hash",
     "rpg_battle_smoke: normal and benchmark-fast execution produce identical terminal state hashes",
     "RPG full balance matrix repeated twice: 792/792 complete, zero timeouts/draws, exact report SHA-256 85a33015a5a82dd759e59a1c03f1d8887b3954214b0227c2a2902d5c608d9b7a",
-    "make test: Godot import; all arena, RPG, menu, exploration and minigame smoke suites; asset, audio and content validators; AI benchmark unit tests"
+    "make test: Godot import; all arena, RPG, menu, exploration and minigame smoke suites; asset, audio and content validators; AI benchmark unit tests",
+    "main_menu_smoke: credits panel, Escape close, local feedback persistence/content, all existing exploration/arena/RPG/race/minigame/collection/audio routes",
+    "Godot OpenGL main-menu capture at 1280x720 for credits/support integration, visually reviewed",
+    "make test after credits and local support integration: Godot import, gameplay/RPG/menu/minigame smokes, asset/audio/content validators and benchmark unit tests"
   ],
   "tests_failed": [
-    "One earlier make test attempt stopped at audio_effects_smoke because short-lived cue players remained active at process exit; test teardown was corrected, focused smoke passed, and subsequent complete make test passed."
+    "One earlier make test attempt stopped at audio_effects_smoke because short-lived cue players remained active at process exit; test teardown was corrected, focused smoke passed, and subsequent complete make test passed.",
+    "Initial main_menu_smoke attempt found a GDScript indentation parse error in the new credits/support match branches; indentation was corrected and the smoke and full make test passed."
   ],
   "evidence": [
     ".agent/evidence/arena-smoke-test.md",
@@ -894,7 +899,10 @@
     ".agent/evidence/rpg-battle-balance-v3.json",
     ".agent/evidence/rpg-ai-policy-balance-v1.md",
     ".agent/evidence/rpg-battle-balance-v4.json",
-    ".agent/checkpoints/0091-rpg-ai-policy-balance-matrix.md"
+    ".agent/checkpoints/0091-rpg-ai-policy-balance-matrix.md",
+    ".agent/evidence/menu-credits-support-v1.md",
+    ".agent/evidence/main-menu-credits-support-1280x720.png",
+    ".agent/checkpoints/0092-menu-credits-support.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -944,7 +952,8 @@
     "GATE-14 está 10/12; faltam Arena de Expulsão de Adversários e Expedição Cooperativa Temporizada.",
     "Benchmark de 100.224 partidas é uma baseline de hashes anteriores à integração da sobrevivência; uma execução nova e versionada é necessária para aceitar a versão atual.",
     "Seção 34 UX ainda parcial: menu não possui destinos funcionais de novo mundo, arena competitiva, RPG estratégico, hub de minigames, coleção, laboratório, multiplayer, servidores comunitários, créditos e apoio; sistemas ausentes não são representados por placeholders.",
-    "The 792-match RPG policy matrix is a deterministic heuristic diagnostic with small cross-policy samples; species win rates vary by policy/pairing and no global RPG balance or GATE-10 acceptance is established."
+    "The 792-match RPG policy matrix is a deterministic heuristic diagnostic with small cross-policy samples; species win rates vary by policy/pairing and no global RPG balance or GATE-10 acceptance is established.",
+    "The main menu still does not expose several section 34 destinations: Continue/New World, competitive arena, laboratory, multiplayer and community servers. The local support form saves feedback only on this device."
   ],
   "blockers": [],
   "content_version": "0.1.0",
@@ -1400,9 +1409,9 @@
     ".agent/checkpoints/0069-gate14-minigames-verified.md": "5aa61046eec04352e16722b49165ae6bfc508f235d713321db10affeb1ccceb5",
     ".agent/evidence/audio-catalog-audit-v1.md": "22cf75c1ee4837a254d7973db3a097ef9ec2c990057ef44aafe5c5211885b205",
     ".agent/checkpoints/0070-audio-catalog-audit.md": "3682550278edaa77ea15a4077783b210ac02c97620c34ee31b48109dd448953f",
-    "scripts/main_menu.gd": "f05e821e77cc000814a50d7a5d4ef3aa460aa1f0951e4f161ad1bca308ab8b83",
+    "scripts/main_menu.gd": "322117b210731da665a0f0de929d5a7c29548d9f313ca709cdab6c51c2f6984a",
     "scripts/minigames_hub.gd": "dd1a75aacf5a449b997ddc1b3159ebb7421bfdbb707118e5ae41400289fed34d",
-    "tests/main_menu_smoke.gd": "e801160ec9124c0cd764c8a6d30c4c9b1b21548666a9648d194e7d6d880eb8ca",
+    "tests/main_menu_smoke.gd": "e0032d1ccd64420ba4639767931c9cc3fcbd9817f93887ecb18f810165786324",
     "scenes/minigames_hub.tscn": "311ab583c634cc05f38457510f3997964c4b791958d61094923f3213257a130e",
     "project.godot": "7fd4a2afd35db38c177b3315da4ef9483ced8f36052e4b2252057c02c5b47d31",
     ".agent/evidence/main-menu-1280x720.png": "48a4339d256d530581630609f58bcd4bdce70cc46c55103b334302bdf9905224",
@@ -1466,7 +1475,10 @@
     ".agent/logs/rpg-fighter-profiles-make-test.log": "61d71cd5e92e6c723492a2a40a1764cfbf2f647189d95f70c8dbf5a8f2c69aa6",
     ".agent/evidence/rpg-battle-balance-v4.json": "8745d1ddb50095227adceca02f38d0a5a6da20177c6f07dabf31feebb53f64e4",
     ".agent/evidence/rpg-ai-policy-balance-v1.md": "8367043f6f31caa16897c7c5a0d792b2aa34b3e0dc15613f84b6a3c4d813253c",
-    ".agent/checkpoints/0091-rpg-ai-policy-balance-matrix.md": "77f0b0222cd9e6f15e459631700cb53b92be401d15d48f80899d106b28771943"
+    ".agent/checkpoints/0091-rpg-ai-policy-balance-matrix.md": "77f0b0222cd9e6f15e459631700cb53b92be401d15d48f80899d106b28771943",
+    ".agent/evidence/menu-credits-support-v1.md": "aca02719075491cd7693df30fe16d6023550295bc33c8a8e20b4dc158303da9f",
+    ".agent/evidence/main-menu-credits-support-1280x720.png": "d503799f74b6fc8e4c4814cbce1dc3b6a1a206b7de61263bc6a187ce0dca8190",
+    ".agent/checkpoints/0092-menu-credits-support.md": "963ea04d22b73bd549a77b43d6b419ca0adb33839d6024e0a31d1c76b748dfea"
   },
   "active_execution": null
 }
