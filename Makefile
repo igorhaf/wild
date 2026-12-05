@@ -2,7 +2,7 @@ GODOT ?= godot
 PYTHON ?= python3
 GO ?= go
 
-.PHONY: run run-network-coop-lab import test package-local-servers network-protocol-smoke network-lobby-smoke network-coop-lab-smoke network-resilience-smoke local-lobby-server-smoke capture-rpg-battle-ui benchmark-rpg-balance benchmark-mirror benchmark-styles benchmark-combat-smoke benchmark-combat-100k analyze-competitive-sources trace-team-target regenerate-art regenerate-audio regenerate-evolution-art regenerate-background regenerate-content verify-assets verify-audio-runtime
+.PHONY: run run-network-coop-lab import test package-local-servers network-protocol-smoke network-lobby-smoke network-coop-lab-smoke network-resilience-smoke network-session-rate-limit-smoke local-lobby-server-smoke capture-rpg-battle-ui benchmark-rpg-balance benchmark-mirror benchmark-styles benchmark-combat-smoke benchmark-combat-100k analyze-competitive-sources trace-team-target regenerate-art regenerate-audio regenerate-evolution-art regenerate-background regenerate-content verify-assets verify-audio-runtime
 
 run:
 	$(GODOT) --path .
@@ -75,6 +75,9 @@ network-lobby-smoke:
 
 network-resilience-smoke:
 	cd server && $(GO) test -count=10 -run TestCooperativeFaultScheduleAndReconnectRejectsReplayedSequence ./internal/lobby
+
+network-session-rate-limit-smoke:
+	cd server && $(GO) test -count=10 -run 'Test(SessionMessageTokenBucketBurstRefillAndIsolation|OverLimitSessionGetsErrorThenCloses)$$' ./internal/lobby
 
 network-coop-lab-smoke:
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/network-coop-lab-smoke.log --headless --path . --script res://tests/network_coop_lab_smoke.gd

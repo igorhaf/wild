@@ -21,4 +21,4 @@
 
 ## Limites
 
-O relay atrasa mensagens WebSocket no loopback; a omissão representa input de jogador ausente, não perda de pacote IP. Não foram medidos RTT real, NAT ou tráfego aberto. O escopo não fornece autenticação de conta, TLS, rate limit, retomada de partida ativa, persistência ou confiança competitiva. GATE-07 continua parcial. `make test` integral não foi repetido após esta unidade.
+O relay atrasa mensagens WebSocket no loopback; a omissão representa input de jogador ausente, não perda de pacote IP. Não foram medidos RTT real, NAT ou tráfego aberto. O escopo não fornece autenticação de conta, TLS, retomada de partida ativa, persistência ou confiança competitiva. GATE-07 continua parcial. Validação posterior: `make test` integral passou depois da unidade 0102 no estado combinado.

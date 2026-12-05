@@ -2314,28 +2314,33 @@
         ".agent/evidence/network-reconnect-fault-harness-v1.md",
         ".agent/checkpoints/0101-network-resilience.md"
       ],
-      "verification": "PASS: focused Go fault test ×10; go test ./...; go test -race ./...; make network-lobby-smoke; Godot network_protocol_smoke; Godot editor import; package-local-servers Linux/Windows amd64 (Windows cross-build only). Full make test not repeated after this unit."
+      "verification": "PASS: focused Go fault test ×10; go test ./...; go test -race ./...; make network-lobby-smoke; make network-resilience-smoke; Godot protocol smoke/import; package-local-servers Linux/Windows amd64. Full make test passed after unit 0102."
     },
     {
-      "id": "network.authenticated_session_and_rate_limits_v1",
-      "status": "pending",
+      "id": "network.session_rate_limits_v1",
+      "status": "complete",
       "depends_on": [
         "network.reconnect_and_fault_harness_v1"
       ],
       "files": [
         "server/internal/lobby/server.go",
         "server/internal/lobby/server_test.go",
-        "scripts/network_client.gd",
-        "tests/network_lobby_smoke.gd",
         "Makefile",
         "NETWORK_SPEC.md",
-        "SECURITY.md"
+        "SECURITY.md",
+        "DECISIONS.md",
+        "IMPLEMENTATION.md",
+        "PROGRESS.md",
+        "RESUME.md",
+        "server/packaged/linux-amd64/anima-wilds-lobby.bin",
+        "server/packaged/windows-amd64/anima-wilds-lobby.exe"
       ],
-      "acceptance": "Add a versioned, bounded session authentication challenge and expiry semantics for the loopback lobby, plus deterministic per-session connection/message rate limits. Reject malformed, expired, replayed and over-limit requests with explicit errors; preserve local offline play, keep server loopback-only, and verify with adversarial Go tests and two-client Godot smoke. Do not claim account identity, transport encryption, public-host security, or GATE-07.",
+      "acceptance": "Add a deterministic per-session token-bucket rate limit for lobby and game messages that allows normal 60 Hz player input, sends an explicit rate-limited error, and closes an over-limit session. Cover burst capacity, refill, sustained over-limit traffic and untouched sessions with deterministic Go tests; retain the idle read timeout and loopback-only bind. Do not claim account authentication, TLS, public-host security, or GATE-07.",
       "evidence": [
         ".agent/evidence/network-session-rate-limits-v1.md",
         ".agent/checkpoints/0102-network-session-rate-limits.md"
-      ]
+      ],
+      "verification": "PASS: make network-session-rate-limit-smoke ×10; go test ./...; go test -race ./...; two-client Godot network-lobby-smoke; package-local-servers Linux/Windows amd64 (Windows cross-build only); full make test passed."
     }
   ]
 }

@@ -10,7 +10,7 @@ Todos os inteiros usam ordem de rede (big-endian). Cada mensagem é um frame com
 | --- | ---: | --- | --- |
 | 0 | 2 | Magic | ASCII `AW` (`0x41 0x57`) |
 | 2 | 1 | Version | `1` (controle) ou `2` (recorte cooperativo); outras versões são rejeitadas |
-| 3 | 1 | Kind | V1: `1..7`; V2: `1..11`; cada versão valida seus próprios IDs |
+| 3 | 1 | Kind | V1: `1..7`; V2: `1..12`; cada versão valida seus próprios IDs |
 | 4 | 4 | Sequence | uint32 diferente de zero, atribuído pela sessão |
 | 8 | 2 | Payload length | uint16; exatamente igual aos bytes restantes e no máximo 1024 |
 | 10 | 0..1024 | Payload | JSON UTF-8 validado pelo schema da mensagem após o framing |
@@ -35,6 +35,7 @@ V2 conserva o cabeçalho e o teto de payload, mas amplia os kinds do primeiro re
 | 9 `Input` | jogador → servidor | `{"input_id":1,"action":"north"}`; ações aceitas: `north`, `south`, `east`, `west`, `wait`. Um comando pendente por jogador/tick; ID deve avançar em uma unidade. |
 | 10 `Snapshot` | servidor → participantes | regra, seed hexadecimal, tick, status, posições/coletas, sementes restantes, IDs de input confirmados e SHA-256 de estado canônico. Gerado a cada 6 ticks (10 Hz). |
 | 11 `Result` | servidor → participantes | versão de regras, seed, tick terminal, outcome (`success`, `timeout`, `aborted`) e hash final. Não concede XP ou moedas. |
+| 12 `ResumeResult` | cliente → servidor | `{"room_id":"…","reconnect_token":"32-hex-chars"}`; só recupera uma vez o resultado terminal de aborto enquanto a sala existir em memória. Não retoma jogo ativo. |
 
 Regras `coop-seed-grove-v1`: tabuleiro aberto 8×8, dois animais nas posições opostas, quatro sementes coletáveis criadas por xorshift64 explícito com seed que o servidor sorteia. Cada comando aceito é aplicado pela ordem fixa de slot 0/1 no próximo tick de simulação de 60 Hz. Vitória exige todas as sementes coletadas e pelo menos um comando de cada jogador; 90 s resulta em timeout; desconexão aborta. O log de comandos é suficiente para reconstruir o estado/hash em `cooperative.Replay`.
 
@@ -48,7 +49,7 @@ Frames inválidos (magic/cabeçalho/trailing bytes), versões e tipos não supor
 
 `server/cmd/lobby` expõe `GET /healthz` e `GET /ws`. Por padrão escolhe uma porta TCP livre e liga somente a `127.0.0.1`; `Listen` rejeita endereço wildcard e qualquer IP não-loopback. A integração Godot aceita somente `ws://127.0.0.1`, `ws://localhost` ou `ws://[::1]`.
 
-Limites atuais: 32 conexões simultâneas, 64 salas voláteis, exatamente 2 sessões na partida cooperativa (limite geral de sala segue 8), frames WebSocket de até 1034 bytes, timeout de leitura de 30 segundos e timeout de escrita de 5 segundos. IDs são incrementados por instância (`room-000001`); salas sem membros são removidas. O recorte de partida é uma prova de consistência local, sem menu, matchmaking, endereço remoto, persistência ou identidade durável.
+Limites atuais: 32 conexões simultâneas, 64 salas voláteis, exatamente 2 sessões na partida cooperativa (limite geral de sala segue 8), frames WebSocket de até 1034 bytes, timeout de leitura ociosa de 30 segundos e timeout de escrita de 5 segundos. Depois do Hello, cada sessão tem token bucket de 180 mensagens de burst e reposição de 120 mensagens/segundo. Exceder o limite retorna `Error(rate_limited)` e encerra a sessão. A cota cobre inputs normais de até 60 Hz e é independente por conexão. Testes determinísticos cobrem burst, refill, isolamento de sessão e retorno/fechamento de excesso. IDs são incrementados por instância (`room-000001`); salas sem membros são removidas. O recorte de partida é uma prova de consistência local, sem menu, matchmaking, endereço remoto, persistência ou identidade durável.
 
 Foi fixada a dependência Go `github.com/coder/websocket v1.8.15` para o servidor de controle. A documentação da biblioteca apresenta API contextual de leitura/escrita e suporte a mensagens binárias; a seleção aqui serve ao protótipo loopback, não é uma medição de latência/throughput nem uma escolha para o combate [documentação e releases da biblioteca](https://github.com/coder/websocket).
 
@@ -57,7 +58,7 @@ Foi fixada a dependência Go `github.com/coder/websocket v1.8.15` para o servido
 - Offline continua sem dependência de serviço externo.
 - O limite de 1 KiB cobre o framing e payloads do recorte. Outros snapshots/modos exigem orçamento/benchmark próprios.
 - A simulação semente é autoritativa dentro deste protótipo; autoridade de arena/RPG, validação das economias e consistência do resto do jogo seguem ausentes.
-- O protótipo local não tem criptografia/TLS, identidade de conta, rate limit, persistência de partida, retomada de partida ativa nem moderação. Um token aleatório de uso único permite recuperar apenas o resultado terminal de aborto enquanto a sala permanece na memória. Seeds e resultados de teste não concedem progressão.
+- O protótipo local não tem criptografia/TLS, identidade de conta, autenticação de usuário, persistência de partida, retomada de partida ativa nem moderação. Tem rate limit técnico por sessão e token aleatório de uso único para recuperar apenas o resultado terminal de aborto enquanto a sala permanece na memória. Seeds e resultados de teste não concedem progressão.
 - Nunca aceitar progresso ou resultado competitivo do cliente como autoridade. Cada regra competitiva deve ser validada no servidor Go antes de integração online.
 - Não alterar o bind do protótipo para rede pública. Um futuro servidor exige TLS, autenticação, rate limiting, permissões, auditoria, políticas de sessão e revisão independente de segurança.
 

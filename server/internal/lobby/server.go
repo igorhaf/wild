@@ -27,6 +27,8 @@ const (
 	maxConnections = 32
 	maxRooms       = 64
 	maxRoomMembers = 8
+	messageRate    = 120.0
+	messageBurst   = 180.0
 	readTimeout    = 30 * time.Second
 	writeTimeout   = 5 * time.Second
 	snapshotEvery  = 6
@@ -70,6 +72,10 @@ type clientSession struct {
 	conn          *websocket.Conn
 	writeMu       sync.Mutex
 	writeSequence uint32
+	rateTokens    float64
+	rateBurst     float64
+	ratePerSecond float64
+	rateUpdatedAt time.Time
 }
 
 func (c *clientSession) write(version, kind byte, payload []byte) error {
@@ -86,6 +92,24 @@ func (c *clientSession) write(version, kind byte, payload []byte) error {
 	}
 	c.writeSequence++
 	return nil
+}
+
+func (c *clientSession) allowMessage(now time.Time) bool {
+	if c.rateUpdatedAt.IsZero() {
+		c.rateTokens = c.rateBurst
+		c.rateUpdatedAt = now
+	} else if now.After(c.rateUpdatedAt) {
+		c.rateTokens += now.Sub(c.rateUpdatedAt).Seconds() * c.ratePerSecond
+		if c.rateTokens > c.rateBurst {
+			c.rateTokens = c.rateBurst
+		}
+		c.rateUpdatedAt = now
+	}
+	if c.rateTokens < 1 {
+		return false
+	}
+	c.rateTokens--
+	return true
 }
 
 type delivery struct {
@@ -106,6 +130,8 @@ type Server struct {
 	shutdownRequested chan struct{}
 	shutdownOnce      sync.Once
 	seedSource        func() (uint64, error)
+	messageRate       float64
+	messageBurst      float64
 }
 
 func NewServer(shutdownToken ...string) *Server {
@@ -113,7 +139,7 @@ func NewServer(shutdownToken ...string) *Server {
 	if len(shutdownToken) > 0 {
 		token = shutdownToken[0]
 	}
-	return &Server{rooms: make(map[string]*room), sessions: make(map[string]*clientSession), shutdownToken: token, shutdownRequested: make(chan struct{}), seedSource: randomSeed}
+	return &Server{rooms: make(map[string]*room), sessions: make(map[string]*clientSession), shutdownToken: token, shutdownRequested: make(chan struct{}), seedSource: randomSeed, messageRate: messageRate, messageBurst: messageBurst}
 }
 
 func NewHandler() http.Handler { return NewServer().Handler() }
@@ -238,7 +264,7 @@ func (s *Server) serveConnection(conn *websocket.Conn) {
 	if err != nil {
 		return
 	}
-	client := &clientSession{id: sessionID, clientID: request.ClientID, conn: conn, writeSequence: 1}
+	client := &clientSession{id: sessionID, clientID: request.ClientID, conn: conn, writeSequence: 1, rateTokens: s.messageBurst, rateBurst: s.messageBurst, ratePerSecond: s.messageRate, rateUpdatedAt: time.Now()}
 	s.mu.Lock()
 	s.sessions[sessionID] = client
 	s.mu.Unlock()
@@ -261,6 +287,10 @@ func (s *Server) serveConnection(conn *websocket.Conn) {
 			return
 		}
 		expectedSequence++
+		if !client.allowMessage(time.Now()) {
+			s.writeError(client, frame.Version, "rate_limited", "session message rate exceeded")
+			return
+		}
 		s.handleMessage(client, frame)
 	}
 }

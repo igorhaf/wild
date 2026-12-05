@@ -109,6 +109,78 @@ func TestSequenceReplayClosesConnection(t *testing.T) {
 	}
 }
 
+func TestSessionMessageTokenBucketBurstRefillAndIsolation(t *testing.T) {
+	start := time.Unix(100, 0)
+	session := &clientSession{rateBurst: messageBurst, ratePerSecond: messageRate}
+	for i := 0; i < int(messageBurst); i++ {
+		if !session.allowMessage(start) {
+			t.Fatalf("initial burst was rejected at message %d", i+1)
+		}
+	}
+	if session.allowMessage(start) {
+		t.Fatal("message after the initial burst should be rate limited")
+	}
+	refill := start.Add(250 * time.Millisecond)
+	for i := 0; i < 30; i++ {
+		if !session.allowMessage(refill) {
+			t.Fatalf("refill should allow message %d of 30", i+1)
+		}
+	}
+	if session.allowMessage(refill) {
+		t.Fatal("refill must be bounded to 30 messages after 250 ms")
+	}
+
+	otherSession := &clientSession{rateBurst: messageBurst, ratePerSecond: messageRate}
+	if !otherSession.allowMessage(refill) {
+		t.Fatal("one session's rate limit must not consume another session's allowance")
+	}
+	fullRefill := start.Add(3 * time.Second)
+	for i := 0; i < int(messageBurst); i++ {
+		if !session.allowMessage(fullRefill) {
+			t.Fatalf("token bucket should refill to its burst cap, failed at message %d", i+1)
+		}
+	}
+	if session.allowMessage(fullRefill) {
+		t.Fatal("full refill must remain capped at the configured burst")
+	}
+}
+
+func TestOverLimitSessionGetsErrorThenCloses(t *testing.T) {
+	gameServer := NewServer()
+	gameServer.messageBurst = 2
+	gameServer.messageRate = 0
+	httpServer := httptest.NewServer(gameServer.Handler())
+	t.Cleanup(httpServer.Close)
+	url := "ws" + strings.TrimPrefix(httpServer.URL, "http") + "/ws"
+	conn := dialAndHello(t, url, "rate-limited-client")
+	defer conn.CloseNow()
+	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
+	defer cancel()
+	for sequence := uint32(2); sequence <= 4; sequence++ {
+		payload, _ := json.Marshal(map[string]string{"nonce": "rate-limit-smoke"})
+		frame, err := (protocol.Frame{Version: protocol.Version, Kind: 7, Sequence: sequence, Payload: payload}).MarshalBinary()
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := conn.Write(ctx, websocket.MessageBinary, frame); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for sequence := 0; sequence < 2; sequence++ {
+		response := readFrame(t, conn)
+		if response.Kind != 7 {
+			t.Fatalf("messages within the burst should receive Pong, got %+v", response)
+		}
+	}
+	limited := readFrame(t, conn)
+	if limited.Kind != 6 || !strings.Contains(string(limited.Payload), `"code":"rate_limited"`) {
+		t.Fatalf("over-limit traffic should receive explicit Error(rate_limited), got %+v", limited)
+	}
+	if _, _, err := conn.Read(ctx); err == nil {
+		t.Fatal("an over-limit session should close after reporting the error")
+	}
+}
+
 func TestListenAllowsLoopbackAndRejectsWildcard(t *testing.T) {
 	listener, err := Listen("127.0.0.1:0")
 	if err != nil {

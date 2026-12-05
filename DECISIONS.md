@@ -89,3 +89,12 @@ Para o trial local, um amuleto selecionável e a faixa de nível da criatura sel
 - Decisão: introduzir atraso/jitter por sequência no proxy do teste, omitir inputs no nível do jogador em tick escolhido, desligar abruptamente um socket e exigir `Result(aborted)` com hash terminal. Cada slot recebe token aleatório de uso único no `Start`; uma nova conexão pode recuperar apenas o resultado terminal enquanto a sala persiste. Sequência duplicada encerra a conexão e replay do token consumido é rejeitado. A recuperação funcional também inicia sala nova com snapshot inicial igual nas duas pontas. Fixar seed/hash e repetir dez vezes.
 - Limites: não simula perda IP real, variação de RTT física, NAT ou retomada de partida ativa/sessão original. Um benchmark posterior deve usar emulador de rede/ambiente real antes de alegar adequação do transporte à competição.
 - Evidência: `.agent/evidence/network-reconnect-fault-harness-v1.md`.
+
+## ADR-005 — orçamento de mensagens por sessão no protótipo local
+
+- Data: 2026-12-05.
+- Estado: aceito para loopback; não é defesa suficiente para um servidor público.
+- Contexto: cada socket aceitava mensagens indefinidamente, embora já houvesse limite de conexões, frame e timeout de leitura. O input atual tem teto de uma ação por tick, até 60/s.
+- Decisão: token bucket independente por conexão, capacidade 180, refill 120/s. Excesso retorna erro tipado e fecha a sessão; o idle read timeout de 30 s permanece.
+- Limites: não há quota global por IP, autenticação de conta, TLS nem defesa distribuída. Alterar o ritmo de jogo exige revisar esse orçamento com telemetria e teste.
+- Evidência: `.agent/evidence/network-session-rate-limits-v1.md`.
