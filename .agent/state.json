@@ -2818,7 +2818,7 @@
     "status": "in_progress",
     "scope": "Codex Cloud setup recipe and GitHub Actions Linux debug build automation; game Goal remains paused",
     "cloud_environment_status": "prepared_pending_account_ui_publish",
-    "github_actions_status": "first_run_failed_in_export_smoke; diagnostics_added_pending_rerun",
+    "github_actions_status": "first_two_runs_failed_in_export_smoke; concise_error_diagnostics_added_pending_rerun",
     "evidence": [
       ".agent/checkpoints/0151-cloud-and-github-actions-build.md",
       ".agent/evidence/cloud-github-actions-build-v1.txt"
@@ -2826,7 +2826,7 @@
     "local_smoke": "PASS: make smoke-linux-debug, 120 frames headless and Xvfb/OpenGL"
   },
   "operational_hashes": {
-    ".github/workflows/build-linux-debug.yml": "9407e7d1553da51e5a3de40dc933a43cb9f050f5419ba81e8e0f63b8b494a25a",
+    ".github/workflows/build-linux-debug.yml": "60c34382ade55ca6c1830edd3d6952b1ca0f81bcb6371ebf7b208a13886f9b00",
     "tools/setup_godot_4_6_1.sh": "9974bb461b04fe7b731769aac1051e6a3accabf5dc2edfee8dcb69f58905e998",
     ".codex/CLOUD_ENVIRONMENT.md": "08487b101b9983509bba20af5ac74af3ae52f9705d26d47bdffecebcb4e0526a",
     ".agent/checkpoints/0151-cloud-and-github-actions-build.md": "c6730c5fec597e6e541a93e978831157205b0292f1b7be4b71c055dd1487ca82",

@@ -44,25 +44,24 @@ jobs:
       - name: Export and run the packaged executable
         run: |
           set +e
-          make smoke-linux-debug GODOT="$HOME/.local/bin/godot"
+          make smoke-linux-debug GODOT="$HOME/.local/bin/godot" > build/github-actions-build.log 2>&1
           build_status=$?
           set -e
           if (( build_status != 0 )); then
-            failure_summary="$(for log in \
+            failure_summary="$(grep -E 'SCRIPT ERROR:|Parse Error:|(^| )ERROR:|Godot exited with status|make: \*\*\*|Killed|Segmentation fault' \
+              build/github-actions-build.log \
               .agent/logs/editor-import.log \
               .agent/logs/export-linux-debug.log \
               .agent/logs/local-linux-debug-headless-smoke.log \
-              .agent/logs/local-linux-debug-graphical-smoke.log; do
-                if [[ -f "$log" ]]; then
-                  printf '\n--- %s ---\n' "$log"
-                  tail -n 35 "$log"
-                fi
-              done)"
+              .agent/logs/local-linux-debug-graphical-smoke.log 2>/dev/null | tail -n 30 || true)"
+            if [[ -z "$failure_summary" ]]; then
+              failure_summary="$(tail -n 18 build/github-actions-build.log)"
+            fi
             echo "::group::Godot build diagnostics"
             printf '%s\n' "$failure_summary"
             echo "::endgroup::"
             encoded_summary="$(printf '%s' "$failure_summary" | python3 -c 'import sys; print(sys.stdin.read().replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A"))')"
-            echo "::error title=Godot build diagnostics::${encoded_summary}"
+            echo "::error title=Godot build diagnostics::${encoded_summary:0:3600}"
             exit "$build_status"
           fi
 

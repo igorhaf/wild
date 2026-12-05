@@ -4033,7 +4033,7 @@
         ".agent/checkpoints/0151-cloud-and-github-actions-build.md",
         ".agent/evidence/cloud-github-actions-build-v1.txt"
       ],
-      "verification": "Local YAML/Bash parsing, installer idempotence, and make smoke-linux-debug all pass (120 frames headless and Xvfb/OpenGL). First GitHub Actions run reached the export/smoke step but returned make exit 2; workflow now emits the last relevant Godot logs as a check annotation to make remote diagnosis reproducible. Awaiting rerun; Cloud environment recipe still needs publication in account UI."
+      "verification": "Local checks pass. Initial GitHub run failed in the export/smoke step; a second run also failed and revealed the build log exceeds GitHub annotation size, so workflow diagnostics are narrowed to the exact Godot/make errors and exit-status lines before the next rerun. No artifact uploaded yet. Codex Cloud environment recipe still requires account UI publication."
     }
   ]
 }
