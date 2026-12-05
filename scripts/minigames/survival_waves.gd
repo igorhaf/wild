@@ -43,6 +43,7 @@ func _ready() -> void:
 	arena.set_physics_process(false)
 	arena.set_process_unhandled_input(false)
 	add_child(arena)
+	get_node("/root/AudioSettings").play_music_track("res://assets/audio/music_wildgames_carnival.wav", -12.0)
 	arena.set_physics_process(false)
 	arena.set_process_unhandled_input(false)
 	start_player = AudioStreamPlayer.new()

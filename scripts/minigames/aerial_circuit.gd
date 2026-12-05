@@ -42,6 +42,7 @@ var ring_signal: AudioStreamPlayer
 
 
 func _ready() -> void:
+	get_node("/root/AudioSettings").play_music_track("res://assets/audio/music_skycanopy_windways.wav", -12.0)
 	var game_state := get_node_or_null("/root/GameState")
 	if game_state != null:
 		creature_id = game_state.selected_creature_id

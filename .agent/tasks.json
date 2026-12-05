@@ -1645,7 +1645,7 @@
         "scripts/exploration.gd"
       ],
       "acceptance": "Audit and implement PROJECT_SPEC.md section 42: all required original interface/combat/element/fusion/evolution/creature/biome/minigame/boss audio, at least 16 structured original music tracks for menu, exploration, biomes, arenas, bosses, events, minigames and community, seamless loops, normalized mix and independent music/SFX/ambience/UI controls. Store deterministic source/provenance and test import, validators, playback and track lengths. Keep GATE-15 pending until every criterion has reproducible evidence.",
-      "evidence": "Library: .agent/evidence/audio-music-catalog-v1.md (16 validated tracks); mixer: .agent/evidence/audio-mixer-controls-v1.md (Music/SFX/Ambience/UI persistence and runtime routing). GATE-15 remains pending for missing effect categories, context-specific integration and perceptual review."
+      "evidence": "16 faixa catalog: .agent/evidence/audio-music-catalog-v1.md; buses/persistência: .agent/evidence/audio-mixer-controls-v1.md; seleção runtime por contexto e boss: .agent/evidence/audio-context-music-v1.md. Faltam os contextos sem cena, efeitos restantes e revisão auditiva; GATE-15 pendente."
     },
     {
       "id": "audio.catalog_audit_v1",
@@ -1698,6 +1698,26 @@
       ],
       "acceptance": "Create independent Music/SFX/Ambience/UI buses, persist four independent volume levels, expose a reachable four-slider overlay, route all existing audio players by category and integrate an original arena music track; verify persistence, independent levels, UI visibility and runtime routing.",
       "evidence": ".agent/evidence/audio-mixer-controls-v1.md; audio_settings_smoke PASS; make test exit 0."
+    },
+    {
+      "id": "audio.context_music_runtime_v1",
+      "status": "complete",
+      "depends_on": [
+        "audio.music_catalog_v1",
+        "audio.mixer_controls_v1"
+      ],
+      "files": [
+        "scripts/audio_settings.gd",
+        "scripts/arena.gd",
+        "scripts/exploration.gd",
+        "scripts/minigames/*.gd",
+        "tests/scene_flow_smoke.gd",
+        "tests/tournament_flow_smoke.gd",
+        "tests/audio_settings_smoke.gd",
+        "Makefile"
+      ],
+      "acceptance": "Use one persistent Music player and select the appropriate catalog track for implemented exploration, arena, boss/phase, tournament, biome-themed and minigame contexts; transition to headless path tracking without playback; test twelve minigame scene-flow selections and boss/tournament transitions.",
+      "evidence": ".agent/evidence/audio-context-music-v1.md; scene_flow_smoke, tournament_flow_smoke, audio_settings_smoke and make test PASS."
     }
   ]
 }

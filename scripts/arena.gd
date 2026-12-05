@@ -1492,6 +1492,7 @@ func _set_boss_challenge_mode(cooperative: bool = false) -> void:
 	survival_mode = false
 	boss_challenge_mode = true
 	cooperative_boss_mode = cooperative
+	arena_music_player = get_node("/root/AudioSettings").play_music_track("res://assets/audio/music_rootback_ancient_guardian.wav", -10.0)
 	ai_only_mode = false
 	free_training_mode = false
 	arena_team_size = 2 if cooperative else 1
@@ -2341,6 +2342,7 @@ func _advance_tournament() -> void:
 		var champion_id := str(tournament_record.champion_id)
 		var champion: Dictionary = _tournament_participant(champion_id)
 		tournament_active = false
+		arena_music_player = get_node("/root/AudioSettings").play_music_track(ARENA_MUSIC_AUDIO.resource_path, -12.0)
 		_set_arena_team_size(1)
 		player_species_index = tournament_original_player_species_index
 		player_team[0].fighter_index = player_species_index
@@ -2368,6 +2370,7 @@ func _launch_tournament_match(match_id: String) -> void:
 	var tournament_match: Dictionary = _tournament_match(match_id)
 	if tournament_match.is_empty():
 		return
+	arena_music_player = get_node("/root/AudioSettings").play_music_track("res://assets/audio/music_tournament_clash.wav", -10.0)
 	var participant_a := str(tournament_match.participant_a)
 	var participant_b := str(tournament_match.participant_b)
 	var human_in_match := participant_a == tournament_player_id or participant_b == tournament_player_id
@@ -2784,17 +2787,7 @@ func _damage_combatant(combatant: Dictionary, amount: float, knockback: float, h
 
 
 func _create_audio() -> void:
-	arena_music_player = AudioStreamPlayer.new()
-	arena_music_player.bus = "Music"
-	arena_music_player.name = "VerdantRingMusic"
-	var looping_music: AudioStreamWAV = ARENA_MUSIC_AUDIO.duplicate()
-	looping_music.loop_mode = AudioStreamWAV.LOOP_FORWARD
-	looping_music.loop_begin = 0
-	looping_music.loop_end = int(looping_music.get_length() * looping_music.mix_rate)
-	arena_music_player.stream = looping_music
-	arena_music_player.volume_db = -12.0
-	add_child(arena_music_player)
-	arena_music_player.play()
+	arena_music_player = get_node("/root/AudioSettings").play_music_track(ARENA_MUSIC_AUDIO.resource_path, -12.0)
 	ambience_player = AudioStreamPlayer.new()
 	ambience_player.bus = "Ambience"
 	ambience_player.name = "ArenaAmbience"
@@ -3953,8 +3946,11 @@ func _damage_rival(amount: float, knockback: float, hitstun: float = 0.16, impac
 	rival_hp = maxf(0.0, rival_hp - amount)
 	_telemetry_add("blue_damage", previous_hp - rival_hp)
 	if boss_challenge_mode:
+		var previous_boss_phase := boss_phase
 		var boss_hp_ratio := rival_hp / maxf(1.0, float(rival_team[0].max_hp))
 		boss_phase = 3 if boss_hp_ratio <= 0.35 else (2 if boss_hp_ratio <= 0.68 else 1)
+		if boss_phase > previous_boss_phase:
+			arena_music_player = get_node("/root/AudioSettings").play_music_track("res://assets/audio/music_rootback_awakening.wav", -9.0)
 	if free_training_mode:
 		training_damage_total += amount
 	rival_hit_flash = 0.18

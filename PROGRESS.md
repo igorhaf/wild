@@ -279,3 +279,10 @@ Integrados seis amuletos emprestados e quatro estratos de nível real ao vetor c
 - Roteei todos os players de arena/exploração/minigames; tema Verdant Ring toca em arena no bus Music, arena ambience fica em Ambience e sinais/impactos passam por SFX.
 - `audio_settings_smoke` passou: quatro buses, alteração independente, reload da preferência, painel com quatro sliders, botão e reprodução/roteamento da arena. Suíte `make test` passou após implementação; smoke focal passou novamente após o pequeno ajuste de posição do botão.
 - GATE-15 continua pendente. Temas restantes ainda não são selecionados em suas cenas, o bus UI não tem efeitos próprios e ainda faltam categorias de efeito e revisão auditiva. Evidência `.agent/evidence/audio-mixer-controls-v1.md`, checkpoint 0072.
+
+## 2026-12-04 — Música contextual em runtime v1
+
+- Centralizei o player musical em `AudioSettings`, que troca e repete uma única faixa Music ao navegar entre cenas. Em headless mantém a seleção contextual para teste, sem iniciar reprodução.
+- Bosque toca Mosslight; arena Verdant Ring; torneio Clash of Clans; Rootback recebe tema próprio e troca para Awakening ao entrar na fase 2. Minigames selecionam temas de água, céu, prado, cooperação, competição, Seedmoon e Hollow conforme a modalidade.
+- `scene_flow_smoke` confirma seleção ao percorrer as doze modalidades e retorno; `tournament_flow_smoke` confirma trilha/restauração; `audio_settings_smoke` confirma boss/fase; `make test` passou com exit code 0.
+- Evidência `.agent/evidence/audio-context-music-v1.md`, checkpoint 0073. Menu, festival, comunidade e biomas cavernoso/pântano ainda não têm cenas próprias; vários efeitos da seção 42 e audição/mix continuam faltando. GATE-15 permanece pendente.

@@ -19,6 +19,7 @@
 ## Limitações e próximo trabalho
 
 - O smoke comprova metadados, duração, normalização estrutural e bordas silenciosas; não prova loop imperceptível por audição nem qualidade de mix/timbre.
-- Nenhuma cena seleciona ainda essas novas faixas; não há controles persistentes independentes para música, efeitos, ambiente e interface.
+- Seleção contextual atual foi adicionada em seguida e está evidenciada em `.agent/evidence/audio-context-music-v1.md`; ainda faltam cenas próprias de menu/festival/comunidade e biomas cavernoso/pântano.
+- Controles persistentes independentes foram adicionados em seguida e estão evidenciados em `.agent/evidence/audio-mixer-controls-v1.md`.
 - Continuam faltando parte dos efeitos de defesa/esquiva, elementos/fusões/evolução, vocalizações e ambientes de água/vento/chuva/caverna/festival, além da integração específica de boss/UI.
 - Portanto GATE-15 permanece `IN_PROGRESS`.

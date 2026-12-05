@@ -94,7 +94,8 @@
     "audio.gate14_acceptance_v1",
     "audio.catalog_audit_v1",
     "audio.music_catalog_v1",
-    "audio.mixer_controls_v1"
+    "audio.mixer_controls_v1",
+    "audio.context_music_runtime_v1"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -111,8 +112,8 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0072-audio-mixer-controls.md",
-  "next_action": "Integrar as faixas musicais restantes em menu/biomas/eventos/minigames/chefe e completar efeitos de UI, defesa/esquiva, elementos/fusões/evoluções, vocalizações e ambientes da seção 42; então auditar loops/mix e GATE-15.",
+  "last_checkpoint": "0073-audio-context-music.md",
+  "next_action": "Produzir e integrar os efeitos ainda faltantes da seção 42 (interface, ataque/guarda/esquiva, poder/elemento/fusão/evolução, vocalizações animais e ambiências específicas), então auditar loops/mix e GATE-15 sem reduzir critérios.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -305,7 +306,11 @@
     "python3 tools/validate_assets.py: PASS com manifesto atualizado de 42 ativos sonoros",
     "make test: exit 0; import Godot 4.6.1, smokes de arena/progressão/exploração e 12 minigames, scene flow, validadores de assets/áudio/conteúdo e benchmark unitário",
     "audio_settings_smoke: independência dos quatro buses, persistência, overlay de quatro sliders, botão da arena e reprodução/roteamento Music/Ambience/SFX; PASS",
-    "make test após áudio: exit 0; import, smokes de arena/progressão/exploração e 12 minigames, validadores de assets/áudio/conteúdo e unidade AI benchmark"
+    "make test após áudio: exit 0; import, smokes de arena/progressão/exploração e 12 minigames, validadores de assets/áudio/conteúdo e unidade AI benchmark",
+    "scene_flow_smoke com assertion de seleção musical na arena, exploração e nas doze modalidades; PASS",
+    "tournament_flow_smoke com assertions da trilha tournament e retorno a Verdant Ring; PASS",
+    "audio_settings_smoke com assertions do tema Rootback e da troca de fase para Awakening; PASS",
+    "make test após integrar música contextual e preservar modo headless silencioso: exit 0"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -505,7 +510,10 @@
     "duas regenerações completas do catálogo de áudio idênticas, SHA-256 agregado 44ad583d7bda75cc13901081c7976e4cd51a53262d75b3202e538ba250146323",
     "make test após catálogo de música: exit 0",
     "audio_settings_smoke de runtime: Music/SFX/Ambience/UI independentes, persistência, painel F2 e música de arena com roteamento correto",
-    "make test após implementação de buses e controles: exit 0"
+    "make test após implementação de buses e controles: exit 0",
+    "seleção contextual de música em 12 minigames, bosque e arena verificada pelo scene_flow_smoke",
+    "troca de trilha de torneio/boss/fase verificada em smokes",
+    "make test após música contextual: exit 0"
   ],
   "tests_failed": [],
   "evidence": [
@@ -704,7 +712,8 @@
     ".agent/evidence/creature-football-1280x720.png",
     ".agent/evidence/gate-progress-audit-v11.md",
     ".agent/evidence/audio-music-catalog-v1.md",
-    ".agent/evidence/audio-mixer-controls-v1.md"
+    ".agent/evidence/audio-mixer-controls-v1.md",
+    ".agent/evidence/audio-context-music-v1.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -753,7 +762,7 @@
     "A execução 100k é baseline de hash anterior à alteração de scripts/arena.gd para a modalidade dedicada; nova execução versionada é necessária para o gate de equilíbrio.",
     "GATE-14 está 10/12; faltam Arena de Expulsão de Adversários e Expedição Cooperativa Temporizada.",
     "Benchmark de 100.224 partidas é uma baseline de hashes anteriores à integração da sobrevivência; uma execução nova e versionada é necessária para aceitar a versão atual.",
-    "GATE-15 segue pendente: só Verdant Ring e Mosslight estão selecionados em runtime; faltam integrar os demais temas, atribuir sons ao bus UI, efeitos de defesa/esquiva/elemento/fusão/evolução/vocalização/ambiente e revisar mix/loops auditivamente."
+    "GATE-15 segue pendente: não há cenas próprias para menu/festival/comunidade/biomas cavernoso e pântano; falta completar SFX de interface, ataques/defesa/esquiva, habilidades/elementos/fusões/evolução, vocalizações e ambientes; revisão auditiva de mix/loops pendente."
   ],
   "blockers": [],
   "content_version": "0.1.0",

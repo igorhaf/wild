@@ -6,6 +6,7 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+	var audio_settings: Node = root.get_node("AudioSettings")
 	var arena = load("res://scenes/arena.tscn").instantiate()
 	var profile_path := "user://tournament_flow_smoke_profile.json"
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(profile_path))
@@ -23,6 +24,7 @@ func _run() -> void:
 	var profile_before: Dictionary = arena.profile_store.get_progress(human_id).duplicate(true)
 	arena.ui.get_node("TournamentButton").pressed.emit()
 	assert(arena.tournament_active and arena.tournament_current_match_id == "R1-M1", "tournament button should launch the human semifinal in the actual arena")
+	assert(audio_settings._current_music_path.ends_with("music_tournament_clash.wav"), "tournament should select its original tournament theme")
 	assert(arena.tournament_record.rules_version == "1.1.0" and arena.tournament_record.matches[0].status == "pending", "active match should use the current public rules version")
 	assert(arena.tournament_record.matches[0].participant_a == "human_player" or arena.tournament_record.matches[0].participant_b == "human_player", "deterministic seed search should place the human in the opening semifinal")
 	assert(not arena.class_fused and not arena.element_fused and not arena.player_is_evolved, "tournament loadout restrictions should be applied before the opening match")
@@ -73,11 +75,13 @@ func _run() -> void:
 	assert(arena.profile_store.get_progress(human_id) == profile_before, "winning the unranked local tournament must not grant progression rewards")
 	arena.ui.get_node("TournamentButton").pressed.emit()
 	assert(not arena.tournament_active and arena.ui.get_node("TournamentButton").text == "NEW CUP" and arena.ui.get_node("ArenaModeButton").text == "MODE 1v1", "finished event should restore the duel and allow a new cup")
+	assert(audio_settings._current_music_path.ends_with("music_arena_verdant_ring.wav"), "finishing tournament should restore the arena theme")
 	var tournament_path := ProjectSettings.globalize_path(arena.tournament_record_path)
 	arena.ambience_player.stop()
 	arena.impact_player.stop()
 	arena.boss_audio_player.stop()
 	arena.queue_free()
+	audio_settings.stop_music_track()
 	await process_frame
 	await create_timer(0.25).timeout
 	DirAccess.remove_absolute(tournament_path)

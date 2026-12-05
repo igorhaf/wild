@@ -77,17 +77,7 @@ func _create_background() -> void:
 
 
 func _create_grove_music() -> void:
-	if DisplayServer.get_name() == "headless":
-		return
-	var music: AudioStreamWAV = load("res://assets/audio/mosslight_theme.wav") as AudioStreamWAV
-	music.loop_mode = AudioStreamWAV.LOOP_FORWARD
-	grove_music = AudioStreamPlayer.new()
-	grove_music.bus = "Music"
-	grove_music.name = "MosslightGroveMusic"
-	grove_music.stream = music
-	grove_music.volume_db = -17.0
-	add_child(grove_music)
-	grove_music.play()
+	grove_music = get_node("/root/AudioSettings").play_music_track("res://assets/audio/mosslight_theme.wav", -17.0)
 
 
 func _create_player() -> void:

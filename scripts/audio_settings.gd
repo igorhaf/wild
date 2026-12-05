@@ -7,6 +7,8 @@ const DEFAULTS := {"Music": 0.72, "SFX": 0.82, "Ambience": 0.68, "UI": 0.85}
 var _config := ConfigFile.new()
 var _panel: CanvasLayer
 var _sliders: Dictionary = {}
+var _music_player: AudioStreamPlayer
+var _current_music_path := ""
 
 
 func _ready() -> void:
@@ -17,6 +19,11 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
+	if is_instance_valid(_music_player):
+		stop_music_track()
+		_music_player.bus = "Master"
+		_music_player.free()
+		_music_player = null
 	for bus_index in range(AudioServer.bus_count - 1, 0, -1):
 		if BUS_NAMES.has(AudioServer.get_bus_name(bus_index)):
 			AudioServer.remove_bus(bus_index)
@@ -44,6 +51,41 @@ func get_category_volume(category: String) -> float:
 	if not BUS_NAMES.has(category):
 		return 0.0
 	return float(_config.get_value("audio", category, DEFAULTS[category]))
+
+
+func play_music_track(resource_path: String, player_volume_db: float = -12.0) -> AudioStreamPlayer:
+	if DisplayServer.get_name() == "headless":
+		_current_music_path = resource_path
+		return null
+	if resource_path == _current_music_path and is_instance_valid(_music_player) and _music_player.playing:
+		return _music_player
+	var source := load(resource_path) as AudioStreamWAV
+	if source == null:
+		push_warning("Missing music track: %s" % resource_path)
+		return null
+	if not is_instance_valid(_music_player):
+		_music_player = AudioStreamPlayer.new()
+		_music_player.name = "ContextMusicPlayer"
+		_music_player.bus = "Music"
+		add_child(_music_player)
+	else:
+		_music_player.stop()
+	var looping := source.duplicate() as AudioStreamWAV
+	looping.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	looping.loop_begin = 0
+	looping.loop_end = int(looping.get_length() * looping.mix_rate)
+	_music_player.stream = looping
+	_music_player.volume_db = player_volume_db
+	_music_player.play()
+	_current_music_path = resource_path
+	return _music_player
+
+
+func stop_music_track() -> void:
+	if is_instance_valid(_music_player):
+		_music_player.stop()
+		_music_player.stream = null
+	_current_music_path = ""
 
 
 func toggle_panel() -> void:

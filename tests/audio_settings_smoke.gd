@@ -31,14 +31,23 @@ func _run() -> void:
 	root.add_child(arena)
 	await process_frame
 	assert(arena.ui.get_node_or_null("AudioSettingsButton") != null, "arena should expose a visible audio settings entry point")
-	assert(arena.arena_music_player.bus == "Music" and arena.arena_music_player.playing, "arena theme should play through the Music bus")
+	if arena.arena_music_player != null:
+		assert(arena.arena_music_player.bus == "Music" and arena.arena_music_player.playing, "arena theme should play through the Music bus")
+	assert(settings._current_music_path.ends_with("music_arena_verdant_ring.wav"), "arena should select the Verdant Ring theme")
 	assert(arena.ambience_player.bus == "Ambience", "arena ambience should use the independent Ambience bus")
 	assert(arena.impact_player.bus == "SFX" and arena.boss_audio_player.bus == "SFX", "combat and boss cues should use SFX")
-	arena.arena_music_player.stop()
+	arena._set_boss_challenge_mode()
+	assert(settings._current_music_path.ends_with("music_rootback_ancient_guardian.wav"), "Rootback challenge should select its original boss theme")
+	arena._damage_rival(350.0, 0.0, 0.0)
+	assert(arena.boss_phase == 2 and settings._current_music_path.ends_with("music_rootback_awakening.wav"), "Rootback phase change should switch to its awakening theme")
+	if arena.arena_music_player != null:
+		arena.arena_music_player.stop()
+		arena.arena_music_player.stream = null
 	arena.ambience_player.stop()
-	arena.arena_music_player.stream = null
 	arena.ambience_player.stream = null
 	arena.free()
 	await process_frame
-	print("audio_settings_smoke: PASS (four independent buses, persistent levels, four-slider overlay, arena music/ambience/SFX routing)")
+	print("audio_settings_smoke: PASS (four buses, persistence, overlay, arena/boss/phase music routing and combat SFX)")
+	settings.stop_music_track()
+	await create_timer(0.15).timeout
 	quit(0)

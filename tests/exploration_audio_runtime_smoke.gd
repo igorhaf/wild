@@ -14,9 +14,10 @@ func _run() -> void:
 	await process_frame
 	assert(scene.grove_music is AudioStreamPlayer, "windowed exploration should create an audio player")
 	assert(scene.grove_music.stream is AudioStreamWAV, "windowed exploration should load the Mosslight loop")
+	assert(scene.grove_music.bus == "Music", "Mosslight loop should use the independent Music bus")
 	assert((scene.grove_music.stream as AudioStreamWAV).loop_mode == AudioStreamWAV.LOOP_FORWARD, "Mosslight music should loop")
 	assert(scene.grove_music.playing, "Mosslight music should start in the windowed runtime")
-	print("exploration_audio_runtime_smoke: PASS (windowed player, original loop, playback started)")
+	print("exploration_audio_runtime_smoke: PASS (shared Music bus, original Mosslight loop and playback started)")
 	scene.queue_free()
 	await process_frame
 	await create_timer(0.1).timeout

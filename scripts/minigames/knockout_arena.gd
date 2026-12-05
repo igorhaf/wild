@@ -47,6 +47,7 @@ var daily_reward_claimed := false
 
 
 func _ready() -> void:
+	get_node("/root/AudioSettings").play_music_track("res://assets/audio/music_arena_crystal_trial.wav", -12.0)
 	var game_state := get_node_or_null("/root/GameState")
 	if game_state != null:
 		selected_creature_id = str(game_state.selected_creature_id)
