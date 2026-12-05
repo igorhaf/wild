@@ -24,8 +24,26 @@ var player: Node2D
 var rival: Node2D
 var player_sprite: Sprite2D
 var rival_sprite: Sprite2D
-var player_hp := 100.0
-var rival_hp := 100.0
+var _player_hp_storage := 100.0
+var _rival_hp_storage := 100.0
+var player_hp: float:
+	get:
+		return float(player_team[0].hp) if not player_team.is_empty() else _player_hp_storage
+	set(value):
+		_player_hp_storage = value
+		if not player_team.is_empty():
+			var primary: Dictionary = player_team[0]
+			primary.hp = value
+			player_team[0] = primary
+var rival_hp: float:
+	get:
+		return float(rival_team[0].hp) if not rival_team.is_empty() else _rival_hp_storage
+	set(value):
+		_rival_hp_storage = value
+		if not rival_team.is_empty():
+			var primary: Dictionary = rival_team[0]
+			primary.hp = value
+			rival_team[0] = primary
 var player_energy := 100.0
 var rival_energy := 100.0
 var player_species_index := 0
@@ -2571,11 +2589,6 @@ func _create_support_combatant(fighter_index: int, team_id: String, spawn: Vecto
 
 
 func _combatant_hp(combatant: Dictionary) -> float:
-	if bool(combatant.primary):
-		if combatant.node == player:
-			return player_hp
-		if combatant.node == rival:
-			return rival_hp
 	return float(combatant.hp)
 
 

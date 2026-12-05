@@ -40,6 +40,15 @@ func _run() -> void:
 	assert(arena.player_team.size() == 2 and arena.rival_team.size() == 2, "the arena should initialize two independent combatants per team")
 	assert(arena.player_team[0].primary and not arena.player_team[1].primary, "each team should retain one primary fighter and one autonomous teammate")
 	assert(arena._team_total_health(arena.player_team) == 200.0 and arena._team_total_health(arena.rival_team) == 200.0, "team health should aggregate four independent health pools")
+	assert(arena._combatant_hp(arena.player_team[0]) == arena.player_hp and arena._combatant_hp(arena.rival_team[0]) == arena.rival_hp, "primary combatant records should be the health source for team totals")
+	arena.player_hp = 73.0
+	arena.rival_hp = 61.0
+	assert(arena.player_team[0].hp == 73.0 and arena.rival_team[0].hp == 61.0, "legacy health writes should update primary combatant records")
+	arena.player_team[0].hp = 68.0
+	arena.rival_team[0].hp = 57.0
+	assert(arena.player_hp == 68.0 and arena.rival_hp == 57.0, "legacy health reads should reflect primary combatant records")
+	arena._reset_match()
+	assert(arena.player_hp == 100.0 and arena.rival_hp == 100.0, "reset should restore primary record health through the compatibility properties")
 
 	var blue_support: Dictionary = arena.player_team[1]
 	var red_support: Dictionary = arena.rival_team[1]

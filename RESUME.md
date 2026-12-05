@@ -4,8 +4,12 @@
 
 - Goal nativo `01a23e5c-67fe-7a61-b23f-4db0c543bf17` permanece ativo.
 - Escopo integral e requisitos: `PROJECT_SPEC.md` (SHA-256 `9735540430b82d34cca8588da594d162914739f03b1c25d7393812a7bfa331b6`). Não declarar gates globais sem evidência.
-- Tarefa atual: `arena.multifighter_modes`; checkpoint mais recente: `0106-ai-mirror-special-interrupt-order.md`. Unidade 0106 comprovou e corrigiu cancelamento assimétrico de especiais com impacto simultâneo em AI-only; a matriz ainda tem 3/6 pares Red/Red e GATE-05 permanece aberto. O Goal permanece ativo e a especificação integral não foi reduzida.
+- Tarefa atual: `arena.multifighter_modes`; checkpoint mais recente: `0107-primary-health-team-state.md`. Unidade 0107 moveu o HP dos primários para os registros de equipe; o restante do estado de combate ainda usa aliases por lado e GATE-08 segue aberto. O Goal permanece ativo e a especificação integral não foi reduzida.
 - GATE-14: `VERIFIED` (12/12), relatório `.agent/reports/gate-14-minigames-acceptance-v1.md`; snapshot `.agent/evidence/gate-progress-audit-v14.md`. Esse estado aprova somente o catálogo funcional dos minigames. Outros 15 gates seguem em progresso e 5 não iniciados; Goal ativo.
+
+## Unidade 0107 — HP primário nos registros de equipe
+
+- Registros de combatente agora são a fonte de verdade para HP primário; aliases de compatibilidade leem/escrevem o registro. `team_arena_smoke`, `ai_only_smoke` e `arena_smoke` passaram. Ainda faltam outros estados de combate e a matriz completa. Evidência `.agent/evidence/primary-health-team-state-v1.md`; sem aprovação de GATE-08.
 
 ## Unidade 0106 — resolução simultânea de especiais AI-only
 

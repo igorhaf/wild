@@ -513,3 +513,9 @@ A execução AI-only de 100.224 jogos continua válida como baseline de sua pró
 - O caminho AI-only agora avança ambos os relógios e resolve ambos os impactos prontos no mesmo tick; esses impactos simultâneos não se interrompem entre si. Smokes testam as duas orientações Amber/Ember e ambos os acertos.
 - `ai_only_smoke`, trace de três pares × duas repetições e matriz × duas repetições passaram com saídas idênticas. Matriz: 12/12 concluídas, 0 unresolved, 3 pares side-invariant e 3 ainda Red/Red. Não aprova equilíbrio nem GATE-05.
 - A suíte `make test` integral não foi executada nesta unidade devido a processos Godot preexistentes de RPG balance e cliente de rede ainda ativos no workspace. Evidência `.agent/evidence/ai-mirror-special-interrupt-order-v1.md`, trace v3, matriz v4 e checkpoint 0106.
+
+## HP primário autoritativo por combatente — unidade 0107
+
+- O HP dos lutadores primários passou a ser armazenado no registro do combatente nas equipes. `player_hp` e `rival_hp` são propriedades de compatibilidade sincronizadas com esse registro; a consulta genérica `_combatant_hp` não distingue ator por nó Blue/Red.
+- `team_arena_smoke`, `ai_only_smoke` e `arena_smoke` passaram via verificador Godot. Cobertura inclui sincronização bidirecional, reset, tamanhos locais e eliminação/rematch.
+- A suíte completa não foi executada nesta unidade por processos Godot preexistentes ainda ativos. Esta alteração é parcial: outros estados seguem em aliases, e GATE-08 permanece aberto. Evidência `.agent/evidence/primary-health-team-state-v1.md`; checkpoint 0107.
