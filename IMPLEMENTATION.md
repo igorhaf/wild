@@ -531,3 +531,9 @@ A execução AI-only de 100.224 jogos continua válida como baseline de sua pró
 - O cooldown de ataque de cada primário agora é armazenado no registro do combatente (`attack_cooldown`); `player_attack_cd` e `rival_attack_cd` mantêm compatibilidade. O hash por equipe já cobre esse campo.
 - Smokes de equipes, determinismo e AI-only passaram via verificador Godot 4.6.1, com logs preservados.
 - Estados de fase de ataque e outros aliases continuam pendentes. `make test` integral não foi executado nesta unidade devido a processos Godot preexistentes; GATE-08 não aprovado. Evidência `.agent/evidence/primary-attack-cooldown-team-state-v1.md`; checkpoint 0109.
+
+## Temporização primária de ataque em estado de equipe — unidade 0110
+
+- Elapsed/duration dos ataques primários e startup/active azul agora vivem nos registros de combatente; aliases de compatibilidade preservam o acesso atual. A assinatura determinística por equipe contém os valores novos.
+- Smokes de equipe, arena central, replay fixo e AI-only passaram via verificador Godot 4.6.1. Timings e fórmulas de combate foram preservados.
+- Estados de ataque restantes ainda usam aliases por lado. A suíte integral não foi executada por processos Godot preexistentes ativos; GATE-08 continua aberto. Evidência `.agent/evidence/primary-attack-timing-team-state-v1.md`; checkpoint 0110.

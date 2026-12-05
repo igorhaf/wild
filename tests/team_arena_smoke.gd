@@ -61,9 +61,28 @@ func _run() -> void:
 	arena.rival_team[0].attack_cooldown = 0.4
 	assert(arena.player_attack_cd == 0.7 and arena.rival_attack_cd == 0.4, "legacy attack cooldown reads should reflect primary combatant records")
 	assert(arena._simulation_state_hash() != cooldown_state_hash, "primary attack cooldown records should affect deterministic simulation state")
+	arena.player_attack_elapsed = 0.12
+	arena.player_attack_duration = 0.6
+	arena.player_attack_windup = 0.2
+	arena.player_attack_impact = 0.08
+	arena.rival_attack_elapsed = 0.18
+	arena.rival_attack_duration = 0.7
+	assert(arena.player_team[0].attack_elapsed == 0.12 and arena.player_team[0].attack_duration == 0.6 and arena.player_team[0].attack_startup == 0.2 and arena.player_team[0].attack_active == 0.08, "blue attack timing writes should update the primary combatant record")
+	assert(arena.rival_team[0].attack_elapsed == 0.18 and arena.rival_team[0].attack_duration == 0.7, "red attack timing writes should update the primary combatant record")
+	var attack_timing_hash: String = arena._simulation_state_hash()
+	arena.player_team[0].attack_elapsed = 0.15
+	arena.player_team[0].attack_duration = 0.65
+	arena.player_team[0].attack_startup = 0.22
+	arena.player_team[0].attack_active = 0.09
+	arena.rival_team[0].attack_elapsed = 0.2
+	arena.rival_team[0].attack_duration = 0.75
+	assert(arena.player_attack_elapsed == 0.15 and arena.player_attack_duration == 0.65 and arena.player_attack_windup == 0.22 and arena.player_attack_impact == 0.09, "blue attack timing reads should reflect the primary combatant record")
+	assert(arena.rival_attack_elapsed == 0.2 and arena.rival_attack_duration == 0.75, "red attack timing reads should reflect the primary combatant record")
+	assert(arena._simulation_state_hash() != attack_timing_hash, "primary attack timing records should affect deterministic simulation state")
 	arena._reset_match()
 	assert(arena.player_hp == 100.0 and arena.rival_hp == 100.0 and arena.player_energy == 100.0 and arena.rival_energy == 100.0, "reset should restore primary record health and energy through the compatibility properties")
 	assert(arena.player_attack_cd == 0.0 and arena.rival_attack_cd == 0.0, "reset should restore primary attack cooldown records")
+	assert(arena.player_attack_elapsed == 0.0 and arena.player_attack_duration == 0.0 and arena.player_attack_windup == 0.0 and arena.player_attack_impact == 0.0 and arena.rival_attack_elapsed == 0.0 and arena.rival_attack_duration == 0.0, "reset should restore primary attack timing records")
 
 	var blue_support: Dictionary = arena.player_team[1]
 	var red_support: Dictionary = arena.rival_team[1]
