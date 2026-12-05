@@ -25,7 +25,12 @@ func _run() -> void:
 		"canonical_comparison":"per-creature; horizontal position and facing reflected by team side",
 		"pairs":pair_reports
 	}
-	var output := FileAccess.open("res://.agent/evidence/ai-mirror-divergence-trace-v1.json", FileAccess.WRITE)
+	var output_path := "res://.agent/evidence/ai-mirror-divergence-trace-v2.json"
+	for argument in OS.get_cmdline_user_args():
+		if str(argument).begins_with("--output="):
+			output_path = str(argument).trim_prefix("--output=")
+	assert(output_path.begins_with("res://.agent/evidence/"), "divergence trace output must remain versioned under .agent/evidence")
+	var output := FileAccess.open(output_path, FileAccess.WRITE)
 	assert(output != null, "could not write paired AI mirror divergence trace")
 	output.store_string(JSON.stringify(report, "\t") + "\n")
 	output.close()

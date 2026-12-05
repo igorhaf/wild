@@ -2,7 +2,7 @@ GODOT ?= godot
 PYTHON ?= python3
 GO ?= go
 
-.PHONY: run run-network-coop-lab import test package-local-servers network-protocol-smoke network-lobby-smoke network-coop-lab-smoke network-resilience-smoke network-session-rate-limit-smoke local-lobby-server-smoke capture-rpg-battle-ui benchmark-rpg-balance benchmark-mirror trace-ai-mirror-divergence benchmark-styles benchmark-combat-smoke benchmark-combat-100k analyze-competitive-sources trace-team-target regenerate-art regenerate-audio regenerate-evolution-art regenerate-background regenerate-content verify-assets verify-audio-runtime
+.PHONY: run run-network-coop-lab import test package-local-servers network-protocol-smoke network-lobby-smoke network-coop-lab-smoke network-resilience-smoke network-session-rate-limit-smoke local-lobby-server-smoke capture-rpg-battle-ui benchmark-rpg-balance benchmark-mirror benchmark-mirror-v3 trace-ai-mirror-divergence benchmark-styles benchmark-combat-smoke benchmark-combat-100k analyze-competitive-sources trace-team-target regenerate-art regenerate-audio regenerate-evolution-art regenerate-background regenerate-content verify-assets verify-audio-runtime
 
 run:
 	$(GODOT) --path .
@@ -99,6 +99,9 @@ local-lobby-server-smoke: package-local-servers import
 
 benchmark-mirror: import
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/ai-mirror-matrix.log --headless --path . --script res://tools/run_ai_mirror_matrix.gd
+
+benchmark-mirror-v3: import
+	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/ai-mirror-matrix-v3.log --headless --path . --script res://tools/run_ai_mirror_matrix.gd -- --output=res://.agent/evidence/ai-mirror-matrix-v3.json
 
 trace-ai-mirror-divergence: import
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/ai-mirror-divergence-trace.log --headless --path . --script res://tools/trace_ai_mirror_divergence.gd

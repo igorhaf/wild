@@ -8,6 +8,8 @@ func _initialize() -> void:
 func _run() -> void:
 	const CombatAgentScript = preload("res://scripts/combat_agent.gd")
 	await _test_ai_target_facing()
+	await _test_mirrored_wind_push()
+	await _test_mirrored_special_range_boundary()
 	var first_run: Dictionary = await _run_ai_match("ai_only_first")
 	var second_run: Dictionary = await _run_ai_match("ai_only_second")
 	var fast_run: Dictionary = await _run_ai_match("ai_only_fast", 0, 1, "aggressive", "aggressive", true)
@@ -97,6 +99,72 @@ func _test_ai_target_facing() -> void:
 	await create_timer(0.25).timeout
 	for path in [profile_path, profile_path + ".tmp", telemetry_path]:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(str(path)))
+
+
+func _test_mirrored_wind_push() -> void:
+	var forward = await _make_ai_push_arena("ai_wind_push_forward", 0, 3)
+	forward.player.position = Vector2(240.0, 270.0)
+	forward.rival.position = Vector2(400.0, 270.0)
+	forward._apply_rival_element_status("push")
+	var forward_ember_canonical_x: float = forward.player.position.x - 320.0
+	assert(is_equal_approx(forward.player.position.x, 210.0), "red Amber wind push must move Ember away from its source")
+	await _free_ai_push_arena(forward)
+	var reverse = await _make_ai_push_arena("ai_wind_push_reverse", 3, 0)
+	reverse.player.position = Vector2(240.0, 270.0)
+	reverse.rival.position = Vector2(400.0, 270.0)
+	reverse.player_facing = 1.0
+	var ember: Dictionary = reverse._combatant_for_node(reverse.rival)
+	reverse._apply_element_status_to_combatant(ember, "push")
+	var reverse_ember_canonical_x: float = -(reverse.rival.position.x - 320.0)
+	assert(is_equal_approx(reverse.rival.position.x, 430.0), "blue Amber wind push must move Ember away from its source")
+	assert(is_equal_approx(forward_ember_canonical_x, reverse_ember_canonical_x), "Amber wind push must produce the same per-creature displacement on either side")
+	await _free_ai_push_arena(reverse)
+
+
+func _test_mirrored_special_range_boundary() -> void:
+	var blue_amber = await _make_ai_push_arena("ai_special_boundary_blue", 3, 0)
+	var blue_range: float = blue_amber._special_range()
+	blue_amber.player.position = Vector2(200.0, 270.0)
+	blue_amber.rival.position = Vector2(200.0 + blue_range, 270.0)
+	blue_amber.player_special_pending = true
+	blue_amber._resolve_player_special_impact()
+	assert(int(blue_amber.match_telemetry.blue_special_hits) == 1, "blue special must hit exactly at its inclusive range boundary")
+	await _free_ai_push_arena(blue_amber)
+	var red_amber = await _make_ai_push_arena("ai_special_boundary_red", 0, 3)
+	var amber: Dictionary = red_amber.arena_roster[int(red_amber.rival_team[0].fighter_index)]
+	var red_range: float = red_amber._rival_special_range(amber)
+	red_amber.player.position = Vector2(200.0, 270.0)
+	red_amber.rival.position = Vector2(200.0 + red_range, 270.0)
+	red_amber.rival_special_pending = true
+	red_amber._resolve_rival_special_impact()
+	assert(int(red_amber.match_telemetry.red_special_hits) == 1, "red special must hit at its inclusive range boundary")
+	await _free_ai_push_arena(red_amber)
+
+
+func _make_ai_push_arena(suffix: String, blue_index: int, red_index: int):
+	var arena = load("res://scenes/arena.tscn").instantiate()
+	arena.profile_path = "user://%s_profile.json" % suffix
+	arena.telemetry_path = "user://%s_telemetry.jsonl" % suffix
+	arena.combat_benchmark_fast_mode = true
+	arena.set_process(false)
+	arena.set_physics_process(false)
+	root.add_child(arena)
+	await process_frame
+	arena.set_process(false)
+	arena.set_physics_process(false)
+	arena._set_ai_only_mode(blue_index, red_index)
+	return arena
+
+
+func _free_ai_push_arena(arena) -> void:
+	var paths := [str(arena.profile_path),str(arena.profile_path)+".tmp",str(arena.telemetry_path)]
+	arena.ambience_player.stop()
+	arena.impact_player.stop()
+	arena.queue_free()
+	await process_frame
+	await create_timer(0.25).timeout
+	for path in paths:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 
 
 func _run_ai_match(suffix: String, blue_fighter_index: int = 0, red_fighter_index: int = 1, blue_style: String = "aggressive", red_style: String = "aggressive", fast_mode: bool = false, class_fusion_id: String = "", element_fusion_id: String = "") -> Dictionary:

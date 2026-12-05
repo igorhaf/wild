@@ -39,6 +39,10 @@ func _run() -> void:
 		"pairs": results
 	}
 	var output_path := "res://.agent/evidence/ai-mirror-matrix-v1.json"
+	for argument in OS.get_cmdline_user_args():
+		if str(argument).begins_with("--output="):
+			output_path = str(argument).trim_prefix("--output=")
+	assert(output_path.begins_with("res://.agent/evidence/"), "mirror matrix output must remain versioned under .agent/evidence")
 	var output := FileAccess.open(output_path, FileAccess.WRITE)
 	assert(output != null, "could not write the reproducible mirror matrix evidence")
 	output.store_string(JSON.stringify(report, "\t") + "\n")

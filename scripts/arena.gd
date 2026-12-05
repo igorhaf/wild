@@ -1041,7 +1041,6 @@ func _simulate_tick(delta: float, input_snapshot: Dictionary) -> void:
 	_tick_player_dash_animation(delta)
 	special_cd = maxf(0.0, special_cd - delta)
 	rival_special_cd = maxf(0.0, rival_special_cd - delta)
-	_resolve_ai_only_rival_special()
 	player_hitstun_timer = maxf(0.0, player_hitstun_timer - delta)
 	rival_hitstun_timer = maxf(0.0, rival_hitstun_timer - delta)
 	if player_attack_flash <= 0.0 and player_attack_cd <= 0.0:
@@ -1052,6 +1051,7 @@ func _simulate_tick(delta: float, input_snapshot: Dictionary) -> void:
 	if player_guarding and not was_player_guarding:
 		_play_cue("guard_deflect.wav", -8.0)
 	var consumed_commands := _consume_combat_commands()
+	_resolve_ai_only_rival_special()
 	player_hit_flash = maxf(0.0, player_hit_flash - delta)
 	rival_hit_flash = maxf(0.0, rival_hit_flash - delta)
 	player_hit_elapsed += delta if player_hit_flash > 0.0 else 0.0
@@ -3687,7 +3687,7 @@ func _apply_rival_element_status(status: String) -> void:
 			if status == "burn":
 				player_burn_tick = 0.0
 		"push":
-			player.position.x = clampf(player.position.x - signf(player.position.x - rival.position.x) * 30.0, ARENA_RECT.position.x + 25.0, ARENA_RECT.end.x - 25.0)
+			player.position.x = clampf(player.position.x + signf(player.position.x - rival.position.x) * 30.0, ARENA_RECT.position.x + 25.0, ARENA_RECT.end.x - 25.0)
 		"pull":
 			player.position = player.position.move_toward(rival.position, 34.0)
 		"renew":
@@ -3846,7 +3846,7 @@ func _resolve_player_special_impact() -> void:
 	var special_color := _active_element_color()
 	_spawn_burst(player.position + Vector2(player_facing * 55.0, -58.0), special_color, 22)
 	var target := _nearest_enemy_combatant(_combatant_for_node(player), player.position)
-	var target_hit := not target.is_empty() and player.position.distance_to(_combatant_position(target)) < _special_range()
+	var target_hit := not target.is_empty() and player.position.distance_to(_combatant_position(target)) <= _special_range()
 	if target_hit:
 		_telemetry_add("blue_special_hits", 1)
 		var class_data: Dictionary = _current_class_fusion() if class_fused else class_catalog[_current_fighter().class_id]
