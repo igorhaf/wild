@@ -1849,7 +1849,26 @@
         "scripts/main_menu.gd"
       ],
       "acceptance": "Satisfy every functional destination in PROJECT_SPEC.md section 34: continue, new world, quick/competitive arena, strategic RPG, minigames, collection, lab, multiplayer, community servers, settings, credits, support and quit. Do not expose inactive placeholder actions.",
-      "evidence": "Pending; entry-slice gaps recorded in .agent/evidence/main-menu-entry-v1.md."
+      "evidence": "Partial entry and minigame hub are implemented; remaining section 34 destinations and gaps are recorded in .agent/evidence/main-menu-entry-v1.md."
+    },
+    {
+      "id": "phase1.minigames_hub_v1",
+      "status": "complete",
+      "depends_on": [
+        "phase1.main_menu_entry_v1",
+        "minigames.full_catalog"
+      ],
+      "files": [
+        "scenes/minigames_hub.tscn",
+        "scripts/minigames_hub.gd",
+        "scripts/main_menu.gd",
+        "tests/main_menu_smoke.gd",
+        "tools/capture_minigames_hub.gd",
+        "README.md",
+        ".agent/evidence/minigames-hub-v1.md"
+      ],
+      "acceptance": "Expose every implemented minigame through a playable main-menu hub, verify all twelve real scene destinations and launch/return flow, inspect a reproducible OpenGL capture, and rerun the complete regression suite without promoting unrelated gates.",
+      "evidence": ".agent/evidence/minigames-hub-v1.md; main_menu_smoke and make test PASS; 1280x720 OpenGL capture inspected."
     }
   ]
 }

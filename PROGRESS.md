@@ -324,3 +324,6 @@ Integrados seis amuletos emprestados e quatro estratos de nível real ao vetor c
 - O projeto agora abre numa tela de título original em pixel art 2D com quatro criaturas e ações funcionais para exploração, arena rápida, corrida, áudio e saída. O tema musical de menu tem seleção contextual. Escape retorna da exploração ao menu.
 - `main_menu_smoke`, captura OpenGL 1280×720 inspecionada e suíte `make test` passaram.
 - Evidência `.agent/evidence/main-menu-entry-v1.md`, checkpoint 0079. Menu é uma fatia de entrada; seção 34 e outros gates continuam incompletos.
+
+
+- Unidade 0080 concluída: hub acessível pelo menu com doze cenas reais, lançamento e retorno validados; capturas inspecionadas e `make test` integral aprovado. Evidência `.agent/evidence/minigames-hub-v1.md`. `phase1.main_menu_full_access` segue em progresso para os destinos e sistemas restantes da seção 34.

@@ -101,7 +101,8 @@
     "audio.elemental_cue_palette_v1",
     "audio.fusion_cues_v1",
     "audio.defense_dodge_variants_v1",
-    "phase1.main_menu_entry_v1"
+    "phase1.main_menu_entry_v1",
+    "phase1.minigames_hub_v1"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -119,8 +120,8 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0079-main-menu-entry.md",
-  "next_action": "Expand the menu and implemented game systems to meet each functional destination in PROJECT_SPEC.md section 34; continue with complete arena modes, 4x4 RPG, progression, procedural world/NPCs, multiplayer/community and remaining acceptance gates. Keep unavailable destinations hidden; do not present placeholders.",
+  "last_checkpoint": "0080-minigames-hub.md",
+  "next_action": "Implement the next real section 34 destination and its underlying system in a small evidence-backed unit; then continue through the remaining specification gates without placeholders or premature acceptance.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -345,7 +346,11 @@
     "make test após cues de defesa/esquiva: exit 0; smokes e validadores completos",
     "main_menu_smoke PASS: title music, exploration, quick arena, ground race, escape returns and audio settings",
     "xvfb-run OpenGL capture 1280x720 produced and visually inspected",
-    "make test after replacing the application entry scene: exit 0; main menu, arena, exploration, 12 minigames and validators"
+    "make test after replacing the application entry scene: exit 0; main menu, arena, exploration, 12 minigames and validators",
+    "GODOT main_menu_smoke: twelve real hub routes, aquatic race launch and return flow",
+    "make test after minigames hub: all Godot smokes and asset/audio/content/benchmark validators",
+    "OpenGL 1280x720 captures of main menu and twelve-minigame hub, visually inspected",
+    "git diff --check after hub and documentation updates"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -568,7 +573,12 @@
     "make test após cues de defesa/esquiva: exit 0; smokes e validadores completos",
     "main_menu_smoke PASS: title music, exploration, quick arena, ground race, escape returns and audio settings",
     "xvfb-run OpenGL capture 1280x720 produced and visually inspected",
-    "make test after replacing the application entry scene: exit 0; main menu, arena, exploration, 12 minigames and validators"
+    "make test after replacing the application entry scene: exit 0; main menu, arena, exploration, 12 minigames and validators",
+    "main_menu_smoke with all twelve hub routes and real minigame launch",
+    "make test after minigames hub (exit 0)",
+    "validate_assets.py, validate_audio_catalog.py, validate_content.py, ai_combat_benchmark_unit.py",
+    "main menu and minigames hub OpenGL captures visually inspected",
+    "git diff --check"
   ],
   "tests_failed": [],
   "evidence": [
@@ -775,7 +785,11 @@
     ".agent/evidence/audio-fusion-cues-v1.md",
     ".agent/evidence/audio-defense-dodge-variants-v1.md",
     ".agent/evidence/main-menu-entry-v1.md",
-    ".agent/evidence/main-menu-1280x720.png"
+    ".agent/evidence/main-menu-1280x720.png",
+    ".agent/evidence/main-menu-entry-v1.md",
+    ".agent/evidence/minigames-hub-v1.md",
+    ".agent/evidence/main-menu-1280x720.png",
+    ".agent/evidence/minigames-hub-1280x720.png"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -1035,16 +1049,19 @@
     ".agent/evidence/audio-defense-dodge-variants-v1.md": "ee6041729b84f074852383e90b7d73aafe5e5de7511e9d5812b3431c9853f0b8",
     ".agent/checkpoints/0078-audio-defense-dodge-variants.md": "3df90306f7e36b6c5eb078096450468743d753cae7dc0ecc1bb87901e7fbd9a7",
     ".agent/evidence/main-menu-entry-v1.md": "4dc3fa8e793d8758106fb199f432791ee2b2cfa21b961979d2be29feab951da9",
-    ".agent/evidence/main-menu-1280x720.png": "aa394d0a9875c50e3bd94da561aebe195cc0d90cf1992b2b5d0ac669826b99c9",
+    ".agent/evidence/main-menu-1280x720.png": "d507f095c0ce6b76d96f8149e1d5aa962c7e6708ff776cfa11e7e416400770ef",
     "project.godot": "7fd4a2afd35db38c177b3315da4ef9483ced8f36052e4b2252057c02c5b47d31",
-    "scripts/main_menu.gd": "6068822f6699f597c7ca805a1770af6e931e56255094bae16ed67f10ee2cf63b",
+    "scripts/main_menu.gd": "74d7ca6dc503a678d925222d280a0211741dc51679810d8a00a3c3a283f01f6c",
     "scripts/exploration.gd": "10584362f49fac25774a1394f00cf2b0d0864874d6d17b248569804dbd52bcc5",
-    "tests/main_menu_smoke.gd": "79457655b488e378f8b4c34f962dc27440f7e82e730c11eda2a4787860e70ccc",
+    "tests/main_menu_smoke.gd": "a741fea10a181c3b4b87c086fbead4763d1b92ecb2d9ffd13c42155be54265a0",
     "tools/capture_main_menu.gd": "48d7fba846b30e2956548e52d81484d7e361742a91e809ecdc5da1bb908c7c43",
     "README.md": "700eace3733015ed1354cae45508b947e5e58bdbdb5805af369058f0eca1ff31",
-    ".agent/checkpoints/0079-main-menu-entry.md": "efa9467d56d34c27baa82ec35d8b766c7e7f4c2f97782c7a1c2d8417d916380b"
+    ".agent/checkpoints/0079-main-menu-entry.md": "efa9467d56d34c27baa82ec35d8b766c7e7f4c2f97782c7a1c2d8417d916380b",
+    "scripts/minigames_hub.gd": "dd1a75aacf5a449b997ddc1b3159ebb7421bfdbb707118e5ae41400289fed34d",
+    "scenes/minigames_hub.tscn": "311ab583c634cc05f38457510f3997964c4b791958d61094923f3213257a130e",
+    ".agent/evidence/minigames-hub-1280x720.png": "5ac59fd802ed5a63b3d03bb99807ffd9f56ffd6856e672f88cb8dbbe8e7429e9"
   },
-  "last_implementation_commit": "4dfc0f6",
+  "last_implementation_commit": "74621a8536e66ca18bd1e65c8c070033b2375de1",
   "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",
   "artifact_hashes": {
     "content/competitive_trial_rules.json": "9d92e13ce765109330a5d3742e8d47e14a5918964e8773df66c6a319cdf06a60",
@@ -1237,7 +1254,14 @@
     ".agent/evidence/gate-progress-audit-v14.md": "9641ade610cb2d1a2fb49ddfad2e0d488d4c8a1432da763ed08d42292fa27384",
     ".agent/checkpoints/0069-gate14-minigames-verified.md": "5aa61046eec04352e16722b49165ae6bfc508f235d713321db10affeb1ccceb5",
     ".agent/evidence/audio-catalog-audit-v1.md": "22cf75c1ee4837a254d7973db3a097ef9ec2c990057ef44aafe5c5211885b205",
-    ".agent/checkpoints/0070-audio-catalog-audit.md": "3682550278edaa77ea15a4077783b210ac02c97620c34ee31b48109dd448953f"
+    ".agent/checkpoints/0070-audio-catalog-audit.md": "3682550278edaa77ea15a4077783b210ac02c97620c34ee31b48109dd448953f",
+    "scripts/main_menu.gd": "74d7ca6dc503a678d925222d280a0211741dc51679810d8a00a3c3a283f01f6c",
+    "scripts/minigames_hub.gd": "dd1a75aacf5a449b997ddc1b3159ebb7421bfdbb707118e5ae41400289fed34d",
+    "tests/main_menu_smoke.gd": "a741fea10a181c3b4b87c086fbead4763d1b92ecb2d9ffd13c42155be54265a0",
+    "scenes/minigames_hub.tscn": "311ab583c634cc05f38457510f3997964c4b791958d61094923f3213257a130e",
+    "project.godot": "7fd4a2afd35db38c177b3315da4ef9483ced8f36052e4b2252057c02c5b47d31",
+    ".agent/evidence/main-menu-1280x720.png": "d507f095c0ce6b76d96f8149e1d5aa962c7e6708ff776cfa11e7e416400770ef",
+    ".agent/evidence/minigames-hub-1280x720.png": "5ac59fd802ed5a63b3d03bb99807ffd9f56ffd6856e672f88cb8dbbe8e7429e9"
   },
   "active_execution": null
 }

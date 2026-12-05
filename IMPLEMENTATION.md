@@ -325,3 +325,10 @@ A execução AI-only de 100.224 jogos continua válida como baseline de sua pró
 - Configurei `scenes/main_menu.tscn` como cena inicial, com título, cenário Mosslight, quatro retratos animais e navegação real para exploração, arena rápida, corrida terrestre, áudio e sair. A faixa `music_menu_theme.wav` toca neste contexto; Escape retorna da exploração.
 - Main-menu smoke cobre os fluxos e `make test` passou. Captura OpenGL 1280×720 foi produzida e inspecionada. Evidência `.agent/evidence/main-menu-entry-v1.md`; checkpoint 0079.
 - A seção 34 continua incompleta: vários destinos ainda exigem sistemas jogáveis, detalhados na evidência; GATE global não promovido.
+
+
+## Hub local dos doze minigames v1
+
+- O menu ganhou acesso a um hub com doze destinos para cenas existentes; cada rota é validada e o smoke inicia Bluecurrent Race, depois retorna ao hub e ao menu.
+- Capturas OpenGL 1280×720 do menu e do hub revisadas; `main_menu_smoke`, suíte integral `make test`, validadores e `git diff --check` passaram. Evidência `.agent/evidence/minigames-hub-v1.md`, checkpoint `0080-minigames-hub.md`.
+- Isto fecha a navegação local para os minigames. A seção 34 ainda está incompleta; não implica aprovação de gate adicional.

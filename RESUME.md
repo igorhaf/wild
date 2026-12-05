@@ -44,3 +44,6 @@ Preservar o arquivo preexistente `goal` e o manifesto mutável do laboratório; 
 - `0078-audio-defense-dodge-variants.md`: contra-ataque temporizado e esquivas verticais selecionam cues próprios; smoke, suíte, validadores e geração determinística passaram. Evidência `.agent/evidence/audio-defense-dodge-variants-v1.md`; GATE-15 segue pendente.
 
 - `0079-main-menu-entry.md`: novo menu 2D tornou-se a cena inicial e conecta exploração, arena rápida, corrida, áudio e saída; smoke e `make test` passaram; captura 1280×720 inspecionada. Evidência `.agent/evidence/main-menu-entry-v1.md`. A seção 34 segue incompleta; lista de destinos pendentes registrada na evidência.
+
+
+- `0080-minigames-hub.md`: o hub do menu conecta os doze minigames a cenas existentes; smoke de todos os caminhos, lançamento real, retornos, suíte completa e validadores passaram. Captura `.agent/evidence/minigames-hub-1280x720.png` inspecionada; evidência `.agent/evidence/minigames-hub-v1.md`. `phase1.main_menu_full_access` continua aberta; próximo passo é implementar um destino real pendente e seu sistema, em unidade pequena.
