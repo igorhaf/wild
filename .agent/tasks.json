@@ -507,7 +507,7 @@
         "tools/validate_content.py"
       ],
       "acceptance": "Replace hard-coded player/rival references with deterministic fighter/team collections and deliver a playable local 2v2 prototype with independent targeting, movement, attacks, hitboxes, team knockout and rematch coverage. This is the foundation for the full specified mode matrix, not approval of it.",
-      "evidence": ".agent/evidence/team-arena-smoke.md; .agent/evidence/local-team-sizes.md; .agent/evidence/free-for-all-smoke.md; .agent/evidence/survival-waves-smoke.md; .agent/evidence/boss-challenge-smoke.md (verified subunits; full mode matrix remains open); .agent/evidence/free-training-smoke.md (verified subunit; full mode matrix remains open); .agent/evidence/cooperative-rootback-boss.md (verified local human + AI boss subunit; full mode matrix remains open); .agent/evidence/tournament-bracket-v1.md (verified public rules/bracket engine subunit; tournament mode/UI remains open); .agent/evidence/ai-only-duel.md (verified local AI-only 1v1 subunit; teams/tournament integration remain open); .agent/evidence/tournament-flow-v1_1.md (playable local human + AI bracket; no ranked balance or multiplayer); .agent/evidence/ai-side-symmetry-telemetry.md (mirrored baseline for one base-creature pair only); .agent/evidence/ai-mirror-matrix-v1.md (12-match base-creature mirror diagnostic; one side mismatch remains); .agent/evidence/ai-mirror-divergence-trace-v1.md (diagnostic subunit only; full mode matrix remains open); .agent/evidence/ai-special-mirror-parity-v1.md (AI-only parity diagnostic subunit; full mode matrix remains open)"
+      "evidence": ".agent/evidence/team-arena-smoke.md; .agent/evidence/local-team-sizes.md; .agent/evidence/free-for-all-smoke.md; .agent/evidence/survival-waves-smoke.md; .agent/evidence/boss-challenge-smoke.md (verified subunits; full mode matrix remains open); .agent/evidence/free-training-smoke.md (verified subunit; full mode matrix remains open); .agent/evidence/cooperative-rootback-boss.md (verified local human + AI boss subunit; full mode matrix remains open); .agent/evidence/tournament-bracket-v1.md (verified public rules/bracket engine subunit; tournament mode/UI remains open); .agent/evidence/ai-only-duel.md (verified local AI-only 1v1 subunit; teams/tournament integration remain open); .agent/evidence/tournament-flow-v1_1.md (playable local human + AI bracket; no ranked balance or multiplayer); .agent/evidence/ai-side-symmetry-telemetry.md (mirrored baseline for one base-creature pair only); .agent/evidence/ai-mirror-matrix-v1.md (12-match base-creature mirror diagnostic; one side mismatch remains); .agent/evidence/ai-mirror-divergence-trace-v1.md (diagnostic subunit only; full mode matrix remains open); .agent/evidence/ai-special-mirror-parity-v1.md (AI-only parity diagnostic subunit; full mode matrix remains open); .agent/evidence/local-mixed-player-bot-teams-v1.md (local P1/P2 + AI-support 2v2 subunit; online/arbitrary slots and full mode matrix remain open)"
     },
     {
       "id": "arena.free_for_all_eight",
@@ -2833,6 +2833,34 @@
         ".agent/checkpoints/0123-local-two-player-arena.md"
       ],
       "verification": "PASS: team_arena_smoke, arena_smoke, combat_determinism_smoke (90-tick replay), class_mechanics_smoke (12 classes) and ai_only_smoke on Godot 4.6.1. OpenGL 1280×720 capture inspected. Hardware P2 input not validated; make test deferred due preexisting PID 273373; online/tournament matrix and GATE-08 remain open."
+    },
+    {
+      "id": "arena.local_mixed_player_bot_teams_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.local_two_player_duel_v1",
+        "arena.team_support_matrix_v1"
+      ],
+      "files": [
+        "scripts/arena.gd",
+        "tests/team_arena_smoke.gd",
+        "tests/combat_determinism_smoke.gd",
+        "tools/capture_local_duel_arena.gd",
+        "IMPLEMENTATION.md",
+        "PROGRESS.md",
+        "RESUME.md",
+        ".agent/evidence/local-mixed-player-bot-teams-v1.md",
+        ".agent/checkpoints/0124-local-mixed-player-bot-teams.md"
+      ],
+      "acceptance": "Extend the accessible local P1/P2 arena flow with a playable mixed 2v2: each human controls one primary fighter while AI support fighters fill both teams. Verify support combat and independent player input, mode transitions/rematch, deterministic replay, no single-player profile rewards, and inspected OpenGL capture. Do not claim online mixed teams or full GATE-08 acceptance.",
+      "evidence": [
+        ".agent/evidence/local-mixed-player-bot-teams-v1.md",
+        ".agent/evidence/local-mixed-team-team-smoke-v1.txt",
+        ".agent/evidence/local-mixed-team-determinism-smoke-v1.txt",
+        ".agent/evidence/arena-local-mixed-teams-1280x720.png",
+        ".agent/checkpoints/0124-local-mixed-player-bot-teams.md"
+      ],
+      "verification": "PASS: team_arena_smoke covers local 1v1-to-mixed-2v2 transition, P1/P2 controls, both support agents, no single-player progression and rematch. combat_determinism_smoke repeats the mixed 90-tick replay with identical command log and final hash. OpenGL 1280x720 capture inspected. Full make test deferred due preexisting PID 273373; online arena and arbitrary slot assignment remain open."
     }
   ]
 }
