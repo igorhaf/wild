@@ -2469,6 +2469,26 @@
         ".agent/checkpoints/0108-primary-energy-team-state.md"
       ],
       "verification": "PASS: team_arena_smoke, class_mechanics_smoke, combat_determinism_smoke and ai_only_smoke through tools/run-godot-check.sh on Godot 4.6.1; logs preserved and hashed. make test not run because preexisting Godot RPG-balance and network-client processes remain active; no GATE-08 claim."
+    },
+    {
+      "id": "arena.primary_attack_cooldown_team_state_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.primary_energy_team_state_v1"
+      ],
+      "files": [
+        "scripts/arena.gd",
+        "tests/team_arena_smoke.gd"
+      ],
+      "acceptance": "Make primary attack cooldowns authoritative in each primary combatant record through the existing attack_cooldown field, preserving player_attack_cd/rival_attack_cd compatibility properties. Verify bidirectional synchronization, reset, and deterministic replay/team-state hashing without changing timing behavior.",
+      "evidence": [
+        ".agent/evidence/primary-attack-cooldown-team-state-v1.md",
+        ".agent/evidence/primary-attack-cooldown-team-smoke-v1.txt",
+        ".agent/evidence/primary-attack-cooldown-determinism-smoke-v1.txt",
+        ".agent/evidence/primary-attack-cooldown-ai-only-smoke-v1.txt",
+        ".agent/checkpoints/0109-primary-attack-cooldown-team-state.md"
+      ],
+      "verification": "PASS: team_arena_smoke, combat_determinism_smoke (90-tick 1v1/team/FFA/survival/boss/training/co-op replays) and ai_only_smoke passed through tools/run-godot-check.sh on Godot 4.6.1. Logs preserved. make test integral not run because preexisting Godot processes remain active; no GATE-08 claim."
     }
   ]
 }
