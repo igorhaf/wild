@@ -245,6 +245,10 @@ func _ready() -> void:
 	_create_hud()
 	_create_audio()
 	_reset_match()
+	var game_state := get_node_or_null("/root/GameState")
+	if game_state != null and str(game_state.pending_arena_entry_mode) == "competitive_trial":
+		game_state.pending_arena_entry_mode = ""
+		call_deferred("_on_competitive_trial_button_pressed")
 	if survival_minigame_mode:
 		_set_survival_mode()
 	queue_redraw()

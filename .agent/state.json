@@ -116,7 +116,8 @@
     "rpg.species_balance_model_v1",
     "rpg.ai_policy_balance_matrix_v1",
     "phase1.credits_support_routes_v1",
-    "phase1.continue_new_world_v1"
+    "phase1.continue_new_world_v1",
+    "phase1.competitive_arena_entry_v1"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -134,8 +135,8 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0093-menu-continue-new-world.md",
-  "next_action": "Integrate the existing tournament and competitive mode rules into an accessible competitive arena flow; then implement laboratory and networking destinations.",
+  "last_checkpoint": "0094-menu-competitive-arena-entry.md",
+  "next_action": "Build the next real section 34 destination, preferably a player-facing combat laboratory; then implement and verify multiplayer and community server paths.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -672,7 +673,11 @@
     "make test after credits and local support integration: Godot import, gameplay/RPG/menu/minigame smokes, asset/audio/content validators and benchmark unit tests",
     "main_menu_smoke: Continue disabled before a save, New World creation, seed/position persistence, Continue restore, replace confirmation/cancel, new generation/unique seed and creature profile preservation",
     "exploration_smoke: seeded grove geometry and movement, shared creature, arena gate and autonomous animal NPC",
-    "make test after WorldSession integration: Godot import, full arena/RPG/menu/exploration/minigame smoke suite and asset/audio/content validators"
+    "make test after WorldSession integration: Godot import, full arena/RPG/menu/exploration/minigame smoke suite and asset/audio/content validators",
+    "main_menu_smoke: direct Competitive Arena route opened actual normalized loadout draft, launched normalized local match and restored ordinary arena mode on exit",
+    "competitive_borrowed_loadout_smoke: competitive draft content, mirrored normalized profiles, real human-vs-AI combat and progression isolation",
+    "Godot OpenGL main-menu capture with all twelve current actions at 1280x720, visually reviewed for clipping",
+    "make test after direct competitive menu route: full Godot import and smoke suite plus asset/audio/content validators"
   ],
   "tests_failed": [
     "One earlier make test attempt stopped at audio_effects_smoke because short-lived cue players remained active at process exit; test teardown was corrected, focused smoke passed, and subsequent complete make test passed.",
@@ -909,7 +914,10 @@
     ".agent/checkpoints/0092-menu-credits-support.md",
     ".agent/evidence/continue-new-world-v1.md",
     ".agent/evidence/main-menu-continue-new-world-1280x720.png",
-    ".agent/checkpoints/0093-menu-continue-new-world.md"
+    ".agent/checkpoints/0093-menu-continue-new-world.md",
+    ".agent/evidence/competitive-arena-menu-entry-v1.md",
+    ".agent/evidence/main-menu-competitive-arena-1280x720.png",
+    ".agent/checkpoints/0094-menu-competitive-arena-entry.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -1234,7 +1242,7 @@
     ".agent/evidence/competitive-loadout-source-analysis-v1.json": "b700d44d4f8cb8ef0f112d1f4cb45de64c101e5e72d59aa227cd57054eb4c312",
     "content/arena_matchmaking_rules.json": "b8cfbfc1b2b58c6949789c146c25a5b2ba3c15a778f211fe26985c484993e572",
     "content/progression_rules.json": "17254ffebd5dbfc0416e81249c4a383ca1cd48d1a3707f3bb303f5e542b63073",
-    "scripts/arena.gd": "840a7403d7145f6a0b6c8312c5883582ebd002cb238dd4fb742c5e40f8f13883",
+    "scripts/arena.gd": "78ad0744f1c09bcf667c92b5e76a674cd711ec13ffcd2c260de1ca969e535bb1",
     "tests/arena_ruleset_smoke.gd": "eede1e9b175bf0608307f343452080e7b3af52a26489ad8eca3ccd9dc78f2c90",
     "tools/validate_content.py": "80f802dd4f41a2c4caa793371fbed51bd06dee5506ae0fe18451e1b8cc7d5568",
     "Makefile": "e4fb34375b03dd8853ca2b96251c4b95e71c8e77f58c62bb6cbdcc0296d6a9d5",
@@ -1417,9 +1425,9 @@
     ".agent/checkpoints/0069-gate14-minigames-verified.md": "5aa61046eec04352e16722b49165ae6bfc508f235d713321db10affeb1ccceb5",
     ".agent/evidence/audio-catalog-audit-v1.md": "22cf75c1ee4837a254d7973db3a097ef9ec2c990057ef44aafe5c5211885b205",
     ".agent/checkpoints/0070-audio-catalog-audit.md": "3682550278edaa77ea15a4077783b210ac02c97620c34ee31b48109dd448953f",
-    "scripts/main_menu.gd": "2fcd1981a96fc96fa26d6af6e05395bb9e88b74c7b8ba128a2d4b1f1c63aa0b0",
+    "scripts/main_menu.gd": "c4e0672a7ecc9b5d8fc88f35de27b195701c9565dae9ff34e02c3ec48c9d3bdf",
     "scripts/minigames_hub.gd": "dd1a75aacf5a449b997ddc1b3159ebb7421bfdbb707118e5ae41400289fed34d",
-    "tests/main_menu_smoke.gd": "ea9c95902c1aa870e77777d06a3bcf352021e982f50f7d06a639dedd08bb8223",
+    "tests/main_menu_smoke.gd": "5b1784edea0d900359089f394b13307658656e656bd4116dc0dda04e45358a37",
     "scenes/minigames_hub.tscn": "311ab583c634cc05f38457510f3997964c4b791958d61094923f3213257a130e",
     "project.godot": "c6d0f05f03e54e9b9d4b6ec2c9dfbb910bcdd154a3fe55676daa1af638647f79",
     ".agent/evidence/main-menu-1280x720.png": "48a4339d256d530581630609f58bcd4bdce70cc46c55103b334302bdf9905224",
@@ -1490,7 +1498,11 @@
     "scripts/world_session.gd": "2d27d8ac9a21d72ae7e3bc9fc51a492d663effa674a9f559a53c7cd0ce55f29d",
     ".agent/evidence/continue-new-world-v1.md": "46e05b0527f388915968ebecdc2c693a225f896453681de22b8f00af1376344f",
     ".agent/evidence/main-menu-continue-new-world-1280x720.png": "ef20ccb7d8895ef7b2583e7ccff3ef784e6047af8c462fd310ced00ad0ecb1d7",
-    ".agent/checkpoints/0093-menu-continue-new-world.md": "e427f78c65d7cd3e28701755076ceed26d2ac1b0674a4ad71fac257ecbd21dc9"
+    ".agent/checkpoints/0093-menu-continue-new-world.md": "e427f78c65d7cd3e28701755076ceed26d2ac1b0674a4ad71fac257ecbd21dc9",
+    "scripts/game_state.gd": "ff53e6ec9ff8dc8d27ed30a421d06f69c47590a9d0e02c8cb30eb1361a97f454",
+    ".agent/evidence/competitive-arena-menu-entry-v1.md": "31d7ac562319447af4da34c57f2f8c95b91c1d7a0669e4045d2dfd3f984f30ba",
+    ".agent/evidence/main-menu-competitive-arena-1280x720.png": "ae199252f71ba558ed1a8190ce3adf0bdec2cadab51aa78fc2cb541f2be620ec",
+    ".agent/checkpoints/0094-menu-competitive-arena-entry.md": "94d96a38e89f40e1bc9dff2378bf88b62bee38cbffd709513e0d88a0f15b2f43"
   },
   "active_execution": null
 }

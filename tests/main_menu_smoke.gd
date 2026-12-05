@@ -18,7 +18,7 @@ func _run() -> void:
 	await process_frame
 	assert(audio._current_music_path.ends_with("music_menu_theme.wav"), "main menu should select its own title theme")
 	assert(audio._current_ambience_path.is_empty(), "main menu should not retain exploration ambience")
-	for action in ["continue", "new_world", "arena", "rpg", "race", "minigames", "collection", "credits", "support", "audio", "quit"]:
+	for action in ["continue", "new_world", "arena", "competitive_arena", "rpg", "race", "minigames", "collection", "credits", "support", "audio", "quit"]:
 		assert(menu.buttons.has(action), "main menu action should be available: %s" % action)
 	assert(menu.buttons.continue.disabled, "Continue should stay disabled before a world save exists")
 	assert(menu.get_node("CreatureShowcase").find_children("*", "TextureRect", true, false).size() == 4, "showcase should contain all four animal portraits")
@@ -86,6 +86,20 @@ func _run() -> void:
 	await _wait_for_scene()
 	assert(current_scene.name == "AnimaWildsMainMenu", "tactical setup should return to the main menu")
 	menu = current_scene
+	menu.buttons.competitive_arena.pressed.emit()
+	await _wait_for_scene()
+	assert(current_scene.name == "AnimaWildsArena" and current_scene.competitive_loadout_popup.visible, "Competitive Arena should enter the real normalized loadout draft directly")
+	assert(current_scene.competitive_species_option.item_count == 4 and current_scene.competitive_class_option.item_count == 12, "menu competitive route should expose authored creature and class loadouts")
+	current_scene.competitive_start_button.pressed.emit()
+	assert(current_scene.competitive_trial_active and current_scene.unified_capacity_normalization_enabled, "competitive draft should launch a normalized playable match")
+	current_scene.competitive_trial_button.pressed.emit()
+	assert(not current_scene.competitive_trial_active and not current_scene.unified_capacity_normalization_enabled, "competitive trial exit should restore ordinary arena rules")
+	_send_key(current_scene, KEY_T)
+	await _wait_for_scene()
+	_send_key(current_scene, KEY_ESCAPE)
+	await _wait_for_scene()
+	assert(current_scene.name == "AnimaWildsMainMenu", "competitive arena should retain a route back through exploration")
+	menu = current_scene
 
 	menu.buttons.arena.pressed.emit()
 	await _wait_for_scene()
@@ -142,7 +156,7 @@ func _run() -> void:
 	assert(audio._panel != null and audio._panel.visible, "audio settings action should open the existing settings panel")
 	audio.toggle_panel()
 	assert(not audio._panel.visible, "audio settings panel should close independently")
-	print("main_menu_smoke: PASS (Continue/New World persistence and confirmation, exploration, arena, RPG, race, twelve minigames, collection, credits, local feedback support and audio settings)")
+	print("main_menu_smoke: PASS (Continue/New World, quick and competitive arenas, normalized match entry/exit, RPG, race, twelve minigames, collection, credits, local support and audio settings)")
 	quit(0)
 
 

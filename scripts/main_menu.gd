@@ -75,6 +75,7 @@ func _build_menu() -> void:
 	_add_menu_button(column, "Continue", "continue", "ContinueButton")
 	_add_menu_button(column, "New World", "new_world", "NewWorldButton")
 	_add_menu_button(column, "Quick Arena", "arena", "ArenaButton")
+	_add_menu_button(column, "Competitive Arena", "competitive_arena", "CompetitiveArenaButton")
 	_add_menu_button(column, "Tactical RPG  ·  4×4", "rpg", "RpgButton")
 	_add_menu_button(column, "Ground Race", "race", "GroundRaceButton")
 	_add_menu_button(column, "Mini-games  ·  12 trails", "minigames", "MinigamesButton")
@@ -148,9 +149,9 @@ func _add_menu_button(parent: VBoxContainer, caption: String, action: String, no
 	button.add_theme_color_override("font_color", Color("#f2eddc"))
 	button.add_theme_color_override("font_hover_color", Color("#1c3026"))
 	button.add_theme_color_override("font_pressed_color", Color("#f3dfaa"))
-	button.add_theme_stylebox_override("normal", _make_panel_style(Color("#1d3b30"), Color("#789c80")))
-	button.add_theme_stylebox_override("hover", _make_panel_style(Color("#d8e9cf"), Color("#f0d69b")))
-	button.add_theme_stylebox_override("pressed", _make_panel_style(Color("#385b46"), Color("#f0d69b")))
+	button.add_theme_stylebox_override("normal", _make_menu_button_style(Color("#1d3b30"), Color("#789c80")))
+	button.add_theme_stylebox_override("hover", _make_menu_button_style(Color("#d8e9cf"), Color("#f0d69b")))
+	button.add_theme_stylebox_override("pressed", _make_menu_button_style(Color("#385b46"), Color("#f0d69b")))
 	button.pressed.connect(_on_menu_action.bind(action))
 	parent.add_child(button)
 	buttons[action] = button
@@ -171,6 +172,13 @@ func _make_panel_style(background: Color, border: Color) -> StyleBoxFlat:
 	return style
 
 
+func _make_menu_button_style(background: Color, border: Color) -> StyleBoxFlat:
+	var style := _make_panel_style(background, border)
+	style.content_margin_top = 1.0
+	style.content_margin_bottom = 1.0
+	return style
+
+
 func _on_menu_action(action: String) -> void:
 	match action:
 		"continue":
@@ -180,6 +188,9 @@ func _on_menu_action(action: String) -> void:
 		"explore":
 			get_tree().change_scene_to_file(EXPLORATION_SCENE)
 		"arena":
+			get_tree().change_scene_to_file(ARENA_SCENE)
+		"competitive_arena":
+			get_node("/root/GameState").pending_arena_entry_mode = "competitive_trial"
 			get_tree().change_scene_to_file(ARENA_SCENE)
 		"rpg":
 			get_tree().change_scene_to_file(RPG_SCENE)

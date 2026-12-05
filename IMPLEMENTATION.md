@@ -424,3 +424,9 @@ A execução AI-only de 100.224 jogos continua válida como baseline de sua pró
 - `WorldSession` autoload usa save schema 1 para guardar geração, seed procedural, área e posição atual. Continue restaura seed/posição e fica desabilitado sem save válido. New World confirma a substituição do save e cria nova geração/seed sem tocar perfil, inventário ou XP.
 - A seed dirige o hash espacial de Mosslight. Smokes de menu/exploração e `make test` passaram; captura revisada em `.agent/evidence/main-menu-continue-new-world-1280x720.png`. Evidência `.agent/evidence/continue-new-world-v1.md`, checkpoint `0093-menu-continue-new-world.md`.
 - Limite: só há a região Mosslight atual e o checkpoint do jogador; não registrar este sistema como mundo aberto completo, persistência de NPCs/missões ou GATE-09/12 verificado.
+
+## Entrada da Arena Competitiva pelo menu
+
+- “Competitive Arena” define uma solicitação transitória no `GameState`; a arena abre diretamente o rascunho local normalizado existente, sem passar pelo modo rápido/casual. O smoke inicia o trial e verifica restauração ao sair; o smoke de loadout cobre simetria/normalização e combate.
+- `main_menu_smoke`, `competitive_borrowed_loadout_smoke` e `make test` passaram; captura revisada `.agent/evidence/main-menu-competitive-arena-1280x720.png`. Evidência `.agent/evidence/competitive-arena-menu-entry-v1.md`, checkpoint `0094-menu-competitive-arena-entry.md`.
+- Multiplayer e servidores ainda não existem como destinos jogáveis. GATE-07 segue sem aceitação global.

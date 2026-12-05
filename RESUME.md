@@ -23,7 +23,8 @@
 
 - Checkpoint 0092 (`phase1.credits_support_routes_v1`) adicionou créditos verificáveis e formulário que salva feedback localmente. Smoke e suíte completa passaram; captura `.agent/evidence/main-menu-credits-support-1280x720.png` revisada.
 - Unidade 0093 implementou Continue/New World pelo autoload `WorldSession`: sessão local versionada, seed/posição retomadas, confirmação ao substituir e perfil preservado. Smokes e `make test` passaram; `.agent/evidence/continue-new-world-v1.md` registra também que isso não constitui mundo aberto integral.
-- `phase1.main_menu_full_access` segue em progresso. Próxima tarefa: arena competitiva integrada às regras/torneio existentes; depois laboratório, multiplayer e servidores comunitários. Não expor opções sem sistema funcional.
+- Unidade 0094 conectou “Competitive Arena” diretamente ao rascunho normalizado e trial local existente. Smoke cobre entrada/início/saída; `make test` passou. Evidência `.agent/evidence/competitive-arena-menu-entry-v1.md`.
+- `phase1.main_menu_full_access` segue em progresso. Próximos destinos: laboratório interativo, Multiplayer e Servidores comunitários; não expor rotas até que cada uma tenha sistema funcional.
 
 ## Unidade mais recente
 
