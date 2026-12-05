@@ -98,7 +98,8 @@
     "audio.context_music_runtime_v1",
     "audio.combat_cues_v1",
     "audio.ambience_loops_v1",
-    "audio.elemental_cue_palette_v1"
+    "audio.elemental_cue_palette_v1",
+    "audio.fusion_cues_v1"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -115,8 +116,8 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0076-audio-elemental-cue-palette.md",
-  "next_action": "Ampliar variações de defesa, esquiva e fusões; concluir seleção contextual e revisão auditiva de mix/espacialização/emendas. Integrar chuva/caverna/festival apenas em cenas reais e executar auditoria formal GATE-15 após a evidência.",
+  "last_checkpoint": "0077-audio-fusion-cues.md",
+  "next_action": "Completar variações de defesa/esquiva, selecionar as camas ambientais em cenas reais quando disponíveis e revisar auditivamente timbres, mixagem, espacialização e emendas; consolidar evidências antes de auditar formalmente GATE-15.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -328,7 +329,13 @@
     "python3 tools/validate_audio_catalog.py PASS: 16 músicas, 27 SFX (inclui 12 variantes elementais distintas) e cinco ambiências",
     "audio_effects_smoke percorre e roteia os 12 cues elementais; PASS",
     "make test após catálogo elemental: exit 0; smokes e validadores completos",
-    "git diff --check PASS"
+    "git diff --check PASS",
+    "duas execuções integrais de tools/generate_audio.py idênticas: hash agregado 5f791c884a41bcae5ba3bf8c7ff0327f618ac2a2050d7b7b5738dec16054203e",
+    "python3 tools/validate_audio_catalog.py PASS: 16 músicas, 29 SFX incluindo 12 elementos e variantes de fusão de classe/elemento, cinco ambiências",
+    "audio_effects_smoke PASS: seleção distinta dos cues de fusão de classe e elemental",
+    "make test após separar cues de fusão: exit 0; smokes, validadores de assets/áudio/conteúdo e unit test do benchmark",
+    "python3 -m py_compile tools/validate_audio_catalog.py PASS",
+    "python3 tools/validate_audio_catalog.py após validação de hashes distintos das duas fusões: PASS"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -540,7 +547,12 @@
     "python3 tools/validate_audio_catalog.py PASS: 16 músicas, 27 SFX (inclui 12 variantes elementais distintas) e cinco ambiências",
     "audio_effects_smoke percorre e roteia os 12 cues elementais; PASS",
     "make test após catálogo elemental: exit 0; smokes e validadores completos",
-    "git diff --check PASS"
+    "git diff --check PASS",
+    "python3 tools/validate_audio_catalog.py PASS: 16 músicas, 29 SFX incluindo 12 elementos e variantes de fusão de classe/elemento, cinco ambiências",
+    "audio_effects_smoke PASS: seleção distinta dos cues de fusão de classe e elemental",
+    "make test após separar cues de fusão: exit 0; smokes, validadores de assets/áudio/conteúdo e unit test do benchmark",
+    "python3 -m py_compile tools/validate_audio_catalog.py PASS",
+    "python3 tools/validate_audio_catalog.py após validação de hashes distintos das duas fusões: PASS"
   ],
   "tests_failed": [],
   "evidence": [
@@ -743,7 +755,8 @@
     ".agent/evidence/audio-context-music-v1.md",
     ".agent/evidence/audio-combat-cues-v1.md",
     ".agent/evidence/audio-ambience-loops-v1.md",
-    ".agent/evidence/audio-elemental-cue-palette-v1.md"
+    ".agent/evidence/audio-elemental-cue-palette-v1.md",
+    ".agent/evidence/audio-fusion-cues-v1.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -792,7 +805,7 @@
     "A execução 100k é baseline de hash anterior à alteração de scripts/arena.gd para a modalidade dedicada; nova execução versionada é necessária para o gate de equilíbrio.",
     "GATE-14 está 10/12; faltam Arena de Expulsão de Adversários e Expedição Cooperativa Temporizada.",
     "Benchmark de 100.224 partidas é uma baseline de hashes anteriores à integração da sobrevivência; uma execução nova e versionada é necessária para aceitar a versão atual.",
-    "GATE-15 segue pendente: chuva/caverna/festival ainda não estão ligados a cenas próprias; defesa/esquiva/fusões ainda precisam de variantes auditivas e nenhum avaliador ouviu o catálogo para revisar mix/espacialização/emendas."
+    "GATE-15 segue pendente: defesa/esquiva precisam de variações adicionais; três camas aguardam cenas/contextos reais; mixagem, espacialização, transições e emendas não receberam avaliação auditiva."
   ],
   "blockers": [],
   "content_version": "0.1.0",
@@ -992,13 +1005,16 @@
     "assets/audio/precision_hit.wav": "96dc58db2e49b81d2db31324548f97dd9f904ee432146bf4c725fe918d9369ac",
     ".agent/evidence/precision-trial-1280x720.png": "e4ca7f6d7886a696286a1ba8e5349de8a3b796d86abfeecaaa0e5574682109f4",
     ".agent/evidence/precision-trial-minigame-v1.md": "f34aa9dc46d41277fcd6939c30ec7158720a027e27ab11ddee0e0857b4063d41",
-    "tools/generate_audio.py": "85bb55ea158d8e8d2afa6e8f81c0556b9cefe01081c59ef12d012c4976902e5a",
-    "tools/validate_audio_catalog.py": "b371356814285f704565eb6f66874c493c5804e7cd5900a08e3de95d0ed31f63",
-    "assets/audio/manifest.json": "3a9dd64402217f10ffdc9e9e53d3759117e5274234e3430bda4c9a8533b87abf",
+    "tools/generate_audio.py": "c5bea5f19aa556a671fe599e39815c4458f4daee35795f08c9667e5a8dfc9927",
+    "tools/validate_audio_catalog.py": "9c7e5e40c1d2ffb85176112eb7d7c4239e349af8600db7e7f7d5e3e33e239cdc",
+    "assets/audio/manifest.json": "4ba1459aab212e7ecc4ec4984a2ad7620bd79e3215a896a2cbc65db0838713c5",
     ".agent/evidence/audio-elemental-cue-palette-v1.md": "cdd8c5425bffdb7ec78e95a4c07e7e0264113a5e81bb4b8dfbe5d560c05e6945",
-    ".agent/checkpoints/0076-audio-elemental-cue-palette.md": "f7cf2bda780a9a0f6861a2eb22e934f2bbedcad0d656542716e6ea1c285bb726"
+    ".agent/checkpoints/0076-audio-elemental-cue-palette.md": "f7cf2bda780a9a0f6861a2eb22e934f2bbedcad0d656542716e6ea1c285bb726",
+    ".agent/evidence/audio-fusion-cues-v1.md": "2edb272144d8a8e848ba514300690acbf4d46963faf00066def9431ec92f4817",
+    ".agent/checkpoints/0077-audio-fusion-cues.md": "3ac23bcd35bdeae2f972124d76d12c13bf983c6ce6be91692280c9a8b3a3e0b5",
+    "ROADMAP.md": "23015579acabe4a7d50b0ebbd46b10fbe93b903d774dcfacbb9a02e5302d7f59"
   },
-  "last_implementation_commit": "ee6f600",
+  "last_implementation_commit": "bb457a4",
   "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",
   "artifact_hashes": {
     "content/competitive_trial_rules.json": "9d92e13ce765109330a5d3742e8d47e14a5918964e8773df66c6a319cdf06a60",
