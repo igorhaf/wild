@@ -2,10 +2,13 @@ extends RefCounted
 
 const ROSTER_PATH := "res://content/arena_roster.json"
 const RULES_PATH := "res://content/rpg_rules.json"
+const SYNERGY_PATH := "res://content/rpg_synergies.json"
 const MAX_TEAM_SIZE := 4
 
 var rules: Dictionary = {}
 var roster: Dictionary = {}
+var synergy_catalog: Dictionary = {}
+var synergy_recipes: Array = []
 var seed_value: int
 var round_number := 0
 var initiative: Array[String] = []
@@ -19,12 +22,17 @@ func _init(seed: int = 1) -> void:
 	seed_value = seed
 	var rules_file := FileAccess.open(RULES_PATH, FileAccess.READ)
 	var roster_file := FileAccess.open(ROSTER_PATH, FileAccess.READ)
-	assert(rules_file != null and roster_file != null, "RPG battle requires authored rule and roster catalogs")
+	var synergy_file := FileAccess.open(SYNERGY_PATH, FileAccess.READ)
+	assert(rules_file != null and roster_file != null and synergy_file != null, "RPG battle requires authored rule, roster and synergy catalogs")
 	var parsed_rules: Variant = JSON.parse_string(rules_file.get_as_text())
 	var parsed_roster: Variant = JSON.parse_string(roster_file.get_as_text())
+	var parsed_synergies: Variant = JSON.parse_string(synergy_file.get_as_text())
 	assert(parsed_rules is Dictionary and int(parsed_rules.get("schema_version", 0)) == 1, "RPG rules schema must be version 1")
 	assert(parsed_roster is Dictionary and parsed_roster.get("fighters", []) is Array, "RPG roster catalog must be valid")
+	assert(parsed_synergies is Dictionary and int(parsed_synergies.get("schema_version", 0)) == 1, "RPG synergy catalog schema must be version 1")
 	rules = parsed_rules
+	synergy_catalog = parsed_synergies
+	synergy_recipes = parsed_synergies.get("recipes", [])
 	for fighter in parsed_roster.fighters:
 		roster[str(fighter.id)] = fighter
 
@@ -51,7 +59,9 @@ func start_match(team_size: int, blue_ids: Array[String], red_ids: Array[String]
 				"speed": float(fighter.speed), "attack": int(fighter.base_damage),
 				"max_hp": int(fighter.max_hp), "hp": int(fighter.max_hp),
 				"formation_slot": slot, "guard": 0, "protected_by": "", "protect_target": "",
-				"heal_charges": int(rules.actions.heal.charges_per_battle)
+				"heal_charges": int(rules.actions.heal.charges_per_battle),
+				"energy": int(rules.actions.synergy.energy), "synergy_charges": int(rules.actions.synergy.charges_per_creature),
+				"statuses": []
 			}
 	_begin_round()
 	return get_state()
@@ -63,7 +73,7 @@ func current_actor_id() -> String:
 	return initiative[turn_index]
 
 
-func legal_targets(actor_id: String, action_id: String) -> Array[String]:
+func legal_targets(actor_id: String, action_id: String, synergy_id: String = "") -> Array[String]:
 	var targets: Array[String] = []
 	if not combatants.has(actor_id) or int(combatants[actor_id].hp) <= 0:
 		return targets
@@ -83,11 +93,17 @@ func legal_targets(actor_id: String, action_id: String) -> Array[String]:
 			"protect", "swap":
 				if same_team and str(target_id) != actor_id:
 					targets.append(str(target_id))
+			"synergy":
+				var synergy := _find_available_synergy(actor_id, synergy_id)
+				if not synergy.is_empty():
+					var wants_enemy := str(synergy.target_side) == "enemy"
+					if wants_enemy != same_team and (not wants_enemy or _can_target_enemy(actor, target)):
+						targets.append(str(target_id))
 	targets.sort()
 	return targets
 
 
-func submit_action(actor_id: String, action_id: String, target_id: String = "") -> Dictionary:
+func submit_action(actor_id: String, action_id: String, target_id: String = "", synergy_id: String = "") -> Dictionary:
 	if result.finished:
 		return {"ok": false, "error": "battle_finished"}
 	if actor_id != current_actor_id():
@@ -95,7 +111,7 @@ func submit_action(actor_id: String, action_id: String, target_id: String = "") 
 	var actor: Dictionary = combatants[actor_id]
 	if int(actor.hp) <= 0:
 		return {"ok": false, "error": "actor_knocked_out"}
-	var validation_error := _validate_action(actor_id, actor, action_id, target_id)
+	var validation_error := _validate_action(actor_id, actor, action_id, target_id, synergy_id)
 	if not validation_error.is_empty():
 		return {"ok": false, "error": validation_error}
 	# A guard remains active until the protected unit is hit or its next activation.
@@ -115,7 +131,8 @@ func submit_action(actor_id: String, action_id: String, target_id: String = "") 
 				target.protected_by = ""
 				combatants[target_id] = target
 				target = combatants[target_id_after_protection]
-			var damage: int = maxi(1, int(actor.attack) - int(target.guard))
+			var damage: int = maxi(1, int(actor.attack) - _status_damage_reduction(actor) - int(target.guard))
+			_consume_status_trigger(actor, "incoming_strike")
 			target.guard = 0
 			target.hp = maxi(0, int(target.hp) - damage)
 			combatants[target_id_after_protection] = target
@@ -153,6 +170,48 @@ func submit_action(actor_id: String, action_id: String, target_id: String = "") 
 			ally.formation_slot = actor_slot
 			combatants[actor_id] = actor
 			combatants[target_id] = ally
+		"synergy":
+			var synergy := _find_available_synergy(actor_id, synergy_id)
+			var synergy_target: Dictionary = actor if target_id == actor_id else combatants[target_id]
+			actor.energy = int(actor.energy) - int(synergy.energy_cost)
+			actor.synergy_charges = int(actor.synergy_charges) - 1
+			event.synergy_id = synergy_id
+			event.partner_id = str(synergy.partner_id)
+			if str(synergy.kind) == "elemental":
+				var actual_target_id := target_id
+				var protector_id := str(synergy_target.protected_by)
+				if not protector_id.is_empty() and _is_living_target(protector_id):
+					actual_target_id = protector_id
+					var ally: Dictionary = synergy_target
+					ally.protected_by = ""
+					combatants[target_id] = ally
+					var protector: Dictionary = combatants[protector_id]
+					protector.protect_target = ""
+					combatants[protector_id] = protector
+					synergy_target = protector
+				var damage: int = maxi(1, int(actor.attack) + int(synergy.damage_bonus) - _status_damage_reduction(actor) - int(synergy_target.guard))
+				_consume_status_trigger(actor, "incoming_strike")
+				synergy_target.guard = 0
+				synergy_target.hp = maxi(0, int(synergy_target.hp) - damage)
+				event.amount = damage
+				event.target = actual_target_id
+				event.protected_ally = actual_target_id != target_id
+				event.knockout = int(synergy_target.hp) == 0
+				var status_id := str(synergy.get("status_id", ""))
+				if not status_id.is_empty():
+					_apply_status(synergy_target, status_id)
+					event.status_id = status_id
+			else:
+				var restored: int = mini(int(synergy.get("heal_amount", 0)), int(synergy_target.max_hp) - int(synergy_target.hp))
+				synergy_target.hp = int(synergy_target.hp) + restored
+				synergy_target.guard = int(synergy_target.guard) + int(synergy.get("guard_points", 0))
+				event.amount = restored
+				event.guard_granted = int(synergy.get("guard_points", 0))
+			if target_id == actor_id:
+				actor = synergy_target
+			else:
+				var resolved_target_id := str(event.target) if str(synergy.kind) == "elemental" else target_id
+				combatants[resolved_target_id] = synergy_target
 		"pass":
 			pass
 		_:
@@ -177,7 +236,8 @@ func get_state() -> Dictionary:
 		"rules_version": str(rules.get("rules_version", "")), "seed": seed_value,
 		"round": round_number, "initiative": initiative.duplicate(), "turn_index": turn_index,
 		"current_actor": current_actor_id(), "combatants": combatants.duplicate(true),
-		"result": result.duplicate(true), "history": history.duplicate(true)
+		"result": result.duplicate(true), "history": history.duplicate(true),
+		"synergy_catalog_version": str(synergy_catalog.get("catalog_version", ""))
 	}
 
 
@@ -204,10 +264,23 @@ func _begin_round() -> void:
 
 func _advance_turn() -> void:
 	turn_index += 1
-	while turn_index < initiative.size() and int(combatants[initiative[turn_index]].hp) <= 0:
-		turn_index += 1
-	if turn_index >= initiative.size():
-		_begin_round()
+	while not result.finished:
+		if turn_index >= initiative.size():
+			_begin_round()
+			if result.finished:
+				return
+		var next_actor_id := initiative[turn_index]
+		if int(combatants[next_actor_id].hp) <= 0:
+			turn_index += 1
+			continue
+		_tick_statuses(next_actor_id)
+		_check_victory()
+		if result.finished:
+			return
+		if int(combatants[next_actor_id].hp) <= 0:
+			turn_index += 1
+			continue
+		return
 
 
 func _check_victory() -> void:
@@ -228,7 +301,7 @@ func _is_living_target(unit_id: String) -> bool:
 	return combatants.has(unit_id) and int(combatants[unit_id].hp) > 0
 
 
-func _validate_action(actor_id: String, actor: Dictionary, action_id: String, target_id: String) -> String:
+func _validate_action(actor_id: String, actor: Dictionary, action_id: String, target_id: String, synergy_id: String) -> String:
 	match action_id:
 		"strike":
 			return "strike_requires_living_enemy" if not legal_targets(actor_id, action_id).has(target_id) else ""
@@ -246,6 +319,15 @@ func _validate_action(actor_id: String, actor: Dictionary, action_id: String, ta
 			return "protect_requires_living_ally" if not legal_targets(actor_id, action_id).has(target_id) else ""
 		"swap":
 			return "swap_requires_living_ally" if not legal_targets(actor_id, action_id).has(target_id) else ""
+		"synergy":
+			var synergy := _find_available_synergy(actor_id, synergy_id)
+			if synergy.is_empty():
+				return "synergy_recipe_unavailable"
+			if int(actor.energy) < int(synergy.energy_cost) or int(actor.synergy_charges) <= 0:
+				return "synergy_cost_unavailable"
+			if not legal_targets(actor_id, action_id, synergy_id).has(target_id):
+				return "synergy_target_invalid"
+			return ""
 		_:
 			return "unknown_action"
 
@@ -273,3 +355,92 @@ func _clear_actor_protection(actor_id: String, actor: Dictionary) -> void:
 		target.protected_by = ""
 		combatants[protected_id] = target
 	actor.protect_target = ""
+
+
+func available_synergies(actor_id: String) -> Array[Dictionary]:
+	var available: Array[Dictionary] = []
+	if not combatants.has(actor_id) or int(combatants[actor_id].hp) <= 0:
+		return available
+	var actor: Dictionary = combatants[actor_id]
+	for recipe_value in synergy_recipes:
+		var recipe: Dictionary = recipe_value
+		if int(actor.energy) < int(recipe.get("energy_cost", 0)) or int(actor.synergy_charges) < int(recipe.get("charges_per_battle", 1)):
+			continue
+		var key := "element_id" if str(recipe.kind) == "elemental" else "class_id"
+		var pair: Array = recipe.pair
+		if not pair.has(str(actor[key])):
+			continue
+		for ally_id in combatants:
+			var ally: Dictionary = combatants[ally_id]
+			if str(ally.team_id) != str(actor.team_id) or str(ally_id) == actor_id or int(ally.hp) <= 0:
+				continue
+			if pair.has(str(ally[key])) and str(ally[key]) != str(actor[key]):
+				var result_value: Dictionary = recipe.duplicate(true)
+				result_value.partner_id = str(ally_id)
+				available.append(result_value)
+				break
+	return available
+
+
+func _find_available_synergy(actor_id: String, synergy_id: String) -> Dictionary:
+	for synergy in available_synergies(actor_id):
+		if str(synergy.id) == synergy_id:
+			return synergy
+	return {}
+
+
+func _apply_status(unit: Dictionary, status_id: String) -> void:
+	var status_definitions: Dictionary = synergy_catalog.get("statuses", {})
+	if not status_definitions.has(status_id):
+		return
+	var definition: Dictionary = status_definitions[status_id]
+	var duration := int(definition.duration_activations)
+	var statuses: Array = unit.statuses
+	for index in range(statuses.size()):
+		if str(statuses[index].id) == status_id:
+			statuses[index].remaining = maxi(int(statuses[index].remaining), duration)
+			unit.statuses = statuses
+			return
+	statuses.append({"id": status_id, "remaining": duration})
+	unit.statuses = statuses
+
+
+func _status_damage_reduction(unit: Dictionary) -> int:
+	var reduction := 0
+	for status in unit.get("statuses", []):
+		var definition: Dictionary = synergy_catalog.get("statuses", {}).get(str(status.id), {})
+		reduction += int(definition.get("damage_reduction", 0))
+	return reduction
+
+
+func _tick_statuses(unit_id: String) -> void:
+	var unit: Dictionary = combatants[unit_id]
+	var statuses: Array = unit.statuses
+	var kept: Array = []
+	for status in statuses:
+		var status_id := str(status.id)
+		var definition: Dictionary = synergy_catalog.get("statuses", {}).get(status_id, {})
+		var remaining := int(status.remaining)
+		var definition_trigger := str(definition.get("trigger", ""))
+		if status_id == "burn" and definition_trigger == "start_of_unit_activation":
+			var damage := int(definition.get("damage_per_activation", 0))
+			unit.hp = maxi(0, int(unit.hp) - damage)
+			history.append({"round": round_number, "actor": unit_id, "action": "status_tick", "status_id": status_id, "amount": damage})
+		if definition_trigger == "start_of_unit_activation":
+			remaining -= 1
+		if remaining > 0 and int(unit.hp) > 0:
+			status.remaining = remaining
+			kept.append(status)
+	unit.statuses = kept
+	combatants[unit_id] = unit
+
+
+func _consume_status_trigger(unit: Dictionary, trigger_id: String) -> void:
+	var kept: Array = []
+	for status in unit.get("statuses", []):
+		var definition: Dictionary = synergy_catalog.get("statuses", {}).get(str(status.id), {})
+		if str(definition.get("trigger", "")) == trigger_id:
+			status.remaining = int(status.remaining) - 1
+		if int(status.remaining) > 0:
+			kept.append(status)
+	unit.statuses = kept

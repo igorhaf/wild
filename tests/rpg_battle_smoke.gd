@@ -11,11 +11,13 @@ func _initialize() -> void:
 		assert(int(rules.team_sizes[i]) == i + 1, "RPG team sizes must be contiguous from 1 to 4")
 	_test_guard_and_heal()
 	_test_formation_protection_and_swap()
+	_test_elemental_status_synergy()
+	_test_class_support_synergy()
 	for team_size in [1, 2, 3, 4]:
 		var first := _play_match(team_size, 8421)
 		var replay := _play_match(team_size, 8421)
 		assert(first == replay, "same-seed RPG match must reproduce every state hash for %dv%d" % [team_size, team_size])
-	print("rpg_battle_smoke: PASS (1v1–4v4, initiative, guard/heal, formation, ally protection, swaps, legal targets, elimination and replay hashes)")
+	print("rpg_battle_smoke: PASS (1v1–4v4, initiative, guard/heal, formation, protection, swaps, elemental burn and class synergy, elimination and replay hashes)")
 	quit(0)
 
 
@@ -74,6 +76,102 @@ func _test_formation_protection_and_swap() -> void:
 	var target_slot := int(battle.combatants[swap_target].formation_slot)
 	assert(battle.submit_action(first_actor, "swap", swap_target).ok, "living allies should exchange formation positions")
 	assert(int(battle.combatants[first_actor].formation_slot) == target_slot and int(battle.combatants[swap_target].formation_slot) == before_slot, "swap should exchange both positions")
+
+
+func _test_elemental_status_synergy() -> void:
+	var first_hash := _run_cinder_synergy_scenario(103)
+	var replay_hash := _run_cinder_synergy_scenario(103)
+	assert(first_hash == replay_hash, "elemental synergy and status ticks should produce an identical replay hash")
+	var battle = BattleScript.new(105)
+	var blue_team: Array[String] = ["ember_fox", "moss_badger", "river_otter", "amber_beetle"]
+	var red_team: Array[String] = ["amber_beetle", "river_otter", "moss_badger", "ember_fox"]
+	battle.start_match(4, blue_team, red_team)
+	var riptide_ready := false
+	for recipe in battle.available_synergies("blue:2"):
+		if str(recipe.id) == "riptide_mist" and str(recipe.partner_id) == "blue:3":
+			riptide_ready = true
+	assert(riptide_ready and battle.current_actor_id() == "blue:2", "water and wind companions should form a usable synergy on the river otter activation")
+	assert(battle.submit_action("blue:2", "synergy", "red:0", "riptide_mist").ok, "water and wind synergy should resolve from its catalog recipe")
+	assert(int(battle.combatants["red:0"].hp) == 86, "riptide mist should apply its declared bonus damage")
+	assert(str(battle.combatants["red:0"].statuses[0].id) == "dampened", "riptide mist should apply its declared damage-reduction status")
+	while battle.current_actor_id() != "red:0":
+		var current := battle.current_actor_id()
+		assert(not current.is_empty(), "dampened target should reach its next activation")
+		assert(battle.submit_action(current, "pass").ok, "setup actors should pass to dampened target")
+	assert(int(battle.combatants["red:0"].statuses[0].remaining) == 2, "incoming-strike status should not decay on activation")
+	assert(battle.submit_action("red:0", "strike", "blue:0").ok, "dampened creature should still be able to act")
+	assert(int(battle.combatants["blue:0"].hp) == 87, "dampened should reduce the creature's next strike by its declared amount")
+	assert(int(battle.combatants["red:0"].statuses[0].remaining) == 1, "first incoming strike should consume one dampened charge")
+	while battle.current_actor_id() != "red:0":
+		var current := battle.current_actor_id()
+		assert(not current.is_empty(), "dampened target should reach a second activation")
+		assert(battle.submit_action(current, "pass").ok, "actors should pass to the second dampened strike")
+	assert(battle.submit_action("red:0", "strike", "blue:0").ok, "dampened target should keep its next action")
+	assert(int(battle.combatants["blue:0"].hp) == 74 and battle.combatants["red:0"].statuses.is_empty(), "second affected strike should consume dampened")
+	while battle.current_actor_id() != "red:0":
+		var current := battle.current_actor_id()
+		assert(not current.is_empty(), "attacker should reach an activation after dampened expires")
+		assert(battle.submit_action(current, "pass").ok, "actors should pass after dampened expires")
+	assert(battle.submit_action("red:0", "strike", "blue:0").ok, "attacker should take its next action without dampened")
+	assert(int(battle.combatants["blue:0"].hp) == 58, "expired dampened should no longer reduce attack damage")
+
+
+func _run_cinder_synergy_scenario(seed: int) -> String:
+	var battle = BattleScript.new(seed)
+	var blue_team: Array[String] = ["ember_fox", "moss_badger", "river_otter", "amber_beetle"]
+	var red_team: Array[String] = ["amber_beetle", "river_otter", "moss_badger", "ember_fox"]
+	battle.start_match(4, blue_team, red_team)
+	var recipes: Array[Dictionary] = battle.available_synergies("blue:0")
+	var cinder_ready := false
+	for recipe in recipes:
+		if str(recipe.id) == "cinder_squall" and str(recipe.partner_id) == "blue:3":
+			cinder_ready = true
+	assert(cinder_ready, "fire and wind allies should expose their catalogued elemental synergy")
+	assert(battle.legal_targets("blue:0", "synergy", "cinder_squall").has("red:0"), "elemental synergy should expose legal frontline enemy targets")
+	while battle.current_actor_id() != "blue:0":
+		var current := battle.current_actor_id()
+		assert(not current.is_empty(), "battle should reach the Ember Fox activation")
+		assert(battle.submit_action(current, "pass").ok, "setup actors should pass")
+	var hp_before := int(battle.combatants["red:0"].hp)
+	assert(battle.submit_action("blue:0", "synergy", "red:0", "cinder_squall").ok, "catalogued elemental synergy should resolve")
+	assert(int(battle.combatants["red:0"].hp) == hp_before - 18, "elemental synergy should apply base attack plus catalogued bonus")
+	assert(int(battle.combatants["blue:0"].energy) == 75 and int(battle.combatants["blue:0"].synergy_charges) == 0, "synergy should spend its declared energy and charge")
+	assert(battle.combatants["red:0"].statuses.size() == 1 and str(battle.combatants["red:0"].statuses[0].id) == "burn", "elemental synergy should apply its declared status")
+	while battle.current_actor_id() != "red:0":
+		var current := battle.current_actor_id()
+		assert(not current.is_empty(), "burning target should retain an activation")
+		assert(battle.submit_action(current, "pass").ok, "remaining actors should pass to the burning unit")
+	assert(int(battle.combatants["red:0"].hp) == hp_before - 22, "burn should tick at the start of the target activation")
+	assert(int(battle.combatants["red:0"].statuses[0].remaining) == 1, "burn should retain one declared activation")
+	assert(battle.submit_action("red:0", "pass").ok, "burning target should take its turn")
+	while battle.current_actor_id() != "red:0":
+		var current := battle.current_actor_id()
+		assert(not current.is_empty(), "burning target should survive until its second tick")
+		assert(battle.submit_action(current, "pass").ok, "remaining actors should pass to the second burn tick")
+	assert(int(battle.combatants["red:0"].hp) == hp_before - 26 and battle.combatants["red:0"].statuses.is_empty(), "burn should expire after its second deterministic activation tick")
+	return battle.state_hash()
+
+
+func _test_class_support_synergy() -> void:
+	var battle = BattleScript.new(104)
+	var blue_team: Array[String] = ["moss_badger", "river_otter"]
+	var red_team: Array[String] = ["ember_fox", "river_otter"]
+	battle.start_match(2, blue_team, red_team)
+	var recipes: Array[Dictionary] = battle.available_synergies("blue:0")
+	var bulwark_ready := false
+	for recipe in recipes:
+		if str(recipe.id) == "roottide_bulwark" and str(recipe.partner_id) == "blue:1":
+			bulwark_ready = true
+	assert(bulwark_ready, "guardian and mystic allies should expose their class synergy")
+	assert(battle.submit_action("blue:1", "pass").ok, "mystic should pass so the guardian can act after its ally is attacked")
+	assert(battle.current_actor_id() == "red:1", "equal-speed river otters should use deterministic side tie-break")
+	assert(battle.submit_action("red:1", "strike", "blue:0").ok, "enemy should create a real missing-health state")
+	assert(battle.submit_action("red:0", "pass").ok, "faster enemy should pass before the guardian's support action")
+	assert(battle.current_actor_id() == "blue:0", "guardian should act after the incoming strike")
+	var damaged_hp := int(battle.combatants["blue:0"].hp)
+	assert(battle.submit_action("blue:0", "synergy", "blue:0", "roottide_bulwark").ok, "class synergy should heal and reinforce an allied target")
+	assert(int(battle.combatants["blue:0"].hp) == mini(100, damaged_hp + 12), "class synergy should heal by its declared amount")
+	assert(int(battle.combatants["blue:0"].guard) == 6, "class synergy should grant its declared guard")
 
 
 func _play_match(team_size: int, seed: int) -> Array[String]:

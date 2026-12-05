@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "catalog_version": "0.1.0",
+  "statuses": {
+    "burn": {
+      "duration_activations": 2,
+      "damage_per_activation": 4,
+      "trigger": "start_of_unit_activation",
+      "refresh": "maximum_remaining_duration"
+    },
+    "dampened": {
+      "duration_activations": 2,
+      "damage_reduction": 3,
+      "trigger": "incoming_strike",
+      "refresh": "maximum_remaining_duration"
+    }
+  },
+  "recipes": [
+    {
+      "id": "cinder_squall",
+      "kind": "elemental",
+      "pair": ["fire", "wind"],
+      "name": "Cinder Squall",
+      "target_side": "enemy",
+      "energy_cost": 25,
+      "charges_per_battle": 1,
+      "damage_bonus": 5,
+      "status_id": "burn"
+    },
+    {
+      "id": "riptide_mist",
+      "kind": "elemental",
+      "pair": ["water", "wind"],
+      "name": "Riptide Mist",
+      "target_side": "enemy",
+      "energy_cost": 25,
+      "charges_per_battle": 1,
+      "damage_bonus": 3,
+      "status_id": "dampened"
+    },
+    {
+      "id": "roottide_bulwark",
+      "kind": "class",
+      "pair": ["guardian", "mystic"],
+      "name": "Roottide Bulwark",
+      "target_side": "ally",
+      "energy_cost": 30,
+      "charges_per_battle": 1,
+      "heal_amount": 12,
+      "guard_points": 6
+    }
+  ]
+}

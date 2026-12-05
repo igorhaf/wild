@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "rules_version": "0.2.0",
+  "rules_version": "0.3.0",
   "team_sizes": [1, 2, 3, 4],
   "priority_team_size": 4,
   "formation": {
@@ -19,6 +19,7 @@
     "protect": {"target": "ally_single", "redirect": "next_enemy_strike", "duration": "until_protector_next_activation"},
     "swap": {"target": "living_ally_single", "effect": "exchange_formation_positions"},
     "heal": {"target": "ally_single", "amount": 18, "charges_per_battle": 2},
+    "synergy": {"target": "recipe_defined_single", "energy": 100, "charges_per_creature": 1},
     "pass": {"target": "none", "effect": "end_turn"}
   },
   "conditions": {
