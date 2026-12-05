@@ -38,3 +38,5 @@ Fases não encerram nem substituem o Goal persistente.
 
 
 - Atualização 2026-12-04: motor do RPG adicionou receitas declarativas e dois efeitos de estado com replay determinístico; ainda faltam ambiente, ações conjuntas, IA, interface, persistência e aceitação GATE-10 (`.agent/evidence/rpg-status-synergy-v1.md`).
+
+- Atualização 2026-12-04: o RPG agora aplica três ambientes versionados e sinergias com dois contribuidores, custos para ambos, slots legais, proteção/guarda, resolução terminal e replay determinístico (`.agent/evidence/rpg-environment-joint-actions-v1.md`). GATE-10 permanece em progresso: IA tática, UI, seleção/persistência, balanceamento e evidência integral seguem pendentes.

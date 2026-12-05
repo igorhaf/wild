@@ -1909,7 +1909,7 @@
     },
     {
       "id": "rpg.turn_engine_tactical_depth_v1",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "rpg.turn_engine_core_v1"
       ],
@@ -1919,7 +1919,7 @@
         "tests/rpg_battle_smoke.gd"
       ],
       "acceptance": "Extend the strategic battle beyond single-target exchanges with explicit formation/position rules, legal ally protection and swaps, statuses, class/element interactions, environmental effects and joint actions; version rules, preserve deterministic replay, and test each mechanic before connecting UI.",
-      "evidence": "Not yet implemented. GATE-10 remains in progress."
+      "evidence": ".agent/evidence/rpg-environment-joint-actions-v1.md; rpg_battle_smoke, make test e validadores PASS."
     },
     {
       "id": "rpg.formation_protection_v1",
@@ -1953,7 +1953,7 @@
     },
     {
       "id": "rpg.environment_joint_actions_v1",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "rpg.status_synergy_v1"
       ],
@@ -1964,7 +1964,22 @@
         "tests/rpg_battle_smoke.gd"
       ],
       "acceptance": "Implement deterministic, versioned tactical environment effects and genuinely joint actions involving multiple living allies; define legal positions, costs, resolution order, interaction with statuses/guard/protection, terminal behavior and reproducible replay. Verify every effect without overstating full RPG acceptance.",
-      "evidence": "Not yet implemented; GATE-10 remains in progress."
+      "evidence": ".agent/evidence/rpg-environment-joint-actions-v1.md; rpg_battle_smoke, make test e validadores PASS."
+    },
+    {
+      "id": "rpg.playable_battle_flow_v1",
+      "status": "in_progress",
+      "depends_on": [
+        "rpg.turn_engine_tactical_depth_v1"
+      ],
+      "files": [
+        "scenes/rpg_battle.tscn",
+        "scripts/rpg_battle_ui.gd",
+        "scripts/game_state.gd",
+        "tests/rpg_battle_ui_smoke.gd",
+        "Makefile"
+      ],
+      "acceptance": "Integrate the deterministic 1v1–4v4 tactical engine into a playable local 2D flow with team and environment selection, turn/formation/status display, legal action/target controls, result and return navigation; verify keyboard/gamepad flow, deterministic outcomes and full regression. Keep tactical AI and battle-profile persistence as explicit follow-up criteria; do not claim full GATE-10."
     }
   ]
 }

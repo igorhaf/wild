@@ -339,3 +339,5 @@ Integrados seis amuletos emprestados e quatro estratos de nível real ao vetor c
 
 
 - Unidade 0084 concluída: três sinergias por receitas versionadas, custos/cargas, estados burn/dampened com disparos distintos e suporte guardião+místico. Replay idêntico e suíte integral `make test` passaram; aviso não fatal de ObjectDB no teardown do smoke de áudio está documentado. GATE-10 continua parcial. Evidência `.agent/evidence/rpg-status-synergy-v1.md`.
+
+- Unidade 0085 concluída: três ambientes versionados com cura/modificadores elementais; sinergias com dois aliados vivos, custos/cargas de ambos, posições válidas, resolução com guarda/proteção/status e fim terminal. Smoke focal, replay ambiental e `make test` integral passaram. GATE-10 segue em progresso; IA tática, UI, seleção/persistência e balanceamento continuam pendentes. Evidência `.agent/evidence/rpg-environment-joint-actions-v1.md`.

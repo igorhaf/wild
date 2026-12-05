@@ -1,0 +1,8 @@
+# Evidência — ambientes e ações conjuntas do RPG v1
+
+- Data: 2026-12-04. Unidade `rpg.environment_joint_actions_v1`; GATE-10 permanece em progresso.
+- `content/rpg_environments.json` 0.1.0 declara três campos: Mosslight Grove cura 2 HP por ativação de afinidades compatíveis; Ember Cairn dá +3 dano a fogo e −2 a água; Floodplain dá +3 a água, −2 a fogo e cura 1 HP por ativação de água. As regras `0.4.0` registram ordem ambiente→estado, resolução de ação conjunta, custo pelos dois participantes e política de formação.
+- Sinergias exigem dois aliados vivos com receita compatível, energia, carga e slot de formação válido. Ambos pagam custo/consomem carga antes da resolução. O histórico registra os dois participantes. Proteção pode redirecionar o ataque conjunto e a guarda reduz o dano; efeitos de status permanecem na ordem declarada. Vitória é conferida antes de avançar iniciativa.
+- `rpg_battle_smoke` cobre modificadores e cura dos três campos, ataque normal e sinergia com campo ativo, custo de ambos os aliados, histórico de participantes, ação conjunta terminal, 1×1 a 4×4 e hashes idênticos em replay com ambiente. Log focal: `.agent/logs/rpg-battle-smoke.log`.
+- `make test` terminou com exit code 0; inclui Godot editor import, smokes do jogo/RPG/fluxo de cenas, validadores de assets/áudio/conteúdo e benchmark unitário. Log agregado: `.agent/logs/rpg-environment-joint-actions-make-test.log`.
+- Limites: catálogo usa três campos e três receitas de exemplo; efeitos/receitas ainda não têm equilíbrio estratégico demonstrado. A unidade não fornece IA tática, UI de batalha, seleção/persistência de equipe ou integração completa do RPG. GATE-10 segue sem aprovação.

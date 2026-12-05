@@ -2,9 +2,9 @@
 
 ## Estado
 
-- Goal nativo `01a23e5c-67fe-7a61-b23f-4db0c543bf17` permanece ativo. Este projeto é separado de Orbit.
+- Goal nativo `01a23e5c-67fe-7a61-b23f-4db0c543bf17` permanece ativo.
 - Escopo integral e requisitos: `PROJECT_SPEC.md` (SHA-256 `9735540430b82d34cca8588da594d162914739f03b1c25d7393812a7bfa331b6`). Não declarar gates globais sem evidência.
-- Tarefa atual: `phase1.main_menu_full_access`; checkpoint mais recente: `0079-main-menu-entry.md`.
+- Tarefa atual: `rpg.playable_battle_flow_v1`; checkpoint mais recente: `0085-rpg-environment-joint-actions.md`.
 - GATE-14: `VERIFIED` (12/12), relatório `.agent/reports/gate-14-minigames-acceptance-v1.md`; snapshot `.agent/evidence/gate-progress-audit-v14.md`. Esse estado aprova somente o catálogo funcional dos minigames. Outros 15 gates seguem em progresso e 5 não iniciados; Goal ativo.
 
 ## Laboratório de combate
@@ -59,3 +59,5 @@ Preservar o arquivo preexistente `goal` e o manifesto mutável do laboratório; 
 
 
 - `0084-rpg-status-synergy.md`: receitas de sinergia fogo/vento, água/vento e guardião/místico; burn e dampened são limitados por ativações/golpes. Smokes e `make test` integral passaram. Um aviso ObjectDB não fatal segue no encerramento do smoke de áudio e está declarado na evidência. Próxima tarefa: `rpg.environment_joint_actions_v1`.
+
+- `0085-rpg-environment-joint-actions.md`: três ambientes com cura/modificadores; sinergias cobram ambos os participantes, refletem posições da formação e registram resolução determinística. Smokes e `make test` passaram; GATE-10 segue parcial. Próxima tarefa: `rpg.playable_battle_flow_v1` — integrar seleção de equipe/ambiente e ações do motor à UI tática local.
