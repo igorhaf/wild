@@ -564,3 +564,9 @@ O matchmaking Casual considera, nessa ordem, distância de banda de experiência
 
 - Adicionado preset Linux/X11 x86_64 e os alvos `make export-linux-debug` / `make smoke-linux-debug`. Build local `build/anima-wilds-linux-debug.x86_64` (101.575.856 bytes; SHA-256 `5951cb5e6d4af8e0cebb634694e62cdb2eafb2f7fa3054dd62542afdcd670160`) abre o menu e roda 120 frames em runtime headless e OpenGL/Xvfb; ambos exit 0.
 - Esta é uma versão compilável/testável para o marco solicitado pelo proprietário, não um release nem a versão 1.0. Sem distribuição externa. A especificação integral permanece; o Goal foi pausado após registrar esta evidência. Ver `.agent/checkpoints/0150-local-linux-debug-build.md`.
+
+## 2026-12-05 — Preparação Codex Cloud e build automatizada
+
+- Preparados `.codex/CLOUD_ENVIRONMENT.md` e o instalador `tools/setup_godot_4_6_1.sh` com Godot 4.6.1 stable e template Linux x86_64 fixados. A publicação do ambiente reutilizável ainda requer a interface Cloud da conta.
+- Adicionado workflow que exporta e smoke-testa a build debug Linux em push para `main`, pull request ou disparo manual; executável, manifesto e checksum são guardados no artefato da execução por 30 dias.
+- Validações locais: YAML, sintaxe Bash, instalador idempotente e whitespace passaram. Execução remota está pendente do push; nenhuma mudança de gameplay ou avanço do Goal pausado foi feito. Evidência `.agent/evidence/cloud-github-actions-build-v1.txt`.

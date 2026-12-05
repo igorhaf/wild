@@ -3,6 +3,7 @@
 ## Estado
 
 - Goal nativo `01a23e5c-67fe-7a61-b23f-4db0c543bf17` está pausado pelo proprietário após a primeira build local testável; o objetivo completo Anima Wilds 1.0 permanece inalterado e incompleto. Checkpoint de pausa: `.agent/checkpoints/0150-local-linux-debug-build.md`.
+- A solicitação posterior preparou a configuração do Codex Cloud e o workflow GitHub Actions em `.agent/checkpoints/0151-cloud-and-github-actions-build.md`; isso não reativa a sequência de gameplay. O Cloud requer publicação da configuração pela UI da conta. O workflow será verificado separadamente após o push.
 - Escopo integral e requisitos: `PROJECT_SPEC.md` (SHA-256 `a8b8f1972bd850f7b267b602f464a83dbe839c297c5f7f75d656b440d59b0420`). Não declarar gates globais sem evidência.
 - Retomada planejada: `arena.vertical_slice`; checkpoint de pausa mais recente: `0150-local-linux-debug-build.md`. O benchmark AI-only v4 completou 100.224 partidas em 232 seeds, zero timeouts; análise e reprodução do seed final são registradas em `.agent/reports/ai-combat-benchmark-100k-v4.md`. Segue necessária investigação causal de classe/elemento/estilo e assimetria de equipes; GATE-07 e GATE-08 permanecem abertos. A especificação integral não foi reduzida.
 - GATE-14: `VERIFIED` (12/12), relatório `.agent/reports/gate-14-minigames-acceptance-v1.md`; snapshot `.agent/evidence/gate-progress-audit-v14.md`. Esse estado aprova somente o catálogo funcional dos minigames. Outros 15 gates seguem em progresso e 5 não iniciados; Goal ativo.

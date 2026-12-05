@@ -870,3 +870,9 @@ A entrada `Settings · Sound + Controls` abre um hub no menu principal. Dali, o 
 
 - Adicionado preset Linux/X11 x86_64 e os alvos `make export-linux-debug` / `make smoke-linux-debug`. Build local `build/anima-wilds-linux-debug.x86_64` (101.575.856 bytes; SHA-256 `5951cb5e6d4af8e0cebb634694e62cdb2eafb2f7fa3054dd62542afdcd670160`) abre o menu e roda 120 frames em runtime headless e OpenGL/Xvfb; ambos exit 0.
 - Esta é uma versão compilável/testável para o marco solicitado pelo proprietário, não um release nem a versão 1.0. Sem distribuição externa. A especificação integral permanece; o Goal foi pausado após registrar esta evidência. Ver `.agent/checkpoints/0150-local-linux-debug-build.md`.
+
+## Ambiente Codex Cloud e compilação no GitHub Actions
+
+- `tools/setup_godot_4_6_1.sh` instala de forma idempotente o editor Godot 4.6.1 stable e o template Linux/X11 x86_64 do preset existente. `.codex/CLOUD_ENVIRONMENT.md` especifica o Install script, o Start skill e os domínios necessários para preparar/publicar um ambiente reutilizável na interface Codex Cloud.
+- `.github/workflows/build-linux-debug.yml` compila e executa o binário empacotado por 120 frames headless e via Xvfb/OpenGL em cada push a `main`, pull request ou execução manual. O executável, checksum e manifesto ficam nos artefatos da execução por 30 dias.
+- A implementação local foi validada por parse YAML, `bash -n`, execução idempotente do instalador e `git diff --check`. A execução remota do Actions e a publicação do ambiente Cloud são verificações separadas; não equivalem a release público nem à aceitação global do jogo. Checkpoint `.agent/checkpoints/0151-cloud-and-github-actions-build.md`.

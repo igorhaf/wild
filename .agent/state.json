@@ -2811,5 +2811,25 @@
     "graphical_runtime_smoke": "PASS: Xvfb/OpenGL 120 frames, exit 0",
     "updated_at_epoch_seconds": 1796492539
   },
-  "updated_at": 1796492595
+  "updated_at": 1796492595,
+  "latest_operational_checkpoint": ".agent/checkpoints/0151-cloud-and-github-actions-build.md",
+  "operational_task": {
+    "id": "distribution.github_actions_linux_debug_v1",
+    "status": "in_progress",
+    "scope": "Codex Cloud setup recipe and GitHub Actions Linux debug build automation; game Goal remains paused",
+    "cloud_environment_status": "prepared_pending_account_ui_publish",
+    "github_actions_status": "workflow_configured_pending_first_remote_run",
+    "evidence": [
+      ".agent/checkpoints/0151-cloud-and-github-actions-build.md",
+      ".agent/evidence/cloud-github-actions-build-v1.txt"
+    ],
+    "local_smoke": "PASS: make smoke-linux-debug, 120 frames headless and Xvfb/OpenGL"
+  },
+  "operational_hashes": {
+    ".github/workflows/build-linux-debug.yml": "2ea6891990ef91cb8f217254fa1e287bad748ff889c17e78a0d6b811d2acb478",
+    "tools/setup_godot_4_6_1.sh": "9974bb461b04fe7b731769aac1051e6a3accabf5dc2edfee8dcb69f58905e998",
+    ".codex/CLOUD_ENVIRONMENT.md": "08487b101b9983509bba20af5ac74af3ae52f9705d26d47bdffecebcb4e0526a",
+    ".agent/checkpoints/0151-cloud-and-github-actions-build.md": "c6730c5fec597e6e541a93e978831157205b0292f1b7be4b71c055dd1487ca82",
+    ".agent/evidence/cloud-github-actions-build-v1.txt": "c409e928c95956737e1f61138886ce4456ab4b249923fdb49a34c488fe23e9bc"
+  }
 }

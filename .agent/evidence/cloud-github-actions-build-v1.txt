@@ -1,0 +1,17 @@
+unit=distribution.cloud_and_github_actions_build_v1
+goal_status=paused; user explicitly asked to continue infrastructure setup, not the game Goal
+workflow=.github/workflows/build-linux-debug.yml
+triggers=push main, pull_request, workflow_dispatch
+godot=4.6.1.stable
+platform=Linux/X11 x86_64 debug
+runtime_smoke=make smoke-linux-debug (120 frames headless and Xvfb/OpenGL)
+artifact=executable + SHA256SUMS + BUILD-MANIFEST.txt; 30-day retention
+cloud_setup=.codex/CLOUD_ENVIRONMENT.md (prepared; not published in account UI)
+installer=bash tools/setup_godot_4_6_1.sh (idempotent check PASS)
+workflow_yaml_parse=PASS
+installer_bash_n=PASS
+git_diff_check=PASS
+local_export_and_runtime=PASS via make smoke-linux-debug (120 frames headless and Xvfb/OpenGL)
+artifact_sha256=5951cb5e6d4af8e0cebb634694e62cdb2eafb2f7fa3054dd62542afdcd670160
+github_actions_run=pending push
+release_or_public_distribution=false
