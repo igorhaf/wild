@@ -57,6 +57,13 @@ func _run() -> void:
 	assert(arena._simulation_state_hash() != engagement_state_hash, "primary engagement should affect deterministic simulation state")
 	arena.player_team[0].engaged = false
 	assert(not arena.player_has_engaged, "primary engagement record writes should be reflected by the compatibility property")
+	assert(not arena.guard_input_held and not arena.player_team[0].guard_input_held, "guard input latch should start false in the primary combatant record")
+	var guard_latch_hash: String = arena._simulation_state_hash()
+	arena.guard_input_held = true
+	assert(arena.player_team[0].guard_input_held, "guard input latch property writes should update the primary combatant record")
+	assert(arena._simulation_state_hash() != guard_latch_hash, "guard input latch should affect deterministic simulation state")
+	arena.player_team[0].guard_input_held = false
+	assert(not arena.guard_input_held, "primary guard input latch writes should be reflected by the compatibility property")
 	assert(arena._team_total_health(arena.player_team) == 200.0 and arena._team_total_health(arena.rival_team) == 200.0, "team health should aggregate four independent health pools")
 	assert(arena._combatant_hp(arena.player_team[0]) == arena.player_hp and arena._combatant_hp(arena.rival_team[0]) == arena.rival_hp, "primary combatant records should be the health source for team totals")
 	arena.player_hp = 73.0
@@ -303,6 +310,7 @@ func _run() -> void:
 	assert(arena.berserker_stacks == 0 and arena.rival_berserker_stacks == 0, "reset should clear both primary class stack counters")
 	assert(not arena.player_is_evolved and not arena.class_fused and not arena.element_fused and not arena.rival_class_fused and not arena.rival_element_fused, "reset should clear primary evolution and fusion flags")
 	assert(not arena.player_has_engaged and not arena.player_team[0].engaged, "reset should clear primary engagement state")
+	assert(not arena.guard_input_held and not arena.player_team[0].guard_input_held, "reset should clear the primary guard input latch")
 
 	var blue_support: Dictionary = arena.player_team[1]
 	var red_support: Dictionary = arena.rival_team[1]

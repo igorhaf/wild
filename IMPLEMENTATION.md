@@ -603,3 +603,9 @@ A execução AI-only de 100.224 jogos continua válida como baseline de sua pró
 - Auditoria estática separou campos canônicos dos combatentes, entradas registradas por tick, simulação global compartilhada, sistemas de modo/orquestração e estado de apresentação/derivado.
 - Candidato residual identificado: `guard_input_held` é uma trava persistente para detectar início de defesa e abrir contra; é atualizada antes do retorno por hitstop, limpa no reset e ainda não aparece na assinatura nem no registro do primário. A próxima unidade migra somente essa trava, mantendo a ordem existente.
 - Sem alteração de gameplay ou aprovação de gate. Evidência `.agent/evidence/primary-runtime-state-inventory-v1.md`; checkpoint `.agent/checkpoints/0121-primary-runtime-state-inventory.md`. GATE-08 aberto.
+
+## Latch de entrada de defesa primário em estado de equipe — unidade 0122
+
+- `guard_input_held` agora é alias de campo do primário azul e integra a assinatura determinística; fallback anterior à equipe e reset foram preservados. A latch ainda é atualizada antes da saída antecipada durante hitstop.
+- `team_arena_smoke` verificou sincronização bidirecional, hash e reset. `arena_smoke` cobriu hold durante hitstop sem contra duplicado, release e novo press; replay determinístico, classes e AI-only também passaram.
+- `make test` integral não executado enquanto há processos Godot preexistentes ativos. GATE-08 permanece aberto. Evidência `.agent/evidence/primary-guard-input-latch-team-state-v1.md`; checkpoint `.agent/checkpoints/0122-primary-guard-input-latch-team-state.md`.

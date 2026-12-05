@@ -321,7 +321,13 @@ var rival_recovery_invulnerability_timer: float:
 	set(value):
 		_rival_recovery_invulnerability_timer_storage = value
 		_set_primary_combatant_field(rival_team, "recovery_invulnerability", value)
-var guard_input_held := false
+var _guard_input_held_storage := false
+var guard_input_held: bool:
+	get:
+		return bool(_primary_combatant_field(player_team, "guard_input_held", _guard_input_held_storage))
+	set(value):
+		_guard_input_held_storage = value
+		_set_primary_combatant_field(player_team, "guard_input_held", value)
 var simulation_tick := 0
 var combat_commands: Array[Dictionary] = []
 var command_log: Array[Dictionary] = []
@@ -1735,6 +1741,7 @@ func _team_state_signature(team: Array[Dictionary]) -> Array:
 		signature.append([
 			str(combatant.id), str(combatant.team), int(combatant.fighter_index), _quantize_sim_value(position.x), _quantize_sim_value(position.y),
 			bool(combatant.get("engaged", false)),
+			bool(combatant.get("guard_input_held", false)),
 			_quantize_sim_value(float(combatant.get("facing", 1.0))),
 			bool(combatant.get("evolved", false)),
 			bool(combatant.get("class_fused", false)),
@@ -3121,7 +3128,7 @@ func _make_primary_combatant(node: Node2D, sprite: Sprite2D, team_id: String, fi
 	var fighter: Dictionary = arena_roster[fighter_index]
 	var maximum_hp := float(fighter.get("max_hp", 100.0))
 	var maximum_energy := float(fighter.get("max_energy", _energy_rules().get("maximum_energy", 100.0)))
-	return {"id":str(fighter.id), "team":team_id, "fighter_index":fighter_index, "engaged":false, "node":node, "sprite":sprite, "primary":true, "hp":maximum_hp, "max_hp":maximum_hp, "energy":maximum_energy, "spawn_position":node.position, "initial_facing":facing, "attack_cooldown":0.0, "attack_windup":0.0, "attack_elapsed":0.0, "attack_duration":0.0, "attack_startup":0.0, "attack_active":0.0, "attack_pending":false, "attack_resolved":false, "attack_connected":false, "attack_heavy":false, "attack_vertical_direction":0, "attack_damage_scale":1.0, "attack_combo_step":0, "attack_flash":0.0, "special_cooldown":0.0, "special_elapsed":0.0, "special_duration":0.0, "special_startup":0.0, "special_active":0.0, "special_pending":false, "special_flash":0.0, "dash_cooldown":0.0, "dash_invulnerability":0.0, "dash_animation_remaining":0.0, "dash_elapsed":0.0, "dash_direction":Vector2.ZERO, "dash_move_pending":false, "projectile_cooldown":0.0, "is_running":false, "air_height":0.0, "jump_velocity":0.0, "jump_gravity":920.0, "landing_timer":0.0, "counter_window":0.0, "counter_flash":0.0, "hit_flash":0.0, "hit_elapsed":0.0, "animation_state":FighterAnim.IDLE, "animation_time":0.0, "burn_tick":0.0, "class_stacks":0, "evolved":false, "class_fused":false, "element_fused":false, "hitstun":0.0, "knockdown":0.0, "recovery_invulnerability":0.0, "stagger_meter":0.0, "guarding":false, "status_timers":{}, "facing":facing}
+	return {"id":str(fighter.id), "team":team_id, "fighter_index":fighter_index, "engaged":false, "guard_input_held":false, "node":node, "sprite":sprite, "primary":true, "hp":maximum_hp, "max_hp":maximum_hp, "energy":maximum_energy, "spawn_position":node.position, "initial_facing":facing, "attack_cooldown":0.0, "attack_windup":0.0, "attack_elapsed":0.0, "attack_duration":0.0, "attack_startup":0.0, "attack_active":0.0, "attack_pending":false, "attack_resolved":false, "attack_connected":false, "attack_heavy":false, "attack_vertical_direction":0, "attack_damage_scale":1.0, "attack_combo_step":0, "attack_flash":0.0, "special_cooldown":0.0, "special_elapsed":0.0, "special_duration":0.0, "special_startup":0.0, "special_active":0.0, "special_pending":false, "special_flash":0.0, "dash_cooldown":0.0, "dash_invulnerability":0.0, "dash_animation_remaining":0.0, "dash_elapsed":0.0, "dash_direction":Vector2.ZERO, "dash_move_pending":false, "projectile_cooldown":0.0, "is_running":false, "air_height":0.0, "jump_velocity":0.0, "jump_gravity":920.0, "landing_timer":0.0, "counter_window":0.0, "counter_flash":0.0, "hit_flash":0.0, "hit_elapsed":0.0, "animation_state":FighterAnim.IDLE, "animation_time":0.0, "burn_tick":0.0, "class_stacks":0, "evolved":false, "class_fused":false, "element_fused":false, "hitstun":0.0, "knockdown":0.0, "recovery_invulnerability":0.0, "stagger_meter":0.0, "guarding":false, "status_timers":{}, "facing":facing}
 
 
 func _create_support_combatant(fighter_index: int, team_id: String, spawn: Vector2, faces_left: bool) -> Dictionary:

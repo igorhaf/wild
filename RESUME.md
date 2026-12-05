@@ -174,3 +174,8 @@ Preservar o arquivo preexistente `goal` e o manifesto mutável do laboratório; 
 
 - Auditoria de estado de arena concluída. `guard_input_held` permanece como estado simulação relevante: detecta transição de defesa para contra, atualiza também durante hitstop, zera no reset, mas ainda não está no primário nem no hash.
 - Próxima unidade em andamento: migrar esse latch para o primário azul e verificar hold/release/hitstop/reset, sem alterar a ordem atual do tick. GATE-08 permanece aberto.
+
+## Retomada — unidade 0122
+
+- `arena.primary_guard_input_latch_team_state_v1` concluída: latch `guard_input_held` no primário azul, coberta pelo hash/reset e atualizada no mesmo ponto durante hitstop. Cinco smokes PASS; casos de borda hold/release/hitstop verificados.
+- Próxima ação: retomar o parent `arena.multifighter_modes` e avançar os modos de arena obrigatórios ainda pendentes. `make test` integral segue adiado por processos preexistentes; GATE-08 aberto.

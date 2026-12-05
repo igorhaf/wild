@@ -443,6 +443,16 @@ func _run() -> void:
 	assert(arena.player_guarding and arena.counter_window_timer > 0.0, "new guard press should open a brief counter window")
 	arena._resolve_rival_melee_impact()
 	assert(arena.player_hp == 100.0 and arena.rival_hp < 100.0 and arena.rival_hitstun_timer > 0.0, "timed front counter should avoid damage, punish and interrupt the rival")
+	arena.player_guarding = false
+	arena.counter_window_timer = 0.0
+	arena.hitstop_ticks_remaining = 1
+	arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move": Vector2.ZERO, "run": false, "guard": true})
+	assert(arena.guard_input_held and arena.hitstop_ticks_remaining == 0 and arena.counter_window_timer == 0.0, "held guard should update its input latch during hitstop without opening a counter window")
+	arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move": Vector2.ZERO, "run": false, "guard": true})
+	assert(arena.counter_window_timer == 0.0, "continuing to hold guard after hitstop should not create a second press edge")
+	arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move": Vector2.ZERO, "run": false, "guard": false})
+	arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move": Vector2.ZERO, "run": false, "guard": true})
+	assert(arena.counter_window_timer > 0.0, "releasing and pressing guard again should open a new counter window")
 	arena.player_guarding = true
 	arena.counter_window_timer = 0.0
 	arena.rival.position = Vector2(360.0, 270.0)
