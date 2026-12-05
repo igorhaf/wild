@@ -2735,19 +2735,44 @@
     },
     {
       "id": "arena.primary_species_engagement_team_state_v1",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "arena.primary_loadout_flags_team_state_v1"
       ],
       "files": [
         "scripts/arena.gd",
         "tests/team_arena_smoke.gd",
-        "tests/arena_smoke.gd"
+        "IMPLEMENTATION.md",
+        "PROGRESS.md",
+        "RESUME.md"
       ],
       "acceptance": "Make the active blue species index an alias for the primary combatant fighter_index and store the participation/engagement flag in its record. Preserve setup-before-team-creation fallback, creature selection and reward eligibility behavior. Include simulation-relevant engagement/selection state in deterministic signatures; verify bidirectional sync, creature cycle/evolution, rewards/reset and replays without claiming full GATE-08 acceptance.",
       "evidence": [
         ".agent/evidence/primary-species-engagement-team-state-v1.md",
+        ".agent/evidence/primary-species-engagement-ai-only-smoke-v1.txt",
+        ".agent/evidence/primary-species-engagement-arena-smoke-v1.txt",
+        ".agent/evidence/primary-species-engagement-class-mechanics-smoke-v1.txt",
+        ".agent/evidence/primary-species-engagement-determinism-smoke-v1.txt",
+        ".agent/evidence/primary-species-engagement-team-smoke-v1.txt",
         ".agent/checkpoints/0120-primary-species-engagement-team-state.md"
+      ],
+      "verification": "PASS: team_arena_smoke verifies pre-team fallback, bidirectional fighter_index/engaged sync, deterministic hash changes and reset; arena_smoke, combat_determinism_smoke, class_mechanics_smoke and ai_only_smoke passed on Godot 4.6.1. Initial test parse error was fixed and the smoke repeated. make test not run due preexisting Godot processes; GATE-08 remains open."
+    },
+    {
+      "id": "arena.primary_runtime_state_inventory_v1",
+      "status": "in_progress",
+      "depends_on": [
+        "arena.primary_species_engagement_team_state_v1"
+      ],
+      "files": [
+        "scripts/arena.gd",
+        ".agent/evidence/primary-runtime-state-inventory-v1.md",
+        ".agent/checkpoints/0121-primary-runtime-state-inventory.md"
+      ],
+      "acceptance": "Inventory remaining top-level arena state by side and classify it as command intent, presentation, simulation, mode orchestration or derived data. Identify any side-owned simulation state still outside primary records and define the next bounded migration. Do not change GATE-08 status.",
+      "evidence": [
+        ".agent/evidence/primary-runtime-state-inventory-v1.md",
+        ".agent/checkpoints/0121-primary-runtime-state-inventory.md"
       ]
     }
   ]
