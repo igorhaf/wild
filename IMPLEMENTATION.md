@@ -622,3 +622,9 @@ A execução AI-only de 100.224 jogos continua válida como baseline de sua pró
 - O botão local agora percorre 1v1 humano, 2v2 local (P1 + bot contra P2 + bot) e saída para arena padrão. As ações humanas continuam independentes; os dois suportes usam agentes autônomos e permanecem parte do estado determinístico.
 - `team_arena_smoke` cobriu a transição, entradas, atuação dos suportes, reset/rematch e ausência de recompensa single-player. `combat_determinism_smoke` repetiu o replay misto e comparou logs por tick/hash final. Ambos passaram. Captura OpenGL 1280×720 inspecionada.
 - Ainda não há seleção arbitrária de vagas humanas/bots nem partida online mista. `make test` integral adiado por processo Godot preexistente PID 273373. GATE-08 continua aberto. Evidência `.agent/evidence/local-mixed-player-bot-teams-v1.md`; checkpoint `.agent/checkpoints/0124-local-mixed-player-bot-teams.md`.
+
+## Núcleo autoritativo de arena no servidor — unidade 0125
+
+- Novo pacote Go `server/internal/simulation/arena` implementa um ruleset 1v1 server-owned de 60 Hz com roster aprovado, sequência por sessão, um input por tick, movimento, ataques leves/pesados/especiais, guarda, dash, KO/timeout, snapshots hasheados e replay.
+- O smoke verifica os perfis contra `content/arena_roster.json`; suíte Go completa, teste com race detector e `go vet` passaram.
+- Trata-se de engine sem transporte: protocolo, lobby, integração Godot, desconexão/reconexão, regras avançadas e equipes ainda não estão ligados. Arena online não está entregue; GATE-08/GATE-09 abertos. Evidência `.agent/evidence/network-authoritative-arena-sim-v1.md`; checkpoint `.agent/checkpoints/0125-authoritative-arena-simulation.md`.

@@ -77,3 +77,22 @@ Desde a unidade 0100, a rota “Network Co-op Lab · Local” no menu chama `Loc
 `TestCooperativeFaultScheduleAndReconnectRejectsReplayedSequence` usa dois clientes WebSocket contra um relay de teste que adiciona 25–80 ms determinísticos a frames de input. Um tick sem comando representa perda de ação no nível do cliente. Seed e agenda fixas produzem hash de snapshot `7fd1a834afb203a74ca32e1445aa00017d4ca291017f93d7755cb9c697b97463`; teste repetido dez vezes. Depois de uma queda abrupta, a outra ponta recebe abort autoritativo vinculado ao hash. Uma nova conexão usa token de uso único para recuperar exatamente o mesmo resultado, e um token já consumido é rejeitado; uma nova sala também pode começar.
 
 Este relay não simula perda IP, RTT variável em rede real ou NAT; WebSocket/TCP retransmite pacotes, então o input omitido não é uma alegação de perda de transporte. A recuperação não retoma partida ativa nem sessão original. Ver `.agent/evidence/network-reconnect-fault-harness-v1.md`.
+
+## Núcleo autoritativo de arena (primeira fatia de servidor)
+
+`server/internal/simulation/arena` implementa `arena-duel-authority-v1` como biblioteca de simulação Go sem transporte. O servidor escolhe o perfil a partir de quatro IDs compilados (`ember_fox`, `moss_badger`, `river_otter`, `amber_beetle`); a mensagem de input só aceita ID sequencial e ação, nunca atributos fornecidos pelo cliente. Sessões precisam ser distintas e cada sessão pode enfileirar um comando por tick.
+
+O catálogo-base embarcado nesta regra é:
+
+| Creature ID | HP | Energia máxima | Velocidade (px/s) | Alcance (px) | Dano leve | Dano especial |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `ember_fox` | 100 | 100 | 170 | 96 | 13 | 24 |
+| `moss_badger` | 100 | 100 | 145 | 90 | 14 | 22 |
+| `river_otter` | 100 | 100 | 205 | 108 | 11 | 19 |
+| `amber_beetle` | 100 | 100 | 132 | 100 | 16 | 27 |
+
+O tick é fixo em 60 Hz. Posições são inteiros fixos com escala 1000, dentro de uma arena lógica de 40..600 px × 136..332 px. Ações aceitas são `north`, `south`, `east`, `west`, `light`, `heavy`, `special`, `guard`, `dash` e `wait`. Movimento usa as velocidades, alcances e danos-base da tabela; ataque pesado aplica 1,5× o dano-base, especial custa 30 energia e usa dano especial do perfil, energia regenera a 5/s, guarda frontal reduz dano para 25%, e dash dura 14 ticks com 13 ticks de invulnerabilidade e cooldown de 48 ticks. Alcance e facing são verificados pelo servidor; ataques dos dois slots aplicam dano simultaneamente. Vida chega a nocaute; timeout ocorre após 90 segundos e desempata por vida restante.
+
+Cada snapshot inclui tick, estado, fighters, sequências aceitas e SHA-256 canônico. O log determinístico guarda os comandos aceitos; `Replay` reaplica a mesma sequência e rejeita ticks/slots/inputs inválidos e continuação após resultado terminal. `go test ./...` testa autoridade de sessão, ordem/duplicação de input, limites, guarda, ataques, especial, dash, nocaute simultâneo, timeout e equivalência do replay.
+
+Esta é somente a regra-base do servidor, ainda não integrada ao envelope AW, lobby, cliente Godot, UI, reconexão ou jogo executável online. Ainda não implementa hitstop, combos, classes, elementos, fusões, status, equipes, conteúdo/atributos competitivos derivados dinamicamente nem recompensa. Valores de perfil são codificados no servidor e devem ser comparados/gerados a partir do catálogo do projeto antes da integração de loadouts. Não aprova GATE-08 nem GATE-09.

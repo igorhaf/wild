@@ -1,0 +1,5 @@
+?   	anima-wilds/server/cmd/lobby	[no test files]
+ok  	anima-wilds/server/internal/lobby	1.364s
+ok  	anima-wilds/server/internal/protocol	1.037s
+ok  	anima-wilds/server/internal/simulation/arena	1.698s
+ok  	anima-wilds/server/internal/simulation/cooperative	1.039s

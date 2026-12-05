@@ -196,3 +196,14 @@ Preservar o arquivo preexistente `goal` e o manifesto mutável do laboratório; 
 - `arena.local_mixed_player_bot_teams_v1`: transição local 1v1 → 2v2 P1/P2 + suportes AI → saída padrão. Smokes de equipe e replay passaram; captura 1280×720 inspecionada.
 - Limites: slots primários apenas para humanos, sem configuração arbitrária de vagas, validação hardware P2 ou partida online. `make test` integral aguarda PID preexistente 273373; GATE-08 aberto.
 - Próxima tarefa: continuar `arena.multifighter_modes` com a próxima modalidade em falta segundo a seção 14 de `PROJECT_SPEC.md`.
+
+## Retomada — unidade 0125
+
+- Em andamento: `network.authoritative_arena_sim_v1`. Próxima fatia do multiplayer é a simulação autoritativa de arena 1v1 no servidor Go, com roster imutável, ticks fixos, inputs sequenciados por sessão, combate determinístico e replay verificável.
+- Este núcleo ainda não é modalidade online jogável: transporte AW, fluxo de sala, cliente Godot, validação de latência/desconexão e GATE-09 permanecem pendentes.
+
+## Retomada — unidade 0125 concluída
+
+- `network.authoritative_arena_sim_v1` implementou o núcleo Go server-owned de combate 1v1. Suíte Go, race detector e vet passaram; perfis estão verificados contra o roster local.
+- Ainda não é online jogável: falta protocolo AW de arena, ligação ao lobby, cliente Godot/UI, snapshots, desconexão e integração da mecânica completa. GATE-08/GATE-09 continuam abertos.
+- Próxima ação: definir o contrato AW para arena (start/input/snapshot/result) e preservar interoperabilidade com o protocolo cooperativo v2.
