@@ -17,6 +17,7 @@ var environment_catalog: Dictionary = {}
 var environment_catalog_version := ""
 var environment: Dictionary = {}
 var seed_value: int
+var benchmark_fast_mode := false
 var round_number := 0
 var initiative: Array[String] = []
 var turn_index := 0
@@ -25,8 +26,9 @@ var history: Array[Dictionary] = []
 var result: Dictionary = {"finished": false, "winner": "", "reason": ""}
 
 
-func _init(seed: int = 1) -> void:
+func _init(seed: int = 1, fast_mode: bool = false) -> void:
 	seed_value = seed
+	benchmark_fast_mode = fast_mode
 	var rules_file := FileAccess.open(RULES_PATH, FileAccess.READ)
 	var roster_file := FileAccess.open(ROSTER_PATH, FileAccess.READ)
 	var fighter_profiles_file := FileAccess.open(FIGHTER_PROFILE_PATH, FileAccess.READ)
@@ -260,6 +262,8 @@ func submit_action(actor_id: String, action_id: String, target_id: String = "", 
 	_check_victory()
 	if not result.finished:
 		_advance_turn()
+	if benchmark_fast_mode:
+		return {"ok": true, "event": event}
 	return {"ok": true, "event": event, "state": get_state(), "state_hash": state_hash()}
 
 

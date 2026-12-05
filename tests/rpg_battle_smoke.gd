@@ -20,6 +20,7 @@ func _initialize() -> void:
 		var first := _play_match(team_size, 8421)
 		var replay := _play_match(team_size, 8421)
 		assert(first == replay, "same-seed RPG match must reproduce every state hash for %dv%d" % [team_size, team_size])
+	_test_benchmark_fast_mode_hash_parity()
 	print("rpg_battle_smoke: PASS (1v1–4v4, initiative, guard/heal, formation, protection, swaps, elemental burn and class synergy, elimination and replay hashes)")
 	quit(0)
 
@@ -286,6 +287,20 @@ func _play_match(team_size: int, seed: int) -> Array[String]:
 	assert(action_limit > 0, "RPG match should terminate within action cap")
 	assert(battle.result.winner in ["blue", "red", "draw"], "match should report a valid terminal result")
 	return hashes
+
+
+func _test_benchmark_fast_mode_hash_parity() -> void:
+	var full_hashes := _play_match(2, 9137)
+	var fast_battle = BattleScript.new(9137, true)
+	var blue: Array[String] = [TEAM[0], TEAM[1]]
+	var red: Array[String] = [TEAM[3], TEAM[2]]
+	fast_battle.start_match(2, blue, red)
+	while not fast_battle.result.finished:
+		var actor_id := str(fast_battle.current_actor_id())
+		var opposing_side := "red" if actor_id.begins_with("blue:") else "blue"
+		var response: Dictionary = fast_battle.submit_action(actor_id, "strike", _first_living(fast_battle, opposing_side))
+		assert(bool(response.get("ok", false)) and not response.has("state_hash"), "fast benchmark mode should resolve actions without per-action snapshots")
+	assert(not full_hashes.is_empty() and full_hashes.back() == fast_battle.state_hash(), "fast benchmark mode must preserve the exact final gameplay state")
 
 
 func _first_living(battle, side: String) -> String:

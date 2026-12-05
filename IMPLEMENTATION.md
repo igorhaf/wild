@@ -405,3 +405,10 @@ A execução AI-only de 100.224 jogos continua válida como baseline de sua pró
 - O estado/hash de batalha e ledger schema 2 registram a versão do perfil. O benchmark agora estratifica por espécie × tamanho × campo/slot e fixa todas as versões relevantes.
 - Matriz v3 de 3.936 confrontos repetida com digest idêntico `aaa419e452bda40e46628e0018402c1b50129da5ee8bc3388d69fc0c872f4fcd`; zero timeout/empate; nenhum atributo alterado. Evidência `.agent/evidence/rpg-species-profile-model-v1.md`, checkpoint `0090-rpg-species-profile-model.md`.
 - GATE-10 continua parcial. A política única não basta para calibrar espécies; próxima unidade compara políticas de IA distintas em schedules pareados.
+
+## Matriz de políticas táticas RPG
+
+- `scripts/rpg_balance_benchmark.gd` agora executa três políticas determinísticas distintas (`balanced_v1`, `burst_v1`, `guardian_v1`), self-play estratificado e confrontos cruzados com orientações espelhadas usando seed pareada. Cada política está versionada; o relatório fixa também regras, sinergias, ambientes, roster e perfis.
+- Matriz de 792 partidas nos quatro tamanhos, três campos e quatro espécies: 0 timeout/empate; 50.113 ações; 2.947 nocautes; média 17,4 rodadas. Taxa Azul por tamanho entre 48,48% e 51,01%. Duas execuções deram digest `85a33015a5a82dd759e59a1c03f1d8887b3954214b0227c2a2902d5c608d9b7a`.
+- Resultados por espécie variam entre políticas e pareamentos, e três heurísticas fixas não representam jogo humano. Nenhum atributo foi alterado; evidência insuficiente para calibrar equilíbrio global. Consulte `.agent/evidence/rpg-ai-policy-balance-v1.md`, relatório `.agent/evidence/rpg-battle-balance-v4.json` e checkpoint `0091-rpg-ai-policy-balance-matrix.md`.
+- `rpg_battle_balance_smoke`, `rpg_battle_smoke` (paridade de hash normal/rápido) e `make test` passaram. GATE-10 permanece parcial.

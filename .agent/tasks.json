@@ -2058,7 +2058,7 @@
     },
     {
       "id": "rpg.ai_policy_balance_matrix_v1",
-      "status": "pending",
+      "status": "complete",
       "depends_on": [
         "rpg.species_balance_model_v1"
       ],
@@ -2066,9 +2066,16 @@
         "scripts/rpg_balance_benchmark.gd",
         "tools/benchmark_rpg_battle.gd",
         "tests/rpg_battle_balance_smoke.gd",
-        "Makefile"
+        "Makefile",
+        "scripts/rpg_battle.gd",
+        "tests/rpg_battle_smoke.gd"
       ],
-      "acceptance": "Implement at least three genuinely distinct deterministic tactical policies, simulate matched self-play and cross-policy encounters on mirrored schedules, stratify each policy by team size/environment/species, pin all content/policy versions, and report battle length/actions/knockouts/timeouts. Repeat report digests exactly; identify whether species outliers persist across policy pairings before calibration. Do not claim full RPG balance or GATE-10."
+      "acceptance": "Implement at least three genuinely distinct deterministic tactical policies, simulate matched self-play and cross-policy encounters on mirrored schedules, stratify each policy by team size/environment/species, pin all content/policy versions, and report battle length/actions/knockouts/timeouts. Repeat report digests exactly; identify whether species outliers persist across policy pairings before calibration. Do not claim full RPG balance or GATE-10.",
+      "evidence": [
+        ".agent/evidence/rpg-ai-policy-balance-v1.md",
+        ".agent/evidence/rpg-battle-balance-v4.json",
+        ".agent/checkpoints/0091-rpg-ai-policy-balance-matrix.md"
+      ]
     }
   ]
 }

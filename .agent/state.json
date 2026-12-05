@@ -6,7 +6,7 @@
   "spec_sha256": "9735540430b82d34cca8588da594d162914739f03b1c25d7393812a7bfa331b6",
   "overall_status": "in_progress",
   "phase": 8,
-  "current_task": "rpg.ai_policy_balance_matrix_v1",
+  "current_task": "phase1.main_menu_full_access",
   "completed_tasks": [
     "specification.persisted",
     "native_goal.activated",
@@ -113,7 +113,8 @@
     "rpg.battle_ledger_v1",
     "rpg.battle_balance_audit_v1",
     "rpg.battle_tiebreak_side_fairness_v1",
-    "rpg.species_balance_model_v1"
+    "rpg.species_balance_model_v1",
+    "rpg.ai_policy_balance_matrix_v1"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -124,16 +125,15 @@
     "arena.competitive_casual_free_modes",
     "equipment.pve_inventory_economy_v1",
     "audio.full_catalog_v1",
-    "phase1.main_menu_full_access",
-    "rpg.ai_policy_balance_matrix_v1"
+    "phase1.main_menu_full_access"
   ],
   "dependencies": [
     "Godot 4.6.1 stable runtime",
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0090-rpg-species-profile-model.md",
-  "next_action": "Implement three materially different deterministic RPG decision policies, evaluate self-play and cross-policy matches with mirrored sides and all team sizes/fields, stratify by profile/species; pin versions and repeat report hashes before any stat calibration.",
+  "last_checkpoint": "0091-rpg-ai-policy-balance-matrix.md",
+  "next_action": "Continue phase1.main_menu_full_access by wiring the remaining specification-required destinations to complete systems; maintain gate evidence and keep GATE-10 partial until all RPG acceptance criteria are independently verified.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -660,7 +660,11 @@
     "rpg_battle_balance_smoke species-size-environment strata",
     "validate_content RPG profile coverage/bounds",
     "benchmark-rpg-balance v3 repeated digest match",
-    "make test"
+    "make test",
+    "rpg_battle_balance_smoke: three deterministic policies, mirrored self/cross schedules, per-policy/species/team-size/environment strata, terminal matches and exact repeated report hash",
+    "rpg_battle_smoke: normal and benchmark-fast execution produce identical terminal state hashes",
+    "RPG full balance matrix repeated twice: 792/792 complete, zero timeouts/draws, exact report SHA-256 85a33015a5a82dd759e59a1c03f1d8887b3954214b0227c2a2902d5c608d9b7a",
+    "make test: Godot import; all arena, RPG, menu, exploration and minigame smoke suites; asset, audio and content validators; AI benchmark unit tests"
   ],
   "tests_failed": [
     "One earlier make test attempt stopped at audio_effects_smoke because short-lived cue players remained active at process exit; test teardown was corrected, focused smoke passed, and subsequent complete make test passed."
@@ -887,7 +891,10 @@
     ".agent/evidence/rpg-battle-side-fairness-v1.md",
     ".agent/evidence/rpg-battle-balance-v2.json",
     ".agent/evidence/rpg-species-profile-model-v1.md",
-    ".agent/evidence/rpg-battle-balance-v3.json"
+    ".agent/evidence/rpg-battle-balance-v3.json",
+    ".agent/evidence/rpg-ai-policy-balance-v1.md",
+    ".agent/evidence/rpg-battle-balance-v4.json",
+    ".agent/checkpoints/0091-rpg-ai-policy-balance-matrix.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -936,7 +943,8 @@
     "A execução 100k é baseline de hash anterior à alteração de scripts/arena.gd para a modalidade dedicada; nova execução versionada é necessária para o gate de equilíbrio.",
     "GATE-14 está 10/12; faltam Arena de Expulsão de Adversários e Expedição Cooperativa Temporizada.",
     "Benchmark de 100.224 partidas é uma baseline de hashes anteriores à integração da sobrevivência; uma execução nova e versionada é necessária para aceitar a versão atual.",
-    "Seção 34 UX ainda parcial: menu não possui destinos funcionais de novo mundo, arena competitiva, RPG estratégico, hub de minigames, coleção, laboratório, multiplayer, servidores comunitários, créditos e apoio; sistemas ausentes não são representados por placeholders."
+    "Seção 34 UX ainda parcial: menu não possui destinos funcionais de novo mundo, arena competitiva, RPG estratégico, hub de minigames, coleção, laboratório, multiplayer, servidores comunitários, créditos e apoio; sistemas ausentes não são representados por placeholders.",
+    "The 792-match RPG policy matrix is a deterministic heuristic diagnostic with small cross-policy samples; species win rates vary by policy/pairing and no global RPG balance or GATE-10 acceptance is established."
   ],
   "blockers": [],
   "content_version": "0.1.0",
@@ -1195,7 +1203,8 @@
     ".agent/evidence/rpg-species-profile-model-v1.md": "8fa71d4f372372877c0d099c2b48ac5bf09a22bbf2126a50f0b65359eae58e1b",
     ".agent/checkpoints/0090-rpg-species-profile-model.md": "e4f45d7ebe3449981dcd76f054e1ad8d294c9e14bcf0f7c9e13d67d72889e0d1",
     ".agent/logs/rpg-battle-balance-v3-repeat.log": "254f594b2f5f302d56938280d78472c7ae94ee803dfb63a616dcc6bb5b3455e3",
-    ".agent/logs/rpg-fighter-profiles-make-test.log": "61d71cd5e92e6c723492a2a40a1764cfbf2f647189d95f70c8dbf5a8f2c69aa6"
+    ".agent/logs/rpg-fighter-profiles-make-test.log": "61d71cd5e92e6c723492a2a40a1764cfbf2f647189d95f70c8dbf5a8f2c69aa6",
+    ".agent/evidence/rpg-battle-balance-v4.json": "85a33015a5a82dd759e59a1c03f1d8887b3954214b0227c2a2902d5c608d9b7a"
   },
   "last_implementation_commit": "1b8ff77",
   "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",
@@ -1403,8 +1412,8 @@
     "scenes/creature_collection.tscn": "42c72d214986e77722de1649557aa0014374e13743580932b2e29b6d2fb59e2e",
     ".agent/evidence/creature-collection-1280x720.png": "d6348e8feaea742184206f95fefbc674e1b09efdb2cede844dd80d40c069eaf2",
     "content/rpg_rules.json": "586b132fe6e15e659e55535a8ef8b2f7a98bfb4a559637232cc8d940f92896ee",
-    "scripts/rpg_battle.gd": "35cb9e895a6fe3c0725884fe9da823f91e1b1f6b86fda6bb3d5d468ec57cb020",
-    "tests/rpg_battle_smoke.gd": "d7e1d7f0a74021ff9f23f01db7d190dc170f78cc7d2ad2e65db100107f94cd07",
+    "scripts/rpg_battle.gd": "a32a62d57b752fe30f697a21bb29824d93543dc642889663c6eb3db98d12ac0f",
+    "tests/rpg_battle_smoke.gd": "eb2019b3fcf15392962303e1cb0b0ed61b09ab253beff42c831691615ab9f8c3",
     "tests/audio_effects_smoke.gd": "10a9384b6a1a064b2aca21ce03c713929d163856c4271f5a7fa7ac0c61493e25",
     "content/rpg_synergies.json": "06cb6c92bad3b03ca27a6116bceab84bfed5464cc1b6444a6fb2a0008846684f",
     "content/rpg_environments.json": "9835d6756021daf7e1caae4fbe7b2c747b7b4d643242e7d945c3ddf6afecf4a4",
@@ -1434,9 +1443,9 @@
     ".agent/checkpoints/0087-rpg-battle-ledger.md": "99ade484df614da055645a981d9ef30c2b7ea587af0520915ba39a74891c9b08",
     ".agent/logs/rpg-battle-ledger-smoke.log": "b28ccc21800c626fbc453ca9b7fe4918fd0fa35e81adeced05dbe6865614db8e",
     ".agent/logs/rpg-battle-ledger-make-test.log": "7eda09db48c32440eff084413bf779c6adab16a513db5f7e9ea8f40f433b7a54",
-    "scripts/rpg_balance_benchmark.gd": "bf45e8f0b25f8326de9653536dbe3e488638a515c368783a3d199fce50fa9e8d",
-    "tools/benchmark_rpg_battle.gd": "2a71619aad3e87b6e2c7b251747775d273442f911978e4a7deae94263952f981",
-    "tests/rpg_battle_balance_smoke.gd": "35602536c9d60330d872da5fa966fd02c970cf67290afec7eda6c604533a44f8",
+    "scripts/rpg_balance_benchmark.gd": "1f873938f89e0019dbe16fa5d1f263537b0650cac0d572091be51263e4d6b7eb",
+    "tools/benchmark_rpg_battle.gd": "b3fba521fa780b1b704134ae875a192d2158130fb684e8eab5e3b473cf0dbca7",
+    "tests/rpg_battle_balance_smoke.gd": "7b182aee72369ed01c5ae034f86faff7b598409313920b9530dda5c11568fafa",
     ".agent/evidence/rpg-battle-balance-v1.md": "3d5b454acf49f2dc0018f7fd9e1dba62c7824716159337bf83ab382e5f42296e",
     ".agent/evidence/rpg-battle-balance-v1.json": "e56884f76bc6d9a81066187471aad9649bf6d4f8c1e5d75b5fa31d6dd1c9b736",
     ".agent/checkpoints/0088-rpg-battle-balance-baseline.md": "d7b8d03591a82cf0d363e63133bad67cc3ae9ca7911af1e4607297ca54697f3c",
@@ -1454,7 +1463,10 @@
     ".agent/evidence/rpg-species-profile-model-v1.md": "8fa71d4f372372877c0d099c2b48ac5bf09a22bbf2126a50f0b65359eae58e1b",
     ".agent/checkpoints/0090-rpg-species-profile-model.md": "e4f45d7ebe3449981dcd76f054e1ad8d294c9e14bcf0f7c9e13d67d72889e0d1",
     ".agent/logs/rpg-battle-balance-v3-repeat.log": "254f594b2f5f302d56938280d78472c7ae94ee803dfb63a616dcc6bb5b3455e3",
-    ".agent/logs/rpg-fighter-profiles-make-test.log": "61d71cd5e92e6c723492a2a40a1764cfbf2f647189d95f70c8dbf5a8f2c69aa6"
+    ".agent/logs/rpg-fighter-profiles-make-test.log": "61d71cd5e92e6c723492a2a40a1764cfbf2f647189d95f70c8dbf5a8f2c69aa6",
+    ".agent/evidence/rpg-battle-balance-v4.json": "8745d1ddb50095227adceca02f38d0a5a6da20177c6f07dabf31feebb53f64e4",
+    ".agent/evidence/rpg-ai-policy-balance-v1.md": "8367043f6f31caa16897c7c5a0d792b2aa34b3e0dc15613f84b6a3c4d813253c",
+    ".agent/checkpoints/0091-rpg-ai-policy-balance-matrix.md": "77f0b0222cd9e6f15e459631700cb53b92be401d15d48f80899d106b28771943"
   },
   "active_execution": null
 }

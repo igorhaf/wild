@@ -4,7 +4,7 @@
 
 - Goal nativo `01a23e5c-67fe-7a61-b23f-4db0c543bf17` permanece ativo.
 - Escopo integral e requisitos: `PROJECT_SPEC.md` (SHA-256 `9735540430b82d34cca8588da594d162914739f03b1c25d7393812a7bfa331b6`). Não declarar gates globais sem evidência.
-- Tarefa atual: `rpg.ai_policy_balance_matrix_v1`; checkpoint mais recente: `0090-rpg-species-profile-model.md`. Ledger, justiça de lado e isolamento de perfis RPG concluídos; GATE-10 continua parcial.
+- Tarefa atual: avaliar próxima unidade após `rpg.ai_policy_balance_matrix_v1`; checkpoint mais recente: `0091-rpg-ai-policy-balance-matrix.md`. Ledger, justiça de lado, perfis RPG isolados e matriz de três políticas concluídos; GATE-10 continua parcial.
 - GATE-14: `VERIFIED` (12/12), relatório `.agent/reports/gate-14-minigames-acceptance-v1.md`; snapshot `.agent/evidence/gate-progress-audit-v14.md`. Esse estado aprova somente o catálogo funcional dos minigames. Outros 15 gates seguem em progresso e 5 não iniciados; Goal ativo.
 
 ## Laboratório de combate
@@ -12,6 +12,12 @@
 - Execução `make benchmark-combat-100k` concluiu 100.224 partidas em 232 seeds, zero timeout. Manifesto original preservado em `.agent/evidence/ai-combat-benchmark-progress.json` (mutável e fora do commit).
 - Auditoria curada `.agent/evidence/ai-combat-benchmark-100k-v1.md/json`: Azul 43.613, Vermelho 56.611; desequilíbrio e outliers por estilo/loadout permanecem. A execução AI-only não aprova equilíbrio ou GATE-07.
 - `scripts/arena.gd` mudou depois daquela coleta para o minigame de sobrevivência. A execução permanece baseline da versão hashada, mas não se deve agregar lotes novos ao manifesto antigo; novo benchmark versionado é necessário antes da aceitação do gate. Não afrouxar critérios.
+
+## Unidade mais recente — RPG
+
+- `rpg.ai_policy_balance_matrix_v1` comparou três políticas versionadas, com self-play estratificado e partidas cruzadas pareadas/espelhadas: 792 partidas, nenhum timeout/empate, side screen entre 48,48% e 51,01% por tamanho. Repetição integral idêntica, digest `85a33015a5a82dd759e59a1c03f1d8887b3954214b0227c2a2902d5c608d9b7a`.
+- As taxas de espécie mudam com política/oponente; não calibrar atributos a partir desta matriz determinística pequena. Evidência `.agent/evidence/rpg-ai-policy-balance-v1.md`, relatório `.agent/evidence/rpg-battle-balance-v4.json`.
+- `rpg_battle_balance_smoke`, `rpg_battle_smoke` e `make test` passaram. GATE-10 continua parcial; progresso do RPG não aprova balanceamento global.
 
 ## Unidade mais recente
 
@@ -31,8 +37,8 @@
 
 ## Próximas ações
 
-1. Executar `rpg.ai_policy_balance_matrix_v1`: três políticas táticas distintas, self-play e confrontos cruzados pareados, estratificados por espécie/tamanho/campo, com versões e hashes reproduzíveis.
-2. Só então avaliar calibração de espécies; nunca tratar Wilson descritivo como inferência. Retomar também `phase1.main_menu_full_access` e os destinos funcionais faltantes da seção 34.
+1. Planejar uma validação adicional de equilíbrio com política/oponente mais representativos e mais amostras antes de calibrar atributos; nunca tratar Wilson descritivo como inferência.
+2. Retomar `phase1.main_menu_full_access` e destinos funcionais faltantes da seção 34, mais as demais fases/gates obrigatórios.
 3. Prosseguir pelas unidades e pacotes integrais dos 21 gates em `ROADMAP.md` e `ACCEPTANCE_CRITERIA.md`, sem reduzir escopo.
 
 Preservar o arquivo preexistente `goal` e o manifesto mutável do laboratório; não os incluir no Git. Não publicar nem distribuir externamente.
