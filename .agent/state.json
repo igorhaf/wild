@@ -1092,7 +1092,7 @@
     "scripts/rpg_battle.gd": "f484dcb94703e9da0ecc7efc4a3897c405c46becffca2b9baad3cd04bc78cd8c",
     "tests/rpg_battle_smoke.gd": "bb516de3d606d4b6efe8105b56c20731be33c68d447c4545f4b4755748ea62b0"
   },
-  "last_implementation_commit": "aa3a5d576b81b2a069ed18a0694987395d90e228",
+  "last_implementation_commit": "fe0183e4b21aa8117f96d4c2dae0e202c0dbcec9",
   "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",
   "artifact_hashes": {
     "content/competitive_trial_rules.json": "9d92e13ce765109330a5d3742e8d47e14a5918964e8773df66c6a319cdf06a60",
