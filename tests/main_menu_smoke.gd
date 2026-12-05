@@ -18,7 +18,7 @@ func _run() -> void:
 	await process_frame
 	assert(audio._current_music_path.ends_with("music_menu_theme.wav"), "main menu should select its own title theme")
 	assert(audio._current_ambience_path.is_empty(), "main menu should not retain exploration ambience")
-	for action in ["continue", "new_world", "arena", "competitive_arena", "rpg", "race", "minigames", "collection", "credits", "support", "audio", "quit"]:
+	for action in ["continue", "new_world", "arena", "competitive_arena", "combat_lab", "rpg", "race", "minigames", "collection", "credits", "support", "audio", "quit"]:
 		assert(menu.buttons.has(action), "main menu action should be available: %s" % action)
 	assert(menu.buttons.continue.disabled, "Continue should stay disabled before a world save exists")
 	assert(menu.get_node("CreatureShowcase").find_children("*", "TextureRect", true, false).size() == 4, "showcase should contain all four animal portraits")
@@ -85,6 +85,20 @@ func _run() -> void:
 	current_scene._return_to_menu()
 	await _wait_for_scene()
 	assert(current_scene.name == "AnimaWildsMainMenu", "tactical setup should return to the main menu")
+	menu = current_scene
+	menu.buttons.combat_lab.pressed.emit()
+	await _wait_for_scene()
+	assert(current_scene.name == "AnimaWildsArena" and current_scene.free_training_mode, "Combat Lab should enter the existing free-training simulation")
+	assert(current_scene.rival_team_label.text == "TRAINING DUMMY" and current_scene.ui.get_node("ArenaModeButton").text == "TRAINING", "lab should visibly load its non-rewarding training dummy")
+	var lab_creature_id := str(root.get_node("GameState").selected_creature_id)
+	var lab_profile_store = current_scene.profile_store
+	var lab_profile_before: Dictionary = lab_profile_store.get_progress(lab_creature_id).duplicate(true)
+	_send_key(current_scene, KEY_T)
+	await _wait_for_scene()
+	_send_key(current_scene, KEY_ESCAPE)
+	await _wait_for_scene()
+	assert(current_scene.name == "AnimaWildsMainMenu", "Combat Lab should retain the route back through exploration")
+	assert(lab_profile_store.get_progress(lab_creature_id) == lab_profile_before, "entering and leaving the lab should not award progression")
 	menu = current_scene
 	menu.buttons.competitive_arena.pressed.emit()
 	await _wait_for_scene()
@@ -156,7 +170,7 @@ func _run() -> void:
 	assert(audio._panel != null and audio._panel.visible, "audio settings action should open the existing settings panel")
 	audio.toggle_panel()
 	assert(not audio._panel.visible, "audio settings panel should close independently")
-	print("main_menu_smoke: PASS (Continue/New World, quick and competitive arenas, normalized match entry/exit, RPG, race, twelve minigames, collection, credits, local support and audio settings)")
+	print("main_menu_smoke: PASS (Continue/New World, quick/competitive arenas, Combat Lab, normalized trial entry/exit, RPG, race, twelve minigames, collection, credits, local support and audio settings)")
 	quit(0)
 
 

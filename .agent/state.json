@@ -117,7 +117,8 @@
     "rpg.ai_policy_balance_matrix_v1",
     "phase1.credits_support_routes_v1",
     "phase1.continue_new_world_v1",
-    "phase1.competitive_arena_entry_v1"
+    "phase1.competitive_arena_entry_v1",
+    "phase1.combat_lab_menu_entry_v1"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -135,8 +136,8 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0094-menu-competitive-arena-entry.md",
-  "next_action": "Build the next real section 34 destination, preferably a player-facing combat laboratory; then implement and verify multiplayer and community server paths.",
+  "last_checkpoint": "0095-menu-combat-lab-entry.md",
+  "next_action": "Implement functional multiplayer and community-server entry paths grounded in the existing local arena and versioned replay/tournament systems; verify hosting/clients without external services.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -677,7 +678,10 @@
     "main_menu_smoke: direct Competitive Arena route opened actual normalized loadout draft, launched normalized local match and restored ordinary arena mode on exit",
     "competitive_borrowed_loadout_smoke: competitive draft content, mirrored normalized profiles, real human-vs-AI combat and progression isolation",
     "Godot OpenGL main-menu capture with all twelve current actions at 1280x720, visually reviewed for clipping",
-    "make test after direct competitive menu route: full Godot import and smoke suite plus asset/audio/content validators"
+    "make test after direct competitive menu route: full Godot import and smoke suite plus asset/audio/content validators",
+    "main_menu_smoke: Combat Lab route opened real free-training mode with training dummy, returned through exploration and left creature progression unchanged",
+    "team_arena_smoke: free training dummy, recovery, mode transitions and deterministic state behavior",
+    "make test after direct Combat Lab menu route: full Godot gameplay/RPG/menu/minigame suites and asset/audio/content validators"
   ],
   "tests_failed": [
     "One earlier make test attempt stopped at audio_effects_smoke because short-lived cue players remained active at process exit; test teardown was corrected, focused smoke passed, and subsequent complete make test passed.",
@@ -917,7 +921,10 @@
     ".agent/checkpoints/0093-menu-continue-new-world.md",
     ".agent/evidence/competitive-arena-menu-entry-v1.md",
     ".agent/evidence/main-menu-competitive-arena-1280x720.png",
-    ".agent/checkpoints/0094-menu-competitive-arena-entry.md"
+    ".agent/checkpoints/0094-menu-competitive-arena-entry.md",
+    ".agent/evidence/combat-lab-entry-v1.md",
+    ".agent/evidence/main-menu-combat-lab-1280x720.png",
+    ".agent/checkpoints/0095-menu-combat-lab-entry.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -1242,7 +1249,7 @@
     ".agent/evidence/competitive-loadout-source-analysis-v1.json": "b700d44d4f8cb8ef0f112d1f4cb45de64c101e5e72d59aa227cd57054eb4c312",
     "content/arena_matchmaking_rules.json": "b8cfbfc1b2b58c6949789c146c25a5b2ba3c15a778f211fe26985c484993e572",
     "content/progression_rules.json": "17254ffebd5dbfc0416e81249c4a383ca1cd48d1a3707f3bb303f5e542b63073",
-    "scripts/arena.gd": "78ad0744f1c09bcf667c92b5e76a674cd711ec13ffcd2c260de1ca969e535bb1",
+    "scripts/arena.gd": "1e085ce44156f0424e2cab741792268f35a63725e89c21da0aaf12f4184d799a",
     "tests/arena_ruleset_smoke.gd": "eede1e9b175bf0608307f343452080e7b3af52a26489ad8eca3ccd9dc78f2c90",
     "tools/validate_content.py": "80f802dd4f41a2c4caa793371fbed51bd06dee5506ae0fe18451e1b8cc7d5568",
     "Makefile": "e4fb34375b03dd8853ca2b96251c4b95e71c8e77f58c62bb6cbdcc0296d6a9d5",
@@ -1425,9 +1432,9 @@
     ".agent/checkpoints/0069-gate14-minigames-verified.md": "5aa61046eec04352e16722b49165ae6bfc508f235d713321db10affeb1ccceb5",
     ".agent/evidence/audio-catalog-audit-v1.md": "22cf75c1ee4837a254d7973db3a097ef9ec2c990057ef44aafe5c5211885b205",
     ".agent/checkpoints/0070-audio-catalog-audit.md": "3682550278edaa77ea15a4077783b210ac02c97620c34ee31b48109dd448953f",
-    "scripts/main_menu.gd": "c4e0672a7ecc9b5d8fc88f35de27b195701c9565dae9ff34e02c3ec48c9d3bdf",
+    "scripts/main_menu.gd": "9feab9d9d98f1a5af7e7d5171438d41b671b4da9620a8d04e56a604b31464980",
     "scripts/minigames_hub.gd": "dd1a75aacf5a449b997ddc1b3159ebb7421bfdbb707118e5ae41400289fed34d",
-    "tests/main_menu_smoke.gd": "5b1784edea0d900359089f394b13307658656e656bd4116dc0dda04e45358a37",
+    "tests/main_menu_smoke.gd": "b13cce81ea8ffcd7bcb8e7d4fd95e4b1038dbddb6811bf0a00ce2db94bda7cac",
     "scenes/minigames_hub.tscn": "311ab583c634cc05f38457510f3997964c4b791958d61094923f3213257a130e",
     "project.godot": "c6d0f05f03e54e9b9d4b6ec2c9dfbb910bcdd154a3fe55676daa1af638647f79",
     ".agent/evidence/main-menu-1280x720.png": "48a4339d256d530581630609f58bcd4bdce70cc46c55103b334302bdf9905224",
@@ -1502,7 +1509,10 @@
     "scripts/game_state.gd": "ff53e6ec9ff8dc8d27ed30a421d06f69c47590a9d0e02c8cb30eb1361a97f454",
     ".agent/evidence/competitive-arena-menu-entry-v1.md": "31d7ac562319447af4da34c57f2f8c95b91c1d7a0669e4045d2dfd3f984f30ba",
     ".agent/evidence/main-menu-competitive-arena-1280x720.png": "ae199252f71ba558ed1a8190ce3adf0bdec2cadab51aa78fc2cb541f2be620ec",
-    ".agent/checkpoints/0094-menu-competitive-arena-entry.md": "94d96a38e89f40e1bc9dff2378bf88b62bee38cbffd709513e0d88a0f15b2f43"
+    ".agent/checkpoints/0094-menu-competitive-arena-entry.md": "94d96a38e89f40e1bc9dff2378bf88b62bee38cbffd709513e0d88a0f15b2f43",
+    ".agent/evidence/combat-lab-entry-v1.md": "9107dc5a946cd238d573884f5c41f73ae9ee9cc9c181a64b2ddac4300afd0d56",
+    ".agent/evidence/main-menu-combat-lab-1280x720.png": "b84472c7d03729b5f51445754df1bcbc7c3608d455e23c5c630e9e97ec479d63",
+    ".agent/checkpoints/0095-menu-combat-lab-entry.md": "f77de9c088e9cd7315a153d631fa1f1afd03a21c18d92aea1f2d15389cd95b7b"
   },
   "active_execution": null
 }

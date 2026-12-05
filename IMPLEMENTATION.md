@@ -430,3 +430,9 @@ A execução AI-only de 100.224 jogos continua válida como baseline de sua pró
 - “Competitive Arena” define uma solicitação transitória no `GameState`; a arena abre diretamente o rascunho local normalizado existente, sem passar pelo modo rápido/casual. O smoke inicia o trial e verifica restauração ao sair; o smoke de loadout cobre simetria/normalização e combate.
 - `main_menu_smoke`, `competitive_borrowed_loadout_smoke` e `make test` passaram; captura revisada `.agent/evidence/main-menu-competitive-arena-1280x720.png`. Evidência `.agent/evidence/competitive-arena-menu-entry-v1.md`, checkpoint `0094-menu-competitive-arena-entry.md`.
 - Multiplayer e servidores ainda não existem como destinos jogáveis. GATE-07 segue sem aceitação global.
+
+## Entrada do Combat Lab
+
+- “Combat Lab” entra diretamente no Free Training já implementado, com dummy real, recuperação e HUD de treino; sai para exploração e menu. Nenhuma recompensa é concedida e o perfil permanece inalterado.
+- `main_menu_smoke`, `team_arena_smoke`, `make test` e captura OpenGL revisada passaram. Evidência `.agent/evidence/combat-lab-entry-v1.md`, imagem `.agent/evidence/main-menu-combat-lab-1280x720.png`, checkpoint `0095-menu-combat-lab-entry.md`.
+- A rota pública do treino está pronta; isso não conclui a automação integral da seção 25. Multiplayer e servidores comunitários continuam ausentes.

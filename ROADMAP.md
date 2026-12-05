@@ -58,3 +58,5 @@ Fases não encerram nem substituem o Goal persistente.
 - Atualização 2026-12-05: Continue/New World já validam sessão schema 1, seed e posição persistidas, confirmação antes de substituir mundo e preservação do perfil de criaturas (`.agent/evidence/continue-new-world-v1.md`). Isso não satisfaz mundo aberto integral; próxima peça de menu será arena competitiva apoiada pelo motor de torneio.
 
 - Atualização 2026-12-05: menu da Arena Competitiva agora abre diretamente a seleção de loadout/tentativa normalizada e inicia partida local real; captura e suíte revisadas (`.agent/evidence/competitive-arena-menu-entry-v1.md`). Laboratório comunitário, multiplayer e servidores continuam ausentes; seção 34 permanece aberta.
+
+- Atualização 2026-12-05: “Combat Lab” abre treino livre local com dummy, sem recompensa, e rota de retorno; smoke e suíte completa aprovados (`.agent/evidence/combat-lab-entry-v1.md`). Isso cobre a entrada lúdica, não a totalidade do laboratório automatizado da seção 25. Multiplayer/Servidores ainda sem rota funcional.
