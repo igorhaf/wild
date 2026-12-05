@@ -49,6 +49,7 @@ var survival_minigame_difficulty := 1
 var boss_challenge_mode := false
 var cooperative_boss_mode := false
 var ai_only_mode := false
+var ai_only_rival_special_queued := false
 var ai_blue_agent
 var ai_red_agent
 var ai_decision_trace_enabled := false
@@ -1020,6 +1021,7 @@ func _simulate_tick(delta: float, input_snapshot: Dictionary) -> void:
 		return
 	if ai_only_mode or competitive_trial_active:
 		if ai_only_mode:
+			ai_only_rival_special_queued = false
 			_queue_ai_only_command()
 		_queue_ai_only_rival_command()
 	_tick_impact_states(delta)
@@ -1039,6 +1041,7 @@ func _simulate_tick(delta: float, input_snapshot: Dictionary) -> void:
 	_tick_player_dash_animation(delta)
 	special_cd = maxf(0.0, special_cd - delta)
 	rival_special_cd = maxf(0.0, rival_special_cd - delta)
+	_resolve_ai_only_rival_special()
 	player_hitstun_timer = maxf(0.0, player_hitstun_timer - delta)
 	rival_hitstun_timer = maxf(0.0, rival_hitstun_timer - delta)
 	if player_attack_flash <= 0.0 and player_attack_cd <= 0.0:
@@ -1713,6 +1716,9 @@ func _queue_ai_only_rival_command() -> void:
 		_rival_ranged_attack()
 		return
 	if bool(decision.special) and special_available:
+		if ai_only_mode:
+			ai_only_rival_special_queued = true
+			return
 		if not _spend_special_energy("red"):
 			return
 		var recovery_multiplier := float(_rival_class_fusion(fighter).recovery_multiplier) if rival_class_fused else 1.0
@@ -1740,6 +1746,21 @@ func _queue_ai_only_rival_command() -> void:
 	rival_attack_pending = true
 	rival_attack_resolved = false
 	rival_attack_connected = false
+
+
+func _resolve_ai_only_rival_special() -> void:
+	if not ai_only_rival_special_queued or not ai_only_mode:
+		return
+	ai_only_rival_special_queued = false
+	if rival_special_cd > 0.0 or rival_attack_flash > 0.0 or rival_hp <= 0.0 or not _spend_special_energy("red"):
+		return
+	var fighter: Dictionary = arena_roster[int(rival_team[0].fighter_index)]
+	var recovery_multiplier := float(_rival_class_fusion(fighter).recovery_multiplier) if rival_class_fused else 1.0
+	rival_special_cd = 4.0 * recovery_multiplier
+	rival_special_elapsed = 0.0
+	rival_special_duration = 0.76
+	rival_special_pending = true
+	_telemetry_add("red_special_starts", 1)
 
 
 func _ai_rival_combo_ready() -> bool:

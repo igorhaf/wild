@@ -6,7 +6,7 @@
   "spec_sha256": "9735540430b82d34cca8588da594d162914739f03b1c25d7393812a7bfa331b6",
   "overall_status": "in_progress",
   "phase": 9,
-  "current_task": "arena.ai_mirror_actor_schedule_trace_v1",
+  "current_task": "arena.ai_mirror_special_resolution_trace_v2",
   "completed_tasks": [
     "specification.persisted",
     "native_goal.activated",
@@ -126,7 +126,8 @@
     "network.coop_lab_menu_and_packaged_server_v1",
     "network.reconnect_and_fault_harness_v1",
     "network.session_rate_limits_v1",
-    "arena.ai_target_facing_after_cross_v1"
+    "arena.ai_target_facing_after_cross_v1",
+    "arena.ai_mirror_actor_schedule_trace_v1"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -138,15 +139,15 @@
     "equipment.pve_inventory_economy_v1",
     "audio.full_catalog_v1",
     "phase1.main_menu_full_access",
-    "arena.ai_mirror_actor_schedule_trace_v1"
+    "arena.ai_mirror_special_resolution_trace_v2"
   ],
   "dependencies": [
     "Godot 4.6.1 stable runtime",
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0103-ai-only-target-facing.md",
-  "next_action": "Build a deterministic paired-orientation trace that compares per-creature AI decisions and combat state at every fixed tick; identify the first divergence in the Red-biased base matchups before changing combat values. Keep the full mirror matrix and acceptance criteria active.",
+  "last_checkpoint": "0104-ai-mirror-divergence-trace.md",
+  "next_action": "Inspect player/rival special impact resolution using the three-pair tick trace. Verify damage, interruption/status application and post-impact states by creature; make only an evidence-backed symmetry correction. Rerun the three-pair trace and the full 12-match side matrix twice. Keep GATE-05 and arena.multifighter_modes open.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -434,7 +435,10 @@
     "tracked .agent/logs files were restored byte-for-byte after make test to preserve their pre-run worktree contents",
     "ai_only_smoke — PASS after target-facing update; bilateral crossed-target orientation assertion and full style/loadout/replay coverage",
     "Godot mirror matrix v2 twice before and twice after AI facing update — PASS deterministic; 12/12 complete, 3/6 side-mismatch pairs, SHA-256 ae6d721a50c839ac0788d22bd1b110c80d0a48380c80f5ce9f6d98867dafa77f; no measured improvement from facing change",
-    "make test GO=/tmp/anima-go/go/bin/go GODOT=/home/meada/.local/bin/godot — PASS exit 0 after unit 0103; all registered gameplay, menu, RPG, minigame, network smokes and asset/audio/content validators"
+    "make test GO=/tmp/anima-go/go/bin/go GODOT=/home/meada/.local/bin/godot — PASS exit 0 after unit 0103; all registered gameplay, menu, RPG, minigame, network smokes and asset/audio/content validators",
+    "Godot ai_only_smoke after AI-only rival special resource/cooldown scheduling correction",
+    "trace_ai_mirror_divergence.gd: three paired matchups × two orientations, simulated to terminal result; two deterministic runs",
+    "make test GO=/tmp/anima-go/go/bin/go GODOT=/home/meada/.local/bin/godot — PASS exit 0 after unit 0104; Godot gameplay/RPG/menu/minigame/network smokes, scene flow, assets/audio/content validators and benchmark unit"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -733,7 +737,10 @@
     "full regression completed while tracked logs were backed up and restored without losing pre-existing worktree changes",
     "AI-only crossed-target facing assertion passed for targets on both horizontal sides",
     "current 12-match mirrored matrix repeated deterministically before/after the facing fix; no side-outcome improvement; balance remains open",
-    "full make test passed after AI-only facing update"
+    "full make test passed after AI-only facing update",
+    "ai_only_smoke — PASS after AI-only rival special resource/cooldown scheduling correction",
+    "AI mirror divergence trace — PASS, two byte-identical runs; first mismatches at ticks 25, 21 and 20 around special impacts/interruption",
+    "make test GO=/tmp/anima-go/go/bin/go GODOT=/home/meada/.local/bin/godot — PASS exit 0 after unit 0104"
   ],
   "tests_failed": [
     "One earlier make test attempt stopped at audio_effects_smoke because short-lived cue players remained active at process exit; test teardown was corrected, focused smoke passed, and subsequent complete make test passed.",
@@ -1004,7 +1011,10 @@
     ".agent/evidence/ai-mirror-matrix-v2.json",
     ".agent/checkpoints/0103-ai-only-target-facing.md",
     "scripts/arena.gd",
-    "tests/ai_only_smoke.gd"
+    "tests/ai_only_smoke.gd",
+    ".agent/evidence/ai-mirror-divergence-trace-v1.md",
+    ".agent/evidence/ai-mirror-divergence-trace-v1.json",
+    ".agent/checkpoints/0104-ai-mirror-divergence-trace.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -1330,10 +1340,10 @@
     ".agent/evidence/competitive-loadout-source-analysis-v1.json": "b700d44d4f8cb8ef0f112d1f4cb45de64c101e5e72d59aa227cd57054eb4c312",
     "content/arena_matchmaking_rules.json": "b8cfbfc1b2b58c6949789c146c25a5b2ba3c15a778f211fe26985c484993e572",
     "content/progression_rules.json": "17254ffebd5dbfc0416e81249c4a383ca1cd48d1a3707f3bb303f5e542b63073",
-    "scripts/arena.gd": "5a86cbe21a3bf102ab8ba8b908df898f1087e5b3880206cde88a2e0fd4c58bb8",
+    "scripts/arena.gd": "840cad20114709e38835ff95bceeaed1d81858e370660562e79bb4d1bb2aa300",
     "tests/arena_ruleset_smoke.gd": "eede1e9b175bf0608307f343452080e7b3af52a26489ad8eca3ccd9dc78f2c90",
     "tools/validate_content.py": "80f802dd4f41a2c4caa793371fbed51bd06dee5506ae0fe18451e1b8cc7d5568",
-    "Makefile": "ef7f097efcb2db4b13a35748a8a25190281fde0a0634995de5352d7658d1b5a6",
+    "Makefile": "f33abf2893eb499ebe34a04476f0ee7041752b9408dbb0e4fe3b3c6630a1d69a",
     ".agent/evidence/arena-rulesets-local-v1.json": "47f386926a21100ea10e4ef7887ea7fbe2e9dca6bf9e54a1a203a6bc6b35f920",
     ".agent/evidence/ai-style-matrix-v1.json": "fad1b408318c216155f487e1d6788102213225bcfe0ee7dbdaef55ed69b50859",
     ".agent/evidence/ai-style-matrix-v22.json": "fad1b408318c216155f487e1d6788102213225bcfe0ee7dbdaef55ed69b50859",
@@ -1394,7 +1404,7 @@
     ".agent/checkpoints/0061-aquatic-race-minigame.md": "4954f24dbdb0f84ac183bcaf584e050c56663c66f8d64f8b4a1617bfb2207581",
     ".agent/logs/aquatic-race-smoke.log": "68a6a5d071de9e4644f3b92b2748b258e406bbc8d6eb1680fdad4d202662625c",
     ".agent/logs/aquatic-race-capture.log": "aa3e21156748c55b1d9f00bc389c4ef961891abd623c6763323816fefd01b056",
-    "RESUME.md": "cb237a4d7702c4f836fb8bd12d87ae60670e4615bc14e0b77d9454aa1c0a317c",
+    "RESUME.md": "c80f98823945a2aa66d762128cfe5dd05dd5b554317999fc79a87a0c0cc0239a",
     "assets/audio/aerial_circuit_start.wav": "c28e23616bd00dc1d2e99fd55a52f0a40bd6b6c9ea8b57c956ac67662e721a47",
     "assets/audio/aerial_circuit_start.wav.import": "6d1c68e8b76d85651551dae6a906ea43024331fbc811f19ba28516d35b538761",
     "assets/audio/aerial_ring.wav": "8308704f6a69ee21ddb0089293d91d526c949250d8f00d17d83dadcc208f9ad0",
@@ -1436,9 +1446,9 @@
     ".agent/evidence/gate-progress-audit-v9.md": "c32c2d279fb20636ca8e6ae2cc0915ab16e59b4390d113e50496a5afad712848",
     ".agent/checkpoints/0064-flag-capture-minigame.md": "8c35570d227ec0dc142f8ad96ac9b77760b2ee2ce8c2f2e6724092c001c7a09b",
     "ACCEPTANCE_CRITERIA.md": "5c42fe5dd4ccc6cf14d14b957bc07c1af59147f90074d813b80439fcd241b3f0",
-    "IMPLEMENTATION.md": "f937e12a772a79f7c634d0f63868a05c93a865bc2703c4bef7041bef00178402",
-    "PROGRESS.md": "cb07fd56e7f1d1bbddb56fe72088bd4ce18710c13996f2196dcad098f18452a3",
-    ".agent/tasks.json": "8d5b812b605becb85acff69951cce73dbfcf76b2e2317e0df51803f4fc8eef8c",
+    "IMPLEMENTATION.md": "5df6905c23278bac71ab833a4cea25404917103ebf3c3b0f916ab5be00d503ef",
+    "PROGRESS.md": "5a96320c9013dcf9a1f811650fcfc0598441c2bb2c8610b602f46725a09d706d",
+    ".agent/tasks.json": "c7d63fd49b5133caea58d3da2f97324d5d1597b89caa263fece341e87084eda7",
     ".agent/dependencies.json": "88c9d6869079f23fb395c297481d8d69cf694ace0b484757bd2cd5db8f5f6ed8",
     "assets/audio/flag_capture_start.wav": "fecb5c7d31a5e7f1f6cc21ea7ff2bd2621dfc035152a2b1a152830d65260759c",
     "assets/audio/flag_score.wav": "cd34d8d15cc96bf8e875017351a2b803db1119c6fe0a0d8d8f18d53f38cd62e2",
@@ -1616,7 +1626,12 @@
     ".agent/evidence/ai-mirror-matrix-v2.md": "051f57cc648d0bdfe7930536204f4cde5e785fcb566008468aca2fb2035c8cdf",
     ".agent/evidence/ai-mirror-matrix-v2.json": "ae6d721a50c839ac0788d22bd1b110c80d0a48380c80f5ce9f6d98867dafa77f",
     ".agent/checkpoints/0103-ai-only-target-facing.md": "38aef6605143a320529e9629fdc91a5af72a4e7f710c05d5d575482e1f804aec",
-    "tests/ai_only_smoke.gd": "535a474a1176a7fcc8389f3616a1324524925270901342901d3087f8b2fbfa46"
+    "tests/ai_only_smoke.gd": "535a474a1176a7fcc8389f3616a1324524925270901342901d3087f8b2fbfa46",
+    "tools/trace_ai_mirror_divergence.gd": "65578e1c269ea4f0992fc582d5874f3aab99ae8db490e1df521e5a1f1fcfb61d",
+    ".agent/evidence/ai-mirror-divergence-trace-v1.json": "75c58dc858b0990d2c5b166877066f73c96cfa23fbe70527a546415218a7026f",
+    ".agent/evidence/ai-mirror-divergence-trace-v1.md": "5c57aadf1c7d88e940f960d897f59ed3fcb52a4ec176968b20fc865dbcc9f47a",
+    ".agent/checkpoints/0104-ai-mirror-divergence-trace.md": "753f2f38b6b3da79c9fa3eaea97517befbb28b31e1571801a04087e5cd6f71b3",
+    "tools/trace_ai_mirror_divergence.gd.uid": "c38ad3c4e74634b58a650a9f01202aba04b707039625683b297d506edc782a71"
   },
   "active_execution": null
 }
