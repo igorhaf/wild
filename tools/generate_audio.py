@@ -59,6 +59,14 @@ SFX_CUES = (
     {"file":"vocal_amber_beetle.wav", "event":"creature_vocalization", "title":"Amber Beetle Trill", "kind":"vocal", "duration":0.36, "frequency":310.0},
 )
 
+AMBIENCE_TRACKS = (
+    {"file":"ambience_water.wav", "event":"water", "title":"Reedwater Lapping", "duration":12.0, "kind":"periodic water resonance with soft bubbles"},
+    {"file":"ambience_wind.wav", "event":"wind", "title":"Skycanopy Wind", "duration":12.0, "kind":"slow modulated harmonic air bed"},
+    {"file":"ambience_rain.wav", "event":"rain", "title":"Rainroot Canopy", "duration":12.0, "kind":"periodic synthesized droplets over tonal patter"},
+    {"file":"ambience_cave.wav", "event":"cave", "title":"Stoneburrow Resonance", "duration":12.0, "kind":"low cave drone and periodic echo drops"},
+    {"file":"ambience_festival.wav", "event":"festival", "title":"Seedmoon Lantern Air", "duration":12.0, "kind":"soft repeating seed bell atmosphere"},
+)
+
 
 def write_wav(path: Path, samples, loop: bool = False):
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -107,6 +115,10 @@ def update_manifest():
         (ROOT / "assets/audio" / cue["file"], f"original synthesized {cue['event']} sound")
         for cue in SFX_CUES
     )
+    paths = paths + tuple(
+        (ROOT / "assets/audio" / track["file"], f"original synthesized {track['event']} ambience loop")
+        for track in AMBIENCE_TRACKS
+    )
     assets = []
     for path, role in paths:
         entry = {
@@ -132,6 +144,10 @@ def update_manifest():
         if cue:
             entry.update({"title": cue["title"], "category": "sound_effects", "event": cue["event"],
                           "duration_seconds": cue["duration"], "synthesis_kind": cue["kind"]})
+        ambience_track = next((item for item in AMBIENCE_TRACKS if item["file"] == path.name), None)
+        if ambience_track:
+            entry.update({"title": ambience_track["title"], "category": "ambience", "event": ambience_track["event"],
+                          "loop_seconds": ambience_track["duration"], "synthesis_kind": ambience_track["kind"]})
         assets.append(entry)
     manifest = {
         "generator": "tools/generate_audio.py",
@@ -349,6 +365,62 @@ def synthesized_cue(cue):
         samples.append(value)
     peak = max(abs(value) for value in samples) or 1.0
     return [value * (0.72 / peak) for value in samples]
+
+
+def synthesized_ambience(track):
+    """Render a periodic, non-musical environmental bed from deterministic tones."""
+    duration = float(track["duration"])
+    count = int(round(RATE * duration))
+    samples = []
+    event = track["event"]
+    for index in range(count):
+        t = index / RATE
+        value = 0.0
+        if event == "water":
+            swell = 0.72 + 0.28 * math.sin(2.0 * math.pi * t / 4.0)
+            value = swell * (0.11 * math.sin(2.0 * math.pi * 108.0 * t) + 0.052 * math.sin(2.0 * math.pi * 162.0 * t + 0.3) + 0.028 * math.sin(2.0 * math.pi * 216.0 * t))
+            age = t % 0.75
+            if age < 0.30:
+                envelope = min(1.0, age * 34.0) * math.exp(-8.0 * age)
+                phase = 2.0 * math.pi * (310.0 * age + 360.0 * age * age)
+                value += 0.08 * envelope * math.sin(phase)
+        elif event == "wind":
+            breath = math.sin(2.0 * math.pi * 0.25 * t)
+            value = 0.085 * math.sin(2.0 * math.pi * 54.0 * t + 2.4 * breath)
+            value += 0.045 * math.sin(2.0 * math.pi * 81.0 * t + 1.5 * breath)
+            value += 0.022 * math.sin(2.0 * math.pi * 108.0 * t + 0.7 * breath)
+            value *= 0.64 + 0.36 * math.sin(2.0 * math.pi * 0.25 * t + 1.1)
+        elif event == "rain":
+            ripple = 0.7 + 0.3 * math.sin(2.0 * math.pi * 0.5 * t)
+            value = ripple * (0.042 * math.sin(2.0 * math.pi * 1224.0 * t) + 0.031 * math.sin(2.0 * math.pi * 1680.0 * t + 0.4) + 0.019 * math.sin(2.0 * math.pi * 2352.0 * t))
+            age = t % 0.375
+            if age < 0.13:
+                envelope = min(1.0, age * 80.0) * math.exp(-28.0 * age)
+                value += 0.065 * envelope * math.sin(2.0 * math.pi * (980.0 + 1100.0 * age) * age)
+        elif event == "cave":
+            value = 0.095 * math.sin(2.0 * math.pi * 48.0 * t) + 0.044 * math.sin(2.0 * math.pi * 72.0 * t + 0.17) + 0.021 * math.sin(2.0 * math.pi * 96.0 * t)
+            age = t % 2.0
+            if age < 0.65:
+                envelope = min(1.0, age * 10.0) * math.exp(-4.2 * age)
+                value += 0.11 * envelope * (math.sin(2.0 * math.pi * 420.0 * age) + 0.3 * math.sin(2.0 * math.pi * 840.0 * age))
+        else:  # soft, animal-free bell air for a festival setting
+            value = 0.024 * math.sin(2.0 * math.pi * 130.81 * t) + 0.018 * math.sin(2.0 * math.pi * 196.0 * t + 0.25)
+            for onset, frequency in ((0.1, 659.25), (0.8, 783.99), (1.6, 987.77), (2.7, 783.99)):
+                age = (t % 4.0) - onset
+                if age >= 0.0:
+                    envelope = min(1.0, age * 90.0) * math.exp(-5.0 * age)
+                    phase = 2.0 * math.pi * frequency * age
+                    value += 0.07 * envelope * (math.sin(phase) + 0.22 * math.sin(phase * 2.01))
+        samples.append(value)
+    # Identical short fades on both ends suppress quantization clicks at loop boundaries.
+    edge = int(0.03 * RATE)
+    for index in range(edge):
+        fade = index / max(1, edge - 1)
+        samples[index] *= fade
+        samples[-1 - index] *= fade
+    peak = max(abs(value) for value in samples) or 1.0
+    gain = min(0.62 / peak, 1.0)
+    return [value * gain for value in samples]
 
 
 def ground_race_start():
@@ -840,6 +912,8 @@ if __name__ == "__main__":
         write_wav(ROOT / "assets/audio" / music_track["file"], structured_music(music_track), loop=True)
     for cue in SFX_CUES:
         write_wav(ROOT / "assets/audio" / cue["file"], synthesized_cue(cue))
+    for ambience_track in AMBIENCE_TRACKS:
+        write_wav(ROOT / "assets/audio" / ambience_track["file"], synthesized_ambience(ambience_track), loop=True)
     write_wav(ROOT / "assets/audio/ground_race_start.wav", ground_race_start())
     write_wav(ROOT / "assets/audio/aquatic_race_start.wav", aquatic_race_start())
     write_wav(ROOT / "assets/audio/aquatic_pearl.wav", aquatic_pearl())

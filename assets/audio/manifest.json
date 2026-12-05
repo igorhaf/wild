@@ -1,6 +1,6 @@
 {
   "generator": "tools/generate_audio.py",
-  "generator_sha256": "7b4a43e500cf4cf2c8fe3ee56827954bd1f03b97c9c476445fd732074a79c05c",
+  "generator_sha256": "5ec2a1622837cbf5c4c0be754030e90dd1d3fd74955c7c02960857cfd753b6fc",
   "version": "1.0",
   "date": "2026-12-04",
   "sample_rate_hz": 22050,
@@ -703,6 +703,66 @@
       "event": "creature_vocalization",
       "duration_seconds": 0.36,
       "synthesis_kind": "vocal"
+    },
+    {
+      "path": "assets/audio/ambience_water.wav",
+      "role": "original synthesized water ambience loop",
+      "sha256": "71da47f626e0a651f717dba962f5eba42672f7fb21d7e2b55cff8f713edfd0c6",
+      "size_bytes": 529244,
+      "source": "deterministic local synthesis; no external sample",
+      "title": "Reedwater Lapping",
+      "category": "ambience",
+      "event": "water",
+      "loop_seconds": 12.0,
+      "synthesis_kind": "periodic water resonance with soft bubbles"
+    },
+    {
+      "path": "assets/audio/ambience_wind.wav",
+      "role": "original synthesized wind ambience loop",
+      "sha256": "7d70be7d5229df8edc37b0230359df76515d80b35bbcae56ad215274c57397e3",
+      "size_bytes": 529244,
+      "source": "deterministic local synthesis; no external sample",
+      "title": "Skycanopy Wind",
+      "category": "ambience",
+      "event": "wind",
+      "loop_seconds": 12.0,
+      "synthesis_kind": "slow modulated harmonic air bed"
+    },
+    {
+      "path": "assets/audio/ambience_rain.wav",
+      "role": "original synthesized rain ambience loop",
+      "sha256": "d0a8c1a70b132559fab8d76a6f2954dd98f9a1f13c6234073a472ef1457d909d",
+      "size_bytes": 529244,
+      "source": "deterministic local synthesis; no external sample",
+      "title": "Rainroot Canopy",
+      "category": "ambience",
+      "event": "rain",
+      "loop_seconds": 12.0,
+      "synthesis_kind": "periodic synthesized droplets over tonal patter"
+    },
+    {
+      "path": "assets/audio/ambience_cave.wav",
+      "role": "original synthesized cave ambience loop",
+      "sha256": "715fff33ec77d72bd192ddd3bef22eea7e3a3e54c0ba5ee31ccd28e31cd8d97a",
+      "size_bytes": 529244,
+      "source": "deterministic local synthesis; no external sample",
+      "title": "Stoneburrow Resonance",
+      "category": "ambience",
+      "event": "cave",
+      "loop_seconds": 12.0,
+      "synthesis_kind": "low cave drone and periodic echo drops"
+    },
+    {
+      "path": "assets/audio/ambience_festival.wav",
+      "role": "original synthesized festival ambience loop",
+      "sha256": "773b4a38ed952426610728a45df87318964d71e02f41901d23320ef466c0099a",
+      "size_bytes": 529244,
+      "source": "deterministic local synthesis; no external sample",
+      "title": "Seedmoon Lantern Air",
+      "category": "ambience",
+      "event": "festival",
+      "loop_seconds": 12.0,
+      "synthesis_kind": "soft repeating seed bell atmosphere"
     }
   ]
 }

@@ -87,11 +87,13 @@ func _run() -> void:
 	var aquatic = current_scene
 	assert(aquatic != null and aquatic.name == "BluecurrentRace", "U should enter the aquatic race minigame")
 	assert(audio_settings._current_music_path.ends_with("music_reedwater_delta.wav"), "aquatic race should select its water biome theme")
+	assert(audio_settings._current_ambience_path.ends_with("ambience_water.wav"), "aquatic race should select its water ambience loop")
 	aquatic._unhandled_key_input(escape_key)
 	await process_frame
 	await process_frame
 	grove = current_scene
 	assert(grove != null and grove.name == "MosslightGrove", "Escape should return from aquatic race to exploration")
+	assert(audio_settings._current_ambience_path.is_empty(), "exploration should clear the aquatic-only ambience loop")
 	var aerial_key := InputEventKey.new()
 	aerial_key.keycode = KEY_F
 	aerial_key.physical_keycode = KEY_F
@@ -102,6 +104,7 @@ func _run() -> void:
 	var aerial = current_scene
 	assert(aerial != null and aerial.name == "SkywingCircuit", "F should enter the aerial circuit minigame")
 	assert(audio_settings._current_music_path.ends_with("music_skycanopy_windways.wav"), "aerial circuit should select its sky biome theme")
+	assert(audio_settings._current_ambience_path.ends_with("ambience_wind.wav"), "aerial circuit should select its wind ambience loop")
 	aerial._unhandled_key_input(escape_key)
 	await process_frame
 	await process_frame

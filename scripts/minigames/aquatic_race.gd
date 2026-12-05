@@ -43,7 +43,9 @@ var pearl_signal: AudioStreamPlayer
 
 
 func _ready() -> void:
+	get_node("/root/AudioSettings").stop_ambience_track()
 	get_node("/root/AudioSettings").play_music_track("res://assets/audio/music_reedwater_delta.wav", -12.0)
+	get_node("/root/AudioSettings").play_ambience_track("res://assets/audio/ambience_water.wav", -17.0)
 	var game_state := get_node_or_null("/root/GameState")
 	if game_state != null:
 		selected_creature_id = game_state.selected_creature_id

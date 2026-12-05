@@ -1,7 +1,7 @@
 GODOT ?= godot
 PYTHON ?= python3
 
-.PHONY: run import test benchmark-mirror benchmark-styles benchmark-combat-smoke benchmark-combat-100k analyze-competitive-sources trace-team-target regenerate-art regenerate-audio regenerate-evolution-art regenerate-background regenerate-content verify-assets
+.PHONY: run import test benchmark-mirror benchmark-styles benchmark-combat-smoke benchmark-combat-100k analyze-competitive-sources trace-team-target regenerate-art regenerate-audio regenerate-evolution-art regenerate-background regenerate-content verify-assets verify-audio-runtime
 
 run:
 	$(GODOT) --path .
@@ -85,3 +85,6 @@ verify-assets:
 	$(PYTHON) tools/validate_assets.py
 	$(PYTHON) tools/validate_audio_catalog.py
 	$(PYTHON) tools/validate_content.py
+
+verify-audio-runtime:
+	xvfb-run -a $(GODOT) --path . --script res://tests/audio_ambience_runtime_smoke.gd

@@ -293,3 +293,10 @@ Integrados seis amuletos emprestados e quatro estratos de nível real ao vetor c
 - Integrei-os à abertura/fechamento do painel e aos eventos da arena, incluindo vocalização no resultado. O smoke testa cada caminho, bus/categoria e condição de desbloqueio; benchmark fast suprime playback de cues.
 - Regeração integral duas vezes idêntica (`f9e64bd6969242b466e498ceaf3098c28203d25414f54e79f120aed05e5491d8`); validadores passaram; `make test` exit 0.
 - Evidência `.agent/evidence/audio-combat-cues-v1.md`, checkpoint 0074. Efeitos de ambiente contínuo e a matriz restante, além de revisão auditiva do mix/loops, seguem pendentes; GATE-15 não promovido.
+
+## 2026-12-04 — Camas ambientais de áudio v1
+
+- Produzi cinco loops originais de 12 s para água, vento, chuva, caverna e festival; manifesto registra eventos, duração, síntese e hashes. Validadores verificam formato, picos e emendas.
+- Player global de Ambience troca/encerra loops sem sobreposição. Água é selecionada na corrida aquática; vento no circuito aéreo; retorno ao bosque e entrada de outros minigames limpam a camada contextual. Contextos ausentes ficam registrados como assets prontos sem seleção fictícia.
+- Duas gerações integrais produziram hash agregado idêntico `6c06747d79c2cf58daea19773eb05b62ba2710464e3de65c54378da0f27a2116`. `make test` exit 0 e `make verify-audio-runtime` passou nos cinco loops com janela virtual.
+- Evidência `.agent/evidence/audio-ambience-loops-v1.md`, checkpoint 0075. GATE-15 segue pendente: chuva/caverna/festival ainda sem cenas, mais variações de efeitos e revisão auditiva continuam necessárias.

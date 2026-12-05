@@ -11,6 +11,8 @@ var _panel: CanvasLayer
 var _sliders: Dictionary = {}
 var _music_player: AudioStreamPlayer
 var _current_music_path := ""
+var _ambience_player: AudioStreamPlayer
+var _current_ambience_path := ""
 var last_cue_path := ""
 var last_cue_bus := ""
 var cue_history: Array[Dictionary] = []
@@ -29,6 +31,11 @@ func _exit_tree() -> void:
 		_music_player.bus = "Master"
 		_music_player.free()
 		_music_player = null
+	if is_instance_valid(_ambience_player):
+		stop_ambience_track()
+		_ambience_player.bus = "Master"
+		_ambience_player.free()
+		_ambience_player = null
 	for bus_index in range(AudioServer.bus_count - 1, 0, -1):
 		if BUS_NAMES.has(AudioServer.get_bus_name(bus_index)):
 			AudioServer.remove_bus(bus_index)
@@ -91,6 +98,41 @@ func stop_music_track() -> void:
 		_music_player.stop()
 		_music_player.stream = null
 	_current_music_path = ""
+
+
+func play_ambience_track(resource_path: String, player_volume_db: float = -16.0) -> AudioStreamPlayer:
+	if DisplayServer.get_name() == "headless":
+		_current_ambience_path = resource_path
+		return null
+	if resource_path == _current_ambience_path and is_instance_valid(_ambience_player) and _ambience_player.playing:
+		return _ambience_player
+	var source := load(resource_path) as AudioStreamWAV
+	if source == null:
+		push_warning("Missing ambience loop: %s" % resource_path)
+		return null
+	if not is_instance_valid(_ambience_player):
+		_ambience_player = AudioStreamPlayer.new()
+		_ambience_player.name = "ContextAmbiencePlayer"
+		_ambience_player.bus = "Ambience"
+		add_child(_ambience_player)
+	else:
+		_ambience_player.stop()
+	var looping := source.duplicate() as AudioStreamWAV
+	looping.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	looping.loop_begin = 0
+	looping.loop_end = int(looping.get_length() * looping.mix_rate)
+	_ambience_player.stream = looping
+	_ambience_player.volume_db = player_volume_db
+	_ambience_player.play()
+	_current_ambience_path = resource_path
+	return _ambience_player
+
+
+func stop_ambience_track() -> void:
+	if is_instance_valid(_ambience_player):
+		_ambience_player.stop()
+		_ambience_player.stream = null
+	_current_ambience_path = ""
 
 
 func play_cue(resource_path: String, bus_name: String = "SFX", player_volume_db: float = -8.0) -> AudioStreamPlayer:

@@ -38,6 +38,7 @@ var exploration_notice_timer := 0.0
 
 
 func _ready() -> void:
+	get_node("/root/AudioSettings").stop_ambience_track()
 	profile_store = ProfileStoreScript.new(profile_path)
 	equipment_inventory = EquipmentInventoryScript.new(inventory_path)
 	var file := FileAccess.open(ROSTER_PATH, FileAccess.READ)

@@ -294,3 +294,10 @@ A execução AI-only de 100.224 jogos continua válida como baseline de sua pró
 - Inventariados 27 WAVs: um tema de exploração de 16 s, uma cama de arena de 8 s e 25 efeitos curtos; manifesto com hashes/proveniência e validator passa.
 - GATE-15 continua pendente: requisito de pelo menos 16 faixas compostas não atendido, sem controles separados de bus, nem catálogo completo de combate/elemento/ambiente/vocalizações. Emenda de loop e volume percebido ainda não foram revisados.
 - Plano modular e lacunas em `.agent/evidence/audio-catalog-audit-v1.md`; checkpoint 0070. Próxima unidade: biblioteca de música original.
+
+## Camas ambientais de áudio v1
+
+- `tools/generate_audio.py` cria cinco loops de ambiente originais de 12 s: água, vento, chuva, caverna e festival. São WAV mono PCM16/22,05 kHz, síntese periódica sem samples externos, com título/tipo/duração/hash e proveniência no manifesto.
+- `AudioSettings` mantém player independente no bus Ambience, troca loops sem sobreposição e deixa seleção headless silenciosa. Corrida aquática escolhe água; circuito aéreo escolhe vento. Arena, bosque e demais minigames limpam o loop contextual anterior; arena mantém sua cama local.
+- `tools/validate_audio_catalog.py` valida os cinco eventos, integridade, duração, formato, teto de pico e bordas silenciosas. `make verify-audio-runtime` verifica playback, loop e substituição dos cinco loops em janela virtual. `make test` passou.
+- Chuva, caverna e festival ainda não têm cenas próprias; seus assets estão produzidos e validados, mas aguardam integração por contexto. Nenhum gate foi promovido e não há aprovação auditiva subjetiva.

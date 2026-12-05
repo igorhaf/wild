@@ -44,6 +44,7 @@ var clear_signal: AudioStreamPlayer
 
 
 func _ready() -> void:
+	get_node("/root/AudioSettings").stop_ambience_track()
 	get_node("/root/AudioSettings").play_music_track("res://assets/audio/music_sunmeadow_canopy.wav", -12.0)
 	var game_state := get_node_or_null("/root/GameState")
 	if game_state != null:

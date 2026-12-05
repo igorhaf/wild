@@ -2792,6 +2792,7 @@ func _damage_combatant(combatant: Dictionary, amount: float, knockback: float, h
 
 
 func _create_audio() -> void:
+	get_node("/root/AudioSettings").stop_ambience_track()
 	arena_music_player = get_node("/root/AudioSettings").play_music_track(ARENA_MUSIC_AUDIO.resource_path, -12.0)
 	ambience_player = AudioStreamPlayer.new()
 	ambience_player.bus = "Ambience"

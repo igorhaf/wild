@@ -12,6 +12,10 @@ func _run() -> void:
 	assert(_has_cue(settings, "ui_confirm.wav", "UI"), "opening the settings overlay should play a UI confirm")
 	settings.toggle_panel()
 	assert(_has_cue(settings, "ui_cancel.wav", "UI"), "closing the settings overlay should play a UI cancel")
+	settings.play_ambience_track("res://assets/audio/ambience_water.wav", -17.0)
+	assert(settings._current_ambience_path.ends_with("ambience_water.wav"), "water ambience should be selectable independently")
+	settings.stop_ambience_track()
+	assert(settings._current_ambience_path.is_empty(), "stopping an environment should clear its active loop")
 
 	var arena = load("res://scenes/arena.tscn").instantiate()
 	var profile_path := "user://audio_effects_smoke_profile.json"

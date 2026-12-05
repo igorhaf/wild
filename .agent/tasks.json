@@ -1645,7 +1645,7 @@
         "scripts/exploration.gd"
       ],
       "acceptance": "Audit and implement PROJECT_SPEC.md section 42: all required original interface/combat/element/fusion/evolution/creature/biome/minigame/boss audio, at least 16 structured original music tracks for menu, exploration, biomes, arenas, bosses, events, minigames and community, seamless loops, normalized mix and independent music/SFX/ambience/UI controls. Store deterministic source/provenance and test import, validators, playback and track lengths. Keep GATE-15 pending until every criterion has reproducible evidence.",
-      "evidence": "Music catalog: .agent/evidence/audio-music-catalog-v1.md; independent mixer: .agent/evidence/audio-mixer-controls-v1.md; contextual tracks: .agent/evidence/audio-context-music-v1.md; 15 combat/UI/species effects: .agent/evidence/audio-combat-cues-v1.md. GATE-15 remains pending for ambient beds, further event-specific coverage and perceptual mix/loop review."
+      "evidence": "16 music tracks: .agent/evidence/audio-music-catalog-v1.md; buses: .agent/evidence/audio-mixer-controls-v1.md; contextual music: .agent/evidence/audio-context-music-v1.md; 15 combat/UI/species cues: .agent/evidence/audio-combat-cues-v1.md; five ambience beds and runtime routing: .agent/evidence/audio-ambience-loops-v1.md. Gate remains pending for absent world contexts, remaining effects and perceptual review."
     },
     {
       "id": "audio.catalog_audit_v1",
@@ -1738,6 +1738,30 @@
       ],
       "acceptance": "Synthesize and integrate original UI confirm/cancel, attack, defense, dodge, power, elemental, fusion, evolution, victory/defeat and nonverbal species vocalization cues; hash/provenance and validate format/duration/normalized peak; verify every event path at runtime and full-suite compatibility.",
       "evidence": ".agent/evidence/audio-combat-cues-v1.md; deterministic full generation SHA-256 f9e64bd6969242b466e498ceaf3098c28203d25414f54e79f120aed05e5491d8; audio_effects_smoke and make test PASS."
+    },
+    {
+      "id": "audio.ambience_loops_v1",
+      "status": "complete",
+      "depends_on": [
+        "audio.mixer_controls_v1",
+        "audio.context_music_runtime_v1"
+      ],
+      "files": [
+        "tools/generate_audio.py",
+        "tools/validate_audio_catalog.py",
+        "assets/audio/*.wav",
+        "assets/audio/manifest.json",
+        "scripts/audio_settings.gd",
+        "scripts/arena.gd",
+        "scripts/exploration.gd",
+        "scripts/minigames/*.gd",
+        "tests/scene_flow_smoke.gd",
+        "tests/audio_effects_smoke.gd",
+        "tests/audio_ambience_runtime_smoke.gd",
+        "Makefile"
+      ],
+      "acceptance": "Synthesize five original 12-second water/wind/rain/cave/festival ambience loops, record provenance and hashes, validate format/loop edges/normalized peak, route ambience through an independent global bus, integrate water/wind into existing modes, clear stale loops on context changes and verify windowed playback plus full headless regression.",
+      "evidence": ".agent/evidence/audio-ambience-loops-v1.md; deterministic aggregate SHA-256 6c06747d79c2cf58daea19773eb05b62ba2710464e3de65c54378da0f27a2116; make test and make verify-audio-runtime PASS."
     }
   ]
 }
