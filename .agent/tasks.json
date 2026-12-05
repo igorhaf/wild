@@ -2710,18 +2710,44 @@
     },
     {
       "id": "arena.primary_loadout_flags_team_state_v1",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "arena.primary_class_stack_team_state_v1"
       ],
       "files": [
         "scripts/arena.gd",
-        "tests/team_arena_smoke.gd"
+        "tests/team_arena_smoke.gd",
+        "IMPLEMENTATION.md",
+        "PROGRESS.md",
+        "RESUME.md"
       ],
       "acceptance": "Migrate the blue primary evolution/form flag and active class/element fusion flags for both sides into combatant records with compatibility accessors. Include them in deterministic team signatures; verify two-way sync, reset, evolution/fusion combat regression and deterministic replay without changing loadout rules or claiming full GATE-08 acceptance.",
       "evidence": [
         ".agent/evidence/primary-loadout-flags-team-state-v1.md",
+        ".agent/evidence/primary-loadout-flags-team-smoke-v1.txt",
+        ".agent/evidence/primary-loadout-flags-arena-smoke-v1.txt",
+        ".agent/evidence/primary-loadout-flags-class-mechanics-smoke-v1.txt",
+        ".agent/evidence/primary-loadout-flags-determinism-smoke-v1.txt",
+        ".agent/evidence/primary-loadout-flags-ai-only-smoke-v1.txt",
         ".agent/checkpoints/0119-primary-loadout-flags-team-state.md"
+      ],
+      "verification": "PASS: team_arena_smoke verifies two-way sync/hash/reset; arena_smoke, class_mechanics_smoke (fusion behavior), combat_determinism_smoke and ai_only_smoke passed via tools/run-godot-check.sh on Godot 4.6.1. Evidence logs/hash recorded. Full make test not run due two preexisting Godot processes; no GATE-08 approval."
+    },
+    {
+      "id": "arena.primary_species_engagement_team_state_v1",
+      "status": "in_progress",
+      "depends_on": [
+        "arena.primary_loadout_flags_team_state_v1"
+      ],
+      "files": [
+        "scripts/arena.gd",
+        "tests/team_arena_smoke.gd",
+        "tests/arena_smoke.gd"
+      ],
+      "acceptance": "Make the active blue species index an alias for the primary combatant fighter_index and store the participation/engagement flag in its record. Preserve setup-before-team-creation fallback, creature selection and reward eligibility behavior. Include simulation-relevant engagement/selection state in deterministic signatures; verify bidirectional sync, creature cycle/evolution, rewards/reset and replays without claiming full GATE-08 acceptance.",
+      "evidence": [
+        ".agent/evidence/primary-species-engagement-team-state-v1.md",
+        ".agent/checkpoints/0120-primary-species-engagement-team-state.md"
       ]
     }
   ]
