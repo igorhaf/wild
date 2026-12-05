@@ -56,3 +56,6 @@ Preservar o arquivo preexistente `goal` e o manifesto mutável do laboratório; 
 
 
 - `0083-rpg-formation-protection.md`: formação 2×2, alcance de classes, interceptação de aliado, troca de slots e validação sem mutação em erro. `rpg_battle_smoke`, `audio_effects_smoke` e `make test` final passaram. Evidência `.agent/evidence/rpg-formation-protection-v1.md`. Próxima tarefa: `rpg.status_synergy_v1` — estados temporários e sinergias de classe/elemento com regras declarativas e replay determinístico.
+
+
+- `0084-rpg-status-synergy.md`: receitas de sinergia fogo/vento, água/vento e guardião/místico; burn e dampened são limitados por ativações/golpes. Smokes e `make test` integral passaram. Um aviso ObjectDB não fatal segue no encerramento do smoke de áudio e está declarado na evidência. Próxima tarefa: `rpg.environment_joint_actions_v1`.

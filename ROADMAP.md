@@ -35,3 +35,6 @@ Fases não encerram nem substituem o Goal persistente.
 
 
 - Atualização 2026-12-04: motor de RPG agora contém formação tática 2×2, bloqueio de retaguarda, ataque de alcance, proteção de aliado e troca de posição, ainda sem estados/sinergias/UI (`.agent/evidence/rpg-formation-protection-v1.md`). GATE-10 permanece em progresso.
+
+
+- Atualização 2026-12-04: motor do RPG adicionou receitas declarativas e dois efeitos de estado com replay determinístico; ainda faltam ambiente, ações conjuntas, IA, interface, persistência e aceitação GATE-10 (`.agent/evidence/rpg-status-synergy-v1.md`).

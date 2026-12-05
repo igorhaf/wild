@@ -6,7 +6,7 @@
   "spec_sha256": "9735540430b82d34cca8588da594d162914739f03b1c25d7393812a7bfa331b6",
   "overall_status": "in_progress",
   "phase": 8,
-  "current_task": "rpg.status_synergy_v1",
+  "current_task": "rpg.environment_joint_actions_v1",
   "completed_tasks": [
     "specification.persisted",
     "native_goal.activated",
@@ -105,7 +105,8 @@
     "phase1.minigames_hub_v1",
     "phase1.creature_collection_v1",
     "rpg.turn_engine_core_v1",
-    "rpg.formation_protection_v1"
+    "rpg.formation_protection_v1",
+    "rpg.status_synergy_v1"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -118,15 +119,16 @@
     "audio.full_catalog_v1",
     "phase1.main_menu_full_access",
     "rpg.turn_engine_tactical_depth_v1",
-    "rpg.status_synergy_v1"
+    "rpg.status_synergy_v1",
+    "rpg.environment_joint_actions_v1"
   ],
   "dependencies": [
     "Godot 4.6.1 stable runtime",
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0083-rpg-formation-protection.md",
-  "next_action": "Add versioned deterministic status effects and composable class/element synergies to the tactical RPG engine; preserve formation/protection/swap rules and replay hashes. Then add environment and joint actions, tactical AI, UI, profile persistence, balancing and gate-wide acceptance evidence.",
+  "last_checkpoint": "0084-rpg-status-synergy.md",
+  "next_action": "Add versioned field/environment modifiers and true multi-creature joint actions to the tactical RPG; test ordering, protection/status interaction and deterministic replay. Then integrate tactical AI, playable battle UI, team selection, profile persistence, balance and full GATE-10 evidence.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -366,7 +368,11 @@
     "rpg_battle_smoke after formation/protection/swap rules: targeting, interception, expiration, invalid-action atomicity and exact replay hashes for 1v1–4v4",
     "audio_effects_smoke after explicit transient-player teardown",
     "make test final after RPG tactical formation rules (exit 0)",
-    "git diff --check after RPG tactical updates"
+    "git diff --check after RPG tactical updates",
+    "rpg_battle_smoke: elemental/class synergy availability, resource costs, two status trigger models, formation/protection and identical replay hashes",
+    "audio_effects_smoke teardown verification after transient audio cleanup",
+    "make test final after RPG status/synergy catalog (exit 0)",
+    "git diff --check after status/synergy engine changes"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -608,7 +614,12 @@
     "audio_effects_smoke clean shutdown with no retained transient players",
     "make test final after RPG formation/protection/swap implementation (exit 0)",
     "all validators: assets, audio catalog, content and benchmark unit",
-    "git diff --check after RPG tactical updates"
+    "git diff --check after RPG tactical updates",
+    "rpg_battle_smoke with cinder burn, riptide dampened, guardian/mystic support, charges/energy and deterministic replay",
+    "audio_effects_smoke exits without retained audio resources; non-fatal ObjectDB warning remains disclosed",
+    "make test final after RPG synergy integration (exit 0)",
+    "all existing scene, combat, minigame, asset/audio/content and benchmark unit validations",
+    "git diff --check after status/synergy engine changes"
   ],
   "tests_failed": [
     "One earlier make test attempt stopped at audio_effects_smoke because short-lived cue players remained active at process exit; test teardown was corrected, focused smoke passed, and subsequent complete make test passed."
@@ -827,7 +838,8 @@
     ".agent/evidence/main-menu-1280x720.png",
     ".agent/evidence/creature-collection-1280x720.png",
     ".agent/evidence/rpg-turn-engine-core-v1.md",
-    ".agent/evidence/rpg-formation-protection-v1.md"
+    ".agent/evidence/rpg-formation-protection-v1.md",
+    ".agent/evidence/rpg-status-synergy-v1.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -1102,12 +1114,13 @@
     "tools/capture_creature_collection.gd": "3cb22b0e18e391f46734122aabf9fa0b65753372be301934ae85a5da96eeb126",
     "scenes/creature_collection.tscn": "42c72d214986e77722de1649557aa0014374e13743580932b2e29b6d2fb59e2e",
     ".agent/evidence/creature-collection-1280x720.png": "d6348e8feaea742184206f95fefbc674e1b09efdb2cede844dd80d40c069eaf2",
-    "content/rpg_rules.json": "7cb0501dc1f30b32c2424a88dfd51a38d502f4fbd7b021a1314bd091a510a667",
-    "scripts/rpg_battle.gd": "02955685bf22df415b730fab61d705db040fa3e3761ae2f11fffeab4f3f392b8",
-    "tests/rpg_battle_smoke.gd": "25f6377a6a21a357b50fd6a79168d7fb77b3b7003a4a9c2880b838d025045896",
-    "tests/audio_effects_smoke.gd": "10a9384b6a1a064b2aca21ce03c713929d163856c4271f5a7fa7ac0c61493e25"
+    "content/rpg_rules.json": "cdc03ae105dcfa7f21556de4e965ca8a223482e9b8b016937321c1668e99e7c8",
+    "scripts/rpg_battle.gd": "927cbfe8bcb696e750e76967b0d0847bae4f9005a73f78ae06546d5775737c7c",
+    "tests/rpg_battle_smoke.gd": "40d77cf9e96221dbb6a6e797e14d29e94960eccf8849b11be1cce85392abc72d",
+    "tests/audio_effects_smoke.gd": "10a9384b6a1a064b2aca21ce03c713929d163856c4271f5a7fa7ac0c61493e25",
+    "content/rpg_synergies.json": "e13137574e4d87c7c447005368c3c3d8d959256b2488062f6567f60fd74c1a4b"
   },
-  "last_implementation_commit": "9c4592598e54e136381a7bcffa849550b036afe5",
+  "last_implementation_commit": "9cde0e19492e290bed283343979067488ff35654",
   "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",
   "artifact_hashes": {
     "content/competitive_trial_rules.json": "9d92e13ce765109330a5d3742e8d47e14a5918964e8773df66c6a319cdf06a60",
@@ -1312,10 +1325,11 @@
     "tools/capture_creature_collection.gd": "3cb22b0e18e391f46734122aabf9fa0b65753372be301934ae85a5da96eeb126",
     "scenes/creature_collection.tscn": "42c72d214986e77722de1649557aa0014374e13743580932b2e29b6d2fb59e2e",
     ".agent/evidence/creature-collection-1280x720.png": "d6348e8feaea742184206f95fefbc674e1b09efdb2cede844dd80d40c069eaf2",
-    "content/rpg_rules.json": "7cb0501dc1f30b32c2424a88dfd51a38d502f4fbd7b021a1314bd091a510a667",
-    "scripts/rpg_battle.gd": "02955685bf22df415b730fab61d705db040fa3e3761ae2f11fffeab4f3f392b8",
-    "tests/rpg_battle_smoke.gd": "25f6377a6a21a357b50fd6a79168d7fb77b3b7003a4a9c2880b838d025045896",
-    "tests/audio_effects_smoke.gd": "10a9384b6a1a064b2aca21ce03c713929d163856c4271f5a7fa7ac0c61493e25"
+    "content/rpg_rules.json": "cdc03ae105dcfa7f21556de4e965ca8a223482e9b8b016937321c1668e99e7c8",
+    "scripts/rpg_battle.gd": "927cbfe8bcb696e750e76967b0d0847bae4f9005a73f78ae06546d5775737c7c",
+    "tests/rpg_battle_smoke.gd": "40d77cf9e96221dbb6a6e797e14d29e94960eccf8849b11be1cce85392abc72d",
+    "tests/audio_effects_smoke.gd": "10a9384b6a1a064b2aca21ce03c713929d163856c4271f5a7fa7ac0c61493e25",
+    "content/rpg_synergies.json": "e13137574e4d87c7c447005368c3c3d8d959256b2488062f6567f60fd74c1a4b"
   },
   "active_execution": null
 }

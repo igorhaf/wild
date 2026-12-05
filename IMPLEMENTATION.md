@@ -353,3 +353,10 @@ A execução AI-only de 100.224 jogos continua válida como baseline de sua pró
 - Cada equipe ocupa até quatro posições 2×2. O elenco usa a retaguarda enquanto a linha frontal estiver viva; elementalist/sharpshooter podem alcançá-la. `legal_targets()` serve regras e futura UI.
 - `protect` intercepta o próximo ataque contra um aliado; `swap` troca slots. A proteção expira após a interceptação ou ativação seguinte do protetor. Ações ilegais são rejeitadas sem alterar estado/turno. Parâmetros vêm do JSON versionado.
 - Smokes táticos/replay e `make test` passaram. Corrigido teardown do smoke de áudio para encerrar seus players curtos. Evidência `.agent/evidence/rpg-formation-protection-v1.md`, checkpoint `0083-rpg-formation-protection.md`. Estados, sinergias, ambiente, habilidades conjuntas e UI seguem pendentes.
+
+
+## Estados e sinergias do RPG v1
+
+- `content/rpg_synergies.json` define receitas para fogo+vento, água+vento e guardião+místico, com recursos/custos e alvos. O motor cria sinergias apenas quando há parceiro vivo e recursos disponíveis.
+- Burn causa dano no início de duas ativações; dampened reduz os dois próximos golpes; a receita guardião+místico cura e concede guarda. Tick/consumo entram no histórico e no hash de replay. `rpg_battle_smoke` e `make test` integral passaram. Evidência `.agent/evidence/rpg-status-synergy-v1.md`, checkpoint `0084-rpg-status-synergy.md`.
+- São três receitas demonstrativas, sem balanceamento global. Ambiente, ações conjuntas, IA, interface, persistência e GATE-10 integral seguem pendentes. O smoke de áudio ainda imprime aviso ObjectDB não fatal; a suíte retorna código 0.

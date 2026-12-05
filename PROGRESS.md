@@ -336,3 +336,6 @@ Integrados seis amuletos emprestados e quatro estratos de nível real ao vetor c
 
 
 - Unidade 0083 concluída: formação 2×2, alcance tático por classe, proteção/interceptação de aliados, troca de posições e rejeição atômica de ações inválidas. Replay 1×1–4×4 e `make test` integral passaram. GATE-10 continua parcial; próxima tarefa: efeitos de estado e sinergias declarativas. Evidência `.agent/evidence/rpg-formation-protection-v1.md`.
+
+
+- Unidade 0084 concluída: três sinergias por receitas versionadas, custos/cargas, estados burn/dampened com disparos distintos e suporte guardião+místico. Replay idêntico e suíte integral `make test` passaram; aviso não fatal de ObjectDB no teardown do smoke de áudio está documentado. GATE-10 continua parcial. Evidência `.agent/evidence/rpg-status-synergy-v1.md`.

@@ -1939,7 +1939,7 @@
     },
     {
       "id": "rpg.status_synergy_v1",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "rpg.formation_protection_v1"
       ],
@@ -1949,6 +1949,21 @@
         "tests/rpg_battle_smoke.gd"
       ],
       "acceptance": "Implement time-bounded, deterministic status effects and composable class/elemental synergies from declarative versioned data; define costs, triggers, stacking/refresh and turn order, then test each effect and replay stability. Leave environment/joint skills/UI/persistence and full GATE-10 separate.",
+      "evidence": ".agent/evidence/rpg-status-synergy-v1.md; rpg_battle_smoke, make test and validators PASS."
+    },
+    {
+      "id": "rpg.environment_joint_actions_v1",
+      "status": "in_progress",
+      "depends_on": [
+        "rpg.status_synergy_v1"
+      ],
+      "files": [
+        "content/rpg_rules.json",
+        "content/rpg_synergies.json",
+        "scripts/rpg_battle.gd",
+        "tests/rpg_battle_smoke.gd"
+      ],
+      "acceptance": "Implement deterministic, versioned tactical environment effects and genuinely joint actions involving multiple living allies; define legal positions, costs, resolution order, interaction with statuses/guard/protection, terminal behavior and reproducible replay. Verify every effect without overstating full RPG acceptance.",
       "evidence": "Not yet implemented; GATE-10 remains in progress."
     }
   ]
