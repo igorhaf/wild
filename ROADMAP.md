@@ -29,3 +29,6 @@ Fases não encerram nem substituem o Goal persistente.
 
 
 - Atualização 2026-12-04: após o hub de minigames, o menu também abre a coleção local do elenco atual (4 espécies), com seleção e progressão persistida (`.agent/evidence/creature-collection-v1.md`). Isto não completa o bestiário integral ou a seção 34.
+
+
+- Atualização 2026-12-04: GATE-10 iniciou com um motor determinístico headless 1×1–4×4, ainda sem apresentação e profundidade tática completa (`.agent/evidence/rpg-turn-engine-core-v1.md`). Próxima unidade adiciona posições e interações de equipe.

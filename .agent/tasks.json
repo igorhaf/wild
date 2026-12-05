@@ -1889,6 +1889,37 @@
       ],
       "acceptance": "Expose a functional creature collection from the main menu, derive entries from the authored roster and profile, show individual progression/evolution thresholds, allow active creature selection shared with existing modes, verify return/navigation and inspect reproducible 2D capture. Scope is limited to the current four-entry catalog; do not claim full bestiary acceptance.",
       "evidence": ".agent/evidence/creature-collection-v1.md; main_menu_smoke and make test PASS; 1280x720 OpenGL collection/menu captures inspected."
+    },
+    {
+      "id": "rpg.turn_engine_core_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.combat_content_catalog",
+        "progression.local_xp_levels"
+      ],
+      "files": [
+        "content/rpg_rules.json",
+        "scripts/rpg_battle.gd",
+        "tests/rpg_battle_smoke.gd",
+        "Makefile",
+        ".agent/evidence/rpg-turn-engine-core-v1.md"
+      ],
+      "acceptance": "Implement a deterministic, rules-versioned turn engine for local 1v1 through 4v4 using existing species data; validate initiative, legal single targets, strike, guard, limited healing, pass, knockout, victory, terminal result and exact replay hashes. Record this as the first RPG slice only; leave GATE-10 in progress.",
+      "evidence": ".agent/evidence/rpg-turn-engine-core-v1.md; rpg_battle_smoke, make test and validators PASS."
+    },
+    {
+      "id": "rpg.turn_engine_tactical_depth_v1",
+      "status": "in_progress",
+      "depends_on": [
+        "rpg.turn_engine_core_v1"
+      ],
+      "files": [
+        "scripts/rpg_battle.gd",
+        "content/rpg_rules.json",
+        "tests/rpg_battle_smoke.gd"
+      ],
+      "acceptance": "Extend the strategic battle beyond single-target exchanges with explicit formation/position rules, legal ally protection and swaps, statuses, class/element interactions, environmental effects and joint actions; version rules, preserve deterministic replay, and test each mechanic before connecting UI.",
+      "evidence": "Not yet implemented. GATE-10 remains in progress."
     }
   ]
 }

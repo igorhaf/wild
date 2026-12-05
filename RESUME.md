@@ -50,3 +50,6 @@ Preservar o arquivo preexistente `goal` e o manifesto mutável do laboratório; 
 
 
 - `0081-creature-collection.md`: coleção de quatro espécies lê o catálogo/perfil, apresenta evolução e progressão, e altera a criatura ativa compartilhada. Smoke, `make test`, validadores e capturas do menu/coleção passaram. Evidência `.agent/evidence/creature-collection-v1.md`. `phase1.main_menu_full_access` segue aberta: implementar próximos destinos e sistemas reais, sem placeholders.
+
+
+- `0082-rpg-turn-engine-core.md`: núcleo headless por turnos de 1×1 a 4×4 usa catálogo existente, iniciativa e ações básicas com hashes reprodutíveis. `rpg_battle_smoke` e `make test` passaram. GATE-10 ainda não é funcionalmente completo. Próxima tarefa persistida: `rpg.turn_engine_tactical_depth_v1` — posições, proteção, trocas, estados e sinergias, preservando determinismo.

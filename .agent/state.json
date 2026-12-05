@@ -5,8 +5,8 @@
   "spec": "PROJECT_SPEC.md",
   "spec_sha256": "9735540430b82d34cca8588da594d162914739f03b1c25d7393812a7bfa331b6",
   "overall_status": "in_progress",
-  "phase": 1,
-  "current_task": "phase1.main_menu_full_access",
+  "phase": 8,
+  "current_task": "rpg.turn_engine_tactical_depth_v1",
   "completed_tasks": [
     "specification.persisted",
     "native_goal.activated",
@@ -103,7 +103,8 @@
     "audio.defense_dodge_variants_v1",
     "phase1.main_menu_entry_v1",
     "phase1.minigames_hub_v1",
-    "phase1.creature_collection_v1"
+    "phase1.creature_collection_v1",
+    "rpg.turn_engine_core_v1"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -114,15 +115,16 @@
     "arena.competitive_casual_free_modes",
     "equipment.pve_inventory_economy_v1",
     "audio.full_catalog_v1",
-    "phase1.main_menu_full_access"
+    "phase1.main_menu_full_access",
+    "rpg.turn_engine_tactical_depth_v1"
   ],
   "dependencies": [
     "Godot 4.6.1 stable runtime",
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0081-creature-collection.md",
-  "next_action": "Implement the next genuine section 34 destination and underlying gameplay system in a small evidence-backed unit; continue through all remaining acceptance criteria without placeholder routes.",
+  "last_checkpoint": "0082-rpg-turn-engine-core.md",
+  "next_action": "Extend the 1–4 team turn engine with deterministic tactical positions, ally protection, swaps, status effects and class/element synergies; then add environmental and joint actions, a playable UI, persistence and full gate-wide evidence.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -355,7 +357,10 @@
     "GODOT main_menu_smoke with roster collection, profile progress, active-creature selection, return flow and menu viewport bounds",
     "make test after creature collection (exit 0)",
     "OpenGL 1280x720 captures of updated menu and creature collection, visually inspected",
-    "git diff --check after creature collection"
+    "git diff --check after creature collection",
+    "GODOT rpg_battle_smoke: 1v1, 2v2, 3v3 and 4v4; initiative, actions, target validation, elimination and exact hash replay",
+    "make test after first RPG turn-engine slice (exit 0)",
+    "git diff --check after RPG rules and engine integration"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -588,7 +593,11 @@
     "make test after creature collection (exit 0)",
     "validate_assets.py, validate_audio_catalog.py, validate_content.py, ai_combat_benchmark_unit.py after collection integration",
     "main-menu and creature-collection OpenGL captures visually inspected",
-    "git diff --check after creature collection"
+    "git diff --check after creature collection",
+    "rpg_battle_smoke for 1v1 through 4v4 and deterministic replay",
+    "make test after RPG engine integration (exit 0)",
+    "validate_assets.py, validate_audio_catalog.py, validate_content.py, ai_combat_benchmark_unit.py",
+    "git diff --check after RPG integration"
   ],
   "tests_failed": [],
   "evidence": [
@@ -803,7 +812,8 @@
     ".agent/evidence/main-menu-entry-v1.md",
     ".agent/evidence/creature-collection-v1.md",
     ".agent/evidence/main-menu-1280x720.png",
-    ".agent/evidence/creature-collection-1280x720.png"
+    ".agent/evidence/creature-collection-1280x720.png",
+    ".agent/evidence/rpg-turn-engine-core-v1.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -958,7 +968,7 @@
     "tools/trace_ai_team_target.gd": "df6db251f3ad65630fb80d8bfec90c916527be793a6d3a2b299f5ce548f1d770",
     ".agent/evidence/ai-team-nearest-target-trace-v1.json": "e2ca274c0b417af9ef7443eed999de4f5fd1e1b3249dabb0d18f5b36d00cc13a",
     "tests/progression_pvp_isolation_smoke.gd": "144b5cca94a3896ec3519d673e1777f8027f8481fe47f99b2b080abfcb8f85b1",
-    "Makefile": "3bdda00ad6d633d302ed41b9b8674afcc44df59628c2e7a4e60dd8296d7f7092",
+    "Makefile": "78ca41059df5cb8a94fbba577fa13705702e5e5c40b5db4463dd0ef78ff0eac8",
     ".agent/evidence/progression-pvp-isolation-v1.json": "fe1982ce7f12aa3045bdb7bfc946b3ee2bbb5c6afba30ff9e4f7f74498fa1e04",
     ".agent/evidence/progression-pvp-isolation-v1.md": "3ae274c3311ceef5e453915a30255fea4c52670b7326344cca971d871c55f832",
     ".agent/logs/progression-pvp-isolation-smoke.log": "1994a49ed03e1f31392c702c00d19dfebb1798d94257517ca3b95cc5f5b4f9f4",
@@ -1077,9 +1087,12 @@
     "scripts/creature_collection.gd": "3f54b3b95d1463ed2886a30cf760e0ce49965b9960ce26838bca1a416901d59d",
     "tools/capture_creature_collection.gd": "3cb22b0e18e391f46734122aabf9fa0b65753372be301934ae85a5da96eeb126",
     "scenes/creature_collection.tscn": "42c72d214986e77722de1649557aa0014374e13743580932b2e29b6d2fb59e2e",
-    ".agent/evidence/creature-collection-1280x720.png": "d6348e8feaea742184206f95fefbc674e1b09efdb2cede844dd80d40c069eaf2"
+    ".agent/evidence/creature-collection-1280x720.png": "d6348e8feaea742184206f95fefbc674e1b09efdb2cede844dd80d40c069eaf2",
+    "content/rpg_rules.json": "7663f3ccb65ad8769f16a2d66fbddfe988833e2211fbe879536e3db65414fe7d",
+    "scripts/rpg_battle.gd": "f484dcb94703e9da0ecc7efc4a3897c405c46becffca2b9baad3cd04bc78cd8c",
+    "tests/rpg_battle_smoke.gd": "bb516de3d606d4b6efe8105b56c20731be33c68d447c4545f4b4755748ea62b0"
   },
-  "last_implementation_commit": "8690744a556500521c5a45d07b3ef5611a25ce9f",
+  "last_implementation_commit": "aa3a5d576b81b2a069ed18a0694987395d90e228",
   "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",
   "artifact_hashes": {
     "content/competitive_trial_rules.json": "9d92e13ce765109330a5d3742e8d47e14a5918964e8773df66c6a319cdf06a60",
@@ -1093,7 +1106,7 @@
     "scripts/arena.gd": "840a7403d7145f6a0b6c8312c5883582ebd002cb238dd4fb742c5e40f8f13883",
     "tests/arena_ruleset_smoke.gd": "eede1e9b175bf0608307f343452080e7b3af52a26489ad8eca3ccd9dc78f2c90",
     "tools/validate_content.py": "61418d03406510f07b3820cf3e7d70e47875a404d79c8de1043052a2a77e2bad",
-    "Makefile": "830425c15af6bc0ff62997b867d98c6072f40b13c59c79055932c2ccb51bbb1e",
+    "Makefile": "78ca41059df5cb8a94fbba577fa13705702e5e5c40b5db4463dd0ef78ff0eac8",
     ".agent/evidence/arena-rulesets-local-v1.json": "47f386926a21100ea10e4ef7887ea7fbe2e9dca6bf9e54a1a203a6bc6b35f920",
     ".agent/evidence/ai-style-matrix-v1.json": "fad1b408318c216155f487e1d6788102213225bcfe0ee7dbdaef55ed69b50859",
     ".agent/evidence/ai-style-matrix-v22.json": "fad1b408318c216155f487e1d6788102213225bcfe0ee7dbdaef55ed69b50859",
@@ -1283,7 +1296,10 @@
     "scripts/creature_collection.gd": "3f54b3b95d1463ed2886a30cf760e0ce49965b9960ce26838bca1a416901d59d",
     "tools/capture_creature_collection.gd": "3cb22b0e18e391f46734122aabf9fa0b65753372be301934ae85a5da96eeb126",
     "scenes/creature_collection.tscn": "42c72d214986e77722de1649557aa0014374e13743580932b2e29b6d2fb59e2e",
-    ".agent/evidence/creature-collection-1280x720.png": "d6348e8feaea742184206f95fefbc674e1b09efdb2cede844dd80d40c069eaf2"
+    ".agent/evidence/creature-collection-1280x720.png": "d6348e8feaea742184206f95fefbc674e1b09efdb2cede844dd80d40c069eaf2",
+    "content/rpg_rules.json": "7663f3ccb65ad8769f16a2d66fbddfe988833e2211fbe879536e3db65414fe7d",
+    "scripts/rpg_battle.gd": "f484dcb94703e9da0ecc7efc4a3897c405c46becffca2b9baad3cd04bc78cd8c",
+    "tests/rpg_battle_smoke.gd": "bb516de3d606d4b6efe8105b56c20731be33c68d447c4545f4b4755748ea62b0"
   },
   "active_execution": null
 }

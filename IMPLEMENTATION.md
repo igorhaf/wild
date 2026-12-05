@@ -339,3 +339,10 @@ A execução AI-only de 100.224 jogos continua válida como baseline de sua pró
 - O menu abre uma coleção derivada do catálogo real de quatro espécies e do `ProfileStore`: retratos, classe/elemento, nível, XP, partidas, vitórias e nível do caminho evolutivo. A escolha altera o `GameState` compartilhado.
 - Smoke verifica navegação, quatro espécies, progresso, seleção, retorno e limite do botão na viewport. `make test`, validadores e captura OpenGL passaram; capturas do menu e coleção revisadas. Evidência `.agent/evidence/creature-collection-v1.md`, checkpoint `0081-creature-collection.md`.
 - Escopo é o roster atual de quatro espécies. Bestiário completo e destinos restantes da seção 34 seguem pendentes.
+
+
+## Núcleo determinístico do RPG por turnos v1
+
+- Adicionado `scripts/rpg_battle.gd`, um motor de domínio headless para partidas locais de 1×1 a 4×4, lendo atributos do catálogo de espécies e regras versionadas. Inclui iniciativa determinística, ataque single-target, guarda, cura limitada, passagem, validação, nocaute, vitória e hash SHA-256 por estado.
+- O smoke cobriu os quatro tamanhos, legalidade de ação/alvo, guarda/cura e replay idêntico. `make test` integral e validadores passaram. Evidência `.agent/evidence/rpg-turn-engine-core-v1.md`, checkpoint `0082-rpg-turn-engine-core.md`.
+- É somente o primeiro slice: posicionamento, sinergias, estados, ações coletivas, interface e persistência seguem ausentes; GATE-10 não foi aprovado.

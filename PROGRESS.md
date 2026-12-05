@@ -330,3 +330,6 @@ Integrados seis amuletos emprestados e quatro estratos de nível real ao vetor c
 
 
 - Unidade 0081 concluída: coleção local acessível pelo menu, com registros de progressão/evolução e seleção da criatura ativa entre quatro entradas reais. Smoke, suíte completa, validadores e capturas passaram. Evidência `.agent/evidence/creature-collection-v1.md`; tarefa ampla da seção 34 continua em progresso.
+
+
+- Unidade 0082 concluída: primeiro núcleo determinístico do RPG 1×1–4×4, com iniciativa, ataque, guarda, cura limitada, alvos válidos e vitória por eliminação. Smokes e `make test` passaram. Evidência `.agent/evidence/rpg-turn-engine-core-v1.md`. GATE-10 permanece em progresso.
