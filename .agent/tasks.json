@@ -2891,7 +2891,7 @@
     },
     {
       "id": "network.authoritative_arena_protocol_v3_v1",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "network.authoritative_arena_sim_v1",
         "network.protocol_contract_v1"
@@ -2901,9 +2901,40 @@
         "server/internal/protocol/frame_test.go",
         "scripts/network_protocol.gd",
         "tests/network_protocol_smoke.gd",
-        "NETWORK_SPEC.md"
+        "NETWORK_SPEC.md",
+        "scripts/network_client.gd",
+        "IMPLEMENTATION.md",
+        "PROGRESS.md",
+        "RESUME.md",
+        ".agent/evidence/network-authoritative-arena-protocol-v3-v1.md",
+        ".agent/checkpoints/0126-authoritative-arena-protocol-v3.md"
       ],
-      "acceptance": "Define and verify a versioned AW wire contract for authoritative arena start/input/snapshot/result messages while preserving v1 lobby and v2 cooperative compatibility. Cross-check Go and Godot framing with golden vectors and validate bounded kinds/payload. This protocol-only step does not claim room/server/client integration or playable online arena."
+      "acceptance": "Define and verify a versioned AW wire contract for authoritative arena start/input/snapshot/result messages while preserving v1 lobby and v2 cooperative compatibility. Cross-check Go and Godot framing with golden vectors and validate bounded kinds/payload. This protocol-only step does not claim room/server/client integration or playable online arena.",
+      "evidence": [
+        ".agent/evidence/network-authoritative-arena-protocol-v3-v1.md",
+        ".agent/evidence/network-arena-protocol-go-tests-v1.txt",
+        ".agent/evidence/network-arena-protocol-godot-smoke-v1.txt",
+        ".agent/evidence/network-arena-protocol-v2-regression-v1.txt",
+        ".agent/evidence/network-arena-protocol-vet-v1.txt",
+        ".agent/checkpoints/0126-authoritative-arena-protocol-v3.md"
+      ],
+      "verification": "PASS: Go ./... -count=1, go vet, Godot network_protocol_smoke, and two-client network_lobby_smoke v2 regression. Shared v3 golden frame and strict schemas pass. Lobby still does not dispatch v3; no online-arena/GATE-09 claim."
+    },
+    {
+      "id": "network.authoritative_arena_lobby_integration_v1",
+      "status": "in_progress",
+      "depends_on": [
+        "network.authoritative_arena_sim_v1",
+        "network.authoritative_arena_protocol_v3_v1"
+      ],
+      "files": [
+        "server/internal/lobby/server.go",
+        "server/internal/lobby/server_test.go",
+        "server/internal/simulation/arena/game.go",
+        "scripts/network_client.gd",
+        "tools/run_network_lobby_smoke.sh"
+      ],
+      "acceptance": "Integrate AW v3 arena start/input/snapshot/result into the authoritative lobby tick loop, keep v1 lobby/v2 cooperative rooms compatible, enforce host/session/sequence/one-input-per-tick constraints, abort disconnected games explicitly, and verify two real clients receive identical authoritative hashes and terminal results. This remains loopback-only server transport; do not claim a visual online arena or GATE-09 until a Godot arena scene uses it."
     }
   ]
 }
