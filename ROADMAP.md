@@ -32,3 +32,6 @@ Fases não encerram nem substituem o Goal persistente.
 
 
 - Atualização 2026-12-04: GATE-10 iniciou com um motor determinístico headless 1×1–4×4, ainda sem apresentação e profundidade tática completa (`.agent/evidence/rpg-turn-engine-core-v1.md`). Próxima unidade adiciona posições e interações de equipe.
+
+
+- Atualização 2026-12-04: motor de RPG agora contém formação tática 2×2, bloqueio de retaguarda, ataque de alcance, proteção de aliado e troca de posição, ainda sem estados/sinergias/UI (`.agent/evidence/rpg-formation-protection-v1.md`). GATE-10 permanece em progresso.

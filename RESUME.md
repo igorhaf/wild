@@ -53,3 +53,6 @@ Preservar o arquivo preexistente `goal` e o manifesto mutável do laboratório; 
 
 
 - `0082-rpg-turn-engine-core.md`: núcleo headless por turnos de 1×1 a 4×4 usa catálogo existente, iniciativa e ações básicas com hashes reprodutíveis. `rpg_battle_smoke` e `make test` passaram. GATE-10 ainda não é funcionalmente completo. Próxima tarefa persistida: `rpg.turn_engine_tactical_depth_v1` — posições, proteção, trocas, estados e sinergias, preservando determinismo.
+
+
+- `0083-rpg-formation-protection.md`: formação 2×2, alcance de classes, interceptação de aliado, troca de slots e validação sem mutação em erro. `rpg_battle_smoke`, `audio_effects_smoke` e `make test` final passaram. Evidência `.agent/evidence/rpg-formation-protection-v1.md`. Próxima tarefa: `rpg.status_synergy_v1` — estados temporários e sinergias de classe/elemento com regras declarativas e replay determinístico.

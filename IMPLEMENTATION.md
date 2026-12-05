@@ -346,3 +346,10 @@ A execução AI-only de 100.224 jogos continua válida como baseline de sua pró
 - Adicionado `scripts/rpg_battle.gd`, um motor de domínio headless para partidas locais de 1×1 a 4×4, lendo atributos do catálogo de espécies e regras versionadas. Inclui iniciativa determinística, ataque single-target, guarda, cura limitada, passagem, validação, nocaute, vitória e hash SHA-256 por estado.
 - O smoke cobriu os quatro tamanhos, legalidade de ação/alvo, guarda/cura e replay idêntico. `make test` integral e validadores passaram. Evidência `.agent/evidence/rpg-turn-engine-core-v1.md`, checkpoint `0082-rpg-turn-engine-core.md`.
 - É somente o primeiro slice: posicionamento, sinergias, estados, ações coletivas, interface e persistência seguem ausentes; GATE-10 não foi aprovado.
+
+
+## Formação, proteção e troca de posições no RPG v1
+
+- Cada equipe ocupa até quatro posições 2×2. O elenco usa a retaguarda enquanto a linha frontal estiver viva; elementalist/sharpshooter podem alcançá-la. `legal_targets()` serve regras e futura UI.
+- `protect` intercepta o próximo ataque contra um aliado; `swap` troca slots. A proteção expira após a interceptação ou ativação seguinte do protetor. Ações ilegais são rejeitadas sem alterar estado/turno. Parâmetros vêm do JSON versionado.
+- Smokes táticos/replay e `make test` passaram. Corrigido teardown do smoke de áudio para encerrar seus players curtos. Evidência `.agent/evidence/rpg-formation-protection-v1.md`, checkpoint `0083-rpg-formation-protection.md`. Estados, sinergias, ambiente, habilidades conjuntas e UI seguem pendentes.

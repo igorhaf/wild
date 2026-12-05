@@ -333,3 +333,6 @@ Integrados seis amuletos emprestados e quatro estratos de nível real ao vetor c
 
 
 - Unidade 0082 concluída: primeiro núcleo determinístico do RPG 1×1–4×4, com iniciativa, ataque, guarda, cura limitada, alvos válidos e vitória por eliminação. Smokes e `make test` passaram. Evidência `.agent/evidence/rpg-turn-engine-core-v1.md`. GATE-10 permanece em progresso.
+
+
+- Unidade 0083 concluída: formação 2×2, alcance tático por classe, proteção/interceptação de aliados, troca de posições e rejeição atômica de ações inválidas. Replay 1×1–4×4 e `make test` integral passaram. GATE-10 continua parcial; próxima tarefa: efeitos de estado e sinergias declarativas. Evidência `.agent/evidence/rpg-formation-protection-v1.md`.

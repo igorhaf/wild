@@ -1920,6 +1920,36 @@
       ],
       "acceptance": "Extend the strategic battle beyond single-target exchanges with explicit formation/position rules, legal ally protection and swaps, statuses, class/element interactions, environmental effects and joint actions; version rules, preserve deterministic replay, and test each mechanic before connecting UI.",
       "evidence": "Not yet implemented. GATE-10 remains in progress."
+    },
+    {
+      "id": "rpg.formation_protection_v1",
+      "status": "complete",
+      "depends_on": [
+        "rpg.turn_engine_core_v1"
+      ],
+      "files": [
+        "content/rpg_rules.json",
+        "scripts/rpg_battle.gd",
+        "tests/rpg_battle_smoke.gd",
+        "tests/audio_effects_smoke.gd",
+        ".agent/evidence/rpg-formation-protection-v1.md"
+      ],
+      "acceptance": "Add a versioned 2x2 creature formation, class-based backline targeting, legal ally protection that intercepts one strike and expires predictably, ally position swaps, public legal-target enumeration and validation before mutation; preserve deterministic 1v1–4v4 replay and verify focused plus full regression.",
+      "evidence": ".agent/evidence/rpg-formation-protection-v1.md; rpg_battle_smoke, audio_effects_smoke and make test PASS."
+    },
+    {
+      "id": "rpg.status_synergy_v1",
+      "status": "in_progress",
+      "depends_on": [
+        "rpg.formation_protection_v1"
+      ],
+      "files": [
+        "content/rpg_rules.json",
+        "scripts/rpg_battle.gd",
+        "tests/rpg_battle_smoke.gd"
+      ],
+      "acceptance": "Implement time-bounded, deterministic status effects and composable class/elemental synergies from declarative versioned data; define costs, triggers, stacking/refresh and turn order, then test each effect and replay stability. Leave environment/joint skills/UI/persistence and full GATE-10 separate.",
+      "evidence": "Not yet implemented; GATE-10 remains in progress."
     }
   ]
 }
