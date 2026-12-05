@@ -43,3 +43,14 @@ Permitir todas as 66 fusões de classe e as 66 elementais como opções empresta
 ## 2026-12-04 — normalizar fontes emprestadas de equipamento/progressão
 
 Para o trial local, um amuleto selecionável e a faixa de nível da criatura selecionada compõem os ratings antes da projeção bounded-water-filling. O adversário recebe os mesmos modifiers, ambos os perfis conservam 45 pontos, e o nível não concede XP nem bônus de perfil ao final. Usar seis itens universais nesta camada é apenas a regra de loadout emprestado; propriedade, obtenção PvE, troca e sinks da economia permanecem por implementar. Matriz 432 partida repetida e diagnóstico ainda favorece vermelho. Não aprovar equilíbrio. Evidência `.agent/evidence/competitive-loadout-equipment-progression-v1.md`, checkpoint 0048.
+
+## ADR-001 — envelope binário para controle de sala
+
+- Data: 2026-12-05.
+- Estado: aceito para contrato e testes; transporte e uso em produção adiados.
+- Contexto: a seção 37 exige contratos binários versionados entre cliente Godot com GDScript tipado e servidor autoritativo em Go, além de testes de contrato e limites de mensagem. A seção 36 exige multiplayer direto e confiável sem dependência proprietária. A própria seção 37 condiciona WebSocket binário à medição de arena e exige alternativa quando latência/perda não forem adequadas.
+- Decisão: congelar primeiro `AW` v1, um envelope binário big-endian com magic, versão, kind, sequência não nula, tamanho explícito e payload de até 1024 bytes. Implementar parsers equivalentes em Go e Godot e um vetor hexadecimal comum. Reservar IDs de controle de sala; schemas tipados por mensagem virão antes de qualquer conexão real.
+- Transporte: preferir WebSocket binário apenas para controle de sala e troca confiável após uma etapa de benchmark. Não decidir que WebSocket serve para arena em tempo real; sua aptidão para combate permanece uma pergunta experimental, conforme a especificação.
+- Consequências: o contrato é pequeno e independente de bibliotecas externas. Um ID de sequência sem sessão/janela não impede replay. O limite de payload não substitui limite de conexão, rate limit nem validação de schema. Sem TLS/autenticação/autoridade de servidor, o protocolo não deve ser exposto à Internet.
+- Ferramenta local: Go 1.27.4 oficial, Linux x86-64, checksum verificado e instalado fora do repositório; os artefatos do jogo não devem depender do toolchain.
+- Evidência: `.agent/evidence/network-protocol-contract-v1.md`. Sem aprovação do GATE-07 ou alegação de lobby/servidor online.

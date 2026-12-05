@@ -1,0 +1,76 @@
+package protocol
+
+import (
+	"bytes"
+	"encoding/hex"
+	"errors"
+	"testing"
+)
+
+func TestGoldenFrameAndRoundTrip(t *testing.T) {
+	want, err := hex.DecodeString("41570102000000010003616263")
+	if err != nil {
+		t.Fatal(err)
+	}
+	frame := Frame{Version: Version, Kind: 2, Sequence: 1, Payload: []byte("abc")}
+	encoded, err := frame.MarshalBinary()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(encoded, want) {
+		t.Fatalf("golden mismatch: got %x want %x", encoded, want)
+	}
+	decoded, err := Parse(want)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if decoded.Version != frame.Version || decoded.Kind != frame.Kind || decoded.Sequence != frame.Sequence || !bytes.Equal(decoded.Payload, frame.Payload) {
+		t.Fatalf("round trip mismatch: %#v", decoded)
+	}
+}
+
+func TestRejectMalformedUnsupportedOversizedAndInvalidSequence(t *testing.T) {
+	valid := []byte{0x41, 0x57, 1, 2, 0, 0, 0, 1, 0, 0}
+	cases := []struct {
+		name string
+		data []byte
+		want error
+	}{
+		{"short", valid[:9], ErrMalformed},
+		{"magic", append([]byte{0, 0}, valid[2:]...), ErrMalformed},
+		{"trailing", append(append([]byte{}, valid...), 0), ErrMalformed},
+		{"unsupported version", append([]byte{0x41, 0x57, 2}, valid[3:]...), ErrUnsupportedVer},
+		{"invalid kind", append(append([]byte{}, valid[:3]...), append([]byte{0}, valid[4:]...)...), ErrInvalidKind},
+		{"zero sequence", append(append([]byte{}, valid[:4]...), append([]byte{0, 0, 0, 0}, valid[8:]...)...), ErrInvalidSequence},
+		{"oversized", append(append([]byte{}, valid[:8]...), 0x04, 0x01), ErrPayloadTooLarge},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			_, err := Parse(tc.data)
+			if !errors.Is(err, tc.want) {
+				t.Fatalf("got %v, want %v", err, tc.want)
+			}
+		})
+	}
+}
+
+func TestMarshalRejectsInvalidFields(t *testing.T) {
+	cases := []struct {
+		name  string
+		frame Frame
+		want  error
+	}{
+		{"unsupported version", Frame{Version: 2, Kind: 1, Sequence: 1}, ErrUnsupportedVer},
+		{"invalid kind", Frame{Version: 1, Kind: 0, Sequence: 1}, ErrInvalidKind},
+		{"invalid sequence", Frame{Version: 1, Kind: 1}, ErrInvalidSequence},
+		{"oversized payload", Frame{Version: 1, Kind: 1, Sequence: 1, Payload: bytes.Repeat([]byte{1}, MaxPayload+1)}, ErrPayloadTooLarge},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			_, err := tc.frame.MarshalBinary()
+			if !errors.Is(err, tc.want) {
+				t.Fatalf("got %v, want %v", err, tc.want)
+			}
+		})
+	}
+}

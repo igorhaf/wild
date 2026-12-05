@@ -24,6 +24,8 @@ Fases não encerram nem substituem o Goal persistente.
 - GATE-15 está sob auditoria: 16 composições em 15 categorias, buses independentes, 5 camas ambientais e 32 cues sintetizados (inclui 12 elementos, fusões separadas, contra-ataque temporal e esquiva vertical). Permanecem a integração contextual de chuva/caverna/festival, integração das camas restantes, revisão auditiva de timbres/mix/emendas e auditoria formal do gate. Evidências recentes: `.agent/evidence/audio-elemental-cue-palette-v1.md`, `.agent/evidence/audio-fusion-cues-v1.md` e `.agent/evidence/audio-defense-dodge-variants-v1.md`.
 - As demais fases e gates da especificação integral permanecem ativos; executáveis e aceitação final ainda não estão concluídos.
 
+- Atualização 2026-12-05: foi congelado e testado o envelope `AW` binário v1 em Go/GDScript, com checksum oficial verificado para o toolchain local. ADR-001 adia WebSocket de arena até benchmark; não há transporte online nem aprovação do GATE-07. Evidência `.agent/evidence/network-protocol-contract-v1.md`.
+
 
 - Atualização 2026-12-04: o menu oferece hub local para os doze minigames existentes (unidade 0080, `.agent/evidence/minigames-hub-v1.md`). Isso não conclui a seção 34 nem outros gates.
 

@@ -442,3 +442,10 @@ A execução AI-only de 100.224 jogos continua válida como baseline de sua pró
 - “Multiplayer · Local Co-op” inicia a expedição já existente em Local Duo; P1 usa WASD/E e P2 setas/Enter. O tutorial fica visível antes de começar, e Escape mantém o retorno por exploração/menu.
 - Smokes de menu e expedição, `make test` e captura OpenGL revisada passaram. Evidência `.agent/evidence/local-multiplayer-entry-v1.md`, captura `.agent/evidence/main-menu-local-multiplayer-1280x720.png`, checkpoint `0096-main-menu-local-multiplayer.md`.
 - Entrega somente local; sala privada online, endereço, matchmaking, reconexão e servidores comunitários continuam ausentes. Não aprovar GATE-07.
+
+## Contrato binário inicial de rede — `AW` v1
+
+- Registrei ADR-001 após confrontar as seções 36, 37 e 41 da especificação: a primeira unidade só define o framing comum. O envelope contém magic `AW`, versão, kind, sequência não nula, comprimento big-endian e payload máximo de 1024 bytes. Go e GDScript validam o mesmo vetor literal `41570102000000010003616263`.
+- A página oficial do Go forneceu o arquivo Linux x86-64 1.27.4 e SHA-256 `7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840`; o arquivo baixado passou `sha256sum -c`. Toolchain instalado fora do repositório em `/home/meada/.local/share/anima-wilds/toolchains/go1.27.4`.
+- Testes focais Go e Godot passaram e `make test GO=/home/meada/.local/share/anima-wilds/toolchains/go1.27.4/bin/go` passou integralmente na repetição. A primeira execução terminou no aviso de recurso do `audio_effects_smoke`; o teste isolado e a segunda suíte completa passaram.
+- Não há ainda WebSocket, lobby, autenticação, TLS, rate limit, validação de mensagens de jogo, autoridade de simulação, snapshots, reconexão nem persistência online. GATE-07 permanece parcial. Ver `.agent/evidence/network-protocol-contract-v1.md`.

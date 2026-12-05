@@ -81,3 +81,9 @@ Preservar o arquivo preexistente `goal` e o manifesto mutável do laboratório; 
 
 - `0087-rpg-battle-ledger.md`: ledger persistente de RPG com versão, ID canônico, validação, replay/hash exato, recarga e recompensas idempotentes; smoke focal, UI smoke e `make test` passaram. GATE-10 segue parcial.
 - Próxima ação RPG: `rpg.battle_balance_audit_v1`, montar benchmark pareado e reproduzível por tamanho de equipe, campo, composição e política de IA; diagnosticar enviesamentos antes de ajustes. Em paralelo, fases restantes e os outros gates permanecem no escopo do Goal.
+
+## Continuidade — rede
+
+- `network.protocol_contract_v1` (0097) concluída: contrato `AW` binário v1 validado cruzadamente em Go/GDScript, Go oficial checksum-verificado em instalação local, ADR-001 e suíte completa PASS. GATE-07 continua parcial; nenhuma conexão online foi implementada.
+- Próxima unidade persistida: `network.local_lobby_server_v1`, especificar schemas tipados de Hello/HelloAck e criação/entrada de sala e implementar handshake WebSocket loopback entre cliente Godot e servidor Go. Antes de qualquer acesso público, adicionar controles de sessão, autenticação/TLS, limites/rate-limit e validação autoritativa. Benchmark de WebSocket para combate continua separado.
+- Retomar também o fluxo da seção 34 e as demais fases conforme `.agent/state.json`, `.agent/tasks.json`, `ROADMAP.md` e `PROJECT_SPEC.md`; não declarar conclusão até os gates e executáveis integrais estarem comprovados.
