@@ -4,7 +4,7 @@
 
 - Goal nativo `01a23e5c-67fe-7a61-b23f-4db0c543bf17` permanece ativo. Este projeto é separado de Orbit.
 - Escopo integral e requisitos: `PROJECT_SPEC.md` (SHA-256 `9735540430b82d34cca8588da594d162914739f03b1c25d7393812a7bfa331b6`). Não declarar gates globais sem evidência.
-- Tarefa atual: `audio.full_catalog_v1`; checkpoint mais recente: `0069-gate14-minigames-verified.md`.
+- Tarefa atual: `audio.music_catalog_v1`; checkpoint mais recente: `0070-audio-catalog-audit.md`.
 - GATE-14: `VERIFIED` (12/12), relatório `.agent/reports/gate-14-minigames-acceptance-v1.md`; snapshot `.agent/evidence/gate-progress-audit-v14.md`. Esse estado aprova somente o catálogo funcional dos minigames. Outros 15 gates seguem em progresso e 5 não iniciados; Goal ativo.
 
 ## Laboratório de combate
@@ -21,11 +21,12 @@
 - `0067-knockout-arena-minigame.md`: ring-out 2D 4 animais, ataques com dano/impulso, dash, dificuldades, vitória/derrota/empate, recorde, replay e recompensas diárias idempotentes. Smoke, fluxo de onze cenas, `make test`, validadores e captura OpenGL repetível/revisada passaram; evidência `.agent/evidence/knockout-arena-minigame-v1.md`.
 - `0068-cooperative-expedition-minigame.md`: expedição diária cronometrada de três santuários, companion animal IA ou coop local P1/P2, três dificuldades, score, recorde, vitória/timeout, replay e prêmio diário idempotente. Smoke, fluxo de doze cenas, `make test` com os 12 smokes, validadores e captura OpenGL repetível/revisada passaram; evidência `.agent/evidence/cooperative-expedition-minigame-v1.md`.
 - `0069-gate14-minigames-verified.md`: matriz formal dos doze jogos, smokes na suíte, entrada/retorno, capturas e escopo de igualdade competitiva; GATE-14 verificado com limitações declaradas.
+- `0070-audio-catalog-audit.md`: 27 WAVs catalogados, mas apenas uma faixa composta e nenhum controle de volume por categoria; GATE-15 segue pendente. Relatório `.agent/evidence/audio-catalog-audit-v1.md`.
 - `make test` e validadores de conteúdo/assets passaram nesta retomada. Capturas `.agent/evidence/flag-capture-1280x720.png`, `.agent/evidence/survival-waves-1280x720.png` e `.agent/evidence/creature-football-1280x720.png`.
 
 ## Próximas ações
 
-1. Auditar a seção 42 e desenvolver o catálogo de áudio, incluindo o requisito de 16 faixas originais, loops, volumes por categoria e efeitos essenciais; criar subunidades e evidências.
+1. Compor localmente 15 novas faixas estruturadas para totalizar 16, com metadados/proveniência e verificação de loop; depois implementar buses/controles independentes e fechar a matriz de efeitos da seção 42.
 2. Diagnosticar enviesamento do laboratório com amostras pareadas independentes, calibrar controladamente e executar um benchmark novo, versionado.
 3. Prosseguir pelas unidades e pacotes integrais dos 21 gates em `ROADMAP.md` e `ACCEPTANCE_CRITERIA.md`, sem reduzir escopo.
 

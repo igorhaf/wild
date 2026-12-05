@@ -29,6 +29,8 @@
     {"id":"minigames.creature_football_v1","depends_on":["exploration.grove_slice","equipment.inventory_store_v1","minigames.flag_capture_v1"]},
     {"id":"minigames.knockout_arena_v1","depends_on":["exploration.grove_slice","equipment.inventory_store_v1","minigames.creature_football_v1"]},
     {"id":"minigames.cooperative_expedition_v1","depends_on":["exploration.grove_slice","equipment.inventory_store_v1","minigames.knockout_arena_v1"]},
-    {"id":"audio.full_catalog_v1","depends_on":["foundation.godot_bootstrap","arena.combat_content_catalog","exploration.grove_slice","minigames.full_catalog"]}
+    {"id":"audio.full_catalog_v1","depends_on":["foundation.godot_bootstrap","arena.combat_content_catalog","exploration.grove_slice","minigames.full_catalog"]},
+    {"id":"audio.catalog_audit_v1","depends_on":["audio.full_catalog_v1"]},
+    {"id":"audio.music_catalog_v1","depends_on":["audio.catalog_audit_v1"]}
   ]
 }

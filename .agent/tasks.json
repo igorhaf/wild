@@ -1646,6 +1646,40 @@
       ],
       "acceptance": "Audit and implement PROJECT_SPEC.md section 42: all required original interface/combat/element/fusion/evolution/creature/biome/minigame/boss audio, at least 16 structured original music tracks for menu, exploration, biomes, arenas, bosses, events, minigames and community, seamless loops, normalized mix and independent music/SFX/ambience/UI controls. Store deterministic source/provenance and test import, validators, playback and track lengths. Keep GATE-15 pending until every criterion has reproducible evidence.",
       "evidence": "Initial Mosslight music and original synthesized effects exist; full inventory, 16-track catalog, mixer controls and complete gate evidence are pending."
+    },
+    {
+      "id": "audio.catalog_audit_v1",
+      "status": "complete",
+      "depends_on": [
+        "audio.full_catalog_v1"
+      ],
+      "files": [
+        "PROJECT_SPEC.md",
+        "assets/audio/manifest.json",
+        "tools/generate_audio.py",
+        "scripts/arena.gd",
+        "scripts/exploration.gd",
+        ".agent/evidence/audio-catalog-audit-v1.md",
+        ".agent/checkpoints/0070-audio-catalog-audit.md"
+      ],
+      "acceptance": "Inventory existing audio assets, manifests, generator, runtime playback and independent volume/category controls against section 42; enumerate precise gaps and stage a dependency-ordered implementation plan without overstating GATE-15 acceptance.",
+      "evidence": ".agent/evidence/audio-catalog-audit-v1.md; python3 tools/validate_assets.py PASS; 27 assets inventory"
+    },
+    {
+      "id": "audio.music_catalog_v1",
+      "status": "in_progress",
+      "depends_on": [
+        "audio.catalog_audit_v1"
+      ],
+      "files": [
+        "tools/generate_audio.py",
+        "assets/audio/manifest.json",
+        "assets/audio/*.wav",
+        "tools/validate_audio.py",
+        "tests/audio_catalog_smoke.gd"
+      ],
+      "acceptance": "Synthesize 15 additional original, structured local music loops so the project has at least 16 actual musical tracks covering menu, exploration/biomes, arenas, bosses, events, minigames and community. Include harmony, rhythm, melody and differentiated timbres; deterministic generation, no external samples, seamless loop metadata, normalized peak, provenance hashes, integration and reproducible smoke/validator. GATE-15 remains pending until the full section 42 matrix and mixer controls are complete.",
+      "evidence": "IN_PROGRESS: current inventory and gaps in .agent/evidence/audio-catalog-audit-v1.md."
     }
   ]
 }

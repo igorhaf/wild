@@ -267,3 +267,9 @@ A execução AI-only de 100.224 jogos continua válida como baseline de sua pró
 - Produzida matriz formal para as 12 modalidades da seção 33, referenciando relatórios, smokes e capturas 1280×720 com SHA-256. `make test` executa os doze smokes e passou com exit code 0; log reproduzível arquivado em `.agent/logs/gate14-minigames-make-test.log`.
 - Revisão condicional de competitividade: catálogo sem partidas ranqueadas/matchmaking humano. Provas são locais contra IA, puzzles individuais ou cooperação. Registros são locais por criatura/dificuldade; não foi alegada igualdade competitiva online.
 - GATE-14 marcado `VERIFIED` no pacote `.agent/reports/gate-14-minigames-acceptance-v1.md`. Auditoria v14: 1 verificado, 15 em progresso, 5 não iniciados. Limitadores (playtest subjetivo, multiplayer online e balanceamento geral) continuam associados a outros requisitos/gates.
+
+## 2026-12-04 — Auditoria inicial de áudio
+
+- Inventariados 27 WAVs: um tema de exploração de 16 s, uma cama de arena de 8 s e 25 efeitos curtos; manifesto com hashes/proveniência e validator passa.
+- GATE-15 continua pendente: requisito de pelo menos 16 faixas compostas não atendido, sem controles separados de bus, nem catálogo completo de combate/elemento/ambiente/vocalizações. Emenda de loop e volume percebido ainda não foram revisados.
+- Plano modular e lacunas em `.agent/evidence/audio-catalog-audit-v1.md`; checkpoint 0070. Próxima unidade: biblioteca de música original.

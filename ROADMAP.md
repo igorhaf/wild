@@ -19,5 +19,5 @@ Fases não encerram nem substituem o Goal persistente.
 ## Snapshot de execução
 
 - GATE-14 tem 12/12 minigames funcionais com evidência individual, smokes na suíte `make test` e integração de cena. Estado `VERIFIED` no pacote `.agent/reports/gate-14-minigames-acceptance-v1.md`; snapshot `.agent/evidence/gate-progress-audit-v14.md`.
-- Próxima unidade selecionada: auditoria de GATE-15/seção 42 para cobertura sonora e 16 faixas musicais originais, mantendo o escopo integral.
+- GATE-15 está sob auditoria: 27 efeitos, 1 tema e cama ambiente; requisito mínimo de 16 composições, buses independentes e parte da cobertura de efeitos estão pendentes. Próxima unidade: biblioteca de música original. Ver `.agent/evidence/audio-catalog-audit-v1.md`.
 - As demais fases e gates da especificação integral permanecem ativos; executáveis e aceitação final ainda não estão concluídos.

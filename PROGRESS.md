@@ -259,3 +259,9 @@ Integrados seis amuletos emprestados e quatro estratos de nível real ao vetor c
 - Relatório formal mapeia critérios da especificação, os doze smokes, fluxo de cenas, arte/áudio, vantagem anatômica e aplicabilidade condicional de normalização competitiva.
 - `make test` passou com exit code 0 e log arquivado. Doze capturas OpenGL e relatórios individuais estão referenciados com SHA-256.
 - GATE-14 foi marcado `VERIFIED`; evidência `.agent/reports/gate-14-minigames-acceptance-v1.md`, snapshot `.agent/evidence/gate-progress-audit-v14.md`, checkpoint 0069. Restam 15 gates em progresso e 5 não iniciados; Goal continua ativo.
+
+## 2026-12-04 — GATE-15: auditoria de áudio inicial
+
+- Catálogo atual: 27 sons sintetizados e hashados; um tema de exploração, uma cama ambiente de arena e 25 efeitos curtos. Validadores passam.
+- Especificação pede ao menos 16 composições estruturadas, cobertura por contexto, efeitos específicos, loops sem emenda audível e controles independentes para música/SFX/ambiente/UI. Apenas 1 faixa composta foi localizada; controles por categoria não existem.
+- GATE-15 continua pendente. Lacunas/plano em `.agent/evidence/audio-catalog-audit-v1.md`; checkpoint 0070. Próxima implementação é a biblioteca musical.
