@@ -2537,18 +2537,44 @@
     },
     {
       "id": "arena.primary_defense_status_team_state_v1",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "arena.primary_attack_flags_team_state_v1"
       ],
       "files": [
         "scripts/arena.gd",
-        "tests/team_arena_smoke.gd"
+        "tests/team_arena_smoke.gd",
+        "IMPLEMENTATION.md",
+        "PROGRESS.md",
+        "RESUME.md"
       ],
       "acceptance": "Migrate primary guard/defense state and primary status/hitstun timers into combatant records while preserving compatibility accessors. Include new fields in deterministic team signatures; verify two-way sync, reset, interruption/status regression and deterministic replays without changing combat rules or claiming full mode-matrix acceptance.",
       "evidence": [
         ".agent/evidence/primary-defense-status-team-state-v1.md",
+        ".agent/evidence/primary-defense-status-team-smoke-v1.txt",
+        ".agent/evidence/primary-defense-status-impact-smoke-v1.txt",
+        ".agent/evidence/primary-defense-status-arena-smoke-v1.txt",
+        ".agent/evidence/primary-defense-status-class-mechanics-smoke-v1.txt",
+        ".agent/evidence/primary-defense-status-determinism-smoke-v1.txt",
+        ".agent/evidence/primary-defense-status-ai-only-smoke-v1.txt",
         ".agent/checkpoints/0112-primary-defense-status-team-state.md"
+      ],
+      "verification": "PASS: team_arena_smoke, impact_state_smoke, arena_smoke, class_mechanics_smoke, combat_determinism_smoke and ai_only_smoke via tools/run-godot-check.sh on Godot 4.6.1 after fixing a GDScript setter indentation parse error. Logs and hashes preserved. Full make test not run due two preexisting Godot processes; no arena gate approved."
+    },
+    {
+      "id": "arena.primary_special_team_state_v1",
+      "status": "in_progress",
+      "depends_on": [
+        "arena.primary_defense_status_team_state_v1"
+      ],
+      "files": [
+        "scripts/arena.gd",
+        "tests/team_arena_smoke.gd"
+      ],
+      "acceptance": "Store primary special-cast phase, pending flag and cooldown state in the blue/red primary combatant records with compatibility accessors. Include these fields in deterministic team signatures; verify two-way sync, reset, special interruption/resolution regressions and replay parity without changing special rules or claiming full GATE-08 acceptance.",
+      "evidence": [
+        ".agent/evidence/primary-special-team-state-v1.md",
+        ".agent/checkpoints/0113-primary-special-team-state.md"
       ]
     }
   ]
