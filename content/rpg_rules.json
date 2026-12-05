@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "rules_version": "0.1.0",
+  "team_sizes": [1, 2, 3, 4],
+  "priority_team_size": 4,
+  "initiative": {
+    "stat": "speed",
+    "order": "descending",
+    "tie_break": ["team_id", "slot"]
+  },
+  "actions": {
+    "strike": {"target": "enemy_single", "formula": "max(1, base_damage - guard)"},
+    "guard": {"target": "self", "guard_points": 8, "duration": "until_hit_or_next_activation"},
+    "heal": {"target": "ally_single", "amount": 18, "charges_per_battle": 2},
+    "pass": {"target": "none", "effect": "end_turn"}
+  },
+  "conditions": {
+    "victory": "eliminate_opposing_team",
+    "knockout_health": 0
+  }
+}
