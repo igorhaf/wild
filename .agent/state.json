@@ -6,7 +6,7 @@
   "spec_sha256": "9735540430b82d34cca8588da594d162914739f03b1c25d7393812a7bfa331b6",
   "overall_status": "in_progress",
   "phase": 9,
-  "current_task": "network.local_lobby_server_v1",
+  "current_task": "network.authoritative_coop_slice_v1",
   "completed_tasks": [
     "specification.persisted",
     "native_goal.activated",
@@ -120,7 +120,8 @@
     "phase1.competitive_arena_entry_v1",
     "phase1.combat_lab_menu_entry_v1",
     "phase1.local_multiplayer_entry_v1",
-    "network.protocol_contract_v1"
+    "network.protocol_contract_v1",
+    "network.local_lobby_server_v1"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -132,15 +133,15 @@
     "equipment.pve_inventory_economy_v1",
     "audio.full_catalog_v1",
     "phase1.main_menu_full_access",
-    "network.local_lobby_server_v1"
+    "network.authoritative_coop_slice_v1"
   ],
   "dependencies": [
     "Godot 4.6.1 stable runtime",
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0097-network-protocol-contract.md",
-  "next_action": "Specify typed lobby messages and implement a bounded loopback Go/WebSocket handshake with Godot using AW v1; retain GATE-07 as partial.",
+  "last_checkpoint": "0098-network-local-lobby.md",
+  "next_action": "Define a small authoritative two-animal cooperative game protocol, fixed-tick Go simulation, snapshot/replay contract, and Godot end-to-end smoke; keep the server local-only.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -403,7 +404,8 @@
     "tools/validate_content.py: exact RPG fighter-profile/arena-roster species coverage, unique IDs and attribute bounds",
     "benchmark-rpg-balance v3 twice: 3,936 complete matches, per-species/team-size/environment/slot strata, identical SHA-256 aaa419e452bda40e46628e0018402c1b50129da5ee8bc3388d69fc0c872f4fcd",
     "make test after RPG fighter-profile versioning and balance-report stratification: exit code 0",
-    "2026-12-05: Go 1.27.4 official Linux/amd64 SHA-256 verified; protocol Go/Godot golden-vector smokes PASS; full make test PASS on rerun (first audio-effects smoke emitted a transient ObjectDB/resource cleanup error)."
+    "2026-12-05: Go 1.27.4 official Linux/amd64 SHA-256 verified; protocol Go/Godot golden-vector smokes PASS; full make test PASS on rerun (first audio-effects smoke emitted a transient ObjectDB/resource cleanup error).",
+    "2026-12-05: Go lobby `go test -race -count=1 ./...` PASS; two-client Godot/Go binary WebSocket lobby smoke PASS; full `make test` PASS after deterministic audio smoke teardown cleanup."
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -1249,7 +1251,7 @@
     ".agent/logs/rpg-fighter-profiles-make-test.log": "61d71cd5e92e6c723492a2a40a1764cfbf2f647189d95f70c8dbf5a8f2c69aa6",
     ".agent/evidence/rpg-battle-balance-v4.json": "85a33015a5a82dd759e59a1c03f1d8887b3954214b0227c2a2902d5c608d9b7a"
   },
-  "last_implementation_commit": "fb39ad9",
+  "last_implementation_commit": "",
   "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",
   "artifact_hashes": {
     "content/competitive_trial_rules.json": "9d92e13ce765109330a5d3742e8d47e14a5918964e8773df66c6a319cdf06a60",

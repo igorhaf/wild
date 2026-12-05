@@ -15,19 +15,39 @@ Todos os inteiros usam ordem de rede (big-endian). Cada mensagem é um frame com
 | 8 | 2 | Payload length | uint16; exatamente igual aos bytes restantes e no máximo 1024 |
 | 10 | 0..1024 | Payload | bytes opacos; schema tipado da mensagem é uma unidade posterior |
 
-Kind IDs reservados para o primeiro conjunto de mensagens: `1 Hello`, `2 HelloAck`, `3 CreateRoom`, `4 JoinRoom`, `5 RoomReady`, `6 Error`, `7 Ping/Pong`. A semântica e os campos ainda não estão implementados; não enviar essas mensagens por uma conexão real até que seus schemas sejam versionados e validados.
+Kind IDs e payloads JSON UTF-8 para o primeiro contrato de controle:
+
+| Kind | Direção | Payload |
+| ---: | --- | --- |
+| 1 `Hello` | cliente → servidor | `{"client_id":"smoke-host","nonce":"client-chosen-16-to-64-chars"}` |
+| 2 `HelloAck` | servidor → cliente | `{"client_id":"…","nonce":"…","session_id":"32-hex-chars","server_version":1}` |
+| 3 `CreateRoom` | cliente → servidor | `{}` |
+| 4 `JoinRoom` | cliente → servidor | `{"room_id":"room-000001"}` |
+| 5 `RoomReady` | servidor → cliente | `{"room_id":"…","host":true,"member_count":1}` |
+| 6 `Error` | servidor → cliente | `{"code":"…","message":"…"}` |
+| 7 `Ping/Pong` | ambos | `{"nonce":"1-to-64-chars"}`; o servidor ecoa o nonce |
+
+O cliente envia sequências 1, 2, 3… em ordem, sem saltos/repetições; o servidor conta sua direção de forma independente começando em 1. `Hello` precisa ser a primeira mensagem. O nonce é escolhido pelo cliente e não é segredo nem credencial. `client_id` é apenas rótulo. `session_id` usa bytes aleatórios criptográficos do servidor; ele é efêmero e não permite reautenticação ou retomada.
 
 Go define `protocol.Frame` e `Parse` em `server/internal/protocol/frame.go`; o cliente Godot define `NetworkProtocol.encode/decode` em `scripts/network_protocol.gd`. O vetor de contrato comum para Kind 2, sequência 1 e payload `abc` é `41570102000000010003616263`. O smoke Godot e o teste Go precisam continuar verificando esse vetor literal.
 
-Frames inválidos (magic/cabeçalho/trailing bytes), versões e tipos não suportados, sequência zero e payload maior que 1024 são rejeitados antes de entregar payload ao chamador. A sequência não oferece, sozinha, proteção anti-replay de sessão: isso exige controle de sessão e janela/replay store no servidor.
+Frames inválidos (magic/cabeçalho/trailing bytes), versões e tipos não suportados, sequência zero e payload maior que 1024 são rejeitados antes de entregar payload ao chamador. O lobby fecha uma conexão diante de sequência ausente, repetida ou fora de ordem. Este controle por conexão não autentica participantes e não substitui tokens/proteção anti-replay entre sessões.
+
+## Protótipo local de sala
+
+`server/cmd/lobby` expõe `GET /healthz` e `GET /ws`. Por padrão escolhe uma porta TCP livre e liga somente a `127.0.0.1`; `Listen` rejeita endereço wildcard e qualquer IP não-loopback. A integração Godot aceita somente `ws://127.0.0.1`, `ws://localhost` ou `ws://[::1]`.
+
+Limites atuais: 32 conexões simultâneas, 64 salas voláteis, 8 sessões por sala, frames WebSocket de até 1034 bytes, timeout de leitura de 30 segundos e timeout de escrita de 5 segundos. IDs são incrementados por instância (`room-000001`); salas sem membros são removidas. Não existe listagem, convite, direct address remoto ou entrada em partida. As conexões não têm senha, autorização ou identidade persistente.
+
+Foi fixada a dependência Go `github.com/coder/websocket v1.8.15` para o servidor de controle. A documentação da biblioteca apresenta API contextual de leitura/escrita e suporte a mensagens binárias; a seleção aqui serve ao protótipo loopback, não é uma medição de latência/throughput nem uma escolha para o combate [documentação e releases da biblioteca](https://github.com/coder/websocket).
 
 ## Segurança e limites
 
 - Offline continua sem dependência de serviço externo.
-- O limite de 1 KiB é somente para esta primeira unidade de controle; snapshots ou dados de jogo exigem schemas e orçamento medido próprios.
-- Não há criptografia, autenticação, rate limit, persistência, validação autoritativa, reconexão nem moderação implementados.
+- O limite de 1 KiB é somente para este primeiro controle de sala; snapshots ou dados de jogo exigem schemas e orçamento medido próprios.
+- O protótipo local ainda não tem criptografia/TLS, autenticação, rate limit, persistência, validação autoritativa, reconexão nem moderação.
 - Nunca aceitar progresso ou resultado do cliente como autoridade. A aplicação competitiva deve validar essas regras no servidor Go.
-- Não transmitir este envelope pela rede pública sem TLS, autenticação, controle de sequência por sessão, limites por conexão e validação de schemas.
+- Não alterar o bind do protótipo para rede pública. Um futuro servidor exige TLS, autenticação, rate limiting, permissões, auditoria, políticas de sessão e revisão independente de segurança.
 
 ## Ferramenta de desenvolvimento local
 

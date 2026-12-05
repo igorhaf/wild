@@ -54,3 +54,11 @@ Para o trial local, um amuleto selecionável e a faixa de nível da criatura sel
 - Consequências: o contrato é pequeno e independente de bibliotecas externas. Um ID de sequência sem sessão/janela não impede replay. O limite de payload não substitui limite de conexão, rate limit nem validação de schema. Sem TLS/autenticação/autoridade de servidor, o protocolo não deve ser exposto à Internet.
 - Ferramenta local: Go 1.27.4 oficial, Linux x86-64, checksum verificado e instalado fora do repositório; os artefatos do jogo não devem depender do toolchain.
 - Evidência: `.agent/evidence/network-protocol-contract-v1.md`. Sem aprovação do GATE-07 ou alegação de lobby/servidor online.
+
+### ADR-001 — acompanhamento de implementação local (2026-12-05)
+
+- Payloads dos kinds 1–7 foram tipados e implementados para o primeiro fluxo de sala: Hello/HelloAck, CreateRoom/JoinRoom, RoomReady, Error e Ping/Pong.
+- O endpoint Go é loopback-only, com 32 conexões, 64 salas, 8 sessões por sala, 30 s de timeout de leitura, 5 s de escrita, limpeza de salas sem membros e IDs incrementais por instância. O cliente Godot também bloqueia URLs fora de loopback e restringe buffers/filas.
+- Fixada `github.com/coder/websocket v1.8.15`. Sua API contextual e binária facilita impor limites/timeout no protótipo [documentação oficial do projeto](https://github.com/coder/websocket). A Godot `WebSocketPeer` permite mensagem binária por `send(..., WRITE_MODE_BINARY)` e exige polling recorrente [documentação estável Godot](https://docs.godotengine.org/en/stable/classes/class_websocketpeer.html).
+- O smoke Godot usa dois clientes reais de loopback e verifica criação/junção e Ping/Pong. Testes Go verificam replay/ordem, campos inválidos, sala ausente, limite de conexão e bind público rejeitado; `go test -race` e `make test` passaram.
+- Estado continua experimental e sem acesso remoto. Sem autenticação, TLS, rate limit por IP/sessão, matchmaking, descoberta, autoridade de combate, integração de partida ou reconexão. Não aprova o GATE-07.

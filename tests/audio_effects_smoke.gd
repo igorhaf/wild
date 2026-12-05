@@ -87,7 +87,7 @@ func _run() -> void:
 	if is_instance_valid(arena.impact_player):
 		arena.impact_player.stop()
 		arena.impact_player.stream = null
-	arena.queue_free()
+	arena.free()
 	settings.stop_music_track()
 	settings.stop_ambience_track()
 	for child in settings.get_children():
@@ -95,6 +95,10 @@ func _run() -> void:
 			child.stop()
 			child.stream = null
 			child.free()
+	var overlay: CanvasLayer = settings.get("_panel")
+	if is_instance_valid(overlay):
+		overlay.free()
+	settings.set("_panel", null)
 	await process_frame
 	await create_timer(0.2).timeout
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(profile_path))

@@ -2198,19 +2198,46 @@
     },
     {
       "id": "network.local_lobby_server_v1",
-      "status": "pending",
+      "status": "complete",
       "depends_on": [
         "network.protocol_contract_v1"
       ],
       "files": [
-        "NETWORK_SPEC.md",
-        "server/cmd/lobby",
-        "server/internal/lobby",
+        "server/go.mod",
+        "server/go.sum",
+        "server/cmd/lobby/main.go",
+        "server/internal/lobby/server.go",
+        "server/internal/lobby/server_test.go",
+        "scripts/network_protocol.gd",
         "scripts/network_client.gd",
+        "tests/network_protocol_smoke.gd",
         "tests/network_lobby_smoke.gd",
+        "tools/run_network_lobby_smoke.sh",
+        "Makefile",
+        "tests/audio_effects_smoke.gd"
+      ],
+      "acceptance": "Define typed schemas and validation for Hello/HelloAck/CreateRoom/JoinRoom/RoomReady/Error; implement a loopback-only Go lobby endpoint and Godot WebSocket client using binary AW frames, with bounded connections/timeouts, deterministic room IDs, matching handshake contract tests and clean shutdown. Do not expose publicly or claim production multiplayer; document missing TLS/authentication/rate limiting and keep arena transport undecided pending latency/loss benchmarks.",
+      "evidence": [
+        ".agent/evidence/network-local-lobby-v1.md",
+        ".agent/checkpoints/0098-network-local-lobby.md",
+        ".agent/logs/network-lobby-smoke.log"
+      ]
+    },
+    {
+      "id": "network.authoritative_coop_slice_v1",
+      "status": "pending",
+      "depends_on": [
+        "network.local_lobby_server_v1"
+      ],
+      "files": [
+        "NETWORK_SPEC.md",
+        "server/internal/simulation/cooperative",
+        "server/internal/lobby/server.go",
+        "scripts/network_client.gd",
+        "tests/network_authoritative_coop_smoke.gd",
         "Makefile"
       ],
-      "acceptance": "Define typed schemas and validation for Hello/HelloAck/CreateRoom/JoinRoom/RoomReady/Error; implement a loopback-only Go lobby endpoint and Godot WebSocket client using binary AW frames, with bounded connections/timeouts, deterministic room IDs, matching handshake contract tests and clean shutdown. Do not expose publicly or claim production multiplayer; document missing TLS/authentication/rate limiting and keep arena transport undecided pending latency/loss benchmarks."
+      "acceptance": "Define versioned, validated Start/Input/Snapshot/Result messages and implement a minimal two-animal cooperative objective in the Go server at a fixed 60 Hz tick with seeded deterministic state, session-bound command ownership, input/sequence validation, snapshots and replay hashes. Extend Godot to send local player inputs and display authoritative results; cover two-client end-to-end, invalid/duplicate commands and deterministic replays. Do not grant profile rewards or claim the complete cooperative minigame/network gate."
     }
   ]
 }

@@ -25,6 +25,7 @@ Fases não encerram nem substituem o Goal persistente.
 - As demais fases e gates da especificação integral permanecem ativos; executáveis e aceitação final ainda não estão concluídos.
 
 - Atualização 2026-12-05: foi congelado e testado o envelope `AW` binário v1 em Go/GDScript, com checksum oficial verificado para o toolchain local. ADR-001 adia WebSocket de arena até benchmark; não há transporte online nem aprovação do GATE-07. Evidência `.agent/evidence/network-protocol-contract-v1.md`.
+- Atualização 2026-12-05: um segundo incremento faz handshake Go/Godot por WebSocket binário em loopback, com sala local, duas conexões reais, limites, validação e limpeza. Nenhum combate é sincronizado; serviço remoto continua desligado e GATE-07 permanece parcial. Evidência `.agent/evidence/network-local-lobby-v1.md`.
 
 
 - Atualização 2026-12-04: o menu oferece hub local para os doze minigames existentes (unidade 0080, `.agent/evidence/minigames-hub-v1.md`). Isso não conclui a seção 34 nem outros gates.
