@@ -188,11 +188,21 @@ func _test_environment_and_joint_resources() -> void:
 		var current := battle.current_actor_id()
 		assert(not current.is_empty(), "field battle should reach the fire creature activation")
 		assert(battle.submit_action(current, "pass").ok, "field setup actors should pass")
+	battle.combatants["red:0"].protected_by = "red:1"
+	battle.combatants["red:1"].protect_target = "red:0"
+	battle.combatants["red:1"].guard = 4
 	var target_hp := int(battle.combatants["red:0"].hp)
 	assert(battle.submit_action("blue:0", "synergy", "red:0", "cinder_squall").ok, "joint elemental action should resolve in an elemental field")
-	assert(int(battle.combatants["red:0"].hp) == target_hp - 21, "ember cairn should apply its declared fire damage modifier")
+	assert(int(battle.combatants["red:0"].hp) == target_hp and int(battle.combatants["red:1"].hp) == 83, "ember cairn damage should be redirected through protection and reduced by the protector's guard")
+	assert(bool(battle.history.back().protected_ally) and str(battle.history.back().target) == "red:1" and int(battle.history.back().amount) == 17, "joint event should record protection, actual target and field/guard-adjusted damage")
+	assert(int(battle.combatants["red:1"].guard) == 0 and str(battle.combatants["red:1"].statuses[0].id) == "burn", "joint hit should consume guard and apply its catalogued status to the intercepted target")
 	assert(battle.history.back().participants == ["blue:0", "blue:3"], "joint action history should list both contributors")
 	assert(int(battle.combatants["blue:0"].energy) == 75 and int(battle.combatants["blue:3"].energy) == 75, "both contributors should pay the declared joint-action cost")
+	while battle.current_actor_id() != "red:1":
+		var current := battle.current_actor_id()
+		assert(not current.is_empty(), "field status test should reach the intercepted target activation")
+		assert(battle.submit_action(current, "pass").ok, "remaining field actors should pass to the burning target")
+	assert(int(battle.combatants["red:1"].hp) == 79 and int(battle.combatants["red:1"].statuses[0].remaining) == 1, "burn should tick deterministically after the environment/guard/protection resolution")
 
 	battle = BattleScript.new(108)
 	var elemental_blue: Array[String] = ["ember_fox", "moss_badger"]
