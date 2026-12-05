@@ -242,6 +242,18 @@ var _player_attack_duration_storage := 0.0
 var _rival_attack_duration_storage := 0.0
 var _player_attack_windup_storage := 0.0
 var _player_attack_impact_storage := 0.0
+var _player_attack_pending_storage := false
+var _player_attack_resolved_storage := false
+var _player_attack_connected_storage := false
+var _player_attack_heavy_storage := false
+var _player_attack_vertical_direction_storage := 0
+var _player_attack_damage_scale_storage := 1.0
+var _player_combo_step_storage := 0
+var _rival_attack_pending_storage := false
+var _rival_attack_resolved_storage := false
+var _rival_attack_connected_storage := false
+var _rival_attack_damage_scale_storage := 1.0
+var _rival_combo_step_storage := 0
 var player_attack_elapsed: float:
 	get:
 		return float(_primary_combatant_field(player_team, "attack_elapsed", _player_attack_elapsed_storage))
@@ -266,13 +278,48 @@ var player_attack_impact: float:
 	set(value):
 		_player_attack_impact_storage = value
 		_set_primary_combatant_field(player_team, "attack_active", value)
-var player_attack_pending := false
-var player_attack_resolved := false
-var player_attack_connected := false
-var player_attack_heavy := false
-var player_attack_vertical_direction := 0
-var player_attack_damage_scale := 1.0
-var player_combo_step := 0
+var player_attack_pending: bool:
+	get:
+		return bool(_primary_combatant_field(player_team, "attack_pending", _player_attack_pending_storage))
+	set(value):
+		_player_attack_pending_storage = value
+		_set_primary_combatant_field(player_team, "attack_pending", value)
+var player_attack_resolved: bool:
+	get:
+		return bool(_primary_combatant_field(player_team, "attack_resolved", _player_attack_resolved_storage))
+	set(value):
+		_player_attack_resolved_storage = value
+		_set_primary_combatant_field(player_team, "attack_resolved", value)
+var player_attack_connected: bool:
+	get:
+		return bool(_primary_combatant_field(player_team, "attack_connected", _player_attack_connected_storage))
+	set(value):
+		_player_attack_connected_storage = value
+		_set_primary_combatant_field(player_team, "attack_connected", value)
+var player_attack_heavy: bool:
+	get:
+		return bool(_primary_combatant_field(player_team, "attack_heavy", _player_attack_heavy_storage))
+	set(value):
+		_player_attack_heavy_storage = value
+		_set_primary_combatant_field(player_team, "attack_heavy", value)
+var player_attack_vertical_direction: int:
+	get:
+		return int(_primary_combatant_field(player_team, "attack_vertical_direction", _player_attack_vertical_direction_storage))
+	set(value):
+		_player_attack_vertical_direction_storage = value
+		_set_primary_combatant_field(player_team, "attack_vertical_direction", value)
+var player_attack_damage_scale: float:
+	get:
+		return float(_primary_combatant_field(player_team, "attack_damage_scale", _player_attack_damage_scale_storage))
+	set(value):
+		_player_attack_damage_scale_storage = value
+		_set_primary_combatant_field(player_team, "attack_damage_scale", value)
+var player_combo_step: int:
+	get:
+		return int(_primary_combatant_field(player_team, "attack_combo_step", _player_combo_step_storage))
+	set(value):
+		_player_combo_step_storage = value
+		_set_primary_combatant_field(player_team, "attack_combo_step", value)
 var player_guarding := false
 var rival_attack_elapsed: float:
 	get:
@@ -286,11 +333,36 @@ var rival_attack_duration: float:
 	set(value):
 		_rival_attack_duration_storage = value
 		_set_primary_combatant_field(rival_team, "attack_duration", value)
-var rival_attack_pending := false
-var rival_attack_resolved := false
-var rival_attack_connected := false
-var rival_attack_damage_scale := 1.0
-var rival_combo_step := 0
+var rival_attack_pending: bool:
+	get:
+		return bool(_primary_combatant_field(rival_team, "attack_pending", _rival_attack_pending_storage))
+	set(value):
+		_rival_attack_pending_storage = value
+		_set_primary_combatant_field(rival_team, "attack_pending", value)
+var rival_attack_resolved: bool:
+	get:
+		return bool(_primary_combatant_field(rival_team, "attack_resolved", _rival_attack_resolved_storage))
+	set(value):
+		_rival_attack_resolved_storage = value
+		_set_primary_combatant_field(rival_team, "attack_resolved", value)
+var rival_attack_connected: bool:
+	get:
+		return bool(_primary_combatant_field(rival_team, "attack_connected", _rival_attack_connected_storage))
+	set(value):
+		_rival_attack_connected_storage = value
+		_set_primary_combatant_field(rival_team, "attack_connected", value)
+var rival_attack_damage_scale: float:
+	get:
+		return float(_primary_combatant_field(rival_team, "attack_damage_scale", _rival_attack_damage_scale_storage))
+	set(value):
+		_rival_attack_damage_scale_storage = value
+		_set_primary_combatant_field(rival_team, "attack_damage_scale", value)
+var rival_combo_step: int:
+	get:
+		return int(_primary_combatant_field(rival_team, "attack_combo_step", _rival_combo_step_storage))
+	set(value):
+		_rival_combo_step_storage = value
+		_set_primary_combatant_field(rival_team, "attack_combo_step", value)
 var player_hit_flash := 0.0
 var rival_hit_flash := 0.0
 var player_hit_elapsed := 0.0
@@ -1305,6 +1377,13 @@ func _team_state_signature(team: Array[Dictionary]) -> Array:
 			_quantize_sim_value(float(combatant.get("attack_duration", 0.0))),
 			_quantize_sim_value(float(combatant.get("attack_startup", 0.0))),
 			_quantize_sim_value(float(combatant.get("attack_active", 0.0))),
+			bool(combatant.get("attack_pending", false)),
+			bool(combatant.get("attack_resolved", false)),
+			bool(combatant.get("attack_connected", false)),
+			bool(combatant.get("attack_heavy", false)),
+			int(combatant.get("attack_vertical_direction", 0)),
+			_quantize_sim_value(float(combatant.get("attack_damage_scale", 1.0))),
+			int(combatant.get("attack_combo_step", 0)),
 			_quantize_sim_value(float(combatant.hitstun)),
 			_quantize_sim_value(float(combatant.knockdown)),
 			_quantize_sim_value(float(combatant.recovery_invulnerability)),
@@ -2643,7 +2722,7 @@ func _make_primary_combatant(node: Node2D, sprite: Sprite2D, team_id: String, fi
 	var fighter: Dictionary = arena_roster[fighter_index]
 	var maximum_hp := float(fighter.get("max_hp", 100.0))
 	var maximum_energy := float(fighter.get("max_energy", _energy_rules().get("maximum_energy", 100.0)))
-	return {"id":str(fighter.id), "team":team_id, "fighter_index":fighter_index, "node":node, "sprite":sprite, "primary":true, "hp":maximum_hp, "max_hp":maximum_hp, "energy":maximum_energy, "spawn_position":node.position, "initial_facing":facing, "attack_cooldown":0.0, "attack_windup":0.0, "attack_elapsed":0.0, "attack_duration":0.0, "attack_startup":0.0, "attack_active":0.0, "hitstun":0.0, "knockdown":0.0, "recovery_invulnerability":0.0, "facing":facing}
+	return {"id":str(fighter.id), "team":team_id, "fighter_index":fighter_index, "node":node, "sprite":sprite, "primary":true, "hp":maximum_hp, "max_hp":maximum_hp, "energy":maximum_energy, "spawn_position":node.position, "initial_facing":facing, "attack_cooldown":0.0, "attack_windup":0.0, "attack_elapsed":0.0, "attack_duration":0.0, "attack_startup":0.0, "attack_active":0.0, "attack_pending":false, "attack_resolved":false, "attack_connected":false, "attack_heavy":false, "attack_vertical_direction":0, "attack_damage_scale":1.0, "attack_combo_step":0, "hitstun":0.0, "knockdown":0.0, "recovery_invulnerability":0.0, "facing":facing}
 
 
 func _create_support_combatant(fighter_index: int, team_id: String, spawn: Vector2, faces_left: bool) -> Dictionary:

@@ -537,3 +537,9 @@ A execução AI-only de 100.224 jogos continua válida como baseline de sua pró
 - Elapsed/duration dos ataques primários e startup/active azul agora vivem nos registros de combatente; aliases de compatibilidade preservam o acesso atual. A assinatura determinística por equipe contém os valores novos.
 - Smokes de equipe, arena central, replay fixo e AI-only passaram via verificador Godot 4.6.1. Timings e fórmulas de combate foram preservados.
 - Estados de ataque restantes ainda usam aliases por lado. A suíte integral não foi executada por processos Godot preexistentes ativos; GATE-08 continua aberto. Evidência `.agent/evidence/primary-attack-timing-team-state-v1.md`; checkpoint 0110.
+
+## Flags, tipo e combo do ataque primário em estado de equipe — unidade 0111
+
+- Flags `pending/resolved/connected`, tipo pesado e direção azul, escala de dano e passo de combo dos dois lados agora são gravados nos registros primários; aliases legados mantêm a interface de combate. A assinatura determinística inclui todos esses campos.
+- `team_arena_smoke` comprovou escrita via alias e leitura via registro, leitura após escrita direta no registro, mudança no hash e valores após reset. Também passaram `arena_smoke`, `combat_determinism_smoke` (replays fixos 1v1/equipe/FFA/sobrevivência/boss/treino/co-op) e `ai_only_smoke` em Godot 4.6.1.
+- Logs e hashes estão em `.agent/evidence/primary-attack-flags-*-smoke-v1.txt`. A suíte integral `make test` não foi executada enquanto processos Godot preexistentes permanecem ativos. Defesa/estados ainda não foram migrados; GATE-08 permanece aberto. Checkpoint `.agent/checkpoints/0111-primary-attack-flags-team-state.md`.
