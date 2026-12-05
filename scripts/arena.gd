@@ -263,12 +263,51 @@ var rival_attack_cd: float:
 			var primary: Dictionary = rival_team[0]
 			primary.attack_cooldown = value
 			rival_team[0] = primary
-var dash_cd := 0.0
-var dash_invulnerability_timer := 0.0
-var player_dash_animation_timer := 0.0
-var player_dash_animation_elapsed := 0.0
-var player_dash_direction := Vector2.ZERO
-var player_dash_move_pending := false
+var _dash_cd_storage := 0.0
+var _dash_invulnerability_timer_storage := 0.0
+var _player_dash_animation_timer_storage := 0.0
+var _player_dash_animation_elapsed_storage := 0.0
+var _player_dash_direction_storage := Vector2.ZERO
+var _player_dash_move_pending_storage := false
+var _player_projectile_cd_storage := 0.0
+var _rival_projectile_cd_storage := 0.0
+var dash_cd: float:
+	get:
+		return float(_primary_combatant_field(player_team, "dash_cooldown", _dash_cd_storage))
+	set(value):
+		_dash_cd_storage = value
+		_set_primary_combatant_field(player_team, "dash_cooldown", value)
+var dash_invulnerability_timer: float:
+	get:
+		return float(_primary_combatant_field(player_team, "dash_invulnerability", _dash_invulnerability_timer_storage))
+	set(value):
+		_dash_invulnerability_timer_storage = value
+		_set_primary_combatant_field(player_team, "dash_invulnerability", value)
+var player_dash_animation_timer: float:
+	get:
+		return float(_primary_combatant_field(player_team, "dash_animation_remaining", _player_dash_animation_timer_storage))
+	set(value):
+		_player_dash_animation_timer_storage = value
+		_set_primary_combatant_field(player_team, "dash_animation_remaining", value)
+var player_dash_animation_elapsed: float:
+	get:
+		return float(_primary_combatant_field(player_team, "dash_elapsed", _player_dash_animation_elapsed_storage))
+	set(value):
+		_player_dash_animation_elapsed_storage = value
+		_set_primary_combatant_field(player_team, "dash_elapsed", value)
+var player_dash_direction: Vector2:
+	get:
+		var direction: Vector2 = _primary_combatant_field(player_team, "dash_direction", _player_dash_direction_storage)
+		return direction
+	set(value):
+		_player_dash_direction_storage = value
+		_set_primary_combatant_field(player_team, "dash_direction", value)
+var player_dash_move_pending: bool:
+	get:
+		return bool(_primary_combatant_field(player_team, "dash_move_pending", _player_dash_move_pending_storage))
+	set(value):
+		_player_dash_move_pending_storage = value
+		_set_primary_combatant_field(player_team, "dash_move_pending", value)
 var _special_cd_storage := 0.0
 var _rival_special_cd_storage := 0.0
 var _player_special_elapsed_storage := 0.0
@@ -286,8 +325,18 @@ var special_cd: float:
 	set(value):
 		_special_cd_storage = value
 		_set_primary_combatant_field(player_team, "special_cooldown", value)
-var player_projectile_cd := 0.0
-var rival_projectile_cd := 0.0
+var player_projectile_cd: float:
+	get:
+		return float(_primary_combatant_field(player_team, "projectile_cooldown", _player_projectile_cd_storage))
+	set(value):
+		_player_projectile_cd_storage = value
+		_set_primary_combatant_field(player_team, "projectile_cooldown", value)
+var rival_projectile_cd: float:
+	get:
+		return float(_primary_combatant_field(rival_team, "projectile_cooldown", _rival_projectile_cd_storage))
+	set(value):
+		_rival_projectile_cd_storage = value
+		_set_primary_combatant_field(rival_team, "projectile_cooldown", value)
 var projectiles: Array[Dictionary] = []
 var player_attack_flash := 0.0
 var rival_attack_flash := 0.0
@@ -1499,6 +1548,7 @@ func _team_state_signature(team: Array[Dictionary]) -> Array:
 	var signature: Array = []
 	for combatant in team:
 		var position := _combatant_position(combatant)
+		var dash_direction: Vector2 = combatant.get("dash_direction", Vector2.ZERO)
 		signature.append([
 			str(combatant.id), str(combatant.team), int(combatant.fighter_index), _quantize_sim_value(position.x), _quantize_sim_value(position.y),
 			_quantize_sim_value(_combatant_hp(combatant)), _quantize_sim_value(float(combatant.max_hp)),
@@ -1523,6 +1573,14 @@ func _team_state_signature(team: Array[Dictionary]) -> Array:
 			_quantize_sim_value(float(combatant.get("special_active", 0.0))),
 			bool(combatant.get("special_pending", false)),
 			_quantize_sim_value(float(combatant.get("special_flash", 0.0))),
+			_quantize_sim_value(float(combatant.get("dash_cooldown", 0.0))),
+			_quantize_sim_value(float(combatant.get("dash_invulnerability", 0.0))),
+			_quantize_sim_value(float(combatant.get("dash_animation_remaining", 0.0))),
+			_quantize_sim_value(float(combatant.get("dash_elapsed", 0.0))),
+			_quantize_sim_value(dash_direction.x),
+			_quantize_sim_value(dash_direction.y),
+			bool(combatant.get("dash_move_pending", false)),
+			_quantize_sim_value(float(combatant.get("projectile_cooldown", 0.0))),
 			_quantize_sim_value(float(combatant.get("stagger_meter", 0.0))),
 			bool(combatant.get("guarding", false)),
 			_quantize_sim_value(float(combatant.hitstun)),
@@ -2863,7 +2921,7 @@ func _make_primary_combatant(node: Node2D, sprite: Sprite2D, team_id: String, fi
 	var fighter: Dictionary = arena_roster[fighter_index]
 	var maximum_hp := float(fighter.get("max_hp", 100.0))
 	var maximum_energy := float(fighter.get("max_energy", _energy_rules().get("maximum_energy", 100.0)))
-	return {"id":str(fighter.id), "team":team_id, "fighter_index":fighter_index, "node":node, "sprite":sprite, "primary":true, "hp":maximum_hp, "max_hp":maximum_hp, "energy":maximum_energy, "spawn_position":node.position, "initial_facing":facing, "attack_cooldown":0.0, "attack_windup":0.0, "attack_elapsed":0.0, "attack_duration":0.0, "attack_startup":0.0, "attack_active":0.0, "attack_pending":false, "attack_resolved":false, "attack_connected":false, "attack_heavy":false, "attack_vertical_direction":0, "attack_damage_scale":1.0, "attack_combo_step":0, "special_cooldown":0.0, "special_elapsed":0.0, "special_duration":0.0, "special_startup":0.0, "special_active":0.0, "special_pending":false, "special_flash":0.0, "hitstun":0.0, "knockdown":0.0, "recovery_invulnerability":0.0, "stagger_meter":0.0, "guarding":false, "status_timers":{}, "facing":facing}
+	return {"id":str(fighter.id), "team":team_id, "fighter_index":fighter_index, "node":node, "sprite":sprite, "primary":true, "hp":maximum_hp, "max_hp":maximum_hp, "energy":maximum_energy, "spawn_position":node.position, "initial_facing":facing, "attack_cooldown":0.0, "attack_windup":0.0, "attack_elapsed":0.0, "attack_duration":0.0, "attack_startup":0.0, "attack_active":0.0, "attack_pending":false, "attack_resolved":false, "attack_connected":false, "attack_heavy":false, "attack_vertical_direction":0, "attack_damage_scale":1.0, "attack_combo_step":0, "special_cooldown":0.0, "special_elapsed":0.0, "special_duration":0.0, "special_startup":0.0, "special_active":0.0, "special_pending":false, "special_flash":0.0, "dash_cooldown":0.0, "dash_invulnerability":0.0, "dash_animation_remaining":0.0, "dash_elapsed":0.0, "dash_direction":Vector2.ZERO, "dash_move_pending":false, "projectile_cooldown":0.0, "hitstun":0.0, "knockdown":0.0, "recovery_invulnerability":0.0, "stagger_meter":0.0, "guarding":false, "status_timers":{}, "facing":facing}
 
 
 func _create_support_combatant(fighter_index: int, team_id: String, spawn: Vector2, faces_left: bool) -> Dictionary:

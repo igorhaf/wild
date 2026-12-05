@@ -555,3 +555,9 @@ A execução AI-only de 100.224 jogos continua válida como baseline de sua pró
 - Cooldown, elapsed/duration, janela azul de startup/active, pending e flash visual do especial azul, além de cooldown/fase/duration/pending do especial vermelho, agora são campos dos registros primários. Aliases existentes preservam chamadas de gameplay. A assinatura determinística inclui esses campos.
 - `team_arena_smoke` verificou sincronização nos dois sentidos, hash e reset; `arena_smoke`, `combat_determinism_smoke` e `ai_only_smoke` passaram, incluindo resolução/interrupção dos especiais e lutas espelhadas.
 - O primeiro smoke focal encontrou que o reset não zerava startup/active do especial; acrescentei os resets e a execução repetida passou. `make test` integral não executado enquanto há processos Godot preexistentes ativos. GATE-08 permanece aberto. Evidência `.agent/evidence/primary-special-team-state-v1.md`; checkpoint 0113.
+
+## Dash e cooldown de projétil primários em estado de equipe — unidade 0114
+
+- Cooldown/invulnerabilidade/elapsed/duração visual/direção/pêndencia do dash azul e cooldown de projétil dos dois lados agora vivem nos registros primários com aliases de compatibilidade. Estado vetorial e timers foram incluídos na assinatura de cada combatente; a lista dinâmica de projéteis continua na assinatura global já existente.
+- `team_arena_smoke`, `arena_smoke` e `class_mechanics_smoke` passaram para estado/reset, deslocamento de dash e esquiva; `ai_only_smoke` passou com colisões reais de projéteis azuis/vermelhos; `combat_determinism_smoke` passou com replays fixos.
+- A suíte `make test` integral não foi executada enquanto processos Godot preexistentes estão ativos. GATE-08 permanece aberto. Evidência `.agent/evidence/primary-movement-projectile-team-state-v1.md`; checkpoint 0114.

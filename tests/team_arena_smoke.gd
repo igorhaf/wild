@@ -165,6 +165,27 @@ func _run() -> void:
 	assert(arena.special_cd == 1.5 and arena.player_special_elapsed == 0.2 and arena.player_special_duration == 0.9 and arena.player_special_windup == 0.25 and arena.player_special_impact == 0.1 and not arena.player_special_pending and arena.special_flash == 0.7, "blue special phase reads should reflect the primary combatant record")
 	assert(arena.rival_special_cd == 1.25 and arena.rival_special_elapsed == 0.22 and arena.rival_special_duration == 0.85 and not arena.rival_special_pending, "red special phase reads should reflect the primary combatant record")
 	assert(arena._simulation_state_hash() != special_state_hash, "primary special records should affect deterministic simulation state")
+	arena.dash_cd = 0.9
+	arena.dash_invulnerability_timer = 0.2
+	arena.player_dash_animation_timer = 0.14
+	arena.player_dash_animation_elapsed = 0.04
+	arena.player_dash_direction = Vector2(0.8, -0.6)
+	arena.player_dash_move_pending = true
+	arena.player_projectile_cd = 1.6
+	arena.rival_projectile_cd = 1.9
+	assert(arena.player_team[0].dash_cooldown == 0.9 and arena.player_team[0].dash_invulnerability == 0.2 and arena.player_team[0].dash_animation_remaining == 0.14 and arena.player_team[0].dash_elapsed == 0.04 and arena.player_team[0].dash_direction == Vector2(0.8, -0.6) and arena.player_team[0].dash_move_pending and arena.player_team[0].projectile_cooldown == 1.6, "blue dash and projectile cooldown writes should update the primary combatant record")
+	assert(arena.rival_team[0].projectile_cooldown == 1.9, "red projectile cooldown writes should update the primary combatant record")
+	var movement_state_hash: String = arena._simulation_state_hash()
+	arena.player_team[0].dash_cooldown = 0.7
+	arena.player_team[0].dash_invulnerability = 0.12
+	arena.player_team[0].dash_animation_remaining = 0.1
+	arena.player_team[0].dash_elapsed = 0.08
+	arena.player_team[0].dash_direction = Vector2(-1.0, 0.0)
+	arena.player_team[0].dash_move_pending = false
+	arena.player_team[0].projectile_cooldown = 1.2
+	arena.rival_team[0].projectile_cooldown = 1.3
+	assert(arena.dash_cd == 0.7 and arena.dash_invulnerability_timer == 0.12 and arena.player_dash_animation_timer == 0.1 and arena.player_dash_animation_elapsed == 0.08 and arena.player_dash_direction == Vector2(-1.0, 0.0) and not arena.player_dash_move_pending and arena.player_projectile_cd == 1.2 and arena.rival_projectile_cd == 1.3, "dash and projectile cooldown reads should reflect primary combatant records")
+	assert(arena._simulation_state_hash() != movement_state_hash, "primary dash and projectile state should affect deterministic simulation state")
 	arena._reset_match()
 	assert(arena.player_hp == 100.0 and arena.rival_hp == 100.0 and arena.player_energy == 100.0 and arena.rival_energy == 100.0, "reset should restore primary record health and energy through the compatibility properties")
 	assert(arena.player_attack_cd == 0.0 and arena.rival_attack_cd == 0.0, "reset should restore primary attack cooldown records")
@@ -173,6 +194,7 @@ func _run() -> void:
 	assert(not arena.rival_attack_pending and not arena.rival_attack_resolved and not arena.rival_attack_connected and arena.rival_attack_damage_scale == 1.0 and arena.rival_combo_step == 0, "reset should restore red attack flags and combo state")
 	assert(not arena.player_guarding and arena.player_hitstun_timer == 0.0 and arena.rival_hitstun_timer == 0.0 and arena.player_stagger_meter == 0.0 and arena.rival_stagger_meter == 0.0 and arena.player_knockdown_timer == 0.0 and arena.rival_knockdown_timer == 0.0 and arena.player_recovery_invulnerability_timer == 0.0 and arena.rival_recovery_invulnerability_timer == 0.0 and arena.player_status_timers.is_empty() and arena.rival_status_timers.is_empty(), "reset should restore primary defense, impact and status state")
 	assert(arena.special_cd == 0.0 and arena.rival_special_cd == 0.0 and arena.player_special_elapsed == 0.0 and arena.player_special_duration == 0.0 and arena.player_special_windup == 0.0 and arena.player_special_impact == 0.0 and not arena.player_special_pending and arena.special_flash == 0.0 and arena.rival_special_elapsed == 0.0 and arena.rival_special_duration == 0.0 and not arena.rival_special_pending, "reset should restore primary special phase state")
+	assert(arena.dash_cd == 0.0 and arena.dash_invulnerability_timer == 0.0 and arena.player_dash_animation_timer == 0.0 and arena.player_dash_animation_elapsed == 0.0 and arena.player_dash_direction == Vector2.ZERO and not arena.player_dash_move_pending and arena.player_projectile_cd == 0.0 and arena.rival_projectile_cd == 0.0, "reset should restore primary dash and projectile state")
 
 	var blue_support: Dictionary = arena.player_team[1]
 	var red_support: Dictionary = arena.rival_team[1]

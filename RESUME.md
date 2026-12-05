@@ -127,3 +127,9 @@ Preservar o arquivo preexistente `goal` e o manifesto mutável do laboratório; 
 - `arena.primary_special_team_state_v1` concluída: cooldown, elapsed/duration, startup/active azul, flags pending e flash azul, além de elapsed/duration/pending/cooldown vermelho, agora ficam nos registros primários. Aliases preservados; assinatura determinística inclui estado de especial.
 - PASS em `team_arena_smoke`, `arena_smoke`, `combat_determinism_smoke` e `ai_only_smoke`; logs em `.agent/evidence/primary-special-*-smoke-v1.txt`. O smoke detectou inicialmente reset incompleto de startup/active; foi corrigido e repetido com PASS. `make test` integral segue adiado por processos preexistentes ativos.
 - Próxima tarefa: migrar temporizadores e estado primário de dash/projétil, verificando movimento, invulnerabilidade e replay. GATE-08 e a matriz completa continuam em aberto.
+
+## Retomada — unidade 0114
+
+- `arena.primary_movement_projectile_team_state_v1` concluída: cooldown/invulnerabilidade/tempo/direção/pendência do dash azul e cooldown de projétil azul/vermelho são campos dos registros primários; aliases preservados. A assinatura inclui esses estados e os projéteis dinâmicos seguem hashados.
+- PASS em `team_arena_smoke`, `arena_smoke`, `class_mechanics_smoke`, `combat_determinism_smoke` e `ai_only_smoke`; este último verifica colisões reais de projéteis nas duas orientações. Logs `.agent/evidence/primary-movement-projectile-*-smoke-v1.txt`. `make test` integral segue adiado por processos preexistentes.
+- Próxima tarefa: migrar estado de locomoção/jump primário e verificar run/jump/counters e replay. GATE-08 permanece aberto.
