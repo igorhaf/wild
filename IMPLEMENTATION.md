@@ -634,3 +634,11 @@ A execução AI-only de 100.224 jogos continua válida como baseline de sua pró
 - Adicionados framing/kinds AW v3 (13–16) e schemas de start, input, snapshot e resultado. Go e GDScript compartilham vetor golden; payloads de input rejeitam atributos enviados pelo cliente. `NetworkClient` tem métodos base para start e input de arena.
 - PASS: suíte Go, `go vet`, `network_protocol_smoke` e smoke de regressão v2 com dois clientes.
 - O lobby ainda não integra v3; a arena continua indisponível online e GATE-09 permanece aberto. Evidência `.agent/evidence/network-authoritative-arena-protocol-v3-v1.md`; checkpoint `.agent/checkpoints/0126-authoritative-arena-protocol-v3.md`.
+
+
+## Arena online autoritativa — integração de sala v1
+
+- O servidor Go liga AW v3 às salas locais: somente o host inicia uma partida 1v1, cada slot aceita inputs sequenciados do participante dono, o loop fixo de 60 Hz publica snapshots autoritativos e resultados, e a desconexão aborta explicitamente a luta. O host recebe agora uma atualização de lotação quando o segundo participante entra.
+- `NetworkClient` envia Start/Input, reconhece IDs pelo snapshot, e valida eventos v3. O schema Godot aceita números JSON apenas quando representam valores integrais; os dois clientes reais do smoke loopback recebem o mesmo hash. A cooperação v2 manteve snapshot a cada seis ticks.
+- `make network-arena-smoke` executa a regressão Go focada e dois clientes Godot contra lobby temporário em loopback. Go `test ./... -count=1 -v`, `test -race ./... -count=1`, `vet ./...`, `network_protocol_smoke`, arena v3 de dois clientes e lobby v2 passaram. Evidências em `.agent/evidence/network-authoritative-arena-lobby-*`.
+- Limites: não existe ainda uma cena visual jogável para a arena online, conexão pública/Internet, identidade persistente, reconexão durante partida, modos mistos ou integração do moveset completo da arena local. GATE-08/GATE-09 não estão aprovados. A segurança de 1.0 foi ajustada por instrução do proprietário para um nível prático e proporcional a jogo de PC; proteções básicas continuam obrigatórias, sem auditoria independente/hardening empresarial.

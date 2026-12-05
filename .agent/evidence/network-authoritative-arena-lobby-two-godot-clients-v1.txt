@@ -1,0 +1,3 @@
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+network_arena_client_smoke: PASS (two Godot clients, AW v3 start/input/snapshot hash and disconnect result dc6316bd6ef90fd9067c3e9dbd095e6cc9bd2f78671342e388e4438617d9a1e7)

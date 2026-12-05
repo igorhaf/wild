@@ -419,3 +419,10 @@ Integrados seis amuletos emprestados e quatro estratos de nível real ao vetor c
 - 2026-12-05 — Unidade 0125 concluída: primeira simulação autoritativa de arena 1v1 em Go, com roster servidor, comandos sequenciados, replay determinístico e resultados. `go test ./...`, `go test -race ./...` e `go vet ./...` passaram. Engine ainda não conectada ao transporte/UI; arena online, sistemas completos de combate e GATE-08/GATE-09 seguem pendentes. Evidência `.agent/evidence/network-authoritative-arena-sim-v1.md`; checkpoint `.agent/checkpoints/0125-authoritative-arena-simulation.md`.
 
 - 2026-12-05 — Unidade 0126 concluída: envelope AW v3 para arena com kinds 13–16, schemas estritos em Godot/Go e vetor golden cruzado. Suíte Go, vet, smoke de protocolo e regressão de lobby v2 passaram. Lobby ainda não processa v3; sem arena online ou GATE-09 aprovado. Evidência `.agent/evidence/network-authoritative-arena-protocol-v3-v1.md`; checkpoint `.agent/checkpoints/0126-authoritative-arena-protocol-v3.md`.
+
+
+## Unidade 0127 — integração da arena autoritativa ao lobby
+
+**Concluída, somente em loopback.** AW v3 passa pelo lobby existente, a simulação Go comanda o combate e snapshots/results chegam aos dois clientes. Adicionado evento de lotação ao host; compatibilidade cooperativa v2 mantida. `network_arena_client_smoke` comprovou start, envio de um input por cliente, snapshot com hash idêntico e resultado `aborted` após desconexão. Go suite, race, vet, protocolo Godot e regressão v2 passaram. PID preexistente 273373 continua ativo; `make test` integral não foi iniciado. GATE-08/GATE-09 permanecem abertos até a cena visual online e os demais critérios completos.
+
+O proprietário também definiu segurança online proporcional ao risco de um jogo de PC: validar autoridade, sessão, permissões e tráfego comum, sem hardening empresarial, auditoria independente ou operação 24/7. A seção 41 de `PROJECT_SPEC.md`, `goal` e `NETWORK_SPEC.md` registra o escopo; as demais exigências do jogo não foram reduzidas.

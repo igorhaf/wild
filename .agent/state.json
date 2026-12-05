@@ -3,10 +3,10 @@
   "native_goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",
   "goal_status": "active",
   "spec": "PROJECT_SPEC.md",
-  "spec_sha256": "9735540430b82d34cca8588da594d162914739f03b1c25d7393812a7bfa331b6",
+  "spec_sha256": "a8b8f1972bd850f7b267b602f464a83dbe839c297c5f7f75d656b440d59b0420",
   "overall_status": "in_progress",
   "phase": 9,
-  "current_task": "network.authoritative_arena_lobby_integration_v1",
+  "current_task": "network.authoritative_arena_client_scene_v1",
   "completed_tasks": [
     "specification.persisted",
     "native_goal.activated",
@@ -149,7 +149,8 @@
     "arena.local_two_player_duel_v1",
     "arena.local_mixed_player_bot_teams_v1",
     "network.authoritative_arena_sim_v1",
-    "network.authoritative_arena_protocol_v3_v1"
+    "network.authoritative_arena_protocol_v3_v1",
+    "network.authoritative_arena_lobby_integration_v1"
   ],
   "pending_tasks": [
     "arena.vertical_slice",
@@ -166,8 +167,8 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0126-authoritative-arena-protocol-v3.md",
-  "next_action": "Integrate AW v3 into the loopback lobby: host starts an arena match, each session sends strict sequenced actions to its assigned slot, server steps the authoritative engine and broadcasts v3 snapshots/results, preserving v2 cooperative behavior; test two clients and disconnect abort.",
+  "last_checkpoint": "0127-authoritative-arena-lobby.md",
+  "next_action": "Implement the Godot 2D online arena scene using NetworkClient: room start flow, animal rendering, local controls, authoritative snapshot interpolation, and result UI; verify with two clients against the loopback lobby. Keep GATE-09 open until the complete multiplayer criteria and remote validation are satisfied.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -483,7 +484,8 @@
     "Unit 0123 local P1/P2 duel: team_arena_smoke, arena_smoke, combat_determinism_smoke (90-tick replay twice), class_mechanics_smoke (12 classes) and ai_only_smoke passed through tools/run-godot-check.sh on Godot 4.6.1; OpenGL 1280x720 capture inspected; make test deferred because preexisting PID 273373 remains active.",
     "Unit 0124 local mixed 2v2: team_arena_smoke and combat_determinism_smoke passed through tools/run-godot-check.sh on Godot 4.6.1; repeated 90-tick P1/P2 + AI-support replay logs and final hashes matched; OpenGL 1280x720 screenshot captured and inspected. Full make test deferred due preexisting PID 273373.",
     "Unit 0125 authoritative arena engine: Go 1.27.4 go test ./... -count=1 -v, go test -race ./... -count=1, and go vet ./... all passed; server profile values tested against content/arena_roster.json.",
-    "Unit 0126 AW v3 protocol: Go tests ./... -count=1 -v and go vet passed; Godot network_protocol_smoke passed; two-client network_lobby_smoke v2 regression passed against a temporary loopback server using /tmp logs."
+    "Unit 0126 AW v3 protocol: Go tests ./... -count=1 -v and go vet passed; Godot network_protocol_smoke passed; two-client network_lobby_smoke v2 regression passed against a temporary loopback server using /tmp logs.",
+    "Unit 0127 authoritative arena lobby integration: Go ./... -count=1 -v, go test -race ./... -count=1, go vet ./..., Godot network_protocol_smoke, two-client Godot AW v3 start/input/snapshot/hash/disconnect-abort loopback smoke, v2 two-client lobby regression, git diff --check; full make test deferred because preexisting Godot PID 273373 remains active."
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -872,7 +874,14 @@
     "Unit 0126 Go v3 framing and strict arena payload tests with existing server suite passed; SHA-256 47e09467c5d52baf6cb98cffcbfdf3d0ebe902c0b10b9957b888c819c71ecfd1.",
     "Unit 0126 Godot network_protocol_smoke: v1/v2 compatibility, v3 golden frame and strict schemas passed; SHA-256 9d61882a1be22c32db44ead8ce79dd1df161a8b378c4309480605984cd385541.",
     "Unit 0126 two-client network_lobby_smoke v2 regression passed; SHA-256 559975c1de681bcf44f1656348b3d855bc5476c5ad49e6fbffd21e0e56b560c1.",
-    "Unit 0126 go vet ./... passed; SHA-256 8798848f336700a7cb8a1d10616a5c74dc23c6bf4fb7fc3c90338f2828992d45."
+    "Unit 0126 go vet ./... passed; SHA-256 8798848f336700a7cb8a1d10616a5c74dc23c6bf4fb7fc3c90338f2828992d45.",
+    "Unit 0127 Go suite ./... -count=1 -v passed, including authoritative arena start/input/KO/shared result and disconnect-abort; log SHA-256 6dba9e58cc5863b427d86d816300c7fc8a2f2e4fa596f0256a9140a270f3b65f.",
+    "Unit 0127 Go race suite passed; SHA-256 62957edde92e22c32db44ead8ce79dd1df161a8b378c4309480605984cd385541.",
+    "Unit 0127 go vet ./... passed; no diagnostics.",
+    "Unit 0127 Godot network_protocol_smoke passed; SHA-256 9d61882a1be22c32db44ead8ce79dd1df161a8b378c4309480605984cd385541.",
+    "Unit 0127 two-Godot-client v3 loopback smoke passed: shared authoritative hash and explicit abort after host disconnect; SHA-256 bb9861bf268014441f349eea7c7ffff11d8b0a84af7120119426aadbccc2d50b.",
+    "Unit 0127 two-Godot-client v2 lobby regression passed; SHA-256 a6418a6368a9b0c764ea7a534a4dc0af012304d486a3cafa5567768f525af0fb.",
+    "Unit 0127 git diff --check passed."
   ],
   "tests_failed": [
     "One earlier make test attempt stopped at audio_effects_smoke because short-lived cue players remained active at process exit; test teardown was corrected, focused smoke passed, and subsequent complete make test passed.",
@@ -887,7 +896,10 @@
     "Unit 0124 a team smoke assertion retained the previous long mode label after the UI label was shortened; updated it and reran PASS. Initial screenshot showed cramped button labels; shortened the mode label and inspected a fresh capture.",
     "Unit 0125 initial special-damage test expected the opposing fighter profile damage instead of the acting Ember Fox profile; corrected expectation from 22 to 24 damage and reran PASS.",
     "Unit 0125 simultaneous KO test initially assigned HP inconsistent with the two roster damage values; corrected HP to produce an actual mutual knockout and reran PASS. A replay-after-terminal assertion used test-only mutated HP absent from replay inputs and was removed as an invalid test setup.",
-    "Unit 0126 first isolated network_lobby_smoke invocation lacked required ANIMA_WILDS_LOBBY_URL and exited before connecting; reran with a temporary loopback server and isolated /tmp logs, then smoke passed. Existing dirty .agent/logs/network-lobby-smoke.log was preserved."
+    "Unit 0126 first isolated network_lobby_smoke invocation lacked required ANIMA_WILDS_LOBBY_URL and exited before connecting; reran with a temporary loopback server and isolated /tmp logs, then smoke passed. Existing dirty .agent/logs/network-lobby-smoke.log was preserved.",
+    "Unit 0127 initial full Go run exposed that the coop branch was accidentally using the v3 every-tick snapshot cadence; restored v2 six-tick cadence and reran full/race suites successfully.",
+    "Unit 0127 first Godot v3 client smoke rejected server snapshot integers because Godot JSON parses numeric literals as floating-point values; schema now accepts only finite integral values and the two-client smoke passes.",
+    "Unit 0127 adding host room-capacity notification exposed three existing Go tests that assumed no host update frame; updated tests to consume/assert that event and reran the full Go suite successfully."
   ],
   "evidence": [
     ".agent/evidence/arena-smoke-test.md",
@@ -1288,7 +1300,15 @@
     ".agent/evidence/network-arena-protocol-godot-smoke-v1.txt",
     ".agent/evidence/network-arena-protocol-v2-regression-v1.txt",
     ".agent/evidence/network-arena-protocol-vet-v1.txt",
-    ".agent/checkpoints/0126-authoritative-arena-protocol-v3.md"
+    ".agent/checkpoints/0126-authoritative-arena-protocol-v3.md",
+    ".agent/evidence/network-authoritative-arena-lobby-v1.md",
+    ".agent/evidence/network-authoritative-arena-lobby-go-test-v1.txt",
+    ".agent/evidence/network-authoritative-arena-lobby-race-v1.txt",
+    ".agent/evidence/network-authoritative-arena-lobby-vet-v1.txt",
+    ".agent/evidence/network-authoritative-arena-lobby-protocol-v1.txt",
+    ".agent/evidence/network-authoritative-arena-lobby-two-godot-clients-v1.txt",
+    ".agent/evidence/network-authoritative-arena-lobby-v2-regression-v1.txt",
+    ".agent/checkpoints/0127-authoritative-arena-lobby.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -1357,15 +1377,16 @@
     "Full make test was not run in unit 0122 because preexisting Godot RPG-balance and network-client processes remain active; no GATE-08 approval.",
     "Unit 0123: make test deferred while preexisting Godot PID 273373 (rpg_battle_balance_smoke.gd) remains active. Local P2 keyboard/gamepad not validated on hardware; online PvP and mixed human/bot arena teams remain pending. GATE-08 remains open.",
     "Unit 0124: full make test deferred while preexisting Godot PID 273373 (rpg_battle_balance_smoke.gd) remains active. Mixed local mode supports one human primary per side with one AI teammate, but arbitrary human/bot slot assignment, physical P2/gamepad validation, and online mixed arena are not implemented; GATE-08 remains open.",
-    "Unit 0125 engine-only arena ruleset is not wired to AW transport/lobby/client. It lacks advanced local combat systems (hitstop, combos, statuses, classes, elements, fusions, competitive loadouts, mixed teams). Go tests/vet pass, but online play and GATE-09 remain unverified; GATE-08 remains open.",
-    "Unit 0126 AW v3 framing and schemas exist in Go/GDScript, but server lobby currently rejects v3 and NetworkClient has no scene consuming it. No online arena is playable; GATE-09 remains open. Full make test deferred while preexisting Godot PID 273373 remains active."
+    "Unit 0127: AW v3 is integrated only in a loopback lobby smoke. No online visual arena scene, remote Internet deployment, in-match reconnection, persistent identity or full local arena mode/moveset integration. GATE-08/GATE-09 remain open.",
+    "Unit 0127: full make test was deferred because preexisting Godot PID 273373 (rpg_battle_balance_smoke.gd) remains active in the shared workspace; it was not terminated.",
+    "Unit 0127 owner clarification: online security scope is proportionate to a PC game; basic authority, input/session validation, rate limits, TLS/authentication when publicly hosted and data integrity remain, while enterprise hardening, independent audit and 24/7 security operations are not required for 1.0."
   ],
   "blockers": [],
   "content_version": "0.1.0",
   "protocol_version": null,
   "generator_version": "sprite-sheet split 1.0; procedural audio 1.0; fusion catalog 0.1; evolution art normalization 1.0; deterministic grove tiles 0.1",
   "relevant_hashes": {
-    "PROJECT_SPEC.md": "9735540430b82d34cca8588da594d162914739f03b1c25d7393812a7bfa331b6",
+    "PROJECT_SPEC.md": "a8b8f1972bd850f7b267b602f464a83dbe839c297c5f7f75d656b440d59b0420",
     "assets/art/concepts/creature-quartet-source.png": "2021d9950545b112fdc5aa5bff2829653cd97482e89ce22d0a0711251856e3e9",
     ".agent/evidence/arena-1280x720.png": "22eb1fbec95a7699c90c7d6dde4852da27b73890d98661a781e41371683324ee",
     ".agent/evidence/arena-content-1280x720.png": "fd6c2c7cd39a334dac9f7b7012853a50055dd6c7e029760ec9afe4d2948791a3",
@@ -1719,7 +1740,7 @@
     ".agent/checkpoints/0125-authoritative-arena-simulation.md": "e1da38a4686846679d925aa974c2825ce2b4ba6f0192bc46eaab54a96984dac8",
     "server/internal/simulation/arena/game.go": "8c8bf646097c88a978f12624e8e7583bd85714b50792df5b49cdac0b1cbf1835",
     "server/internal/simulation/arena/game_test.go": "fee6b78812fa8c34a3566c36de73aa0105af13a1f327312e0f6faa92569bf200",
-    "NETWORK_SPEC.md": "b62aba57375129bfd44b4f467aa762a2036ffcbc07cf353678dfb83e515b97e6",
+    "NETWORK_SPEC.md": "37c2bde7fac5dff586adc7f8e90b69a560258de9070b8e38bb4177aad3fadac5",
     ".agent/evidence/network-authoritative-arena-protocol-v3-v1.md": "24d1d4f46d0f27d10abc61b6afca9263bbd08d4ebe4d1f5b3a905918642b19db",
     ".agent/evidence/network-arena-protocol-go-tests-v1.txt": "47e09467c5d52baf6cb98cffcbfdf3d0ebe902c0b10b9957b888c819c71ecfd1",
     ".agent/evidence/network-arena-protocol-godot-smoke-v1.txt": "9d61882a1be22c32db44ead8ce79dd1df161a8b378c4309480605984cd385541",
@@ -1734,7 +1755,7 @@
     "scripts/network_client.gd": "c5f66faf5400c55a082ad14068acc10ababb203e0e3b23c53fd8c43df21c6ee0",
     "tests/network_protocol_smoke.gd": "201c533e0d31526a2d275dcf97d418f81495c1faa5534e8b6e57b825f8773ffc"
   },
-  "last_implementation_commit": "f23ae14",
+  "last_implementation_commit": "9662f56",
   "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",
   "artifact_hashes": {
     "content/competitive_trial_rules.json": "9d92e13ce765109330a5d3742e8d47e14a5918964e8773df66c6a319cdf06a60",
@@ -1748,7 +1769,7 @@
     "scripts/arena.gd": "ceb2a0d77a001907204b9fe5b1947ea69591e03912dc964b83e5b0cef76a4f6e",
     "tests/arena_ruleset_smoke.gd": "eede1e9b175bf0608307f343452080e7b3af52a26489ad8eca3ccd9dc78f2c90",
     "tools/validate_content.py": "80f802dd4f41a2c4caa793371fbed51bd06dee5506ae0fe18451e1b8cc7d5568",
-    "Makefile": "5b6be1f4e3bb9703503ceae9bc8494920e86462c3bb8af6f3a4f4682b8eed3a0",
+    "Makefile": "2bb76ec24105219651011df22d60eda4de0f38eda7ac5c13a02124b6673c2d95",
     ".agent/evidence/arena-rulesets-local-v1.json": "47f386926a21100ea10e4ef7887ea7fbe2e9dca6bf9e54a1a203a6bc6b35f920",
     ".agent/evidence/ai-style-matrix-v1.json": "fad1b408318c216155f487e1d6788102213225bcfe0ee7dbdaef55ed69b50859",
     ".agent/evidence/ai-style-matrix-v22.json": "fad1b408318c216155f487e1d6788102213225bcfe0ee7dbdaef55ed69b50859",
@@ -2014,16 +2035,16 @@
     ".agent/checkpoints/0096-main-menu-local-multiplayer.md": "6d432dd58cd46ae9640babe9d824f5a1c1ee98a23269fd01493a435630786d78",
     ".agent/evidence/network-reconnect-fault-harness-v1.md": "85039cdd6b6e2b2a5c7ef3e68204d2542d53b57f0568fba87d969d50a6a19ada",
     ".agent/checkpoints/0101-network-resilience.md": "950d0f461f67107735dfc567206d3bfe13eda964e3198eba2bd0ad861d26fd1e",
-    "server/internal/protocol/frame.go": "b5a91480d67d8bd3e6d8736853bca2965cc8ba1e29657e03046950a45087e524",
+    "server/internal/protocol/frame.go": "8a8bd8addcf5a719e47901590e6b815012ae46e063204d6ffa96e8d8efc03c46",
     "server/internal/protocol/frame_test.go": "3d5f4242a8a6e19d9a372dacdd0053ac8f6279c6198592ce8ebfa524f4ec74f0",
-    "server/internal/lobby/server.go": "c3698800fd37f9ef096d89e383967d6dd5c87d90bcc019d2622aeb7407ddce47",
-    "server/internal/lobby/server_test.go": "58318b0e9d1ad76a57d4dcb4c8ac177a81687edb6ebdae4fb22c642bd097c779",
-    "scripts/network_protocol.gd": "b704d2b73ce5ca59efc270f19e6b175c1f3e71931e97666585ad5bbab51e97ff",
-    "scripts/network_client.gd": "c5f66faf5400c55a082ad14068acc10ababb203e0e3b23c53fd8c43df21c6ee0",
-    "tests/network_protocol_smoke.gd": "201c533e0d31526a2d275dcf97d418f81495c1faa5534e8b6e57b825f8773ffc",
+    "server/internal/lobby/server.go": "bbaa9f89129c7cbd503895db1edbaf7ff50a459c575f892661c4f51d62b5f447",
+    "server/internal/lobby/server_test.go": "31130e8c451271b9fcc66c37128dda039c031d46161998f6fe3572783c1d33e2",
+    "scripts/network_protocol.gd": "810494a689851b33ae50a1f87828f211d31b99b93d141290e6c4d4a69f858b54",
+    "scripts/network_client.gd": "34d186cc67b76e998adf235666a4dd99eebb8a2a0c79ace6c74db30842298d49",
+    "tests/network_protocol_smoke.gd": "789d5c51b490e9e09a380be9a6e1d3fef70d53c9f5d4581e3d9758344711c625",
     "server/packaged/linux-amd64/anima-wilds-lobby.bin": "fee3edbf6e90be27c0f5930cb26ec48a8e02641962aa757e86de7b26cba5d577",
     "server/packaged/windows-amd64/anima-wilds-lobby.exe": "50733523976ce4225dce3d62f3995a1e3bedd90ec5ddd9c7b2e1489655926726",
-    "NETWORK_SPEC.md": "b62aba57375129bfd44b4f467aa762a2036ffcbc07cf353678dfb83e515b97e6",
+    "NETWORK_SPEC.md": "37c2bde7fac5dff586adc7f8e90b69a560258de9070b8e38bb4177aad3fadac5",
     "DECISIONS.md": "cd27945afba69c610669c166b4bc742b1dfd15972da49521ae550a56052b261b",
     ".agent/evidence/network-session-rate-limits-v1.md": "9300d06f94d401c400bef71f3300db01263333d6a8f5b681afc1641fee50e0e4",
     ".agent/checkpoints/0102-network-session-rate-limits.md": "1b84933165978d2c1c581d71749f452f86d45d995a940a8940d8130f69fc2f54",
@@ -2157,7 +2178,7 @@
     ".agent/checkpoints/0123-local-two-player-arena.md": "f545edf75a4611b78f79de65df1d2313478d08aec26331ce473692d884c5a399",
     "tests/combat_determinism_smoke.gd": "32acefb4d1ceef4e18207e56d7f56e5ddfabf36fabbfbe60b34584c335215cb6",
     "tools/capture_local_duel_arena.gd": "4cfd2ba555adb8c0bfd1d7a014deddc0a70a95c3c1a998e4c29e67afcb4023ec",
-    "PROJECT_SPEC.md": "9735540430b82d34cca8588da594d162914739f03b1c25d7393812a7bfa331b6",
+    "PROJECT_SPEC.md": "a8b8f1972bd850f7b267b602f464a83dbe839c297c5f7f75d656b440d59b0420",
     ".agent/evidence/local-mixed-player-bot-teams-v1.md": "4d51d6e231f0fdbf0fb8e50ab306d9ef7bb52d97ceb57ea16df0991864f8adba",
     ".agent/evidence/local-mixed-team-team-smoke-v1.txt": "e6c2cfdf04dfdd71d8509c4615db06dea3c82aa3fb314df3b672aef7def5091a",
     ".agent/evidence/local-mixed-team-determinism-smoke-v1.txt": "eeb8a5692b6e4824b787263ae5ec27849dd0520b97204d620f5896694ddbb0d2",
@@ -2169,8 +2190,8 @@
     ".agent/evidence/network-authoritative-arena-race-test-v1.txt": "16bd2351bbd7c0678b636e2fb99d1a2f6e79cac257ecb47679dc3fe1b053acfb",
     ".agent/evidence/network-authoritative-arena-vet-v1.txt": "8798848f336700a7cb8a1d10616a5c74dc23c6bf4fb7fc3c90338f2828992d45",
     ".agent/checkpoints/0125-authoritative-arena-simulation.md": "e1da38a4686846679d925aa974c2825ce2b4ba6f0192bc46eaab54a96984dac8",
-    "server/internal/simulation/arena/game.go": "8c8bf646097c88a978f12624e8e7583bd85714b50792df5b49cdac0b1cbf1835",
-    "server/internal/simulation/arena/game_test.go": "fee6b78812fa8c34a3566c36de73aa0105af13a1f327312e0f6faa92569bf200",
+    "server/internal/simulation/arena/game.go": "b9136bd881bc0739d39c6e84fa842e4ad981ff67d471a7e9a15405f3c4db6dea",
+    "server/internal/simulation/arena/game_test.go": "b432f038f8a0d3f87f968799892704578950d2b2d68777d282fb0e19ac0fac6a",
     ".agent/evidence/network-authoritative-arena-protocol-v3-v1.md": "24d1d4f46d0f27d10abc61b6afca9263bbd08d4ebe4d1f5b3a905918642b19db",
     ".agent/evidence/network-arena-protocol-go-tests-v1.txt": "47e09467c5d52baf6cb98cffcbfdf3d0ebe902c0b10b9957b888c819c71ecfd1",
     ".agent/evidence/network-arena-protocol-godot-smoke-v1.txt": "9d61882a1be22c32db44ead8ce79dd1df161a8b378c4309480605984cd385541",
@@ -2178,7 +2199,19 @@
     ".agent/evidence/network-arena-protocol-vet-v1.txt": "8798848f336700a7cb8a1d10616a5c74dc23c6bf4fb7fc3c90338f2828992d45",
     ".agent/checkpoints/0126-authoritative-arena-protocol-v3.md": "fe2d5c46fccb506d3e2dd95e504c3ad9fd3cf490601848930145d0b7bca2f89c",
     "server/internal/protocol/arena.go": "106930cda2311752fb49f3e11dee7c0b647eae3079d85b5c67bae59ff2456d7e",
-    "server/internal/protocol/arena_test.go": "3c029648e15309deac19f5d617b5c3fe50b7023a120279ef0f7c64b40cd92c40"
+    "server/internal/protocol/arena_test.go": "3c029648e15309deac19f5d617b5c3fe50b7023a120279ef0f7c64b40cd92c40",
+    "goal": "a8b8f1972bd850f7b267b602f464a83dbe839c297c5f7f75d656b440d59b0420",
+    "GOALS.md": "02c4b4904a9d78ca10d96535241e4756061fc56389aea35ca49db504e6be81d8",
+    "tests/network_arena_client_smoke.gd": "6f57b72d7db27c6078b58671372fdae86c115d00934bb5de9fd9f2060e032005",
+    "tools/run_network_arena_smoke.sh": "28e7232f7e749975a4a482ceb7dad25fe909ca6ee9052dc6675cc1299b753cc5",
+    ".agent/evidence/network-authoritative-arena-lobby-v1.md": "b23c6323aeeac4b89597e885c052b3ef0a1d386996bd950672b82824a5f68304",
+    ".agent/checkpoints/0127-authoritative-arena-lobby.md": "417cdc6dbe7b9326dd137dfca584fdeb986bb0bcee7b840820ee1e08c7f1afab",
+    ".agent/evidence/network-authoritative-arena-lobby-go-test-v1.txt": "6dba9e58cc5863b427d86d816300c7fc8a2f2e4fa596f0256a9140a270f3b65f",
+    ".agent/evidence/network-authoritative-arena-lobby-race-v1.txt": "62957edde92d65fbba52e65ee40e1932c47e5ac84fbd34f90b9a210d421a5396",
+    ".agent/evidence/network-authoritative-arena-lobby-vet-v1.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".agent/evidence/network-authoritative-arena-lobby-protocol-v1.txt": "9d61882a1be22c32db44ead8ce79dd1df161a8b378c4309480605984cd385541",
+    ".agent/evidence/network-authoritative-arena-lobby-two-godot-clients-v1.txt": "bb9861bf268014441f349eea7c7ffff11d8b0a84af7120119426aadbccc2d50b",
+    ".agent/evidence/network-authoritative-arena-lobby-v2-regression-v1.txt": "a6418a6368a9b0c764ea7a534a4dc0af012304d486a3cafa5567768f525af0fb"
   },
   "active_execution": null
 }

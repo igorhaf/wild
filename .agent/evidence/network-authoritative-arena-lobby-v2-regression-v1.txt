@@ -1,0 +1,3 @@
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+network_lobby_smoke: PASS (two Godot clients, fixed-tick inputs, authoritative snapshots/result, shared hash 451a74d187a3ae8285274c82cb5607c77f95b084eee087f9bcd6b03e590840b0)

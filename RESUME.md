@@ -212,3 +212,12 @@ Preservar o arquivo preexistente `goal` e o manifesto mutável do laboratório; 
 
 - `network.authoritative_arena_protocol_v3_v1`: kinds 13–16 e schemas estritos em Go/GDScript; vetor golden compartilhado. Go, vet, smoke de protocolo e lobby v2 regressivo passaram.
 - Próxima tarefa: integrar v3 e a simulação autoritativa ao servidor de sala; não há arena online jogável ainda. GATE-09 permanece aberto.
+
+
+## Retomada — unidade 0127 concluída
+
+- `network.authoritative_arena_lobby_integration_v1`: AW v3 e a simulação autoritativa foram integrados ao lobby loopback. Host inicia partida; inputs são validados por sessão/slot/sequência; snapshots/resultados saem no tick fixo; desconexão produz aborto. Atualização de lotação chega ao host. Cadência de snapshot cooperativa v2 preservada em seis ticks.
+- PASS: `go test ./... -count=1 -v`, `go test -race ./... -count=1`, `go vet ./...`, `network_protocol_smoke`, smoke de dois clientes Godot v3 (hash comum e aborto) e regressão de dois clientes Godot v2. Evidências `.agent/evidence/network-authoritative-arena-lobby-*`. `git diff --check` passou. O processo Godot preexistente PID 273373 impediu a suíte integral `make test`; não foi interrompido.
+- Limites: sem cena online visual, servidor público/Internet, reconexão durante partida, identidade persistente, modos mistos ou integração completa do moveset local. GATE-08/GATE-09 seguem abertos.
+- Adendo solicitado pelo proprietário: segurança online proporcional ao jogo, mantendo validação autoritativa e controles básicos; sem requisito de hardening empresarial/auditoria independente. Registrado na seção 41 de `PROJECT_SPEC.md` e refletido em `goal`/`NETWORK_SPEC.md`.
+- Próxima tarefa: `network.authoritative_arena_client_scene_v1` — criar cena Godot 2D de arena conectada ao `NetworkClient`, com criaturas, controle local, interpolação de snapshots, HUD/resultado, fluxo pela sala e smoke de ponta a ponta. Não declarar GATE-09 até cumprir a matriz integral e validação remota exigida pela especificação.
