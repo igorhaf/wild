@@ -3742,6 +3742,7 @@ func _is_rival_on_guarded_side() -> bool:
 func _perform_counterattack(target: Dictionary = {}) -> void:
 	counter_window_timer = 0.0
 	counter_attack_flash = 0.24
+	_play_cue("counter_bloom.wav", -9.0)
 	player_guarding = false
 	if rival_special_pending:
 		_telemetry_add("red_special_interruptions", 1)
@@ -3857,7 +3858,8 @@ func _player_dash() -> void:
 		direction.y += 0.45
 	player_dash_direction = direction.normalized()
 	player_dash_move_pending = true
-	_play_cue("dodge_whoosh.wav", -10.0)
+	var dodge_cue := "dodge_up.wav" if player_input_direction.y < -0.1 else "dodge_down.wav" if player_input_direction.y > 0.1 else "dodge_whoosh.wav"
+	_play_cue(dodge_cue, -10.0)
 
 
 func _tick_player_dash_animation(delta: float) -> void:

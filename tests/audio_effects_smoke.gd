@@ -35,6 +35,17 @@ func _run() -> void:
 	assert(settings.last_cue_path.ends_with("dodge_whoosh.wav"), "valid dash should play a dodge cue")
 	arena.player_dash_animation_timer = 0.0
 	arena.dash_cd = 0.0
+	arena.player_input_direction = Vector2.UP
+	arena._player_dash()
+	assert(settings.last_cue_path.ends_with("dodge_up.wav"), "upward dodge should play its cue")
+	arena.player_dash_animation_timer = 0.0
+	arena.dash_cd = 0.0
+	arena.player_input_direction = Vector2.DOWN
+	arena._player_dash()
+	assert(settings.last_cue_path.ends_with("dodge_down.wav"), "downward dodge should play its cue")
+	arena.player_input_direction = Vector2.ZERO
+	arena.player_dash_animation_timer = 0.0
+	arena.dash_cd = 0.0
 	arena._player_special()
 	assert(settings.last_cue_path.ends_with("power_charge.wav"), "valid special should play a power cue")
 	arena._resolve_player_special_impact()
@@ -52,6 +63,8 @@ func _run() -> void:
 	arena.combat_commands.append({"action": "toggle_element_fusion"})
 	arena._consume_combat_commands()
 	assert(settings.last_cue_path.ends_with("fusion_element.wav"), "activating element fusion should play its cue")
+	arena._perform_counterattack()
+	assert(settings.last_cue_path.ends_with("counter_bloom.wav"), "timed counter should play its defense cue")
 	var fighter_id := str(arena._current_fighter().id)
 	var evolution: Dictionary = arena.evolution_catalog[str(arena._current_fighter().evolution_id)]
 	while arena.profile_store.level_for(fighter_id) < int(evolution.level):

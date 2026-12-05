@@ -312,3 +312,9 @@ Integrados seis amuletos emprestados e quatro estratos de nível real ao vetor c
 - Fusão de classes e fusão elemental agora acionam efeitos originais distintos. Catálogo: 16 faixas, 29 cues SFX e cinco beds ambientais. Snapshot do Roadmap atualizado.
 - Geração repetida com hash idêntico `5f791c884a41bcae5ba3bf8c7ff0327f618ac2a2050d7b7b5738dec16054203e`; smoke focal e `make test` passaram.
 - Evidência `.agent/evidence/audio-fusion-cues-v1.md`, checkpoint 0077. GATE-15 continua `IN_PROGRESS`: defesa/esquiva, cenas contextuais e avaliação auditiva ainda pendem.
+
+## 2026-12-04 — Variações de defesa e esquiva
+
+- Contra-ataque temporizado e esquivas para cima/baixo agora têm cues próprios; o dash lateral continua distinto. Catálogo atingiu 32 SFX originais e cinco camadas ambientais.
+- Geração integral repetida idêntica (`6eb070958a8a72b76afd92a0386bb472c30dc5daa7d6081958fd16d219d1045f`); validador, smoke focal e `make test` passaram.
+- Evidência `.agent/evidence/audio-defense-dodge-variants-v1.md`, checkpoint 0078. GATE-15 permanece `IN_PROGRESS`: contextos ambientais/musicais faltantes e revisão auditiva continuam pendentes.

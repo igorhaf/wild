@@ -1798,6 +1798,25 @@
       ],
       "acceptance": "Create unique class-fusion and elemental-fusion cues, select them on the corresponding arena toggle, validate variant coverage/provenance/hashes, and verify both runtime paths plus full regression.",
       "evidence": ".agent/evidence/audio-fusion-cues-v1.md; deterministic aggregate 5f791c884a41bcae5ba3bf8c7ff0327f618ac2a2050d7b7b5738dec16054203e; smoke and make test PASS."
+    },
+    {
+      "id": "audio.defense_dodge_variants_v1",
+      "status": "complete",
+      "depends_on": [
+        "audio.fusion_cues_v1"
+      ],
+      "files": [
+        "tools/generate_audio.py",
+        "tools/validate_audio_catalog.py",
+        "assets/audio/manifest.json",
+        "assets/audio/counter_bloom.wav",
+        "assets/audio/dodge_up.wav",
+        "assets/audio/dodge_down.wav",
+        "scripts/arena.gd",
+        "tests/audio_effects_smoke.gd"
+      ],
+      "acceptance": "Create distinct defense-counter and vertical dodge cues, select them from actual arena combat events/directions, validate catalog coverage and hashes, and verify all directions/events plus full regression.",
+      "evidence": ".agent/evidence/audio-defense-dodge-variants-v1.md; deterministic aggregate 6eb070958a8a72b76afd92a0386bb472c30dc5daa7d6081958fd16d219d1045f; focused smoke and make test PASS."
     }
   ]
 }

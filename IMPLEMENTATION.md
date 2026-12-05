@@ -313,3 +313,9 @@ A execução AI-only de 100.224 jogos continua válida como baseline de sua pró
 - A arena diferencia fusão de classes e fusão de elementos com dois cues originais, timbres próprios e seleção nos respectivos comandos. Validador exige ambas as variantes.
 - Smoke focal, geração determinística, `make test`, validadores e `git diff --check` passaram. Evidência `.agent/evidence/audio-fusion-cues-v1.md`; checkpoint 0077.
 - Snapshot do Roadmap agora reflete os 16 temas, 29 SFX e cinco camadas ambientes. GATE-15 permanece pendente de variações de defesa/esquiva, integração contextual e avaliação auditiva.
+
+## Variações de defesa e esquiva v1
+
+- Contra-ataque temporizado tem um cue próprio; esquiva para cima/baixo seleciona sons distintos e a esquiva lateral preserva o som anterior. O manifesto e o validador cobrem os três casos.
+- Smoke focal, geração determinística duas vezes, `make test`, validadores e `git diff --check` passaram. Evidência `.agent/evidence/audio-defense-dodge-variants-v1.md`; checkpoint 0078.
+- GATE-15 continua pendente de contextos reais para as camas/faixas restantes e revisão auditiva de mix, espacialização e emendas.

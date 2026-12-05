@@ -1,6 +1,6 @@
 {
   "generator": "tools/generate_audio.py",
-  "generator_sha256": "c5bea5f19aa556a671fe599e39815c4458f4daee35795f08c9667e5a8dfc9927",
+  "generator_sha256": "2d97ed105317b99f990eea303feb8fb1047abc8dc6f52702dcbe5190adbd2111",
   "version": "1.0",
   "date": "2026-12-04",
   "sample_rate_hz": 22050,
@@ -573,6 +573,19 @@
       "synthesis_kind": "metallic"
     },
     {
+      "path": "assets/audio/counter_bloom.wav",
+      "role": "original synthesized defense sound",
+      "sha256": "a942f374f09eb11fb52cdcc7d0f3119a5a0d420982fb526f13acb61f711fc6ed",
+      "size_bytes": 15920,
+      "source": "deterministic local synthesis; no external sample",
+      "title": "Heartwood Counter",
+      "category": "sound_effects",
+      "event": "defense",
+      "duration_seconds": 0.36,
+      "synthesis_kind": "chime",
+      "variant": "counter"
+    },
+    {
       "path": "assets/audio/dodge_whoosh.wav",
       "role": "original synthesized dodge sound",
       "sha256": "99e31e9c909ccaf9b6da9261baa57ed8af285cd8875cd1f43ea0bef6c188782d",
@@ -583,6 +596,32 @@
       "event": "dodge",
       "duration_seconds": 0.31,
       "synthesis_kind": "sweep_down"
+    },
+    {
+      "path": "assets/audio/dodge_up.wav",
+      "role": "original synthesized dodge sound",
+      "sha256": "938e209d64db4e10b94e495b31a1ac5242dc124e864534d1be1cc19e97d8a28e",
+      "size_bytes": 12832,
+      "source": "deterministic local synthesis; no external sample",
+      "title": "Canopy Vault",
+      "category": "sound_effects",
+      "event": "dodge",
+      "duration_seconds": 0.29,
+      "synthesis_kind": "sweep_up",
+      "variant": "up"
+    },
+    {
+      "path": "assets/audio/dodge_down.wav",
+      "role": "original synthesized dodge sound",
+      "sha256": "b76210898fb05c03a54d88bbbe134c82f6cf9a2b8b6095e4dc41359a5508ca15",
+      "size_bytes": 15038,
+      "source": "deterministic local synthesis; no external sample",
+      "title": "Burrow Dip",
+      "category": "sound_effects",
+      "event": "dodge",
+      "duration_seconds": 0.34,
+      "synthesis_kind": "sweep_down",
+      "variant": "down"
     },
     {
       "path": "assets/audio/power_charge.wav",
