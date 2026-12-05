@@ -2636,18 +2636,42 @@
     },
     {
       "id": "arena.primary_orientation_animation_team_state_v1",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "arena.primary_locomotion_team_state_v1"
       ],
       "files": [
         "scripts/arena.gd",
-        "tests/team_arena_smoke.gd"
+        "tests/team_arena_smoke.gd",
+        "IMPLEMENTATION.md",
+        "PROGRESS.md",
+        "RESUME.md"
       ],
       "acceptance": "Migrate primary facing/orientation and primary animation/hit-flash state into combatant records with compatibility accessors where the state affects combat presentation or decisions. Include simulation-relevant orientation in deterministic signatures; verify animation transitions, hit-flash, facing-dependent attacks/counters, reset and replay without changing combat rules or claiming full GATE-08 acceptance.",
       "evidence": [
         ".agent/evidence/primary-orientation-animation-team-state-v1.md",
+        ".agent/evidence/primary-orientation-animation-team-smoke-v1.txt",
+        ".agent/evidence/primary-orientation-animation-arena-smoke-v1.txt",
+        ".agent/evidence/primary-orientation-animation-determinism-smoke-v1.txt",
+        ".agent/evidence/primary-orientation-animation-ai-only-smoke-v1.txt",
         ".agent/checkpoints/0116-primary-orientation-animation-team-state.md"
+      ],
+      "verification": "PASS: team_arena_smoke, arena_smoke, combat_determinism_smoke (replays at 60/144 Hz) and ai_only_smoke via tools/run-godot-check.sh on Godot 4.6.1. First multirate comparison found render-rate-dependent animation_time in team hash; visual time retained in record but excluded from simulation hash and repeated successfully. Logs and hashes preserved; full make test not run due preexisting processes; no gate approved."
+    },
+    {
+      "id": "arena.primary_status_damage_ticks_team_state_v1",
+      "status": "in_progress",
+      "depends_on": [
+        "arena.primary_orientation_animation_team_state_v1"
+      ],
+      "files": [
+        "scripts/arena.gd",
+        "tests/team_arena_smoke.gd"
+      ],
+      "acceptance": "Move blue/red primary burn tick accumulators into combatant records while preserving public aliases and current damage/status timing. Verify two-way synchronization, reset, burn application/removal/tick damage, team signature and deterministic replay without changing status balance or claiming full arena gate acceptance.",
+      "evidence": [
+        ".agent/evidence/primary-status-damage-ticks-team-state-v1.md",
+        ".agent/checkpoints/0117-primary-status-damage-ticks-team-state.md"
       ]
     }
   ]
