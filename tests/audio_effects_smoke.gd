@@ -48,7 +48,10 @@ func _run() -> void:
 	arena.player_special_pending = false
 	arena.combat_commands.append({"action": "toggle_class_fusion"})
 	arena._consume_combat_commands()
-	assert(settings.last_cue_path.ends_with("fusion_sync.wav"), "activating fusion should play a fusion cue")
+	assert(settings.last_cue_path.ends_with("fusion_class.wav"), "activating class fusion should play its cue")
+	arena.combat_commands.append({"action": "toggle_element_fusion"})
+	arena._consume_combat_commands()
+	assert(settings.last_cue_path.ends_with("fusion_element.wav"), "activating element fusion should play its cue")
 	var fighter_id := str(arena._current_fighter().id)
 	var evolution: Dictionary = arena.evolution_catalog[str(arena._current_fighter().evolution_id)]
 	while arena.profile_store.level_for(fighter_id) < int(evolution.level):

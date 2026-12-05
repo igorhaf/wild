@@ -50,6 +50,10 @@ def main():
     element_variants = {asset.get("variant") for asset in element_assets}
     assert element_ids <= element_variants, f"Missing element sound variants: {sorted(element_ids - element_variants)}"
     assert len({asset["sha256"] for asset in element_assets}) == len(element_assets), "Elemental cue variants must have distinct audio data"
+    fusion_assets = [asset for asset in effects if asset.get("event") == "fusion" and asset.get("variant")]
+    fusion_variants = {asset.get("variant") for asset in fusion_assets}
+    assert {"class", "element"} <= fusion_variants, f"Missing distinct class/element fusion cues: {sorted({"class", "element"} - fusion_variants)}"
+    assert len({asset["sha256"] for asset in fusion_assets}) == len(fusion_assets), "Fusion cue variants must have distinct audio data"
     for asset in effects:
         for field in ("title", "event", "duration_seconds", "synthesis_kind", "source", "sha256"):
             assert asset.get(field), f"{asset['path']} missing {field}"

@@ -19,5 +19,5 @@ Fases não encerram nem substituem o Goal persistente.
 ## Snapshot de execução
 
 - GATE-14 tem 12/12 minigames funcionais com evidência individual, smokes na suíte `make test` e integração de cena. Estado `VERIFIED` no pacote `.agent/reports/gate-14-minigames-acceptance-v1.md`; snapshot `.agent/evidence/gate-progress-audit-v14.md`.
-- GATE-15 está sob auditoria: 27 efeitos, 1 tema e cama ambiente; requisito mínimo de 16 composições, buses independentes e parte da cobertura de efeitos estão pendentes. Próxima unidade: biblioteca de música original. Ver `.agent/evidence/audio-catalog-audit-v1.md`.
+- GATE-15 está sob auditoria: 16 composições em 15 categorias, buses independentes, 5 camas ambientais e 29 cues sintetizados (inclui 12 elementos e cues distintos para fusão de classe/elemento). Permanecem a integração contextual de chuva/caverna/festival, variações de defesa/esquiva, revisão auditiva de timbres/mix/emendas e auditoria formal do gate. Evidências recentes: `.agent/evidence/audio-elemental-cue-palette-v1.md` e `.agent/evidence/audio-fusion-cues-v1.md`.
 - As demais fases e gates da especificação integral permanecem ativos; executáveis e aceitação final ainda não estão concluídos.

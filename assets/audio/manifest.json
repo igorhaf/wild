@@ -1,6 +1,6 @@
 {
   "generator": "tools/generate_audio.py",
-  "generator_sha256": "85bb55ea158d8e8d2afa6e8f81c0556b9cefe01081c59ef12d012c4976902e5a",
+  "generator_sha256": "c5bea5f19aa556a671fe599e39815c4458f4daee35795f08c9667e5a8dfc9927",
   "version": "1.0",
   "date": "2026-12-04",
   "sample_rate_hz": 22050,
@@ -775,6 +775,32 @@
       "event": "fusion",
       "duration_seconds": 0.44,
       "synthesis_kind": "beating"
+    },
+    {
+      "path": "assets/audio/fusion_class.wav",
+      "role": "original synthesized fusion sound",
+      "sha256": "ece97b7c5046422451716a196cd21364a144c61434eae0aabf0d376641d5f6d4",
+      "size_bytes": 22976,
+      "source": "deterministic local synthesis; no external sample",
+      "title": "Bramblebound Calling",
+      "category": "sound_effects",
+      "event": "fusion",
+      "duration_seconds": 0.52,
+      "synthesis_kind": "beating",
+      "variant": "class"
+    },
+    {
+      "path": "assets/audio/fusion_element.wav",
+      "role": "original synthesized fusion sound",
+      "sha256": "b5897b2266c68195a7b2ebb5de8e59b125792e02d30cc9a0c3d5fa35cd51afb6",
+      "size_bytes": 22094,
+      "source": "deterministic local synthesis; no external sample",
+      "title": "Elemental Braiding",
+      "category": "sound_effects",
+      "event": "fusion",
+      "duration_seconds": 0.5,
+      "synthesis_kind": "chime",
+      "variant": "element"
     },
     {
       "path": "assets/audio/evolution_call.wav",

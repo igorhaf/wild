@@ -1779,6 +1779,25 @@
       ],
       "acceptance": "Produce a distinct original cue for every element in content/elements.json, route special-impact playback from the active element, validate complete variant coverage/provenance/hashes and distinct audio bytes, and verify the runtime selection plus full regression.",
       "evidence": ".agent/evidence/audio-elemental-cue-palette-v1.md; deterministic aggregate 204ed153fe347cfa8075e9a8905e1c5801b379fe2499b133360ceb969dbc1a53; focused smoke and make test PASS."
+    },
+    {
+      "id": "audio.fusion_cues_v1",
+      "status": "complete",
+      "depends_on": [
+        "audio.elemental_cue_palette_v1"
+      ],
+      "files": [
+        "tools/generate_audio.py",
+        "tools/validate_audio_catalog.py",
+        "assets/audio/manifest.json",
+        "assets/audio/fusion_class.wav",
+        "assets/audio/fusion_element.wav",
+        "scripts/arena.gd",
+        "tests/audio_effects_smoke.gd",
+        "ROADMAP.md"
+      ],
+      "acceptance": "Create unique class-fusion and elemental-fusion cues, select them on the corresponding arena toggle, validate variant coverage/provenance/hashes, and verify both runtime paths plus full regression.",
+      "evidence": ".agent/evidence/audio-fusion-cues-v1.md; deterministic aggregate 5f791c884a41bcae5ba3bf8c7ff0327f618ac2a2050d7b7b5738dec16054203e; smoke and make test PASS."
     }
   ]
 }

@@ -62,6 +62,8 @@ SFX_CUES = (
     {"file":"element_spirit_cast.wav", "event":"element", "variant":"spirit", "title":"Wispchorus Cast", "kind":"vocal", "duration":0.48, "frequency":392.0},
     {"file":"element_gravity_cast.wav", "event":"element", "variant":"gravity", "title":"Deeporbit Cast", "kind":"sweep_down", "duration":0.46, "frequency":118.0},
     {"file":"fusion_sync.wav", "event":"fusion", "title":"Twinseed Fusion", "kind":"beating", "duration":0.44, "notes":[349.23, 523.25, 698.46]},
+    {"file":"fusion_class.wav", "event":"fusion", "variant":"class", "title":"Bramblebound Calling", "kind":"beating", "duration":0.52, "notes":[261.63, 392.0, 523.25, 659.25]},
+    {"file":"fusion_element.wav", "event":"fusion", "variant":"element", "title":"Elemental Braiding", "kind":"chime", "duration":0.50, "notes":[349.23, 466.16, 698.46, 932.33]},
     {"file":"evolution_call.wav", "event":"evolution", "title":"Wildheart Evolution", "kind":"vocal", "duration":0.72, "frequency":147.0},
     {"file":"victory_chime.wav", "event":"victory", "title":"Grove Victory", "kind":"chime", "duration":0.72, "notes":[523.25, 659.25, 783.99]},
     {"file":"defeat_chime.wav", "event":"defeat", "title":"Gentle Setback", "kind":"chime", "duration":0.72, "notes":[440.0, 349.23, 293.66]},

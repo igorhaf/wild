@@ -1106,11 +1106,11 @@ func _consume_combat_commands() -> Array[Dictionary]:
 			"toggle_class_fusion":
 				if not tournament_active and not competitive_trial_active and not ended and player_attack_flash <= 0.0 and player_dash_animation_timer <= 0.0 and special_flash <= 0.0 and not player_guarding:
 					class_fused = not class_fused
-					_play_cue("fusion_sync.wav", -9.0)
+					_play_cue("fusion_class.wav", -9.0)
 			"toggle_element_fusion":
 				if not tournament_active and not competitive_trial_active and not ended and player_attack_flash <= 0.0 and player_dash_animation_timer <= 0.0 and special_flash <= 0.0 and not player_guarding:
 					element_fused = not element_fused
-					_play_cue("fusion_sync.wav", -9.0)
+					_play_cue("fusion_element.wav", -9.0)
 			"toggle_evolution":
 				_toggle_evolution_form()
 			"jump":

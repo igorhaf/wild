@@ -307,3 +307,9 @@ A execução AI-only de 100.224 jogos continua válida como baseline de sua pró
 - Produzi 12 cues sintetizados distintos para os elementos já definidos e liguei o cue do impacto especial ao elemento ativo da criatura. O manifesto e o validador checam cobertura integral, proveniência, integridade e dados de áudio únicos.
 - Smoke focal percorre todos os 12 roteamentos; `make test`, validadores e duas gerações determinísticas passaram. Evidência `.agent/evidence/audio-elemental-cue-palette-v1.md`; checkpoint 0076.
 - GATE-15 continua pendente: mixagem e emendas precisam de revisão auditiva, três camas ainda aguardam cenas próprias e outras variações de defesa/esquiva/fusão são trabalho restante.
+
+## Cues separados de fusão v1
+
+- A arena diferencia fusão de classes e fusão de elementos com dois cues originais, timbres próprios e seleção nos respectivos comandos. Validador exige ambas as variantes.
+- Smoke focal, geração determinística, `make test`, validadores e `git diff --check` passaram. Evidência `.agent/evidence/audio-fusion-cues-v1.md`; checkpoint 0077.
+- Snapshot do Roadmap agora reflete os 16 temas, 29 SFX e cinco camadas ambientes. GATE-15 permanece pendente de variações de defesa/esquiva, integração contextual e avaliação auditiva.

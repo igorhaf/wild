@@ -306,3 +306,9 @@ Integrados seis amuletos emprestados e quatro estratos de nível real ao vetor c
 - Criados 12 efeitos distintos, um por elemento, com parâmetros e timbres sintetizados próprios; impacto de habilidade especial escolhe o cue do elemento carregado. Manifesto registra variante e hashes.
 - Geração integral duas vezes idêntica (`204ed153fe347cfa8075e9a8905e1c5801b379fe2499b133360ceb969dbc1a53`); validador, smoke com 12 roteamentos e `make test` passaram.
 - Evidência `.agent/evidence/audio-elemental-cue-palette-v1.md`, checkpoint 0076. GATE-15 segue `IN_PROGRESS`: integração de camas sem cenas, variantes adicionais e avaliação auditiva continuam necessárias.
+
+## 2026-12-04 — Cues separados para fusões
+
+- Fusão de classes e fusão elemental agora acionam efeitos originais distintos. Catálogo: 16 faixas, 29 cues SFX e cinco beds ambientais. Snapshot do Roadmap atualizado.
+- Geração repetida com hash idêntico `5f791c884a41bcae5ba3bf8c7ff0327f618ac2a2050d7b7b5738dec16054203e`; smoke focal e `make test` passaram.
+- Evidência `.agent/evidence/audio-fusion-cues-v1.md`, checkpoint 0077. GATE-15 continua `IN_PROGRESS`: defesa/esquiva, cenas contextuais e avaliação auditiva ainda pendem.
