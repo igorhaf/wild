@@ -616,3 +616,9 @@ A execução AI-only de 100.224 jogos continua válida como baseline de sua pró
 - O modo produz resultado Player 1/2 sem gravar XP single-player. Rematch mantém o modo. Defesa frontal reduz dano e bloqueia status/aplicações especiais.
 - PASS: `team_arena_smoke`, `arena_smoke`, `combat_determinism_smoke` (replay local P1/P2 duas vezes), `class_mechanics_smoke` e `ai_only_smoke`. Captura 1280×720 inspecionada. Evidência `.agent/evidence/local-two-player-arena-v1.md`; checkpoint `.agent/checkpoints/0123-local-two-player-arena.md`.
 - Limitações: teclado físico e gamepad P2 não validados; remapeamento conflitante não coberto. `make test` integral adiado por processo Godot de balanceamento preexistente. Multiplayer online, equipes mistas e o restante da matriz de modalidades continuam em aberto. GATE-08 permanece aberto.
+
+## Equipes locais mistas P1/P2 + bots — unidade 0124
+
+- O botão local agora percorre 1v1 humano, 2v2 local (P1 + bot contra P2 + bot) e saída para arena padrão. As ações humanas continuam independentes; os dois suportes usam agentes autônomos e permanecem parte do estado determinístico.
+- `team_arena_smoke` cobriu a transição, entradas, atuação dos suportes, reset/rematch e ausência de recompensa single-player. `combat_determinism_smoke` repetiu o replay misto e comparou logs por tick/hash final. Ambos passaram. Captura OpenGL 1280×720 inspecionada.
+- Ainda não há seleção arbitrária de vagas humanas/bots nem partida online mista. `make test` integral adiado por processo Godot preexistente PID 273373. GATE-08 continua aberto. Evidência `.agent/evidence/local-mixed-player-bot-teams-v1.md`; checkpoint `.agent/checkpoints/0124-local-mixed-player-bot-teams.md`.

@@ -28,6 +28,10 @@ func _run() -> void:
 	var second_local_duel_run: Dictionary = await _run_local_duel_scenario("local_duel_second")
 	assert(first_local_duel_run.log == second_local_duel_run.log, "identical P1/P2 local duel inputs should produce identical per-tick replay hashes")
 	assert(first_local_duel_run.final_hash == second_local_duel_run.final_hash, "local duel final state should be reproducible")
+	var first_local_mixed_run: Dictionary = await _run_local_duel_scenario("local_mixed_first", true)
+	var second_local_mixed_run: Dictionary = await _run_local_duel_scenario("local_mixed_second", true)
+	assert(first_local_mixed_run.log == second_local_mixed_run.log, "identical P1/P2 plus AI-support inputs should produce identical mixed-team replay hashes")
+	assert(first_local_mixed_run.final_hash == second_local_mixed_run.final_hash, "local mixed-team final state should be reproducible")
 	var first_ffa_run: Dictionary = await _run_ffa_scenario("ffa_first")
 	var second_ffa_run: Dictionary = await _run_ffa_scenario("ffa_second")
 	assert(first_ffa_run.log == second_ffa_run.log, "identical eight-participant free-for-all simulations should produce identical hashes")
@@ -123,7 +127,7 @@ func _run_scenario(suffix: String, render_at_144_hz: bool) -> Dictionary:
 	return result
 
 
-func _run_local_duel_scenario(suffix: String) -> Dictionary:
+func _run_local_duel_scenario(suffix: String, mixed_teams: bool = false) -> Dictionary:
 	var arena = load("res://scenes/arena.tscn").instantiate()
 	var profile_path := "user://combat_determinism_%s.json" % suffix
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(profile_path))
@@ -134,6 +138,8 @@ func _run_local_duel_scenario(suffix: String) -> Dictionary:
 	arena.set_process(false)
 	arena.set_physics_process(false)
 	arena._toggle_local_duel_mode()
+	if mixed_teams:
+		arena._toggle_local_duel_mode()
 	arena.simulation_tick = 0
 	arena.command_log.clear()
 	arena.combat_commands.clear()
@@ -141,6 +147,13 @@ func _run_local_duel_scenario(suffix: String) -> Dictionary:
 	arena.player.position = Vector2(280.0, 270.0)
 	arena.rival.position = Vector2(370.0, 270.0)
 	arena.rival_facing = -1.0
+	if mixed_teams:
+		var blue_support: Dictionary = arena.player_team[1]
+		var red_support: Dictionary = arena.rival_team[1]
+		blue_support.node.position = Vector2(345.0, 245.0)
+		red_support.node.position = Vector2(305.0, 295.0)
+		blue_support.attack_cooldown = 0.0
+		red_support.attack_cooldown = 0.0
 	for tick in 90:
 		if tick == 4 or tick == 48:
 			var light_key := InputEventKey.new()

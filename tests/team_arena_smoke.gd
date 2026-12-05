@@ -497,7 +497,7 @@ func _run() -> void:
 	assert(not arena.free_for_all_mode and not arena.survival_mode and not arena.boss_challenge_mode and not arena.cooperative_boss_mode and not arena.ai_only_mode and not arena.free_training_mode and arena.all_combatants.size() == 2, "switching back should release special-mode state and restore duel mode")
 	assert(arena.ui.get_node("ArenaModeButton").text == "MODE 1v1" and arena.rival_sprite.texture.resource_path != "res://assets/bosses/crowned-rootback.png", "cycling from AI-only should restore the standard duel fighter")
 	arena.ui.get_node("LocalDuelButton").pressed.emit()
-	assert(arena.local_duel_mode and arena.arena_team_size == 1 and arena.ai_red_agent == null and arena.ui.get_node("ArenaModeButton").text == "LOCAL DUEL · 2P", "local duel should enter a dedicated human-versus-human mode")
+	assert(arena.local_duel_mode and arena.arena_team_size == 1 and arena.ai_red_agent == null and arena.ui.get_node("ArenaModeButton").text == "LOCAL 1v1 · 2P", "local duel should enter a dedicated human-versus-human mode")
 	var local_duel_start: Vector2 = arena.rival.position
 	for _tick in range(60):
 		arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move":Vector2.ZERO, "run":false, "guard":false, "rival_move":Vector2.LEFT})
@@ -565,8 +565,32 @@ func _run() -> void:
 	assert("PLAYER 1 WINS" in arena.message_label.text and int(arena.profile_store.get_progress(str(arena._current_fighter().id)).wins) == local_duel_wins_before, "local duel should show a local result without granting single-player profile progression")
 	arena._reset_match()
 	arena.ui.get_node("LocalDuelButton").pressed.emit()
+	assert(arena.local_duel_mode and arena.arena_team_size == 2 and arena.player_team.size() == 2 and arena.rival_team.size() == 2 and arena.ui.get_node("ArenaModeButton").text == "LOCAL 2v2", "local mixed mode should add one autonomous teammate to both human-controlled sides")
+	var mixed_blue_support: Dictionary = arena.player_team[1]
+	var mixed_red_support: Dictionary = arena.rival_team[1]
+	assert(mixed_blue_support.get("support_agent") != null and mixed_red_support.get("support_agent") != null, "both mixed teams should have deterministic AI support agents")
+	arena.player.position = Vector2(150.0, 270.0)
+	arena.rival.position = Vector2(500.0, 270.0)
+	mixed_blue_support.node.position = Vector2(445.0, 260.0)
+	mixed_red_support.node.position = Vector2(205.0, 280.0)
+	mixed_blue_support.attack_cooldown = 0.0
+	mixed_red_support.attack_cooldown = 0.0
+	var p1_position_before_mixed_tick: Vector2 = arena.player.position
+	var p2_position_before_mixed_tick: Vector2 = arena.rival.position
+	for _tick in 60:
+		arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move":Vector2.RIGHT, "run":false, "guard":false, "rival_move":Vector2.LEFT})
+	assert(arena.player.position.x > p1_position_before_mixed_tick.x and arena.rival.position.x < p2_position_before_mixed_tick.x, "P1/P2 primary controls should remain independent in local mixed teams")
+	assert(float(mixed_blue_support.attack_cooldown) > 0.0 or float(mixed_blue_support.attack_windup) > 0.0 or arena.rival_hp < float(arena.rival_team[0].max_hp), "blue AI teammate should autonomously engage the red side")
+	assert(float(mixed_red_support.attack_cooldown) > 0.0 or float(mixed_red_support.attack_windup) > 0.0 or arena.player_hp < float(arena.player_team[0].max_hp), "red AI teammate should autonomously engage the blue side")
+	var mixed_team_wins_before: int = int(arena.profile_store.get_progress(str(arena._current_fighter().id)).wins)
+	arena._finish_match(true)
+	assert("PLAYER 1 WINS" in arena.message_label.text and int(arena.profile_store.get_progress(str(arena._current_fighter().id)).wins) == mixed_team_wins_before, "local mixed-team results should not grant single-player profile progression")
+	var mixed_hash_before_reset: String = arena._simulation_state_hash()
+	arena._reset_match()
+	assert(arena.local_duel_mode and arena.arena_team_size == 2 and arena.player_team.size() == 2 and arena.rival_team.size() == 2 and arena._simulation_state_hash() != mixed_hash_before_reset, "mixed-team rematch should preserve the mode and reset both AI supports")
+	arena.ui.get_node("LocalDuelButton").pressed.emit()
 	assert(not arena.local_duel_mode and not arena.ui.get_node("ArenaRulesetOption").disabled, "local duel exit should restore standard arena controls")
-	print("team_arena_smoke: PASS (1v1–4v4, FFA, survival, boss/co-op, AI-only, local P1/P2 duel and 2v2 AI)")
+	print("team_arena_smoke: PASS (1v1–4v4, FFA, survival, boss/co-op, AI-only, local P1/P2 duel and mixed 2v2)")
 	arena.ambience_player.stop()
 	arena.impact_player.stop()
 	arena.queue_free()

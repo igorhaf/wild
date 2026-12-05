@@ -185,3 +185,14 @@ Preservar o arquivo preexistente `goal` e o manifesto mutável do laboratório; 
 - `arena.local_two_player_duel_v1` concluída: duelo local P1/P2 acessível na arena, com movimento/combate/defesa separados, estado e comandos P2 no replay/hash, sem XP single-player. Smokes de equipe, arena, determinismo, classes e AI-only passaram; captura real 1280×720 revisada.
 - Limites: teclado P2/gamepad não validados em hardware, remapeamento conflitante não coberto. Multiplayer online e times mistos permanecem ausentes; GATE-08 continua aberto. `make test` integral ainda aguarda encerramento do processo de balanceamento Godot preexistente.
 - Próxima ação: avançar `arena.multifighter_modes` contra a lista completa da seção 14, sem tratar esta fatia local como gate aprovado.
+
+## Retomada — unidade 0124
+
+- Em andamento: `arena.local_mixed_player_bot_teams_v1`. A seção 14 ainda exige equipes mistas; a próxima fatia estende o fluxo P1/P2 para 2v2 com um suporte AI em cada lado, mantendo o modo 1v1 acessível.
+- Critérios: entradas primárias separadas, atuação dos dois suportes, transição/rematch, replay determinístico, sem recompensa single-player e captura OpenGL inspecionada. Online e a matriz integral permanecem abertos.
+
+## Retomada — unidade 0124 concluída
+
+- `arena.local_mixed_player_bot_teams_v1`: transição local 1v1 → 2v2 P1/P2 + suportes AI → saída padrão. Smokes de equipe e replay passaram; captura 1280×720 inspecionada.
+- Limites: slots primários apenas para humanos, sem configuração arbitrária de vagas, validação hardware P2 ou partida online. `make test` integral aguarda PID preexistente 273373; GATE-08 aberto.
+- Próxima tarefa: continuar `arena.multifighter_modes` com a próxima modalidade em falta segundo a seção 14 de `PROJECT_SPEC.md`.

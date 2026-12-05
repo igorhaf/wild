@@ -2636,7 +2636,7 @@ func _cycle_arena_team_size(button: Button) -> void:
 
 func _arena_mode_label() -> String:
 	if local_duel_mode:
-		return "LOCAL DUEL · 2P"
+		return "LOCAL 1v1 · 2P" if arena_team_size == 1 else "LOCAL 2v2"
 	if casual_arena_mode:
 		return "ARENA CASUAL"
 	if free_arena_mode:
@@ -2659,13 +2659,16 @@ func _arena_mode_label() -> String:
 func _toggle_local_duel_mode() -> void:
 	if tournament_active or competitive_trial_active or casual_arena_mode or free_arena_mode or survival_minigame_mode:
 		return
-	if local_duel_mode:
-		local_duel_mode = false
-		_set_arena_team_size(1)
-		_reset_match()
-	else:
+	if not local_duel_mode:
 		_set_arena_team_size(1)
 		local_duel_mode = true
+	elif arena_team_size == 1:
+		_set_arena_team_size(2)
+		local_duel_mode = true
+	else:
+		local_duel_mode = false
+		_set_arena_team_size(1)
+	if local_duel_mode:
 		ai_red_agent = null
 		ai_blue_agent = null
 		_reset_match()
@@ -2673,7 +2676,7 @@ func _toggle_local_duel_mode() -> void:
 		rival.position = Vector2(435.0, 270.0)
 		rival_facing = -1.0
 	if is_instance_valid(local_duel_button_ref):
-		local_duel_button_ref.text = "EXIT P2" if local_duel_mode else "LOCAL 2P"
+		local_duel_button_ref.text = "LOCAL 2v2" if local_duel_mode and arena_team_size == 1 else "EXIT LOCAL" if local_duel_mode else "LOCAL 2P"
 	if is_instance_valid(arena_mode_button_ref):
 		arena_mode_button_ref.text = _arena_mode_label()
 	if is_instance_valid(arena_ruleset_option):
