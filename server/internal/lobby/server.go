@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"crypto/rand"
+	"encoding/binary"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
@@ -16,6 +17,7 @@ import (
 	"time"
 
 	"anima-wilds/server/internal/protocol"
+	"anima-wilds/server/internal/simulation/cooperative"
 	"github.com/coder/websocket"
 )
 
@@ -25,6 +27,7 @@ const (
 	maxRoomMembers = 8
 	readTimeout    = 30 * time.Second
 	writeTimeout   = 5 * time.Second
+	snapshotEvery  = 6
 )
 
 var clientIDPattern = regexp.MustCompile(`^[a-zA-Z0-9_-]{1,32}$`)
@@ -47,20 +50,63 @@ type wireError struct {
 	Message string `json:"message"`
 }
 
+type startRequest struct{}
+
 type room struct {
 	members map[string]struct{}
+	order   []string
+	host    string
+	game    *cooperative.Game
 }
 
-// Server owns only local, volatile lobby state. It has no progression authority or persistence.
+type clientSession struct {
+	id            string
+	clientID      string
+	roomID        string
+	conn          *websocket.Conn
+	writeMu       sync.Mutex
+	writeSequence uint32
+}
+
+func (c *clientSession) write(version, kind byte, payload []byte) error {
+	c.writeMu.Lock()
+	defer c.writeMu.Unlock()
+	frame, err := (protocol.Frame{Version: version, Kind: kind, Sequence: c.writeSequence, Payload: payload}).MarshalBinary()
+	if err != nil {
+		return err
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), writeTimeout)
+	defer cancel()
+	if err := c.conn.Write(ctx, websocket.MessageBinary, frame); err != nil {
+		return err
+	}
+	c.writeSequence++
+	return nil
+}
+
+type delivery struct {
+	client  *clientSession
+	version byte
+	kind    byte
+	payload []byte
+}
+
+// Server owns volatile lobby and cooperative match state; it grants no profile rewards.
 type Server struct {
 	mu          sync.Mutex
 	rooms       map[string]*room
+	sessions    map[string]*clientSession
 	nextRoom    uint64
 	connections int
 }
 
-func NewHandler() http.Handler {
-	s := &Server{rooms: make(map[string]*room)}
+func NewServer() *Server {
+	return &Server{rooms: make(map[string]*room), sessions: make(map[string]*clientSession)}
+}
+
+func NewHandler() http.Handler { return NewServer().Handler() }
+
+func (s *Server) Handler() http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
@@ -82,6 +128,47 @@ func Listen(address string) (net.Listener, error) {
 		return nil, fmt.Errorf("lobby must bind to a loopback IP address")
 	}
 	return listener, nil
+}
+
+func (s *Server) RunTicks(ctx context.Context) {
+	ticker := time.NewTicker(time.Second / cooperative.TickRate)
+	defer ticker.Stop()
+	for {
+		select {
+		case <-ctx.Done():
+			return
+		case <-ticker.C:
+			s.TickOnce()
+		}
+	}
+}
+
+func (s *Server) TickOnce() {
+	s.mu.Lock()
+	var deliveries []delivery
+	for _, currentRoom := range s.rooms {
+		if currentRoom.game == nil || currentRoom.game.Status() != "running" {
+			continue
+		}
+		snapshot, result := currentRoom.game.Step()
+		if snapshot.Tick%snapshotEvery != 0 && result == nil {
+			continue
+		}
+		snapshotPayload, _ := json.Marshal(snapshot)
+		for _, sessionID := range currentRoom.order {
+			client := s.sessions[sessionID]
+			if client == nil {
+				continue
+			}
+			deliveries = append(deliveries, delivery{client: client, version: protocol.Version2, kind: 10, payload: snapshotPayload})
+			if result != nil {
+				resultPayload, _ := json.Marshal(result)
+				deliveries = append(deliveries, delivery{client: client, version: protocol.Version2, kind: 11, payload: resultPayload})
+			}
+		}
+	}
+	s.mu.Unlock()
+	s.deliver(deliveries)
 }
 
 func (s *Server) handleWebSocket(w http.ResponseWriter, r *http.Request) {
@@ -110,32 +197,35 @@ func (s *Server) handleWebSocket(w http.ResponseWriter, r *http.Request) {
 
 func (s *Server) serveConnection(conn *websocket.Conn) {
 	ctx, cancel := context.WithTimeout(context.Background(), readTimeout)
-	defer cancel()
 	messageType, data, err := conn.Read(ctx)
+	cancel()
 	if err != nil || messageType != websocket.MessageBinary {
 		return
 	}
 	frame, err := protocol.Parse(data)
-	if err != nil || frame.Kind != 1 || frame.Sequence != 1 {
+	if err != nil || frame.Version != protocol.Version || frame.Kind != 1 || frame.Sequence != 1 {
 		return
 	}
 	var request hello
 	if err := decodePayload(frame.Payload, &request); err != nil || !clientIDPattern.MatchString(request.ClientID) || len(request.Nonce) < 16 || len(request.Nonce) > 64 {
-		s.writeError(conn, 1, "invalid_hello", "hello fields are invalid")
+		s.writeRawError(conn, protocol.Version, 1, "invalid_hello", "hello fields are invalid")
 		return
 	}
 	sessionID, err := randomID()
 	if err != nil {
 		return
 	}
-	defer s.leaveSession(sessionID)
+	client := &clientSession{id: sessionID, clientID: request.ClientID, conn: conn, writeSequence: 1}
+	s.mu.Lock()
+	s.sessions[sessionID] = client
+	s.mu.Unlock()
+	defer s.removeSession(client)
 	ack, err := json.Marshal(map[string]any{"client_id": request.ClientID, "nonce": request.Nonce, "session_id": sessionID, "server_version": protocol.Version})
-	if err != nil || s.writeFrame(conn, protocol.Frame{Version: protocol.Version, Kind: 2, Sequence: 1, Payload: ack}) != nil {
+	if err != nil || client.write(protocol.Version, 2, ack) != nil {
 		return
 	}
 
 	expectedSequence := uint32(2)
-	responseSequence := uint32(2)
 	for {
 		readCtx, readCancel := context.WithTimeout(context.Background(), readTimeout)
 		messageType, data, err = conn.Read(readCtx)
@@ -148,108 +238,238 @@ func (s *Server) serveConnection(conn *websocket.Conn) {
 			return
 		}
 		expectedSequence++
-		var response protocol.Frame
-		switch frame.Kind {
-		case 3:
-			if err := decodePayload(frame.Payload, &struct{}{}); err != nil {
-				s.writeError(conn, responseSequence, "invalid_message", "create room payload must be an empty object")
-				responseSequence++
-				continue
-			}
-			roomID, createErr := s.createRoom(sessionID)
-			if createErr != nil {
-				s.writeError(conn, responseSequence, "room_limit", createErr.Error())
-				responseSequence++
-				continue
-			}
-			payload, _ := json.Marshal(map[string]any{"room_id": roomID, "host": true, "member_count": 1})
-			response = protocol.Frame{Version: protocol.Version, Kind: 5, Sequence: responseSequence, Payload: payload}
-		case 4:
-			var join roomRequest
-			if err := decodePayload(frame.Payload, &join); err != nil || join.RoomID == "" {
-				s.writeError(conn, responseSequence, "invalid_message", "join room requires room_id")
-				responseSequence++
-				continue
-			}
-			memberCount, joinErr := s.joinRoom(join.RoomID, sessionID)
-			if joinErr != nil {
-				s.writeError(conn, responseSequence, "join_failed", joinErr.Error())
-				responseSequence++
-				continue
-			}
-			payload, _ := json.Marshal(map[string]any{"room_id": join.RoomID, "host": false, "member_count": memberCount})
-			response = protocol.Frame{Version: protocol.Version, Kind: 5, Sequence: responseSequence, Payload: payload}
-		case 7:
-			var ping pingRequest
-			if err := decodePayload(frame.Payload, &ping); err != nil || len(ping.Nonce) < 1 || len(ping.Nonce) > 64 {
-				s.writeError(conn, responseSequence, "invalid_ping", "ping nonce is invalid")
-				responseSequence++
-				continue
-			}
-			payload, _ := json.Marshal(ping)
-			response = protocol.Frame{Version: protocol.Version, Kind: 7, Sequence: responseSequence, Payload: payload}
-		default:
-			s.writeError(conn, responseSequence, "unsupported_operation", "message is not supported by the local lobby")
-			responseSequence++
-			continue
-		}
-		if s.writeFrame(conn, response) != nil {
-			return
-		}
-		responseSequence++
+		s.handleMessage(client, frame)
 	}
 }
 
-func (s *Server) createRoom(sessionID string) (string, error) {
+func (s *Server) handleMessage(client *clientSession, frame protocol.Frame) {
+	if frame.Version == protocol.Version {
+		s.handleLobbyMessage(client, frame)
+		return
+	}
+	if frame.Version == protocol.Version2 {
+		s.handleGameMessage(client, frame)
+		return
+	}
+	s.writeError(client, frame.Version, "unsupported_version", "protocol version is not supported")
+}
+
+func (s *Server) handleLobbyMessage(client *clientSession, frame protocol.Frame) {
+	switch frame.Kind {
+	case 3:
+		if err := decodePayload(frame.Payload, &struct{}{}); err != nil {
+			s.writeError(client, protocol.Version, "invalid_message", "create room payload must be an empty object")
+			return
+		}
+		roomID, createErr := s.createRoom(client)
+		if createErr != nil {
+			s.writeError(client, protocol.Version, "room_limit", createErr.Error())
+			return
+		}
+		payload, _ := json.Marshal(map[string]any{"room_id": roomID, "host": true, "member_count": 1})
+		_ = client.write(protocol.Version, 5, payload)
+	case 4:
+		var join roomRequest
+		if err := decodePayload(frame.Payload, &join); err != nil || join.RoomID == "" {
+			s.writeError(client, protocol.Version, "invalid_message", "join room requires room_id")
+			return
+		}
+		memberCount, joinErr := s.joinRoom(join.RoomID, client)
+		if joinErr != nil {
+			s.writeError(client, protocol.Version, "join_failed", joinErr.Error())
+			return
+		}
+		payload, _ := json.Marshal(map[string]any{"room_id": join.RoomID, "host": false, "member_count": memberCount})
+		_ = client.write(protocol.Version, 5, payload)
+	case 7:
+		var ping pingRequest
+		if err := decodePayload(frame.Payload, &ping); err != nil || len(ping.Nonce) < 1 || len(ping.Nonce) > 64 {
+			s.writeError(client, protocol.Version, "invalid_ping", "ping nonce is invalid")
+			return
+		}
+		payload, _ := json.Marshal(ping)
+		_ = client.write(protocol.Version, 7, payload)
+	default:
+		s.writeError(client, protocol.Version, "unsupported_operation", "message is not supported by the lobby")
+	}
+}
+
+func (s *Server) handleGameMessage(client *clientSession, frame protocol.Frame) {
+	switch frame.Kind {
+	case 8:
+		if err := decodePayload(frame.Payload, &startRequest{}); err != nil {
+			s.writeError(client, protocol.Version2, "invalid_start", "start payload must be an empty object")
+			return
+		}
+		deliveries, err := s.startGame(client)
+		if err != nil {
+			s.writeError(client, protocol.Version2, "start_rejected", err.Error())
+			return
+		}
+		s.deliver(deliveries)
+	case 9:
+		var input cooperative.Input
+		if err := decodePayload(frame.Payload, &input); err != nil {
+			s.writeError(client, protocol.Version2, "invalid_input", "input schema is invalid")
+			return
+		}
+		if err := s.queueGameInput(client, input); err != nil {
+			s.writeError(client, protocol.Version2, "input_rejected", err.Error())
+		}
+	default:
+		s.writeError(client, protocol.Version2, "unsupported_operation", "message is not supported by the match server")
+	}
+}
+
+func (s *Server) createRoom(client *clientSession) (string, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	if client.roomID != "" {
+		return "", errors.New("client already belongs to a room")
+	}
 	if len(s.rooms) >= maxRooms {
 		return "", errors.New("room limit reached")
 	}
 	s.nextRoom++
 	roomID := fmt.Sprintf("room-%06d", s.nextRoom)
-	s.rooms[roomID] = &room{members: map[string]struct{}{sessionID: {}}}
+	s.rooms[roomID] = &room{members: map[string]struct{}{client.id: {}}, order: []string{client.id}, host: client.id}
+	client.roomID = roomID
 	return roomID, nil
 }
 
-func (s *Server) joinRoom(roomID, sessionID string) (int, error) {
+func (s *Server) joinRoom(roomID string, client *clientSession) (int, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	if client.roomID != "" {
+		return 0, errors.New("client already belongs to a room")
+	}
 	r, ok := s.rooms[roomID]
 	if !ok {
 		return 0, errors.New("room does not exist")
 	}
-	if _, exists := r.members[sessionID]; !exists && len(r.members) >= maxRoomMembers {
-		return 0, errors.New("room is full")
+	if r.game != nil {
+		return 0, errors.New("room match already started")
 	}
-	r.members[sessionID] = struct{}{}
+	if len(r.members) >= 2 {
+		return 0, errors.New("cooperative room requires exactly two players")
+	}
+	r.members[client.id] = struct{}{}
+	r.order = append(r.order, client.id)
+	client.roomID = roomID
 	return len(r.members), nil
 }
 
-func (s *Server) leaveSession(sessionID string) {
+func (s *Server) startGame(client *clientSession) ([]delivery, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	for roomID, r := range s.rooms {
-		delete(r.members, sessionID)
-		if len(r.members) == 0 {
-			delete(s.rooms, roomID)
+	r := s.rooms[client.roomID]
+	if r == nil || r.host != client.id || len(r.order) != 2 || r.game != nil {
+		return nil, errors.New("only the host can start a full, idle two-player room")
+	}
+	seed, err := randomSeed()
+	if err != nil {
+		return nil, err
+	}
+	game, err := cooperative.NewGame(seed, [2]string{r.order[0], r.order[1]})
+	if err != nil {
+		return nil, err
+	}
+	r.game = game
+	var deliveries []delivery
+	snapshot := game.Snapshot()
+	for slot, sessionID := range r.order {
+		if participant := s.sessions[sessionID]; participant != nil {
+			payload, err := json.Marshal(map[string]any{"rules_version": cooperative.RulesVersion, "player_slot": slot, "snapshot": snapshot})
+			if err != nil {
+				return nil, err
+			}
+			deliveries = append(deliveries, delivery{client: participant, version: protocol.Version2, kind: 8, payload: payload})
 		}
 	}
+	return deliveries, nil
 }
 
-func (s *Server) writeError(conn *websocket.Conn, sequence uint32, code, message string) {
-	payload, _ := json.Marshal(wireError{Code: code, Message: message})
-	_ = s.writeFrame(conn, protocol.Frame{Version: protocol.Version, Kind: 6, Sequence: sequence, Payload: payload})
-}
-
-func (s *Server) writeFrame(conn *websocket.Conn, frame protocol.Frame) error {
-	data, err := frame.MarshalBinary()
-	if err != nil {
-		return err
+func (s *Server) queueGameInput(client *clientSession, input cooperative.Input) error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	r := s.rooms[client.roomID]
+	if r == nil || r.game == nil {
+		return errors.New("client has no active cooperative match")
 	}
-	ctx, cancel := context.WithTimeout(context.Background(), writeTimeout)
-	defer cancel()
-	return conn.Write(ctx, websocket.MessageBinary, data)
+	return r.game.QueueInput(client.id, input)
+}
+
+func (s *Server) removeSession(client *clientSession) {
+	s.mu.Lock()
+	delete(s.sessions, client.id)
+	r := s.rooms[client.roomID]
+	if r == nil {
+		s.mu.Unlock()
+		return
+	}
+	delete(r.members, client.id)
+	for index, sessionID := range r.order {
+		if sessionID == client.id {
+			r.order = append(r.order[:index], r.order[index+1:]...)
+			break
+		}
+	}
+	if r.game != nil && r.game.Status() == "running" {
+		r.game.Abort()
+	}
+	var deliveries []delivery
+	if r.game != nil {
+		if result := r.game.Result(); result != nil {
+			payload, _ := json.Marshal(result)
+			for _, sessionID := range r.order {
+				if participant := s.sessions[sessionID]; participant != nil {
+					deliveries = append(deliveries, delivery{client: participant, version: protocol.Version2, kind: 11, payload: payload})
+				}
+			}
+		}
+	}
+	if len(r.members) == 0 {
+		delete(s.rooms, client.roomID)
+	}
+	s.mu.Unlock()
+	s.deliver(deliveries)
+}
+
+func (s *Server) writeError(client *clientSession, version byte, code, message string) {
+	payload, _ := json.Marshal(wireError{Code: code, Message: message})
+	_ = client.write(version, 6, payload)
+}
+
+func (s *Server) writeRawError(conn *websocket.Conn, version byte, sequence uint32, code, message string) {
+	payload, _ := json.Marshal(wireError{Code: code, Message: message})
+	data, err := (protocol.Frame{Version: version, Kind: 6, Sequence: sequence, Payload: payload}).MarshalBinary()
+	if err == nil {
+		ctx, cancel := context.WithTimeout(context.Background(), writeTimeout)
+		defer cancel()
+		_ = conn.Write(ctx, websocket.MessageBinary, data)
+	}
+}
+
+func (s *Server) deliver(deliveries []delivery) {
+	for _, item := range deliveries {
+		_ = item.client.write(item.version, item.kind, item.payload)
+	}
+}
+
+func randomID() (string, error) {
+	bytes := make([]byte, 16)
+	if _, err := rand.Read(bytes); err != nil {
+		return "", err
+	}
+	return hex.EncodeToString(bytes), nil
+}
+
+func randomSeed() (uint64, error) {
+	var bytes [8]byte
+	if _, err := rand.Read(bytes[:]); err != nil {
+		return 0, err
+	}
+	return binary.BigEndian.Uint64(bytes[:]), nil
 }
 
 func decodePayload(data []byte, target any) error {
@@ -263,12 +483,4 @@ func decodePayload(data []byte, target any) error {
 		return errors.New("payload must contain exactly one JSON value")
 	}
 	return nil
-}
-
-func randomID() (string, error) {
-	bytes := make([]byte, 16)
-	if _, err := rand.Read(bytes); err != nil {
-		return "", err
-	}
-	return hex.EncodeToString(bytes), nil
 }

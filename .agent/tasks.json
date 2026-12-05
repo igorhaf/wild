@@ -2225,19 +2225,55 @@
     },
     {
       "id": "network.authoritative_coop_slice_v1",
-      "status": "pending",
+      "status": "complete",
       "depends_on": [
         "network.local_lobby_server_v1"
       ],
       "files": [
         "NETWORK_SPEC.md",
+        "DECISIONS.md",
+        "server/internal/protocol",
         "server/internal/simulation/cooperative",
-        "server/internal/lobby/server.go",
+        "server/internal/lobby",
+        "server/cmd/lobby/main.go",
+        "scripts/network_protocol.gd",
         "scripts/network_client.gd",
-        "tests/network_authoritative_coop_smoke.gd",
+        "scenes/network_coop_lab.tscn",
+        "scripts/network_coop_lab.gd",
+        "tests/network_protocol_smoke.gd",
+        "tests/network_lobby_smoke.gd",
+        "tests/network_coop_lab_smoke.gd",
         "Makefile"
       ],
-      "acceptance": "Define versioned, validated Start/Input/Snapshot/Result messages and implement a minimal two-animal cooperative objective in the Go server at a fixed 60 Hz tick with seeded deterministic state, session-bound command ownership, input/sequence validation, snapshots and replay hashes. Extend Godot to send local player inputs and display authoritative results; cover two-client end-to-end, invalid/duplicate commands and deterministic replays. Do not grant profile rewards or claim the complete cooperative minigame/network gate."
+      "acceptance": "Define versioned, validated Start/Input/Snapshot/Result messages and implement a minimal two-animal cooperative objective in the Go server at a fixed 60 Hz tick with seeded deterministic state, session-bound command ownership, input/sequence validation, snapshots and replay hashes. Extend Godot to send local player inputs and display authoritative results; cover two-client end-to-end, invalid/duplicate commands and deterministic replays. Do not grant profile rewards or claim the complete cooperative minigame/network gate.",
+      "evidence": [
+        ".agent/evidence/network-authoritative-coop-v1.md",
+        ".agent/checkpoints/0099-authoritative-coop.md",
+        ".agent/logs/network-lobby-smoke.log",
+        ".agent/logs/network-coop-lab-smoke.log"
+      ],
+      "verification": "PASS: make test GO=/home/meada/.local/share/anima-wilds/toolchains/go1.27.4/bin/go; cd server && /home/meada/.local/share/anima-wilds/toolchains/go1.27.4/bin/go test -race -count=1 ./..."
+    },
+    {
+      "id": "network.coop_lab_menu_and_packaged_server_v1",
+      "status": "pending",
+      "depends_on": [
+        "network.authoritative_coop_slice_v1",
+        "phase1.main_menu_entry_v1"
+      ],
+      "files": [
+        "scripts/main_menu.gd",
+        "scenes/main_menu.tscn",
+        "scripts/network_client.gd",
+        "server/cmd/lobby",
+        "Makefile",
+        "project.godot"
+      ],
+      "acceptance": "Expose the local cooperative development slice through a real menu route, provide a project-controlled local Go server lifecycle (start, health/readiness, error reporting and clean stop), and build/package a platform-specific server binary so players do not need Go installed. Validate the launch path, lobby/game roundtrip, return navigation and cleanup. Keep the server loopback-only; do not mark GATE-07 or remote multiplayer complete.",
+      "evidence": [
+        ".agent/evidence/network-coop-lab-menu-packaging-v1.md",
+        ".agent/checkpoints/0100-coop-lab-menu-packaging.md"
+      ]
     }
   ]
 }

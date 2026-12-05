@@ -21,14 +21,16 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
+	gameServer := lobby.NewServer()
 	server := &http.Server{
-		Handler:           lobby.NewHandler(),
+		Handler:           gameServer.Handler(),
 		ReadHeaderTimeout: 5 * time.Second,
 		IdleTimeout:       30 * time.Second,
 		MaxHeaderBytes:    4096,
 	}
 	stopCtx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
+	go gameServer.RunTicks(stopCtx)
 	go func() {
 		<-stopCtx.Done()
 		shutdownCtx, cancel := context.WithTimeout(context.Background(), 3*time.Second)

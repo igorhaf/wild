@@ -62,3 +62,12 @@ Para o trial local, um amuleto selecionável e a faixa de nível da criatura sel
 - Fixada `github.com/coder/websocket v1.8.15`. Sua API contextual e binária facilita impor limites/timeout no protótipo [documentação oficial do projeto](https://github.com/coder/websocket). A Godot `WebSocketPeer` permite mensagem binária por `send(..., WRITE_MODE_BINARY)` e exige polling recorrente [documentação estável Godot](https://docs.godotengine.org/en/stable/classes/class_websocketpeer.html).
 - O smoke Godot usa dois clientes reais de loopback e verifica criação/junção e Ping/Pong. Testes Go verificam replay/ordem, campos inválidos, sala ausente, limite de conexão e bind público rejeitado; `go test -race` e `make test` passaram.
 - Estado continua experimental e sem acesso remoto. Sem autenticação, TLS, rate limit por IP/sessão, matchmaking, descoberta, autoridade de combate, integração de partida ou reconexão. Não aprova o GATE-07.
+
+## ADR-002 — recorte cooperativo autoritativo local
+
+- Data: 2026-12-05.
+- Estado: aceito como experimento local verificável; não aprovado para produção ou para GATE-07.
+- Contexto: as seções 36, 37 e 41 exigem que clientes não decidam resultados e pedem testes de protocolo/replay antes da autoridade dos modos completos. A ADR-001 deixou deliberadamente o protocolo sem gameplay.
+- Decisão: ampliar o envelope para `AW` v2, sem mudar cabeçalho nem kinds v1, com Start/Input/Snapshot/Result tipados. Validar slot pela sessão WebSocket, sequência da conexão, ID monotônico do comando, ação e cadência. Rodar apenas a expedição `coop-seed-grove-v1` a 60 Hz no servidor Go; enviar snapshots a 10 Hz e registrar inputs suficientes para reconstruir hash final.
+- Restrições: partida de exatamente dois participantes, seed aleatória por servidor e PRNG explícito para estado determinístico, loopback-only, sem persistência/recompensa e com aborto em desconexão. A cena 2D é ferramenta isolada. A escolha de WebSocket ainda não foi medida para arena e não implica adequação ao combate.
+- Evidência: `.agent/evidence/network-authoritative-coop-v1.md`; `go test -race`, dois clientes Godot e suíte integral passaram. Próximo: ciclo de vida de servidor local empacotado e rota real no menu; depois resolver os requisitos remotos de segurança/serviço, autoridade dos modos completos, medição e compatibilidade das plataformas.

@@ -2,10 +2,13 @@ GODOT ?= godot
 PYTHON ?= python3
 GO ?= go
 
-.PHONY: run import test network-protocol-smoke network-lobby-smoke capture-rpg-battle-ui benchmark-rpg-balance benchmark-mirror benchmark-styles benchmark-combat-smoke benchmark-combat-100k analyze-competitive-sources trace-team-target regenerate-art regenerate-audio regenerate-evolution-art regenerate-background regenerate-content verify-assets verify-audio-runtime
+.PHONY: run run-network-coop-lab import test network-protocol-smoke network-lobby-smoke network-coop-lab-smoke capture-rpg-battle-ui benchmark-rpg-balance benchmark-mirror benchmark-styles benchmark-combat-smoke benchmark-combat-100k analyze-competitive-sources trace-team-target regenerate-art regenerate-audio regenerate-evolution-art regenerate-background regenerate-content verify-assets verify-audio-runtime
 
 run:
 	$(GODOT) --path .
+
+run-network-coop-lab:
+	$(GODOT) --path . res://scenes/network_coop_lab.tscn
 
 capture-rpg-battle-ui:
 	xvfb-run -a $(GODOT) --path . --script res://tools/capture_rpg_battle_ui.gd
@@ -17,6 +20,7 @@ test: import
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/network-protocol-smoke.log --headless --path . --script res://tests/network_protocol_smoke.gd
 	cd server && $(GO) test ./...
 	GO_BIN="$(GO)" bash tools/run_network_lobby_smoke.sh
+	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/network-coop-lab-smoke.log --headless --path . --script res://tests/network_coop_lab_smoke.gd
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/arena-smoke.log --headless --path . --script res://tests/arena_smoke.gd
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/combat-determinism-smoke.log --headless --path . --script res://tests/combat_determinism_smoke.gd
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/impact-state-smoke.log --headless --path . --script res://tests/impact_state_smoke.gd
@@ -66,6 +70,9 @@ network-protocol-smoke:
 network-lobby-smoke:
 	cd server && $(GO) test ./...
 	GO_BIN="$(GO)" bash tools/run_network_lobby_smoke.sh
+
+network-coop-lab-smoke:
+	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/network-coop-lab-smoke.log --headless --path . --script res://tests/network_coop_lab_smoke.gd
 
 benchmark-mirror: import
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/ai-mirror-matrix.log --headless --path . --script res://tools/run_ai_mirror_matrix.gd

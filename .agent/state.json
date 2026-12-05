@@ -6,7 +6,7 @@
   "spec_sha256": "9735540430b82d34cca8588da594d162914739f03b1c25d7393812a7bfa331b6",
   "overall_status": "in_progress",
   "phase": 9,
-  "current_task": "network.authoritative_coop_slice_v1",
+  "current_task": "network.coop_lab_menu_and_packaged_server_v1",
   "completed_tasks": [
     "specification.persisted",
     "native_goal.activated",
@@ -121,7 +121,8 @@
     "phase1.combat_lab_menu_entry_v1",
     "phase1.local_multiplayer_entry_v1",
     "network.protocol_contract_v1",
-    "network.local_lobby_server_v1"
+    "network.local_lobby_server_v1",
+    "network.authoritative_coop_slice_v1"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -133,15 +134,15 @@
     "equipment.pve_inventory_economy_v1",
     "audio.full_catalog_v1",
     "phase1.main_menu_full_access",
-    "network.authoritative_coop_slice_v1"
+    "network.coop_lab_menu_and_packaged_server_v1"
   ],
   "dependencies": [
     "Godot 4.6.1 stable runtime",
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0098-network-local-lobby.md",
-  "next_action": "Define a small authoritative two-animal cooperative game protocol, fixed-tick Go simulation, snapshot/replay contract, and Godot end-to-end smoke; keep the server local-only.",
+  "last_checkpoint": "0099-authoritative-coop.md",
+  "next_action": "Expose the local co-op slice through the menu and implement a managed, packaged Go server lifecycle with readiness, clean stop, and no Go installation requirement; keep loopback-only and continue all remaining specification gates.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -405,7 +406,9 @@
     "benchmark-rpg-balance v3 twice: 3,936 complete matches, per-species/team-size/environment/slot strata, identical SHA-256 aaa419e452bda40e46628e0018402c1b50129da5ee8bc3388d69fc0c872f4fcd",
     "make test after RPG fighter-profile versioning and balance-report stratification: exit code 0",
     "2026-12-05: Go 1.27.4 official Linux/amd64 SHA-256 verified; protocol Go/Godot golden-vector smokes PASS; full make test PASS on rerun (first audio-effects smoke emitted a transient ObjectDB/resource cleanup error).",
-    "2026-12-05: Go lobby `go test -race -count=1 ./...` PASS; two-client Godot/Go binary WebSocket lobby smoke PASS; full `make test` PASS after deterministic audio smoke teardown cleanup."
+    "2026-12-05: Go lobby `go test -race -count=1 ./...` PASS; two-client Godot/Go binary WebSocket lobby smoke PASS; full `make test` PASS after deterministic audio smoke teardown cleanup.",
+    "make test GO=/home/meada/.local/share/anima-wilds/toolchains/go1.27.4/bin/go — PASS 2026-12-05; two-client authoritative co-op E2E hash 5aebbd50d4a32aaf589e99a72f0f3789e59f15e119f0f3bb021697f454e8c70f",
+    "cd server && /home/meada/.local/share/anima-wilds/toolchains/go1.27.4/bin/go test -race -count=1 ./... — PASS 2026-12-05"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",

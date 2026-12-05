@@ -39,7 +39,7 @@ func TestRejectMalformedUnsupportedOversizedAndInvalidSequence(t *testing.T) {
 		{"short", valid[:9], ErrMalformed},
 		{"magic", append([]byte{0, 0}, valid[2:]...), ErrMalformed},
 		{"trailing", append(append([]byte{}, valid...), 0), ErrMalformed},
-		{"unsupported version", append([]byte{0x41, 0x57, 2}, valid[3:]...), ErrUnsupportedVer},
+		{"unsupported version", append([]byte{0x41, 0x57, 3}, valid[3:]...), ErrUnsupportedVer},
 		{"invalid kind", append(append([]byte{}, valid[:3]...), append([]byte{0}, valid[4:]...)...), ErrInvalidKind},
 		{"zero sequence", append(append([]byte{}, valid[:4]...), append([]byte{0, 0, 0, 0}, valid[8:]...)...), ErrInvalidSequence},
 		{"oversized", append(append([]byte{}, valid[:8]...), 0x04, 0x01), ErrPayloadTooLarge},
@@ -54,13 +54,31 @@ func TestRejectMalformedUnsupportedOversizedAndInvalidSequence(t *testing.T) {
 	}
 }
 
+func TestVersionTwoGameFrame(t *testing.T) {
+	frame := Frame{Version: Version2, Kind: 8, Sequence: 1, Payload: []byte("{}")}
+	encoded, err := frame.MarshalBinary()
+	if err != nil {
+		t.Fatal(err)
+	}
+	decoded, err := Parse(encoded)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if decoded.Version != Version2 || decoded.Kind != 8 || decoded.Sequence != 1 || !bytes.Equal(decoded.Payload, []byte("{}")) {
+		t.Fatalf("version two round trip mismatch: %#v", decoded)
+	}
+	if _, err := (Frame{Version: Version, Kind: 8, Sequence: 1}).MarshalBinary(); !errors.Is(err, ErrInvalidKind) {
+		t.Fatalf("version one must reject game-only kinds, got %v", err)
+	}
+}
+
 func TestMarshalRejectsInvalidFields(t *testing.T) {
 	cases := []struct {
 		name  string
 		frame Frame
 		want  error
 	}{
-		{"unsupported version", Frame{Version: 2, Kind: 1, Sequence: 1}, ErrUnsupportedVer},
+		{"unsupported version", Frame{Version: 3, Kind: 1, Sequence: 1}, ErrUnsupportedVer},
 		{"invalid kind", Frame{Version: 1, Kind: 0, Sequence: 1}, ErrInvalidKind},
 		{"invalid sequence", Frame{Version: 1, Kind: 1}, ErrInvalidSequence},
 		{"oversized payload", Frame{Version: 1, Kind: 1, Sequence: 1, Payload: bytes.Repeat([]byte{1}, MaxPayload+1)}, ErrPayloadTooLarge},

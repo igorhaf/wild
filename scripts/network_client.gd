@@ -11,11 +11,14 @@ var client_id: String = ""
 var nonce: String = ""
 var state: String = "disconnected"
 var session_id: String = ""
+var game_slot: int = -1
 var events: Array[Dictionary] = []
 var _hello_sent: bool = false
 var _hello_acked: bool = false
 var _send_sequence: int = 1
 var _receive_sequence: int = 1
+var _next_game_input_id: int = 1
+var _pending_game_input_id: int = 0
 
 
 func connect_to_loopback(url: String, requested_client_id: String, client_nonce: String) -> Error:
@@ -30,11 +33,14 @@ func connect_to_loopback(url: String, requested_client_id: String, client_nonce:
 	nonce = client_nonce
 	state = "connecting"
 	session_id = ""
+	game_slot = -1
 	events.clear()
 	_hello_sent = false
 	_hello_acked = false
 	_send_sequence = 1
 	_receive_sequence = 1
+	_next_game_input_id = 1
+	_pending_game_input_id = 0
 	return socket.connect_to_url(url)
 
 
@@ -61,6 +67,9 @@ func poll() -> void:
 			_fail(str(result.get("error", "malformed frame")))
 			return
 		var frame: Dictionary = result.frame
+		if int(frame.version) != Protocol.VERSION and int(frame.version) != Protocol.GAME_VERSION:
+			_fail("unsupported protocol version")
+			return
 		if int(frame.sequence) != _receive_sequence:
 			_fail("invalid server sequence")
 			return
@@ -73,16 +82,25 @@ func poll() -> void:
 			return
 		var payload: Dictionary = json.data
 		var kind := int(frame.kind)
-		if not _validate_message(kind, payload):
-			_fail("invalid lobby message schema")
+		if not _validate_message(kind, payload, int(frame.version)):
+			_fail("invalid lobby message schema for kind %d v%d: %s" % [kind, int(frame.version), payload_text])
 			return
 		if kind == 2:
 			_hello_acked = true
 			state = "ready"
 			session_id = str(payload.session_id)
-			_emit_event({"kind": kind, "payload": payload})
+			_emit_event({"version": int(frame.version), "kind": kind, "payload": payload})
 		elif kind == 5 or kind == 6 or kind == 7:
-			_emit_event({"kind": kind, "payload": payload})
+			_emit_event({"version": int(frame.version), "kind": kind, "payload": payload})
+		elif int(frame.version) == Protocol.GAME_VERSION and (kind == 8 or kind == 10 or kind == 11):
+			if kind == 8:
+				game_slot = int(payload.player_slot)
+			if kind == 8 or kind == 10:
+				var snapshot: Dictionary = payload.snapshot if kind == 8 else payload
+				var input_ids: Array = snapshot.input_ids
+				if game_slot >= 0 and int(input_ids[game_slot]) >= _pending_game_input_id:
+					_pending_game_input_id = 0
+			_emit_event({"version": int(frame.version), "kind": kind, "payload": payload})
 		else:
 			_fail("unexpected server message kind")
 			return
@@ -106,6 +124,22 @@ func ping(ping_nonce: String) -> Error:
 	return OK if _send_json(7, {"nonce": ping_nonce}) else ERR_CONNECTION_ERROR
 
 
+func start_game() -> Error:
+	if not _hello_acked:
+		return ERR_UNAUTHORIZED
+	return OK if _send_json(8, {}, Protocol.GAME_VERSION) else ERR_CONNECTION_ERROR
+
+
+func send_game_input(action: String) -> Error:
+	if not _hello_acked or game_slot < 0 or _pending_game_input_id > 0 or not ["north", "south", "east", "west", "wait"].has(action):
+		return ERR_INVALID_PARAMETER
+	var result := _send_json(9, {"input_id": _next_game_input_id, "action": action}, Protocol.GAME_VERSION)
+	if result:
+		_pending_game_input_id = _next_game_input_id
+		_next_game_input_id += 1
+	return OK if result else ERR_CONNECTION_ERROR
+
+
 func close() -> void:
 	if socket != null:
 		socket.close(1000, "client closed")
@@ -121,28 +155,45 @@ func pop_event() -> Dictionary:
 	return events.pop_front()
 
 
-func _send_json(kind: int, payload: Dictionary) -> bool:
+func _send_json(kind: int, payload: Dictionary, version: int = Protocol.VERSION) -> bool:
 	if socket == null or socket.get_ready_state() != WebSocketPeer.STATE_OPEN:
 		return false
 	var bytes: PackedByteArray = JSON.stringify(payload).to_utf8_buffer()
-	var frame: PackedByteArray = Protocol.encode(kind, _send_sequence, bytes)
+	var frame: PackedByteArray = Protocol.encode(kind, _send_sequence, bytes, version)
 	if frame.is_empty() or socket.send(frame, WebSocketPeer.WRITE_MODE_BINARY) != OK:
 		return false
 	_send_sequence += 1
 	return true
 
 
-func _validate_message(kind: int, payload: Dictionary) -> bool:
+func _validate_message(kind: int, payload: Dictionary, version: int) -> bool:
 	match kind:
 		2:
-			return str(payload.get("client_id", "")) == client_id and str(payload.get("nonce", "")) == nonce and str(payload.get("session_id", "")).length() == 32 and int(payload.get("server_version", 0)) == Protocol.VERSION
+			return version == Protocol.VERSION and str(payload.get("client_id", "")) == client_id and str(payload.get("nonce", "")) == nonce and str(payload.get("session_id", "")).length() == 32 and int(payload.get("server_version", 0)) == Protocol.VERSION
 		5:
-			return str(payload.get("room_id", "")).begins_with("room-") and payload.get("host") is bool and int(payload.get("member_count", 0)) >= 1 and int(payload.get("member_count", 0)) <= 8
+			return version == Protocol.VERSION and str(payload.get("room_id", "")).begins_with("room-") and payload.get("host") is bool and int(payload.get("member_count", 0)) >= 1 and int(payload.get("member_count", 0)) <= 8
 		6:
 			return not str(payload.get("code", "")).is_empty() and not str(payload.get("message", "")).is_empty()
 		7:
-			return not str(payload.get("nonce", "")).is_empty() and str(payload.get("nonce", "")).length() <= 64
+			return version == Protocol.VERSION and not str(payload.get("nonce", "")).is_empty() and str(payload.get("nonce", "")).length() <= 64
+		8:
+			return version == Protocol.GAME_VERSION and str(payload.get("rules_version", "")) == "coop-seed-grove-v1" and int(payload.get("player_slot", -1)) in [0, 1] and _valid_snapshot(payload.get("snapshot", {}))
+		10:
+			return version == Protocol.GAME_VERSION and _valid_snapshot(payload)
+		11:
+			return version == Protocol.GAME_VERSION and str(payload.get("rules_version", "")) == "coop-seed-grove-v1" and ["success", "timeout", "aborted"].has(str(payload.get("outcome", ""))) and str(payload.get("state_hash", "")).length() == 64
 	return false
+
+
+func _valid_snapshot(value: Variant) -> bool:
+	if not value is Dictionary:
+		return false
+	var snapshot: Dictionary = value
+	if str(snapshot.get("rules_version", "")) != "coop-seed-grove-v1" or str(snapshot.get("state_hash", "")).length() != 64:
+		return false
+	if not snapshot.get("players", []) is Array or snapshot.players.size() != 2 or not snapshot.get("seeds", []) is Array or snapshot.get("input_ids", []).size() != 2:
+		return false
+	return ["running", "success", "timeout", "aborted"].has(str(snapshot.get("status", "")))
 
 
 func _emit_event(event: Dictionary) -> void:
@@ -153,7 +204,7 @@ func _emit_event(event: Dictionary) -> void:
 
 
 func _fail(message: String) -> void:
-	_emit_event({"kind": 6, "payload": {"code": "protocol_error", "message": message}})
+	_emit_event({"version": 0, "kind": 6, "payload": {"code": "protocol_error", "message": message}})
 	state = "error"
 	if socket != null:
 		socket.close(1002, message.left(120))

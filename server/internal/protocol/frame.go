@@ -8,10 +8,12 @@ import (
 
 const (
 	Version        = byte(1)
+	Version2       = byte(2)
 	HeaderSize     = 10
 	MaxPayload     = 1024
 	MinMessageKind = byte(1)
-	MaxMessageKind = byte(7)
+	MaxV1Kind      = byte(7)
+	MaxV2Kind      = byte(11)
 )
 
 var (
@@ -31,10 +33,10 @@ type Frame struct {
 }
 
 func (f Frame) MarshalBinary() ([]byte, error) {
-	if f.Version != Version {
+	if !supportedVersion(f.Version) {
 		return nil, ErrUnsupportedVer
 	}
-	if f.Kind < MinMessageKind || f.Kind > MaxMessageKind {
+	if !validKind(f.Version, f.Kind) {
 		return nil, ErrInvalidKind
 	}
 	if f.Sequence == 0 {
@@ -55,10 +57,10 @@ func Parse(data []byte) (Frame, error) {
 	if len(data) < HeaderSize || data[0] != 'A' || data[1] != 'W' {
 		return Frame{}, ErrMalformed
 	}
-	if data[2] != Version {
+	if !supportedVersion(data[2]) {
 		return Frame{}, ErrUnsupportedVer
 	}
-	if data[3] < MinMessageKind || data[3] > MaxMessageKind {
+	if !validKind(data[2], data[3]) {
 		return Frame{}, ErrInvalidKind
 	}
 	sequence := binary.BigEndian.Uint32(data[4:8])
@@ -74,4 +76,18 @@ func Parse(data []byte) (Frame, error) {
 	}
 	payload := append([]byte(nil), data[HeaderSize:]...)
 	return Frame{Version: data[2], Kind: data[3], Sequence: sequence, Payload: payload}, nil
+}
+
+func supportedVersion(version byte) bool {
+	return version == Version || version == Version2
+}
+
+func validKind(version, kind byte) bool {
+	if kind < MinMessageKind {
+		return false
+	}
+	if version == Version {
+		return kind <= MaxV1Kind
+	}
+	return version == Version2 && kind <= MaxV2Kind
 }

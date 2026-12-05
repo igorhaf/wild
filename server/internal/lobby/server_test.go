@@ -123,6 +123,103 @@ func TestRejectsMalformedHelloAndCapsConnections(t *testing.T) {
 	}
 }
 
+func TestAuthoritativeCoopStartInputSnapshotAndDisconnectResult(t *testing.T) {
+	gameServer := NewServer()
+	httpServer := httptest.NewServer(gameServer.Handler())
+	t.Cleanup(httpServer.Close)
+	url := "ws" + strings.TrimPrefix(httpServer.URL, "http") + "/ws"
+	host := dialAndHello(t, url, "coop-host")
+	defer host.CloseNow()
+	created := sendAndRead(t, host, protocol.Frame{Version: 1, Kind: 3, Sequence: 2, Payload: []byte("{}")})
+	var roomInfo struct {
+		RoomID string `json:"room_id"`
+	}
+	if err := json.Unmarshal(created.Payload, &roomInfo); err != nil {
+		t.Fatal(err)
+	}
+	guest := dialAndHello(t, url, "coop-guest")
+	defer guest.CloseNow()
+	joinPayload, _ := json.Marshal(map[string]string{"room_id": roomInfo.RoomID})
+	sendAndRead(t, guest, protocol.Frame{Version: 1, Kind: 4, Sequence: 2, Payload: joinPayload})
+	start, _ := (protocol.Frame{Version: protocol.Version2, Kind: 8, Sequence: 3, Payload: []byte("{}")}).MarshalBinary()
+	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
+	defer cancel()
+	if err := host.Write(ctx, websocket.MessageBinary, start); err != nil {
+		t.Fatal(err)
+	}
+	hostStart := readFrame(t, host)
+	guestStart := readFrame(t, guest)
+	if hostStart.Version != protocol.Version2 || hostStart.Kind != 8 || guestStart.Kind != 8 {
+		t.Fatalf("both sessions should receive versioned Start, host=%+v guest=%+v", hostStart, guestStart)
+	}
+	var started struct {
+		PlayerSlot int `json:"player_slot"`
+		Snapshot   struct {
+			Seed string `json:"seed"`
+		} `json:"snapshot"`
+	}
+	if err := json.Unmarshal(hostStart.Payload, &started); err != nil {
+		t.Fatal(err)
+	}
+	if started.PlayerSlot != 0 || len(started.Snapshot.Seed) != 16 {
+		t.Fatalf("host Start must include authoritative seed and slot: %+v", started)
+	}
+	badInput, _ := json.Marshal(map[string]any{"input_id": 1, "action": "teleport"})
+	badResponse := sendAndRead(t, host, protocol.Frame{Version: protocol.Version2, Kind: 9, Sequence: 4, Payload: badInput})
+	if badResponse.Version != protocol.Version2 || badResponse.Kind != 6 {
+		t.Fatalf("invalid command should be rejected: %+v", badResponse)
+	}
+	hostInput, _ := json.Marshal(map[string]any{"input_id": 1, "action": "east"})
+	guestInput, _ := json.Marshal(map[string]any{"input_id": 1, "action": "west"})
+	for conn, payload := range map[*websocket.Conn][]byte{host: hostInput, guest: guestInput} {
+		frame, _ := (protocol.Frame{Version: protocol.Version2, Kind: 9, Sequence: 5, Payload: payload}).MarshalBinary()
+		if conn == guest {
+			frame, _ = (protocol.Frame{Version: protocol.Version2, Kind: 9, Sequence: 3, Payload: payload}).MarshalBinary()
+		}
+		if err := conn.Write(ctx, websocket.MessageBinary, frame); err != nil {
+			t.Fatal(err)
+		}
+	}
+	inputDeadline := time.Now().Add(time.Second)
+	for time.Now().Before(inputDeadline) {
+		gameServer.mu.Lock()
+		game := gameServer.rooms[roomInfo.RoomID].game
+		bothInputsQueued := game.Snapshot().InputIDs == [2]uint32{1, 1}
+		gameServer.mu.Unlock()
+		if bothInputsQueued {
+			break
+		}
+		time.Sleep(time.Millisecond)
+	}
+	for range 6 {
+		gameServer.TickOnce()
+	}
+	hostSnapshot := readFrame(t, host)
+	guestSnapshot := readFrame(t, guest)
+	if hostSnapshot.Kind != 10 || guestSnapshot.Kind != 10 {
+		t.Fatalf("fixed tick should broadcast snapshots, host=%+v guest=%+v", hostSnapshot, guestSnapshot)
+	}
+	var hostState struct {
+		Tick    uint64 `json:"tick"`
+		Players [2]struct {
+			X int `json:"x"`
+		} `json:"players"`
+		InputIDs [2]uint32 `json:"input_ids"`
+		Hash     string    `json:"state_hash"`
+	}
+	if err := json.Unmarshal(hostSnapshot.Payload, &hostState); err != nil {
+		t.Fatal(err)
+	}
+	if hostState.Tick != 6 || hostState.Players[0].X != 1 || hostState.Players[1].X != 6 || hostState.InputIDs != [2]uint32{1, 1} || len(hostState.Hash) != 64 {
+		t.Fatalf("server snapshot should reflect validated inputs and fixed tick: %+v", hostState)
+	}
+	_ = host.CloseNow()
+	aborted := readFrame(t, guest)
+	if aborted.Kind != 11 || !strings.Contains(string(aborted.Payload), "aborted") {
+		t.Fatalf("disconnect should end the cooperative session without a reward: %+v", aborted)
+	}
+}
+
 func dialAndHello(t *testing.T, url, clientID string) *websocket.Conn {
 	t.Helper()
 	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
@@ -147,6 +244,18 @@ func sendAndRead(t *testing.T, conn *websocket.Conn, frame protocol.Frame) proto
 	if err := conn.Write(ctx, websocket.MessageBinary, data); err != nil {
 		t.Fatal(err)
 	}
+	return readFrameContext(t, conn, ctx)
+}
+
+func readFrame(t *testing.T, conn *websocket.Conn) protocol.Frame {
+	t.Helper()
+	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
+	defer cancel()
+	return readFrameContext(t, conn, ctx)
+}
+
+func readFrameContext(t *testing.T, conn *websocket.Conn, ctx context.Context) protocol.Frame {
+	t.Helper()
 	typ, data, err := conn.Read(ctx)
 	if err != nil {
 		t.Fatal(err)

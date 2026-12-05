@@ -1,3 +1,3 @@
 Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
 
-network_lobby_smoke: PASS (loopback binary WebSocket hello, create/join, ping echo and clean close)
+network_lobby_smoke: PASS (two Godot clients, fixed-tick inputs, authoritative snapshots/result, shared hash 5aebbd50d4a32aaf589e99a72f0f3789e59f15e119f0f3bb021697f454e8c70f)
