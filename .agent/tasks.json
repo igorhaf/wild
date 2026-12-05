@@ -2447,6 +2447,28 @@
         ".agent/checkpoints/0107-primary-health-team-state.md"
       ],
       "verification": "PASS: team_arena_smoke (1v1–4v4, FFA, survival, boss, free training, coop and 2v2), ai_only_smoke and arena_smoke all passed through tools/run-godot-check.sh on Godot 4.6.1; focused logs preserved. make test integral was not run due preexisting Godot RPG-balance and network-client processes; no GATE-08 claim."
+    },
+    {
+      "id": "arena.primary_energy_team_state_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.primary_health_team_state_v1"
+      ],
+      "files": [
+        "scripts/arena.gd",
+        "tests/team_arena_smoke.gd",
+        "tests/class_mechanics_smoke.gd"
+      ],
+      "acceptance": "Make each primary fighter’s energy reserve authoritative in its combatant record while preserving player_energy/rival_energy compatibility properties. Ensure affordability, spending, regeneration, reset, and deterministic hashing read the record; verify bidirectional sync and special resource behavior. This does not change team-shared energy rules or complete the arena state refactor.",
+      "evidence": [
+        ".agent/evidence/primary-energy-team-state-v1.md",
+        ".agent/evidence/primary-energy-team-smoke-v1.txt",
+        ".agent/evidence/primary-energy-class-smoke-v1.txt",
+        ".agent/evidence/primary-energy-determinism-smoke-v1.txt",
+        ".agent/evidence/primary-energy-ai-only-smoke-v1.txt",
+        ".agent/checkpoints/0108-primary-energy-team-state.md"
+      ],
+      "verification": "PASS: team_arena_smoke, class_mechanics_smoke, combat_determinism_smoke and ai_only_smoke through tools/run-godot-check.sh on Godot 4.6.1; logs preserved and hashed. make test not run because preexisting Godot RPG-balance and network-client processes remain active; no GATE-08 claim."
     }
   ]
 }
