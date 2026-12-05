@@ -1,0 +1,3 @@
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+class_mechanics_smoke: PASS (12 unique signatures; Warrior, Guardian, Assassin, Elementalist, Mystic, Healer, Summoner, Berserker, Illusionist, Controller, Sharpshooter, Shapeshifter)

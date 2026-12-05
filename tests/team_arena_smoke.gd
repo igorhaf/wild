@@ -109,12 +109,41 @@ func _run() -> void:
 	assert(not arena.player_attack_pending and not arena.player_attack_resolved and not arena.player_attack_connected and not arena.player_attack_heavy and arena.player_attack_vertical_direction == 1 and arena.player_attack_damage_scale == 1.1 and arena.player_combo_step == 2, "blue attack flag and combo reads should reflect the primary combatant record")
 	assert(not arena.rival_attack_pending and not arena.rival_attack_resolved and not arena.rival_attack_connected and arena.rival_attack_damage_scale == 1.05 and arena.rival_combo_step == 2, "red attack flag and combo reads should reflect the primary combatant record")
 	assert(arena._simulation_state_hash() != attack_flags_hash, "primary attack flags and combo records should affect deterministic simulation state")
+	arena.player_guarding = true
+	arena.player_hitstun_timer = 0.25
+	arena.rival_hitstun_timer = 0.3
+	arena.player_stagger_meter = 8.0
+	arena.rival_stagger_meter = 9.0
+	arena.player_knockdown_timer = 0.4
+	arena.rival_knockdown_timer = 0.5
+	arena.player_recovery_invulnerability_timer = 0.6
+	arena.rival_recovery_invulnerability_timer = 0.7
+	arena.player_status_timers = {"root": 1.25, "burn": 0.75}
+	arena.rival_status_timers = {"slow": 1.5, "armor": 2.0}
+	assert(arena.player_team[0].guarding and arena.player_team[0].hitstun == 0.25 and arena.player_team[0].stagger_meter == 8.0 and arena.player_team[0].knockdown == 0.4 and arena.player_team[0].recovery_invulnerability == 0.6 and arena.player_team[0].status_timers.root == 1.25, "blue defense, impact and status writes should update the primary combatant record")
+	assert(arena.rival_team[0].hitstun == 0.3 and arena.rival_team[0].stagger_meter == 9.0 and arena.rival_team[0].knockdown == 0.5 and arena.rival_team[0].recovery_invulnerability == 0.7 and arena.rival_team[0].status_timers.slow == 1.5, "red impact and status writes should update the primary combatant record")
+	var defense_state_hash: String = arena._simulation_state_hash()
+	arena.player_team[0].guarding = false
+	arena.player_team[0].hitstun = 0.15
+	arena.player_team[0].stagger_meter = 3.0
+	arena.player_team[0].knockdown = 0.2
+	arena.player_team[0].recovery_invulnerability = 0.1
+	arena.player_team[0].status_timers = {"root": 0.5}
+	arena.rival_team[0].hitstun = 0.18
+	arena.rival_team[0].stagger_meter = 4.0
+	arena.rival_team[0].knockdown = 0.25
+	arena.rival_team[0].recovery_invulnerability = 0.12
+	arena.rival_team[0].status_timers = {"slow": 0.6}
+	assert(not arena.player_guarding and arena.player_hitstun_timer == 0.15 and arena.player_stagger_meter == 3.0 and arena.player_knockdown_timer == 0.2 and arena.player_recovery_invulnerability_timer == 0.1 and arena.player_status_timers.root == 0.5, "blue defense, impact and status reads should reflect the primary combatant record")
+	assert(arena.rival_hitstun_timer == 0.18 and arena.rival_stagger_meter == 4.0 and arena.rival_knockdown_timer == 0.25 and arena.rival_recovery_invulnerability_timer == 0.12 and arena.rival_status_timers.slow == 0.6, "red impact and status reads should reflect the primary combatant record")
+	assert(arena._simulation_state_hash() != defense_state_hash, "primary defense and status records should affect deterministic simulation state")
 	arena._reset_match()
 	assert(arena.player_hp == 100.0 and arena.rival_hp == 100.0 and arena.player_energy == 100.0 and arena.rival_energy == 100.0, "reset should restore primary record health and energy through the compatibility properties")
 	assert(arena.player_attack_cd == 0.0 and arena.rival_attack_cd == 0.0, "reset should restore primary attack cooldown records")
 	assert(arena.player_attack_elapsed == 0.0 and arena.player_attack_duration == 0.0 and arena.player_attack_windup == 0.0 and arena.player_attack_impact == 0.0 and arena.rival_attack_elapsed == 0.0 and arena.rival_attack_duration == 0.0, "reset should restore primary attack timing records")
 	assert(not arena.player_attack_pending and not arena.player_attack_resolved and not arena.player_attack_connected and not arena.player_attack_heavy and arena.player_attack_vertical_direction == 0 and arena.player_attack_damage_scale == 1.0 and arena.player_combo_step == 0, "reset should restore blue attack flags and combo state")
 	assert(not arena.rival_attack_pending and not arena.rival_attack_resolved and not arena.rival_attack_connected and arena.rival_attack_damage_scale == 1.0 and arena.rival_combo_step == 0, "reset should restore red attack flags and combo state")
+	assert(not arena.player_guarding and arena.player_hitstun_timer == 0.0 and arena.rival_hitstun_timer == 0.0 and arena.player_stagger_meter == 0.0 and arena.rival_stagger_meter == 0.0 and arena.player_knockdown_timer == 0.0 and arena.rival_knockdown_timer == 0.0 and arena.player_recovery_invulnerability_timer == 0.0 and arena.rival_recovery_invulnerability_timer == 0.0 and arena.player_status_timers.is_empty() and arena.rival_status_timers.is_empty(), "reset should restore primary defense, impact and status state")
 
 	var blue_support: Dictionary = arena.player_team[1]
 	var red_support: Dictionary = arena.rival_team[1]

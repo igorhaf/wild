@@ -115,3 +115,9 @@ Preservar o arquivo preexistente `goal` e o manifesto mutável do laboratório; 
 - `arena.primary_attack_flags_team_state_v1` concluída: flags pending/resolved/connected, ataque pesado/direção azul, escala de dano e combo por lado vivem nos registros primários; aliases continuam sincronizados e a assinatura determinística inclui esses estados.
 - PASS em `team_arena_smoke`, `arena_smoke`, `combat_determinism_smoke` e `ai_only_smoke`, logs em `.agent/evidence/primary-attack-flags-*-smoke-v1.txt`. `make test` integral não foi executado porque os processos preexistentes de RPG balance e network client seguem ativos.
 - Próxima tarefa: migrar guarda/defesa, temporizadores de status e hitstun dos combatentes primários para os registros, verificando reset, interrupção e replay. Manter `arena.multifighter_modes` e GATE-08 abertos; o Goal 1.0 continua ativo.
+
+## Retomada — unidade 0112
+
+- `arena.primary_defense_status_team_state_v1` concluída: `player_guarding`, timers de status, stagger, hitstun, knockdown e invulnerabilidade de recuperação dos primários são armazenados nos registros de equipe; aliases continuam compatíveis. Hash de equipe e reset cobertos.
+- PASS em `team_arena_smoke`, `impact_state_smoke`, `arena_smoke`, `class_mechanics_smoke`, `combat_determinism_smoke` e `ai_only_smoke`. Logs em `.agent/evidence/primary-defense-status-*-smoke-v1.txt`. Um parse inicial falhou por indentação no novo setter, foi corrigido e a repetição passou. `make test` integral não foi executado enquanto os processos preexistentes seguem ativos.
+- Próxima tarefa: mapear e migrar os demais estados especiais/movimento dos combatentes primários ao estado por equipe; manter `arena.multifighter_modes` e GATE-08 abertos.
