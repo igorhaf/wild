@@ -145,3 +145,9 @@ Preservar o arquivo preexistente `goal` e o manifesto mutável do laboratório; 
 - `arena.primary_orientation_animation_team_state_v1` concluída: facing azul/vermelho, timers `attack_flash`/`hit_flash` e estado/tempo visual de animação são armazenados nos registros primários. Aliases existentes mantidos; orientação, estado e timers entram no hash. `animation_time` é armazenado, mas não entra no hash pois avança por frame de renderização.
 - PASS em `team_arena_smoke`, `arena_smoke`, `combat_determinism_smoke` (60/144 Hz) e `ai_only_smoke`. A divergência inicial de replay foi resolvida retirando o tempo visual do hash; evidencia-se em `.agent/evidence/primary-orientation-animation-team-state-v1.md` e logs associados. `make test` integral segue adiado por processos preexistentes.
 - Próxima tarefa: migrar timers de tick de dano contínuo (burn) para os primários e testar o ciclo completo. GATE-08 continua aberto.
+
+## Retomada — unidade 0117
+
+- `arena.primary_status_damage_ticks_team_state_v1` concluída: acumuladores de tick de burn dos dois primários armazenados nos registros, sincronizados pelos aliases e cobertos pelo hash de equipe. Cadência preservada: 2 HP ao cruzar 1 s.
+- PASS em `team_arena_smoke`, `arena_smoke`, `class_mechanics_smoke`, `combat_determinism_smoke` e `ai_only_smoke`. Log focal testa dano de ambos os lados e reset. A primeira execução encontrou ausência de tipo em duas variáveis de teste; corrigido e repetido. `make test` integral segue adiado por processos preexistentes.
+- Próxima tarefa: inventariar os últimos estados globais de classe/equipe e identificar quais ainda precisam de autoridade por combatente. GATE-08 continua aberto.

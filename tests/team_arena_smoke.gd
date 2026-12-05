@@ -232,6 +232,22 @@ func _run() -> void:
 	arena.rival_team[0].animation_time = 0.22
 	assert(arena.player_facing == 1.0 and arena.rival_facing == -1.0 and arena.player_attack_flash == 0.32 and arena.rival_attack_flash == 0.4 and arena.player_hit_flash == 0.1 and arena.rival_hit_flash == 0.11 and arena.player_hit_elapsed == 0.08 and arena.rival_hit_elapsed == 0.09 and arena.player_animation_state == 2 and arena.rival_animation_state == 1 and arena.player_animation_time == 0.2 and arena.rival_animation_time == 0.22, "facing and animation reads should reflect primary combatant records")
 	assert(arena._simulation_state_hash() != presentation_state_hash, "primary facing and animation records should affect deterministic simulation state")
+	arena.player_burn_tick = 0.99
+	arena.rival_burn_tick = 0.99
+	assert(arena.player_team[0].burn_tick == 0.99 and arena.rival_team[0].burn_tick == 0.99, "burn accumulators should be stored on both primary combatant records")
+	var burn_state_hash: String = arena._simulation_state_hash()
+	arena.player_team[0].burn_tick = 0.98
+	arena.rival_team[0].burn_tick = 0.97
+	assert(arena.player_burn_tick == 0.98 and arena.rival_burn_tick == 0.97, "burn accumulator reads should reflect primary combatant records")
+	assert(arena._simulation_state_hash() != burn_state_hash, "primary burn accumulators should affect deterministic simulation state")
+	arena.player_status_timers["burn"] = 2.0
+	arena.rival_status_timers["burn"] = 2.0
+	arena.player_burn_tick = 0.99
+	arena.rival_burn_tick = 0.99
+	var player_hp_before_burn: float = arena.player_hp
+	var rival_hp_before_burn: float = arena.rival_hp
+	arena._tick_statuses(arena.COMBAT_TICK_DELTA)
+	assert(arena.player_hp == player_hp_before_burn - 2.0 and arena.rival_hp == rival_hp_before_burn - 2.0, "primary burn accumulators should preserve one-second damage cadence for both sides")
 	arena._reset_match()
 	assert(arena.player_hp == 100.0 and arena.rival_hp == 100.0 and arena.player_energy == 100.0 and arena.rival_energy == 100.0, "reset should restore primary record health and energy through the compatibility properties")
 	assert(arena.player_attack_cd == 0.0 and arena.rival_attack_cd == 0.0, "reset should restore primary attack cooldown records")
@@ -243,6 +259,7 @@ func _run() -> void:
 	assert(arena.dash_cd == 0.0 and arena.dash_invulnerability_timer == 0.0 and arena.player_dash_animation_timer == 0.0 and arena.player_dash_animation_elapsed == 0.0 and arena.player_dash_direction == Vector2.ZERO and not arena.player_dash_move_pending and arena.player_projectile_cd == 0.0 and arena.rival_projectile_cd == 0.0, "reset should restore primary dash and projectile state")
 	assert(not arena.player_is_running and arena.player_air_height == 0.0 and arena.player_jump_velocity == 0.0 and arena.player_jump_gravity == 920.0 and arena.player_landing_timer == 0.0 and arena.counter_window_timer == 0.0 and arena.counter_attack_flash == 0.0, "reset should restore primary locomotion and counter state")
 	assert(arena.player_facing == 1.0 and arena.rival_facing == -1.0 and arena.player_attack_flash == 0.0 and arena.rival_attack_flash == 0.0 and arena.player_hit_flash == 0.0 and arena.rival_hit_flash == 0.0 and arena.player_hit_elapsed == 0.0 and arena.rival_hit_elapsed == 0.0 and arena.player_animation_state == 0 and arena.rival_animation_state == 0 and arena.player_animation_time == 0.0 and arena.rival_animation_time == 0.0, "reset should restore primary facing and animation state")
+	assert(arena.player_burn_tick == 0.0 and arena.rival_burn_tick == 0.0, "reset should clear primary burn tick accumulators")
 
 	var blue_support: Dictionary = arena.player_team[1]
 	var red_support: Dictionary = arena.rival_team[1]

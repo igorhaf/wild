@@ -573,3 +573,9 @@ A execução AI-only de 100.224 jogos continua válida como baseline de sua pró
 - Facing azul/vermelho, ataque restante, hit-flash/elapsed e estado/tempo de animação agora são aliases de campos primários. A assinatura inclui orientação, estado de animação e timers de combate/apresentação; `animation_time` fica no registro mas fora do hash simulado por avançar no relógio de renderização.
 - `team_arena_smoke`, `arena_smoke`, `combat_determinism_smoke` e `ai_only_smoke` passaram. O primeiro replay multirrate revelou dependência do frame rate ao hashear `animation_time`; removi esse campo do hash sem removê-lo do registro e as repetições 60/144 Hz passaram.
 - `make test` integral não executado por processos Godot preexistentes. GATE-08 aberto. Evidência `.agent/evidence/primary-orientation-animation-team-state-v1.md`; checkpoint 0116.
+
+## Relógios de dano contínuo primários em estado de equipe — unidade 0117
+
+- Os acumuladores de tick de burn azul/vermelho agora pertencem aos registros primários; aliases e cadência/dano existentes foram mantidos. A assinatura de equipe já cobre `burn_tick`, agora preenchido para os primários.
+- `team_arena_smoke` verificou sincronização/hash/reset e dano de 2 HP por lado ao acumular um segundo; `arena_smoke`, `class_mechanics_smoke`, `combat_determinism_smoke` e `ai_only_smoke` também passaram.
+- A primeira execução do smoke encontrou variáveis de HP sem tipo explícito no teste; a anotação foi corrigida e a repetição passou. `make test` integral não executado por processos Godot preexistentes; GATE-08 aberto. Evidência `.agent/evidence/primary-status-damage-ticks-team-state-v1.md`; checkpoint 0117.
