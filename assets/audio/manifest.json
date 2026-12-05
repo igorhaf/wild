@@ -1,6 +1,6 @@
 {
   "generator": "tools/generate_audio.py",
-  "generator_sha256": "816b829ea074744b9a462c75fd9ec89b625d7191704b2e1d42d782f238bf758d",
+  "generator_sha256": "3c61a42715da6c2915a25dab49925b3191855dc954deabf926240bf59406a16c",
   "version": "1.0",
   "date": "2026-12-04",
   "sample_rate_hz": 22050,
@@ -41,7 +41,19 @@
       "sha256": "963319655988ac0a7762273e8ce9e730471991ae0683651ba6901fe2e1122542",
       "size_bytes": 705644,
       "source": "deterministic local synthesis; no external sample",
-      "loop_seconds": 16.0
+      "loop_seconds": 16.0,
+      "title": "Mosslight Theme",
+      "category": "exploration",
+      "bpm": 72,
+      "key_midi": 62,
+      "mode": "major",
+      "bars": 4,
+      "instrumentation": [
+        "glass bells",
+        "soft chord pad",
+        "sub-bass"
+      ],
+      "structure": "four changing chords with a recurring bell melody"
     },
     {
       "path": "assets/audio/ground_race_start.wav",
@@ -196,6 +208,321 @@
       "sha256": "96dc58db2e49b81d2db31324548f97dd9f904ee432146bf4c725fe918d9369ac",
       "size_bytes": 22094,
       "source": "deterministic local synthesis; no external sample"
+    },
+    {
+      "path": "assets/audio/music_menu_theme.wav",
+      "role": "original structured menu music",
+      "sha256": "dd177122c83327b86b5c9636c40f032c56e8f93e1c68d898b5744b41d75eb906",
+      "size_bytes": 920392,
+      "source": "deterministic local synthesis; no external sample",
+      "title": "Wildseed Welcome",
+      "category": "menu",
+      "bpm": 92,
+      "key_midi": 60,
+      "mode": "major",
+      "bars": 8,
+      "loop_seconds": 20.869565,
+      "instrumentation": [
+        "glass",
+        "synthesized bass",
+        "soft drums",
+        "pulse"
+      ],
+      "structure": "eight-bar chord progression, bass movement, syncopated motif and synthesized rhythm"
+    },
+    {
+      "path": "assets/audio/music_reedwater_delta.wav",
+      "role": "original structured biome_aquatic music",
+      "sha256": "73b1f9ad2ea7b1917418142d36105f796cadf67b6e5c3ac7ede71e02cdfe4319",
+      "size_bytes": 1032630,
+      "source": "deterministic local synthesis; no external sample",
+      "title": "Reedwater Delta",
+      "category": "biome_aquatic",
+      "bpm": 82,
+      "key_midi": 57,
+      "mode": "mixolydian",
+      "bars": 8,
+      "loop_seconds": 23.414634,
+      "instrumentation": [
+        "reed",
+        "synthesized bass",
+        "soft drums",
+        "pulse"
+      ],
+      "structure": "eight-bar chord progression, bass movement, syncopated motif and synthesized rhythm"
+    },
+    {
+      "path": "assets/audio/music_skycanopy_windways.wav",
+      "role": "original structured biome_aerial music",
+      "sha256": "7af5b889a3a4a37b2b009fc6bff62336f41c6fbf55b617139a7b6e43b6aa4178",
+      "size_bytes": 814198,
+      "source": "deterministic local synthesis; no external sample",
+      "title": "Skycanopy Windways",
+      "category": "biome_aerial",
+      "bpm": 104,
+      "key_midi": 62,
+      "mode": "lydian",
+      "bars": 8,
+      "loop_seconds": 18.461538,
+      "instrumentation": [
+        "glass",
+        "synthesized bass",
+        "soft drums",
+        "pulse"
+      ],
+      "structure": "eight-bar chord progression, bass movement, syncopated motif and synthesized rhythm"
+    },
+    {
+      "path": "assets/audio/music_stoneburrow_cavern.wav",
+      "role": "original structured biome_cavern music",
+      "sha256": "041776109e7e8d1c581b50f407df8d6c358b9ba4ca09c6fa9cde01710c2d8368",
+      "size_bytes": 1085582,
+      "source": "deterministic local synthesis; no external sample",
+      "title": "Stoneburrow Echoes",
+      "category": "biome_cavern",
+      "bpm": 78,
+      "key_midi": 50,
+      "mode": "dorian",
+      "bars": 8,
+      "loop_seconds": 24.615385,
+      "instrumentation": [
+        "wood",
+        "synthesized bass",
+        "soft drums",
+        "pulse"
+      ],
+      "structure": "eight-bar chord progression, bass movement, syncopated motif and synthesized rhythm"
+    },
+    {
+      "path": "assets/audio/music_sunmeadow_canopy.wav",
+      "role": "original structured biome_meadow music",
+      "sha256": "6a81a78735465de552dd93d9558c6d77c7c4868787a3b467e46a96c9700953ee",
+      "size_bytes": 882044,
+      "source": "deterministic local synthesis; no external sample",
+      "title": "Sunmeadow Canopy",
+      "category": "biome_meadow",
+      "bpm": 96,
+      "key_midi": 65,
+      "mode": "major",
+      "bars": 8,
+      "loop_seconds": 20.0,
+      "instrumentation": [
+        "plucked",
+        "synthesized bass",
+        "soft drums",
+        "pulse"
+      ],
+      "structure": "eight-bar chord progression, bass movement, syncopated motif and synthesized rhythm"
+    },
+    {
+      "path": "assets/audio/music_rainroot_marsh.wav",
+      "role": "original structured biome_marsh music",
+      "sha256": "2b4ceb049eef137b7ebb0bb1c0bee82122c56ff59c0077452a5449a079566504",
+      "size_bytes": 984602,
+      "source": "deterministic local synthesis; no external sample",
+      "title": "Rainroot Marsh",
+      "category": "biome_marsh",
+      "bpm": 86,
+      "key_midi": 55,
+      "mode": "dorian",
+      "bars": 8,
+      "loop_seconds": 22.325581,
+      "instrumentation": [
+        "reed",
+        "synthesized bass",
+        "soft drums",
+        "pulse"
+      ],
+      "structure": "eight-bar chord progression, bass movement, syncopated motif and synthesized rhythm"
+    },
+    {
+      "path": "assets/audio/music_arena_verdant_ring.wav",
+      "role": "original structured arena music",
+      "sha256": "d412f71b3da1c41ba6991107fce6c0678c46cfd93ea1ab32cdb636f126045cd0",
+      "size_bytes": 756044,
+      "source": "deterministic local synthesis; no external sample",
+      "title": "Verdant Ring",
+      "category": "arena",
+      "bpm": 112,
+      "key_midi": 57,
+      "mode": "mixolydian",
+      "bars": 8,
+      "loop_seconds": 17.142857,
+      "instrumentation": [
+        "wood",
+        "synthesized bass",
+        "soft drums",
+        "pulse"
+      ],
+      "structure": "eight-bar chord progression, bass movement, syncopated motif and synthesized rhythm"
+    },
+    {
+      "path": "assets/audio/music_arena_crystal_trial.wav",
+      "role": "original structured arena music",
+      "sha256": "bad1c83cc21d3930fe60a1687a91d4a314252830057fd962945b1d7e598927ef",
+      "size_bytes": 717604,
+      "source": "deterministic local synthesis; no external sample",
+      "title": "Crystal Trial",
+      "category": "arena",
+      "bpm": 118,
+      "key_midi": 62,
+      "mode": "minor",
+      "bars": 8,
+      "loop_seconds": 16.271186,
+      "instrumentation": [
+        "glass",
+        "synthesized bass",
+        "soft drums",
+        "pulse"
+      ],
+      "structure": "eight-bar chord progression, bass movement, syncopated motif and synthesized rhythm"
+    },
+    {
+      "path": "assets/audio/music_rootback_ancient_guardian.wav",
+      "role": "original structured boss music",
+      "sha256": "a790f2188e773e70e53cdd48e475770734fd95ca067d280c7c8a21c503ef6235",
+      "size_bytes": 962226,
+      "source": "deterministic local synthesis; no external sample",
+      "title": "Rootback, Ancient Guardian",
+      "category": "boss",
+      "bpm": 88,
+      "key_midi": 45,
+      "mode": "minor",
+      "bars": 8,
+      "loop_seconds": 21.818182,
+      "instrumentation": [
+        "low",
+        "synthesized bass",
+        "soft drums",
+        "pulse"
+      ],
+      "structure": "eight-bar chord progression, bass movement, syncopated motif and synthesized rhythm"
+    },
+    {
+      "path": "assets/audio/music_rootback_awakening.wav",
+      "role": "original structured boss_phase music",
+      "sha256": "f3e860eb6a2bd49e2f94cfa1e2de9219b78d10265af81aa383966854ad2a9b88",
+      "size_bytes": 864044,
+      "source": "deterministic local synthesis; no external sample",
+      "title": "Rootback Awakening",
+      "category": "boss_phase",
+      "bpm": 98,
+      "key_midi": 48,
+      "mode": "phrygian",
+      "bars": 8,
+      "loop_seconds": 19.591837,
+      "instrumentation": [
+        "low",
+        "synthesized bass",
+        "soft drums",
+        "pulse"
+      ],
+      "structure": "eight-bar chord progression, bass movement, syncopated motif and synthesized rhythm"
+    },
+    {
+      "path": "assets/audio/music_seedmoon_festival.wav",
+      "role": "original structured event music",
+      "sha256": "1e2a8c16efb2d0fd60051a0ede3d5a7c7325a729ccf59b46fea8ea94348e07b2",
+      "size_bytes": 784044,
+      "source": "deterministic local synthesis; no external sample",
+      "title": "Seedmoon Festival",
+      "category": "event",
+      "bpm": 108,
+      "key_midi": 60,
+      "mode": "lydian",
+      "bars": 8,
+      "loop_seconds": 17.777778,
+      "instrumentation": [
+        "glass",
+        "synthesized bass",
+        "soft drums",
+        "pulse"
+      ],
+      "structure": "eight-bar chord progression, bass movement, syncopated motif and synthesized rhythm"
+    },
+    {
+      "path": "assets/audio/music_wildgames_carnival.wav",
+      "role": "original structured minigame music",
+      "sha256": "4ef65071f30660c8324dbaca87cd67e3adbd4b6c6b34032e377404d374607e5f",
+      "size_bytes": 729976,
+      "source": "deterministic local synthesis; no external sample",
+      "title": "Wildgames Carnival",
+      "category": "minigame",
+      "bpm": 116,
+      "key_midi": 62,
+      "mode": "major",
+      "bars": 8,
+      "loop_seconds": 16.551724,
+      "instrumentation": [
+        "plucked",
+        "synthesized bass",
+        "soft drums",
+        "pulse"
+      ],
+      "structure": "eight-bar chord progression, bass movement, syncopated motif and synthesized rhythm"
+    },
+    {
+      "path": "assets/audio/music_hollow_community.wav",
+      "role": "original structured community music",
+      "sha256": "20975d6b843ff15fa6cdbb8a0724a4cb224f9d5f49632f2d0455fabdc7eb7d8d",
+      "size_bytes": 1058444,
+      "source": "deterministic local synthesis; no external sample",
+      "title": "Hollow Hearth Gathering",
+      "category": "community",
+      "bpm": 80,
+      "key_midi": 55,
+      "mode": "major",
+      "bars": 8,
+      "loop_seconds": 24.0,
+      "instrumentation": [
+        "wood",
+        "synthesized bass",
+        "soft drums",
+        "pulse"
+      ],
+      "structure": "eight-bar chord progression, bass movement, syncopated motif and synthesized rhythm"
+    },
+    {
+      "path": "assets/audio/music_cooperative_expedition.wav",
+      "role": "original structured cooperative_exploration music",
+      "sha256": "22c43d29c8dbe17bebe6e963f23d6297b32fc5d1c8c030342f4ac9b4204c557a",
+      "size_bytes": 940844,
+      "source": "deterministic local synthesis; no external sample",
+      "title": "Together Through Mosslight",
+      "category": "cooperative_exploration",
+      "bpm": 90,
+      "key_midi": 57,
+      "mode": "dorian",
+      "bars": 8,
+      "loop_seconds": 21.333333,
+      "instrumentation": [
+        "reed",
+        "synthesized bass",
+        "soft drums",
+        "pulse"
+      ],
+      "structure": "eight-bar chord progression, bass movement, syncopated motif and synthesized rhythm"
+    },
+    {
+      "path": "assets/audio/music_tournament_clash.wav",
+      "role": "original structured tournament music",
+      "sha256": "5ebb4831f1d3db27f2a50b3d5958933e3173dc0ac9ae8c3767edb97b6dd158cb",
+      "size_bytes": 784044,
+      "source": "deterministic local synthesis; no external sample",
+      "title": "Clash of Clans",
+      "category": "tournament",
+      "bpm": 108,
+      "key_midi": 50,
+      "mode": "harmonic_minor",
+      "bars": 8,
+      "loop_seconds": 17.777778,
+      "instrumentation": [
+        "low",
+        "synthesized bass",
+        "soft drums",
+        "pulse"
+      ],
+      "structure": "eight-bar chord progression, bass movement, syncopated motif and synthesized rhythm"
     }
   ]
 }

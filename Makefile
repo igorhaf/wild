@@ -41,6 +41,7 @@ test: import
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/scene-flow-smoke.log --headless --path . --script res://tests/scene_flow_smoke.gd
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/elemental-memory-smoke.log --headless --path . --script res://tests/elemental_memory_smoke.gd
 	$(PYTHON) tools/validate_assets.py
+	$(PYTHON) tools/validate_audio_catalog.py
 	$(PYTHON) tools/validate_content.py
 	$(PYTHON) tests/ai_combat_benchmark_unit.py
 
@@ -80,4 +81,5 @@ regenerate-content:
 
 verify-assets:
 	$(PYTHON) tools/validate_assets.py
+	$(PYTHON) tools/validate_audio_catalog.py
 	$(PYTHON) tools/validate_content.py

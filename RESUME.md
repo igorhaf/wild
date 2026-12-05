@@ -22,11 +22,12 @@
 - `0068-cooperative-expedition-minigame.md`: expedição diária cronometrada de três santuários, companion animal IA ou coop local P1/P2, três dificuldades, score, recorde, vitória/timeout, replay e prêmio diário idempotente. Smoke, fluxo de doze cenas, `make test` com os 12 smokes, validadores e captura OpenGL repetível/revisada passaram; evidência `.agent/evidence/cooperative-expedition-minigame-v1.md`.
 - `0069-gate14-minigames-verified.md`: matriz formal dos doze jogos, smokes na suíte, entrada/retorno, capturas e escopo de igualdade competitiva; GATE-14 verificado com limitações declaradas.
 - `0070-audio-catalog-audit.md`: 27 WAVs catalogados, mas apenas uma faixa composta e nenhum controle de volume por categoria; GATE-15 segue pendente. Relatório `.agent/evidence/audio-catalog-audit-v1.md`.
+- `0071-audio-music-catalog.md`: 15 composições locais novas + Mosslight = 16 faixas em 15 categorias; síntese reproduzível duas vezes, manifesto enriquecido e validador integrado. `make test` passou. Evidência `.agent/evidence/audio-music-catalog-v1.md`; GATE-15 segue pendente.
 - `make test` e validadores de conteúdo/assets passaram nesta retomada. Capturas `.agent/evidence/flag-capture-1280x720.png`, `.agent/evidence/survival-waves-1280x720.png` e `.agent/evidence/creature-football-1280x720.png`.
 
 ## Próximas ações
 
-1. Compor localmente 15 novas faixas estruturadas para totalizar 16, com metadados/proveniência e verificação de loop; depois implementar buses/controles independentes e fechar a matriz de efeitos da seção 42.
+1. Implementar integração de reprodução por contexto e buses/controles persistentes separados para música, SFX, ambiente e UI; seguir com a matriz de efeitos da seção 42 e revisão auditiva/loop.
 2. Diagnosticar enviesamento do laboratório com amostras pareadas independentes, calibrar controladamente e executar um benchmark novo, versionado.
 3. Prosseguir pelas unidades e pacotes integrais dos 21 gates em `ROADMAP.md` e `ACCEPTANCE_CRITERIA.md`, sem reduzir escopo.
 

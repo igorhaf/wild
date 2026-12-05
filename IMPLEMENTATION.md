@@ -8,6 +8,13 @@
 - Verificações focadas: importação Godot 4.6.1, `exploration_smoke`, `validate_assets.py` e captura OpenGL 1280×720 revisada. Captura `.agent/evidence/exploration-mosslight-1280x720.png` SHA-256 `b7511cd1ec0b76e4798857c0cd55699fb465948cb2c21f39248c8a2fb34e8835`; log `.agent/logs/exploration-background-smoke.log`.
 - Esta alteração visual não aprova o gate artístico global: outros biomas, transições, animação ambiental e inspeção ampla ainda estão pendentes. A atribuição de licença de redistribuição segue pendente da definição da licença open source do projeto; a proveniência registra os Termos de Uso consultados e seus limites.
 
+## Catálogo musical procedural original v1
+
+- `tools/generate_audio.py` sintetiza 15 novas faixas originais e determinísticas, além do tema Mosslight preexistente: menu, biomas aquático/aéreo/cavernoso/prado/pântano, duas arenas, chefe e fase, evento, minigame, comunidade, cooperação e torneio. Cada nova faixa tem oito compassos, harmonia/modalidade, baixo, motivo sincopado, timbre diferenciado e percussão sintetizada; não usa samples externos.
+- O manifesto registra título, contexto, BPM, raiz MIDI, modo, compassos, instrumentação, forma, duração do loop, SHA-256 e origem. `tools/validate_audio_catalog.py` verifica contagem/categorias, integridade dos hashes, WAV mono PCM16 a 22,05 kHz, duração, teto de pico de 0,80 e silêncio nas bordas. Está integrado a `make test` e `verify-assets`.
+- Duas regenerações integrais produziram hash agregado idêntico `44ad583d7bda75cc13901081c7976e4cd51a53262d75b3202e538ba250146323`; `make test` passou nesta revisão.
+- A biblioteca está produzida e validada estruturalmente, sem declarar reprodução em runtime ou avaliação auditiva subjetiva. Controles independentes de volume, integração de faixas por contexto, efeitos da matriz pendente e revisão de emenda/mix continuam em aberto; GATE-15 não está aprovado.
+
 ## Inventário animal — armazenamento e economia v1
 
 - `scripts/equipment_inventory.gd` persiste uma bolsa local versionada separada do XP, com saldo de Grove Tokens, itens únicos, reivindicações idempotentes, instâncias determinísticas e equipamento selecionado por criatura.

@@ -265,3 +265,10 @@ Integrados seis amuletos emprestados e quatro estratos de nível real ao vetor c
 - Catálogo atual: 27 sons sintetizados e hashados; um tema de exploração, uma cama ambiente de arena e 25 efeitos curtos. Validadores passam.
 - Especificação pede ao menos 16 composições estruturadas, cobertura por contexto, efeitos específicos, loops sem emenda audível e controles independentes para música/SFX/ambiente/UI. Apenas 1 faixa composta foi localizada; controles por categoria não existem.
 - GATE-15 continua pendente. Lacunas/plano em `.agent/evidence/audio-catalog-audit-v1.md`; checkpoint 0070. Próxima implementação é a biblioteca musical.
+
+## 2026-12-04 — Catálogo musical original v1
+
+- Adicionei 15 composições sintetizadas localmente às 16 faixas do requisito (inclui Mosslight preexistente), em 15 categorias: menu, cinco biomas, duas arenas, chefe/fase de chefe, festival/evento, minigame, comunidade, expedição cooperativa e torneio.
+- Cada faixa nova tem oito compassos com progressão harmônica, baixo, motivo melódico sincopado e percussão sintetizada. Metadados incluem BPM, nota-raiz MIDI, modo, instrumentação, duração, estrutura e proveniência sem samples externos.
+- Regeração completa duas vezes: hash agregado idêntico `44ad583d7bda75cc13901081c7976e4cd51a53262d75b3202e538ba250146323`. `validate_audio_catalog.py` confirma 16 faixas, WAV mono PCM16/22,05 kHz, duração, hashes, pico <= 0,80 e bordas silenciosas; `validate_assets.py` e `make test` passaram.
+- Evidência `.agent/evidence/audio-music-catalog-v1.md`, checkpoint 0071. GATE-15 permanece pendente: bus/controles independentes, áudio de defesa/esquiva/elementos/fusões/evolução/vocalizações e ambiências específicas ainda não foram implementados ou verificados; loop não recebeu revisão auditiva subjetiva.

@@ -13,6 +13,34 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 RATE = 22050
 
+MUSIC_TRACKS = (
+    {"file":"music_menu_theme.wav", "title":"Wildseed Welcome", "category":"menu", "bpm":92, "root":60, "mode":"major", "progression":[0, 4, 5, 3], "motif":[0, 2, 4, 5, 4, 2, 1, 2], "voice":"glass", "pulse":0.34},
+    {"file":"music_reedwater_delta.wav", "title":"Reedwater Delta", "category":"biome_aquatic", "bpm":82, "root":57, "mode":"mixolydian", "progression":[0, 4, 3, 0], "motif":[0, 2, 4, 6, 4, 2, 1, 4], "voice":"reed", "pulse":0.18},
+    {"file":"music_skycanopy_windways.wav", "title":"Skycanopy Windways", "category":"biome_aerial", "bpm":104, "root":62, "mode":"lydian", "progression":[0, 4, 1, 4], "motif":[0, 2, 3, 6, 4, 3, 2, 0], "voice":"glass", "pulse":0.25},
+    {"file":"music_stoneburrow_cavern.wav", "title":"Stoneburrow Echoes", "category":"biome_cavern", "bpm":78, "root":50, "mode":"dorian", "progression":[0, 5, 2, 4], "motif":[0, 3, 4, 2, 6, 4, 3, 1], "voice":"wood", "pulse":0.10},
+    {"file":"music_sunmeadow_canopy.wav", "title":"Sunmeadow Canopy", "category":"biome_meadow", "bpm":96, "root":65, "mode":"major", "progression":[0, 3, 4, 0], "motif":[0, 2, 4, 6, 5, 4, 2, 1], "voice":"plucked", "pulse":0.22},
+    {"file":"music_rainroot_marsh.wav", "title":"Rainroot Marsh", "category":"biome_marsh", "bpm":86, "root":55, "mode":"dorian", "progression":[0, 3, 5, 4], "motif":[0, 2, 3, 5, 4, 2, 0, 3], "voice":"reed", "pulse":0.14},
+    {"file":"music_arena_verdant_ring.wav", "title":"Verdant Ring", "category":"arena", "bpm":112, "root":57, "mode":"mixolydian", "progression":[0, 3, 4, 5], "motif":[0, 2, 4, 2, 5, 4, 2, 4], "voice":"wood", "pulse":0.46},
+    {"file":"music_arena_crystal_trial.wav", "title":"Crystal Trial", "category":"arena", "bpm":118, "root":62, "mode":"minor", "progression":[0, 5, 3, 6], "motif":[0, 3, 5, 6, 5, 3, 2, 0], "voice":"glass", "pulse":0.55},
+    {"file":"music_rootback_ancient_guardian.wav", "title":"Rootback, Ancient Guardian", "category":"boss", "bpm":88, "root":45, "mode":"minor", "progression":[0, 5, 3, 6], "motif":[0, 0, 3, 4, 6, 5, 3, 0], "voice":"low", "pulse":0.66},
+    {"file":"music_rootback_awakening.wav", "title":"Rootback Awakening", "category":"boss_phase", "bpm":98, "root":48, "mode":"phrygian", "progression":[0, 1, 5, 6], "motif":[0, 1, 5, 4, 3, 1, 6, 5], "voice":"low", "pulse":0.72},
+    {"file":"music_seedmoon_festival.wav", "title":"Seedmoon Festival", "category":"event", "bpm":108, "root":60, "mode":"lydian", "progression":[0, 4, 1, 5], "motif":[0, 2, 4, 6, 5, 3, 2, 4], "voice":"glass", "pulse":0.42},
+    {"file":"music_wildgames_carnival.wav", "title":"Wildgames Carnival", "category":"minigame", "bpm":116, "root":62, "mode":"major", "progression":[0, 4, 5, 3], "motif":[0, 4, 2, 5, 4, 6, 5, 2], "voice":"plucked", "pulse":0.52},
+    {"file":"music_hollow_community.wav", "title":"Hollow Hearth Gathering", "category":"community", "bpm":80, "root":55, "mode":"major", "progression":[0, 4, 1, 5], "motif":[0, 2, 4, 5, 3, 2, 1, 0], "voice":"wood", "pulse":0.12},
+    {"file":"music_cooperative_expedition.wav", "title":"Together Through Mosslight", "category":"cooperative_exploration", "bpm":90, "root":57, "mode":"dorian", "progression":[0, 4, 3, 5], "motif":[0, 2, 4, 5, 4, 6, 5, 2], "voice":"reed", "pulse":0.24},
+    {"file":"music_tournament_clash.wav", "title":"Clash of Clans", "category":"tournament", "bpm":108, "root":50, "mode":"harmonic_minor", "progression":[0, 3, 4, 6], "motif":[0, 3, 4, 6, 5, 4, 3, 1], "voice":"low", "pulse":0.62},
+)
+
+SCALES = {
+    "major":(0, 2, 4, 5, 7, 9, 11),
+    "minor":(0, 2, 3, 5, 7, 8, 10),
+    "dorian":(0, 2, 3, 5, 7, 9, 10),
+    "mixolydian":(0, 2, 4, 5, 7, 9, 10),
+    "lydian":(0, 2, 4, 6, 7, 9, 11),
+    "phrygian":(0, 1, 3, 5, 7, 8, 10),
+    "harmonic_minor":(0, 2, 3, 5, 7, 8, 11),
+}
+
 
 def write_wav(path: Path, samples, loop: bool = False):
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -53,6 +81,10 @@ def update_manifest():
         (ROOT / "assets/audio/treasure_found.wav", "soft original chime for discovered seed caches"),
         (ROOT / "assets/audio/precision_hit.wav", "short original ping for a seed target hit"),
     )
+    paths = paths + tuple(
+        (ROOT / "assets/audio" / track["file"], f"original structured {track['category']} music")
+        for track in MUSIC_TRACKS
+    )
     assets = []
     for path, role in paths:
         entry = {
@@ -63,7 +95,17 @@ def update_manifest():
             "source": "deterministic local synthesis; no external sample",
         }
         if path.name == "mosslight_theme.wav":
-            entry["loop_seconds"] = 16.0
+            entry.update({"loop_seconds": 16.0, "title": "Mosslight Theme", "category": "exploration",
+                          "bpm": 72, "key_midi": 62, "mode": "major", "bars": 4,
+                          "instrumentation": ["glass bells", "soft chord pad", "sub-bass"],
+                          "structure": "four changing chords with a recurring bell melody"})
+        track = next((item for item in MUSIC_TRACKS if item["file"] == path.name), None)
+        if track:
+            entry.update({"title": track["title"], "category": track["category"],
+                          "bpm": track["bpm"], "key_midi": track["root"], "mode": track["mode"],
+                          "bars": 8, "loop_seconds": round(32 * 60.0 / track["bpm"], 6),
+                          "instrumentation": [track["voice"], "synthesized bass", "soft drums", "pulse"],
+                          "structure": "eight-bar chord progression, bass movement, syncopated motif and synthesized rhythm"})
         assets.append(entry)
     manifest = {
         "generator": "tools/generate_audio.py",
@@ -141,6 +183,100 @@ def mosslight_theme():
     if peak > 0.0:
         samples = [sample * (0.72 / peak) for sample in samples]
     return samples
+
+
+def midi_hz(note: int) -> float:
+    return 440.0 * (2.0 ** ((note - 69) / 12.0))
+
+
+def _add_note(buffer, start, duration, frequency, voice, amplitude):
+    """Add a deterministic, enveloped synthesized note to a mono buffer."""
+    first = max(0, int(start * RATE))
+    last = min(len(buffer), int((start + duration) * RATE))
+    count = max(1, last - first)
+    for index in range(first, last):
+        age = (index / RATE) - start
+        phase = 2.0 * math.pi * frequency * age
+        progress = (index - first) / count
+        attack = min(1.0, age / (0.012 if voice in ("plucked", "glass") else 0.035))
+        release = min(1.0, max(0.0, (duration - age) / 0.07))
+        if voice == "glass":
+            tone = math.sin(phase) + 0.32 * math.sin(phase * 2.01) + 0.10 * math.sin(phase * 3.97)
+            envelope = math.exp(-1.9 * age) * attack * release
+        elif voice == "reed":
+            tone = math.sin(phase) + 0.24 * math.sin(phase * 2.0) + 0.08 * math.sin(phase * 3.0)
+            envelope = (0.72 + 0.28 * math.sin(math.pi * progress)) * attack * release
+        elif voice == "wood":
+            tone = math.sin(phase) + 0.18 * math.sin(phase * 2.7)
+            envelope = (0.78 + 0.22 * math.sin(math.pi * progress)) * attack * release
+        elif voice == "low":
+            tone = math.sin(phase) + 0.28 * math.sin(phase * 0.5) + 0.08 * math.sin(phase * 2.0)
+            envelope = (0.85 + 0.15 * math.sin(math.pi * progress)) * attack * release
+        else:  # plucked
+            tone = math.sin(phase) + 0.22 * math.sin(phase * 2.0) + 0.07 * math.sin(phase * 3.0)
+            envelope = math.exp(-3.8 * age) * attack * release
+        buffer[index] += amplitude * tone * envelope
+
+
+def _add_drum(buffer, start, frequency, amplitude, decay):
+    first = max(0, int(start * RATE))
+    last = min(len(buffer), first + int(0.22 * RATE))
+    for index in range(first, last):
+        age = (index - first) / RATE
+        sweep = frequency * (1.0 - min(0.72, age * 3.0))
+        buffer[index] += amplitude * math.sin(2.0 * math.pi * sweep * age) * math.exp(-decay * age)
+
+
+def structured_music(track):
+    """Render an original eight-bar loop with harmony, bass, melody and rhythm."""
+    beat = 60.0 / track["bpm"]
+    duration = beat * 32.0
+    samples = [0.0] * int(round(RATE * duration))
+    scale = SCALES[track["mode"]]
+    root = track["root"]
+    progression = track["progression"]
+    # Eight bars: one changing triad, bass movement, and a syncopated motif per bar.
+    for bar in range(8):
+        bar_start = bar * beat * 4.0
+        degree = progression[bar % len(progression)]
+        triad_degrees = (degree, (degree + 2) % 7, (degree + 4) % 7)
+        for chord_degree in triad_degrees:
+            note = root + scale[chord_degree] + (12 if chord_degree < degree else 0)
+            _add_note(samples, bar_start, beat * 3.85, midi_hz(note), track["voice"], 0.018)
+        bass_note = root - 24 + scale[degree]
+        for beat_index in (0, 2):
+            _add_note(samples, bar_start + beat * beat_index, beat * 1.7,
+                      midi_hz(bass_note), "low", 0.052)
+        for step, motif_degree in enumerate(track["motif"]):
+            if (step + bar) % 7 == 6:
+                continue
+            start = bar_start + beat * (step * 0.5) + (beat * 0.125 if (bar + step) % 3 == 1 else 0.0)
+            octave = 12 if track["category"] in ("boss", "boss_phase", "tournament") else 19
+            note = root + octave + scale[motif_degree]
+            note_duration = beat * (0.34 if step % 2 else 0.48)
+            _add_note(samples, start, note_duration, midi_hz(note), track["voice"], 0.055)
+        # Soft kick and alternating woody/clap accents; no sampled material.
+        for beat_index in range(4):
+            at = bar_start + beat * beat_index
+            _add_drum(samples, at, 78.0 if beat_index in (0, 2) else 48.0,
+                      0.075 if beat_index in (0, 2) else 0.032, 22.0)
+        for beat_index in (1, 3):
+            _add_drum(samples, bar_start + beat * beat_index, 190.0, 0.027, 30.0)
+        # A quiet, synthesized high pulse gives each arrangement its own density.
+        for eighth in range(8):
+            if (eighth + bar) % 2 == 0:
+                at = bar_start + beat * (eighth * 0.5)
+                _add_note(samples, at, min(beat * 0.12, 0.09), 4800.0,
+                          "glass", track["pulse"] * 0.004)
+    # A short zero-crossing bed at each edge removes clicks at the repeat seam.
+    edge = int(0.012 * RATE)
+    for index in range(edge):
+        fade = index / max(1, edge - 1)
+        samples[index] *= fade
+        samples[-1 - index] *= fade
+    peak = max(abs(value) for value in samples) or 1.0
+    gain = min(0.78 / peak, 1.0)
+    return [value * gain for value in samples]
 
 
 def ground_race_start():
@@ -628,6 +764,8 @@ def rootback_impact():
 if __name__ == "__main__":
     write_wav(ROOT / "assets/audio/arena_ambience.wav", ambience())
     write_wav(ROOT / "assets/audio/mosslight_theme.wav", mosslight_theme())
+    for music_track in MUSIC_TRACKS:
+        write_wav(ROOT / "assets/audio" / music_track["file"], structured_music(music_track), loop=True)
     write_wav(ROOT / "assets/audio/ground_race_start.wav", ground_race_start())
     write_wav(ROOT / "assets/audio/aquatic_race_start.wav", aquatic_race_start())
     write_wav(ROOT / "assets/audio/aquatic_pearl.wav", aquatic_pearl())
