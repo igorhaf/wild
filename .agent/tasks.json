@@ -1987,7 +1987,7 @@
     },
     {
       "id": "rpg.battle_ledger_v1",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "rpg.playable_battle_flow_v1"
       ],
@@ -1998,7 +1998,26 @@
         "tools/validate_content.py",
         "Makefile"
       ],
-      "acceptance": "Persist completed tactical matches as schema-versioned records containing stable match ID, seed, rules/content versions, environment, both teams, ordered events, outcome and final state hash. Reload and validate records, reject malformed/version-mismatched data, deduplicate result rewards across re-entry, and reproduce final hashes by replay. Verify with isolated save paths and full regression; do not claim GATE-10 balance or acceptance."
+      "acceptance": "Persist completed tactical matches as schema-versioned records containing stable match ID, seed, rules/content versions, environment, both teams, ordered events, outcome and final state hash. Reload and validate records, reject malformed/version-mismatched data, deduplicate result rewards across re-entry, and reproduce final hashes by replay. Verify with isolated save paths and full regression; do not claim GATE-10 balance or acceptance.",
+      "evidence": ".agent/evidence/rpg-battle-ledger-v1.md; ledger/UI smokes and make test PASS."
+    },
+    {
+      "id": "rpg.battle_balance_audit_v1",
+      "status": "pending",
+      "depends_on": [
+        "rpg.battle_ledger_v1"
+      ],
+      "files": [
+        "scripts/rpg_battle.gd",
+        "scripts/rpg_battle_ui.gd",
+        "content/rpg_rules.json",
+        "content/rpg_synergies.json",
+        "content/rpg_environments.json",
+        "tests/rpg_battle_balance_smoke.gd",
+        "tools/benchmark_rpg_battle.py",
+        "Makefile"
+      ],
+      "acceptance": "Run a deterministic, version-pinned and paired RPG battle matrix across supported team sizes, environments, formation/loadout compositions and both sides. Report completion/timeouts, win rates with uncertainty, battle length and action/KO distribution; reproduce the report exactly and diagnose outliers before tuning. Do not loosen acceptance criteria or claim full RPG balance/GATE-10."
     }
   ]
 }

@@ -11,6 +11,7 @@ var roster: Dictionary = {}
 var synergy_catalog: Dictionary = {}
 var synergy_recipes: Array = []
 var environment_catalog: Dictionary = {}
+var environment_catalog_version := ""
 var environment: Dictionary = {}
 var seed_value: int
 var round_number := 0
@@ -39,6 +40,7 @@ func _init(seed: int = 1) -> void:
 	rules = parsed_rules
 	synergy_catalog = parsed_synergies
 	synergy_recipes = parsed_synergies.get("recipes", [])
+	environment_catalog_version = str(parsed_environments.get("catalog_version", ""))
 	for field in parsed_environments.get("environments", []):
 		environment_catalog[str(field.id)] = field
 	for fighter in parsed_roster.fighters:
@@ -130,7 +132,7 @@ func submit_action(actor_id: String, action_id: String, target_id: String = "", 
 	# A guard remains active until the protected unit is hit or its next activation.
 	actor.guard = 0
 	_clear_actor_protection(actor_id, actor)
-	var event := {"round": round_number, "actor": actor_id, "action": action_id, "target": target_id, "amount": 0}
+	var event := {"round": round_number, "actor": actor_id, "action": action_id, "target": target_id, "requested_target": target_id, "amount": 0}
 	match action_id:
 		"strike":
 			var target_id_after_protection := target_id
@@ -258,7 +260,7 @@ func get_state() -> Dictionary:
 		"current_actor": current_actor_id(), "combatants": combatants.duplicate(true),
 		"result": result.duplicate(true), "history": history.duplicate(true),
 		"synergy_catalog_version": str(synergy_catalog.get("catalog_version", "")),
-		"environment_catalog_version": str(environment_catalog.get("catalog_version", ""))
+		"environment_catalog_version": environment_catalog_version
 	}
 
 

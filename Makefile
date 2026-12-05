@@ -26,6 +26,7 @@ test: import
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/audio-effects-smoke.log --headless --path . --script res://tests/audio_effects_smoke.gd
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/main-menu-smoke.log --headless --path . --script res://tests/main_menu_smoke.gd
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/rpg-battle-ui-smoke.log --headless --path . --script res://tests/rpg_battle_ui_smoke.gd
+	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/rpg-battle-ledger-smoke.log --headless --path . --script res://tests/rpg_battle_ledger_smoke.gd
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/rpg-battle-smoke.log --headless --path . --script res://tests/rpg_battle_smoke.gd
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/class-mechanics-smoke.log --headless --path . --script res://tests/class_mechanics_smoke.gd
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/competitive-capacity-smoke.log --headless --path . --script res://tests/competitive_capacity_smoke.gd

@@ -377,3 +377,11 @@ A execução AI-only de 100.224 jogos continua válida como baseline de sua pró
 - Ao terminar, `ProfileStore` registra partida/vitória da equipe azul e XP de quem participou; contribuidores de sinergia contam como participantes. Uma guarda impede repetição por redesenho. Smoke isolou e recarregou o perfil e verificou a recompensa de 125 XP numa vitória ativa 1×1.
 - `main_menu_smoke`, `rpg_battle_ui_smoke`, `make test` e validadores passaram. Capturas do menu/setup/formação em 1280×720 foram revisadas. Evidência `.agent/evidence/rpg-playable-battle-flow-v1.md`, checkpoint `0086-rpg-playable-battle-flow.md`.
 - Ainda faltam arquivo versionado de replay/histórico, avaliação de equilíbrio da IA, mais espécies/receitas e critérios restantes do GATE-10.
+
+## Ledger de partidas táticas v1
+
+- `scripts/rpg_battle_ledger.gd` persiste partidas encerradas em schema versionado com ID determinístico SHA-256 sobre payload canônico, seed, versões de regras/catálogos, ambiente, equipes, eventos, resultado e hash final. Carga rejeita estruturas inválidas, versões incompatíveis, campos desconhecidos e payloads cujo ID não confere; replay recompõe o resultado a partir das ações na ordem original.
+- Ações preservam alvo solicitado e alvo resolvido após proteção. Eventos derivados de ticks são validados e reproduzidos como consequência das ações do motor. O ledger evita duplicação de registros idênticos.
+- `ProfileStore` migra para schema 2 e persiste claims de recompensa com partidas/vitórias/XP; a mesma partida não recompensa novamente a mesma criatura após reload. A tela de resultado escreve o ledger antes de encerrar o registro local.
+- Smokes de ledger/UI e `make test` passaram. Evidência `.agent/evidence/rpg-battle-ledger-v1.md`, checkpoint `0087-rpg-battle-ledger.md`.
+- GATE-10 segue parcial: validação de equilíbrio, mais conteúdo e critérios restantes do RPG ainda não foram satisfeitos.

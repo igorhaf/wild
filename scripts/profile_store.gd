@@ -1,10 +1,11 @@
 extends RefCounted
 
-const SCHEMA_VERSION := 1
+const SCHEMA_VERSION := 2
 const MAX_LEVEL := 100
 
 var save_path := "user://anima_wilds_profile.json"
 var creatures: Dictionary = {}
+var rewarded_match_claims: Dictionary = {}
 var xp_curve := {"base":75.0, "linear":25.0, "quadratic":8.0}
 
 
@@ -80,6 +81,46 @@ func record_match(creature_id: String, won: bool, engaged: bool) -> Dictionary:
 	return result
 
 
+func record_match_once(match_id: String, creature_id: String, won: bool, engaged: bool) -> Dictionary:
+	if match_id.is_empty() or creature_id.is_empty():
+		return {"recorded": false, "error": "match_and_creature_required"}
+	var claim_id := "%s|%s" % [match_id, creature_id]
+	if rewarded_match_claims.has(claim_id):
+		var existing := get_progress(creature_id)
+		return {"recorded": false, "earned": 0, "matches": int(existing.matches), "wins": int(existing.wins), "level": int(existing.level)}
+	var had_previous_progress := creatures.has(creature_id)
+	var previous_progress: Dictionary = creatures[creature_id].duplicate(true) if had_previous_progress else {}
+	var progress := get_progress(creature_id)
+	progress.matches = int(progress.matches) + 1
+	if won:
+		progress.wins = int(progress.wins) + 1
+	var earned := (25 if engaged else 0) + (100 if won and engaged else 0)
+	progress.xp_total = int(progress.xp_total) + earned
+	if int(progress.level) < MAX_LEVEL:
+		progress.xp_current = int(progress.xp_current) + earned
+	var levels_gained := 0
+	while int(progress.level) < MAX_LEVEL and int(progress.xp_current) >= xp_to_next(int(progress.level)):
+		progress.xp_current = int(progress.xp_current) - xp_to_next(int(progress.level))
+		progress.level = int(progress.level) + 1
+		levels_gained += 1
+	if int(progress.level) >= MAX_LEVEL:
+		progress.xp_current = 0
+	creatures[creature_id] = progress
+	rewarded_match_claims[claim_id] = true
+	if not _save():
+		if had_previous_progress:
+			creatures[creature_id] = previous_progress
+		else:
+			creatures.erase(creature_id)
+		rewarded_match_claims.erase(claim_id)
+		return {"recorded": false, "earned": 0, "error": "profile_save_failed"}
+	return {
+		"recorded": true, "earned": earned, "levels_gained": levels_gained,
+		"level": int(progress.level), "xp_current": int(progress.xp_current),
+		"xp_to_next": xp_to_next(int(progress.level)), "matches": int(progress.matches), "wins": int(progress.wins)
+	}
+
+
 func _new_progress() -> Dictionary:
 	return {"level": 1, "xp_current": 0, "xp_total": 0, "matches": 0, "wins": 0}
 
@@ -92,9 +133,13 @@ func _load() -> void:
 		push_warning("Could not read local player profile: %s" % save_path)
 		return
 	var parsed: Variant = JSON.parse_string(file.get_as_text())
-	if not parsed is Dictionary or int(parsed.get("schema_version", 0)) != SCHEMA_VERSION or not parsed.get("creatures", {}) is Dictionary:
+	var stored_schema := int(parsed.get("schema_version", 0)) if parsed is Dictionary else 0
+	if not parsed is Dictionary or stored_schema < 1 or stored_schema > SCHEMA_VERSION or not parsed.get("creatures", {}) is Dictionary:
 		push_warning("Local player profile is invalid; starting with a clean profile in memory.")
 		return
+	var claims_value: Variant = parsed.get("rewarded_match_claims", {})
+	if claims_value is Dictionary:
+		rewarded_match_claims = claims_value.duplicate(true)
 	for creature_id in parsed.creatures:
 		var value: Variant = parsed.creatures[creature_id]
 		if not value is Dictionary:
@@ -108,13 +153,13 @@ func _load() -> void:
 		creatures[str(creature_id)] = progress
 
 
-func _save() -> void:
+func _save() -> bool:
 	var temp_path := save_path + ".tmp"
 	var file := FileAccess.open(temp_path, FileAccess.WRITE)
 	if file == null:
 		push_warning("Could not write local player profile: %s" % temp_path)
-		return
-	file.store_string(JSON.stringify({"schema_version": SCHEMA_VERSION, "creatures": creatures}, "\t") + "\n")
+		return false
+	file.store_string(JSON.stringify({"schema_version": SCHEMA_VERSION, "creatures": creatures, "rewarded_match_claims": rewarded_match_claims}, "\t") + "\n")
 	file.flush()
 	file.close()
 	var temp_absolute := ProjectSettings.globalize_path(temp_path)
@@ -126,3 +171,4 @@ func _save() -> void:
 		error = DirAccess.rename_absolute(temp_absolute, destination_absolute)
 	if error != OK:
 		push_warning("Could not replace local player profile: %s" % save_path)
+	return error == OK

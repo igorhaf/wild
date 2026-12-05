@@ -4,7 +4,7 @@
 
 - Goal nativo `01a23e5c-67fe-7a61-b23f-4db0c543bf17` permanece ativo.
 - Escopo integral e requisitos: `PROJECT_SPEC.md` (SHA-256 `9735540430b82d34cca8588da594d162914739f03b1c25d7393812a7bfa331b6`). Não declarar gates globais sem evidência.
-- Tarefa atual: `rpg.battle_ledger_v1`; checkpoint mais recente: `0086-rpg-playable-battle-flow.md`.
+- Tarefa atual: `rpg.battle_balance_audit_v1`; checkpoint mais recente: `0087-rpg-battle-ledger.md`. O ledger está concluído; GATE-10 continua parcial.
 - GATE-14: `VERIFIED` (12/12), relatório `.agent/reports/gate-14-minigames-acceptance-v1.md`; snapshot `.agent/evidence/gate-progress-audit-v14.md`. Esse estado aprova somente o catálogo funcional dos minigames. Outros 15 gates seguem em progresso e 5 não iniciados; Goal ativo.
 
 ## Laboratório de combate
@@ -31,8 +31,8 @@
 
 ## Próximas ações
 
-1. Completar os destinos funcionais restantes da seção 34 e os respectivos sistemas de jogo; a unidade `phase1.main_menu_full_access` está em progresso.
-2. Diagnosticar enviesamento do laboratório com amostras pareadas independentes, calibrar controladamente e executar um benchmark novo, versionado.
+1. Executar `rpg.battle_balance_audit_v1`: benchmark pareado, versionado e reproduzível do RPG por tamanho, campo, equipe e política de IA; registrar incerteza e outliers antes de qualquer ajuste.
+2. Retomar `phase1.main_menu_full_access` e os destinos funcionais que faltam na seção 34.
 3. Prosseguir pelas unidades e pacotes integrais dos 21 gates em `ROADMAP.md` e `ACCEPTANCE_CRITERIA.md`, sem reduzir escopo.
 
 Preservar o arquivo preexistente `goal` e o manifesto mutável do laboratório; não os incluir no Git. Não publicar nem distribuir externamente.
@@ -63,3 +63,6 @@ Preservar o arquivo preexistente `goal` e o manifesto mutável do laboratório; 
 - `0085-rpg-environment-joint-actions.md`: três ambientes com cura/modificadores; sinergias cobram ambos os participantes, refletem posições da formação e registram resolução determinística. Smokes e `make test` passaram; GATE-10 segue parcial. Próxima tarefa: `rpg.playable_battle_flow_v1` — integrar seleção de equipe/ambiente e ações do motor à UI tática local.
 
 - `0086-rpg-playable-battle-flow.md`: setup local de time/campo/tamanho, combate 2D 1×1–4×4, IA determinística para Red e perfil com W/L/XP idempotentes; rota pelo menu, smokes, suíte e capturas revisadas. GATE-10 segue parcial. Próxima tarefa: `rpg.battle_ledger_v1` — persistir o histórico/replay completo com regras, times, eventos e hash final.
+
+- `0087-rpg-battle-ledger.md`: ledger persistente de RPG com versão, ID canônico, validação, replay/hash exato, recarga e recompensas idempotentes; smoke focal, UI smoke e `make test` passaram. GATE-10 segue parcial.
+- Próxima ação RPG: `rpg.battle_balance_audit_v1`, montar benchmark pareado e reproduzível por tamanho de equipe, campo, composição e política de IA; diagnosticar enviesamentos antes de ajustes. Em paralelo, fases restantes e os outros gates permanecem no escopo do Goal.

@@ -1,6 +1,7 @@
 extends Control
 
 const BattleScript := preload("res://scripts/rpg_battle.gd")
+const BattleLedgerScript := preload("res://scripts/rpg_battle_ledger.gd")
 const ProfileStoreScript := preload("res://scripts/profile_store.gd")
 const MAIN_MENU_SCENE := "res://scenes/main_menu.tscn"
 const BACKGROUND_TEXTURE := "res://assets/backgrounds/mosslight-grove-background.png"
@@ -18,6 +19,7 @@ var red_selectors: Array[OptionButton] = []
 var size_buttons: Dictionary = {}
 var content_root: Control
 var battle: RefCounted
+var battle_ledger: RefCounted
 var profile_store: RefCounted
 var blue_team_species: Array[String] = []
 var unit_buttons: Dictionary = {}
@@ -39,6 +41,7 @@ var selected_partner_id := ""
 func _ready() -> void:
 	anchors_preset = Control.PRESET_FULL_RECT
 	_load_catalogs()
+	battle_ledger = BattleLedgerScript.new()
 	profile_store = ProfileStoreScript.new()
 	get_node("/root/AudioSettings").stop_ambience_track()
 	get_node("/root/AudioSettings").play_music_track("res://assets/audio/music_arena_crystal_trial.wav", -12.0)
@@ -367,7 +370,6 @@ func _refresh_battle_view() -> void:
 func _record_battle_progress() -> void:
 	if result_recorded or not battle.result.finished:
 		return
-	result_recorded = true
 	var active_units: Dictionary = {}
 	for event in battle.history:
 		var actor_id := str(event.get("actor", ""))
@@ -378,9 +380,16 @@ func _record_battle_progress() -> void:
 				active_units[str(participant_id)] = true
 	var earned_xp := 0
 	var player_won := str(battle.result.winner) == "blue"
+	var ledger_result: Dictionary = battle_ledger.record_completed_match(battle.get_state())
+	if not bool(ledger_result.get("ok", false)):
+		push_warning("Could not save the tactical battle record: %s" % str(ledger_result.get("error", "unknown")))
+		return
+	var match_id := str(ledger_result.record.match_id)
+	result_recorded = true
+	set_meta("battle_match_id", match_id)
 	for slot in range(blue_team_species.size()):
 		var engaged := active_units.has("blue:%d" % slot)
-		var reward: Dictionary = profile_store.record_match(blue_team_species[slot], player_won, engaged)
+		var reward: Dictionary = profile_store.record_match_once(match_id, blue_team_species[slot], player_won, engaged)
 		earned_xp += int(reward.get("earned", 0))
 	set_meta("earned_profile_xp", earned_xp)
 
