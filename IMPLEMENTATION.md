@@ -567,3 +567,9 @@ A execução AI-only de 100.224 jogos continua válida como baseline de sua pró
 - Estado ativo de corrida, altura/velocidade/gravidade de salto, aterrissagem, janela de contra e flash de contra agora vive no registro azul. Aliases preservam controles e HUD. A assinatura de equipe cobre esses valores.
 - `team_arena_smoke` comprovou sincronização bidirecional, alteração do hash e reset; `arena_smoke` validou corrida, salto, ataques aéreos e counters; `combat_determinism_smoke` e `ai_only_smoke` passaram.
 - `make test` integral não executado por processos Godot preexistentes ativos. GATE-08 permanece aberto. Evidência `.agent/evidence/primary-locomotion-team-state-v1.md`; checkpoint 0115.
+
+## Orientação e animação dos primários em estado de equipe — unidade 0116
+
+- Facing azul/vermelho, ataque restante, hit-flash/elapsed e estado/tempo de animação agora são aliases de campos primários. A assinatura inclui orientação, estado de animação e timers de combate/apresentação; `animation_time` fica no registro mas fora do hash simulado por avançar no relógio de renderização.
+- `team_arena_smoke`, `arena_smoke`, `combat_determinism_smoke` e `ai_only_smoke` passaram. O primeiro replay multirrate revelou dependência do frame rate ao hashear `animation_time`; removi esse campo do hash sem removê-lo do registro e as repetições 60/144 Hz passaram.
+- `make test` integral não executado por processos Godot preexistentes. GATE-08 aberto. Evidência `.agent/evidence/primary-orientation-animation-team-state-v1.md`; checkpoint 0116.

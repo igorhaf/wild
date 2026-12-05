@@ -162,7 +162,22 @@ var rival_element_fused := false
 var class_capacity_normalization_enabled := false
 var unified_capacity_normalization_enabled := false
 var player_is_evolved := false
-var player_facing := 1.0
+var _player_facing_storage := 1.0
+var _rival_facing_storage := -1.0
+var player_facing: float:
+	get:
+		return float(_primary_combatant_field(player_team, "facing", _player_facing_storage))
+	set(value):
+		_player_facing_storage = value
+		_set_primary_combatant_field(player_team, "facing", value)
+var rival_facing: float:
+	get:
+		return float(_primary_combatant_field(rival_team, "facing", _rival_facing_storage))
+	set(value):
+		_rival_facing_storage = value
+		_set_primary_combatant_field(rival_team, "facing", value)
+		if is_instance_valid(rival_sprite):
+			rival_sprite.flip_h = value < 0.0
 var player_is_moving := false
 var player_has_engaged := false
 var player_input_direction := Vector2.ZERO
@@ -380,8 +395,20 @@ var rival_projectile_cd: float:
 		_rival_projectile_cd_storage = value
 		_set_primary_combatant_field(rival_team, "projectile_cooldown", value)
 var projectiles: Array[Dictionary] = []
-var player_attack_flash := 0.0
-var rival_attack_flash := 0.0
+var _player_attack_flash_storage := 0.0
+var _rival_attack_flash_storage := 0.0
+var player_attack_flash: float:
+	get:
+		return float(_primary_combatant_field(player_team, "attack_flash", _player_attack_flash_storage))
+	set(value):
+		_player_attack_flash_storage = value
+		_set_primary_combatant_field(player_team, "attack_flash", value)
+var rival_attack_flash: float:
+	get:
+		return float(_primary_combatant_field(rival_team, "attack_flash", _rival_attack_flash_storage))
+	set(value):
+		_rival_attack_flash_storage = value
+		_set_primary_combatant_field(rival_team, "attack_flash", value)
 var player_special_elapsed: float:
 	get:
 		return float(_primary_combatant_field(player_team, "special_elapsed", _player_special_elapsed_storage))
@@ -581,14 +608,62 @@ var rival_combo_step: int:
 	set(value):
 		_rival_combo_step_storage = value
 		_set_primary_combatant_field(rival_team, "attack_combo_step", value)
-var player_hit_flash := 0.0
-var rival_hit_flash := 0.0
-var player_hit_elapsed := 0.0
-var rival_hit_elapsed := 0.0
-var player_animation_state: FighterAnim = FighterAnim.IDLE
-var rival_animation_state: FighterAnim = FighterAnim.IDLE
-var player_animation_time := 0.0
-var rival_animation_time := 0.0
+var _player_hit_flash_storage := 0.0
+var _rival_hit_flash_storage := 0.0
+var _player_hit_elapsed_storage := 0.0
+var _rival_hit_elapsed_storage := 0.0
+var _player_animation_state_storage: FighterAnim = FighterAnim.IDLE
+var _rival_animation_state_storage: FighterAnim = FighterAnim.IDLE
+var _player_animation_time_storage := 0.0
+var _rival_animation_time_storage := 0.0
+var player_hit_flash: float:
+	get:
+		return float(_primary_combatant_field(player_team, "hit_flash", _player_hit_flash_storage))
+	set(value):
+		_player_hit_flash_storage = value
+		_set_primary_combatant_field(player_team, "hit_flash", value)
+var rival_hit_flash: float:
+	get:
+		return float(_primary_combatant_field(rival_team, "hit_flash", _rival_hit_flash_storage))
+	set(value):
+		_rival_hit_flash_storage = value
+		_set_primary_combatant_field(rival_team, "hit_flash", value)
+var player_hit_elapsed: float:
+	get:
+		return float(_primary_combatant_field(player_team, "hit_elapsed", _player_hit_elapsed_storage))
+	set(value):
+		_player_hit_elapsed_storage = value
+		_set_primary_combatant_field(player_team, "hit_elapsed", value)
+var rival_hit_elapsed: float:
+	get:
+		return float(_primary_combatant_field(rival_team, "hit_elapsed", _rival_hit_elapsed_storage))
+	set(value):
+		_rival_hit_elapsed_storage = value
+		_set_primary_combatant_field(rival_team, "hit_elapsed", value)
+var player_animation_state: FighterAnim:
+	get:
+		return int(_primary_combatant_field(player_team, "animation_state", _player_animation_state_storage))
+	set(value):
+		_player_animation_state_storage = value
+		_set_primary_combatant_field(player_team, "animation_state", value)
+var rival_animation_state: FighterAnim:
+	get:
+		return int(_primary_combatant_field(rival_team, "animation_state", _rival_animation_state_storage))
+	set(value):
+		_rival_animation_state_storage = value
+		_set_primary_combatant_field(rival_team, "animation_state", value)
+var player_animation_time: float:
+	get:
+		return float(_primary_combatant_field(player_team, "animation_time", _player_animation_time_storage))
+	set(value):
+		_player_animation_time_storage = value
+		_set_primary_combatant_field(player_team, "animation_time", value)
+var rival_animation_time: float:
+	get:
+		return float(_primary_combatant_field(rival_team, "animation_time", _rival_animation_time_storage))
+	set(value):
+		_rival_animation_time_storage = value
+		_set_primary_combatant_field(rival_team, "animation_time", value)
 var special_flash: float:
 	get:
 		return float(_primary_combatant_field(player_team, "special_flash", _special_flash_storage))
@@ -1593,6 +1668,7 @@ func _team_state_signature(team: Array[Dictionary]) -> Array:
 		var dash_direction: Vector2 = combatant.get("dash_direction", Vector2.ZERO)
 		signature.append([
 			str(combatant.id), str(combatant.team), int(combatant.fighter_index), _quantize_sim_value(position.x), _quantize_sim_value(position.y),
+			_quantize_sim_value(float(combatant.get("facing", 1.0))),
 			_quantize_sim_value(_combatant_hp(combatant)), _quantize_sim_value(float(combatant.max_hp)),
 			_quantize_sim_value(float(combatant.get("energy", 0.0))),
 			_quantize_sim_value(float(combatant.attack_cooldown)),
@@ -1608,6 +1684,7 @@ func _team_state_signature(team: Array[Dictionary]) -> Array:
 			int(combatant.get("attack_vertical_direction", 0)),
 			_quantize_sim_value(float(combatant.get("attack_damage_scale", 1.0))),
 			int(combatant.get("attack_combo_step", 0)),
+			_quantize_sim_value(float(combatant.get("attack_flash", 0.0))),
 			_quantize_sim_value(float(combatant.get("special_cooldown", 0.0))),
 			_quantize_sim_value(float(combatant.get("special_elapsed", 0.0))),
 			_quantize_sim_value(float(combatant.get("special_duration", 0.0))),
@@ -1632,6 +1709,9 @@ func _team_state_signature(team: Array[Dictionary]) -> Array:
 			_quantize_sim_value(float(combatant.get("counter_flash", 0.0))),
 			_quantize_sim_value(float(combatant.get("stagger_meter", 0.0))),
 			bool(combatant.get("guarding", false)),
+			_quantize_sim_value(float(combatant.get("hit_flash", 0.0))),
+			_quantize_sim_value(float(combatant.get("hit_elapsed", 0.0))),
+			int(combatant.get("animation_state", FighterAnim.IDLE)),
 			_quantize_sim_value(float(combatant.hitstun)),
 			_quantize_sim_value(float(combatant.knockdown)),
 			_quantize_sim_value(float(combatant.recovery_invulnerability)),
@@ -1792,7 +1872,7 @@ func _create_fighters() -> void:
 	rival_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	var rival_scale := float(rival_fighter.get("idle_scale", 0.24)) if rival_sprite.hframes == 4 else 0.24
 	rival_sprite.scale = Vector2(rival_scale, rival_scale)
-	rival_sprite.flip_h = true
+	rival_facing = -1.0
 	rival_sprite.position = Vector2(0.0, -52.0)
 	rival.add_child(rival_sprite)
 	arena_team_size = clampi(arena_team_size, 1, 4)
@@ -1840,7 +1920,7 @@ func _set_arena_team_size(requested_size: int) -> void:
 	rival_sprite.hframes = 4 if arena_roster[1].has("idle_animation") else 1
 	rival_sprite.scale = Vector2(0.24, 0.24)
 	rival_sprite.position = Vector2(0.0, -52.0)
-	rival_sprite.flip_h = true
+	rival_facing = -1.0
 	arena_team_size = new_size
 	player_team[0].team = "blue"
 	rival_team[0].team = "red"
@@ -1953,7 +2033,7 @@ func _set_boss_challenge_mode(cooperative: bool = false) -> void:
 	rival_sprite.hframes = 1
 	rival_sprite.scale = Vector2(0.16, 0.16)
 	rival_sprite.position = Vector2(0.0, -82.0)
-	rival_sprite.flip_h = false
+	rival_facing = 1.0
 	rival_hp = float(rival_team[0].max_hp)
 	boss_phase = 1
 	boss_attack_cycle = 0
@@ -2019,7 +2099,7 @@ func _set_ai_only_mode(blue_fighter_index: int = -1, red_fighter_index: int = -1
 	rival_sprite.hframes = 4 if arena_roster[rival_fighter_index].has("idle_animation") else 1
 	rival_sprite.scale = Vector2(float(arena_roster[rival_fighter_index].get("idle_scale", 0.24)), float(arena_roster[rival_fighter_index].get("idle_scale", 0.24)))
 	rival_sprite.position = Vector2(0.0, -52.0)
-	rival_sprite.flip_h = true
+	rival_facing = -1.0
 	_refresh_combatant_registry()
 	_reset_match()
 	# Mirror the 1v1 spawn positions around the arena center for side-balance runs.
@@ -2153,7 +2233,7 @@ func _queue_ai_only_rival_command() -> void:
 		return
 	var target_position := ai_only_player_snapshot_position if target.node == player else _combatant_position(target)
 	var offset := target_position - rival.position
-	var facing := signf(offset.x) if not is_zero_approx(offset.x) else (-1.0 if rival_sprite.flip_h else 1.0)
+	var facing := signf(offset.x) if not is_zero_approx(offset.x) else rival_facing
 	var attack_box := _make_melee_hitbox(ai_only_rival_snapshot_position, facing, float(fighter.reach), 56.0)
 	var in_attack_range := attack_box.intersects(_make_hurtbox(target_position))
 	var distance := offset.length()
@@ -2187,7 +2267,7 @@ func _queue_ai_only_rival_command() -> void:
 		rival_combo_step = 0
 	var damage_scaling: Array = combo_profile.damage_scaling
 	rival_attack_damage_scale = float(damage_scaling[mini(rival_combo_step, damage_scaling.size() - 1)])
-	rival_sprite.flip_h = facing < 0.0
+	rival_facing = facing
 	_telemetry_add("red_attack_starts", 1)
 	rival_attack_cd = float(fighter.attack_profile.duration)
 	rival_attack_elapsed = 0.0
@@ -2956,7 +3036,7 @@ func _configure_rival_roster_fighter(fighter_index: int) -> void:
 	var sprite_scale := float(fighter.get("idle_scale", 0.24)) if rival_sprite.hframes == 4 else 0.24
 	rival_sprite.scale = Vector2(sprite_scale, sprite_scale)
 	rival_sprite.position = Vector2(0.0, -52.0)
-	rival_sprite.flip_h = true
+	rival_facing = -1.0
 
 
 func _refresh_combatant_registry() -> void:
@@ -2970,7 +3050,7 @@ func _make_primary_combatant(node: Node2D, sprite: Sprite2D, team_id: String, fi
 	var fighter: Dictionary = arena_roster[fighter_index]
 	var maximum_hp := float(fighter.get("max_hp", 100.0))
 	var maximum_energy := float(fighter.get("max_energy", _energy_rules().get("maximum_energy", 100.0)))
-	return {"id":str(fighter.id), "team":team_id, "fighter_index":fighter_index, "node":node, "sprite":sprite, "primary":true, "hp":maximum_hp, "max_hp":maximum_hp, "energy":maximum_energy, "spawn_position":node.position, "initial_facing":facing, "attack_cooldown":0.0, "attack_windup":0.0, "attack_elapsed":0.0, "attack_duration":0.0, "attack_startup":0.0, "attack_active":0.0, "attack_pending":false, "attack_resolved":false, "attack_connected":false, "attack_heavy":false, "attack_vertical_direction":0, "attack_damage_scale":1.0, "attack_combo_step":0, "special_cooldown":0.0, "special_elapsed":0.0, "special_duration":0.0, "special_startup":0.0, "special_active":0.0, "special_pending":false, "special_flash":0.0, "dash_cooldown":0.0, "dash_invulnerability":0.0, "dash_animation_remaining":0.0, "dash_elapsed":0.0, "dash_direction":Vector2.ZERO, "dash_move_pending":false, "projectile_cooldown":0.0, "is_running":false, "air_height":0.0, "jump_velocity":0.0, "jump_gravity":920.0, "landing_timer":0.0, "counter_window":0.0, "counter_flash":0.0, "hitstun":0.0, "knockdown":0.0, "recovery_invulnerability":0.0, "stagger_meter":0.0, "guarding":false, "status_timers":{}, "facing":facing}
+	return {"id":str(fighter.id), "team":team_id, "fighter_index":fighter_index, "node":node, "sprite":sprite, "primary":true, "hp":maximum_hp, "max_hp":maximum_hp, "energy":maximum_energy, "spawn_position":node.position, "initial_facing":facing, "attack_cooldown":0.0, "attack_windup":0.0, "attack_elapsed":0.0, "attack_duration":0.0, "attack_startup":0.0, "attack_active":0.0, "attack_pending":false, "attack_resolved":false, "attack_connected":false, "attack_heavy":false, "attack_vertical_direction":0, "attack_damage_scale":1.0, "attack_combo_step":0, "attack_flash":0.0, "special_cooldown":0.0, "special_elapsed":0.0, "special_duration":0.0, "special_startup":0.0, "special_active":0.0, "special_pending":false, "special_flash":0.0, "dash_cooldown":0.0, "dash_invulnerability":0.0, "dash_animation_remaining":0.0, "dash_elapsed":0.0, "dash_direction":Vector2.ZERO, "dash_move_pending":false, "projectile_cooldown":0.0, "is_running":false, "air_height":0.0, "jump_velocity":0.0, "jump_gravity":920.0, "landing_timer":0.0, "counter_window":0.0, "counter_flash":0.0, "hit_flash":0.0, "hit_elapsed":0.0, "animation_state":FighterAnim.IDLE, "animation_time":0.0, "hitstun":0.0, "knockdown":0.0, "recovery_invulnerability":0.0, "stagger_meter":0.0, "guarding":false, "status_timers":{}, "facing":facing}
 
 
 func _create_support_combatant(fighter_index: int, team_id: String, spawn: Vector2, faces_left: bool) -> Dictionary:
@@ -3680,7 +3760,7 @@ func _update_rival(delta: float) -> void:
 	var target_position := ai_only_player_snapshot_position if _uses_competitive_rival_profile() and bool(target.primary) else _combatant_position(target)
 	var offset: Vector2 = target_position - rival.position
 	var distance := offset.length()
-	var rival_facing := signf(offset.x) if not is_zero_approx(offset.x) else (-1.0 if rival_sprite.flip_h else 1.0)
+	var rival_facing := signf(offset.x) if not is_zero_approx(offset.x) else self.rival_facing
 	var rival_reach := float(rival_fighter.reach) if _uses_competitive_rival_profile() else RIVAL_REACH
 	var attack_box := _make_melee_hitbox(rival.position, rival_facing, rival_reach, 58.0)
 	var target_box := _make_hurtbox(target_position)
@@ -3714,7 +3794,7 @@ func _update_rival(delta: float) -> void:
 		rival_attack_pending = true
 		rival_attack_resolved = false
 	if absf(offset.x) > 2.0:
-		rival_sprite.flip_h = offset.x < 0.0
+		rival_facing = -1.0 if offset.x < 0.0 else 1.0
 	rival.position = Vector2(
 		clampf(rival.position.x, ARENA_RECT.position.x + 25.0, ARENA_RECT.end.x - 25.0),
 		clampf(rival.position.y, ARENA_RECT.position.y + 32.0, ARENA_RECT.end.y - 5.0)
@@ -3764,7 +3844,7 @@ func _update_boss_rival(delta: float) -> void:
 		if offset.length() > 142.0:
 			rival.position += offset.normalized() * (56.0 + float(boss_phase - 1) * 9.0) * delta
 		if absf(offset.x) > 2.0:
-			rival_sprite.flip_h = offset.x > 0.0
+			rival_facing = 1.0 if offset.x > 0.0 else -1.0
 	rival.position = Vector2(
 		clampf(rival.position.x, ARENA_RECT.position.x + 72.0, ARENA_RECT.end.x - 72.0),
 		clampf(rival.position.y, ARENA_RECT.position.y + 48.0, ARENA_RECT.end.y - 12.0)
@@ -3829,7 +3909,7 @@ func _update_fighter_animation(fighter: Node2D, sprite: Sprite2D, delta: float, 
 		rival_animation_state = state
 		rival_animation_time = state_time
 	var base_y := (-63.0 - player_air_height) if is_player else -52.0
-	var facing := player_facing if is_player else (-1.0 if rival_sprite.flip_h else 1.0)
+	var facing := player_facing if is_player else rival_facing
 	sprite.position = Vector2.ZERO
 	sprite.rotation = 0.0
 	var fighter_content: Dictionary = _current_fighter() if is_player else arena_roster[1]
@@ -4065,7 +4145,7 @@ func _tick_rival_attack_animation(delta: float) -> void:
 
 
 func _resolve_rival_melee_impact() -> void:
-	var facing := -1.0 if rival_sprite.flip_h else 1.0
+	var facing := rival_facing
 	var rival_fighter: Dictionary = arena_roster[int(rival_team[0].fighter_index)]
 	var rival_reach := float(rival_fighter.reach) if _uses_competitive_rival_profile() else RIVAL_REACH
 	var attack_box := _make_melee_hitbox(rival.position, facing, rival_reach, 58.0)
@@ -4809,6 +4889,12 @@ func _reset_match() -> void:
 	rival_hit_flash = 0.0
 	player_hit_elapsed = 0.0
 	rival_hit_elapsed = 0.0
+	player_animation_state = FighterAnim.IDLE
+	rival_animation_state = FighterAnim.IDLE
+	player_animation_time = 0.0
+	rival_animation_time = 0.0
+	player_facing = 1.0
+	rival_facing = -1.0
 	dash_cd = 0.0
 	dash_invulnerability_timer = 0.0
 	player_dash_animation_timer = 0.0
@@ -4817,6 +4903,7 @@ func _reset_match() -> void:
 	player_dash_move_pending = false
 	player_input_direction = Vector2.ZERO
 	player_run_requested = false
+	player_is_moving = false
 	player_is_running = false
 	player_air_height = 0.0
 	player_jump_velocity = 0.0
@@ -4993,7 +5080,7 @@ func _draw() -> void:
 				draw_circle(rival.position, 116.0, warning_color)
 				draw_arc(rival.position, 116.0 * (0.65 + 0.35 * telegraph_progress), 0.0, TAU, 48, Color("#ffe09b"), 3.0, true)
 			else:
-				var sweep_left := rival.position.x if rival_sprite.flip_h else rival.position.x - 184.0
+				var sweep_left := rival.position.x if rival_facing < 0.0 else rival.position.x - 184.0
 				draw_rect(Rect2(sweep_left, rival.position.y - 50.0, 184.0, 100.0), warning_color)
 				draw_rect(Rect2(sweep_left, rival.position.y - 50.0, 184.0, 100.0), Color("#ffe09b"), false, 3.0)
 		if boss_challenge_mode and boss_vulnerable_timer > 0.0:
