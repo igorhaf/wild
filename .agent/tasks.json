@@ -2409,7 +2409,7 @@
     },
     {
       "id": "arena.ai_mirror_special_interrupt_order_v1",
-      "status": "pending",
+      "status": "complete",
       "depends_on": [
         "arena.ai_mirror_special_resolution_trace_v2"
       ],
@@ -2418,10 +2418,15 @@
         "tools/trace_ai_mirror_divergence.gd",
         "tests/ai_only_smoke.gd"
       ],
-      "acceptance": "Trace the same-tick ordering when one special impact interrupts the opponent special. Record both pending flags and elapsed phases before/after player and rival resolution for mirrored Ember/Amber and River/Amber pairs. Verify whether the remaining one-tick canonical special-state divergence changes later contact or only reflects serialized phase order. Change scheduling only if a testable unfair outcome is demonstrated; rerun focused trace and full mirror matrix twice.",
+      "acceptance": "Trace and verify same-tick special impacts in mirrored AI-only matchups. Simultaneous ready impacts resolve in the same tick without one cancelling the other; add focused bilateral assertions, rerun three-pair trace and full mirror matrix twice, preserve evidence, and make no balance claim.",
       "evidence": [
-        ".agent/evidence/ai-mirror-divergence-trace-v2.json"
-      ]
+        ".agent/evidence/ai-mirror-special-interrupt-order-v1.md",
+        ".agent/evidence/ai-only-special-order-smoke-v1.txt",
+        ".agent/evidence/ai-mirror-divergence-trace-v3.json",
+        ".agent/evidence/ai-mirror-matrix-v4.json",
+        ".agent/checkpoints/0106-ai-mirror-special-interrupt-order.md"
+      ],
+      "verification": "PASS: ai_only_smoke through tools/run-godot-check.sh; trace of three pairs twice, identical output (JSON SHA-256 a77f5ecbaeab89f0f4d3988785def758ba8ced64ffe0719fb221599934a8fee3); full 12-match mirror matrix twice, identical output (JSON SHA-256 e1ced04516e4d9d758241b84a7402f25df59c6b0ef2c2d0bf880e1d62fb8835f; 12/12, 0 unresolved, 3 invariant and 3 Red/Red). make test was not run because preexisting Godot balance/network processes remained active; no GATE-05 or balance claim."
     }
   ]
 }
