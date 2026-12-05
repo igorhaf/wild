@@ -13,7 +13,7 @@ const (
 	MaxPayload     = 1024
 	MinMessageKind = byte(1)
 	MaxV1Kind      = byte(7)
-	MaxV2Kind      = byte(11)
+	MaxV2Kind      = byte(12)
 )
 
 var (

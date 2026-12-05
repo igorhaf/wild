@@ -1,6 +1,7 @@
 package lobby
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"net/http"
@@ -251,6 +252,245 @@ func TestAuthoritativeCoopStartInputSnapshotAndDisconnectResult(t *testing.T) {
 	if aborted.Kind != 11 || !strings.Contains(string(aborted.Payload), "aborted") {
 		t.Fatalf("disconnect should end the cooperative session without a reward: %+v", aborted)
 	}
+}
+
+func TestCooperativeFaultScheduleAndReconnectRejectsReplayedSequence(t *testing.T) {
+	gameServer := NewServer()
+	gameServer.seedSource = func() (uint64, error) { return 0x5eed1234, nil }
+	httpServer := httptest.NewServer(gameServer.Handler())
+	t.Cleanup(httpServer.Close)
+	proxy := delayedWebSocketProxy(t, "ws"+strings.TrimPrefix(httpServer.URL, "http")+"/ws")
+	t.Cleanup(proxy.Close)
+	url := "ws" + strings.TrimPrefix(proxy.URL, "http") + "/ws"
+	host := dialAndHello(t, url, "fault-host")
+	guest := dialAndHello(t, url, "fault-guest")
+	defer guest.CloseNow()
+	created := sendAndRead(t, host, protocol.Frame{Version: 1, Kind: 3, Sequence: 2, Payload: []byte("{}")})
+	var roomInfo struct {
+		RoomID string `json:"room_id"`
+	}
+	if err := json.Unmarshal(created.Payload, &roomInfo); err != nil {
+		t.Fatal(err)
+	}
+	joinPayload, _ := json.Marshal(map[string]string{"room_id": roomInfo.RoomID})
+	sendAndRead(t, guest, protocol.Frame{Version: 1, Kind: 4, Sequence: 2, Payload: joinPayload})
+	start, _ := (protocol.Frame{Version: protocol.Version2, Kind: 8, Sequence: 3, Payload: []byte("{}")}).MarshalBinary()
+	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
+	defer cancel()
+	if err := host.Write(ctx, websocket.MessageBinary, start); err != nil {
+		t.Fatal(err)
+	}
+	hostStarted := readFrame(t, host)
+	guestStarted := readFrame(t, guest)
+	if hostStarted.Kind != 8 || guestStarted.Kind != 8 {
+		t.Fatal("both participants must receive Start before fault injection")
+	}
+	var hostStart struct {
+		ReconnectToken string `json:"reconnect_token"`
+	}
+	if err := json.Unmarshal(hostStarted.Payload, &hostStart); err != nil || len(hostStart.ReconnectToken) != 32 {
+		t.Fatalf("Start must issue a slot-bound reconnect token: %+v, %v", hostStart, err)
+	}
+	queue := func(conn *websocket.Conn, sequence uint32, inputID uint32, action string) {
+		t.Helper()
+		payload, _ := json.Marshal(map[string]any{"input_id": inputID, "action": action})
+		frame, err := (protocol.Frame{Version: protocol.Version2, Kind: 9, Sequence: sequence, Payload: payload}).MarshalBinary()
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := conn.Write(ctx, websocket.MessageBinary, frame); err != nil {
+			t.Fatal(err)
+		}
+	}
+	queue(host, 4, 1, "east")
+	waitQueuedInputs(t, gameServer, roomInfo.RoomID, [2]uint32{1, 0})
+	gameServer.TickOnce()      // guest input is deliberately absent for this tick.
+	queue(guest, 3, 1, "west") // proxy delays the frame before delivering it.
+	waitQueuedInputs(t, gameServer, roomInfo.RoomID, [2]uint32{1, 1})
+	gameServer.TickOnce()
+	gameServer.TickOnce() // both clients intentionally drop input for tick three.
+	queue(host, 5, 2, "south")
+	queue(guest, 4, 2, "north") // the proxy delivers these with different fixed delays.
+	waitQueuedInputs(t, gameServer, roomInfo.RoomID, [2]uint32{2, 2})
+	gameServer.TickOnce()
+	gameServer.TickOnce()
+	gameServer.TickOnce() // tick six publishes the shared snapshot.
+	hostSnapshot := readFrame(t, host)
+	guestSnapshot := readFrame(t, guest)
+	if hostSnapshot.Kind != 10 || guestSnapshot.Kind != 10 {
+		t.Fatalf("delayed/dropped inputs should still converge on a periodic snapshot: host=%+v guest=%+v", hostSnapshot, guestSnapshot)
+	}
+	var hostState, guestState struct {
+		Tick      uint64    `json:"tick"`
+		InputIDs  [2]uint32 `json:"input_ids"`
+		StateHash string    `json:"state_hash"`
+	}
+	if err := json.Unmarshal(hostSnapshot.Payload, &hostState); err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal(guestSnapshot.Payload, &guestState); err != nil {
+		t.Fatal(err)
+	}
+	if hostState != guestState || hostState.Tick != 6 || hostState.InputIDs != [2]uint32{2, 2} {
+		t.Fatalf("fixed fault schedule must converge at tick six: host=%+v guest=%+v", hostState, guestState)
+	}
+	if hostState.StateHash != "7fd1a834afb203a74ca32e1445aa00017d4ca291017f93d7755cb9c697b97463" {
+		t.Fatalf("seeded fault schedule changed unexpectedly: hash=%s", hostState.StateHash)
+	}
+	t.Logf("fault-schedule tick-six hash=%s", hostState.StateHash)
+	_ = host.CloseNow() // abrupt connection loss authoritatively aborts the match.
+	aborted := readFrame(t, guest)
+	if aborted.Version != protocol.Version2 || aborted.Kind != 11 || !strings.Contains(string(aborted.Payload), `"outcome":"aborted"`) {
+		t.Fatalf("remaining participant should receive an authoritative abort: %+v", aborted)
+	}
+	var result struct {
+		StateHash string `json:"state_hash"`
+	}
+	if err := json.Unmarshal(aborted.Payload, &result); err != nil {
+		t.Fatal(err)
+	}
+	gameServer.mu.Lock()
+	serverHash := gameServer.rooms[roomInfo.RoomID].game.StateHash()
+	gameServer.mu.Unlock()
+	if len(result.StateHash) != 64 || result.StateHash != serverHash {
+		t.Fatalf("abort result must bind the server's terminal state: result=%s server=%s", result.StateHash, serverHash)
+	}
+	// A fresh connection can retrieve the same authoritative abort once; replaying
+	reconnected := dialAndHello(t, url, "fault-host-reconnected")
+	defer reconnected.CloseNow()
+	resumePayload, _ := json.Marshal(map[string]string{"room_id": roomInfo.RoomID, "reconnect_token": hostStart.ReconnectToken})
+	resume, _ := (protocol.Frame{Version: protocol.Version2, Kind: 12, Sequence: 2, Payload: resumePayload}).MarshalBinary()
+	if err := reconnected.Write(ctx, websocket.MessageBinary, resume); err != nil {
+		t.Fatal(err)
+	}
+	if err := reconnected.Write(ctx, websocket.MessageBinary, resume); err != nil {
+		t.Fatal(err)
+	}
+	resumedAbort := readFrame(t, reconnected)
+	if resumedAbort.Kind != 11 {
+		t.Fatalf("reconnected session should retrieve the authoritative terminal result: %+v", resumedAbort)
+	}
+	if !bytes.Equal(resumedAbort.Payload, aborted.Payload) {
+		t.Fatal("the remaining peer and reconnected peer must receive the identical abort result")
+	}
+	readCtx, readCancel := context.WithTimeout(context.Background(), time.Second)
+	defer readCancel()
+	if _, _, err := reconnected.Read(readCtx); err == nil {
+		t.Fatal("duplicate resume sequence after reconnect must close the session without another result")
+	}
+	replayedToken := dialAndHello(t, url, "fault-host-token-replay")
+	defer replayedToken.CloseNow()
+	if err := replayedToken.Write(ctx, websocket.MessageBinary, resume); err != nil {
+		t.Fatal(err)
+	}
+	replayRejected := readFrame(t, replayedToken)
+	if replayRejected.Version != protocol.Version2 || replayRejected.Kind != 6 || !strings.Contains(string(replayRejected.Payload), "already used") {
+		t.Fatalf("a consumed reconnect token must be rejected even with a fresh sequence: %+v", replayRejected)
+	}
+
+	// The old match stays terminal. New sessions can start a fresh room and
+	// receive one shared authoritative start state after the abort.
+	restartHost := dialAndHello(t, url, "restart-host")
+	restartGuest := dialAndHello(t, url, "restart-guest")
+	defer restartHost.CloseNow()
+	defer restartGuest.CloseNow()
+	restartRoom := sendAndRead(t, restartHost, protocol.Frame{Version: 1, Kind: 3, Sequence: 2, Payload: []byte("{}")})
+	var restartInfo struct {
+		RoomID string `json:"room_id"`
+	}
+	if err := json.Unmarshal(restartRoom.Payload, &restartInfo); err != nil {
+		t.Fatal(err)
+	}
+	restartJoin, _ := json.Marshal(map[string]string{"room_id": restartInfo.RoomID})
+	sendAndRead(t, restartGuest, protocol.Frame{Version: 1, Kind: 4, Sequence: 2, Payload: restartJoin})
+	restartFrame, _ := (protocol.Frame{Version: protocol.Version2, Kind: 8, Sequence: 3, Payload: []byte("{}")}).MarshalBinary()
+	if err := restartHost.Write(ctx, websocket.MessageBinary, restartFrame); err != nil {
+		t.Fatal(err)
+	}
+	restartedHostState := readFrame(t, restartHost)
+	restartedGuestState := readFrame(t, restartGuest)
+	var restartedHost, restartedGuest struct {
+		PlayerSlot int `json:"player_slot"`
+		Snapshot   struct {
+			Seed      string `json:"seed"`
+			StateHash string `json:"state_hash"`
+		} `json:"snapshot"`
+	}
+	if err := json.Unmarshal(restartedHostState.Payload, &restartedHost); err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal(restartedGuestState.Payload, &restartedGuest); err != nil {
+		t.Fatal(err)
+	}
+	if restartedHostState.Kind != 8 || restartedGuestState.Kind != 8 || restartedHost.PlayerSlot != 0 || restartedGuest.PlayerSlot != 1 || restartedHost.Snapshot.Seed != restartedGuest.Snapshot.Seed || restartedHost.Snapshot.StateHash != restartedGuest.Snapshot.StateHash {
+		t.Fatal("a fresh room after abort should restart with one shared authoritative state")
+	}
+}
+
+func waitQueuedInputs(t *testing.T, server *Server, roomID string, expected [2]uint32) {
+	t.Helper()
+	deadline := time.Now().Add(time.Second)
+	for time.Now().Before(deadline) {
+		server.mu.Lock()
+		currentRoom := server.rooms[roomID]
+		queued := currentRoom != nil && currentRoom.game != nil && currentRoom.game.Snapshot().InputIDs == expected
+		server.mu.Unlock()
+		if queued {
+			return
+		}
+		time.Sleep(time.Millisecond)
+	}
+	t.Fatalf("input fault schedule did not queue IDs %v", expected)
+}
+
+func delayedWebSocketProxy(t *testing.T, upstreamURL string) *httptest.Server {
+	t.Helper()
+	mux := http.NewServeMux()
+	mux.HandleFunc("GET /ws", func(w http.ResponseWriter, r *http.Request) {
+		client, err := websocket.Accept(w, r, nil)
+		if err != nil {
+			return
+		}
+		ctx, cancel := context.WithCancel(r.Context())
+		defer cancel()
+		upstream, _, err := websocket.Dial(ctx, upstreamURL, nil)
+		if err != nil {
+			client.CloseNow()
+			return
+		}
+		defer client.CloseNow()
+		defer upstream.CloseNow()
+		forwardDone := make(chan struct{})
+		go func() {
+			defer close(forwardDone)
+			defer cancel()
+			for {
+				messageType, data, readErr := upstream.Read(ctx)
+				if readErr != nil {
+					return
+				}
+				if writeErr := client.Write(ctx, messageType, data); writeErr != nil {
+					return
+				}
+			}
+		}()
+		for {
+			messageType, data, readErr := client.Read(ctx)
+			if readErr != nil {
+				return
+			}
+			frame, parseErr := protocol.Parse(data)
+			if parseErr == nil && frame.Version == protocol.Version2 && frame.Kind == 9 {
+				// Fixed sequence-derived jitter delays both clients differently while
+				// retaining frame order on each reliable WebSocket connection.
+				time.Sleep(time.Duration(25+int(frame.Sequence%4)*15) * time.Millisecond)
+			}
+			if writeErr := upstream.Write(ctx, messageType, data); writeErr != nil {
+				return
+			}
+		}
+	})
+	return httptest.NewServer(mux)
 }
 
 func dialAndHello(t *testing.T, url, clientID string) *websocket.Conn {

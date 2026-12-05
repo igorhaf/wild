@@ -80,3 +80,12 @@ Para o trial local, um amuleto selecionável e a faixa de nível da criatura sel
 - Decisão: compilar artefatos Go estáticos para Linux/Windows amd64 e incluí-los como recursos Godot; extrair para `user://` antes de executar porque PCK não é um caminho executável. O autoload inicia em `127.0.0.1:0`, valida a prontidão por HTTP e encerra pelo endpoint loopback usando token de 256 bits gerado pelo cliente; parada do Go fecha tick loop e servidor HTTP. O runtime não invoca o toolchain.
 - Limites: build PE foi inspecionado/cross-compiled, mas não executado num Windows nativo. Sem empacotamento dos próprios clientes, installer/AppImage, segurança de sessão remota, NAT/matchmaking/reconexão ou autoridade da arena/RPG. Não aprova GATE-07.
 - Evidência: `.agent/evidence/network-coop-lab-menu-packaging-v1.md`.
+
+## ADR-004 — agenda de falhas WebSocket sem fingir perda IP
+
+- Data: 2026-12-05.
+- Estado: aceito como teste determinístico de integração; não é benchmark de rede nem critério final de resiliência.
+- Contexto: o jogo precisa provar convergência sob atraso/jitter e definir o resultado ao perder um cliente. A camada WebSocket sobre TCP entrega bytes em ordem e retransmite perdas; descartar frames arbitrários quebraria sequência de sessão e testaria protocolo malformado, não gameplay resiliente.
+- Decisão: introduzir atraso/jitter por sequência no proxy do teste, omitir inputs no nível do jogador em tick escolhido, desligar abruptamente um socket e exigir `Result(aborted)` com hash terminal. Cada slot recebe token aleatório de uso único no `Start`; uma nova conexão pode recuperar apenas o resultado terminal enquanto a sala persiste. Sequência duplicada encerra a conexão e replay do token consumido é rejeitado. A recuperação funcional também inicia sala nova com snapshot inicial igual nas duas pontas. Fixar seed/hash e repetir dez vezes.
+- Limites: não simula perda IP real, variação de RTT física, NAT ou retomada de partida ativa/sessão original. Um benchmark posterior deve usar emulador de rede/ambiente real antes de alegar adequação do transporte à competição.
+- Evidência: `.agent/evidence/network-reconnect-fault-harness-v1.md`.

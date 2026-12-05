@@ -40,7 +40,8 @@ type hello struct {
 }
 
 type roomRequest struct {
-	RoomID string `json:"room_id,omitempty"`
+	RoomID         string `json:"room_id,omitempty"`
+	ReconnectToken string `json:"reconnect_token,omitempty"`
 }
 
 type pingRequest struct {
@@ -55,10 +56,11 @@ type wireError struct {
 type startRequest struct{}
 
 type room struct {
-	members map[string]struct{}
-	order   []string
-	host    string
-	game    *cooperative.Game
+	members      map[string]struct{}
+	order        []string
+	host         string
+	game         *cooperative.Game
+	resumeTokens [2]string
 }
 
 type clientSession struct {
@@ -103,6 +105,7 @@ type Server struct {
 	shutdownToken     string
 	shutdownRequested chan struct{}
 	shutdownOnce      sync.Once
+	seedSource        func() (uint64, error)
 }
 
 func NewServer(shutdownToken ...string) *Server {
@@ -110,7 +113,7 @@ func NewServer(shutdownToken ...string) *Server {
 	if len(shutdownToken) > 0 {
 		token = shutdownToken[0]
 	}
-	return &Server{rooms: make(map[string]*room), sessions: make(map[string]*clientSession), shutdownToken: token, shutdownRequested: make(chan struct{})}
+	return &Server{rooms: make(map[string]*room), sessions: make(map[string]*clientSession), shutdownToken: token, shutdownRequested: make(chan struct{}), seedSource: randomSeed}
 }
 
 func NewHandler() http.Handler { return NewServer().Handler() }
@@ -336,6 +339,18 @@ func (s *Server) handleGameMessage(client *clientSession, frame protocol.Frame) 
 		if err := s.queueGameInput(client, input); err != nil {
 			s.writeError(client, protocol.Version2, "input_rejected", err.Error())
 		}
+	case 12:
+		var resume roomRequest
+		if err := decodePayload(frame.Payload, &resume); err != nil || resume.RoomID == "" || len(resume.ReconnectToken) != 32 {
+			s.writeError(client, protocol.Version2, "resume_rejected", "resume requires a room ID and reconnect token")
+			return
+		}
+		payload, err := s.resumeGame(client, resume)
+		if err != nil {
+			s.writeError(client, protocol.Version2, "resume_rejected", err.Error())
+			return
+		}
+		_ = client.write(protocol.Version2, 11, payload)
 	default:
 		s.writeError(client, protocol.Version2, "unsupported_operation", "message is not supported by the match server")
 	}
@@ -386,7 +401,7 @@ func (s *Server) startGame(client *clientSession) ([]delivery, error) {
 	if r == nil || r.host != client.id || len(r.order) != 2 || r.game != nil {
 		return nil, errors.New("only the host can start a full, idle two-player room")
 	}
-	seed, err := randomSeed()
+	seed, err := s.seedSource()
 	if err != nil {
 		return nil, err
 	}
@@ -399,7 +414,12 @@ func (s *Server) startGame(client *clientSession) ([]delivery, error) {
 	snapshot := game.Snapshot()
 	for slot, sessionID := range r.order {
 		if participant := s.sessions[sessionID]; participant != nil {
-			payload, err := json.Marshal(map[string]any{"rules_version": cooperative.RulesVersion, "player_slot": slot, "snapshot": snapshot})
+			reconnectToken, tokenErr := randomID()
+			if tokenErr != nil {
+				return nil, tokenErr
+			}
+			r.resumeTokens[slot] = reconnectToken
+			payload, err := json.Marshal(map[string]any{"rules_version": cooperative.RulesVersion, "player_slot": slot, "reconnect_token": reconnectToken, "snapshot": snapshot})
 			if err != nil {
 				return nil, err
 			}
@@ -407,6 +427,35 @@ func (s *Server) startGame(client *clientSession) ([]delivery, error) {
 		}
 	}
 	return deliveries, nil
+}
+
+func (s *Server) resumeGame(client *clientSession, request roomRequest) ([]byte, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if client.roomID != "" {
+		return nil, errors.New("session already belongs to a room")
+	}
+	r := s.rooms[request.RoomID]
+	if r == nil || r.game == nil || r.game.Status() == "running" {
+		return nil, errors.New("room has no terminal match to resume")
+	}
+	for slot := range r.resumeTokens {
+		expected := r.resumeTokens[slot]
+		if expected == "" || len(expected) != len(request.ReconnectToken) || subtle.ConstantTimeCompare([]byte(expected), []byte(request.ReconnectToken)) != 1 {
+			continue
+		}
+		result := r.game.Result()
+		if result == nil {
+			return nil, errors.New("terminal result is unavailable")
+		}
+		payload, err := json.Marshal(result)
+		if err != nil {
+			return nil, err
+		}
+		r.resumeTokens[slot] = ""
+		return payload, nil
+	}
+	return nil, errors.New("reconnect token is invalid, expired, or already used")
 }
 
 func (s *Server) queueGameInput(client *clientSession, input cooperative.Input) error {

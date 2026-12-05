@@ -55,17 +55,19 @@ func TestRejectMalformedUnsupportedOversizedAndInvalidSequence(t *testing.T) {
 }
 
 func TestVersionTwoGameFrame(t *testing.T) {
-	frame := Frame{Version: Version2, Kind: 8, Sequence: 1, Payload: []byte("{}")}
-	encoded, err := frame.MarshalBinary()
-	if err != nil {
-		t.Fatal(err)
-	}
-	decoded, err := Parse(encoded)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if decoded.Version != Version2 || decoded.Kind != 8 || decoded.Sequence != 1 || !bytes.Equal(decoded.Payload, []byte("{}")) {
-		t.Fatalf("version two round trip mismatch: %#v", decoded)
+	for _, kind := range []byte{8, 12} {
+		frame := Frame{Version: Version2, Kind: kind, Sequence: 1, Payload: []byte("{}")}
+		encoded, err := frame.MarshalBinary()
+		if err != nil {
+			t.Fatal(err)
+		}
+		decoded, err := Parse(encoded)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if decoded.Version != Version2 || decoded.Kind != kind || decoded.Sequence != 1 || !bytes.Equal(decoded.Payload, []byte("{}")) {
+			t.Fatalf("version two round trip mismatch: %#v", decoded)
+		}
 	}
 	if _, err := (Frame{Version: Version, Kind: 8, Sequence: 1}).MarshalBinary(); !errors.Is(err, ErrInvalidKind) {
 		t.Fatalf("version one must reject game-only kinds, got %v", err)

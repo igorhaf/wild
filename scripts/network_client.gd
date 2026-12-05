@@ -12,6 +12,8 @@ var nonce: String = ""
 var state: String = "disconnected"
 var session_id: String = ""
 var game_slot: int = -1
+var room_id: String = ""
+var reconnect_token: String = ""
 var events: Array[Dictionary] = []
 var _hello_sent: bool = false
 var _hello_acked: bool = false
@@ -91,10 +93,13 @@ func poll() -> void:
 			session_id = str(payload.session_id)
 			_emit_event({"version": int(frame.version), "kind": kind, "payload": payload})
 		elif kind == 5 or kind == 6 or kind == 7:
+			if kind == 5:
+				room_id = str(payload.room_id)
 			_emit_event({"version": int(frame.version), "kind": kind, "payload": payload})
 		elif int(frame.version) == Protocol.GAME_VERSION and (kind == 8 or kind == 10 or kind == 11):
 			if kind == 8:
 				game_slot = int(payload.player_slot)
+				reconnect_token = str(payload.reconnect_token)
 			if kind == 8 or kind == 10:
 				var snapshot: Dictionary = payload.snapshot if kind == 8 else payload
 				var input_ids: Array = snapshot.input_ids
@@ -140,6 +145,12 @@ func send_game_input(action: String) -> Error:
 	return OK if result else ERR_CONNECTION_ERROR
 
 
+func resume_game() -> Error:
+	if not _hello_acked or room_id.is_empty() or reconnect_token.length() != 32:
+		return ERR_INVALID_PARAMETER
+	return OK if _send_json(12, {"room_id": room_id, "reconnect_token": reconnect_token}, Protocol.GAME_VERSION) else ERR_CONNECTION_ERROR
+
+
 func close() -> void:
 	if socket != null:
 		socket.close(1000, "client closed")
@@ -177,7 +188,7 @@ func _validate_message(kind: int, payload: Dictionary, version: int) -> bool:
 		7:
 			return version == Protocol.VERSION and not str(payload.get("nonce", "")).is_empty() and str(payload.get("nonce", "")).length() <= 64
 		8:
-			return version == Protocol.GAME_VERSION and str(payload.get("rules_version", "")) == "coop-seed-grove-v1" and int(payload.get("player_slot", -1)) in [0, 1] and _valid_snapshot(payload.get("snapshot", {}))
+			return version == Protocol.GAME_VERSION and str(payload.get("rules_version", "")) == "coop-seed-grove-v1" and int(payload.get("player_slot", -1)) in [0, 1] and str(payload.get("reconnect_token", "")).length() == 32 and _valid_snapshot(payload.get("snapshot", {}))
 		10:
 			return version == Protocol.GAME_VERSION and _valid_snapshot(payload)
 		11:

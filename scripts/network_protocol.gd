@@ -62,5 +62,5 @@ static func _valid_kind(version: int, kind: int) -> bool:
 	if version == VERSION:
 		return kind <= MAX_MESSAGE_KIND
 	if version == GAME_VERSION:
-		return kind <= 11
+		return kind <= 12
 	return false

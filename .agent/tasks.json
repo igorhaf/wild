@@ -2288,21 +2288,53 @@
     },
     {
       "id": "network.reconnect_and_fault_harness_v1",
-      "status": "pending",
+      "status": "complete",
       "depends_on": [
         "network.coop_lab_menu_and_packaged_server_v1"
       ],
       "files": [
-        "server/internal/lobby",
-        "server/internal/simulation/cooperative",
+        "server/internal/protocol/frame.go",
+        "server/internal/protocol/frame_test.go",
+        "server/internal/lobby/server.go",
+        "server/internal/lobby/server_test.go",
+        "scripts/network_protocol.gd",
         "scripts/network_client.gd",
-        "tests/network_lobby_smoke.gd",
-        "Makefile"
+        "tests/network_protocol_smoke.gd",
+        "Makefile",
+        "server/packaged/linux-amd64/anima-wilds-lobby.bin",
+        "server/packaged/windows-amd64/anima-wilds-lobby.exe",
+        "IMPLEMENTATION.md",
+        "PROGRESS.md",
+        "RESUME.md",
+        "NETWORK_SPEC.md",
+        "DECISIONS.md"
       ],
-      "acceptance": "Build a reproducible two-client resilience harness for the authoritative co-op slice. Exercise bounded latency/jitter, dropped or delayed input, abrupt disconnect, reconnect/resume or a clearly authoritative abort/restart, duplicate packets after reconnect, and cleanup. Assert both clients converge on the same terminal hash or both report the same explicit abort; repeat schedules deterministically. Keep all addresses loopback-only and do not claim remote security, complete multiplayer, or GATE-07.",
+      "acceptance": "Build a reproducible two-client loopback resilience harness for the authoritative co-op slice. Exercise bounded latency/jitter, an omitted/delayed player input, abrupt disconnect, one-time retrieval of the same authoritative terminal abort, duplicate sequence rejection, consumed-token replay rejection, and clean restart into a new room. Assert identical tick-six state hashes for both clients, identical terminal abort payloads for the remaining/reconnected peers, and repeat the fixed schedule ten times. Keep all addresses loopback-only; do not claim resume of an active match, remote security, complete multiplayer, or GATE-07.",
       "evidence": [
         ".agent/evidence/network-reconnect-fault-harness-v1.md",
         ".agent/checkpoints/0101-network-resilience.md"
+      ],
+      "verification": "PASS: focused Go fault test ×10; go test ./...; go test -race ./...; make network-lobby-smoke; Godot network_protocol_smoke; Godot editor import; package-local-servers Linux/Windows amd64 (Windows cross-build only). Full make test not repeated after this unit."
+    },
+    {
+      "id": "network.authenticated_session_and_rate_limits_v1",
+      "status": "pending",
+      "depends_on": [
+        "network.reconnect_and_fault_harness_v1"
+      ],
+      "files": [
+        "server/internal/lobby/server.go",
+        "server/internal/lobby/server_test.go",
+        "scripts/network_client.gd",
+        "tests/network_lobby_smoke.gd",
+        "Makefile",
+        "NETWORK_SPEC.md",
+        "SECURITY.md"
+      ],
+      "acceptance": "Add a versioned, bounded session authentication challenge and expiry semantics for the loopback lobby, plus deterministic per-session connection/message rate limits. Reject malformed, expired, replayed and over-limit requests with explicit errors; preserve local offline play, keep server loopback-only, and verify with adversarial Go tests and two-client Godot smoke. Do not claim account identity, transport encryption, public-host security, or GATE-07.",
+      "evidence": [
+        ".agent/evidence/network-session-rate-limits-v1.md",
+        ".agent/checkpoints/0102-network-session-rate-limits.md"
       ]
     }
   ]

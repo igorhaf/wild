@@ -57,7 +57,7 @@ Foi fixada a dependência Go `github.com/coder/websocket v1.8.15` para o servido
 - Offline continua sem dependência de serviço externo.
 - O limite de 1 KiB cobre o framing e payloads do recorte. Outros snapshots/modos exigem orçamento/benchmark próprios.
 - A simulação semente é autoritativa dentro deste protótipo; autoridade de arena/RPG, validação das economias e consistência do resto do jogo seguem ausentes.
-- O protótipo local não tem criptografia/TLS, autenticação, rate limit, persistência, reconexão nem moderação. Seeds e resultados de teste não concedem progressão.
+- O protótipo local não tem criptografia/TLS, identidade de conta, rate limit, persistência de partida, retomada de partida ativa nem moderação. Um token aleatório de uso único permite recuperar apenas o resultado terminal de aborto enquanto a sala permanece na memória. Seeds e resultados de teste não concedem progressão.
 - Nunca aceitar progresso ou resultado competitivo do cliente como autoridade. Cada regra competitiva deve ser validada no servidor Go antes de integração online.
 - Não alterar o bind do protótipo para rede pública. Um futuro servidor exige TLS, autenticação, rate limiting, permissões, auditoria, políticas de sessão e revisão independente de segurança.
 
@@ -70,3 +70,9 @@ Go `1.27.4`, Linux x86-64, foi obtido da página oficial de downloads e instalad
 `scenes/network_coop_lab.tscn` mostra as coordenadas autoritativas num tabuleiro 8×8, posições dos dois animais, sementes restantes, tick confirmado e resultado final. WASD/setas enviam ações pelo `NetworkClient`. `network_coop_lab_smoke.gd` valida a tradução de snapshot/result em UI sem substituir o teste de dois clientes real. A rota pelo menu e o processo empacotado têm smoke próprio.
 
 Desde a unidade 0100, a rota “Network Co-op Lab · Local” no menu chama `LocalLobbyServer`: ele escolhe o executável incluído conforme Linux/Windows amd64, extrai a cópia executável para `user://network_server`, inicia com bind loopback e aguarda `/healthz`. O servidor recebe um token aleatório efêmero para `POST /shutdown`; só o detentor do token pode pedir encerramento, com comparação em tempo constante. O cliente grava log e remove o arquivo de readiness em parada normal. `make package-local-servers` compila os alvos; o jogo não chama o toolchain Go. O executável Windows foi somente cross-compiled no host Linux.
+
+## Harness de resiliência
+
+`TestCooperativeFaultScheduleAndReconnectRejectsReplayedSequence` usa dois clientes WebSocket contra um relay de teste que adiciona 25–80 ms determinísticos a frames de input. Um tick sem comando representa perda de ação no nível do cliente. Seed e agenda fixas produzem hash de snapshot `7fd1a834afb203a74ca32e1445aa00017d4ca291017f93d7755cb9c697b97463`; teste repetido dez vezes. Depois de uma queda abrupta, a outra ponta recebe abort autoritativo vinculado ao hash. Uma nova conexão usa token de uso único para recuperar exatamente o mesmo resultado, e um token já consumido é rejeitado; uma nova sala também pode começar.
+
+Este relay não simula perda IP, RTT variável em rede real ou NAT; WebSocket/TCP retransmite pacotes, então o input omitido não é uma alegação de perda de transporte. A recuperação não retoma partida ativa nem sessão original. Ver `.agent/evidence/network-reconnect-fault-harness-v1.md`.

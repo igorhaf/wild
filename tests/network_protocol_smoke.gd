@@ -20,6 +20,7 @@ func _initialize() -> void:
 	var game_frame: PackedByteArray = Protocol.encode(8, 1, PackedByteArray([0x7b, 0x7d]), Protocol.GAME_VERSION)
 	var game_decoded: Dictionary = Protocol.decode(game_frame)
 	assert(bool(game_decoded.get("ok", false)) and game_decoded.frame.version == 2 and game_decoded.frame.kind == 8, "version 2 should admit game message kinds")
+	assert(Protocol.decode(Protocol.encode(12, 2, "{}".to_utf8_buffer(), Protocol.GAME_VERSION)).ok, "version 2 should admit one-time resume request kind")
 	assert(Protocol.encode(8, 1, PackedByteArray([0x7b, 0x7d])).is_empty(), "version 1 should reject version 2 game kinds")
 	var trailing := encoded.duplicate()
 	trailing.append(0)
