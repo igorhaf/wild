@@ -3,12 +3,17 @@ extends Node
 const BUS_NAMES := ["Music", "SFX", "Ambience", "UI"]
 const SETTINGS_PATH := "user://audio_settings.cfg"
 const DEFAULTS := {"Music": 0.72, "SFX": 0.82, "Ambience": 0.68, "UI": 0.85}
+const UI_CONFIRM_PATH := "res://assets/audio/ui_confirm.wav"
+const UI_CANCEL_PATH := "res://assets/audio/ui_cancel.wav"
 
 var _config := ConfigFile.new()
 var _panel: CanvasLayer
 var _sliders: Dictionary = {}
 var _music_player: AudioStreamPlayer
 var _current_music_path := ""
+var last_cue_path := ""
+var last_cue_bus := ""
+var cue_history: Array[Dictionary] = []
 
 
 func _ready() -> void:
@@ -88,10 +93,35 @@ func stop_music_track() -> void:
 	_current_music_path = ""
 
 
+func play_cue(resource_path: String, bus_name: String = "SFX", player_volume_db: float = -8.0) -> AudioStreamPlayer:
+	if not BUS_NAMES.has(bus_name) or bus_name == "Music":
+		return null
+	last_cue_path = resource_path
+	last_cue_bus = bus_name
+	cue_history.append({"path": resource_path, "bus": bus_name})
+	if cue_history.size() > 128:
+		cue_history.pop_front()
+	if DisplayServer.get_name() == "headless":
+		return null
+	var stream := load(resource_path) as AudioStreamWAV
+	if stream == null:
+		push_warning("Missing sound cue: %s" % resource_path)
+		return null
+	var player := AudioStreamPlayer.new()
+	player.bus = bus_name
+	player.volume_db = player_volume_db
+	player.stream = stream
+	player.finished.connect(player.queue_free)
+	add_child(player)
+	player.play()
+	return player
+
+
 func toggle_panel() -> void:
 	if not is_instance_valid(_panel):
 		_build_panel()
 	_panel.visible = not _panel.visible
+	play_cue(UI_CANCEL_PATH if not _panel.visible else UI_CONFIRM_PATH, "UI", -12.0)
 
 
 func _ensure_buses() -> void:

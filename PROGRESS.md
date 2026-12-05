@@ -286,3 +286,10 @@ Integrados seis amuletos emprestados e quatro estratos de nível real ao vetor c
 - Bosque toca Mosslight; arena Verdant Ring; torneio Clash of Clans; Rootback recebe tema próprio e troca para Awakening ao entrar na fase 2. Minigames selecionam temas de água, céu, prado, cooperação, competição, Seedmoon e Hollow conforme a modalidade.
 - `scene_flow_smoke` confirma seleção ao percorrer as doze modalidades e retorno; `tournament_flow_smoke` confirma trilha/restauração; `audio_settings_smoke` confirma boss/fase; `make test` passou com exit code 0.
 - Evidência `.agent/evidence/audio-context-music-v1.md`, checkpoint 0073. Menu, festival, comunidade e biomas cavernoso/pântano ainda não têm cenas próprias; vários efeitos da seção 42 e audição/mix continuam faltando. GATE-15 permanece pendente.
+
+## 2026-12-04 — Efeitos originais de combate/UI/criaturas v1
+
+- Adicionei 15 cues determinísticos sintetizados localmente: UI confirm/cancel, ataque, defesa, esquiva, poder, elemento, fusão, evolução, vitória/derrota e vocalizações harmônicas individuais para Fox, Badger, Otter e Beetle.
+- Integrei-os à abertura/fechamento do painel e aos eventos da arena, incluindo vocalização no resultado. O smoke testa cada caminho, bus/categoria e condição de desbloqueio; benchmark fast suprime playback de cues.
+- Regeração integral duas vezes idêntica (`f9e64bd6969242b466e498ceaf3098c28203d25414f54e79f120aed05e5491d8`); validadores passaram; `make test` exit 0.
+- Evidência `.agent/evidence/audio-combat-cues-v1.md`, checkpoint 0074. Efeitos de ambiente contínuo e a matriz restante, além de revisão auditiva do mix/loops, seguem pendentes; GATE-15 não promovido.

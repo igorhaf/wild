@@ -41,7 +41,22 @@ def main():
         head_rms = math.sqrt(sum((value / 32768.0) ** 2 for value in values[:edge_count]) / edge_count)
         tail_rms = math.sqrt(sum((value / 32768.0) ** 2 for value in values[-edge_count:]) / edge_count)
         assert head_rms < 0.02 and tail_rms < 0.02, f"Loop seam edge too loud: {path}: {head_rms:.4f}/{tail_rms:.4f}"
-    print(f"audio catalog: PASS ({len(music)} music tracks, {len(categories)} categories)")
+    effects = [asset for asset in manifest["assets"] if asset.get("category") == "sound_effects"]
+    required_events = {"ui_confirm", "ui_cancel", "attack", "defense", "dodge", "power", "element", "fusion", "evolution", "victory", "defeat", "creature_vocalization"}
+    assert required_events <= {asset.get("event") for asset in effects}, "Required synthesized SFX event missing"
+    assert len(effects) >= 15, f"Expected at least 15 synthesized cues, found {len(effects)}"
+    for asset in effects:
+        for field in ("title", "event", "duration_seconds", "synthesis_kind", "source", "sha256"):
+            assert asset.get(field), f"{asset['path']} missing {field}"
+        path = ROOT / asset["path"]
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == asset["sha256"], f"Hash mismatch: {path}"
+        with wave.open(str(path), "rb") as wav:
+            assert (wav.getframerate(), wav.getnchannels(), wav.getsampwidth()) == (22050, 1, 2), path
+            assert abs(wav.getnframes() / wav.getframerate() - float(asset["duration_seconds"])) <= 1.0 / 22050, path
+            samples = wav.readframes(wav.getnframes())
+        peak = max(abs(int.from_bytes(samples[i:i + 2], "little", signed=True)) for i in range(0, len(samples), 2)) / 32768.0
+        assert peak <= 0.80, f"Peak {peak:.3f} exceeds normalized ceiling: {path}"
+    print(f"audio catalog: PASS ({len(music)} music tracks/{len(categories)} categories, {len(effects)} original SFX cues)")
 
 
 if __name__ == "__main__":

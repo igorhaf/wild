@@ -20,7 +20,14 @@
 - `scripts/audio_settings.gd` cria buses independentes Music, SFX, Ambience e UI, carrega/salva níveis em `user://audio_settings.cfg` e oferece painel de quatro sliders por F2. Arena e bosque exibem botão `SOUND F2`.
 - Todos os players encontrados em arena, exploração e doze minigames foram atribuídos a categorias. A arena toca Verdant Ring no bus Music e mantém arena ambience no bus Ambience; impactos/avisos e sinais de minigame passam pelo bus SFX.
 - `audio_settings_smoke.gd` verifica existência e independência dos buses, persistência dos valores, quatro sliders, entrada visível e roteamento runtime da arena; `make test` passou.
-- UI já tem bus/controle, mas ainda não possui efeitos próprios; os temas fora da arena e Mosslight não estão selecionados em runtime. O catálogo de efeitos e a avaliação auditiva de mix/loop continuam incompletos. GATE-15 não está aprovado.
+- O painel agora tem cues de confirmação/cancelamento e os temas de jogo foram ligados aos contextos disponíveis em unidades posteriores. Ainda faltam outros efeitos da matriz e a avaliação auditiva de mix/loop; GATE-15 não está aprovado.
+
+## Efeitos de combate, interface e criaturas v1
+
+- `tools/generate_audio.py` gera 15 cues originais por síntese local e determinística: confirmação/cancelamento de UI, ataque, guarda, esquiva, carga de poder, elemento, fusão, evolução, vitória/derrota e uma vocalização harmônica distinta para cada espécie jogável.
+- A arena aciona os cues nas transições de ataque/guarda/dash/poder/elemento/fusão/evolução e nos resultados; resultados também vocalizam a criatura. O painel do mixer usa o bus UI para confirmar/fechar. Benchmark rápido suprime efeitos para manter medições determinísticas e leves.
+- `tools/validate_audio_catalog.py` verifica os eventos obrigatórios, hashes, duração, WAV mono PCM16/22,05 kHz e pico <=0,80. Regeração integral duas vezes idêntica (hash agregado `f9e64bd6969242b466e498ceaf3098c28203d25414f54e79f120aed05e5491d8`). `audio_effects_smoke` e `make test` passaram.
+- Permanecem pendentes ambientes contínuos de água/vento/chuva/caverna/festival, variações de impacto e de defesas/elementos/fusões, cobertura de efeitos por personagem e avaliação auditiva. GATE-15 segue pendente.
 
 ## Inventário animal — armazenamento e economia v1
 

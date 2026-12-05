@@ -41,6 +41,24 @@ SCALES = {
     "harmonic_minor":(0, 2, 3, 5, 7, 8, 11),
 }
 
+SFX_CUES = (
+    {"file":"ui_confirm.wav", "event":"ui_confirm", "title":"Seed Confirm", "kind":"chime", "duration":0.24, "notes":[784.0, 1046.5]},
+    {"file":"ui_cancel.wav", "event":"ui_cancel", "title":"Leaf Dismiss", "kind":"chime", "duration":0.27, "notes":[587.33, 440.0]},
+    {"file":"attack_swipe.wav", "event":"attack", "title":"Quickleaf Swipe", "kind":"sweep_down", "duration":0.19, "frequency":940.0},
+    {"file":"guard_deflect.wav", "event":"defense", "title":"Bark Guard Deflect", "kind":"metallic", "duration":0.28, "frequency":312.0},
+    {"file":"dodge_whoosh.wav", "event":"dodge", "title":"Windstep Dodge", "kind":"sweep_down", "duration":0.31, "frequency":720.0},
+    {"file":"power_charge.wav", "event":"power", "title":"Wildspark Charge", "kind":"sweep_up", "duration":0.52, "frequency":230.0},
+    {"file":"element_cast.wav", "event":"element", "title":"Elemental Bloom", "kind":"chime", "duration":0.38, "notes":[392.0, 587.33, 783.99]},
+    {"file":"fusion_sync.wav", "event":"fusion", "title":"Twinseed Fusion", "kind":"beating", "duration":0.44, "notes":[349.23, 523.25, 698.46]},
+    {"file":"evolution_call.wav", "event":"evolution", "title":"Wildheart Evolution", "kind":"vocal", "duration":0.72, "frequency":147.0},
+    {"file":"victory_chime.wav", "event":"victory", "title":"Grove Victory", "kind":"chime", "duration":0.72, "notes":[523.25, 659.25, 783.99]},
+    {"file":"defeat_chime.wav", "event":"defeat", "title":"Gentle Setback", "kind":"chime", "duration":0.72, "notes":[440.0, 349.23, 293.66]},
+    {"file":"vocal_ember_fox.wav", "event":"creature_vocalization", "title":"Ember Fox Yip", "kind":"vocal", "duration":0.34, "frequency":620.0},
+    {"file":"vocal_moss_badger.wav", "event":"creature_vocalization", "title":"Moss Badger Chuff", "kind":"vocal", "duration":0.42, "frequency":155.0},
+    {"file":"vocal_river_otter.wav", "event":"creature_vocalization", "title":"River Otter Chirrup", "kind":"vocal", "duration":0.39, "frequency":480.0},
+    {"file":"vocal_amber_beetle.wav", "event":"creature_vocalization", "title":"Amber Beetle Trill", "kind":"vocal", "duration":0.36, "frequency":310.0},
+)
+
 
 def write_wav(path: Path, samples, loop: bool = False):
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -85,6 +103,10 @@ def update_manifest():
         (ROOT / "assets/audio" / track["file"], f"original structured {track['category']} music")
         for track in MUSIC_TRACKS
     )
+    paths = paths + tuple(
+        (ROOT / "assets/audio" / cue["file"], f"original synthesized {cue['event']} sound")
+        for cue in SFX_CUES
+    )
     assets = []
     for path, role in paths:
         entry = {
@@ -106,6 +128,10 @@ def update_manifest():
                           "bars": 8, "loop_seconds": round(32 * 60.0 / track["bpm"], 6),
                           "instrumentation": [track["voice"], "synthesized bass", "soft drums", "pulse"],
                           "structure": "eight-bar chord progression, bass movement, syncopated motif and synthesized rhythm"})
+        cue = next((item for item in SFX_CUES if item["file"] == path.name), None)
+        if cue:
+            entry.update({"title": cue["title"], "category": "sound_effects", "event": cue["event"],
+                          "duration_seconds": cue["duration"], "synthesis_kind": cue["kind"]})
         assets.append(entry)
     manifest = {
         "generator": "tools/generate_audio.py",
@@ -277,6 +303,52 @@ def structured_music(track):
     peak = max(abs(value) for value in samples) or 1.0
     gain = min(0.78 / peak, 1.0)
     return [value * gain for value in samples]
+
+
+def synthesized_cue(cue):
+    """Create a short, deterministic non-speech cue with a specified role."""
+    duration = float(cue["duration"])
+    frame_count = int(round(RATE * duration))
+    kind = cue["kind"]
+    base = float(cue.get("frequency", 440.0))
+    samples = []
+    for index in range(frame_count):
+        t = index / RATE
+        progress = t / duration
+        attack = min(1.0, t / 0.009)
+        release = min(1.0, max(0.0, (duration - t) / 0.025))
+        value = 0.0
+        if kind == "chime":
+            notes = cue["notes"]
+            spacing = duration * 0.20
+            for note_index, frequency in enumerate(notes):
+                age = t - note_index * spacing
+                if age >= 0.0:
+                    envelope = min(1.0, age * 90.0) * math.exp(-5.0 * age)
+                    phase = 2.0 * math.pi * float(frequency) * age
+                    value += (math.sin(phase) + 0.21 * math.sin(phase * 2.01)) * envelope
+        elif kind == "sweep_down" or kind == "sweep_up":
+            delta = 0.72 * base / duration
+            phase = 2.0 * math.pi * (base * t + (-0.5 if kind == "sweep_down" else 0.5) * delta * t * t)
+            value = math.sin(phase) + 0.25 * math.sin(phase * 1.94)
+            value *= attack * math.exp(-3.8 * t) * release
+        elif kind == "metallic":
+            phase = 2.0 * math.pi * base * t
+            value = (math.sin(phase) + 0.52 * math.sin(phase * 2.71) + 0.16 * math.sin(phase * 4.2))
+            value *= attack * math.exp(-8.0 * t) * release
+        elif kind == "beating":
+            for note_index, frequency in enumerate(cue["notes"]):
+                phase = 2.0 * math.pi * float(frequency) * t
+                value += math.sin(phase + note_index * 0.4) / (note_index + 1)
+            value *= attack * math.sin(math.pi * progress) * release
+        else:  # animal-like harmonic calls; no speech or imported recording.
+            glide = 1.0 + 0.12 * math.sin(2.0 * math.pi * (1.2 + base / 400.0) * t)
+            phase = 2.0 * math.pi * base * glide * t
+            value = math.sin(phase) + 0.38 * math.sin(phase * 2.03) + 0.17 * math.sin(phase * 3.97)
+            value *= attack * math.exp(-2.1 * t) * release
+        samples.append(value)
+    peak = max(abs(value) for value in samples) or 1.0
+    return [value * (0.72 / peak) for value in samples]
 
 
 def ground_race_start():
@@ -766,6 +838,8 @@ if __name__ == "__main__":
     write_wav(ROOT / "assets/audio/mosslight_theme.wav", mosslight_theme())
     for music_track in MUSIC_TRACKS:
         write_wav(ROOT / "assets/audio" / music_track["file"], structured_music(music_track), loop=True)
+    for cue in SFX_CUES:
+        write_wav(ROOT / "assets/audio" / cue["file"], synthesized_cue(cue))
     write_wav(ROOT / "assets/audio/ground_race_start.wav", ground_race_start())
     write_wav(ROOT / "assets/audio/aquatic_race_start.wav", aquatic_race_start())
     write_wav(ROOT / "assets/audio/aquatic_pearl.wav", aquatic_pearl())

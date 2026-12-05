@@ -95,7 +95,8 @@
     "audio.catalog_audit_v1",
     "audio.music_catalog_v1",
     "audio.mixer_controls_v1",
-    "audio.context_music_runtime_v1"
+    "audio.context_music_runtime_v1",
+    "audio.combat_cues_v1"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -112,8 +113,8 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0073-audio-context-music.md",
-  "next_action": "Produzir e integrar os efeitos ainda faltantes da seção 42 (interface, ataque/guarda/esquiva, poder/elemento/fusão/evolução, vocalizações animais e ambiências específicas), então auditar loops/mix e GATE-15 sem reduzir critérios.",
+  "last_checkpoint": "0074-audio-combat-cues.md",
+  "next_action": "Produzir camas ambientais originais contínuas de água, vento, chuva, cavernas e festivais; integrar nos contextos/cenas presentes e manter os contextos ainda não construídos explícitos. Depois completar variações de efeito e auditar playback/mix/loops antes de qualquer aceitação do GATE-15.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -310,7 +311,11 @@
     "scene_flow_smoke com assertion de seleção musical na arena, exploração e nas doze modalidades; PASS",
     "tournament_flow_smoke com assertions da trilha tournament e retorno a Verdant Ring; PASS",
     "audio_settings_smoke com assertions do tema Rootback e da troca de fase para Awakening; PASS",
-    "make test após integrar música contextual e preservar modo headless silencioso: exit 0"
+    "make test após integrar música contextual e preservar modo headless silencioso: exit 0",
+    "audio_effects_smoke: PASS em cues de UI, ataque, guarda, esquiva, poder, elemento, fusão, evolução, vitória/derrota e vocalização individual de espécie",
+    "duas gerações completas do catálogo de áudio, hash agregado idêntico f9e64bd6969242b466e498ceaf3098c28203d25414f54e79f120aed05e5491d8",
+    "python3 tools/validate_audio_catalog.py: PASS (16 temas/15 categorias, 15 cues; eventos, formatos, duração e picos normalizados)",
+    "make test após cues de arena/UI/criatura: exit 0"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -513,7 +518,10 @@
     "make test após implementação de buses e controles: exit 0",
     "seleção contextual de música em 12 minigames, bosque e arena verificada pelo scene_flow_smoke",
     "troca de trilha de torneio/boss/fase verificada em smokes",
-    "make test após música contextual: exit 0"
+    "make test após música contextual: exit 0",
+    "audio_effects_smoke: eventos SFX/UI integrados, resultados e quatro vocalizações animais passaram",
+    "catálogo de áudio total reproduzível com hash agregado f9e64bd6969242b466e498ceaf3098c28203d25414f54e79f120aed05e5491d",
+    "make test após efeitos novos: exit 0"
   ],
   "tests_failed": [],
   "evidence": [
@@ -713,7 +721,8 @@
     ".agent/evidence/gate-progress-audit-v11.md",
     ".agent/evidence/audio-music-catalog-v1.md",
     ".agent/evidence/audio-mixer-controls-v1.md",
-    ".agent/evidence/audio-context-music-v1.md"
+    ".agent/evidence/audio-context-music-v1.md",
+    ".agent/evidence/audio-combat-cues-v1.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -762,7 +771,7 @@
     "A execução 100k é baseline de hash anterior à alteração de scripts/arena.gd para a modalidade dedicada; nova execução versionada é necessária para o gate de equilíbrio.",
     "GATE-14 está 10/12; faltam Arena de Expulsão de Adversários e Expedição Cooperativa Temporizada.",
     "Benchmark de 100.224 partidas é uma baseline de hashes anteriores à integração da sobrevivência; uma execução nova e versionada é necessária para aceitar a versão atual.",
-    "GATE-15 segue pendente: não há cenas próprias para menu/festival/comunidade/biomas cavernoso e pântano; falta completar SFX de interface, ataques/defesa/esquiva, habilidades/elementos/fusões/evolução, vocalizações e ambientes; revisão auditiva de mix/loops pendente."
+    "GATE-15 segue pendente: faltam camas ambientais contínuas de água/vento/chuva/caverna/festival, variações específicas de efeitos, cenas de menu/festival/comunidade e biomas cavernoso/pântano, além de avaliação auditiva de mix e emendas."
   ],
   "blockers": [],
   "content_version": "0.1.0",
@@ -962,9 +971,9 @@
     "assets/audio/precision_hit.wav": "96dc58db2e49b81d2db31324548f97dd9f904ee432146bf4c725fe918d9369ac",
     ".agent/evidence/precision-trial-1280x720.png": "e4ca7f6d7886a696286a1ba8e5349de8a3b796d86abfeecaaa0e5574682109f4",
     ".agent/evidence/precision-trial-minigame-v1.md": "f34aa9dc46d41277fcd6939c30ec7158720a027e27ab11ddee0e0857b4063d41",
-    "tools/generate_audio.py": "3c61a42715da6c2915a25dab49925b3191855dc954deabf926240bf59406a16c",
-    "tools/validate_audio_catalog.py": "c68d3d1b16bbaeb0e93eaee1baaf391691c04051b937dca84ed92b74ba6d2236",
-    "assets/audio/manifest.json": "eb71cb036b7a13778d7c75f3eec73b685b62c719d0126dfc82081a6903f0bcb8"
+    "tools/generate_audio.py": "7b4a43e500cf4cf2c8fe3ee56827954bd1f03b97c9c476445fd732074a79c05c",
+    "tools/validate_audio_catalog.py": "fdab13935402afe0b21679521e6e14e359dcab1aaab395739e6bcd480c338b73",
+    "assets/audio/manifest.json": "c36a1a27fd46897e559de24b967afb19503015a5ecde5ff479bf5315cb8a0543"
   },
   "last_implementation_commit": "49c0d00",
   "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",

@@ -1036,7 +1036,10 @@ func _simulate_tick(delta: float, input_snapshot: Dictionary) -> void:
 	if player_attack_flash <= 0.0 and player_attack_cd <= 0.0:
 		player_combo_step = 0
 		player_attack_connected = false
+	var was_player_guarding := player_guarding
 	player_guarding = guard_requested and not ended and player_hp > 0.0 and player_hitstun_timer <= 0.0 and player_attack_flash <= 0.0 and player_dash_animation_timer <= 0.0 and special_flash <= 0.0
+	if player_guarding and not was_player_guarding:
+		_play_cue("guard_deflect.wav", -8.0)
 	var consumed_commands := _consume_combat_commands()
 	player_hit_flash = maxf(0.0, player_hit_flash - delta)
 	rival_hit_flash = maxf(0.0, rival_hit_flash - delta)
@@ -1103,9 +1106,11 @@ func _consume_combat_commands() -> Array[Dictionary]:
 			"toggle_class_fusion":
 				if not tournament_active and not competitive_trial_active and not ended and player_attack_flash <= 0.0 and player_dash_animation_timer <= 0.0 and special_flash <= 0.0 and not player_guarding:
 					class_fused = not class_fused
+					_play_cue("fusion_sync.wav", -9.0)
 			"toggle_element_fusion":
 				if not tournament_active and not competitive_trial_active and not ended and player_attack_flash <= 0.0 and player_dash_animation_timer <= 0.0 and special_flash <= 0.0 and not player_guarding:
 					element_fused = not element_fused
+					_play_cue("fusion_sync.wav", -9.0)
 			"toggle_evolution":
 				_toggle_evolution_form()
 			"jump":
@@ -3473,6 +3478,7 @@ func _player_attack(heavy: bool = false, vertical_direction: int = 0) -> void:
 		player_combo_step = 0
 	player_has_engaged = true
 	_telemetry_add("blue_attack_starts", 1)
+	_play_cue("attack_swipe.wav", -10.0)
 	var recovery_multiplier := float(_current_class_fusion().recovery_multiplier) if class_fused else 1.0
 	var attack_profile: Dictionary = _current_fighter().attack_profile
 	var damage_scaling: Array = combo_profile.damage_scaling
@@ -3779,6 +3785,7 @@ func _player_special() -> void:
 	player_special_elapsed = 0.0
 	player_special_pending = true
 	special_flash = player_special_duration
+	_play_cue("power_charge.wav", -11.0)
 
 
 func _tick_player_special(delta: float) -> void:
@@ -3802,6 +3809,7 @@ func _tick_player_special(delta: float) -> void:
 func _resolve_player_special_impact() -> void:
 	if not player_special_pending:
 		return
+	_play_cue("element_cast.wav", -9.0)
 	var special_color := _active_element_color()
 	_spawn_burst(player.position + Vector2(player_facing * 55.0, -58.0), special_color, 22)
 	var target := _nearest_enemy_combatant(_combatant_for_node(player), player.position)
@@ -3841,6 +3849,7 @@ func _player_dash() -> void:
 		direction.y += 0.45
 	player_dash_direction = direction.normalized()
 	player_dash_move_pending = true
+	_play_cue("dodge_whoosh.wav", -10.0)
 
 
 func _tick_player_dash_animation(delta: float) -> void:
@@ -3890,6 +3899,7 @@ func _toggle_evolution_form() -> void:
 		return
 	player_is_evolved = not player_is_evolved
 	_update_player_appearance()
+	_play_cue("evolution_call.wav", -9.0)
 
 
 func _update_player_appearance() -> void:
@@ -4094,8 +4104,17 @@ func _play_impact() -> void:
 	impact_player.play()
 
 
+func _play_cue(file_name: String, volume_db: float = -8.0) -> void:
+	if combat_benchmark_fast_mode:
+		return
+	get_node("/root/AudioSettings").play_cue("res://assets/audio/%s" % file_name, "SFX", volume_db)
+
+
 func _finish_match(won: bool) -> void:
 	ended = true
+	_play_cue("victory_chime.wav" if won else "defeat_chime.wav", -8.0)
+	var vocal_file := "vocal_%s.wav" % str(_current_fighter().id)
+	_play_cue(vocal_file, -15.0)
 	var result: Dictionary = {"earned":0}
 	if not ai_only_mode and not tournament_active and not competitive_trial_active:
 		result = profile_store.record_match(str(_current_fighter().id), won, player_has_engaged)

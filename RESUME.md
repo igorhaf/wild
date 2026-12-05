@@ -25,11 +25,12 @@
 - `0071-audio-music-catalog.md`: 15 composições locais novas + Mosslight = 16 faixas em 15 categorias; síntese reproduzível duas vezes, manifesto enriquecido e validador integrado. `make test` passou. Evidência `.agent/evidence/audio-music-catalog-v1.md`; GATE-15 segue pendente.
 - `0072-audio-mixer-controls.md`: buses Music/SFX/Ambience/UI, preferências persistentes, overlay F2 e roteamento de players atuais; tema Verdant Ring ligado ao bus Music. Smoke focal/runtime e `make test` passaram. Evidência `.agent/evidence/audio-mixer-controls-v1.md`; GATE-15 segue pendente.
 - `0073-audio-context-music.md`: player Music compartilhado troca de tema ao navegar por arena/bosque/minigames; inclui Rootback, fase de despertar e torneio. Smokes de fluxo/tournament/áudio e `make test` passaram. Evidência `.agent/evidence/audio-context-music-v1.md`; GATE-15 segue pendente.
+- `0074-audio-combat-cues.md`: 15 cues sintetizados para UI, ataque/guarda/esquiva/poder/elemento/fusão/evolução, vitória/derrota e vocalizações por espécie; smoke de integração e geração determinística duas vezes; `make test` passou. Evidência `.agent/evidence/audio-combat-cues-v1.md`; GATE-15 segue pendente.
 - `make test` e validadores de conteúdo/assets passaram nesta retomada. Capturas `.agent/evidence/flag-capture-1280x720.png`, `.agent/evidence/survival-waves-1280x720.png` e `.agent/evidence/creature-football-1280x720.png`.
 
 ## Próximas ações
 
-1. Completar efeitos exigidos para interface, guarda/esquiva, elementos/fusões/evolução, vocalizações e ambientes; integrar temas aos futuros contextos de menu/festival/comunidade/cavernas/pântano e verificar mix/loops antes da auditoria formal do GATE-15.
+1. Produzir ambientes contínuos originais de água/vento/chuva/caverna/festival, integrar quando houver cenas/contextos reais e completar restantes variações de efeito; depois revisar mix/loops e executar a auditoria formal do GATE-15.
 2. Diagnosticar enviesamento do laboratório com amostras pareadas independentes, calibrar controladamente e executar um benchmark novo, versionado.
 3. Prosseguir pelas unidades e pacotes integrais dos 21 gates em `ROADMAP.md` e `ACCEPTANCE_CRITERIA.md`, sem reduzir escopo.
 
