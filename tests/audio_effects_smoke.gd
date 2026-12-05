@@ -84,6 +84,8 @@ func _run() -> void:
 	assert(_has_cue(settings, "victory_chime.wav", "SFX"), "win should play a victory cue")
 	assert(settings.cue_history.size() <= 128, "cue history should remain bounded")
 	print("audio_effects_smoke: PASS (UI, attack, defense, dodge, power, element, fusion, evolution, victory/defeat and species vocalization)")
+	if is_instance_valid(arena.impact_player):
+		arena.impact_player.stop()
 	arena.queue_free()
 	settings.stop_music_track()
 	await process_frame

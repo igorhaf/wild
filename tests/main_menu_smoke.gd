@@ -1,0 +1,68 @@
+extends SceneTree
+
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+
+func _run() -> void:
+	var audio: Node = root.get_node("AudioSettings")
+	var menu = load("res://scenes/main_menu.tscn").instantiate()
+	root.add_child(menu)
+	current_scene = menu
+	await process_frame
+	assert(audio._current_music_path.ends_with("music_menu_theme.wav"), "main menu should select its own title theme")
+	assert(audio._current_ambience_path.is_empty(), "main menu should not retain exploration ambience")
+	for action in ["explore", "arena", "race", "audio", "quit"]:
+		assert(menu.buttons.has(action), "main menu action should be available: %s" % action)
+	assert(menu.get_node("CreatureShowcase").find_children("*", "TextureRect", true, false).size() == 4, "showcase should contain all four animal portraits")
+
+	menu.buttons.explore.pressed.emit()
+	await _wait_for_scene()
+	assert(current_scene.name == "MosslightGrove", "continue should open the existing Mosslight exploration scene")
+	assert(audio._current_music_path.ends_with("mosslight_theme.wav"), "exploration should replace title music")
+	_send_key(current_scene, KEY_ESCAPE)
+	await _wait_for_scene()
+	assert(current_scene.name == "AnimaWildsMainMenu", "Escape from exploration should return to the main menu")
+	menu = current_scene
+
+	menu.buttons.arena.pressed.emit()
+	await _wait_for_scene()
+	assert(current_scene.name == "AnimaWildsArena", "quick arena action should open the arena")
+	assert(audio._current_music_path.ends_with("music_arena_verdant_ring.wav"), "arena should replace title music")
+	_send_key(current_scene, KEY_T)
+	await _wait_for_scene()
+	assert(current_scene.name == "MosslightGrove", "arena exploration shortcut should remain available")
+	_send_key(current_scene, KEY_ESCAPE)
+	await _wait_for_scene()
+
+	menu = current_scene
+	menu.buttons.race.pressed.emit()
+	await _wait_for_scene()
+	assert(current_scene.name == "SeedSprint", "ground race action should open the playable minigame")
+	assert(audio._current_music_path.ends_with("music_wildgames_carnival.wav"), "ground race should replace title music")
+	_send_key(current_scene, KEY_ESCAPE)
+	await _wait_for_scene()
+	_send_key(current_scene, KEY_ESCAPE)
+	await _wait_for_scene()
+
+	menu = current_scene
+	menu.buttons.audio.pressed.emit()
+	assert(audio._panel != null and audio._panel.visible, "audio settings action should open the existing settings panel")
+	audio.toggle_panel()
+	assert(not audio._panel.visible, "audio settings panel should close independently")
+	print("main_menu_smoke: PASS (title music, exploration, quick arena, ground race, return flow and audio settings)")
+	quit(0)
+
+
+func _send_key(scene: Node, keycode: Key) -> void:
+	var event := InputEventKey.new()
+	event.keycode = keycode
+	event.physical_keycode = keycode
+	event.pressed = true
+	scene._unhandled_input(event) if scene.has_method("_unhandled_input") else scene._unhandled_key_input(event)
+
+
+func _wait_for_scene() -> void:
+	await process_frame
+	await process_frame

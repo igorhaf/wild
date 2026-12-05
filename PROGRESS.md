@@ -318,3 +318,9 @@ Integrados seis amuletos emprestados e quatro estratos de nível real ao vetor c
 - Contra-ataque temporizado e esquivas para cima/baixo agora têm cues próprios; o dash lateral continua distinto. Catálogo atingiu 32 SFX originais e cinco camadas ambientais.
 - Geração integral repetida idêntica (`6eb070958a8a72b76afd92a0386bb472c30dc5daa7d6081958fd16d219d1045f`); validador, smoke focal e `make test` passaram.
 - Evidência `.agent/evidence/audio-defense-dodge-variants-v1.md`, checkpoint 0078. GATE-15 permanece `IN_PROGRESS`: contextos ambientais/musicais faltantes e revisão auditiva continuam pendentes.
+
+## 2026-12-04 — Entrada inicial e menu 2D
+
+- O projeto agora abre numa tela de título original em pixel art 2D com quatro criaturas e ações funcionais para exploração, arena rápida, corrida, áudio e saída. O tema musical de menu tem seleção contextual. Escape retorna da exploração ao menu.
+- `main_menu_smoke`, captura OpenGL 1280×720 inspecionada e suíte `make test` passaram.
+- Evidência `.agent/evidence/main-menu-entry-v1.md`, checkpoint 0079. Menu é uma fatia de entrada; seção 34 e outros gates continuam incompletos.

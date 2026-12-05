@@ -319,3 +319,9 @@ A execução AI-only de 100.224 jogos continua válida como baseline de sua pró
 - Contra-ataque temporizado tem um cue próprio; esquiva para cima/baixo seleciona sons distintos e a esquiva lateral preserva o som anterior. O manifesto e o validador cobrem os três casos.
 - Smoke focal, geração determinística duas vezes, `make test`, validadores e `git diff --check` passaram. Evidência `.agent/evidence/audio-defense-dodge-variants-v1.md`; checkpoint 0078.
 - GATE-15 continua pendente de contextos reais para as camas/faixas restantes e revisão auditiva de mix, espacialização e emendas.
+
+## Entrada inicial e menu 2D v1
+
+- Configurei `scenes/main_menu.tscn` como cena inicial, com título, cenário Mosslight, quatro retratos animais e navegação real para exploração, arena rápida, corrida terrestre, áudio e sair. A faixa `music_menu_theme.wav` toca neste contexto; Escape retorna da exploração.
+- Main-menu smoke cobre os fluxos e `make test` passou. Captura OpenGL 1280×720 foi produzida e inspecionada. Evidência `.agent/evidence/main-menu-entry-v1.md`; checkpoint 0079.
+- A seção 34 continua incompleta: vários destinos ainda exigem sistemas jogáveis, detalhados na evidência; GATE global não promovido.

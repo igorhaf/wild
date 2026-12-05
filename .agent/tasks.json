@@ -1817,6 +1817,39 @@
       ],
       "acceptance": "Create distinct defense-counter and vertical dodge cues, select them from actual arena combat events/directions, validate catalog coverage and hashes, and verify all directions/events plus full regression.",
       "evidence": ".agent/evidence/audio-defense-dodge-variants-v1.md; deterministic aggregate 6eb070958a8a72b76afd92a0386bb472c30dc5daa7d6081958fd16d219d1045f; focused smoke and make test PASS."
+    },
+    {
+      "id": "phase1.main_menu_entry_v1",
+      "status": "complete",
+      "depends_on": [
+        "foundation.godot_bootstrap",
+        "audio.context_music_runtime_v1"
+      ],
+      "files": [
+        "project.godot",
+        "scenes/main_menu.tscn",
+        "scripts/main_menu.gd",
+        "scripts/exploration.gd",
+        "tests/main_menu_smoke.gd",
+        "tools/capture_main_menu.gd",
+        "Makefile",
+        "README.md"
+      ],
+      "acceptance": "Set a functional animal-themed 2D menu as the application entry, route implemented exploration/arena/minigame/audio actions, use title music, return from exploration, capture and inspect a real render, and cover routes in the full suite.",
+      "evidence": ".agent/evidence/main-menu-entry-v1.md; main_menu_smoke and make test PASS; 1280x720 OpenGL capture inspected."
+    },
+    {
+      "id": "phase1.main_menu_full_access",
+      "status": "in_progress",
+      "depends_on": [
+        "phase1.main_menu_entry_v1"
+      ],
+      "files": [
+        "scenes/main_menu.tscn",
+        "scripts/main_menu.gd"
+      ],
+      "acceptance": "Satisfy every functional destination in PROJECT_SPEC.md section 34: continue, new world, quick/competitive arena, strategic RPG, minigames, collection, lab, multiplayer, community servers, settings, credits, support and quit. Do not expose inactive placeholder actions.",
+      "evidence": "Pending; entry-slice gaps recorded in .agent/evidence/main-menu-entry-v1.md."
     }
   ]
 }

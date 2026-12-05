@@ -4,7 +4,7 @@
 
 - Goal nativo `01a23e5c-67fe-7a61-b23f-4db0c543bf17` permanece ativo. Este projeto é separado de Orbit.
 - Escopo integral e requisitos: `PROJECT_SPEC.md` (SHA-256 `9735540430b82d34cca8588da594d162914739f03b1c25d7393812a7bfa331b6`). Não declarar gates globais sem evidência.
-- Tarefa atual: `audio.full_catalog_v1`; checkpoint mais recente: `0078-audio-defense-dodge-variants.md`.
+- Tarefa atual: `phase1.main_menu_full_access`; checkpoint mais recente: `0079-main-menu-entry.md`.
 - GATE-14: `VERIFIED` (12/12), relatório `.agent/reports/gate-14-minigames-acceptance-v1.md`; snapshot `.agent/evidence/gate-progress-audit-v14.md`. Esse estado aprova somente o catálogo funcional dos minigames. Outros 15 gates seguem em progresso e 5 não iniciados; Goal ativo.
 
 ## Laboratório de combate
@@ -31,7 +31,7 @@
 
 ## Próximas ações
 
-1. Integrar as camas/faixas restantes apenas em cenas/contextos reais e revisar temas/loops/mixagem auditivamente antes da aceitação do GATE-15.
+1. Completar os destinos funcionais restantes da seção 34 e os respectivos sistemas de jogo; a unidade `phase1.main_menu_full_access` está em progresso.
 2. Diagnosticar enviesamento do laboratório com amostras pareadas independentes, calibrar controladamente e executar um benchmark novo, versionado.
 3. Prosseguir pelas unidades e pacotes integrais dos 21 gates em `ROADMAP.md` e `ACCEPTANCE_CRITERIA.md`, sem reduzir escopo.
 
@@ -42,3 +42,5 @@ Preservar o arquivo preexistente `goal` e o manifesto mutável do laboratório; 
 - `0077-audio-fusion-cues.md`: cues separados para fusão de classes e elemental, seleção de runtime validada, geração determinística, smoke focal e `make test` passaram. Evidência `.agent/evidence/audio-fusion-cues-v1.md`; GATE-15 segue pendente.
 
 - `0078-audio-defense-dodge-variants.md`: contra-ataque temporizado e esquivas verticais selecionam cues próprios; smoke, suíte, validadores e geração determinística passaram. Evidência `.agent/evidence/audio-defense-dodge-variants-v1.md`; GATE-15 segue pendente.
+
+- `0079-main-menu-entry.md`: novo menu 2D tornou-se a cena inicial e conecta exploração, arena rápida, corrida, áudio e saída; smoke e `make test` passaram; captura 1280×720 inspecionada. Evidência `.agent/evidence/main-menu-entry-v1.md`. A seção 34 segue incompleta; lista de destinos pendentes registrada na evidência.

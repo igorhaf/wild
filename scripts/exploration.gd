@@ -160,6 +160,11 @@ func _create_hud() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
+			KEY_ESCAPE:
+				if shop_open:
+					_toggle_shop()
+				else:
+					get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
 			KEY_Q:
 				_cycle_creature_selection()
 			KEY_ENTER, KEY_KP_ENTER:
