@@ -2510,6 +2510,46 @@
         ".agent/checkpoints/0110-primary-attack-timing-team-state.md"
       ],
       "verification": "PASS: team_arena_smoke, arena_smoke, combat_determinism_smoke (90-tick local mode replays) and ai_only_smoke passed through tools/run-godot-check.sh on Godot 4.6.1; logs preserved. make test not run because preexisting Godot processes remain active; no GATE-08 claim."
+    },
+    {
+      "id": "arena.primary_attack_flags_team_state_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.primary_attack_timing_team_state_v1"
+      ],
+      "files": [
+        "scripts/arena.gd",
+        "tests/team_arena_smoke.gd",
+        "IMPLEMENTATION.md",
+        "PROGRESS.md",
+        "RESUME.md"
+      ],
+      "acceptance": "Store primary attack pending/resolved/connected flags, blue attack type/direction, damage scaling, and both sides’ combo step in combatant records while preserving legacy aliases. Include fields in deterministic team signature; verify bidirectional sync, reset, interruptions/combo-related regression and replays. Preserve current combat behavior; this does not complete the full arena matrix or gate.",
+      "evidence": [
+        ".agent/evidence/primary-attack-flags-team-state-v1.md",
+        ".agent/evidence/primary-attack-flags-team-smoke-v1.txt",
+        ".agent/evidence/primary-attack-flags-arena-smoke-v1.txt",
+        ".agent/evidence/primary-attack-flags-determinism-smoke-v1.txt",
+        ".agent/evidence/primary-attack-flags-ai-only-smoke-v1.txt",
+        ".agent/checkpoints/0111-primary-attack-flags-team-state.md"
+      ],
+      "verification": "PASS: team_arena_smoke, arena_smoke, combat_determinism_smoke (fixed 60 Hz replays across local modes) and ai_only_smoke via tools/run-godot-check.sh on Godot 4.6.1; logs preserved and SHA-256 recorded. Full make test not run because two preexisting Godot processes remain active; no arena gate approved."
+    },
+    {
+      "id": "arena.primary_defense_status_team_state_v1",
+      "status": "in_progress",
+      "depends_on": [
+        "arena.primary_attack_flags_team_state_v1"
+      ],
+      "files": [
+        "scripts/arena.gd",
+        "tests/team_arena_smoke.gd"
+      ],
+      "acceptance": "Migrate primary guard/defense state and primary status/hitstun timers into combatant records while preserving compatibility accessors. Include new fields in deterministic team signatures; verify two-way sync, reset, interruption/status regression and deterministic replays without changing combat rules or claiming full mode-matrix acceptance.",
+      "evidence": [
+        ".agent/evidence/primary-defense-status-team-state-v1.md",
+        ".agent/checkpoints/0112-primary-defense-status-team-state.md"
+      ]
     }
   ]
 }
