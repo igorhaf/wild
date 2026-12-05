@@ -91,6 +91,7 @@ var survival_minigame_difficulty := 1
 var boss_challenge_mode := false
 var cooperative_boss_mode := false
 var ai_only_mode := false
+var local_duel_mode := false
 var ai_only_rival_special_queued := false
 var ai_blue_agent
 var ai_red_agent
@@ -111,6 +112,7 @@ var progression_combat_growth: Dictionary = {}
 var arena_ruleset_option: OptionButton
 var free_arena_warning: ConfirmationDialog
 var arena_mode_button_ref: Button
+var local_duel_button_ref: Button
 var tournament_active := false
 var tournament_record: Dictionary = {}
 var tournament_current_match_id := ""
@@ -214,6 +216,27 @@ var rival_facing: float:
 		_set_primary_combatant_field(rival_team, "facing", value)
 		if is_instance_valid(rival_sprite):
 			rival_sprite.flip_h = value < 0.0
+var _rival_input_direction_storage := Vector2.ZERO
+var rival_input_direction: Vector2:
+	get:
+		return _primary_combatant_field(rival_team, "input_direction", _rival_input_direction_storage)
+	set(value):
+		_rival_input_direction_storage = value
+		_set_primary_combatant_field(rival_team, "input_direction", value)
+var _rival_guarding_storage := false
+var rival_guarding: bool:
+	get:
+		return bool(_primary_combatant_field(rival_team, "guarding", _rival_guarding_storage))
+	set(value):
+		_rival_guarding_storage = value
+		_set_primary_combatant_field(rival_team, "guarding", value)
+var _rival_dash_invulnerability_storage := 0.0
+var rival_dash_invulnerability_timer: float:
+	get:
+		return float(_primary_combatant_field(rival_team, "dash_invulnerability", _rival_dash_invulnerability_storage))
+	set(value):
+		_rival_dash_invulnerability_storage = value
+		_set_primary_combatant_field(rival_team, "dash_invulnerability", value)
 var player_is_moving := false
 var _player_has_engaged_storage := false
 var player_has_engaged: bool:
@@ -330,6 +353,7 @@ var guard_input_held: bool:
 		_set_primary_combatant_field(player_team, "guard_input_held", value)
 var simulation_tick := 0
 var combat_commands: Array[Dictionary] = []
+var rival_combat_commands: Array[Dictionary] = []
 var command_log: Array[Dictionary] = []
 var rival_status_timers: Dictionary:
 	get:
@@ -1553,9 +1577,14 @@ func _simulate_tick(delta: float, input_snapshot: Dictionary) -> void:
 	var guard_just_pressed := guard_requested and not guard_input_held
 	guard_input_held = guard_requested
 	player_run_requested = bool(input_snapshot.get("run", false))
+	var rival_move: Vector2 = input_snapshot.get("rival_move", Vector2.ZERO) if local_duel_mode else Vector2.ZERO
+	if typeof(rival_move) != TYPE_VECTOR2:
+		rival_move = Vector2.ZERO
+	rival_input_direction = rival_move
+	rival_guarding = local_duel_mode and bool(input_snapshot.get("rival_guard", false)) and not ended and rival_hp > 0.0 and rival_hitstun_timer <= 0.0 and rival_attack_flash <= 0.0 and not rival_special_pending
 	if hitstop_ticks_remaining > 0:
 		hitstop_ticks_remaining -= 1
-		_record_combat_tick(player_input_direction, player_run_requested, guard_requested, [])
+		_record_combat_tick(player_input_direction, player_run_requested, guard_requested, [], rival_input_direction, rival_guarding, rival_combat_commands)
 		return
 	if ai_only_mode or competitive_trial_active:
 		if ai_only_mode:
@@ -1569,6 +1598,7 @@ func _simulate_tick(delta: float, input_snapshot: Dictionary) -> void:
 	rival_projectile_cd = maxf(0.0, rival_projectile_cd - delta)
 	dash_cd = maxf(0.0, dash_cd - delta)
 	dash_invulnerability_timer = maxf(0.0, dash_invulnerability_timer - delta)
+	rival_dash_invulnerability_timer = maxf(0.0, rival_dash_invulnerability_timer - delta)
 	counter_window_timer = maxf(0.0, counter_window_timer - delta)
 	counter_attack_flash = maxf(0.0, counter_attack_flash - delta)
 	player_landing_timer = maxf(0.0, player_landing_timer - delta)
@@ -1589,6 +1619,7 @@ func _simulate_tick(delta: float, input_snapshot: Dictionary) -> void:
 	if player_guarding and not was_player_guarding:
 		_play_cue("guard_deflect.wav", -8.0)
 	var consumed_commands := _consume_combat_commands()
+	var consumed_rival_commands := _consume_rival_combat_commands()
 	_resolve_ai_only_rival_special()
 	player_hit_flash = maxf(0.0, player_hit_flash - delta)
 	rival_hit_flash = maxf(0.0, rival_hit_flash - delta)
@@ -1609,10 +1640,10 @@ func _simulate_tick(delta: float, input_snapshot: Dictionary) -> void:
 	_tick_projectiles(delta)
 	if survival_wave_pending and not ended:
 		_advance_survival_wave()
-	_record_combat_tick(player_input_direction, player_run_requested, guard_requested, consumed_commands)
+	_record_combat_tick(player_input_direction, player_run_requested, guard_requested, consumed_commands, rival_input_direction, rival_guarding, consumed_rival_commands)
 
 
-func _record_combat_tick(move: Vector2, running: bool, guarding: bool, commands: Array) -> void:
+func _record_combat_tick(move: Vector2, running: bool, guarding: bool, commands: Array, rival_move: Vector2 = Vector2.ZERO, rival_is_guarding: bool = false, rival_commands: Array = []) -> void:
 	if combat_benchmark_fast_mode:
 		return
 	command_log.append({
@@ -1621,17 +1652,36 @@ func _record_combat_tick(move: Vector2, running: bool, guarding: bool, commands:
 		"run": running,
 		"guard": guarding,
 		"commands": commands,
+		"rival_move": [rival_move.x, rival_move.y] if local_duel_mode else [0.0, 0.0],
+		"rival_guard": rival_is_guarding if local_duel_mode else false,
+		"rival_commands": rival_commands if local_duel_mode else [],
 		"state_hash": _simulation_state_hash()
 	})
 
 
 func _capture_input_snapshot() -> Dictionary:
 	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	return {"move": direction, "run": Input.is_action_pressed("run"), "guard": Input.is_action_pressed("guard")}
+	var rival_direction := Vector2.ZERO
+	if local_duel_mode:
+		direction = Vector2(float(Input.is_key_pressed(KEY_D)) - float(Input.is_key_pressed(KEY_A)), float(Input.is_key_pressed(KEY_S)) - float(Input.is_key_pressed(KEY_W))).normalized()
+		rival_direction = Vector2(float(Input.is_key_pressed(KEY_RIGHT)) - float(Input.is_key_pressed(KEY_LEFT)), float(Input.is_key_pressed(KEY_DOWN)) - float(Input.is_key_pressed(KEY_UP))).normalized()
+	return {"move": direction, "run": Input.is_key_pressed(KEY_Z) if local_duel_mode else Input.is_action_pressed("run"), "guard": Input.is_key_pressed(KEY_CTRL) if local_duel_mode else Input.is_action_pressed("guard"), "rival_move": rival_direction, "rival_guard": Input.is_key_pressed(KEY_I) if local_duel_mode else false}
 
 
 func _queue_combat_command(command: Dictionary) -> void:
 	combat_commands.append(command.duplicate(true))
+
+
+func _queue_rival_combat_command(command: Dictionary) -> void:
+	rival_combat_commands.append(command.duplicate(true))
+
+
+func _read_local_rival_attack_vertical_direction() -> int:
+	var up_pressed := Input.is_key_pressed(KEY_UP)
+	var down_pressed := Input.is_key_pressed(KEY_DOWN)
+	if up_pressed == down_pressed:
+		return 0
+	return -1 if up_pressed else 1
 
 
 func _consume_combat_commands() -> Array[Dictionary]:
@@ -1680,6 +1730,70 @@ func _consume_combat_commands() -> Array[Dictionary]:
 	return consumed
 
 
+func _consume_rival_combat_commands() -> Array[Dictionary]:
+	var consumed: Array[Dictionary] = []
+	while not rival_combat_commands.is_empty():
+		var command: Dictionary = rival_combat_commands.pop_front()
+		consumed.append(command.duplicate(true))
+		match str(command.action):
+			"light":
+				_start_local_rival_attack(false, int(command.get("vertical", 0)))
+			"heavy":
+				_start_local_rival_attack(true, int(command.get("vertical", 0)))
+			"special":
+				_start_local_rival_special()
+			"dash":
+				_local_rival_dash()
+	return consumed
+
+
+func _start_local_rival_attack(heavy: bool, vertical_direction: int) -> void:
+	if not local_duel_mode or ended or rival_hp <= 0.0 or rival_attack_cd > 0.0 or rival_attack_flash > 0.0 or rival_special_pending or rival_guarding or rival_hitstun_timer > 0.0 or rival_knockdown_timer > 0.0:
+		return
+	var fighter: Dictionary = arena_roster[int(rival_team[0].fighter_index)]
+	var profile: Dictionary = fighter.attack_profile
+	var extra_commitment := 0.12 if heavy else 0.0
+	rival_attack_elapsed = 0.0
+	rival_attack_duration = float(profile.duration) + extra_commitment
+	rival_attack_flash = rival_attack_duration
+	rival_attack_cd = rival_attack_duration + 0.18
+	rival_attack_pending = true
+	rival_attack_resolved = false
+	rival_attack_connected = false
+	rival_attack_damage_scale = 1.0
+	rival_team[0].attack_heavy = heavy
+	rival_team[0].attack_vertical_direction = vertical_direction
+	rival_facing = -1.0 if player.position.x < rival.position.x else 1.0
+	rival_team[0].engaged = true
+	_telemetry_add("red_attack_starts", 1)
+
+
+func _start_local_rival_special() -> void:
+	if not local_duel_mode or ended or rival_hp <= 0.0 or rival_special_cd > 0.0 or rival_attack_flash > 0.0 or rival_dash_invulnerability_timer > 0.0 or rival_guarding or rival_hitstun_timer > 0.0 or not _can_afford_special("red"):
+		return
+	if not _spend_special_energy("red"):
+		return
+	var fighter: Dictionary = arena_roster[int(rival_team[0].fighter_index)]
+	var fusion: Dictionary = _rival_class_fusion(fighter) if rival_class_fused else {}
+	rival_special_cd = 4.0 * (float(fusion.get("recovery_multiplier", 1.0)) if not fusion.is_empty() else 1.0)
+	rival_special_elapsed = 0.0
+	rival_special_duration = 0.76
+	rival_special_pending = true
+	_telemetry_add("red_special_starts", 1)
+
+
+func _local_rival_dash() -> void:
+	if not local_duel_mode or ended or rival_hp <= 0.0 or rival_dash_invulnerability_timer > 0.0 or rival_guarding or rival_hitstun_timer > 0.0 or rival_attack_flash > 0.0 or rival_special_pending:
+		return
+	var direction := rival_input_direction.normalized()
+	if direction.is_zero_approx():
+		direction = Vector2(rival_facing, 0.0)
+	rival.position += direction * 68.0
+	rival.position = Vector2(clampf(rival.position.x, ARENA_RECT.position.x + 25.0, ARENA_RECT.end.x - 25.0), clampf(rival.position.y, ARENA_RECT.position.y + 32.0, ARENA_RECT.end.y - 5.0))
+	rival_dash_invulnerability_timer = float(combat_tuning.get("dash_invulnerability_duration", 0.22))
+	_spawn_burst(rival.position + Vector2(0.0, -34.0), Color("#b6d1f0"), 7)
+
+
 func _simulation_state_hash() -> String:
 	var blue_fighter: Dictionary = _current_fighter()
 	var red_fighter: Dictionary = arena_roster[int(rival_team[0].fighter_index)] if not rival_team.is_empty() else {}
@@ -1713,6 +1827,7 @@ func _simulation_state_hash() -> String:
 		"team_combatants": [_team_state_signature(player_team), _team_state_signature(rival_team)],
 		"projectiles": _projectile_state_signature(),
 		"free_for_all": free_for_all_mode,
+		"local_duel": local_duel_mode,
         "survival": [survival_mode, survival_wave_index, _quantize_sim_value(survival_damage_multiplier), survival_wave_pending],
 		"boss": [boss_challenge_mode, boss_phase, boss_attack_cycle, _quantize_sim_value(boss_attack_cooldown), _quantize_sim_value(boss_telegraph_remaining), boss_telegraph_pattern, _quantize_sim_value(boss_vulnerable_timer)],
 		"cooperative_boss": cooperative_boss_mode,
@@ -1725,7 +1840,8 @@ func _simulation_state_hash() -> String:
 		"statuses": [_status_signature(player_status_timers), _status_signature(rival_status_timers)],
 		"movement": [_quantize_sim_value(player_air_height), _quantize_sim_value(player_jump_velocity), _quantize_sim_value(player_jump_gravity), player_is_running, _quantize_sim_value(player_landing_timer), _quantize_sim_value(counter_window_timer), _quantize_sim_value(counter_attack_flash)],
 		"impact": [hitstop_ticks_remaining, _quantize_sim_value(player_stagger_meter), _quantize_sim_value(rival_stagger_meter), _quantize_sim_value(player_knockdown_timer), _quantize_sim_value(rival_knockdown_timer), _quantize_sim_value(player_recovery_invulnerability_timer), _quantize_sim_value(rival_recovery_invulnerability_timer)],
-		"ended": ended
+		"ended": ended,
+		"pending_commands": [combat_commands, rival_combat_commands]
 	}
 	var hashing := HashingContext.new()
 	hashing.start(HashingContext.HASH_SHA256)
@@ -1738,10 +1854,13 @@ func _team_state_signature(team: Array[Dictionary]) -> Array:
 	for combatant in team:
 		var position := _combatant_position(combatant)
 		var dash_direction: Vector2 = combatant.get("dash_direction", Vector2.ZERO)
+		var input_direction: Vector2 = combatant.get("input_direction", Vector2.ZERO)
 		signature.append([
 			str(combatant.id), str(combatant.team), int(combatant.fighter_index), _quantize_sim_value(position.x), _quantize_sim_value(position.y),
 			bool(combatant.get("engaged", false)),
 			bool(combatant.get("guard_input_held", false)),
+			_quantize_sim_value(input_direction.x),
+			_quantize_sim_value(input_direction.y),
 			_quantize_sim_value(float(combatant.get("facing", 1.0))),
 			bool(combatant.get("evolved", false)),
 			bool(combatant.get("class_fused", false)),
@@ -1900,6 +2019,21 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if ai_only_mode:
 		return
+	if local_duel_mode and event is InputEventKey and event.pressed and not event.echo:
+		match event.keycode:
+			KEY_J:
+				_queue_rival_combat_command({"action":"light", "vertical":_read_local_rival_attack_vertical_direction()})
+			KEY_K:
+				_queue_rival_combat_command({"action":"heavy", "vertical":_read_local_rival_attack_vertical_direction()})
+			KEY_L:
+				_queue_rival_combat_command({"action":"special"})
+			KEY_U:
+				_queue_rival_combat_command({"action":"dash"})
+			_:
+				pass
+		if event.keycode in [KEY_J, KEY_K, KEY_L, KEY_U]:
+			get_viewport().set_input_as_handled()
+			return
 	if event.is_action_pressed("light", false, false):
 		_queue_combat_command({"action": "light", "vertical": _read_attack_vertical_direction()})
 	elif event.is_action_pressed("heavy", false, false):
@@ -1976,9 +2110,10 @@ func _populate_team_supports() -> void:
 
 func _set_arena_team_size(requested_size: int) -> void:
 	var new_size := clampi(requested_size, 1, 4)
-	if new_size == arena_team_size and not free_for_all_mode and not survival_mode and not boss_challenge_mode and not ai_only_mode and not free_training_mode and not competitive_trial_active:
+	if new_size == arena_team_size and not local_duel_mode and not free_for_all_mode and not survival_mode and not boss_challenge_mode and not ai_only_mode and not free_training_mode and not competitive_trial_active:
 		return
 	_reset_match()
+	local_duel_mode = false
 	for team in [player_team, rival_team]:
 		for index in range(1, team.size()):
 			var support: Dictionary = team[index]
@@ -2474,6 +2609,10 @@ func _advance_survival_wave() -> void:
 
 
 func _cycle_arena_team_size(button: Button) -> void:
+	if local_duel_mode:
+		_toggle_local_duel_mode()
+		button.text = _arena_mode_label()
+		return
 	if tournament_active or casual_arena_mode or free_arena_mode:
 		return
 	if free_training_mode:
@@ -2496,6 +2635,8 @@ func _cycle_arena_team_size(button: Button) -> void:
 
 
 func _arena_mode_label() -> String:
+	if local_duel_mode:
+		return "LOCAL DUEL · 2P"
 	if casual_arena_mode:
 		return "ARENA CASUAL"
 	if free_arena_mode:
@@ -2513,6 +2654,41 @@ func _arena_mode_label() -> String:
 	if free_for_all_mode:
 		return "MODE FFA"
 	return "MODE %dv%d" % [arena_team_size, arena_team_size]
+
+
+func _toggle_local_duel_mode() -> void:
+	if tournament_active or competitive_trial_active or casual_arena_mode or free_arena_mode or survival_minigame_mode:
+		return
+	if local_duel_mode:
+		local_duel_mode = false
+		_set_arena_team_size(1)
+		_reset_match()
+	else:
+		_set_arena_team_size(1)
+		local_duel_mode = true
+		ai_red_agent = null
+		ai_blue_agent = null
+		_reset_match()
+		player.position = Vector2(205.0, 270.0)
+		rival.position = Vector2(435.0, 270.0)
+		rival_facing = -1.0
+	if is_instance_valid(local_duel_button_ref):
+		local_duel_button_ref.text = "EXIT P2" if local_duel_mode else "LOCAL 2P"
+	if is_instance_valid(arena_mode_button_ref):
+		arena_mode_button_ref.text = _arena_mode_label()
+	if is_instance_valid(arena_ruleset_option):
+		arena_ruleset_option.disabled = local_duel_mode
+	if is_instance_valid(tournament_button):
+		tournament_button.disabled = local_duel_mode
+	if is_instance_valid(competitive_trial_button):
+		competitive_trial_button.disabled = local_duel_mode
+	if is_instance_valid(controls_hint_label):
+		controls_hint_label.text = "P1 WASD move · SPACE light · ALT heavy · E special · SHIFT dash · C jump · CTRL guard\nP2 ARROWS move · J light · K heavy · L special · I guard · U dash" if local_duel_mode else "WASD / ARROWS OR GAMEPAD   ·   OPEN CONTROLS TO REMAP KEYBOARD / GAMEPAD"
+		controls_hint_label.visible = local_duel_mode or arena_team_size <= 2 and not free_for_all_mode
+		controls_hint_label.add_theme_font_size_override("font_size", 8 if local_duel_mode else 9)
+	if local_duel_mode:
+		message_label.visible = false
+	_update_hud()
 
 
 func _on_arena_ruleset_selected(option_index: int) -> void:
@@ -3128,7 +3304,7 @@ func _make_primary_combatant(node: Node2D, sprite: Sprite2D, team_id: String, fi
 	var fighter: Dictionary = arena_roster[fighter_index]
 	var maximum_hp := float(fighter.get("max_hp", 100.0))
 	var maximum_energy := float(fighter.get("max_energy", _energy_rules().get("maximum_energy", 100.0)))
-	return {"id":str(fighter.id), "team":team_id, "fighter_index":fighter_index, "engaged":false, "guard_input_held":false, "node":node, "sprite":sprite, "primary":true, "hp":maximum_hp, "max_hp":maximum_hp, "energy":maximum_energy, "spawn_position":node.position, "initial_facing":facing, "attack_cooldown":0.0, "attack_windup":0.0, "attack_elapsed":0.0, "attack_duration":0.0, "attack_startup":0.0, "attack_active":0.0, "attack_pending":false, "attack_resolved":false, "attack_connected":false, "attack_heavy":false, "attack_vertical_direction":0, "attack_damage_scale":1.0, "attack_combo_step":0, "attack_flash":0.0, "special_cooldown":0.0, "special_elapsed":0.0, "special_duration":0.0, "special_startup":0.0, "special_active":0.0, "special_pending":false, "special_flash":0.0, "dash_cooldown":0.0, "dash_invulnerability":0.0, "dash_animation_remaining":0.0, "dash_elapsed":0.0, "dash_direction":Vector2.ZERO, "dash_move_pending":false, "projectile_cooldown":0.0, "is_running":false, "air_height":0.0, "jump_velocity":0.0, "jump_gravity":920.0, "landing_timer":0.0, "counter_window":0.0, "counter_flash":0.0, "hit_flash":0.0, "hit_elapsed":0.0, "animation_state":FighterAnim.IDLE, "animation_time":0.0, "burn_tick":0.0, "class_stacks":0, "evolved":false, "class_fused":false, "element_fused":false, "hitstun":0.0, "knockdown":0.0, "recovery_invulnerability":0.0, "stagger_meter":0.0, "guarding":false, "status_timers":{}, "facing":facing}
+	return {"id":str(fighter.id), "team":team_id, "fighter_index":fighter_index, "engaged":false, "guard_input_held":false, "input_direction":Vector2.ZERO, "node":node, "sprite":sprite, "primary":true, "hp":maximum_hp, "max_hp":maximum_hp, "energy":maximum_energy, "spawn_position":node.position, "initial_facing":facing, "attack_cooldown":0.0, "attack_windup":0.0, "attack_elapsed":0.0, "attack_duration":0.0, "attack_startup":0.0, "attack_active":0.0, "attack_pending":false, "attack_resolved":false, "attack_connected":false, "attack_heavy":false, "attack_vertical_direction":0, "attack_damage_scale":1.0, "attack_combo_step":0, "attack_flash":0.0, "special_cooldown":0.0, "special_elapsed":0.0, "special_duration":0.0, "special_startup":0.0, "special_active":0.0, "special_pending":false, "special_flash":0.0, "dash_cooldown":0.0, "dash_invulnerability":0.0, "dash_animation_remaining":0.0, "dash_elapsed":0.0, "dash_direction":Vector2.ZERO, "dash_move_pending":false, "projectile_cooldown":0.0, "is_running":false, "air_height":0.0, "jump_velocity":0.0, "jump_gravity":920.0, "landing_timer":0.0, "counter_window":0.0, "counter_flash":0.0, "hit_flash":0.0, "hit_elapsed":0.0, "animation_state":FighterAnim.IDLE, "animation_time":0.0, "burn_tick":0.0, "class_stacks":0, "evolved":false, "class_fused":false, "element_fused":false, "hitstun":0.0, "knockdown":0.0, "recovery_invulnerability":0.0, "stagger_meter":0.0, "guarding":false, "status_timers":{}, "facing":facing}
 
 
 func _create_support_combatant(fighter_index: int, team_id: String, spawn: Vector2, faces_left: bool) -> Dictionary:
@@ -3527,6 +3703,14 @@ func _create_hud() -> void:
 	mode_button.pressed.connect(_cycle_arena_team_size.bind(mode_button))
 	arena_mode_button_ref = mode_button
 	ui.add_child(mode_button)
+	local_duel_button_ref = Button.new()
+	local_duel_button_ref.name = "LocalDuelButton"
+	local_duel_button_ref.text = "LOCAL 2P"
+	local_duel_button_ref.position = Vector2(530.0, 82.0)
+	local_duel_button_ref.size = Vector2(88.0, 22.0)
+	local_duel_button_ref.add_theme_font_size_override("font_size", 9)
+	local_duel_button_ref.pressed.connect(_toggle_local_duel_mode)
+	ui.add_child(local_duel_button_ref)
 	tournament_button = Button.new()
 	tournament_button.name = "TournamentButton"
 	tournament_button.text = "TOURNAMENT"
@@ -3824,6 +4008,9 @@ func _tick_player_jump(delta: float) -> void:
 
 
 func _update_rival(delta: float) -> void:
+	if local_duel_mode:
+		_update_local_rival(delta)
+		return
 	if free_training_mode:
 		return
 	if boss_challenge_mode:
@@ -3877,6 +4064,23 @@ func _update_rival(delta: float) -> void:
 		clampf(rival.position.x, ARENA_RECT.position.x + 25.0, ARENA_RECT.end.x - 25.0),
 		clampf(rival.position.y, ARENA_RECT.position.y + 32.0, ARENA_RECT.end.y - 5.0)
 	)
+
+
+func _update_local_rival(delta: float) -> void:
+	if rival_hp <= 0.0:
+		return
+	if absf(player.position.x - rival.position.x) > 2.0:
+		rival_facing = -1.0 if player.position.x < rival.position.x else 1.0
+	var fighter: Dictionary = arena_roster[int(rival_team[0].fighter_index)]
+	var direction := rival_input_direction
+	if rival_attack_flash > 0.0 or rival_special_pending or rival_guarding or rival_hitstun_timer > 0.0 or rival_knockdown_timer > 0.0 or rival_status_timers.has("stagger") or rival_status_timers.has("interrupt") or rival_status_timers.has("root") or rival_status_timers.has("blind"):
+		direction = Vector2.ZERO
+	if not direction.is_zero_approx():
+		direction = direction.normalized()
+		rival_team[0].engaged = true
+		rival.position += direction * float(fighter.speed) * delta
+	rival.position = Vector2(clampf(rival.position.x, ARENA_RECT.position.x + 25.0, ARENA_RECT.end.x - 25.0), clampf(rival.position.y, ARENA_RECT.position.y + 32.0, ARENA_RECT.end.y - 5.0))
+	rival_sprite.flip_h = rival_facing < 0.0
 
 
 func _update_boss_rival(delta: float) -> void:
@@ -3942,6 +4146,8 @@ func _update_fighter_animation(fighter: Node2D, sprite: Sprite2D, delta: float, 
 	var moving := false
 	if is_player:
 		moving = player_is_moving
+	elif local_duel_mode:
+		moving = not rival_input_direction.is_zero_approx()
 	else:
 		moving = player.position.distance_to(fighter.position) > RIVAL_REACH * 1.5
 	var hp := player_hp if is_player else rival_hp
@@ -3959,10 +4165,12 @@ func _update_fighter_animation(fighter: Node2D, sprite: Sprite2D, delta: float, 
 		next_state = FighterAnim.ATTACK
 	elif is_player and counter_attack_flash > 0.0:
 		next_state = FighterAnim.COUNTER
-	elif is_player and player_guarding:
+	elif (is_player and player_guarding) or (not is_player and rival_guarding):
 		next_state = FighterAnim.GUARD
-	elif is_player and special_flash > 0.0:
+	elif (is_player and special_flash > 0.0) or (not is_player and rival_special_pending):
 		next_state = FighterAnim.CHANNELING
+	elif not is_player and local_duel_mode and rival_dash_invulnerability_timer > 0.0:
+		next_state = FighterAnim.DASH
 	elif is_player and player_air_height > 0.0:
 		next_state = FighterAnim.JUMP if player_jump_velocity > 0.0 else FighterAnim.FALL
 	elif (is_player and player_knockdown_timer > 0.0) or (not is_player and rival_knockdown_timer > 0.0):
@@ -4211,7 +4419,8 @@ func _tick_rival_attack_animation(delta: float) -> void:
 	var profile: Dictionary = arena_roster[int(rival_team[0].fighter_index)].attack_profile
 	var previous_elapsed := rival_attack_elapsed
 	rival_attack_elapsed = minf(rival_attack_duration, rival_attack_elapsed + delta)
-	if rival_attack_pending and not rival_attack_resolved and previous_elapsed < float(profile.windup) and rival_attack_elapsed >= float(profile.windup):
+	var startup := float(profile.windup) + (0.1 if local_duel_mode and bool(rival_team[0].get("attack_heavy", false)) else 0.0)
+	if rival_attack_pending and not rival_attack_resolved and previous_elapsed < startup and rival_attack_elapsed >= startup:
 		rival_attack_resolved = true
 		rival_attack_pending = false
 		_resolve_rival_melee_impact()
@@ -4225,8 +4434,10 @@ func _tick_rival_attack_animation(delta: float) -> void:
 func _resolve_rival_melee_impact() -> void:
 	var facing := rival_facing
 	var rival_fighter: Dictionary = arena_roster[int(rival_team[0].fighter_index)]
-	var rival_reach := float(rival_fighter.reach) if _uses_competitive_rival_profile() else RIVAL_REACH
-	var attack_box := _make_melee_hitbox(rival.position, facing, rival_reach, 58.0)
+	var local_heavy := local_duel_mode and bool(rival_team[0].get("attack_heavy", false))
+	var rival_reach := (float(rival_fighter.reach) if local_duel_mode or _uses_competitive_rival_profile() else RIVAL_REACH) + (18.0 if local_heavy else 0.0)
+	var vertical_direction := int(rival_team[0].get("attack_vertical_direction", 0)) if local_duel_mode else 0
+	var attack_box := _make_melee_hitbox(rival.position, facing, rival_reach, 58.0, vertical_direction)
 	var target := _nearest_enemy_combatant(_combatant_for_node(rival), rival.position)
 	if target.is_empty():
 		return
@@ -4239,9 +4450,11 @@ func _resolve_rival_melee_impact() -> void:
 	if bool(target.primary) and player_guarding and counter_window_timer > 0.0 and _is_rival_on_guarded_side():
 		_perform_counterattack(_make_primary_combatant(rival, rival_sprite, "red", 1))
 		return
-	var damage := float(rival_fighter.base_damage) * _class_attack_multiplier_for_fighter(rival_fighter) if _uses_competitive_rival_profile() else 8.0
-	var hitstun := float(rival_fighter.combo_profile.hitstun) if _uses_competitive_rival_profile() else 0.18
-	_damage_combatant(target, damage * rival_attack_damage_scale * survival_damage_multiplier, 1.0, hitstun, "light", rival.position)
+	var damage := float(rival_fighter.base_damage) * _class_attack_multiplier_for_fighter(rival_fighter) if local_duel_mode or _uses_competitive_rival_profile() else 8.0
+	var hitstun := float(rival_fighter.combo_profile.hitstun) if local_duel_mode or _uses_competitive_rival_profile() else 0.18
+	var kind := "heavy" if local_heavy else "light"
+	var heavy_multiplier := 1.7 if local_heavy else 1.0
+	_damage_combatant(target, damage * heavy_multiplier * rival_attack_damage_scale * survival_damage_multiplier, 1.35 if local_heavy else 1.0, hitstun * (1.2 if local_heavy else 1.0), kind, rival.position)
 	rival_attack_connected = true
 	if _uses_competitive_rival_profile():
 		for mechanic in _rival_class_mechanics(rival_fighter):
@@ -4324,11 +4537,13 @@ func _resolve_rival_special_impact() -> void:
 		var cost_multiplier := float(class_fusion.resource_cost_multiplier) if rival_class_fused else 1.0
 		var special_damage := float(fighter.special_damage) * class_multiplier * element_multiplier * special_multiplier / cost_multiplier
 		_damage_player(special_damage, rival.position, 1.0, 0.16)
-		var statuses: Array = element_data.status_effects if rival_element_fused else [str(element_data.status)]
-		for status in statuses:
-			_apply_rival_element_status(str(status))
-		for mechanic in class_mechanics:
-			_apply_rival_class_special(mechanic)
+		var target_blocked := local_duel_mode and player_guarding and _is_rival_on_guarded_side()
+		if not target_blocked:
+			var statuses: Array = element_data.status_effects if rival_element_fused else [str(element_data.status)]
+			for status in statuses:
+				_apply_rival_element_status(str(status))
+			for mechanic in class_mechanics:
+				_apply_rival_class_special(mechanic)
 
 
 func _apply_rival_element_status(status: String) -> void:
@@ -4505,16 +4720,19 @@ func _resolve_player_special_impact() -> void:
 	_spawn_burst(player.position + Vector2(player_facing * 55.0, -58.0), special_color, 22)
 	var target := _nearest_enemy_combatant(_combatant_for_node(player), player.position)
 	var target_hit := not target.is_empty() and player.position.distance_to(_combatant_position(target)) <= _special_range()
+	var target_blocked := false
 	if target_hit:
 		_telemetry_add("blue_special_hits", 1)
 		var class_data: Dictionary = _current_class_fusion() if class_fused else class_catalog[_current_fighter().class_id]
 		var cost_multiplier := float(class_data.resource_cost_multiplier) if class_fused else 1.0
 		var special_damage := float(_current_fighter().special_damage) * _class_attack_multiplier() * _active_element_power_multiplier() * _special_damage_multiplier() / cost_multiplier
 		_damage_combatant(target, special_damage, 1.0, 0.16, "special", player.position)
-		for status in _active_element_statuses():
-			_apply_element_status_to_combatant(target, str(status))
+		target_blocked = local_duel_mode and target.node == rival and rival_guarding and signf(player.position.x - rival.position.x) == rival_facing
+		if not target_blocked:
+			for status in _active_element_statuses():
+				_apply_element_status_to_combatant(target, str(status))
 		_spawn_burst(_combatant_position(target) + Vector2(0.0, -60.0), special_color.lightened(0.16), 17)
-	_apply_class_specials(target_hit, target)
+	_apply_class_specials(target_hit and not target_blocked, target)
 
 
 func _element_cast_cue_file(element_id: String = "") -> String:
@@ -4627,6 +4845,8 @@ func _update_player_appearance() -> void:
 func _damage_rival(amount: float, knockback: float, hitstun: float = 0.16, impact_kind: String = "light") -> void:
 	if rival_hp <= 0.0:
 		return
+	if rival_dash_invulnerability_timer > 0.0:
+		return
 	if rival_special_pending and not ai_only_red_special_due_this_tick:
 		_telemetry_add("red_special_interruptions", 1)
 		rival_special_pending = false
@@ -4652,6 +4872,12 @@ func _damage_rival(amount: float, knockback: float, hitstun: float = 0.16, impac
 			amount *= 1.0 - clampf(reduction, 0.0, 0.8)
 		elif str(defense_mechanic.id) == "adaptive_hide":
 			amount *= 1.0 - clampf(reduction, 0.0, 0.8)
+	var player_is_guarded_side := signf(player.position.x - rival.position.x) == rival_facing
+	var blocked := local_duel_mode and rival_guarding and player_is_guarded_side
+	if blocked:
+		amount *= 0.25
+		hitstun = 0.04
+		impact_kind = "blocked"
 	var previous_hp := rival_hp
 	rival_hp = maxf(0.0, rival_hp - amount)
 	_telemetry_add("blue_damage", previous_hp - rival_hp)
@@ -4663,7 +4889,7 @@ func _damage_rival(amount: float, knockback: float, hitstun: float = 0.16, impac
 			arena_music_player = get_node("/root/AudioSettings").play_music_track("res://assets/audio/music_rootback_awakening.wav", -9.0)
 	if free_training_mode:
 		training_damage_total += amount
-	rival_hit_flash = 0.18
+	rival_hit_flash = 0.0 if blocked else 0.18
 	rival_hit_elapsed = 0.0
 	rival_hitstun_timer = maxf(rival_hitstun_timer, hitstun)
 	_apply_hitstop(impact_kind)
@@ -4676,8 +4902,12 @@ func _damage_rival(amount: float, knockback: float, hitstun: float = 0.16, impac
 		rival_attack_flash = 0.0
 		rival_attack_connected = false
 	rival_combo_step = 0
+	if blocked:
+		rival_animation_state = FighterAnim.GUARD
+		_spawn_burst(rival.position + Vector2(-rival_facing * 25.0, -55.0), Color("#bde9a5"), 4)
 	_play_impact()
-	rival.position.x = clampf(rival.position.x + player_facing * 18.0 * knockback, ARENA_RECT.position.x + 25.0, ARENA_RECT.end.x - 25.0)
+	if not blocked:
+		rival.position.x = clampf(rival.position.x + player_facing * 18.0 * knockback, ARENA_RECT.position.x + 25.0, ARENA_RECT.end.x - 25.0)
 	if free_training_mode and rival_hp <= 0.0:
 		training_dummy_recovery_timer = 1.0
 		rival_sprite.modulate = Color("#76787c")
@@ -4817,7 +5047,7 @@ func _finish_match(won: bool) -> void:
 	var vocal_file := "vocal_%s.wav" % str(_current_fighter().id)
 	_play_cue(vocal_file, -15.0)
 	var result: Dictionary = {"earned":0}
-	if not ai_only_mode and not tournament_active and not competitive_trial_active:
+	if not ai_only_mode and not local_duel_mode and not tournament_active and not competitive_trial_active:
 		result = profile_store.record_match(str(_current_fighter().id), won, player_has_engaged)
 	if boss_challenge_mode and won and not tournament_active:
 		var boss_reward_amount := 350 if cooperative_boss_mode else 250
@@ -4827,7 +5057,9 @@ func _finish_match(won: bool) -> void:
 		_record_tournament_result(won)
 	_persist_match_telemetry(won)
 	var result_title := ""
-	if ai_only_mode:
+	if local_duel_mode:
+		result_title = "PLAYER 1 WINS" if won else "PLAYER 2 WINS"
+	elif ai_only_mode:
 		result_title = "BLUE AI WINS" if won else "RED AI WINS"
 	elif competitive_trial_active:
 		result_title = "COMPETITIVE TRIAL WON" if won else "COMPETITIVE TRIAL LOST"
@@ -4849,13 +5081,15 @@ func _finish_match(won: bool) -> void:
 		message_label.text = result_title + "\nBorrowed normalized loadout · no XP or profile rewards"
 		competitive_trial_button.text = "EXIT TRIAL"
 		competitive_trial_button.disabled = false
+	elif local_duel_mode:
+		message_label.text = result_title + "\nLocal two-player exhibition · no profile XP · press ENTER to rematch"
 	elif ai_only_mode:
 		message_label.text = result_title + "\nAI exhibition · no profile rewards"
 	else:
 		message_label.text = result_title + "  ·  +%d XP\nPress ENTER to rematch" % int(result.earned)
 	message_label.visible = true
 	if is_instance_valid(arena_ruleset_option):
-		arena_ruleset_option.disabled = tournament_active or competitive_trial_active
+		arena_ruleset_option.disabled = tournament_active or competitive_trial_active or local_duel_mode
 
 
 func _reset_match() -> void:
@@ -4890,6 +5124,8 @@ func _reset_match() -> void:
 	rival_hp = float(rival_team[0].max_hp) if not rival_team.is_empty() else 100.0
 	rival_energy = _maximum_energy_for_team("red")
 	player_has_engaged = false
+	if not rival_team.is_empty():
+		rival_team[0].engaged = false
 	berserker_stacks = 0
 	rival_berserker_stacks = 0
 	rival_status_timers.clear()
@@ -4942,7 +5178,14 @@ func _reset_match() -> void:
 	rival_attack_connected = false
 	rival_attack_damage_scale = 1.0
 	rival_combo_step = 0
+	if not rival_team.is_empty():
+		rival_team[0].attack_heavy = false
+		rival_team[0].attack_vertical_direction = 0
 	player_guarding = false
+	rival_guarding = false
+	rival_input_direction = Vector2.ZERO
+	rival_dash_invulnerability_timer = 0.0
+	rival_combat_commands.clear()
 	hitstop_ticks_remaining = 0
 	player_stagger_meter = 0.0
 	rival_stagger_meter = 0.0

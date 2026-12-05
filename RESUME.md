@@ -179,3 +179,9 @@ Preservar o arquivo preexistente `goal` e o manifesto mutável do laboratório; 
 
 - `arena.primary_guard_input_latch_team_state_v1` concluída: latch `guard_input_held` no primário azul, coberta pelo hash/reset e atualizada no mesmo ponto durante hitstop. Cinco smokes PASS; casos de borda hold/release/hitstop verificados.
 - Próxima ação: retomar o parent `arena.multifighter_modes` e avançar os modos de arena obrigatórios ainda pendentes. `make test` integral segue adiado por processos preexistentes; GATE-08 aberto.
+
+## Retomada — unidade 0123
+
+- `arena.local_two_player_duel_v1` concluída: duelo local P1/P2 acessível na arena, com movimento/combate/defesa separados, estado e comandos P2 no replay/hash, sem XP single-player. Smokes de equipe, arena, determinismo, classes e AI-only passaram; captura real 1280×720 revisada.
+- Limites: teclado P2/gamepad não validados em hardware, remapeamento conflitante não coberto. Multiplayer online e times mistos permanecem ausentes; GATE-08 continua aberto. `make test` integral ainda aguarda encerramento do processo de balanceamento Godot preexistente.
+- Próxima ação: avançar `arena.multifighter_modes` contra a lista completa da seção 14, sem tratar esta fatia local como gate aprovado.

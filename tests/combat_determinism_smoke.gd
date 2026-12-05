@@ -24,6 +24,10 @@ func _run() -> void:
 				jump_was_logged = true
 	assert(jump_was_logged, "replay log should preserve the buffered jump command after any hitstop")
 	assert(str(first_run.final_hash).length() == 64, "simulation state hash should be SHA-256")
+	var first_local_duel_run: Dictionary = await _run_local_duel_scenario("local_duel_first")
+	var second_local_duel_run: Dictionary = await _run_local_duel_scenario("local_duel_second")
+	assert(first_local_duel_run.log == second_local_duel_run.log, "identical P1/P2 local duel inputs should produce identical per-tick replay hashes")
+	assert(first_local_duel_run.final_hash == second_local_duel_run.final_hash, "local duel final state should be reproducible")
 	var first_ffa_run: Dictionary = await _run_ffa_scenario("ffa_first")
 	var second_ffa_run: Dictionary = await _run_ffa_scenario("ffa_second")
 	assert(first_ffa_run.log == second_ffa_run.log, "identical eight-participant free-for-all simulations should produce identical hashes")
@@ -49,7 +53,7 @@ func _run() -> void:
 				break
 	assert(first_coop_boss_run.log == second_coop_boss_run.log, "identical cooperative boss simulations should produce identical hashes")
 	assert(first_coop_boss_run.final_hash == second_coop_boss_run.final_hash, "cooperative boss final state should be reproducible")
-	print("combat_determinism_smoke: PASS (fixed 60 Hz, 90-tick 1v1-team, FFA, survival, boss, training and co-op boss replays, per-tick SHA-256)")
+	print("combat_determinism_smoke: PASS (fixed 60 Hz, 90-tick 1v1-team, local P1/P2, FFA, survival, boss, training and co-op boss replays, per-tick SHA-256)")
 	quit(0)
 
 
@@ -109,6 +113,54 @@ func _run_scenario(suffix: String, render_at_144_hz: bool) -> Dictionary:
 		for _render_step in render_steps:
 			arena._process(render_delta)
 	var result := {"log": arena.command_log.duplicate(true), "final_hash": arena._simulation_state_hash()}
+	arena.ambience_player.stop()
+	arena.impact_player.stop()
+	arena.queue_free()
+	await process_frame
+	await create_timer(0.25).timeout
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(profile_path))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(profile_path + ".tmp"))
+	return result
+
+
+func _run_local_duel_scenario(suffix: String) -> Dictionary:
+	var arena = load("res://scenes/arena.tscn").instantiate()
+	var profile_path := "user://combat_determinism_%s.json" % suffix
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(profile_path))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(profile_path + ".tmp"))
+	arena.profile_path = profile_path
+	root.add_child(arena)
+	await process_frame
+	arena.set_process(false)
+	arena.set_physics_process(false)
+	arena._toggle_local_duel_mode()
+	arena.simulation_tick = 0
+	arena.command_log.clear()
+	arena.combat_commands.clear()
+	arena.rival_combat_commands.clear()
+	arena.player.position = Vector2(280.0, 270.0)
+	arena.rival.position = Vector2(370.0, 270.0)
+	arena.rival_facing = -1.0
+	for tick in 90:
+		if tick == 4 or tick == 48:
+			var light_key := InputEventKey.new()
+			light_key.keycode = KEY_J
+			light_key.physical_keycode = KEY_J
+			light_key.pressed = true
+			arena._unhandled_input(light_key)
+		elif tick == 22:
+			var special_key := InputEventKey.new()
+			special_key.keycode = KEY_L
+			special_key.physical_keycode = KEY_L
+			special_key.pressed = true
+			arena._unhandled_input(special_key)
+		var rival_move := Vector2.LEFT if tick >= 65 and tick < 72 else Vector2.ZERO
+		var rival_guard := tick >= 30 and tick < 38
+		arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move":Vector2.ZERO, "run":false, "guard":false, "rival_move":rival_move, "rival_guard":rival_guard})
+		var render_steps: int = 3 if tick % 5 == 2 or tick % 5 == 4 else 2
+		for _render_step in render_steps:
+			arena._process(1.0 / 144.0)
+	var result := {"log":arena.command_log.duplicate(true), "final_hash":arena._simulation_state_hash()}
 	arena.ambience_player.stop()
 	arena.impact_player.stop()
 	arena.queue_free()

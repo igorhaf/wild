@@ -609,3 +609,10 @@ A execução AI-only de 100.224 jogos continua válida como baseline de sua pró
 - `guard_input_held` agora é alias de campo do primário azul e integra a assinatura determinística; fallback anterior à equipe e reset foram preservados. A latch ainda é atualizada antes da saída antecipada durante hitstop.
 - `team_arena_smoke` verificou sincronização bidirecional, hash e reset. `arena_smoke` cobriu hold durante hitstop sem contra duplicado, release e novo press; replay determinístico, classes e AI-only também passaram.
 - `make test` integral não executado enquanto há processos Godot preexistentes ativos. GATE-08 permanece aberto. Evidência `.agent/evidence/primary-guard-input-latch-team-state-v1.md`; checkpoint `.agent/checkpoints/0122-primary-guard-input-latch-team-state.md`.
+
+## Duelo de arena local P1/P2 — unidade 0123
+
+- Novo botão `LOCAL 2P` inicia duelo offline 1x1. O P2 controla o lado vermelho por setas/J/K/L/I/U; P1 mantém as ações de arena e usa WASD para não compartilhar as setas. Movimento, defesa, ataques leve/pesado, especial e dash P2 passam pela simulação. O log de replay registra entrada/comandos P2 e o hash contém modo/estado local.
+- O modo produz resultado Player 1/2 sem gravar XP single-player. Rematch mantém o modo. Defesa frontal reduz dano e bloqueia status/aplicações especiais.
+- PASS: `team_arena_smoke`, `arena_smoke`, `combat_determinism_smoke` (replay local P1/P2 duas vezes), `class_mechanics_smoke` e `ai_only_smoke`. Captura 1280×720 inspecionada. Evidência `.agent/evidence/local-two-player-arena-v1.md`; checkpoint `.agent/checkpoints/0123-local-two-player-arena.md`.
+- Limitações: teclado físico e gamepad P2 não validados; remapeamento conflitante não coberto. `make test` integral adiado por processo Godot de balanceamento preexistente. Multiplayer online, equipes mistas e o restante da matriz de modalidades continuam em aberto. GATE-08 permanece aberto.

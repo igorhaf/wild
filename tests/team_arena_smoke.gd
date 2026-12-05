@@ -496,7 +496,77 @@ func _run() -> void:
 	arena.ui.get_node("ArenaModeButton").pressed.emit()
 	assert(not arena.free_for_all_mode and not arena.survival_mode and not arena.boss_challenge_mode and not arena.cooperative_boss_mode and not arena.ai_only_mode and not arena.free_training_mode and arena.all_combatants.size() == 2, "switching back should release special-mode state and restore duel mode")
 	assert(arena.ui.get_node("ArenaModeButton").text == "MODE 1v1" and arena.rival_sprite.texture.resource_path != "res://assets/bosses/crowned-rootback.png", "cycling from AI-only should restore the standard duel fighter")
-	print("team_arena_smoke: PASS (1v1–4v4, eight-player FFA, survival, phased boss, free training, co-op boss, AI-only and 2v2 AI)")
+	arena.ui.get_node("LocalDuelButton").pressed.emit()
+	assert(arena.local_duel_mode and arena.arena_team_size == 1 and arena.ai_red_agent == null and arena.ui.get_node("ArenaModeButton").text == "LOCAL DUEL · 2P", "local duel should enter a dedicated human-versus-human mode")
+	var local_duel_start: Vector2 = arena.rival.position
+	for _tick in range(60):
+		arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move":Vector2.ZERO, "run":false, "guard":false, "rival_move":Vector2.LEFT})
+	assert(arena.rival.position.x < local_duel_start.x and arena.rival_input_direction == Vector2.LEFT, "P2 movement should update and move only the red primary combatant")
+	arena.player.position = Vector2(280.0, 270.0)
+	arena.rival.position = Vector2(350.0, 270.0)
+	arena.rival_facing = -1.0
+	var p2_light := InputEventKey.new()
+	p2_light.keycode = KEY_J
+	p2_light.physical_keycode = KEY_J
+	p2_light.pressed = true
+	arena._unhandled_input(p2_light)
+	var player_hp_before_p2_attack: float = arena.player_hp
+	for _tick in range(30):
+		arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move":Vector2.ZERO, "run":false, "guard":false, "rival_move":Vector2.ZERO})
+	assert(arena.player_hp < player_hp_before_p2_attack and _has_recorded_rival_command(arena.command_log, "light"), "P2 attack input should resolve damage and be recorded in the local replay log")
+	arena._reset_match()
+	arena.player.position = Vector2(280.0, 270.0)
+	arena.rival.position = Vector2(350.0, 270.0)
+	arena.rival_facing = -1.0
+	var p2_heavy := InputEventKey.new()
+	p2_heavy.keycode = KEY_K
+	p2_heavy.physical_keycode = KEY_K
+	p2_heavy.pressed = true
+	arena._unhandled_input(p2_heavy)
+	var player_hp_before_p2_heavy: float = arena.player_hp
+	for _tick in range(40):
+		arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move":Vector2.ZERO, "run":false, "guard":false, "rival_move":Vector2.ZERO})
+	assert(arena.player_hp < player_hp_before_p2_heavy and _has_recorded_rival_command(arena.command_log, "heavy"), "P2 heavy attack should use a slower, stronger active hit")
+	arena._reset_match()
+	arena.player.position = Vector2(300.0, 270.0)
+	arena.rival.position = Vector2(370.0, 270.0)
+	arena.rival_facing = -1.0
+	var p2_special := InputEventKey.new()
+	p2_special.keycode = KEY_L
+	p2_special.physical_keycode = KEY_L
+	p2_special.pressed = true
+	arena._unhandled_input(p2_special)
+	var player_hp_before_p2_special: float = arena.player_hp
+	var p2_energy_before_special: float = arena.rival_energy
+	for _tick in range(20):
+		arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move":Vector2.ZERO, "run":false, "guard":false, "rival_move":Vector2.ZERO})
+	assert(arena.player_hp < player_hp_before_p2_special and arena.rival_energy < p2_energy_before_special, "P2 special should spend red energy and resolve against P1")
+	arena._reset_match()
+	arena.rival.position = Vector2(370.0, 270.0)
+	var rival_dash_start: Vector2 = arena.rival.position
+	var p2_dash := InputEventKey.new()
+	p2_dash.keycode = KEY_U
+	p2_dash.physical_keycode = KEY_U
+	p2_dash.pressed = true
+	arena._unhandled_input(p2_dash)
+	arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move":Vector2.ZERO, "run":false, "guard":false, "rival_move":Vector2.LEFT})
+	assert(arena.rival.position.x < rival_dash_start.x and arena.rival_dash_invulnerability_timer > 0.0, "P2 dash should move and grant brief hit immunity")
+	arena._reset_match()
+	arena.player.position = Vector2(300.0, 270.0)
+	arena.rival.position = Vector2(370.0, 270.0)
+	arena.rival_facing = -1.0
+	arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move":Vector2.ZERO, "run":false, "guard":false, "rival_move":Vector2.ZERO, "rival_guard":true})
+	var guarded_hp_before: float = arena.rival_hp
+	arena._damage_rival(20.0, 1.0)
+	assert(arena.rival_hp > guarded_hp_before - 20.0 and arena.rival_guarding, "P2 guard should reduce damage from the opponent it faces")
+	arena._reset_match()
+	var local_duel_wins_before: int = int(arena.profile_store.get_progress(str(arena._current_fighter().id)).wins)
+	arena._finish_match(true)
+	assert("PLAYER 1 WINS" in arena.message_label.text and int(arena.profile_store.get_progress(str(arena._current_fighter().id)).wins) == local_duel_wins_before, "local duel should show a local result without granting single-player profile progression")
+	arena._reset_match()
+	arena.ui.get_node("LocalDuelButton").pressed.emit()
+	assert(not arena.local_duel_mode and not arena.ui.get_node("ArenaRulesetOption").disabled, "local duel exit should restore standard arena controls")
+	print("team_arena_smoke: PASS (1v1–4v4, FFA, survival, boss/co-op, AI-only, local P1/P2 duel and 2v2 AI)")
 	arena.ambience_player.stop()
 	arena.impact_player.stop()
 	arena.queue_free()
@@ -505,3 +575,11 @@ func _run() -> void:
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(profile_path))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(profile_path + ".tmp"))
 	quit(0)
+
+
+func _has_recorded_rival_command(records: Array, expected_action: String) -> bool:
+	for record in records:
+		for command in record.get("rival_commands", []):
+			if str(command.get("action", "")) == expected_action:
+				return true
+	return false
