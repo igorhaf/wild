@@ -3,7 +3,7 @@ extends Node2D
 const ProfileStoreScript = preload("res://scripts/profile_store.gd")
 const EquipmentInventoryScript = preload("res://scripts/equipment_inventory.gd")
 const TILE_SIZE := 32.0
-const WORLD_SEED := 48317
+const FALLBACK_WORLD_SEED := 48317
 const BACKGROUND_PATH := "res://assets/backgrounds/mosslight-grove-background.png"
 const BACKGROUND_HALF_SIZE := Vector2(320.0, 180.0)
 const ARENA_GATE := Vector2(232.0, -100.0)
@@ -28,6 +28,7 @@ var equipment_inventory
 var profile_path := "user://anima_wilds_profile.json"
 var inventory_path := "user://anima_wilds_inventory.json"
 var world_clock := 0.0
+var world_seed := FALLBACK_WORLD_SEED
 var shop_panel: PanelContainer
 var shop_label: Label
 var shop_open := false
@@ -45,6 +46,9 @@ func _ready() -> void:
 	var data: Dictionary = JSON.parse_string(file.get_as_text())
 	roster = data.get("fighters", [])
 	var game_state := get_node_or_null("/root/GameState")
+	var world_session := get_node_or_null("/root/WorldSession")
+	if world_session != null and bool(world_session.active):
+		world_seed = int(world_session.world_seed)
 	for evolution in data.get("evolutions", []):
 		evolutions[evolution.id] = evolution
 	for index in roster.size():
@@ -62,6 +66,9 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
+	var world_session := get_node_or_null("/root/WorldSession")
+	if world_session != null and is_instance_valid(player):
+		world_session.save_exploration_checkpoint(player.position)
 	if is_instance_valid(grove_music):
 		grove_music.stop()
 		grove_music.stream = null
@@ -84,7 +91,8 @@ func _create_grove_music() -> void:
 func _create_player() -> void:
 	player = Node2D.new()
 	player.name = "ExplorerCreature"
-	player.position = Vector2(-150.0, 0.0)
+	var world_session := get_node_or_null("/root/WorldSession")
+	player.position = world_session.start_position() if world_session != null else Vector2(-150.0, 0.0)
 	add_child(player)
 	player_sprite = Sprite2D.new()
 	player_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -284,7 +292,7 @@ func _tile_kind(tile_x: int, tile_y: int) -> int:
 
 
 func _coordinate_hash(x: int, y: int, salt: int) -> int:
-	var value: int = (x * 73856093) ^ (y * 19349663) ^ (WORLD_SEED * 83492791) ^ (salt * 2654435761)
+	var value: int = (x * 73856093) ^ (y * 19349663) ^ (world_seed * 83492791) ^ (salt * 2654435761)
 	value = value & 0x7fffffff
 	value = ((value >> 16) ^ value) * 0x45d9f3b
 	value = value & 0x7fffffff
@@ -301,7 +309,7 @@ func _update_creature() -> void:
 	if not evolution.is_empty() and int(progress.level) >= int(evolution.get("level", 100)) and ResourceLoader.exists(str(evolution.get("texture", ""))):
 		texture_path = str(evolution.texture)
 	player_sprite.texture = load(texture_path)
-	creature_label.text = "%s  ·  LV %02d  ·  SEED %d" % [str(fighter.title), int(progress.level), WORLD_SEED]
+	creature_label.text = "%s  ·  LV %02d  ·  SEED %d" % [str(fighter.title), int(progress.level), world_seed]
 
 
 func _try_enter_arena() -> bool:

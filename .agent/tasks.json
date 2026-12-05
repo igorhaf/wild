@@ -2094,6 +2094,26 @@
         ".agent/evidence/main-menu-credits-support-1280x720.png",
         ".agent/checkpoints/0092-menu-credits-support.md"
       ]
+    },
+    {
+      "id": "phase1.continue_new_world_v1",
+      "status": "complete",
+      "depends_on": [
+        "phase1.main_menu_entry_v1"
+      ],
+      "files": [
+        "scripts/world_session.gd",
+        "scripts/main_menu.gd",
+        "scripts/exploration.gd",
+        "project.godot",
+        "tests/main_menu_smoke.gd"
+      ],
+      "acceptance": "Provide functional Continue and New World routes. New World must create a fresh, versioned world session without erasing the persistent creature profile; Continue must reload the saved world seed and exploration checkpoint. Make the session deterministic, validated, locally persisted and covered by menu/exploration smoke tests.",
+      "evidence": [
+        ".agent/evidence/continue-new-world-v1.md",
+        ".agent/evidence/main-menu-continue-new-world-1280x720.png",
+        ".agent/checkpoints/0093-menu-continue-new-world.md"
+      ]
     }
   ]
 }

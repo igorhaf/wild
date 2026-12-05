@@ -22,7 +22,8 @@
 ## Continuidade do menu
 
 - Checkpoint 0092 (`phase1.credits_support_routes_v1`) adicionou créditos verificáveis e formulário que salva feedback localmente. Smoke e suíte completa passaram; captura `.agent/evidence/main-menu-credits-support-1280x720.png` revisada.
-- `phase1.main_menu_full_access` segue em progresso. Próxima tarefa: implementar “Continuar” e “Novo mundo” com perfil/mundo reais, depois completar arena competitiva, laboratório, multiplayer e servidores comunitários. Não expor opções sem sistema funcional.
+- Unidade 0093 implementou Continue/New World pelo autoload `WorldSession`: sessão local versionada, seed/posição retomadas, confirmação ao substituir e perfil preservado. Smokes e `make test` passaram; `.agent/evidence/continue-new-world-v1.md` registra também que isso não constitui mundo aberto integral.
+- `phase1.main_menu_full_access` segue em progresso. Próxima tarefa: arena competitiva integrada às regras/torneio existentes; depois laboratório, multiplayer e servidores comunitários. Não expor opções sem sistema funcional.
 
 ## Unidade mais recente
 
@@ -43,7 +44,7 @@
 ## Próximas ações
 
 1. Planejar uma validação adicional de equilíbrio com política/oponente mais representativos e mais amostras antes de calibrar atributos; nunca tratar Wilson descritivo como inferência.
-2. Continuar `phase1.main_menu_full_access` a partir de “Continuar”/“Novo mundo”, depois concluir os demais destinos funcionais da seção 34 e as outras fases/gates obrigatórios.
+2. Continuar `phase1.main_menu_full_access` com arena competitiva integrada e os destinos restantes da seção 34, depois prosseguir pelas demais fases/gates obrigatórios.
 3. Prosseguir pelas unidades e pacotes integrais dos 21 gates em `ROADMAP.md` e `ACCEPTANCE_CRITERIA.md`, sem reduzir escopo.
 
 Preservar o arquivo preexistente `goal` e o manifesto mutável do laboratório; não os incluir no Git. Não publicar nem distribuir externamente.

@@ -418,3 +418,9 @@ A execução AI-only de 100.224 jogos continua válida como baseline de sua pró
 - O menu abre créditos com a versão real do Godot e proveniência do conteúdo do repositório; “Support the project” salva notas de feedback sob `user://community/feedback/`, sem conexão externa.
 - `main_menu_smoke` valida painel, fechamento por Escape e gravação/leitura do texto; `make test` e captura 1280×720 passaram. Evidência `.agent/evidence/menu-credits-support-v1.md`, imagem `.agent/evidence/main-menu-credits-support-1280x720.png`, checkpoint `0092-menu-credits-support.md`.
 - Esta unidade não encerra a seção 34: continuar/novo mundo, arena competitiva, laboratório e multiplayer/servidores comunitários permanecem pendentes.
+
+## Continuar e Novo mundo
+
+- `WorldSession` autoload usa save schema 1 para guardar geração, seed procedural, área e posição atual. Continue restaura seed/posição e fica desabilitado sem save válido. New World confirma a substituição do save e cria nova geração/seed sem tocar perfil, inventário ou XP.
+- A seed dirige o hash espacial de Mosslight. Smokes de menu/exploração e `make test` passaram; captura revisada em `.agent/evidence/main-menu-continue-new-world-1280x720.png`. Evidência `.agent/evidence/continue-new-world-v1.md`, checkpoint `0093-menu-continue-new-world.md`.
+- Limite: só há a região Mosslight atual e o checkpoint do jogador; não registrar este sistema como mundo aberto completo, persistência de NPCs/missões ou GATE-09/12 verificado.

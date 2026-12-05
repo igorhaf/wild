@@ -7,14 +7,20 @@ func _initialize() -> void:
 
 func _run() -> void:
 	var audio: Node = root.get_node("AudioSettings")
+	var world_session: Node = root.get_node("WorldSession")
+	world_session.world_path = "user://main_menu_world_smoke_%d.json" % Time.get_ticks_usec()
+	world_session.active = false
+	world_session.generation = 0
+	world_session.world_seed = 0
 	var menu = load("res://scenes/main_menu.tscn").instantiate()
 	root.add_child(menu)
 	current_scene = menu
 	await process_frame
 	assert(audio._current_music_path.ends_with("music_menu_theme.wav"), "main menu should select its own title theme")
 	assert(audio._current_ambience_path.is_empty(), "main menu should not retain exploration ambience")
-	for action in ["explore", "arena", "rpg", "race", "minigames", "collection", "credits", "support", "audio", "quit"]:
+	for action in ["continue", "new_world", "arena", "rpg", "race", "minigames", "collection", "credits", "support", "audio", "quit"]:
 		assert(menu.buttons.has(action), "main menu action should be available: %s" % action)
+	assert(menu.buttons.continue.disabled, "Continue should stay disabled before a world save exists")
 	assert(menu.get_node("CreatureShowcase").find_children("*", "TextureRect", true, false).size() == 4, "showcase should contain all four animal portraits")
 	assert(menu.buttons.collection.position.y + menu.buttons.collection.size.y <= 360.0, "collection entry should fit inside the virtual viewport: %s + %s" % [menu.buttons.collection.position, menu.buttons.collection.size])
 	menu.buttons.credits.pressed.emit()
@@ -36,14 +42,43 @@ func _run() -> void:
 	await process_frame
 	assert(menu.info_overlay == null, "support panel should close without replacing the menu")
 
-	menu.buttons.explore.pressed.emit()
+	menu.buttons.new_world.pressed.emit()
 	await _wait_for_scene()
-	assert(current_scene.name == "MosslightGrove", "continue should open the existing Mosslight exploration scene")
+	assert(current_scene.name == "MosslightGrove" and world_session.active, "New World should create and enter a saved Mosslight world")
+	var first_world_seed := int(world_session.world_seed)
+	var first_generation := int(world_session.generation)
+	assert(first_world_seed > 0 and FileAccess.file_exists(world_session.world_path), "new world should persist its seed and generation")
 	assert(audio._current_music_path.ends_with("mosslight_theme.wav"), "exploration should replace title music")
+	current_scene.player.position = Vector2(31.0, 42.0)
 	_send_key(current_scene, KEY_ESCAPE)
 	await _wait_for_scene()
 	assert(current_scene.name == "AnimaWildsMainMenu", "Escape from exploration should return to the main menu")
 	menu = current_scene
+	assert(not menu.buttons.continue.disabled, "Continue should be enabled after the world has been saved")
+	menu.buttons.continue.pressed.emit()
+	await _wait_for_scene()
+	assert(current_scene.name == "MosslightGrove" and int(current_scene.world_seed) == first_world_seed, "Continue should reload the saved world seed")
+	assert(current_scene.player.position == Vector2(31.0, 42.0), "Continue should restore the last exploration position")
+	_send_key(current_scene, KEY_ESCAPE)
+	await _wait_for_scene()
+	menu = current_scene
+	menu.buttons.new_world.pressed.emit()
+	await process_frame
+	assert(menu.info_overlay != null and menu.buttons.new_world_confirm != null, "replacing a saved world should require confirmation")
+	menu.buttons.new_world_cancel.pressed.emit()
+	await process_frame
+	assert(menu.info_overlay == null and int(world_session.world_seed) == first_world_seed, "canceling new world should preserve the current world")
+	menu.buttons.new_world.pressed.emit()
+	await process_frame
+	menu.buttons.new_world_confirm.pressed.emit()
+	await _wait_for_scene()
+	assert(current_scene.name == "MosslightGrove" and int(world_session.generation) == first_generation + 1, "confirmed New World should create a new generation")
+	assert(int(world_session.world_seed) != first_world_seed, "New World should generate a distinct procedural seed")
+	assert(root.get_node("GameState").selected_creature_id == "ember_fox", "creating a new world should preserve the creature profile selection")
+	_send_key(current_scene, KEY_ESCAPE)
+	await _wait_for_scene()
+	menu = current_scene
+	assert(int(world_session.world_seed) != 0, "newly generated world should retain a valid independent seed")
 	menu.buttons.rpg.pressed.emit()
 	await _wait_for_scene()
 	assert(current_scene.name == "WildTactics" and current_scene.setup_mode, "tactical RPG should open its playable team setup")
@@ -107,7 +142,7 @@ func _run() -> void:
 	assert(audio._panel != null and audio._panel.visible, "audio settings action should open the existing settings panel")
 	audio.toggle_panel()
 	assert(not audio._panel.visible, "audio settings panel should close independently")
-	print("main_menu_smoke: PASS (title music, exploration, arena, tactical RPG, race, twelve minigames, collection, credits, local feedback support, returns and audio settings)")
+	print("main_menu_smoke: PASS (Continue/New World persistence and confirmation, exploration, arena, RPG, race, twelve minigames, collection, credits, local feedback support and audio settings)")
 	quit(0)
 
 

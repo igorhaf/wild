@@ -70,9 +70,10 @@ func _build_menu() -> void:
 	menu_card.add_theme_stylebox_override("panel", _make_panel_style(Color(0.025, 0.09, 0.075, 0.92), Color("#a1c292")))
 	add_child(menu_card)
 	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 1)
+	column.add_theme_constant_override("separation", 0)
 	menu_card.add_child(column)
-	_add_menu_button(column, "Explore Mosslight", "explore", "ExploreButton")
+	_add_menu_button(column, "Continue", "continue", "ContinueButton")
+	_add_menu_button(column, "New World", "new_world", "NewWorldButton")
 	_add_menu_button(column, "Quick Arena", "arena", "ArenaButton")
 	_add_menu_button(column, "Tactical RPG  ·  4×4", "rpg", "RpgButton")
 	_add_menu_button(column, "Ground Race", "race", "GroundRaceButton")
@@ -81,6 +82,9 @@ func _build_menu() -> void:
 	_add_menu_button(column, "Support the project", "support", "SupportButton")
 	_add_menu_button(column, "Sound Settings  ·  F2", "audio", "AudioButton")
 	_add_menu_button(column, "Quit", "quit", "QuitButton")
+	var world_session := get_node_or_null("/root/WorldSession")
+	buttons["continue"].disabled = world_session == null or not world_session.has_saved_world()
+	buttons["continue"].tooltip_text = "Continue your saved world" if not buttons["continue"].disabled else "Create a world to enable Continue"
 
 	var roster_card := PanelContainer.new()
 	roster_card.name = "CreatureShowcase"
@@ -138,9 +142,9 @@ func _add_menu_button(parent: VBoxContainer, caption: String, action: String, no
 	var button := Button.new()
 	button.name = node_name
 	button.text = caption
-	button.custom_minimum_size = Vector2(294.0, 23.0)
+	button.custom_minimum_size = Vector2(294.0, 19.0)
 	button.focus_mode = Control.FOCUS_ALL
-	button.add_theme_font_size_override("font_size", 11)
+	button.add_theme_font_size_override("font_size", 10)
 	button.add_theme_color_override("font_color", Color("#f2eddc"))
 	button.add_theme_color_override("font_hover_color", Color("#1c3026"))
 	button.add_theme_color_override("font_pressed_color", Color("#f3dfaa"))
@@ -169,6 +173,10 @@ func _make_panel_style(background: Color, border: Color) -> StyleBoxFlat:
 
 func _on_menu_action(action: String) -> void:
 	match action:
+		"continue":
+			_continue_world()
+		"new_world":
+			_request_new_world()
 		"explore":
 			get_tree().change_scene_to_file(EXPLORATION_SCENE)
 		"arena":
@@ -189,6 +197,58 @@ func _on_menu_action(action: String) -> void:
 			get_node("/root/AudioSettings").toggle_panel()
 		"quit":
 			get_tree().quit()
+
+
+func _continue_world() -> void:
+	var world_session := get_node_or_null("/root/WorldSession")
+	if world_session != null and world_session.continue_saved_world():
+		get_tree().change_scene_to_file(EXPLORATION_SCENE)
+	else:
+		if buttons.has("continue"):
+			buttons["continue"].disabled = true
+
+
+func _request_new_world() -> void:
+	var world_session := get_node_or_null("/root/WorldSession")
+	if world_session != null and world_session.has_saved_world():
+		_open_new_world_confirmation()
+	else:
+		_start_new_world()
+
+
+func _open_new_world_confirmation() -> void:
+	_clear_info_overlay()
+	var content := VBoxContainer.new()
+	content.add_theme_constant_override("separation", 8)
+	content.add_child(_dialog_title("CREATE A NEW WORLD?"))
+	var details := Label.new()
+	details.text = "This replaces the current local world save and creates a fresh Mosslight seed. Your creature collection and progression profile stay untouched."
+	details.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	details.custom_minimum_size = Vector2(420.0, 100.0)
+	details.add_theme_color_override("font_color", Color("#e8ebd5"))
+	content.add_child(details)
+	var actions := HBoxContainer.new()
+	actions.add_theme_constant_override("separation", 10)
+	var confirm := _make_dialog_button("Create world", "ConfirmNewWorldButton")
+	confirm.pressed.connect(_start_new_world)
+	actions.add_child(confirm)
+	var cancel := _make_dialog_button("Cancel", "CancelNewWorldButton")
+	cancel.pressed.connect(_clear_info_overlay)
+	actions.add_child(cancel)
+	content.add_child(actions)
+	_show_info_overlay(content, "")
+	buttons["new_world_confirm"] = confirm
+	buttons["new_world_cancel"] = cancel
+
+
+func _start_new_world() -> void:
+	var world_session := get_node_or_null("/root/WorldSession")
+	if world_session == null:
+		return
+	var created: Dictionary = world_session.start_new_world()
+	if bool(created.get("ok", false)):
+		_clear_info_overlay()
+		get_tree().change_scene_to_file(EXPLORATION_SCENE)
 
 
 func _open_credits() -> void:
@@ -320,7 +380,7 @@ func _clear_info_overlay() -> void:
 	info_overlay = null
 	feedback_input = null
 	feedback_status = null
-	for key in ["credits_close", "support_save", "support_close", "support_input", "support_status"]:
+	for key in ["credits_close", "support_save", "support_close", "support_input", "support_status", "new_world_confirm", "new_world_cancel"]:
 		buttons.erase(key)
 
 

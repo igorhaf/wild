@@ -115,7 +115,8 @@
     "rpg.battle_tiebreak_side_fairness_v1",
     "rpg.species_balance_model_v1",
     "rpg.ai_policy_balance_matrix_v1",
-    "phase1.credits_support_routes_v1"
+    "phase1.credits_support_routes_v1",
+    "phase1.continue_new_world_v1"
   ],
   "pending_tasks": [
     "arena.multifighter_modes",
@@ -133,8 +134,8 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0092-menu-credits-support.md",
-  "next_action": "Implement Continue and New World with actual profile/world semantics, then build the remaining section 34 destinations without exposing inactive placeholders.",
+  "last_checkpoint": "0093-menu-continue-new-world.md",
+  "next_action": "Integrate the existing tournament and competitive mode rules into an accessible competitive arena flow; then implement laboratory and networking destinations.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -668,7 +669,10 @@
     "make test: Godot import; all arena, RPG, menu, exploration and minigame smoke suites; asset, audio and content validators; AI benchmark unit tests",
     "main_menu_smoke: credits panel, Escape close, local feedback persistence/content, all existing exploration/arena/RPG/race/minigame/collection/audio routes",
     "Godot OpenGL main-menu capture at 1280x720 for credits/support integration, visually reviewed",
-    "make test after credits and local support integration: Godot import, gameplay/RPG/menu/minigame smokes, asset/audio/content validators and benchmark unit tests"
+    "make test after credits and local support integration: Godot import, gameplay/RPG/menu/minigame smokes, asset/audio/content validators and benchmark unit tests",
+    "main_menu_smoke: Continue disabled before a save, New World creation, seed/position persistence, Continue restore, replace confirmation/cancel, new generation/unique seed and creature profile preservation",
+    "exploration_smoke: seeded grove geometry and movement, shared creature, arena gate and autonomous animal NPC",
+    "make test after WorldSession integration: Godot import, full arena/RPG/menu/exploration/minigame smoke suite and asset/audio/content validators"
   ],
   "tests_failed": [
     "One earlier make test attempt stopped at audio_effects_smoke because short-lived cue players remained active at process exit; test teardown was corrected, focused smoke passed, and subsequent complete make test passed.",
@@ -902,7 +906,10 @@
     ".agent/checkpoints/0091-rpg-ai-policy-balance-matrix.md",
     ".agent/evidence/menu-credits-support-v1.md",
     ".agent/evidence/main-menu-credits-support-1280x720.png",
-    ".agent/checkpoints/0092-menu-credits-support.md"
+    ".agent/checkpoints/0092-menu-credits-support.md",
+    ".agent/evidence/continue-new-world-v1.md",
+    ".agent/evidence/main-menu-continue-new-world-1280x720.png",
+    ".agent/checkpoints/0093-menu-continue-new-world.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -953,7 +960,8 @@
     "Benchmark de 100.224 partidas é uma baseline de hashes anteriores à integração da sobrevivência; uma execução nova e versionada é necessária para aceitar a versão atual.",
     "Seção 34 UX ainda parcial: menu não possui destinos funcionais de novo mundo, arena competitiva, RPG estratégico, hub de minigames, coleção, laboratório, multiplayer, servidores comunitários, créditos e apoio; sistemas ausentes não são representados por placeholders.",
     "The 792-match RPG policy matrix is a deterministic heuristic diagnostic with small cross-policy samples; species win rates vary by policy/pairing and no global RPG balance or GATE-10 acceptance is established.",
-    "The main menu still does not expose several section 34 destinations: Continue/New World, competitive arena, laboratory, multiplayer and community servers. The local support form saves feedback only on this device."
+    "The main menu still does not expose several section 34 destinations: Continue/New World, competitive arena, laboratory, multiplayer and community servers. The local support form saves feedback only on this device.",
+    "WorldSession currently stores only the Mosslight seed, region identifier and player position. NPC, quest, chunk, settlement and other-region persistence needed for the specified open world remain unimplemented."
   ],
   "blockers": [],
   "content_version": "0.1.0",
@@ -1259,7 +1267,7 @@
     "scripts/minigames/elemental_memory.gd": "a4ff0f54b5df33f8dbb2df62aa39c2c008dd947a1ffa07a892132c6122a6cd5a",
     "scripts/minigames/elemental_memory.gd.uid": "10a25d0a9af05327436181dd7778affcbf15b630867f81799214f87783adee82",
     "scenes/minigames/elemental_memory.tscn": "e9121f7756a5b2feee9548e2395b6a373960ba9fdd32dd5e738292afcae51977",
-    "scripts/exploration.gd": "30bcc5e2a0812d60d143569b34ec80a062194454890c94099e5be3ca0208a163",
+    "scripts/exploration.gd": "27697edd501e9133487b0657f5d10fcf8942d0d01800fe88dfb33f12aa3a8d77",
     "tests/elemental_memory_smoke.gd": "84ef8280a8f0d4fd44f7fda86785300e9a364d02f155fd24d541684c1a2a5daf",
     "tests/elemental_memory_smoke.gd.uid": "09cb6436ee362f6875d5c5721ffe3e00d2d4753c42f6a43e9aeecae0b98bb607",
     "tests/scene_flow_smoke.gd": "c20e462cfef79accea930d632b7339dc96ab47d49e224ac4389fc27e10cb871c",
@@ -1409,11 +1417,11 @@
     ".agent/checkpoints/0069-gate14-minigames-verified.md": "5aa61046eec04352e16722b49165ae6bfc508f235d713321db10affeb1ccceb5",
     ".agent/evidence/audio-catalog-audit-v1.md": "22cf75c1ee4837a254d7973db3a097ef9ec2c990057ef44aafe5c5211885b205",
     ".agent/checkpoints/0070-audio-catalog-audit.md": "3682550278edaa77ea15a4077783b210ac02c97620c34ee31b48109dd448953f",
-    "scripts/main_menu.gd": "322117b210731da665a0f0de929d5a7c29548d9f313ca709cdab6c51c2f6984a",
+    "scripts/main_menu.gd": "2fcd1981a96fc96fa26d6af6e05395bb9e88b74c7b8ba128a2d4b1f1c63aa0b0",
     "scripts/minigames_hub.gd": "dd1a75aacf5a449b997ddc1b3159ebb7421bfdbb707118e5ae41400289fed34d",
-    "tests/main_menu_smoke.gd": "e0032d1ccd64420ba4639767931c9cc3fcbd9817f93887ecb18f810165786324",
+    "tests/main_menu_smoke.gd": "ea9c95902c1aa870e77777d06a3bcf352021e982f50f7d06a639dedd08bb8223",
     "scenes/minigames_hub.tscn": "311ab583c634cc05f38457510f3997964c4b791958d61094923f3213257a130e",
-    "project.godot": "7fd4a2afd35db38c177b3315da4ef9483ced8f36052e4b2252057c02c5b47d31",
+    "project.godot": "c6d0f05f03e54e9b9d4b6ec2c9dfbb910bcdd154a3fe55676daa1af638647f79",
     ".agent/evidence/main-menu-1280x720.png": "48a4339d256d530581630609f58bcd4bdce70cc46c55103b334302bdf9905224",
     ".agent/evidence/minigames-hub-1280x720.png": "5ac59fd802ed5a63b3d03bb99807ffd9f56ffd6856e672f88cb8dbbe8e7429e9",
     "scripts/creature_collection.gd": "3f54b3b95d1463ed2886a30cf760e0ce49965b9960ce26838bca1a416901d59d",
@@ -1478,7 +1486,11 @@
     ".agent/checkpoints/0091-rpg-ai-policy-balance-matrix.md": "77f0b0222cd9e6f15e459631700cb53b92be401d15d48f80899d106b28771943",
     ".agent/evidence/menu-credits-support-v1.md": "aca02719075491cd7693df30fe16d6023550295bc33c8a8e20b4dc158303da9f",
     ".agent/evidence/main-menu-credits-support-1280x720.png": "d503799f74b6fc8e4c4814cbce1dc3b6a1a206b7de61263bc6a187ce0dca8190",
-    ".agent/checkpoints/0092-menu-credits-support.md": "963ea04d22b73bd549a77b43d6b419ca0adb33839d6024e0a31d1c76b748dfea"
+    ".agent/checkpoints/0092-menu-credits-support.md": "963ea04d22b73bd549a77b43d6b419ca0adb33839d6024e0a31d1c76b748dfea",
+    "scripts/world_session.gd": "2d27d8ac9a21d72ae7e3bc9fc51a492d663effa674a9f559a53c7cd0ce55f29d",
+    ".agent/evidence/continue-new-world-v1.md": "46e05b0527f388915968ebecdc2c693a225f896453681de22b8f00af1376344f",
+    ".agent/evidence/main-menu-continue-new-world-1280x720.png": "ef20ccb7d8895ef7b2583e7ccff3ef784e6047af8c462fd310ced00ad0ecb1d7",
+    ".agent/checkpoints/0093-menu-continue-new-world.md": "e427f78c65d7cd3e28701755076ceed26d2ac1b0674a4ad71fac257ecbd21dc9"
   },
   "active_execution": null
 }
