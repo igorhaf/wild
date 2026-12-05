@@ -151,3 +151,9 @@ Preservar o arquivo preexistente `goal` e o manifesto mutável do laboratório; 
 - `arena.primary_status_damage_ticks_team_state_v1` concluída: acumuladores de tick de burn dos dois primários armazenados nos registros, sincronizados pelos aliases e cobertos pelo hash de equipe. Cadência preservada: 2 HP ao cruzar 1 s.
 - PASS em `team_arena_smoke`, `arena_smoke`, `class_mechanics_smoke`, `combat_determinism_smoke` e `ai_only_smoke`. Log focal testa dano de ambos os lados e reset. A primeira execução encontrou ausência de tipo em duas variáveis de teste; corrigido e repetido. `make test` integral segue adiado por processos preexistentes.
 - Próxima tarefa: inventariar os últimos estados globais de classe/equipe e identificar quais ainda precisam de autoridade por combatente. GATE-08 continua aberto.
+
+## Retomada — unidade 0118
+
+- `arena.primary_class_stack_team_state_v1` concluída: stacks de classe dos lados azul/vermelho nos registros primários; aliases preservados e assinatura inclui os valores. Gain de stack de Berserker em impacto especial continua coberto.
+- PASS em `team_arena_smoke`, `class_mechanics_smoke`, `arena_smoke`, `combat_determinism_smoke` e `ai_only_smoke`; logs `.agent/evidence/primary-class-stacks-*-smoke-v1.txt`. `make test` integral segue adiado por processos preexistentes.
+- Próxima tarefa: migrar a seleção de forma/evolução e flags de fusão do primário quando forem estado individual do combatente; GATE-08 continua aberto.

@@ -579,3 +579,9 @@ A execução AI-only de 100.224 jogos continua válida como baseline de sua pró
 - Os acumuladores de tick de burn azul/vermelho agora pertencem aos registros primários; aliases e cadência/dano existentes foram mantidos. A assinatura de equipe já cobre `burn_tick`, agora preenchido para os primários.
 - `team_arena_smoke` verificou sincronização/hash/reset e dano de 2 HP por lado ao acumular um segundo; `arena_smoke`, `class_mechanics_smoke`, `combat_determinism_smoke` e `ai_only_smoke` também passaram.
 - A primeira execução do smoke encontrou variáveis de HP sem tipo explícito no teste; a anotação foi corrigida e a repetição passou. `make test` integral não executado por processos Godot preexistentes; GATE-08 aberto. Evidência `.agent/evidence/primary-status-damage-ticks-team-state-v1.md`; checkpoint 0117.
+
+## Stacks de classe primárias em estado de equipe — unidade 0118
+
+- Stacks de Berserker azul/vermelho agora são campos dos registros primários, com aliases compatíveis e inclusão na assinatura por equipe.
+- `team_arena_smoke` verificou sincronização bidirecional, mudança de hash e reset; `class_mechanics_smoke` passou para as 12 classes e ganho de stack em impacto especial; arena, replay fixo e AI-only também passaram.
+- `make test` integral continua sem execução devido a processos Godot preexistentes ativos. GATE-08 aberto. Evidência `.agent/evidence/primary-class-stacks-team-state-v1.md`; checkpoint 0118.

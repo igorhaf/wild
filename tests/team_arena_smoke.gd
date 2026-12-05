@@ -248,6 +248,14 @@ func _run() -> void:
 	var rival_hp_before_burn: float = arena.rival_hp
 	arena._tick_statuses(arena.COMBAT_TICK_DELTA)
 	assert(arena.player_hp == player_hp_before_burn - 2.0 and arena.rival_hp == rival_hp_before_burn - 2.0, "primary burn accumulators should preserve one-second damage cadence for both sides")
+	arena.berserker_stacks = 2
+	arena.rival_berserker_stacks = 3
+	assert(arena.player_team[0].class_stacks == 2 and arena.rival_team[0].class_stacks == 3, "class stack writes should update both primary combatant records")
+	var class_stack_hash: String = arena._simulation_state_hash()
+	arena.player_team[0].class_stacks = 1
+	arena.rival_team[0].class_stacks = 2
+	assert(arena.berserker_stacks == 1 and arena.rival_berserker_stacks == 2, "class stack reads should reflect primary combatant records")
+	assert(arena._simulation_state_hash() != class_stack_hash, "primary class stacks should affect deterministic simulation state")
 	arena._reset_match()
 	assert(arena.player_hp == 100.0 and arena.rival_hp == 100.0 and arena.player_energy == 100.0 and arena.rival_energy == 100.0, "reset should restore primary record health and energy through the compatibility properties")
 	assert(arena.player_attack_cd == 0.0 and arena.rival_attack_cd == 0.0, "reset should restore primary attack cooldown records")
@@ -260,6 +268,7 @@ func _run() -> void:
 	assert(not arena.player_is_running and arena.player_air_height == 0.0 and arena.player_jump_velocity == 0.0 and arena.player_jump_gravity == 920.0 and arena.player_landing_timer == 0.0 and arena.counter_window_timer == 0.0 and arena.counter_attack_flash == 0.0, "reset should restore primary locomotion and counter state")
 	assert(arena.player_facing == 1.0 and arena.rival_facing == -1.0 and arena.player_attack_flash == 0.0 and arena.rival_attack_flash == 0.0 and arena.player_hit_flash == 0.0 and arena.rival_hit_flash == 0.0 and arena.player_hit_elapsed == 0.0 and arena.rival_hit_elapsed == 0.0 and arena.player_animation_state == 0 and arena.rival_animation_state == 0 and arena.player_animation_time == 0.0 and arena.rival_animation_time == 0.0, "reset should restore primary facing and animation state")
 	assert(arena.player_burn_tick == 0.0 and arena.rival_burn_tick == 0.0, "reset should clear primary burn tick accumulators")
+	assert(arena.berserker_stacks == 0 and arena.rival_berserker_stacks == 0, "reset should clear both primary class stack counters")
 
 	var blue_support: Dictionary = arena.player_team[1]
 	var red_support: Dictionary = arena.rival_team[1]
