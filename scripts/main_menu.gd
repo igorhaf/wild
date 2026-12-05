@@ -4,6 +4,7 @@ const MENU_MUSIC := "res://assets/audio/music_menu_theme.wav"
 const EXPLORATION_SCENE := "res://scenes/exploration.tscn"
 const ARENA_SCENE := "res://scenes/arena.tscn"
 const GROUND_RACE_SCENE := "res://scenes/minigames/ground_race.tscn"
+const MINIGAMES_HUB_SCENE := "res://scenes/minigames_hub.tscn"
 const BACKGROUND_TEXTURE := "res://assets/backgrounds/mosslight-grove-background.png"
 const CREATURES := [
 	{"name":"Ember Fox", "texture":"res://assets/creatures/ember_fox.png"},
@@ -58,8 +59,8 @@ func _build_menu() -> void:
 
 	var menu_card := PanelContainer.new()
 	menu_card.name = "JourneyMenu"
-	menu_card.position = Vector2(34.0, 113.0)
-	menu_card.size = Vector2(330.0, 222.0)
+	menu_card.position = Vector2(34.0, 102.0)
+	menu_card.size = Vector2(330.0, 250.0)
 	menu_card.add_theme_stylebox_override("panel", _make_panel_style(Color(0.025, 0.09, 0.075, 0.92), Color("#a1c292")))
 	add_child(menu_card)
 	var column := VBoxContainer.new()
@@ -68,6 +69,7 @@ func _build_menu() -> void:
 	_add_menu_button(column, "Explore Mosslight", "explore", "ExploreButton")
 	_add_menu_button(column, "Quick Arena", "arena", "ArenaButton")
 	_add_menu_button(column, "Ground Race", "race", "GroundRaceButton")
+	_add_menu_button(column, "Mini-games  ·  12 trails", "minigames", "MinigamesButton")
 	_add_menu_button(column, "Sound Settings  ·  F2", "audio", "AudioButton")
 	_add_menu_button(column, "Quit", "quit", "QuitButton")
 
@@ -111,15 +113,6 @@ func _build_menu() -> void:
 		cell.add_child(name_label)
 		roster_grid.add_child(cell)
 
-	var footer := Label.new()
-	footer.text = "A creature adventure in the Mosslight Wilds"
-	footer.position = Vector2(38.0, 340.0)
-	footer.size = Vector2(560.0, 16.0)
-	footer.add_theme_font_size_override("font_size", 9)
-	footer.add_theme_color_override("font_color", Color("#d8e9cf"))
-	add_child(footer)
-
-
 func _add_menu_button(parent: VBoxContainer, caption: String, action: String, node_name: String) -> void:
 	var button := Button.new()
 	button.name = node_name
@@ -161,6 +154,8 @@ func _on_menu_action(action: String) -> void:
 			get_tree().change_scene_to_file(ARENA_SCENE)
 		"race":
 			get_tree().change_scene_to_file(GROUND_RACE_SCENE)
+		"minigames":
+			get_tree().change_scene_to_file(MINIGAMES_HUB_SCENE)
 		"audio":
 			get_node("/root/AudioSettings").toggle_panel()
 		"quit":

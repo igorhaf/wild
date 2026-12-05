@@ -13,7 +13,7 @@ func _run() -> void:
 	await process_frame
 	assert(audio._current_music_path.ends_with("music_menu_theme.wav"), "main menu should select its own title theme")
 	assert(audio._current_ambience_path.is_empty(), "main menu should not retain exploration ambience")
-	for action in ["explore", "arena", "race", "audio", "quit"]:
+	for action in ["explore", "arena", "race", "minigames", "audio", "quit"]:
 		assert(menu.buttons.has(action), "main menu action should be available: %s" % action)
 	assert(menu.get_node("CreatureShowcase").find_children("*", "TextureRect", true, false).size() == 4, "showcase should contain all four animal portraits")
 
@@ -47,11 +47,26 @@ func _run() -> void:
 	await _wait_for_scene()
 
 	menu = current_scene
+	menu.buttons.minigames.pressed.emit()
+	await _wait_for_scene()
+	assert(current_scene.name == "WildgamesHub", "main menu should open the minigame hub")
+	assert(current_scene.minigame_buttons.size() == 12, "hub should list all twelve existing minigames")
+	for minigame_id in current_scene.minigame_buttons:
+		assert(ResourceLoader.exists(str(current_scene.minigame_buttons[minigame_id].get_meta("scene_path"))), "hub destination must be a real scene: %s" % minigame_id)
+	current_scene.minigame_buttons.aquatic_race.pressed.emit()
+	await _wait_for_scene()
+	assert(current_scene.name == "BluecurrentRace", "hub should launch a real minigame")
+	_send_key(current_scene, KEY_ESCAPE)
+	await _wait_for_scene()
+	_send_key(current_scene, KEY_ESCAPE)
+	await _wait_for_scene()
+
+	menu = current_scene
 	menu.buttons.audio.pressed.emit()
 	assert(audio._panel != null and audio._panel.visible, "audio settings action should open the existing settings panel")
 	audio.toggle_panel()
 	assert(not audio._panel.visible, "audio settings panel should close independently")
-	print("main_menu_smoke: PASS (title music, exploration, quick arena, ground race, return flow and audio settings)")
+	print("main_menu_smoke: PASS (title music, exploration, arena, race, all twelve hub routes, minigame launch, returns and audio settings)")
 	quit(0)
 
 

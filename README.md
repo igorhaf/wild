@@ -4,13 +4,13 @@ RPG original de criaturas animais, exclusivamente 2D. O escopo obrigatório est�
 
 ## Estado atual
 
-A cena inicial agora é um menu 2D em pixel art, com acesso funcional à exploração de Mosslight, arena rápida, corrida terrestre e configurações de áudio. O jogo contém uma fatia inicial com quatro criaturas animais; isso ainda não é a versão 1.0 e o Goal único permanece ativo.
+A cena inicial agora é um menu 2D em pixel art, com acesso funcional à exploração de Mosslight, arena rápida, corrida terrestre, hub com os doze minigames e configurações de áudio. O jogo contém uma fatia inicial com quatro criaturas animais; isso ainda não é a versão 1.0 e o Goal único permanece ativo.
 
 ## Executar
 
 Com Godot 4.6.1 instalado, execute `godot --path .` ou `make run`. A primeira execução importa os recursos.
 
-No menu, escolha Explorar Mosslight, Quick Arena, Ground Race ou Sound Settings. Na exploração, WASD/setas movem a criatura; Enter abre o portal da arena; T abre arena rápida; M inicia corrida terrestre; Escape retorna ao menu. Na arena, Espaço golpeia, Shift esquiva, E usa Element Burst, Q alterna criaturas, F/G ativam fusões de classe/elemento e V alterna uma evolução desbloqueada. XP e resultados ficam no perfil local `user://anima_wilds_profile.json`.
+No menu, escolha Explorar Mosslight, Quick Arena, Ground Race, Mini-games ou Sound Settings. O hub lista os doze minigames implementados. Na exploração, WASD/setas movem a criatura; Enter abre o portal da arena; T abre arena rápida; M inicia corrida terrestre; Escape retorna ao menu. Na arena, Espaço golpeia, Shift esquiva, E usa Element Burst, Q alterna criaturas, F/G ativam fusões de classe/elemento e V alterna uma evolução desbloqueada. XP e resultados ficam no perfil local `user://anima_wilds_profile.json`.
 
 ## Desenvolvimento e validação
 
