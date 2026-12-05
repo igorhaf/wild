@@ -32,6 +32,11 @@ func _run() -> void:
 	var second_local_mixed_run: Dictionary = await _run_local_duel_scenario("local_mixed_second", true)
 	assert(first_local_mixed_run.log == second_local_mixed_run.log, "identical P1/P2 plus AI-support inputs should produce identical mixed-team replay hashes")
 	assert(first_local_mixed_run.final_hash == second_local_mixed_run.final_hash, "local mixed-team final state should be reproducible")
+	for team_size in [3, 4]:
+		var first_large_local_run: Dictionary = await _run_local_duel_scenario("local_%dv%d_first" % [team_size, team_size], true, team_size)
+		var second_large_local_run: Dictionary = await _run_local_duel_scenario("local_%dv%d_second" % [team_size, team_size], true, team_size)
+		assert(first_large_local_run.log == second_large_local_run.log, "identical P1/P2 and AI-support inputs should reproduce local %dv%d tick hashes" % [team_size, team_size])
+		assert(first_large_local_run.final_hash == second_large_local_run.final_hash, "local %dv%d final state should be reproducible" % [team_size, team_size])
 	var first_ffa_run: Dictionary = await _run_ffa_scenario("ffa_first")
 	var second_ffa_run: Dictionary = await _run_ffa_scenario("ffa_second")
 	assert(first_ffa_run.log == second_ffa_run.log, "identical eight-participant free-for-all simulations should produce identical hashes")
@@ -57,7 +62,7 @@ func _run() -> void:
 				break
 	assert(first_coop_boss_run.log == second_coop_boss_run.log, "identical cooperative boss simulations should produce identical hashes")
 	assert(first_coop_boss_run.final_hash == second_coop_boss_run.final_hash, "cooperative boss final state should be reproducible")
-	print("combat_determinism_smoke: PASS (fixed 60 Hz, 90-tick 1v1-team, local P1/P2, FFA, survival, boss, training and co-op boss replays, per-tick SHA-256)")
+	print("combat_determinism_smoke: PASS (fixed 60 Hz, 90-tick 1v1-team, local P1/P2 and mixed 2v2–4v4, FFA, survival, boss, training and co-op boss replays, per-tick SHA-256)")
 	quit(0)
 
 
@@ -127,7 +132,7 @@ func _run_scenario(suffix: String, render_at_144_hz: bool) -> Dictionary:
 	return result
 
 
-func _run_local_duel_scenario(suffix: String, mixed_teams: bool = false) -> Dictionary:
+func _run_local_duel_scenario(suffix: String, mixed_teams: bool = false, team_size: int = 2) -> Dictionary:
 	var arena = load("res://scenes/arena.tscn").instantiate()
 	var profile_path := "user://combat_determinism_%s.json" % suffix
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(profile_path))
@@ -139,7 +144,8 @@ func _run_local_duel_scenario(suffix: String, mixed_teams: bool = false) -> Dict
 	arena.set_physics_process(false)
 	arena._toggle_local_duel_mode()
 	if mixed_teams:
-		arena._toggle_local_duel_mode()
+		for _slot in range(team_size - 1):
+			arena._toggle_local_duel_mode()
 	arena.simulation_tick = 0
 	arena.command_log.clear()
 	arena.combat_commands.clear()
@@ -148,12 +154,13 @@ func _run_local_duel_scenario(suffix: String, mixed_teams: bool = false) -> Dict
 	arena.rival.position = Vector2(370.0, 270.0)
 	arena.rival_facing = -1.0
 	if mixed_teams:
-		var blue_support: Dictionary = arena.player_team[1]
-		var red_support: Dictionary = arena.rival_team[1]
-		blue_support.node.position = Vector2(345.0, 245.0)
-		red_support.node.position = Vector2(305.0, 295.0)
-		blue_support.attack_cooldown = 0.0
-		red_support.attack_cooldown = 0.0
+		for slot in range(1, team_size):
+			var blue_support: Dictionary = arena.player_team[slot]
+			var red_support: Dictionary = arena.rival_team[slot]
+			blue_support.node.position = Vector2(345.0 - slot * 15.0, 245.0 + slot * 8.0)
+			red_support.node.position = Vector2(305.0 + slot * 15.0, 295.0 - slot * 8.0)
+			blue_support.attack_cooldown = 0.0
+			red_support.attack_cooldown = 0.0
 	for tick in 90:
 		if tick == 4 or tick == 48:
 			var light_key := InputEventKey.new()

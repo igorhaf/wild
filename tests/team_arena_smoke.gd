@@ -589,8 +589,19 @@ func _run() -> void:
 	arena._reset_match()
 	assert(arena.local_duel_mode and arena.arena_team_size == 2 and arena.player_team.size() == 2 and arena.rival_team.size() == 2 and arena._simulation_state_hash() != mixed_hash_before_reset, "mixed-team rematch should preserve the mode and reset both AI supports")
 	arena.ui.get_node("LocalDuelButton").pressed.emit()
-	assert(not arena.local_duel_mode and not arena.ui.get_node("ArenaRulesetOption").disabled, "local duel exit should restore standard arena controls")
-	print("team_arena_smoke: PASS (1v1–4v4, FFA, survival, boss/co-op, AI-only, local P1/P2 duel and mixed 2v2)")
+	assert(arena.local_duel_mode and arena.arena_team_size == 3 and arena.player_team.size() == 3 and arena.rival_team.size() == 3 and arena.ui.get_node("ArenaModeButton").text == "LOCAL 3v3", "local mixed teams should expand to 3v3 with two human primaries and deterministic AI support slots")
+	for team in [arena.player_team, arena.rival_team]:
+		for slot in range(1, team.size()):
+			assert(team[slot].get("support_agent") != null and not team[slot].primary, "every non-primary local slot should be filled by an autonomous teammate")
+	arena.ui.get_node("ArenaModeButton").pressed.emit()
+	assert(arena.local_duel_mode and arena.arena_team_size == 4 and arena.player_team.size() == 4 and arena.rival_team.size() == 4 and arena.ui.get_node("ArenaModeButton").text == "LOCAL 4v4", "the local mode selector should reach mixed 4v4")
+	var p1_before_4v4: Vector2 = arena.player.position
+	var p2_before_4v4: Vector2 = arena.rival.position
+	arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move":Vector2.RIGHT, "run":false, "guard":false, "rival_move":Vector2.LEFT})
+	assert(arena.player.position.x > p1_before_4v4.x and arena.rival.position.x < p2_before_4v4.x, "P1 and P2 should retain independent primary control in 4v4")
+	arena.ui.get_node("LocalDuelButton").pressed.emit()
+	assert(not arena.local_duel_mode and arena.arena_team_size == 1 and not arena.ui.get_node("ArenaRulesetOption").disabled, "local mode exit should restore standard arena controls after 4v4")
+	print("team_arena_smoke: PASS (1v1–4v4, FFA, survival, boss/co-op, AI-only, local P1/P2 duel and mixed 2v2–4v4)")
 	arena.ambience_player.stop()
 	arena.impact_player.stop()
 	arena.queue_free()

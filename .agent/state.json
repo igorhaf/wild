@@ -152,7 +152,8 @@
     "network.authoritative_arena_protocol_v3_v1",
     "network.authoritative_arena_lobby_integration_v1",
     "network.authoritative_arena_client_scene_v1",
-    "audio.mosslight_ambience_loop_v1"
+    "audio.mosslight_ambience_loop_v1",
+    "arena.local_mixed_player_bot_teams_v2_3v3_4v4"
   ],
   "pending_tasks": [
     "arena.vertical_slice",
@@ -169,8 +170,8 @@
     "local Git",
     "Pillow 10.2.0 for sprite separation"
   ],
-  "last_checkpoint": "0128-network-arena-client-scene.md",
-  "next_action": "Resume arena.multifighter_modes as the arena critical path: inspect the remaining PROJECT_SPEC.md section 14 modes against current arena behavior, then implement the next concrete missing mode with deterministic input/replay and a focused Godot smoke. Keep GATE-08 open until all required modes and validation are complete. Network loopback scene is done; GATE-09 still needs remote/dedicated connectivity and the remaining section 36 features.",
+  "last_checkpoint": "0129-local-mixed-teams-3v3-4v4.md",
+  "next_action": "Continue the Section 14 arena audit under arena.multifighter_modes; identify the next incomplete mode/acceptance slice, preserve GATE-08 open, and keep remote online requirements/GATE-09 distinct. PID 273373 is preexisting; defer make test until it exits.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -488,7 +489,10 @@
     "Unit 0125 authoritative arena engine: Go 1.27.4 go test ./... -count=1 -v, go test -race ./... -count=1, and go vet ./... all passed; server profile values tested against content/arena_roster.json.",
     "Unit 0126 AW v3 protocol: Go tests ./... -count=1 -v and go vet passed; Godot network_protocol_smoke passed; two-client network_lobby_smoke v2 regression passed against a temporary loopback server using /tmp logs.",
     "Unit 0127 authoritative arena lobby integration: Go ./... -count=1 -v, go test -race ./... -count=1, go vet ./..., Godot network_protocol_smoke, two-client Godot AW v3 start/input/snapshot/hash/disconnect-abort loopback smoke, v2 two-client lobby regression, git diff --check; full make test deferred because preexisting Godot PID 273373 remains active.",
-    "Unit 0128: make network-arena-smoke with temporary AW v3 lobby and packaged Linux server; main_menu_smoke; network_protocol_smoke; exploration_smoke; audio ambience validator/Python compile/Xvfb playback; OpenGL 1280x720 scene composition capture; git diff --check. Full make test deferred due preexisting Godot PID 273373."
+    "Unit 0128: make network-arena-smoke with temporary AW v3 lobby and packaged Linux server; main_menu_smoke; network_protocol_smoke; exploration_smoke; audio ambience validator/Python compile/Xvfb playback; OpenGL 1280x720 scene composition capture; git diff --check. Full make test deferred due preexisting Godot PID 273373.",
+    "Unit 0129: Godot 4.6.1 team_arena_smoke; PASS for local mode progression, 4v4 P1/P2 controls and AI slots.",
+    "Unit 0129: Godot 4.6.1 combat_determinism_smoke; PASS for repeatable 3v3/4v4 per-tick logs and final hashes.",
+    "Unit 0129: git diff --check; PASS."
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -892,7 +896,9 @@
     "Unit 0128 capture `network-arena-scene-1280x720.png` was visually inspected; evidence is an offline composition preview only, not proof of a simulated match.",
     "Parallel audio child task generated a deterministic 12-second Mosslight loop (repeat WAV SHA-256 6608b1e20c6161260401658be6efdb057e09c02735e29cda9c2e62569233a848), retained hashes of 79 existing catalog entries, registered/played the loop in exploration, and passed catalog validation and Xvfb playback.",
     "Audio catalogue validator reports 16 music tracks, 32 SFX and 6 ambience loops; parent `audio.full_catalog_v1` and GATE-15 remain incomplete.",
-    "Four operational addenda are persisted in `.agent/OPERATING_ADDENDUM_I.md` through `IV.md`; concise operating index is `.agent/OPERATING_ADDENDUM.md`."
+    "Four operational addenda are persisted in `.agent/OPERATING_ADDENDUM_I.md` through `IV.md`; concise operating index is `.agent/OPERATING_ADDENDUM.md`.",
+    "Unit 0129 team_arena_smoke: local 1v1/2v2/3v3/4v4 transition, AI supports, independent P1/P2 4v4 movement, and exit.",
+    "Unit 0129 combat_determinism_smoke: paired 3v3 and 4v4 replays produce identical tick hashes and final state."
   ],
   "tests_failed": [
     "One earlier make test attempt stopped at audio_effects_smoke because short-lived cue players remained active at process exit; test teardown was corrected, focused smoke passed, and subsequent complete make test passed.",
@@ -1334,7 +1340,11 @@
     ".agent/evidence/audio-ambience-windowed-runtime-v1.txt",
     ".agent/evidence/audio-mosslight-exploration-smoke-v1.txt",
     ".agent/checkpoints/0128-network-arena-client-scene.md",
-    ".agent/reports/production-optimization-checkpoint-0128.md"
+    ".agent/reports/production-optimization-checkpoint-0128.md",
+    ".agent/evidence/local-mixed-player-bot-teams-3v3-4v4-v1.md",
+    ".agent/evidence/local-mixed-player-bot-teams-3v3-4v4-smoke-v2.txt",
+    ".agent/evidence/local-mixed-player-bot-teams-3v3-4v4-determinism-v3.txt",
+    ".agent/checkpoints/0129-local-mixed-teams-3v3-4v4.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -1412,7 +1422,9 @@
     "Unit 0128: full `make test` was deferred because preexisting Godot PID 273373 (`rpg_battle_balance_smoke.gd`) remains active; process was not terminated.",
     "Unit 0128 efficiency: bounded parallel agents completed separate visual, smoke/route and audio scopes; no prior time/token baseline exists, so no global percentage gain is claimed."
   ],
-  "blockers": [],
+  "blockers": [
+    "Unit 0129: make test integral deferred because preexisting PID 273373 continues RPG benchmark; preserve process. Focused checks passed."
+  ],
   "content_version": "0.1.0",
   "protocol_version": null,
   "generator_version": "sprite-sheet split 1.0; procedural audio 1.0; fusion catalog 0.1; evolution art normalization 1.0; deterministic grove tiles 0.1",

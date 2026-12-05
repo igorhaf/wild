@@ -258,6 +258,12 @@
         "audio.full_catalog_v1",
         "exploration.grove_slice"
       ]
+    },
+    {
+      "id": "arena.local_mixed_player_bot_teams_v2_3v3_4v4",
+      "depends_on": [
+        "arena.local_mixed_player_bot_teams_v1"
+      ]
     }
   ],
   "operational_focus": {
@@ -277,6 +283,6 @@
       "section36_matchmaking_reconnect_bots_teams_spectators_replays",
       "GATE-09"
     ],
-    "note": "Arena modes remain the next priority. Parallel lanes are candidates from current task registry; do not edit shared files concurrently."
+    "note": "Unit 0129 adds deterministic local mixed 3v3/4v4. Continue the Section 14 audit; this does not close arena.multifighter_modes or GATE-08. Other lanes remain candidates only when no shared-file conflict exists."
   }
 }

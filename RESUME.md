@@ -231,3 +231,12 @@ Preservar o arquivo preexistente `goal` e o manifesto mutável do laboratório; 
 - Quatro adendos operacionais foram preservados em `.agent/OPERATING_ADDENDUM_I.md` até `IV.md`; a síntese está em `.agent/OPERATING_ADDENDUM.md` e vinculada em `AGENTS.md`. A execução paralela deste checkpoint usou visual, smoke/rota e lote de áudio em arquivos delimitados; não há medição comparativa para afirmar ganho percentual.
 - Limites: loopback apenas, sem cena online remota, reconexão em andamento, matchmaking, bots, equipes online, espectadores ou replay; GATE-09 segue aberto. GATE-08 e GATE-15 também abertos. PID 273373 permanece ativo, logo `make test` integral foi adiado sem encerrar o processo.
 - Próxima tarefa: retomar `arena.multifighter_modes` (GATE-08) como caminho crítico da arena; o auditável GATE-09 seguirá com hospedagem remota e requisitos restantes da seção 36 depois.
+
+
+## Retomada — unidade 0129 concluída
+
+- Fluxo local ampliado para 1v1/2v2/3v3/4v4: P1 e P2 controlam os primários; IA determinística preenche os outros slots.
+- `team_arena_smoke` passou em `.agent/evidence/local-mixed-player-bot-teams-3v3-4v4-smoke-v2.txt`; replay repetido 3v3/4v4 e SHA-256 por tick passou em `.agent/evidence/local-mixed-player-bot-teams-3v3-4v4-determinism-v3.txt`.
+- O ciclo local atual termina em 4v4; ao avançar a partir dele, retorna à arena padrão 1v1. Não há seleção arbitrária de slots nem P3/P4 humano. Isso não conclui a seção 14 nem aprova GATE-08.
+- PID preexistente 273373 ainda executa `rpg_battle_balance_smoke.gd`; preservar e adiar `make test` integral.
+- Próxima ação: continuar a auditoria incremental de `PROJECT_SPEC.md` seção 14 e selecionar a próxima lacuna funcional do caminho da arena. GATE-08/09/15 continuam abertos.

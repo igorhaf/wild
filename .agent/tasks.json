@@ -3013,6 +3013,29 @@
         ".agent/evidence/audio-ambience-windowed-runtime-v1.txt",
         ".agent/evidence/audio-mosslight-exploration-smoke-v1.txt"
       ]
+    },
+    {
+      "id": "arena.local_mixed_player_bot_teams_v2_3v3_4v4",
+      "status": "complete",
+      "depends_on": [
+        "arena.local_mixed_player_bot_teams_v1"
+      ],
+      "files": [
+        "scripts/arena.gd",
+        "tests/team_arena_smoke.gd",
+        "tests/combat_determinism_smoke.gd",
+        "IMPLEMENTATION.md",
+        "PROGRESS.md",
+        "RESUME.md"
+      ],
+      "acceptance": "Extend the established local two-player mixed mode through 3v3 and 4v4, retain P1/P2 control of their primary fighters, fill remaining slots with deterministic AI supports, label transitions correctly, and verify mode exit plus repeatable per-tick/final simulation hashes. Does not complete the Section 14 matrix or GATE-08.",
+      "evidence": [
+        ".agent/evidence/local-mixed-player-bot-teams-3v3-4v4-v1.md",
+        ".agent/evidence/local-mixed-player-bot-teams-3v3-4v4-smoke-v2.txt",
+        ".agent/evidence/local-mixed-player-bot-teams-3v3-4v4-determinism-v3.txt",
+        ".agent/checkpoints/0129-local-mixed-teams-3v3-4v4.md"
+      ],
+      "verification": "PASS: Godot 4.6.1 team_arena_smoke covers local mode progression, AI-filled support slots, independent P1/P2 primary movement at 4v4 and exit; combat_determinism_smoke repeated 3v3/4v4 P1/P2+AI replays with identical per-tick and final hashes. git diff --check PASS. Full make test deferred due preexisting PID 273373; GATE-08/GATE-09 remain open."
     }
   ]
 }

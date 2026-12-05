@@ -435,3 +435,7 @@ O proprietário também definiu segurança online proporcional ao risco de um jo
 **Lote paralelo:** a linha de áudio gerou e integrou uma ambiência Mosslight original determinística (6 loops de catálogo no total); validador, runtime e exploração passaram. A tarefa pai de áudio continua aberta.
 
 PID 273373 segue ativo; `make test` global não foi executado. GATE-08 (matriz de arena), GATE-09 (multiplayer completo e remoto) e GATE-15 (áudio integral) continuam abertos. Próxima prioridade crítica: retomar `arena.multifighter_modes`; trabalhos independentes seguem concorrentes conforme `.agent/dependencies.json`.
+
+## Unidade 0129 — equipes locais mistas 3v3/4v4
+
+O seletor local P1/P2 agora oferece 1v1, 2v2, 3v3 e 4v4; P1/P2 permanecem nos primários e os outros slots usam suporte IA. Rótulos, retorno ao modo padrão, atribuição de suportes e entrada P1/P2 em 4v4 foram cobertos. Smokes de equipe e replay determinístico repetido passaram: `.agent/evidence/local-mixed-player-bot-teams-3v3-4v4-smoke-v2.txt`, `.agent/evidence/local-mixed-player-bot-teams-3v3-4v4-determinism-v3.txt`. Seleção arbitrária de slots, jogador local adicional, online e matriz total ainda pendem. GATE-08 permanece aberto. PID 273373 continua ativo; `make test` integral adiado.
