@@ -597,3 +597,9 @@ A execução AI-only de 100.224 jogos continua válida como baseline de sua pró
 - `player_species_index` agora é um alias para `fighter_index` do combatente primário azul, com fallback durante o setup antes da criação da equipe. `player_has_engaged` agora é um alias para `engaged` no mesmo registro. A seleção e a participação entram na assinatura determinística.
 - `team_arena_smoke` verificou fallback, sync nos dois sentidos, hash e reset. Também passaram `arena_smoke` (seleção/evolução, XP e registro de vitória), `combat_determinism_smoke`, `class_mechanics_smoke` e `ai_only_smoke` em Godot 4.6.1.
 - O primeiro parse do smoke falhou por inferência de tipo no novo teste; o índice foi tipado explicitamente e a repetição passou. `make test` integral não executado com processos Godot preexistentes ativos. GATE-08 permanece aberto. Evidência `.agent/evidence/primary-species-engagement-team-state-v1.md`; checkpoint `.agent/checkpoints/0120-primary-species-engagement-team-state.md`.
+
+## Inventário do estado de arena — unidade 0121
+
+- Auditoria estática separou campos canônicos dos combatentes, entradas registradas por tick, simulação global compartilhada, sistemas de modo/orquestração e estado de apresentação/derivado.
+- Candidato residual identificado: `guard_input_held` é uma trava persistente para detectar início de defesa e abrir contra; é atualizada antes do retorno por hitstop, limpa no reset e ainda não aparece na assinatura nem no registro do primário. A próxima unidade migra somente essa trava, mantendo a ordem existente.
+- Sem alteração de gameplay ou aprovação de gate. Evidência `.agent/evidence/primary-runtime-state-inventory-v1.md`; checkpoint `.agent/checkpoints/0121-primary-runtime-state-inventory.md`. GATE-08 aberto.

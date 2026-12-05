@@ -169,3 +169,8 @@ Preservar o arquivo preexistente `goal` e o manifesto mutável do laboratório; 
 - `arena.primary_species_engagement_team_state_v1` concluída: espécie azul é alias de `fighter_index`, participação é campo `engaged` no primário, ambos incluídos na assinatura determinística e no reset correspondente.
 - PASS em `team_arena_smoke`, `arena_smoke`, `combat_determinism_smoke`, `class_mechanics_smoke` e `ai_only_smoke`; evidências `.agent/evidence/primary-species-engagement-*-smoke-v1.txt`. `make test` integral segue adiado por processos Godot preexistentes. GATE-08 aberto.
 - Próxima ação: inventariar estado global restante por lado para definir uma migração pequena e independente.
+
+## Retomada — unidade 0121
+
+- Auditoria de estado de arena concluída. `guard_input_held` permanece como estado simulação relevante: detecta transição de defesa para contra, atualiza também durante hitstop, zera no reset, mas ainda não está no primário nem no hash.
+- Próxima unidade em andamento: migrar esse latch para o primário azul e verificar hold/release/hitstop/reset, sem alterar a ordem atual do tick. GATE-08 permanece aberto.
