@@ -2174,6 +2174,43 @@
         ".agent/evidence/main-menu-local-multiplayer-1280x720.png",
         ".agent/checkpoints/0096-main-menu-local-multiplayer.md"
       ]
+    },
+    {
+      "id": "network.protocol_contract_v1",
+      "status": "complete",
+      "depends_on": [
+        "phase1.local_multiplayer_entry_v1"
+      ],
+      "files": [
+        "NETWORK_SPEC.md",
+        "DECISIONS.md",
+        "server/go.mod",
+        "server/internal/protocol",
+        "scripts/network_protocol.gd",
+        "tests/network_protocol_smoke.gd"
+      ],
+      "acceptance": "Document an ADR grounded in the specification, install/use an official checksum-verified portable Go toolchain, define a bounded versioned binary network envelope shared by typed GDScript and Go, and verify valid roundtrips/rejection of malformed, oversized, unsupported-version and invalid-sequence frames. No server/public lobby claims until end-to-end transport is implemented.",
+      "evidence": [
+        ".agent/evidence/network-protocol-contract-v1.md",
+        ".agent/checkpoints/0097-network-protocol-contract.md",
+        ".agent/logs/network-protocol-smoke.log"
+      ]
+    },
+    {
+      "id": "network.local_lobby_server_v1",
+      "status": "pending",
+      "depends_on": [
+        "network.protocol_contract_v1"
+      ],
+      "files": [
+        "NETWORK_SPEC.md",
+        "server/cmd/lobby",
+        "server/internal/lobby",
+        "scripts/network_client.gd",
+        "tests/network_lobby_smoke.gd",
+        "Makefile"
+      ],
+      "acceptance": "Define typed schemas and validation for Hello/HelloAck/CreateRoom/JoinRoom/RoomReady/Error; implement a loopback-only Go lobby endpoint and Godot WebSocket client using binary AW frames, with bounded connections/timeouts, deterministic room IDs, matching handshake contract tests and clean shutdown. Do not expose publicly or claim production multiplayer; document missing TLS/authentication/rate limiting and keep arena transport undecided pending latency/loss benchmarks."
     }
   ]
 }
