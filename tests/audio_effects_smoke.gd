@@ -86,8 +86,15 @@ func _run() -> void:
 	print("audio_effects_smoke: PASS (UI, attack, defense, dodge, power, element, fusion, evolution, victory/defeat and species vocalization)")
 	if is_instance_valid(arena.impact_player):
 		arena.impact_player.stop()
+		arena.impact_player.stream = null
 	arena.queue_free()
 	settings.stop_music_track()
+	settings.stop_ambience_track()
+	for child in settings.get_children():
+		if child is AudioStreamPlayer and child != settings._music_player and child != settings._ambience_player:
+			child.stop()
+			child.stream = null
+			child.free()
 	await process_frame
 	await create_timer(0.2).timeout
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(profile_path))

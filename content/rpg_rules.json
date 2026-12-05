@@ -1,8 +1,13 @@
 {
   "schema_version": 1,
-  "rules_version": "0.1.0",
+  "rules_version": "0.2.0",
   "team_sizes": [1, 2, 3, 4],
   "priority_team_size": 4,
+  "formation": {
+    "positions": ["front_left", "front_right", "back_left", "back_right"],
+    "backline_restricted_while_frontline_alive": true,
+    "ranged_classes": ["elementalist", "sharpshooter"]
+  },
   "initiative": {
     "stat": "speed",
     "order": "descending",
@@ -11,6 +16,8 @@
   "actions": {
     "strike": {"target": "enemy_single", "formula": "max(1, base_damage - guard)"},
     "guard": {"target": "self", "guard_points": 8, "duration": "until_hit_or_next_activation"},
+    "protect": {"target": "ally_single", "redirect": "next_enemy_strike", "duration": "until_protector_next_activation"},
+    "swap": {"target": "living_ally_single", "effect": "exchange_formation_positions"},
     "heal": {"target": "ally_single", "amount": 18, "charges_per_battle": 2},
     "pass": {"target": "none", "effect": "end_turn"}
   },

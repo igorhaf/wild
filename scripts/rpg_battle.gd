@@ -3,9 +3,6 @@ extends RefCounted
 const ROSTER_PATH := "res://content/arena_roster.json"
 const RULES_PATH := "res://content/rpg_rules.json"
 const MAX_TEAM_SIZE := 4
-const GUARD_POINTS := 8
-const HEAL_AMOUNT := 18
-const HEAL_CHARGES := 2
 
 var rules: Dictionary = {}
 var roster: Dictionary = {}
@@ -53,7 +50,8 @@ func start_match(team_size: int, blue_ids: Array[String], red_ids: Array[String]
 				"class_id": str(fighter.class_id), "element_id": str(fighter.element_id),
 				"speed": float(fighter.speed), "attack": int(fighter.base_damage),
 				"max_hp": int(fighter.max_hp), "hp": int(fighter.max_hp),
-				"guard": 0, "heal_charges": HEAL_CHARGES
+				"formation_slot": slot, "guard": 0, "protected_by": "", "protect_target": "",
+				"heal_charges": int(rules.actions.heal.charges_per_battle)
 			}
 	_begin_round()
 	return get_state()
@@ -65,6 +63,30 @@ func current_actor_id() -> String:
 	return initiative[turn_index]
 
 
+func legal_targets(actor_id: String, action_id: String) -> Array[String]:
+	var targets: Array[String] = []
+	if not combatants.has(actor_id) or int(combatants[actor_id].hp) <= 0:
+		return targets
+	var actor: Dictionary = combatants[actor_id]
+	for target_id in combatants:
+		var target: Dictionary = combatants[target_id]
+		if int(target.hp) <= 0:
+			continue
+		var same_team := str(target.team_id) == str(actor.team_id)
+		match action_id:
+			"strike":
+				if not same_team and _can_target_enemy(actor, target):
+					targets.append(str(target_id))
+			"heal":
+				if same_team:
+					targets.append(str(target_id))
+			"protect", "swap":
+				if same_team and str(target_id) != actor_id:
+					targets.append(str(target_id))
+	targets.sort()
+	return targets
+
+
 func submit_action(actor_id: String, action_id: String, target_id: String = "") -> Dictionary:
 	if result.finished:
 		return {"ok": false, "error": "battle_finished"}
@@ -73,38 +95,64 @@ func submit_action(actor_id: String, action_id: String, target_id: String = "") 
 	var actor: Dictionary = combatants[actor_id]
 	if int(actor.hp) <= 0:
 		return {"ok": false, "error": "actor_knocked_out"}
+	var validation_error := _validate_action(actor_id, actor, action_id, target_id)
+	if not validation_error.is_empty():
+		return {"ok": false, "error": validation_error}
 	# A guard remains active until the protected unit is hit or its next activation.
 	actor.guard = 0
+	_clear_actor_protection(actor_id, actor)
 	var event := {"round": round_number, "actor": actor_id, "action": action_id, "target": target_id, "amount": 0}
 	match action_id:
 		"strike":
-			if not _is_living_target(target_id) or str(combatants[target_id].team_id) == str(actor.team_id):
-				return {"ok": false, "error": "strike_requires_living_enemy"}
+			var target_id_after_protection := target_id
 			var target: Dictionary = combatants[target_id]
+			var protector_id := str(target.protected_by)
+			if not protector_id.is_empty() and _is_living_target(protector_id):
+				target_id_after_protection = protector_id
+				var protector: Dictionary = combatants[protector_id]
+				protector.protect_target = ""
+				combatants[protector_id] = protector
+				target.protected_by = ""
+				combatants[target_id] = target
+				target = combatants[target_id_after_protection]
 			var damage: int = maxi(1, int(actor.attack) - int(target.guard))
 			target.guard = 0
 			target.hp = maxi(0, int(target.hp) - damage)
-			combatants[target_id] = target
+			combatants[target_id_after_protection] = target
 			event.amount = damage
+			event.target = target_id_after_protection
+			event.protected_ally = target_id_after_protection != target_id
 			event.knockout = int(target.hp) == 0
 		"guard":
-			actor.guard = GUARD_POINTS
+			actor.guard = int(rules.actions.guard.guard_points)
 			combatants[actor_id] = actor
-			event.amount = GUARD_POINTS
+			event.amount = int(actor.guard)
 		"heal":
-			if not _is_living_target(target_id) or str(combatants[target_id].team_id) != str(actor.team_id):
-				return {"ok": false, "error": "heal_requires_living_ally"}
-			if int(actor.heal_charges) <= 0:
-				return {"ok": false, "error": "no_heal_charges"}
 			var ally: Dictionary = combatants[target_id]
-			var recovered: int = mini(HEAL_AMOUNT, int(ally.max_hp) - int(ally.hp))
-			if recovered <= 0:
-				return {"ok": false, "error": "target_at_full_health"}
+			var recovered: int = mini(int(rules.actions.heal.amount), int(ally.max_hp) - int(ally.hp))
 			ally.hp = int(ally.hp) + recovered
 			actor.heal_charges = int(actor.heal_charges) - 1
 			combatants[target_id] = ally
 			combatants[actor_id] = actor
 			event.amount = recovered
+		"protect":
+			var ally: Dictionary = combatants[target_id]
+			var old_protector := str(ally.protected_by)
+			if not old_protector.is_empty() and combatants.has(old_protector):
+				var previous: Dictionary = combatants[old_protector]
+				previous.protect_target = ""
+				combatants[old_protector] = previous
+			ally.protected_by = actor_id
+			actor.protect_target = target_id
+			combatants[target_id] = ally
+			event.protected_ally = target_id
+		"swap":
+			var ally: Dictionary = combatants[target_id]
+			var actor_slot := int(actor.formation_slot)
+			actor.formation_slot = int(ally.formation_slot)
+			ally.formation_slot = actor_slot
+			combatants[actor_id] = actor
+			combatants[target_id] = ally
 		"pass":
 			pass
 		_:
@@ -178,3 +226,50 @@ func _check_victory() -> void:
 
 func _is_living_target(unit_id: String) -> bool:
 	return combatants.has(unit_id) and int(combatants[unit_id].hp) > 0
+
+
+func _validate_action(actor_id: String, actor: Dictionary, action_id: String, target_id: String) -> String:
+	match action_id:
+		"strike":
+			return "strike_requires_living_enemy" if not legal_targets(actor_id, action_id).has(target_id) else ""
+		"guard", "pass":
+			return ""
+		"heal":
+			if not legal_targets(actor_id, action_id).has(target_id):
+				return "heal_requires_living_ally"
+			if int(actor.heal_charges) <= 0:
+				return "no_heal_charges"
+			if int(combatants[target_id].hp) >= int(combatants[target_id].max_hp):
+				return "target_at_full_health"
+			return ""
+		"protect":
+			return "protect_requires_living_ally" if not legal_targets(actor_id, action_id).has(target_id) else ""
+		"swap":
+			return "swap_requires_living_ally" if not legal_targets(actor_id, action_id).has(target_id) else ""
+		_:
+			return "unknown_action"
+
+
+func _can_target_enemy(actor: Dictionary, target: Dictionary) -> bool:
+	if int(target.formation_slot) < 2:
+		return true
+	var ranged_classes: Array = rules.get("formation", {}).get("ranged_classes", [])
+	if ranged_classes.has(str(actor.class_id)):
+		return true
+	for unit_id in combatants:
+		var unit: Dictionary = combatants[unit_id]
+		if str(unit.team_id) == str(target.team_id) and int(unit.hp) > 0 and int(unit.formation_slot) < 2:
+			return false
+	return true
+
+
+func _clear_actor_protection(actor_id: String, actor: Dictionary) -> void:
+	var protected_id := str(actor.protect_target)
+	if protected_id.is_empty() or not combatants.has(protected_id):
+		actor.protect_target = ""
+		return
+	var target: Dictionary = combatants[protected_id]
+	if str(target.protected_by) == actor_id:
+		target.protected_by = ""
+		combatants[protected_id] = target
+	actor.protect_target = ""
