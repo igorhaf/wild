@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"anima-wilds/server/internal/protocol"
+	authoritativeArena "anima-wilds/server/internal/simulation/arena"
 	"github.com/coder/websocket"
 )
 
@@ -247,6 +248,9 @@ func TestAuthoritativeCoopStartInputSnapshotAndDisconnectResult(t *testing.T) {
 	defer guest.CloseNow()
 	joinPayload, _ := json.Marshal(map[string]string{"room_id": roomInfo.RoomID})
 	sendAndRead(t, guest, protocol.Frame{Version: 1, Kind: 4, Sequence: 2, Payload: joinPayload})
+	if update := readFrame(t, host); update.Kind != 5 || !bytes.Contains(update.Payload, []byte(`"member_count":2`)) {
+		t.Fatalf("host should be notified when the second member joins: %+v", update)
+	}
 	start, _ := (protocol.Frame{Version: protocol.Version2, Kind: 8, Sequence: 3, Payload: []byte("{}")}).MarshalBinary()
 	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
 	defer cancel()
@@ -326,6 +330,190 @@ func TestAuthoritativeCoopStartInputSnapshotAndDisconnectResult(t *testing.T) {
 	}
 }
 
+func TestAuthoritativeArenaStartInputsSnapshotsAndKnockoutResult(t *testing.T) {
+	gameServer := NewServer()
+	httpServer := httptest.NewServer(gameServer.Handler())
+	t.Cleanup(httpServer.Close)
+	url := "ws" + strings.TrimPrefix(httpServer.URL, "http") + "/ws"
+	host, guest, roomID := createArenaRoom(t, url, "arena-host", "arena-guest")
+	defer host.CloseNow()
+	defer guest.CloseNow()
+	startHost := sendAndRead(t, host, protocol.Frame{Version: protocol.Version3, Kind: 13, Sequence: 3, Payload: []byte("{}")})
+	startGuest := readFrame(t, guest)
+	if startHost.Version != protocol.Version3 || startHost.Kind != 13 || startGuest.Version != protocol.Version3 || startGuest.Kind != 13 {
+		t.Fatalf("both clients should receive authoritative arena Start: host=%+v guest=%+v", startHost, startGuest)
+	}
+	var hostStart, guestStart struct {
+		RulesVersion string `json:"rules_version"`
+		PlayerSlot   int    `json:"player_slot"`
+		Snapshot     struct {
+			StateHash string `json:"state_hash"`
+		} `json:"snapshot"`
+	}
+	if err := json.Unmarshal(startHost.Payload, &hostStart); err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal(startGuest.Payload, &guestStart); err != nil {
+		t.Fatal(err)
+	}
+	if hostStart.RulesVersion != authoritativeArena.RulesVersion || guestStart.RulesVersion != authoritativeArena.RulesVersion || hostStart.PlayerSlot != 0 || guestStart.PlayerSlot != 1 || hostStart.Snapshot.StateHash != guestStart.Snapshot.StateHash {
+		t.Fatalf("start responses must assign slots over one authoritative state: host=%+v guest=%+v", hostStart, guestStart)
+	}
+	malicious, _ := json.Marshal(map[string]any{"input_id": 1, "action": "light", "damage": 9999})
+	invalid := sendAndRead(t, host, protocol.Frame{Version: protocol.Version3, Kind: 14, Sequence: 4, Payload: malicious})
+	if invalid.Version != protocol.Version3 || invalid.Kind != 17 || !bytes.Contains(invalid.Payload, []byte("invalid_input")) {
+		t.Fatalf("client-authored damage should be rejected by the arena server: %+v", invalid)
+	}
+
+	const finalTick = 209
+	for tick := uint32(1); tick <= finalTick; tick++ {
+		hostAction, guestAction := "wait", "wait"
+		if tick <= 40 {
+			hostAction, guestAction = "east", "west"
+		} else if (tick-41)%24 == 0 {
+			hostAction = "light"
+		}
+		writeTestFrame(t, host, protocol.Frame{Version: protocol.Version3, Kind: 14, Sequence: tick + 4, Payload: mustJSON(t, map[string]any{"input_id": tick, "action": hostAction})})
+		writeTestFrame(t, guest, protocol.Frame{Version: protocol.Version3, Kind: 14, Sequence: tick + 2, Payload: mustJSON(t, map[string]any{"input_id": tick, "action": guestAction})})
+		waitQueuedArenaInputs(t, gameServer, roomID, [2]uint32{tick, tick})
+		gameServer.TickOnce()
+		time.Sleep(time.Second / authoritativeArena.TickRate)
+	}
+	hostSnapshot, hostResult := readArenaTerminal(t, host)
+	guestSnapshot, guestResult := readArenaTerminal(t, guest)
+	var hostState, guestState struct {
+		Tick      uint64    `json:"tick"`
+		InputIDs  [2]uint32 `json:"input_ids"`
+		StateHash string    `json:"state_hash"`
+	}
+	var hostEnd, guestEnd struct {
+		Outcome    string `json:"outcome"`
+		WinnerSlot int    `json:"winner_slot"`
+		StateHash  string `json:"state_hash"`
+	}
+	if err := json.Unmarshal(hostSnapshot.Payload, &hostState); err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal(guestSnapshot.Payload, &guestState); err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal(hostResult.Payload, &hostEnd); err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal(guestResult.Payload, &guestEnd); err != nil {
+		t.Fatal(err)
+	}
+	if hostSnapshot.Kind != 15 || guestSnapshot.Kind != 15 || hostResult.Kind != 16 || guestResult.Kind != 16 || hostState != guestState || hostState.Tick != uint64(finalTick) || hostState.InputIDs != [2]uint32{finalTick, finalTick} || hostEnd != guestEnd || hostEnd.Outcome != "slot_0_wins" || hostEnd.WinnerSlot != 0 || hostEnd.StateHash != hostState.StateHash {
+		t.Fatalf("two clients must receive identical authoritative KO state/result: host=%+v/%+v guest=%+v/%+v", hostState, hostEnd, guestState, guestEnd)
+	}
+}
+
+func TestAuthoritativeArenaDisconnectAbortsMatch(t *testing.T) {
+	gameServer := NewServer()
+	httpServer := httptest.NewServer(gameServer.Handler())
+	t.Cleanup(httpServer.Close)
+	url := "ws" + strings.TrimPrefix(httpServer.URL, "http") + "/ws"
+	host, guest, _ := createArenaRoom(t, url, "abort-host", "abort-guest")
+	start := sendAndRead(t, host, protocol.Frame{Version: protocol.Version3, Kind: 13, Sequence: 3, Payload: []byte("{}")})
+	guestStart := readFrame(t, guest)
+	if start.Kind != 13 || guestStart.Kind != 13 {
+		t.Fatal("both participants must receive arena start before disconnect")
+	}
+	_ = host.CloseNow()
+	result := readFrame(t, guest)
+	var terminal struct {
+		Outcome    string `json:"outcome"`
+		WinnerSlot int    `json:"winner_slot"`
+		StateHash  string `json:"state_hash"`
+	}
+	if err := json.Unmarshal(result.Payload, &terminal); err != nil {
+		t.Fatal(err)
+	}
+	if result.Version != protocol.Version3 || result.Kind != 16 || terminal.Outcome != "aborted" || terminal.WinnerSlot != -1 || len(terminal.StateHash) != 64 {
+		t.Fatalf("remaining participant should receive an authoritative v3 abort result: frame=%+v result=%+v", result, terminal)
+	}
+}
+
+func createArenaRoom(t *testing.T, url, hostID, guestID string) (*websocket.Conn, *websocket.Conn, string) {
+	t.Helper()
+	host := dialAndHello(t, url, hostID)
+	created := sendAndRead(t, host, protocol.Frame{Version: protocol.Version, Kind: 3, Sequence: 2, Payload: []byte("{}")})
+	var roomInfo struct {
+		RoomID string `json:"room_id"`
+	}
+	if err := json.Unmarshal(created.Payload, &roomInfo); err != nil || roomInfo.RoomID == "" {
+		t.Fatalf("could not create arena room: %+v %v", created, err)
+	}
+	guest := dialAndHello(t, url, guestID)
+	joinPayload, _ := json.Marshal(map[string]string{"room_id": roomInfo.RoomID})
+	joined := sendAndRead(t, guest, protocol.Frame{Version: protocol.Version, Kind: 4, Sequence: 2, Payload: joinPayload})
+	if joined.Kind != 5 {
+		t.Fatalf("guest could not join arena room: %+v", joined)
+	}
+	hostUpdated := readFrame(t, host)
+	if hostUpdated.Kind != 5 || !bytes.Contains(hostUpdated.Payload, []byte(`"member_count":2`)) {
+		t.Fatalf("host should be notified when the second member joins: %+v", hostUpdated)
+	}
+	return host, guest, roomInfo.RoomID
+}
+
+func waitQueuedArenaInputs(t *testing.T, server *Server, roomID string, expected [2]uint32) {
+	t.Helper()
+	deadline := time.Now().Add(time.Second)
+	for time.Now().Before(deadline) {
+		server.mu.Lock()
+		currentRoom := server.rooms[roomID]
+		queued := currentRoom != nil && currentRoom.arenaGame != nil && currentRoom.arenaGame.Snapshot().InputIDs == expected
+		server.mu.Unlock()
+		if queued {
+			return
+		}
+		time.Sleep(time.Millisecond)
+	}
+	t.Fatalf("arena input IDs %v were not queued", expected)
+}
+
+func readArenaTerminal(t *testing.T, conn *websocket.Conn) (protocol.Frame, protocol.Frame) {
+	t.Helper()
+	var snapshot protocol.Frame
+	for {
+		frame := readFrame(t, conn)
+		if frame.Version != protocol.Version3 {
+			t.Fatalf("unexpected protocol version in arena stream: %+v", frame)
+		}
+		if frame.Kind == 15 {
+			snapshot = frame
+		} else if frame.Kind == 16 {
+			if snapshot.Kind == 0 {
+				t.Fatal("terminal result was not preceded by a final arena snapshot")
+			}
+			return snapshot, frame
+		}
+	}
+}
+
+func writeTestFrame(t *testing.T, conn *websocket.Conn, frame protocol.Frame) {
+	t.Helper()
+	data, err := frame.MarshalBinary()
+	if err != nil {
+		t.Fatal(err)
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
+	defer cancel()
+	if err := conn.Write(ctx, websocket.MessageBinary, data); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func mustJSON(t *testing.T, value any) []byte {
+	t.Helper()
+	data, err := json.Marshal(value)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return data
+}
+
 func TestCooperativeFaultScheduleAndReconnectRejectsReplayedSequence(t *testing.T) {
 	gameServer := NewServer()
 	gameServer.seedSource = func() (uint64, error) { return 0x5eed1234, nil }
@@ -346,6 +534,9 @@ func TestCooperativeFaultScheduleAndReconnectRejectsReplayedSequence(t *testing.
 	}
 	joinPayload, _ := json.Marshal(map[string]string{"room_id": roomInfo.RoomID})
 	sendAndRead(t, guest, protocol.Frame{Version: 1, Kind: 4, Sequence: 2, Payload: joinPayload})
+	if update := readFrame(t, host); update.Kind != 5 || !bytes.Contains(update.Payload, []byte(`"member_count":2`)) {
+		t.Fatalf("host should be notified when the second member joins: %+v", update)
+	}
 	start, _ := (protocol.Frame{Version: protocol.Version2, Kind: 8, Sequence: 3, Payload: []byte("{}")}).MarshalBinary()
 	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
 	defer cancel()
@@ -475,6 +666,9 @@ func TestCooperativeFaultScheduleAndReconnectRejectsReplayedSequence(t *testing.
 	}
 	restartJoin, _ := json.Marshal(map[string]string{"room_id": restartInfo.RoomID})
 	sendAndRead(t, restartGuest, protocol.Frame{Version: 1, Kind: 4, Sequence: 2, Payload: restartJoin})
+	if update := readFrame(t, restartHost); update.Kind != 5 || !bytes.Contains(update.Payload, []byte(`"member_count":2`)) {
+		t.Fatalf("restart host should be notified when the second member joins: %+v", update)
+	}
 	restartFrame, _ := (protocol.Frame{Version: protocol.Version2, Kind: 8, Sequence: 3, Payload: []byte("{}")}).MarshalBinary()
 	if err := restartHost.Write(ctx, websocket.MessageBinary, restartFrame); err != nil {
 		t.Fatal(err)

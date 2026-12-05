@@ -16,7 +16,7 @@ const (
 	MaxV1Kind      = byte(7)
 	MaxV2Kind      = byte(12)
 	MinV3Kind      = byte(13)
-	MaxV3Kind      = byte(16)
+	MaxV3Kind      = byte(17)
 )
 
 var (

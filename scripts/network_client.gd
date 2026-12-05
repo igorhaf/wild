@@ -110,7 +110,7 @@ func poll() -> void:
 				if game_slot >= 0 and int(input_ids[game_slot]) >= _pending_game_input_id:
 					_pending_game_input_id = 0
 			_emit_event({"version": int(frame.version), "kind": kind, "payload": payload})
-		elif int(frame.version) == Protocol.ARENA_VERSION and (kind == 13 or kind == 15 or kind == 16):
+		elif int(frame.version) == Protocol.ARENA_VERSION and (kind == 13 or kind == 15 or kind == 16 or kind == 17):
 			if kind == 13:
 				game_slot = int(payload.player_slot)
 			if kind == 13 or kind == 15:
@@ -223,7 +223,7 @@ func _validate_message(kind: int, payload: Dictionary, version: int) -> bool:
 			return version == Protocol.GAME_VERSION and _valid_snapshot(payload)
 		11:
 			return version == Protocol.GAME_VERSION and str(payload.get("rules_version", "")) == "coop-seed-grove-v1" and ["success", "timeout", "aborted"].has(str(payload.get("outcome", ""))) and str(payload.get("state_hash", "")).length() == 64
-		13, 15, 16:
+		13, 15, 16, 17:
 			return version == Protocol.ARENA_VERSION and Protocol.validate_arena_payload(kind, payload)
 	return false
 

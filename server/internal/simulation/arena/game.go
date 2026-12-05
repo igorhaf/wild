@@ -317,6 +317,13 @@ func (g *Game) Commands() []Command { return append([]Command(nil), g.commands..
 
 func (g *Game) Result() *Result { return g.result() }
 
+func (g *Game) Abort() {
+	if g.status == "running" {
+		g.status = "aborted"
+		g.pending = [2]*Input{}
+	}
+}
+
 func Replay(seed uint64, sessionIDs [2]string, creatureIDs [2]string, commands []Command, finalTick uint64) (Snapshot, error) {
 	if finalTick > MaxTicks {
 		return Snapshot{}, errors.New("replay tick exceeds match limit")

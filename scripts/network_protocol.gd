@@ -65,16 +65,16 @@ static func _valid_kind(version: int, kind: int) -> bool:
 	if version == GAME_VERSION:
 		return kind <= 12
 	if version == ARENA_VERSION:
-		return kind >= 13 and kind <= 16
+		return kind >= 13 and kind <= 17
 	return false
 
 
 static func validate_arena_payload(kind: int, payload: Dictionary) -> bool:
 	match kind:
 		13:
-			return _has_exact_keys(payload, ["rules_version", "player_slot", "snapshot"]) and str(payload.rules_version) == "arena-duel-authority-v1" and typeof(payload.player_slot) == TYPE_INT and int(payload.player_slot) in [0, 1] and _valid_arena_snapshot(payload.snapshot)
+			return _has_exact_keys(payload, ["rules_version", "player_slot", "snapshot"]) and str(payload.rules_version) == "arena-duel-authority-v1" and _is_integer_number(payload.player_slot) and int(payload.player_slot) in [0, 1] and _valid_arena_snapshot(payload.snapshot)
 		14:
-			return _has_exact_keys(payload, ["input_id", "action"]) and typeof(payload.input_id) == TYPE_INT and int(payload.input_id) > 0 and ["north", "south", "east", "west", "light", "heavy", "special", "guard", "dash", "wait"].has(str(payload.action))
+			return _has_exact_keys(payload, ["input_id", "action"]) and _is_integer_number(payload.input_id) and int(payload.input_id) > 0 and ["north", "south", "east", "west", "light", "heavy", "special", "guard", "dash", "wait"].has(str(payload.action))
 		15:
 			return _valid_arena_snapshot(payload)
 		16:
@@ -82,13 +82,15 @@ static func validate_arena_payload(kind: int, payload: Dictionary) -> bool:
 				return false
 			var outcome := str(payload.outcome)
 			var winner := int(payload.winner_slot)
-			if str(payload.rules_version) != "arena-duel-authority-v1" or typeof(payload.seed) != TYPE_STRING or not _is_hex_string(str(payload.seed), 16) or typeof(payload.tick) != TYPE_INT or int(payload.tick) < 0 or not ["slot_0_wins", "slot_1_wins", "draw", "timeout"].has(outcome) or typeof(payload.winner_slot) != TYPE_INT or winner not in [-1, 0, 1] or typeof(payload.state_hash) != TYPE_STRING or not _is_hex_string(str(payload.state_hash), 64):
+			if str(payload.rules_version) != "arena-duel-authority-v1" or typeof(payload.seed) != TYPE_STRING or not _is_hex_string(str(payload.seed), 16) or not _is_integer_number(payload.tick) or int(payload.tick) < 0 or not ["slot_0_wins", "slot_1_wins", "draw", "timeout", "aborted"].has(outcome) or not _is_integer_number(payload.winner_slot) or winner not in [-1, 0, 1] or typeof(payload.state_hash) != TYPE_STRING or not _is_hex_string(str(payload.state_hash), 64):
 				return false
 			if outcome == "slot_0_wins":
 				return winner == 0
 			if outcome == "slot_1_wins":
 				return winner == 1
-			return outcome == "draw" and winner == -1 or outcome == "timeout"
+			return (outcome == "draw" or outcome == "aborted") and winner == -1 or outcome == "timeout"
+		17:
+			return _has_exact_keys(payload, ["code", "message"]) and not str(payload.code).is_empty() and str(payload.message).length() <= 256
 	return false
 
 
@@ -98,20 +100,20 @@ static func _valid_arena_snapshot(value: Variant) -> bool:
 	var snapshot: Dictionary = value
 	if not _has_exact_keys(snapshot, ["rules_version", "seed", "tick", "status", "fighters", "input_ids", "state_hash"]):
 		return false
-	if str(snapshot.rules_version) != "arena-duel-authority-v1" or typeof(snapshot.seed) != TYPE_STRING or not _is_hex_string(str(snapshot.seed), 16) or typeof(snapshot.tick) != TYPE_INT or int(snapshot.tick) < 0 or not ["running", "slot_0_wins", "slot_1_wins", "draw", "timeout"].has(str(snapshot.status)) or typeof(snapshot.state_hash) != TYPE_STRING or not _is_hex_string(str(snapshot.state_hash), 64):
+	if str(snapshot.rules_version) != "arena-duel-authority-v1" or typeof(snapshot.seed) != TYPE_STRING or not _is_hex_string(str(snapshot.seed), 16) or not _is_integer_number(snapshot.tick) or int(snapshot.tick) < 0 or not ["running", "slot_0_wins", "slot_1_wins", "draw", "timeout"].has(str(snapshot.status)) or typeof(snapshot.state_hash) != TYPE_STRING or not _is_hex_string(str(snapshot.state_hash), 64):
 		return false
 	if not snapshot.fighters is Array or snapshot.fighters.size() != 2 or not snapshot.input_ids is Array or snapshot.input_ids.size() != 2:
 		return false
 	for index in 2:
-		if typeof(snapshot.input_ids[index]) != TYPE_INT or int(snapshot.input_ids[index]) < 0:
+		if not _is_integer_number(snapshot.input_ids[index]) or int(snapshot.input_ids[index]) < 0:
 			return false
 		var fighter: Variant = snapshot.fighters[index]
 		if not fighter is Dictionary or not _has_exact_keys(fighter, ["slot", "creature_id", "x", "y", "hp", "energy", "facing", "input_id", "guarding", "dash_ticks", "dash_cooldown_ticks", "invulnerability_ticks", "attack_cooldown_ticks", "special_cooldown_ticks", "energy_remainder"]):
 			return false
-		if typeof(fighter.slot) != TYPE_INT or int(fighter.slot) != index or not ["ember_fox", "moss_badger", "river_otter", "amber_beetle"].has(str(fighter.creature_id)):
+		if not _is_integer_number(fighter.slot) or int(fighter.slot) != index or not ["ember_fox", "moss_badger", "river_otter", "amber_beetle"].has(str(fighter.creature_id)):
 			return false
 		for field in ["x", "y", "hp", "energy", "facing", "input_id", "dash_ticks", "dash_cooldown_ticks", "invulnerability_ticks", "attack_cooldown_ticks", "special_cooldown_ticks", "energy_remainder"]:
-			if typeof(fighter[field]) != TYPE_INT:
+			if not _is_integer_number(fighter[field]):
 				return false
 		if typeof(fighter.guarding) != TYPE_BOOL or int(fighter.x) < 40_000 or int(fighter.x) > 600_000 or int(fighter.y) < 136_000 or int(fighter.y) > 332_000 or int(fighter.hp) < 0 or int(fighter.hp) > 100 or int(fighter.energy) < 0 or int(fighter.energy) > 100_000 or int(fighter.facing) not in [-1, 1] or int(fighter.energy_remainder) < 0 or int(fighter.energy_remainder) >= 60_000:
 			return false
@@ -125,6 +127,12 @@ static func _has_exact_keys(value: Dictionary, required: Array) -> bool:
 		if not value.has(key):
 			return false
 	return true
+
+
+static func _is_integer_number(value: Variant) -> bool:
+	if typeof(value) == TYPE_INT:
+		return true
+	return typeof(value) == TYPE_FLOAT and is_finite(float(value)) and float(value) == floor(float(value))
 
 
 static func _is_hex_string(value: String, expected_length: int) -> bool:

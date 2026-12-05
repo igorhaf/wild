@@ -2,7 +2,7 @@ GODOT ?= godot
 PYTHON ?= python3
 GO ?= go
 
-.PHONY: run run-network-coop-lab import test package-local-servers network-protocol-smoke network-lobby-smoke network-coop-lab-smoke network-resilience-smoke network-session-rate-limit-smoke local-lobby-server-smoke capture-rpg-battle-ui benchmark-rpg-balance benchmark-mirror benchmark-mirror-v3 trace-ai-mirror-divergence benchmark-styles benchmark-combat-smoke benchmark-combat-100k analyze-competitive-sources trace-team-target regenerate-art regenerate-audio regenerate-evolution-art regenerate-background regenerate-content verify-assets verify-audio-runtime
+.PHONY: run run-network-coop-lab import test package-local-servers network-protocol-smoke network-lobby-smoke network-arena-smoke network-coop-lab-smoke network-resilience-smoke network-session-rate-limit-smoke local-lobby-server-smoke capture-rpg-battle-ui benchmark-rpg-balance benchmark-mirror benchmark-mirror-v3 trace-ai-mirror-divergence benchmark-styles benchmark-combat-smoke benchmark-combat-100k analyze-competitive-sources trace-team-target regenerate-art regenerate-audio regenerate-evolution-art regenerate-background regenerate-content verify-assets verify-audio-runtime
 
 run:
 	$(GODOT) --path .
@@ -22,6 +22,7 @@ test: import package-local-servers
 	cd server && $(GO) test -count=10 -run TestCooperativeFaultScheduleAndReconnectRejectsReplayedSequence ./internal/lobby
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/local-lobby-server-smoke.log --headless --path . --script res://tests/local_lobby_server_smoke.gd
 	GO_BIN="$(GO)" bash tools/run_network_lobby_smoke.sh
+	GO_BIN="$(GO)" GODOT_BIN="$(GODOT)" bash tools/run_network_arena_smoke.sh
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/network-coop-lab-smoke.log --headless --path . --script res://tests/network_coop_lab_smoke.gd
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/arena-smoke.log --headless --path . --script res://tests/arena_smoke.gd
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/combat-determinism-smoke.log --headless --path . --script res://tests/combat_determinism_smoke.gd
@@ -72,6 +73,10 @@ network-protocol-smoke:
 network-lobby-smoke:
 	cd server && $(GO) test ./...
 	GO_BIN="$(GO)" bash tools/run_network_lobby_smoke.sh
+
+network-arena-smoke:
+	cd server && $(GO) test ./internal/simulation/arena ./internal/lobby
+	GO_BIN="$(GO)" GODOT_BIN="$(GODOT)" bash tools/run_network_arena_smoke.sh
 
 network-resilience-smoke:
 	cd server && $(GO) test -count=10 -run TestCooperativeFaultScheduleAndReconnectRejectsReplayedSequence ./internal/lobby

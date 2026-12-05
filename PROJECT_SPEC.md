@@ -1917,6 +1917,10 @@ Não confunda clientes conectados ociosos com jogadores ativos.
 
 # 41. SEGURANÇA
 
+## Escopo proporcional para o jogo online 1.0
+
+Priorize proteções práticas para um jogo de PC: o servidor valida ações e progresso, controla sessões/permissões, limita tráfego abusivo e impede replay e duplicação comuns. Use TLS, autenticação e armazenamento de credenciais apropriado quando houver contas/servidores públicos. A implementação deve ser simples de operar e compatível com a escala do jogo. Não é requisito de 1.0 fazer hardening empresarial, construir defesas avançadas contra DDoS ou anti-cheat em nível competitivo, contratar auditoria independente, obter certificações ou manter uma operação de segurança 24/7. Isso limita o grau de reforço; não remove as proteções básicas de conta, dados, integridade da partida e comunidade descritas abaixo.
+
 O servidor deverá ser autoridade sobre:
 
 - Experiência.
@@ -1956,6 +1960,8 @@ Implemente:
 - Bloqueio de usuários.
 - Denúncias.
 - Silenciamento.
+
+Interprete a lista acima no nível necessário às funcionalidades realmente presentes em 1.0. Não implemente autenticação, denúncia, bloqueio ou moderação para sistemas que não existirem no produto. O GATE-17 verifica segurança básica de jogo e persistência, sem exigir auditoria independente ou controles de segurança empresarial.
 
 Nunca confie em dados de progressão enviados pelo cliente.
 

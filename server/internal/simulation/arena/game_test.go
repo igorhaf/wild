@@ -209,3 +209,17 @@ func TestTimeoutProducesTerminalResult(t *testing.T) {
 		t.Fatalf("expected tied timeout result: %+v", result)
 	}
 }
+
+func TestDisconnectAbortProducesTerminalResultAndRejectsFurtherInput(t *testing.T) {
+	game := newTestGame(t)
+	if err := game.QueueInput(testSessions[0], Input{InputID: 1, Action: "east"}); err != nil {
+		t.Fatal(err)
+	}
+	game.Abort()
+	if game.Status() != "aborted" || game.Result() == nil || game.Result().WinnerSlot != -1 {
+		t.Fatalf("disconnect should create a terminal no-winner result: %+v", game.Result())
+	}
+	if err := game.QueueInput(testSessions[1], Input{InputID: 1, Action: "west"}); !errors.Is(err, ErrInvalidInput) {
+		t.Fatalf("input accepted after abort: %v", err)
+	}
+}

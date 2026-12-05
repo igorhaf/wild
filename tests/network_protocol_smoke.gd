@@ -28,10 +28,10 @@ func _initialize() -> void:
 	assert(arena_frame.hex_encode() == arena_golden, "GDScript arena v3 frame must match the shared golden vector")
 	var arena_decoded: Dictionary = Protocol.decode(arena_frame)
 	assert(bool(arena_decoded.get("ok", false)) and arena_decoded.frame.version == 3 and arena_decoded.frame.kind == 14, "version 3 arena frame should round trip")
-	for kind in [13, 14, 15, 16]:
+	for kind in [13, 14, 15, 16, 17]:
 		assert(Protocol.decode(Protocol.encode(kind, 3, "{}".to_utf8_buffer(), Protocol.ARENA_VERSION)).ok, "version 3 should admit arena kind %d" % kind)
 	assert(not Protocol.decode(Protocol.encode(13, 3, "{}".to_utf8_buffer(), Protocol.GAME_VERSION)).ok, "version 2 should reject arena-only kinds")
-	assert(Protocol.encode(17, 1, PackedByteArray(), Protocol.ARENA_VERSION).is_empty(), "version 3 should reject kinds outside the arena contract")
+	assert(Protocol.encode(18, 1, PackedByteArray(), Protocol.ARENA_VERSION).is_empty(), "version 3 should reject kinds outside the arena contract")
 	var valid_fighter := {"slot":0,"creature_id":"ember_fox","x":180000,"y":270000,"hp":100,"energy":100000,"facing":1,"input_id":0,"guarding":false,"dash_ticks":0,"dash_cooldown_ticks":0,"invulnerability_ticks":0,"attack_cooldown_ticks":0,"special_cooldown_ticks":0,"energy_remainder":0}
 	var second_fighter: Dictionary = valid_fighter.duplicate(true)
 	second_fighter.slot = 1
@@ -47,9 +47,12 @@ func _initialize() -> void:
 	assert(Protocol.validate_arena_payload(16, arena_result), "valid arena result should satisfy strict schema")
 	arena_result.winner_slot = 1
 	assert(not Protocol.validate_arena_payload(16, arena_result), "arena result winner must agree with the outcome")
+	assert(Protocol.validate_arena_payload(16, {"rules_version":"arena-duel-authority-v1","seed":"0000000000000029","tick":60,"outcome":"aborted","winner_slot":-1,"state_hash":"c".repeat(64)}), "disconnect abort result should satisfy strict schema")
 	var invalid_arena_snapshot: Dictionary = arena_snapshot.duplicate(true)
 	invalid_arena_snapshot.fighters[0].damage = 9999
 	assert(not Protocol.validate_arena_payload(15, invalid_arena_snapshot), "arena snapshots must reject extra client-authored fields")
+	assert(Protocol.validate_arena_payload(17, {"code":"input_rejected","message":"invalid action"}), "arena error should satisfy the typed error schema")
+	assert(not Protocol.validate_arena_payload(17, {"code":"input_rejected","message":"invalid action","damage":9999}), "arena error should reject unrecognized fields")
 	var trailing := encoded.duplicate()
 	trailing.append(0)
 	assert(not Protocol.decode(trailing).ok, "trailing bytes should be rejected")

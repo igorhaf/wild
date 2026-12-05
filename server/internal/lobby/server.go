@@ -19,19 +19,21 @@ import (
 	"time"
 
 	"anima-wilds/server/internal/protocol"
+	authoritativeArena "anima-wilds/server/internal/simulation/arena"
 	"anima-wilds/server/internal/simulation/cooperative"
 	"github.com/coder/websocket"
 )
 
 const (
-	maxConnections = 32
-	maxRooms       = 64
-	maxRoomMembers = 8
-	messageRate    = 120.0
-	messageBurst   = 180.0
-	readTimeout    = 30 * time.Second
-	writeTimeout   = 5 * time.Second
-	snapshotEvery  = 6
+	maxConnections     = 32
+	maxRooms           = 64
+	maxRoomMembers     = 8
+	messageRate        = 120.0
+	messageBurst       = 180.0
+	readTimeout        = 30 * time.Second
+	writeTimeout       = 5 * time.Second
+	snapshotEvery      = 6
+	arenaSnapshotEvery = 1
 )
 
 var clientIDPattern = regexp.MustCompile(`^[a-zA-Z0-9_-]{1,32}$`)
@@ -62,6 +64,7 @@ type room struct {
 	order        []string
 	host         string
 	game         *cooperative.Game
+	arenaGame    *authoritativeArena.Game
 	resumeTokens [2]string
 }
 
@@ -196,23 +199,38 @@ func (s *Server) TickOnce() {
 	s.mu.Lock()
 	var deliveries []delivery
 	for _, currentRoom := range s.rooms {
-		if currentRoom.game == nil || currentRoom.game.Status() != "running" {
-			continue
-		}
-		snapshot, result := currentRoom.game.Step()
-		if snapshot.Tick%snapshotEvery != 0 && result == nil {
-			continue
-		}
-		snapshotPayload, _ := json.Marshal(snapshot)
-		for _, sessionID := range currentRoom.order {
-			client := s.sessions[sessionID]
-			if client == nil {
-				continue
+		if currentRoom.game != nil && currentRoom.game.Status() == "running" {
+			snapshot, result := currentRoom.game.Step()
+			if snapshot.Tick%snapshotEvery == 0 || result != nil {
+				snapshotPayload, _ := json.Marshal(snapshot)
+				for _, sessionID := range currentRoom.order {
+					client := s.sessions[sessionID]
+					if client == nil {
+						continue
+					}
+					deliveries = append(deliveries, delivery{client: client, version: protocol.Version2, kind: 10, payload: snapshotPayload})
+					if result != nil {
+						resultPayload, _ := json.Marshal(result)
+						deliveries = append(deliveries, delivery{client: client, version: protocol.Version2, kind: 11, payload: resultPayload})
+					}
+				}
 			}
-			deliveries = append(deliveries, delivery{client: client, version: protocol.Version2, kind: 10, payload: snapshotPayload})
-			if result != nil {
-				resultPayload, _ := json.Marshal(result)
-				deliveries = append(deliveries, delivery{client: client, version: protocol.Version2, kind: 11, payload: resultPayload})
+		}
+		if currentRoom.arenaGame != nil && currentRoom.arenaGame.Status() == "running" {
+			snapshot, result := currentRoom.arenaGame.Step()
+			if snapshot.Tick%arenaSnapshotEvery == 0 || result != nil {
+				snapshotPayload, _ := json.Marshal(snapshot)
+				for _, sessionID := range currentRoom.order {
+					client := s.sessions[sessionID]
+					if client == nil {
+						continue
+					}
+					deliveries = append(deliveries, delivery{client: client, version: protocol.Version3, kind: 15, payload: snapshotPayload})
+					if result != nil {
+						resultPayload, _ := json.Marshal(result)
+						deliveries = append(deliveries, delivery{client: client, version: protocol.Version3, kind: 16, payload: resultPayload})
+					}
+				}
 			}
 		}
 	}
@@ -304,6 +322,10 @@ func (s *Server) handleMessage(client *clientSession, frame protocol.Frame) {
 		s.handleGameMessage(client, frame)
 		return
 	}
+	if frame.Version == protocol.Version3 {
+		s.handleArenaMessage(client, frame)
+		return
+	}
 	s.writeError(client, frame.Version, "unsupported_version", "protocol version is not supported")
 }
 
@@ -334,6 +356,19 @@ func (s *Server) handleLobbyMessage(client *clientSession, frame protocol.Frame)
 		}
 		payload, _ := json.Marshal(map[string]any{"room_id": join.RoomID, "host": false, "member_count": memberCount})
 		_ = client.write(protocol.Version, 5, payload)
+		if memberCount == 2 {
+			s.mu.Lock()
+			r := s.rooms[join.RoomID]
+			var host *clientSession
+			if r != nil {
+				host = s.sessions[r.host]
+			}
+			s.mu.Unlock()
+			if host != nil {
+				hostPayload, _ := json.Marshal(map[string]any{"room_id": join.RoomID, "host": true, "member_count": memberCount})
+				_ = host.write(protocol.Version, 5, hostPayload)
+			}
+		}
 	case 7:
 		var ping pingRequest
 		if err := decodePayload(frame.Payload, &ping); err != nil || len(ping.Nonce) < 1 || len(ping.Nonce) > 64 {
@@ -386,6 +421,33 @@ func (s *Server) handleGameMessage(client *clientSession, frame protocol.Frame) 
 	}
 }
 
+func (s *Server) handleArenaMessage(client *clientSession, frame protocol.Frame) {
+	switch frame.Kind {
+	case 13:
+		if err := protocol.ValidateArenaStart(frame.Payload); err != nil {
+			s.writeError(client, protocol.Version3, "invalid_start", "arena start payload must be an empty object")
+			return
+		}
+		deliveries, err := s.startArena(client)
+		if err != nil {
+			s.writeError(client, protocol.Version3, "start_rejected", err.Error())
+			return
+		}
+		s.deliver(deliveries)
+	case 14:
+		input, err := protocol.DecodeArenaInput(frame.Payload)
+		if err != nil {
+			s.writeError(client, protocol.Version3, "invalid_input", "arena input schema is invalid")
+			return
+		}
+		if err := s.queueArenaInput(client, authoritativeArena.Input{InputID: input.InputID, Action: input.Action}); err != nil {
+			s.writeError(client, protocol.Version3, "input_rejected", err.Error())
+		}
+	default:
+		s.writeError(client, protocol.Version3, "unsupported_operation", "message is not supported by the arena server")
+	}
+}
+
 func (s *Server) createRoom(client *clientSession) (string, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
@@ -412,7 +474,7 @@ func (s *Server) joinRoom(roomID string, client *clientSession) (int, error) {
 	if !ok {
 		return 0, errors.New("room does not exist")
 	}
-	if r.game != nil {
+	if r.game != nil || r.arenaGame != nil {
 		return 0, errors.New("room match already started")
 	}
 	if len(r.members) >= 2 {
@@ -428,7 +490,7 @@ func (s *Server) startGame(client *clientSession) ([]delivery, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	r := s.rooms[client.roomID]
-	if r == nil || r.host != client.id || len(r.order) != 2 || r.game != nil {
+	if r == nil || r.host != client.id || len(r.order) != 2 || r.game != nil || r.arenaGame != nil {
 		return nil, errors.New("only the host can start a full, idle two-player room")
 	}
 	seed, err := s.seedSource()
@@ -454,6 +516,36 @@ func (s *Server) startGame(client *clientSession) ([]delivery, error) {
 				return nil, err
 			}
 			deliveries = append(deliveries, delivery{client: participant, version: protocol.Version2, kind: 8, payload: payload})
+		}
+	}
+	return deliveries, nil
+}
+
+func (s *Server) startArena(client *clientSession) ([]delivery, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	r := s.rooms[client.roomID]
+	if r == nil || r.host != client.id || len(r.order) != 2 || r.game != nil || r.arenaGame != nil {
+		return nil, errors.New("only the host can start a full, idle two-player arena room")
+	}
+	seed, err := s.seedSource()
+	if err != nil {
+		return nil, err
+	}
+	game, err := authoritativeArena.NewGame(seed, [2]string{r.order[0], r.order[1]}, [2]string{"ember_fox", "moss_badger"})
+	if err != nil {
+		return nil, err
+	}
+	r.arenaGame = game
+	snapshot := game.Snapshot()
+	var deliveries []delivery
+	for slot, sessionID := range r.order {
+		if participant := s.sessions[sessionID]; participant != nil {
+			payload, marshalErr := json.Marshal(map[string]any{"rules_version": authoritativeArena.RulesVersion, "player_slot": slot, "snapshot": snapshot})
+			if marshalErr != nil {
+				return nil, marshalErr
+			}
+			deliveries = append(deliveries, delivery{client: participant, version: protocol.Version3, kind: 13, payload: payload})
 		}
 	}
 	return deliveries, nil
@@ -498,6 +590,16 @@ func (s *Server) queueGameInput(client *clientSession, input cooperative.Input) 
 	return r.game.QueueInput(client.id, input)
 }
 
+func (s *Server) queueArenaInput(client *clientSession, input authoritativeArena.Input) error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	r := s.rooms[client.roomID]
+	if r == nil || r.arenaGame == nil {
+		return errors.New("client has no active arena match")
+	}
+	return r.arenaGame.QueueInput(client.id, input)
+}
+
 func (s *Server) removeSession(client *clientSession) {
 	s.mu.Lock()
 	delete(s.sessions, client.id)
@@ -527,6 +629,19 @@ func (s *Server) removeSession(client *clientSession) {
 			}
 		}
 	}
+	if r.arenaGame != nil && r.arenaGame.Status() == "running" {
+		r.arenaGame.Abort()
+	}
+	if r.arenaGame != nil {
+		if result := r.arenaGame.Result(); result != nil {
+			payload, _ := json.Marshal(result)
+			for _, sessionID := range r.order {
+				if participant := s.sessions[sessionID]; participant != nil {
+					deliveries = append(deliveries, delivery{client: participant, version: protocol.Version3, kind: 16, payload: payload})
+				}
+			}
+		}
+	}
 	if len(r.members) == 0 {
 		delete(s.rooms, client.roomID)
 	}
@@ -536,7 +651,11 @@ func (s *Server) removeSession(client *clientSession) {
 
 func (s *Server) writeError(client *clientSession, version byte, code, message string) {
 	payload, _ := json.Marshal(wireError{Code: code, Message: message})
-	_ = client.write(version, 6, payload)
+	kind := byte(6)
+	if version == protocol.Version3 {
+		kind = 17
+	}
+	_ = client.write(version, kind, payload)
 }
 
 func (s *Server) writeRawError(conn *websocket.Conn, version byte, sequence uint32, code, message string) {
